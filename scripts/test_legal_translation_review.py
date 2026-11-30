@@ -30,7 +30,7 @@ result=audit(source,sample)
 assert result["approved"]==1 and result["unapproved"]==1124
 assert result["wholeDocumentApproved"]==0
 sample["wholeDocumentReviews"]["hi"].update({
-  "status":"approved", "scope":"full-current-Disclaimer-including-all-four-appendices",
+  "status":"approved", "scope":"full-current-operative-Disclaimer-and-linked-policy-notices",
   "linguisticReviewer":"SYNTHETIC TEST ONLY",
   "legalReviewer":"SYNTHETIC TEST ONLY",
   "reviewDate":"2026-11-05",

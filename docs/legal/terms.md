@@ -29,11 +29,11 @@ HDC may correct, suspend, disable or retire features and material for legitimate
 
 ## 6. Liability, indemnity and disputes
 
-Parts XII–XVI of the Terms and Conditions govern availability, liability (including its qualified monetary cap), reliance, indemnity for the user's own unlawful conduct, Indian governing law, qualified Delhi jurisdiction, and severability. They apply only to the extent enforceable. No private term excludes liability that cannot lawfully be excluded, authorises infringement, bars criminal process, restricts a mandatory forum or defeats a statutory limitation period. No payment or feedback establishes an advocate-client relationship. Seek good-faith resolution where appropriate, without delaying urgent relief or mandatory procedures. See the [General Disclaimer](disclaimer.md).
+Parts XII–XVI of the Terms and Conditions govern availability, liability (including the qualified limitation for any paid service), reliance, indemnity for the user's own unlawful conduct, Indian governing law, qualified Delhi jurisdiction, and severability. They apply only to the extent enforceable. No private term excludes liability that cannot lawfully be excluded, authorises infringement, bars criminal process, restricts a mandatory forum or defeats a statutory limitation period. No payment or feedback establishes an advocate-client relationship. Seek good-faith resolution where appropriate, without delaying urgent relief or mandatory procedures. See the [General Disclaimer](disclaimer.md).
 
 ## 7. Changes and licences
 
-Material amendments should be conspicuous and prospective; obtain fresh assent where required. the Terms and Conditions and specific policies must be read together. Software rights under the applicable GNU AGPL and third-party licences are not restricted by these website terms; see [Copyright and Licensing](copyright.md).
+Material amendments are communicated by conspicuous notice and operate prospectively; renewed assent is obtained where required. The Terms and Conditions and specific policies must be read together. Software rights under the applicable GNU AGPL and third-party licences are not restricted by these website terms; see [Copyright and Licensing](copyright.md).
 
 ## 8. Additional user obligations
 

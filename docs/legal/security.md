@@ -9,7 +9,7 @@ description: Current operative policy of Hindu Devotional Collection.
 
 ## 1. Security and availability
 
-HDC uses a static GitHub Pages site with optional provider services and client-side functionality. Security depends on deployed code, provider configuration, user device and network. HDC aims to use least-privilege access, repository/account MFA, secure deployment and dependency review, HTTPS, appropriately scoped database access and minimised personal information. Synchronized favourites are associated with a signed-in user account. Private local journal records are not encrypted by HDC. No internet service is immune from compromise. Sign out from shared devices, protect your account, and do not enter sensitive information into browser-local tools.
+HDC uses a static GitHub Pages site with optional provider services and client-side functionality. Security also depends on service providers, user devices and network conditions. HDC aims to protect personal information through reasonable technical and organisational measures proportionate to the nature of the service and its applicable legal obligations. The site is served over HTTPS. Synchronized favourites are associated with a signed-in user account. Private local journal records are not encrypted by HDC. No internet service is immune from compromise. Sign out from shared devices, protect your account, and do not enter sensitive information into browser-local tools.
 
 ## 2. Responsible vulnerability reporting
 
@@ -21,7 +21,7 @@ HDC will take reasonable steps to address material incidents and notify competen
 
 ## 4. Accessibility and digital inclusion
 
-HDC aims for WCAG 2.2 Level AA as an engineering target, not a certified conformance claim. The site should support semantic headings, keyboard navigation, visible focus, accessible control names, meaningful alternatives, adequate contrast, reflow on small screens, reduced motion and readable text. Sacred scripts, long tables, external materials, scans, legacy PDFs, audio, translations and third-party tools may have accessibility limitations. Native HTML policies are intended to be available without a PDF reader. Report the precise page, assistive technology/browser if comfortable, barrier and preferred format; do not provide disability or medical records. HDC will consider reasonable alternative access and corrections subject to applicable law and feasibility. External providers' accessibility is outside direct control, but their barriers can be reported.
+HDC aims for WCAG 2.2 Level AA as an engineering target, not a certified conformance claim. HDC aims to support semantic headings, keyboard navigation, visible focus, accessible control names, meaningful alternatives, adequate contrast, reflow on small screens, reduced motion and readable text. Sacred scripts, long tables, external materials, scans, legacy PDFs, audio, translations and third-party tools may have accessibility limitations. HDC's legal policies are available as web pages. Report the precise page, assistive technology/browser if comfortable, barrier and preferred format; do not provide disability or medical records. HDC will consider reasonable alternative access and corrections subject to applicable law and feasibility. External providers' accessibility is outside direct control, but their barriers can be reported.
 
 ## 5. Complaints and review
 

@@ -73,7 +73,7 @@ def draft(source):
     }
     result["wholeDocumentReviews"] = {
         code: {
-            "status":"unreviewed", "scope":"full-current-Disclaimer-including-all-four-appendices",
+            "status":"unreviewed", "scope":"full-current-operative-Disclaimer-and-linked-policy-notices",
             "linguisticReviewer":"", "legalReviewer":"",
             "reviewDate":"", "evidence":"", "notes":""
         } for code in CODES
@@ -110,7 +110,7 @@ def audit(source, packet):
     for code,record in whole.items():
         if not isinstance(record,dict) or record.get("status")!="approved":
             continue
-        if record.get("scope")!="full-current-Disclaimer-including-all-four-appendices":
+        if record.get("scope")!="full-current-operative-Disclaimer-and-linked-policy-notices":
             issues.append(f"{code}: incomplete legal review scope")
             continue
         if not all(isinstance(record.get(k),str) and record[k].strip()
@@ -170,7 +170,7 @@ def audit(source, packet):
         "status":"ready-for-independent-evidence-verification" if approved==125*len(CODES) and full_approved==len(CODES) and not issues else "incomplete",
         "approved":approved,"total":125*len(CODES),"unapproved":125*len(CODES)-approved,
         "wholeDocumentApproved":full_approved,"wholeDocumentRequired":len(CODES),
-        "fullDocumentScope":"Includes preamble, 18 parts, 125 clauses and all four appendices",
+        "fullDocumentScope":"Includes preamble, 18 parts, 125 clauses and current user-facing reporting and contact sections",
         "issues":issues[:40],
         "notice":"Metadata and source integrity validated only; human independence and legal accuracy not certified by this script."
     }
