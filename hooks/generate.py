@@ -1273,7 +1273,7 @@ def on_page_markdown(markdown, page, config, **kw):
 
 def on_files(files, config, **kw):
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
-    withheld = {"sanctuary.md"}  # Retired by owner; never publish this route.
+    withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "journeys.md", "explore.md"})
     if not contributions_enabled:
