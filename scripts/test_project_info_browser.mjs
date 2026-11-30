@@ -105,13 +105,14 @@ try {
           assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0));
         }
         const footerLinks = page.locator('.abp-project-footer a');
-        assert.equal(await footerLinks.count(), 3);
+        assert.deepEqual((await footerLinks.allTextContents()).map(text => text.trim()), ['About Me', 'Foreword', 'Disclaimer & Terms', 'Legal & Compliance Centre', 'Privacy Policy']);
+        const footerCount = await footerLinks.count();
         // Seed the second link, then enter the first with a real keyboard action.
         // Programmatic focus after a pointer action need not match :focus-visible.
         // Check every link's actual Tab order, active element and painted ring.
         await footerLinks.nth(1).focus();
         await page.keyboard.press('Shift+Tab');
-        for (let index = 0; index < 3; index++) {
+        for (let index = 0; index < footerCount; index++) {
           const focusControl = footerLinks.nth(index);
           const focusState = await focusControl.evaluate(el => ({
             active: document.activeElement === el,
@@ -126,7 +127,7 @@ try {
           assert.notEqual(focusState.outline, 'none', `visible keyboard focus: ${message}`);
           assert.ok(focusState.outlineWidth >= 2, `painted focus ring: ${message}`);
           assert.ok((await focusControl.boundingBox()).height >= 44);
-          if (index < 2) await page.keyboard.press('Tab');
+          if (index < footerCount - 1) await page.keyboard.press('Tab');
         }
         assert.match(await page.locator('.md-copyright').textContent(), /Ashish Bharani/);
         assert.equal(await page.locator('.abp-pager__n.is-disabled').count(), 0, 'reading-order pager retained');
@@ -159,6 +160,21 @@ try {
       await page.locator('.abp-project-footer').getByRole('link', { name: 'Disclaimer & Terms', exact: true }).click();
       await page.waitForURL(base + 'disclaimer/');
       assert.equal(await page.locator('main h1').textContent(), 'Disclaimer & Terms');
+      await page.locator('.abp-project-footer').getByRole('link', { name: 'Legal & Compliance Centre', exact: true }).click();
+      await page.waitForURL(base + 'legal/');
+      await page.locator('main h1').filter({ hasText: 'Legal, Privacy & Compliance Centre' }).waitFor();
+      const legalRoutes = ['', 'terms/', 'disclaimer/', 'privacy/', 'browser/', 'copyright/', 'editorial/', 'grievance/', 'security/', 'contributions/'];
+      for (const legalRoute of legalRoutes) {
+        const response = await page.goto(base + 'legal/' + legalRoute);
+        assert.equal(response.status(), 200, 'native legal route ' + legalRoute);
+        await page.locator('body').evaluate((el, value) => el.setAttribute('data-md-color-scheme', value), scheme);
+        assert.equal(await page.locator('main h1').count(), 1, 'one heading: ' + legalRoute);
+        assert.equal(await page.locator('main iframe, main object, main embed').count(), 0, 'native policy: ' + legalRoute);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'legal page overflow: ' + legalRoute + ' ' + width);
+      }
+      await page.locator('.abp-project-footer').getByRole('link', { name: 'Privacy Policy', exact: true }).click();
+      await page.waitForURL(base + 'legal/privacy/');
+      await page.locator('main h1').filter({ hasText: 'Privacy and personal data protection policy' }).waitFor();
       assert.deepEqual(errors, [], `${width} ${scheme}: runtime errors`);
       await context.close();
       console.log(`PASS native pages ${width}px ${scheme}: full content, clauses, images, focus, footer, ABOUT, instant navigation`);
