@@ -138,8 +138,7 @@ def main():
     for relative in ("sitemap.xml", "search/search_index.json", "assets/universal-search.json"):
         content = (ROOT / "site" / relative).read_text(encoding="utf-8")
         assert "disclaimer.pdf" not in content, f"retired PDF indexed: {relative}"
-        assert "33ed64eda3ae5d0bd859e1698925ee6f91792fbd8f2b7189c0415519b1349ed2" not in content, f"retired integrity value indexed: {relative}"
-        assert "427455b32f6352c6e5f2aa9788c079c4775799aaaadaf835043566a97ace2d55" not in content, f"retired integrity value indexed: {relative}"
+        assert not re.search(r"canonical text SHA-256|IMPORTANT LEGAL ARCHITECTURE|non-contractual website deployment checklist", content, re.I), f"internal legal text indexed: {relative}"
     print("Native page audit passed: current 125 clauses, 18 parts, legal policies and legacy anchors; retired legal PDF and contribution route withheld")
 
 
