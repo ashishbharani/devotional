@@ -1,32 +1,35 @@
 ---
 title: Legal, Privacy & Compliance Centre
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current HDC terms, policies, privacy information and grievance contacts.
 ---
 
 # Legal, Privacy & Compliance Centre
 
-Hindu Devotional Collection (HDC) is an independent, non-commercial devotional, cultural, educational, archival and reference initiative compiled and administered by Ashish Bharani. This centre makes the legal framework accessible as ordinary web pages. It does not represent registration as a charity, tax exemption, universal religious authority or blanket immunity from law.
+**Effective 1 December 2026.** Hindu Devotional Collection (HDC) is an independent devotional, cultural, educational, archival and reference initiative operated and compiled by Ashish Bharani.
 
-**Policy suite 1.0 — prepared 1 December 2026; effective upon approved publication.** The [Master Website Disclaimer & Terms of Use, version 3.1 (28 October 2026)](../disclaimer.md) remains the consolidated instrument, including all 125 clauses and appendices. These subject-specific policies supplement it under clause 124; they do not replace it. Mandatory law, valid binding orders and non-waivable rights prevail. A specific policy governs its subject to the extent compatible with those requirements and the master hierarchy. The law applicable on the event date controls. Nothing here delays emergency or statutory remedies.
+Read the current [Terms and Conditions](../disclaimer.md) together with the policy relevant to the feature you use. Mandatory law, valid binding orders and non-waivable rights prevail. Public browsing does not by itself constitute consent to unrelated processing. No unpublished document imposes contractual obligations on users.
 
-## Policy register
+## Legal and contractual terms
 
-- [Terms of use and acceptable use](terms.md) — acceptance, access, software and content, prohibited conduct and disputes.
-- [General, devotional and Panchang disclaimer](disclaimer.md) — spiritual, professional, technical and third-party limitations.
-- [Privacy and personal data protection](privacy.md) — actual and conditional processing, children, requests, retention and providers.
-- [Cookies, browser storage and location](browser.md) — on-device controls, sign-in persistence, sharing and location search.
-- [Copyright, licensing and rights-holder notices](copyright.md) — attribution, software licences, modern editions and statutory notice procedure.
-- [Editorial, cultural and AI transparency](editorial.md) — provenance, religious diversity, corrections, classifications and synthetic content.
-- [Grievance redressal and legal notices](grievance.md) — contact, routing, deadlines and escalation.
-- [Security, accessibility and responsible disclosure](security.md) — safeguards, reporting and inclusive access.
-- [Voluntary contributions and refunds](contributions.md) — dormant terms; no payment invitation while contributions remain disabled.
+- [Terms of use and acceptable use](terms.md) — access, agreements, user obligations and disputes.
+- [General, devotional and Panchang disclaimer](disclaimer.md) — religious reference, astronomy, external resources and reliance.
+- [Copyright, licensing and rights-holder notices](copyright.md) — ownership, software licences and infringement reports.
 
-## Contact and version control
+## Privacy and rights
 
-The designated grievance contact in the master terms is Adv. R.K. Bharani, P-37, P.O. Lane, Tis Hazari Courts, Delhi 110 0054; [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com). Please identify the HDC page and the nature of your request. Do not send private devotional notes, account passwords, OTPs or complete financial credentials.
+- [Privacy and personal data protection](privacy.md) — categories, purposes, recipients, retention and user rights.
+- [Cookies, browser storage and location](browser.md) — local data, permissions and sign-in.
+- [Privacy and user rights centre](rights.md) — practical choices, requests and contact.
 
-The version of each published page is identified above. HDC maintains the master version separately; changes to this suite should be identified by date and version and the prior published text preserved in the project history. A cryptographic digest, if published, identifies the exact bytes of its designated artifact, not assent or authorship. The original master document's printed digests should be reconciled with its canonical source before being relied upon as verification. No user is deemed to have consented to new personal-data processing merely by reading a revised policy.
+## Editorial and service policies
 
-## Legal basis and reference material
+- [Editorial, cultural and AI transparency](editorial.md) — source integrity, corrections and religious diversity.
+- [Grievance redressal and legal notices](grievance.md) — reporting and applicable response periods.
+- [Security, accessibility and responsible disclosure](security.md) — reporting security issues and accessibility barriers.
+- [Voluntary contributions and refunds](contributions.md) — public contributions are not currently accepted through HDC.
 
-See the master terms' primary legal sources and the following official resources: [MeitY — DPDP Rules 2025](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa), [Copyright Rules, Chapter XIV](https://www.copyright.gov.in/Copyright_Rules_2013/chapter_xiv.html), [CERT-In section 70B directions](https://cert-in.org.in/Directions70B.jsp), and [India Code](https://www.indiacode.nic.in/). Statutory references apply only insofar as commenced, applicable and not superseded. Draft proposals are not represented as enacted law.
+## Contact
+
+Designated grievance contact: Adv. R.K. Bharani, P-37, P.O. Lane, Tis Hazari Courts, Delhi, India; [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com).
+
+Identify the relevant page and issue. Do not send passwords, OTPs, private devotional journals or complete financial credentials. For urgent risks use the appropriate statutory or emergency channel.

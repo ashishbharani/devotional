@@ -1,15 +1,15 @@
 ---
 title: Security, accessibility and responsible disclosure
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current operative policy of Hindu Devotional Collection.
 ---
 
 # Security, accessibility and responsible disclosure
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Supplements Parts XII and XVIII of the [Master Terms v3.1](../disclaimer.md).
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md).
 
 ## 1. Security and availability
 
-HDC uses a static GitHub Pages site with optional provider services and client-side functionality. Security depends on deployed code, provider configuration, user device and network. HDC aims to use least-privilege access, repository/account MFA, secure deployment and dependency review, HTTPS, appropriately scoped database access and minimised personal information. The repository's Firestore rules limit access to a signed-in user's favourites and deny other paths; the actual production rules must be independently checked. No representation is made that local journals are encrypted, every provider log is accessible, a particular audit has passed, or the service is immune from compromise. Sign out from shared devices, protect your account, and do not enter sensitive information into browser-local tools.
+HDC uses a static GitHub Pages site with optional provider services and client-side functionality. Security depends on deployed code, provider configuration, user device and network. HDC aims to use least-privilege access, repository/account MFA, secure deployment and dependency review, HTTPS, appropriately scoped database access and minimised personal information. Synchronized favourites are associated with a signed-in user account. Private local journal records are not encrypted by HDC. No internet service is immune from compromise. Sign out from shared devices, protect your account, and do not enter sensitive information into browser-local tools.
 
 ## 2. Responsible vulnerability reporting
 
@@ -17,7 +17,7 @@ Email [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com) wi
 
 ## 3. Incident response and records
 
-HDC should classify incidents, contain affected functions, preserve necessary evidence, revoke compromised access, assess provider and statutory reporting, remediate and verify recovery. Where CERT-In directions under IT Act section 70B apply, specified cyber incidents must be reported within six hours of noticing or being informed, and applicable log-retention, time-synchronisation and contact requirements must be met. Covered entities must address the prescribed rolling 180-day logs and location requirement rather than assume a hosting provider satisfies them. Personal-data breach notifications apply when and as required by operative law. Preserve lawful evidence with time, access controls and documented chain of custody; avoid unnecessary or indefinite data retention. See [CERT-In Directions](https://cert-in.org.in/Directions70B.jsp). A technical error is not automatically a reportable incident.
+HDC will take reasonable steps to address material incidents and notify competent authorities and affected persons where required by law. Where CERT-In directions under IT Act section 70B apply, specified cyber incidents must be reported within six hours of noticing or being informed, and applicable log-retention, time-synchronisation and contact requirements must be met. Applicable statutory retention and cooperation duties remain unaffected. Personal-data breach notifications apply when and as required by operative law. Any personal data associated with a report is handled under the Privacy Policy. See [CERT-In Directions](https://cert-in.org.in/Directions70B.jsp). A technical error is not automatically a reportable incident.
 
 ## 4. Accessibility and digital inclusion
 
@@ -25,4 +25,10 @@ HDC aims for WCAG 2.2 Level AA as an engineering target, not a certified conform
 
 ## 5. Complaints and review
 
-Use [Grievance Redressal](grievance.md) for legal and privacy escalation. HDC should document remediation and review this statement when features or standards change. The statutory accessibility and security duties that apply to the actual facts prevail over this statement.
+Use [Grievance Redressal](grievance.md) for legal and privacy escalation. HDC will consider reported barriers and appropriate alternative access. The statutory accessibility and security duties that apply to the actual facts prevail over this statement.
+
+## 6. Accessibility assistance and security precautions
+
+If a page or document is inaccessible, provide the specific page, the barrier and preferred accessible format. HDC will consider reasonable alternatives in accordance with applicable law. Avoid including medical records or unnecessary personal details. HDC aims for semantic headings, keyboard access and readable content across supported devices; external resources may differ. The WCAG 2.2 AA objective is not a certification or warranty of every page and third-party work.
+
+If you suspect an account compromise, secure your Google account through Google's official account controls, sign out where possible and contact HDC without supplying credentials. Report an apparent phishing page or unauthorised contribution request with its URL and safe details. Do not engage in unauthorised access or testing. Where a personal data breach requires notice, HDC will provide the legally required information and channels for assistance.

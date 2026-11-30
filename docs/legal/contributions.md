@@ -1,28 +1,30 @@
 ---
 title: Voluntary contribution, payment and refund policy
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current HDC contribution status and applicable conditions.
 ---
 
 # Voluntary contribution, payment and refund policy
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Supplements Part II of the [Master Terms v3.1](../disclaimer.md).
+**Effective 1 December 2026.** HDC is an independent devotional initiative. Public contributions are not currently accepted through the website. Ordinary access is free. Do not send money to anyone purporting to collect on behalf of HDC through an unofficial link, message or payment request.
 
-## 1. Current availability and status
+## 1. Nature of voluntary support
 
-HDC's current repository configuration disables public contributions pending the Operator's approval. This policy does not activate payment links, invite payment or represent that any payment service is presently available. HDC is an independent non-commercial initiative, not represented as a registered charitable trust, society, section 8 company, tax-exempt body or 80G-approved recipient unless separately and truthfully established. Do not send funds to unofficial or unsolicited payment requests.
+If an authorised facility is made available, a lawful voluntary contribution is support for reasonable project expenses and does not purchase access, copyright, ownership, a service subscription, investment return, spiritual outcome, voting rights or preferential editorial treatment. No user is required to contribute.
 
-## 2. Terms if a lawful contribution facility is enabled
+HDC does not represent itself as a registered charitable entity, tax-exempt organisation or recipient of tax-deductible contributions unless legally established and expressly disclosed. The tax treatment of a transaction depends on applicable law.
 
-A contribution is optional support for reasonable HDC expenses such as preservation, infrastructure, research, security, accessibility and maintenance; it is not a purchase, subscription, investment, loan, partnership, ownership right or entitlement to preferential editorial treatment, support or religious benefit. Ordinary access is not conditioned on contributing. Exact allocation may vary with project needs, subject to law. Display the official recipient, permitted payment method, amount, purpose, transaction terms and privacy notice before confirmation, with affirmative assent where appropriate. HDC should maintain accurate receipt, reconciliation and expenditure records.
+## 2. Authorised payments and foreign sources
 
-## 3. Restrictions and verification
+Any future payment may be made only through an expressly authorised facility under the terms displayed before confirmation. The payer must have legal capacity and authority over the funds. Foreign contributions within the statutory definition are subject to the Foreign Contribution (Regulation) Act, 2010 and other applicable requirements. HDC does not invite remittance from a foreign source. A payment rail's availability is not proof that the transfer is lawful.
 
-A contributor must have lawful capacity and authority over the funds. Use only an approved, lawful payment rail; banks and payment providers control their own verification, fees and settlement. Never disclose OTPs, PINs or full financial credentials. HDC must not knowingly accept prohibited foreign contribution; where FCRA applies, acceptance requires the relevant registration/prior permission, compliant banking and reporting arrangements. Currency, location or availability of a technical payment route is not proof that foreign-source acceptance is lawful. If there is uncertainty, do not remit until clarified. No deduction or tax-exempt treatment is represented without legally valid eligibility and documentation under the law in force.
+Do not provide passwords, card PINs, OTPs or complete banking credentials to HDC. External payment providers have independent terms and security procedures.
 
-## 4. Refunds, mistakes and disputes
+## 3. Refunds and erroneous payments
 
-Except where mandatory law, banking/payment rules or demonstrated unauthorised, duplicate or erroneous transactions require otherwise, a voluntary contribution may be final after lawful receipt and application. No blanket no-refund clause defeats mandatory rights. Report a suspected mistake promptly to [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com) with date, amount, transaction reference, reason and safe proof. Contact your bank/provider immediately for fraud or an unauthorised transaction; do not delay statutory or payment-system deadlines. HDC should verify the transaction, prevent duplicate refunds, record its reasoned decision, and ordinarily return approved funds via the original lawful rail subject to provider rules and compliance. Do not send substitute bank credentials without verification. No guaranteed settlement time is represented before a provider is approved.
+If a payment is lawfully accepted under a future facility, the payment and refund terms presented at that time apply, subject to mandatory law. A voluntary contribution does not create an unconditional right to reversal after lawful application of funds, but nothing excludes mandatory rights concerning an unauthorised, duplicate or erroneous transaction or legally required refund.
 
-## 5. Changes and no solicitation
+For suspected fraud, contact your bank or payment provider immediately. For a payment represented as relating to HDC, contact [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com) with the amount, date, transaction reference, reason and safe proof. Never supply an OTP or banking password. HDC will consider the matter according to applicable law and payment-provider requirements; approved refunds ordinarily use the original lawful payment route. No private procedure bars a statutory or banking remedy.
 
-This page is a contingency policy. Prior to activation, verify entity/recipient status, tax and FCRA applicability, processor terms, fraud/refund workflow, records and privacy notice. Publish the actual payment route and effective terms only after the Operator's release approval. No contribution changes the legal character of third-party devotional works or permits infringement. See [Privacy Policy](privacy.md) and [Grievance Redressal](grievance.md).
+## 4. Related policies
+
+See the [Privacy Policy](privacy.md), [Grievance Policy](grievance.md) and [Terms and Conditions](../disclaimer.md). Publication of this policy is not a solicitation, invitation to remit funds or activation of a payment service.

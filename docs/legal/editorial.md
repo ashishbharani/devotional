@@ -1,11 +1,11 @@
 ---
 title: Editorial, cultural and AI transparency policy
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current operative policy of Hindu Devotional Collection.
 ---
 
 # Editorial, cultural and AI transparency policy
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Supplements Parts III–IV and clauses 117, 121 of the [Master Terms v3.1](../disclaimer.md).
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md).
 
 ## 1. Editorial mission and independence
 
@@ -17,7 +17,7 @@ Where feasible record title, author/attribution, language, work form, tradition,
 
 ## 3. AI and automation
 
-HDC may use automation or AI-assisted tools for coding, catalogue reconciliation, classification, translation drafts, summarisation, transcription, artwork, metadata or other editorial support. AI output can fabricate sources, merge traditions, misread scripts, invent attributions or depict sacred imagery inaccurately. Do not treat a generated response, illustration or label as primary evidence or authentic historical documentation. Material AI assistance should be identified where relevant; generated or illustrative images must not be presented as verified portraits, authentic manuscripts or documentary photographs. Human review against identifiable sources is the target for substantive assertions, not a representation that every record has already received individual review. Preserve source and revision provenance; do not upload private feedback or journals to external AI tools without a lawful basis, disclosure and necessity. Where statutory synthetic-information obligations apply to a qualifying function, follow the operative rules rather than assuming an exemption.
+HDC may use automation or AI-assisted tools for coding, catalogue reconciliation, classification, translation drafts, summarisation, transcription, artwork, metadata or other editorial support. AI output can fabricate sources, merge traditions, misread scripts, invent attributions or depict sacred imagery inaccurately. Do not treat a generated response, illustration or label as primary evidence or authentic historical documentation. Material AI assistance should be identified where relevant; generated or illustrative images must not be presented as verified portraits, authentic manuscripts or documentary photographs. HDC distinguishes verified source material from unverified references and makes corrections when substantiated. Private feedback and journals are subject to the Privacy Policy; they are not a general licence for unrelated AI processing. Where statutory synthetic-information obligations apply to a qualifying function, follow the operative rules rather than assuming an exemption.
 
 ## 4. Corrections and publication
 
@@ -26,3 +26,11 @@ Report a discrepancy with the exact HDC page, title, disputed passage/metadata, 
 ## 5. Translation and reading tools
 
 Translations, transliterations and pronunciation aids may differ by school and language and are not substitutes for the source text, teacher or qualified scholar. For ritual recitation verify the relevant script, metre, recension and tradition. Reading progress, practice logs and japa counts are conveniences, not a religious ranking or assessment. See the [General Disclaimer](disclaimer.md).
+
+## 6. Classification and culturally sensitive material
+
+An entry may be grouped by deity, language, form, occasion, textual tradition or another editorial convention. Multiple classifications may be legitimate. A classification does not decide a person's religious identity, imply superiority or authenticate a claimed lineage. HDC respects differing regional calendars, oral traditions, schools, sects and recensions, including divergent interpretations. Disputed attributions are considered in context; legitimate criticism and scholarly disagreement are not prohibited merely because they are unwelcome. HDC may decline misleading, unlawful or unsupported material.
+
+## 7. Corrections, clarification and withdrawal
+
+A substantiated material error may be corrected, qualified or withdrawn. Where a correction affects how a user understands an important passage or observance, HDC may identify the correction and relevant source. A rights dispute is referred to the Copyright Policy; a privacy concern to the Privacy Policy; an urgent or statutory grievance to the applicable procedure. A correction request does not require public disclosure of the complainant's identity or private evidence.
