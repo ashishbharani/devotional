@@ -100,7 +100,7 @@
           <input id="abp-feedback-email" name="email" type="email" autocomplete="email" maxlength="254"></div></div>
         <div class="abp-feedback-trap" hidden aria-hidden="true"><label for="abp-feedback-gotcha">Leave this field empty</label>
           <input id="abp-feedback-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-        <p class="abp-feedback-privacy">Please do not submit sensitive personal information. Contact details are optional and should be provided only if you would like a response. Feedback and page/link details are sent to the collection’s configured form provider. No browser fingerprint or tracking is collected.</p>
+        <p class="abp-feedback-privacy">Please do not submit sensitive personal information. Contact details are optional and should be provided only if you would like a response. Feedback and page/link details are sent to Formspree to deliver your report. The form does not intentionally collect a browser fingerprint. Read the <a href="${new URL('legal/privacy/', window.abpSiteRoot).href}" target="_blank" rel="noopener" data-no-feedback>Privacy Policy</a> and <a href="${new URL('legal/grievance/', window.abpSiteRoot).href}" target="_blank" rel="noopener" data-no-feedback>Grievance Policy</a> before sending.</p>
         <p data-feedback-status role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="abp-feedback-actions"><button type="button" data-feedback-close>Close</button>
           <button type="submit">Send Feedback</button></div>

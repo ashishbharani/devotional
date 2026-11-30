@@ -15,7 +15,7 @@ To revoke location permission, use your browser's site settings; select a named 
 
 ## 2. Synchronized favourites and account records
 
-Remove synchronized favourites while signed in to the relevant Google account. Sign out to end the current session. Sign-out, clearing browser data and revoking a Google connection do not by themselves delete HDC cloud records or a Firebase identity record. Request account closure or cloud-data erasure using the contact below. HDC will verify the request and act in accordance with applicable law. Your separate Google account is managed through Google's own controls.
+Open <a href="../../favourites/#account">My Favourites and Account</a> and remove synchronized favourites while signed in to the relevant Google account. Sign out to end the current session. Sign-out, clearing browser data and revoking a Google connection do not by themselves delete HDC cloud records or a Firebase identity record. Request account closure or cloud-data erasure using the contact below. HDC will verify the request and act in accordance with applicable law. Your separate Google account is managed through Google's own controls.
 
 ## 3. Request access, correction, erasure or withdrawal
 
@@ -23,6 +23,15 @@ Send an email to [HDC privacy contact](mailto:bharani.law.chambers@gmail.com?sub
 
 HDC may ask for proportionate verification, including a representative's authority where necessary. Applicable rights and deadlines depend on the law in force. HDC will explain lawful restrictions, remaining retention duties or relevant provider action. A request to remove browser-only data cannot be fulfilled remotely by HDC.
 
-## 4. Complaints and escalation
+## 4. Contact HDC about a specific request
+
+The following email links open your own email application. They do not submit information automatically or perform deletion. Send only necessary particulars and a safe reply address.
+
+- [Request access or correction](mailto:bharani.law.chambers@gmail.com?subject=HDC%20Access%20or%20Correction%20Request)
+- [Request erasure or account closure](mailto:bharani.law.chambers@gmail.com?subject=HDC%20Erasure%20or%20Account%20Closure%20Request)
+- [Withdraw consent or request nomination assistance](mailto:bharani.law.chambers@gmail.com?subject=HDC%20Consent%20or%20Nomination%20Request)
+- [Submit a privacy grievance](mailto:bharani.law.chambers@gmail.com?subject=HDC%20Privacy%20Grievance)
+
+## 5. Complaints and escalation
 
 Use the [Grievance Policy](grievance.md) for complaints or the [Security Policy](security.md) for suspected data exposure. Applicable statutory appeals and remedies, including the competent data protection authority where its jurisdiction is operative, remain available. No policy requires surrender of a mandatory right.

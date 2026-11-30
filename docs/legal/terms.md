@@ -13,7 +13,7 @@ HDC includes creator-controlled pages, catalogues, metadata, research and search
 
 ## 2. Notice, capacity and acceptance
 
-Read the applicable version before using the Service. Contractual assent requires reasonable notice and the legally necessary manifestation of agreement. Where affirmative acceptance is used, it applies to the specified action and version; an unchecked, clearly labelled control is preferred. A visit alone does not establish consent to unrelated processing. A minor may browse age-appropriate public information under suitable parental guidance but must not enter binding arrangements beyond legal capacity. Do not misuse an account or another person's identity.
+Read the applicable version before using the Service. Contractual assent requires reasonable notice and the legally necessary manifestation of agreement. Where affirmative acceptance is used, it applies to the specified action and version; the scope of the action and terms is identified. A visit alone does not establish consent to unrelated processing. A minor may browse age-appropriate public information under suitable parental guidance but must not enter binding arrangements beyond legal capacity. Do not misuse an account or another person's identity.
 
 ## 3. Permitted use and restrictions
 

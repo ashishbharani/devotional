@@ -177,6 +177,9 @@ try {
         assert.equal(await page.locator('main a[href$="disclaimer.pdf"]').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'legal page overflow: ' + legalRoute + ' ' + width);
       }
+      await page.goto(base + 'favourites/');
+      assert.equal(await page.locator('#account a[href$="legal/privacy/"]').count(), 1);
+      assert.equal(await page.locator('#account a[href$="legal/rights/"]').count(), 1);
       await page.locator('.abp-project-footer').getByRole('link', { name: 'Privacy Policy', exact: true }).click();
       await page.waitForURL(base + 'legal/privacy/');
       await page.locator('main h1').filter({ hasText: 'Privacy and personal data protection policy' }).waitFor();
