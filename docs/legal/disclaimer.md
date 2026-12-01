@@ -1,11 +1,11 @@
 ---
 title: General, devotional and Panchang disclaimer
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current operative policy of Hindu Devotional Collection.
 ---
 
 # General, devotional and Panchang disclaimer
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Supplements Parts III–V and XII–XIII of the [Master Terms v3.1](../disclaimer.md).
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md).
 
 ## 1. Purpose and religious context
 
@@ -25,4 +25,8 @@ HDC seeks good-faith identification and correction but no catalogue entry, trans
 
 ## 5. Service and non-excludable rights
 
-Content and features are made available as-is and as-available, subject to mandatory law. The master governs the lawful limits of liability, indirect loss and qualified contractual cap; no disclaimer overrides fraud, statutory duties, legally non-excludable liability, valid orders or criminal jurisdiction. A correction, annotation, removal or apology does not by itself establish legal liability. Nothing here prevents a person from exercising a non-waivable remedy.
+Content and features are made available as-is and as-available, subject to mandatory law. the Terms and Conditions governs the lawful limits of liability, indirect loss and qualified contractual cap; no disclaimer overrides fraud, statutory duties, legally non-excludable liability, valid orders or criminal jurisdiction. A correction, annotation, removal or apology does not by itself establish legal liability. Nothing here prevents a person from exercising a non-waivable remedy.
+
+## 6. Reader, practice and cultural context
+
+Reading, transliteration and chanting aids may omit accents, metre, phonetic detail, traditional restrictions or variant readings. Do not treat a translation, generated illustration or catalogue label as a substitute for a reliable edition or qualified teacher. Practice counters, local logs, routines and favourites, where available, are conveniences, not religious grades, spiritual achievements or certificates. HDC does not prescribe initiation, religious conversion or obligatory observance. Historical disagreement, traditional symbolism and religious narratives are presented for reference; they need not be taken as verified historical or scientific facts. Children and people with health conditions should seek appropriate adult or professional guidance before undertaking fasting, strenuous practices or remedies. If a ritual involves fire, food, travel or physical activity, independently assess safety and applicable rules.

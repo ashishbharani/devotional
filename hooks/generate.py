@@ -1037,7 +1037,8 @@ def page_favourites(d):
     return titlebar("My Favourites", "Saved devotional works on this device", "abp-titlebar--sand") + (
         '<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n'
         '<p class="abp-favourites-page__privacy" data-i18n="favouritesPrivacy">Guest favourites stay on this device. Sign in to synchronize favourites across your devices.</p>'
-        '<section class="abp-favourites-page__account" id="account"><h2 data-i18n="account">Account</h2><p id="abp-account-summary" data-i18n="signInGoogle">Sign in with Google</p></section>'
+        '<section class="abp-favourites-page__account" id="account"><h2 data-i18n="account">Account</h2><p id="abp-account-summary" data-i18n="signInGoogle">Sign in with Google</p>'
+        '<p>Optional Google sign-in uses Firebase Authentication and synchronizes saved works. Signing out does not delete cloud records. <a href="../legal/privacy/">Privacy Policy</a> · <a href="../legal/rights/">Manage personal data and account requests</a>.</p></section>'
         '<div class="abp-favourites-page__controls">'
         '<label><span data-i18n="searchFavourites">Search favourites</span><input type="search" id="abp-favourites-search" autocomplete="off"></label>'
         '<label><span data-i18n="category">Category</span><select id="abp-favourites-category"><option value="" data-i18n="allCategories">All categories</option></select></label>'
@@ -1273,7 +1274,7 @@ def on_page_markdown(markdown, page, config, **kw):
 
 def on_files(files, config, **kw):
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
-    withheld = {"sanctuary.md"}  # Retired by owner; never publish this route.
+    withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "journeys.md", "explore.md"})
     if not contributions_enabled:

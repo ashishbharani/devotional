@@ -1,11 +1,11 @@
 ---
 title: Terms of use and acceptable use
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current operative policy of Hindu Devotional Collection.
 ---
 
 # Terms of use and acceptable use
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Read with the [Master Terms v3.1](../disclaimer.md) and [Legal Centre](index.md). This page supplements, not supersedes, the master.
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md) and [Legal Centre](index.md). These published provisions form part of the website terms, subject to mandatory law.
 
 ## 1. Scope and parties
 
@@ -13,7 +13,7 @@ HDC includes creator-controlled pages, catalogues, metadata, research and search
 
 ## 2. Notice, capacity and acceptance
 
-Read the applicable version before using the Service. Contractual assent requires reasonable notice and the legally necessary manifestation of agreement. Where affirmative acceptance is used, it applies to the specified action and version; an unchecked, clearly labelled control is preferred. A visit alone does not establish consent to unrelated processing. A minor may browse age-appropriate public information under suitable parental guidance but must not enter binding arrangements beyond legal capacity. Do not misuse an account or another person's identity.
+Read the applicable version before using the Service. Contractual assent requires reasonable notice and the legally necessary manifestation of agreement. Where affirmative acceptance is used, it applies to the specified action and version; the scope of the action and terms is identified. A visit alone does not establish consent to unrelated processing. A minor may browse age-appropriate public information under suitable parental guidance but must not enter binding arrangements beyond legal capacity. Do not misuse an account or another person's identity.
 
 ## 3. Permitted use and restrictions
 
@@ -29,8 +29,18 @@ HDC may correct, suspend, disable or retire features and material for legitimate
 
 ## 6. Liability, indemnity and disputes
 
-Parts XII–XVI of the master govern availability, liability (including its qualified monetary cap), reliance, indemnity for the user's own unlawful conduct, Indian governing law, qualified Delhi jurisdiction, and severability. They apply only to the extent enforceable. No private term excludes liability that cannot lawfully be excluded, authorises infringement, bars criminal process, restricts a mandatory forum or defeats a statutory limitation period. No payment or feedback establishes an advocate-client relationship. Seek good-faith resolution where appropriate, without delaying urgent relief or mandatory procedures. See the [General Disclaimer](disclaimer.md).
+Parts XII–XVI of the Terms and Conditions govern availability, liability (including the qualified limitation for any paid service), reliance, indemnity for the user's own unlawful conduct, Indian governing law, qualified Delhi jurisdiction, and severability. They apply only to the extent enforceable. No private term excludes liability that cannot lawfully be excluded, authorises infringement, bars criminal process, restricts a mandatory forum or defeats a statutory limitation period. No payment or feedback establishes an advocate-client relationship. Seek good-faith resolution where appropriate, without delaying urgent relief or mandatory procedures. See the [General Disclaimer](disclaimer.md).
 
 ## 7. Changes and licences
 
-Material amendments should be conspicuous and prospective; obtain fresh assent where required. The master and specific policies must be read together. Software rights under the applicable GNU AGPL and third-party licences are not restricted by these website terms; see [Copyright and Licensing](copyright.md).
+Material amendments are communicated by conspicuous notice and operate prospectively; renewed assent is obtained where required. The Terms and Conditions and specific policies must be read together. Software rights under the applicable GNU AGPL and third-party licences are not restricted by these website terms; see [Copyright and Licensing](copyright.md).
+
+## 8. Additional user obligations
+
+Do not use HDC to falsely solicit contributions or impersonate an author, religious institution, publisher or HDC representative. Do not transmit illegal content, non-consensual intimate material, child sexual abuse material, threats, incitement to violence, malicious software, deceptive synthetic media or personal information that you have no authority to disclose. Do not falsely alter attribution, misstate a work's licence, circumvent lawful access controls or use automated access in a way that materially disrupts the service. These restrictions do not prohibit lawful criticism, legitimate research, accessibility aids, statutory exceptions or activities authorised by applicable software licences.
+
+A notice about alleged misconduct is not itself a determination of wrongdoing. HDC may take proportionate lawful measures and offer review where appropriate. Users remain responsible for their own conduct and independent transactions with external parties.
+
+## 9. Contract interpretation and non-waivable rights
+
+The published Terms and Conditions govern contractual liability. Any monetary limitation applies only where lawful; it does not displace fraud, wilful misconduct, statutory compensation or mandatory remedies. No person becomes an agent, partner, trustee, fiduciary or professional client by using HDC or submitting feedback. An affected user may seek lawful relief without first completing a voluntary complaint process. Any competent court or authority retains its mandatory powers. An unenforceable term is severed or narrowed only as permitted by law; remaining valid provisions continue. Changes apply prospectively unless otherwise lawfully agreed. Use the [Grievance Policy](grievance.md) for contact.

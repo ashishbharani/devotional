@@ -56,6 +56,8 @@ try {
         }
         await request.continue();
       });
+      const archivedLegal = await page.goto(base + 'assets/pdfs/disclaimer.pdf');
+      assert.equal(archivedLegal.status(), 404, 'retired legal PDF is not published');
       const withheld = await page.goto(base + 'contribution/');
       assert.equal(withheld.status(), 404, 'direct contribution URL is not published');
       for (const route of ['foreword', 'about', 'disclaimer']) {
@@ -68,9 +70,10 @@ try {
         if (route === 'disclaimer') {
           assert.equal(await page.locator('h3[id^="clause-"]').count(), 125);
           assert.equal(await page.locator('h2[id^="part-"]').count(), 18);
-          assert.equal(await page.locator('#appendix-a .abp-info-card').count(), 13);
-          assert.equal(await page.locator('#appendix-b .abp-info-card').count(), 8);
-          assert.ok(await page.locator('#clause-125').count());
+          for (const anchor of ['appendix-a', 'appendix-b', 'appendix-c', 'appendix-d', 'clause-125']) assert.equal(await page.locator('#' + anchor).count(), 1);
+          const operative = await page.locator('.abp-project-info').innerText();
+          assert.match(operative, /Effective 1 December 2026/i);
+          assert.doesNotMatch(operative, /SHA-256|canonical text|deployment checklist|Version 3\.1|legal architecture|draft-rule caution/i);
           await page.locator('.abp-info-contents summary').click();
           // A hash and its target can be visible in the OLD document while
           // Material is still fetching/replacing the instant-navigation DOM.
@@ -163,15 +166,20 @@ try {
       await page.locator('.abp-project-footer').getByRole('link', { name: 'Legal & Compliance Centre', exact: true }).click();
       await page.waitForURL(base + 'legal/');
       await page.locator('main h1').filter({ hasText: 'Legal, Privacy & Compliance Centre' }).waitFor();
-      const legalRoutes = ['', 'terms/', 'disclaimer/', 'privacy/', 'browser/', 'copyright/', 'editorial/', 'grievance/', 'security/', 'contributions/'];
+      const legalRoutes = ['', 'terms/', 'disclaimer/', 'privacy/', 'browser/', 'copyright/', 'editorial/', 'grievance/', 'security/', 'contributions/', 'rights/'];
       for (const legalRoute of legalRoutes) {
         const response = await page.goto(base + 'legal/' + legalRoute);
         assert.equal(response.status(), 200, 'native legal route ' + legalRoute);
         await page.locator('body').evaluate((el, value) => el.setAttribute('data-md-color-scheme', value), scheme);
         assert.equal(await page.locator('main h1').count(), 1, 'one heading: ' + legalRoute);
         assert.equal(await page.locator('main iframe, main object, main embed').count(), 0, 'native policy: ' + legalRoute);
+        assert.doesNotMatch(await page.locator('main').innerText(), /SHA-256|cryptographic hash|deployment checklist|Version 3\.1|upon approved publication/i);
+        assert.equal(await page.locator('main a[href$="disclaimer.pdf"]').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'legal page overflow: ' + legalRoute + ' ' + width);
       }
+      await page.goto(base + 'favourites/');
+      assert.equal(await page.locator('#account a[href$="legal/privacy/"]').count(), 1);
+      assert.equal(await page.locator('#account a[href$="legal/rights/"]').count(), 1);
       await page.locator('.abp-project-footer').getByRole('link', { name: 'Privacy Policy', exact: true }).click();
       await page.waitForURL(base + 'legal/privacy/');
       await page.locator('main h1').filter({ hasText: 'Privacy and personal data protection policy' }).waitFor();

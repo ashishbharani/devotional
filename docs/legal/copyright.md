@@ -1,11 +1,11 @@
 ---
 title: Copyright, licensing and rights-holder policy
-description: HDC supplementary legal policy suite, version 1.0.
+description: Current operative policy of Hindu Devotional Collection.
 ---
 
 # Copyright, licensing and rights-holder policy
 
-**Policy 1.0 — prepared 1 December 2026; effective upon approved publication.** Supplements Parts VI–VIII and XVII, clauses 117 and 124, and Appendices A/C of the [Master Terms v3.1](../disclaimer.md).
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md).
 
 ## 1. Rights classification
 
@@ -13,7 +13,7 @@ Rights are assessed work-by-work and layer-by-layer. Ancient texts, facts, names
 
 ## 2. Software and content distinction
 
-The repository's software licensing document identifies the integrated website software as GNU AGPL v3 or later, subject to third-party notices, including the Swiss Ephemeris integration. The collection, publication text, artwork, covers and signatures are separate content; software licensing does not automatically license those assets. The [source repository](https://github.com/ashishbharani/devotional) and [GNU AGPL text](https://www.gnu.org/licenses/agpl-3.0.html) are available for software rights and obligations. Third-party terms, attribution and corresponding-source obligations remain applicable. Nothing in HDC's contractual restrictions narrows rights granted by a governing free-software licence, lawful statutory exception or public domain.
+HDC licenses the integrated website software under GNU AGPL v3 or later, subject to third-party notices, including the Swiss Ephemeris integration. The collection, publication text, artwork, covers and signatures are separate content; software licensing does not automatically license those assets. The [source repository](https://github.com/ashishbharani/devotional) and [GNU AGPL text](https://www.gnu.org/licenses/agpl-3.0.html) are available for software rights and obligations. Third-party terms, attribution and corresponding-source obligations remain applicable. Nothing in HDC's contractual restrictions narrows rights granted by a governing free-software licence, lawful statutory exception or public domain.
 
 ## 3. Permitted access and sourcing
 
@@ -25,10 +25,20 @@ Send a written notice to [bharani.law.chambers@gmail.com](mailto:bharani.law.cha
 
 ## 5. Triage, interim action and applicable timelines
 
-HDC may preserve the item and relevant records, request clarification, annotate, restrict access, remove or contact an affected source where lawful. Such measures are without admission. A complete ordinary non-urgent correction may be investigated within up to 90 calendar days under clause 50; this is not a statutory safe harbour, bar to relief or grace period for unlawful publication. Shorter mandatory deadlines govern.
+HDC may preserve the item and relevant records, request clarification, annotate, restrict access, remove or contact an affected source where lawful. Such measures are without admission. HDC considers ordinary non-urgent corrections as promptly as reasonably practicable. A complete and verifiable report may require up to 90 calendar days for resolution; this is not a statutory safe harbour, bar to relief or grace period for unlawful publication. Shorter mandatory deadlines govern.
 
 Where the actual facts satisfy Copyright Act section 52(1)(c) (transient or incidental storage for electronic links, access or integration) and a compliant Rule 75 complaint establishes the relevant basis, the person responsible must take applicable measures within 36 hours and refrain from facilitating access for the statutory 21-day period or until the competent-court order, as prescribed. If no restraining order is received by expiry, restoration may be permissible subject to the law, other orders and facts; no automatic restoration of infringing material is promised. Directly hosted infringing copies require their own analysis and prompt lawful action, not mechanical application of this exception. See [Copyright Act Chapter XI](https://copyright.gov.in/Copyright_Act_1957/chapter_xi.html) and [Copyright Rules Rule 75](https://www.copyright.gov.in/Copyright_Rules_2013/chapter_xiv.html).
 
 ## 6. Clarification, counter-position and restoration
 
 A claimant or affected person may submit a reasoned clarification, licence, public-domain evidence, proof of misidentification or other lawful basis. This is an administrative review route, not a representation that a US-style DMCA counter-notice regime applies in India. HDC assesses the scope of any binding order, rights evidence and risk before restoration or correction. Share only necessary details and protect personal information. No bad-faith complaint should defeat legitimate notices; knowingly false statements may have legal consequences under applicable law. See [Grievance Redressal](grievance.md) for deadlines, appeals and contact.
+
+## 7. Statutory notice particulars and permission requests
+
+For a complaint falling within Rule 75, provide the description of the work and evidence of ownership or exclusive licence, identification and location of the infringing copy, the statement and reasons that the copy is infringing and not covered by section 52 or another permitted act, the person responsible for uploading it if known, and the undertaking prescribed by the rule concerning obtaining and producing a competent-court order within the statutory period. A representative must establish authority. These particulars do not prevent a claimant from seeking urgent relief by another lawful route.
+
+For permission to reuse protected HDC original expression, identify the material, proposed medium, extent, audience, commercial/non-commercial purpose and attribution. Permission from HDC does not clear independent third-party rights. Public-domain material, lawful exceptions, applicable open-source licences and statutory rights do not require additional HDC permission. Restrictions are interpreted consistently with those rights.
+
+## 8. Attribution, moral rights and notices
+
+Where a title, translation, recording, image or text has an identifiable rights holder, use the relevant source and attribution. Do not remove legally required notices or falsely attribute a work. Authors' and performers' rights remain subject to applicable law. Claims of unauthorised adaptation, inaccurate attribution, misrepresentation or trade mark confusion may be reported even where the issue is not a section 52(1)(c) complaint. An interim restriction is not a final adjudication of ownership.

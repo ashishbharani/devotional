@@ -12,15 +12,13 @@ ROOT = Path(__file__).resolve().parent.parent
 PDFS = {
     "about-me": "298735e925aa98b5b32e160137fb3d36a3218ccb23c1e21a3646693840062fe1",
     "contribution": "a7b105491f052db9a19ec8646b8dd6e39a8fd9b03c49930c78e914c75fdb932d",
-    "disclaimer": "3f798f66fc9954f875aa438e788497373b1a2021bba6b72e2d0f7723cd416fed",
     "foreword": "36517e5dfde0528206016671924328af45fd3d48de567a9f66a2ab14b60c6dad",
 }
 # Normalised full native article text, verified against the source documents.
-# The published disclaimer removes mobile numbers; source PDF remains unchanged.
+# Current legal policies are independently checked below; unrelated publication hashes remain pinned.
 NATIVE_TEXT_SHA = {
     "about": "dd5e784028a0a41473e898f5e2e24d2616bbd9a2488eebfcfd1ddddcdd3f3265",
     "foreword": "25ff19cefd11b9e1c672631e0654ea5bd60eaf31a833e9dd15041aeca827c480",
-    "disclaimer": "683441ef6e5989101e08c088f7878b185ca2371ee40ad572e0ca0f0f3d033cd0",
 }
 
 
@@ -95,14 +93,6 @@ def main():
             resolved = urlsplit(urljoin("https://example.test/devotional/" + route + "/", image["src"])).path
             assert resolved.startswith("/devotional/assets/images/"), resolved
             assert (ROOT / "site" / resolved.removeprefix("/devotional/")).exists(), resolved
-        if route == "disclaimer":
-            assert all(f"clause-{i}" in page.ids for i in range(1, 126)), "missing legal clause"
-            assert len([i for i in page.ids if i.startswith("part-")]) == 18, "missing legal part"
-            assert all(f"appendix-{letter}" in page.ids for letter in "abcd"), "missing appendix"
-            assert "Document Version 3.1 - 28 October 2026" in native
-            assert "bharani.law.chambers@gmail.com" in native
-            for anchor in ("#clause-70", "#clause-72", "#part-xviii"):
-                assert any(a.get("href") == anchor for a in page.links), anchor
     contribution = (ROOT / "docs/contribution.md").read_text(encoding="utf-8")
     for detail in ("38480100004053", "BARB0IPEDEL", "bharani.ashish@okhdfcbank", "5th character is zero (0)"):
         assert detail in contribution, f"payment detail missing: {detail}"
@@ -120,9 +110,36 @@ def main():
         content = (ROOT / "site" / relative).read_text(encoding="utf-8")
         assert 'contribution/' not in content and 'contribution.md' not in content, f"withheld route indexed: {relative}"
         assert '38480100004053' not in content and 'bharani.ashish@okhdfcbank' not in content, f"withheld payment data indexed: {relative}"
-    legal = Page((ROOT / "site/disclaimer/index.html").read_text(encoding="utf-8"))
-    assert 'ashishbharani.github.io' not in ' '.join(legal.native_text)
-    print("Native page audit passed: 125 clauses, 18 parts, four appendices; contribution page, assets, links and search listing withheld")
+    legal_html = (ROOT / "site/disclaimer/index.html").read_text(encoding="utf-8")
+    legal = Page(legal_html)
+    source = Page((ROOT / "docs/disclaimer.md").read_text(encoding="utf-8"))
+    normalise = lambda page: " ".join(" ".join(page.native_text).split()).replace("HDC — Hindu Devotional Collection", "Hindu Devotional Collections")
+    assert legal.headings.count("h1") == 1
+    assert legal.description
+    assert normalise(legal) == normalise(source), "operative legal source/rendered mismatch"
+    assert sorted(int(i.removeprefix("clause-")) for i in legal.ids if re.fullmatch(r"clause-\d+", i)) == list(range(1,126))
+    assert len([i for i in legal.ids if i.startswith("part-")]) == 18
+    assert all(f"appendix-{letter}" in legal.ids for letter in "abcd"), "legacy anchors"
+    assert "Effective 1 December 2026" in normalise(legal)
+    assert "bharani.law.chambers@gmail.com" in normalise(legal)
+    for anchor in ("#clause-70", "#clause-72", "#part-xviii"):
+        assert any(a.get("href") == anchor for a in legal.links), anchor
+    assert not (ROOT / "site/assets/pdfs/disclaimer.pdf").exists()
+    assert not (ROOT / "docs/assets/pdfs/disclaimer.pdf").exists()
+    prohibited = re.compile(r"SHA-256|cryptographic hash|deployment checklist|Version 3\.1|upon approved publication|IMPORTANT LEGAL ARCHITECTURE", re.I)
+    for route in ("", "terms", "disclaimer", "privacy", "browser", "copyright", "editorial", "grievance", "security", "contributions", "rights"):
+        file = ROOT / "site/legal" / route / "index.html"
+        html = file.read_text(encoding="utf-8")
+        assert not prohibited.search(html), f"internal legal content published: {file}"
+        assert "disclaimer.pdf" not in html, f"retired legal PDF linked: {file}"
+    assert not prohibited.search(legal_html), "internal content on operative terms"
+    assert "disclaimer.pdf" not in legal_html
+    assert 'ashishbharani.github.io' not in normalise(legal)
+    for relative in ("sitemap.xml", "search/search_index.json", "assets/universal-search.json"):
+        content = (ROOT / "site" / relative).read_text(encoding="utf-8")
+        assert "disclaimer.pdf" not in content, f"retired PDF indexed: {relative}"
+        assert not re.search(r"canonical text SHA-256|IMPORTANT LEGAL ARCHITECTURE|non-contractual website deployment checklist", content, re.I), f"internal legal text indexed: {relative}"
+    print("Native page audit passed: current 125 clauses, 18 parts, legal policies and legacy anchors; retired legal PDF and contribution route withheld")
 
 
 if __name__ == "__main__":
