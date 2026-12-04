@@ -20,6 +20,13 @@ try {
     assert.equal(await page.locator('[data-panchang-view="summary"]').count(),1,'never duplicate settings/calculation instances');
     assert.equal(await page.locator('[data-daily-count]').textContent(),'27');
     assert.equal(await page.locator('.hdc-daily-paths a').count(),7);
+    assert.ok(await page.locator('.hdc-daily').evaluate(section=>{
+      const resume=section.querySelector('[data-daily-resume]');
+      const paths=section.querySelector('.hdc-daily-paths');
+      const panchang=section.querySelector('[data-panchang-view="summary"]');
+      return Boolean(resume.compareDocumentPosition(paths)&Node.DOCUMENT_POSITION_FOLLOWING)
+        && Boolean(paths.compareDocumentPosition(panchang)&Node.DOCUMENT_POSITION_FOLLOWING);
+    }),'resume and everyday actions precede detailed Panchang in reading and keyboard order');
     const reader=page.getByRole('link',{name:'Sacred Reader Read sacred texts with private reading controls',exact:true});
     assert.equal(await reader.count(),1);
     const centered=await reader.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return Math.abs((a.left+a.right)-(b.left+b.right))<3;});
