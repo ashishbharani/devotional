@@ -1,6 +1,6 @@
 # HDC v15 migration review
 
-**Status: PDF extraction complete and limited local catalogue preview prepared. The full edition remains in review.**
+**Status: the all-category candidate is applied to the isolated migration branch. Publication remains in review.**
 
 The baseline is production commit `610b21989de7a4ea0a6bf6c7d38829f871b89af9` ([successful Pages deployment](https://github.com/ashishbharani/devotional/actions/runs/46551349418)). The PDF is the owner's local HDC v15 nine-column master, 94,384,490 bytes and 10,242 pages. SHA-256: `f4f150a168d6062383f3ff23ede1cf9457f525f2295a96670ae00c1bcdbf5713`. The importer reads catalogue pages 180–10,242 and stages the library from pages 19–28 separately. It reads the original PDF locally and does not write any site files.
 
@@ -38,6 +38,30 @@ The reconciliation uses the site's actual build hook for historical CWIDs, corre
 The first three rows total 100,325. The matched and unmatched historical counts total 43,085. All 17,210 matches have changed source page numbers and metadata. Of these, 2,336 also have different raw title text that normalizes to the same match key. The remaining historical IDs are still in the original catalogue. None of the proposed source changes or additions has been applied.
 
 The owner confirmed that the PDF is the surviving source. Continue from the table rows, listening annotations, section labels and existing site evidence. Keep the printed index discrepancies in the record and separate ambiguous same-title or same-link occurrences for review. Do not treat unmatched historical rows as deletions. No production-writing operation is implemented in these staging tools.
+
+## Applied branch catalogue
+
+The migration branch now contains a generated `data/collection.json` with **79,010 works in all 43 categories**. The candidate adds 35,925 source rows after checking titles, listening links and group identity, and updates metadata or provenance for 13,336 historical works with corroborating title, language, form, subsection and listening-link evidence. Published titles, listening URLs, language, form and Tier for existing entries carry forward. The separate library comparison stays staged, with the existing library and hosted Readers retained.
+
+The branch preserves all 43,085 historical work IDs and their locations, 42 historical category routes, and 7,883 historical section targets. Appended edition entries use new page parts after the historical parts so changes to row counts do not renumber earlier work landings. New works have an unspecified Tier. The resulting catalogue has 2,765 groups, 10,344 section targets and 3,282 generated catalogue pages.
+
+The expanded vocabulary introduced the complete token “Chal,” which previously caused autocomplete to stop before looking for “Chalisa.” Suggestions now expand the final token as a prefix even when an exact token exists. Exact search lookup retains its existing rule. A protected-files audit found 461 of 464 baseline files unchanged. The three reviewed differences were the catalogue, the page generator and autocomplete.
+
+The generated-site audit checked 3,239 work pages and their anchors. The compact and universal search indexes are 9,877,929 and 12,903,899 bytes, compared with 5,184,331 and 7,810,272 at baseline. The rebuilt Node search tests verified all work titles, hierarchy postings and graph references. The local run measured 27.5 ms p50 and 53.6 ms p95 across 30 warmed queries. Cold engine setup was approximately 4.05 seconds on this machine during concurrent checks. Search indexes still load on demand.
+
+Of the 100,325 staged source rows, **51,064 are held**: 46,833 for uncertain identity, 3,874 because their matching evidence was insufficient to update an existing entry, and 357 for an additional title, link or group overlap. These are source row occurrences, which may describe works already present. They have not been added as new works. Indexed master counts still disagree with the independently counted table rows in 12 categories, so the candidate is held for review rather than merged or deployed.
+
+```powershell
+# Run this from the verified pre-migration catalogue on data/hdc-v15-migration.
+uv run python scripts/apply_hdc_v15.py --staging ../hdc-v15-work/staged --annotation-audit ../hdc-v15-work/annotations.json --output ../hdc-v15-work/branch-edition --apply
+$env:HDC_PRACTICE_PREVIEW='1'
+uv run mkdocs build --strict
+uv run python scripts/check_site.py
+uv run python scripts/check_hdc_v15_preview.py --edition ../hdc-v15-work/branch-edition --audit ../hdc-v15-work/audit --baseline-site ../hdc-v15-work/baseline-site
+node scripts/test_universal_search.mjs
+```
+
+Omit `--apply` to write only the candidate and reports outside the checkout. The branch manifest `data/hdc-v15-edition.json` pins the edition hash, per-category counts and reconciliation totals. The candidate catalogue's SHA-256 is `a5f95a671a67ed5ea296709e0530fc4ac931448518e6217837b66591b94fdefc`.
 
 ## Limited preview from the PDF alone
 

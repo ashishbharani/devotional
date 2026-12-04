@@ -368,19 +368,23 @@ def split_parts(cat: dict, g: dict) -> None:
     <group>/part-N/.
     """
     parts, cur, count, n = [], None, 0, 0
-    for f in g["forms"]:
-        works, i, first = f["works"], 0, True
-        while i < len(works):
-            remaining = len(works) - i
-            if cur is None or count >= PART_SIZE:
-                cur, count = {"forms": [], "start": n}, 0
-                parts.append(cur)
-            take = remaining if count + remaining <= PART_SIZE * 1.25 else PART_SIZE - count
-            cur["forms"].append({"name": f["name"], "anchor": f["anchor"], "works": works[i : i + take],
-                                 "start": n, "continued": not first})
-            if first:
-                f["part"] = len(parts)
-            n, i, count, first = n + take, i + take, count + take, False
+    # Paginate historical rows exactly as before. Appending the new edition
+    # afterwards preserves each old part URL, form anchor and work landing.
+    for additions in (False, True):
+        cur, count = None, 0
+        for f in g["forms"]:
+            works = [w for w in f["works"] if bool(w.get("v15_addition")) == additions]
+            i = 0
+            while i < len(works):
+                remaining = len(works) - i
+                if cur is None or count >= PART_SIZE:
+                    cur, count = {"forms": [], "start": n}, 0
+                    parts.append(cur)
+                take = remaining if count + remaining <= PART_SIZE * 1.25 else PART_SIZE - count
+                cur["forms"].append({"name": f["name"], "anchor": f["anchor"], "works": works[i : i + take],
+                                     "start": n, "continued": i > 0 or "part" in f})
+                f.setdefault("part", len(parts))
+                n, i, count = n + take, i + take, count + take
     for k, part in enumerate(parts, 1):
         part["num"] = k
         part["src"] = f'{cat["dir"]}/{g["slug"]}.md' if k == 1 else f'{cat["dir"]}/{g["slug"]}/part-{k}.md'

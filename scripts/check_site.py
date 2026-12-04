@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import html
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -105,15 +107,22 @@ def main() -> int:
         require(f'id="{element_id}"' in japa, f"Japa control #{element_id} is missing", errors)
 
     index_path = site / "assets" / "works-index.json"
+    edition = json.loads((root / "data" / "hdc-v15-edition.json").read_text(encoding="utf-8"))
+    expected_works = edition["work_count"]
+    require(hashlib.sha256((root / "data" / "collection.json").read_bytes()).hexdigest() == edition["candidate_sha256"],
+            "catalogue bytes do not match the verified edition manifest", errors)
     require(index_path.is_file(), "canonical works index is missing", errors)
     if index_path.is_file():
         works = json.loads(index_path.read_text(encoding="utf-8"))
-        require(len(works.get("works", [])) == 43_085, "works index count is not 43,085", errors)
+        require(len(works.get("works", [])) == expected_works, f"works index count is not {expected_works:,}", errors)
         require(bool(works.get("places")), "works index has no canonical locations", errors)
         ids = [work[6] for work in works.get("works", []) if len(work) > 6]
-        require(len(ids) == 43_085, "not every indexed work has a canonical ID", errors)
+        require(len(ids) == expected_works, "not every indexed work has a canonical ID", errors)
         require(len(set(ids)) == len(ids), "canonical work IDs are not unique", errors)
         require(all(work_id.startswith("HDL2-CWID-") for work_id in ids), "canonical work ID format is invalid", errors)
+        actual_counts = Counter(str(works["places"][work[5]][1]) for work in works["works"])
+        require(dict(actual_counts) == edition["verified_category_counts"],
+                "indexed works per category differ from the edition manifest", errors)
         for place, *_ in works.get("places", [])[:: max(1, len(works.get("places", [])) // 6)]:
             path = place.split("#", 1)[0].strip("/")
             require((site / path / "index.html").is_file(), f"canonical work location is missing: {path}", errors)
@@ -251,7 +260,7 @@ def main() -> int:
         print("Site smoke-check failures:")
         print("\n".join(f"- {error}" for error in errors))
         return 1
-    print(f"Site smoke checks passed: {len(ROUTES)} routes, 43,085 canonical work IDs, Panchang, favourites and scoped PWA shell")
+    print(f"Site smoke checks passed: {len(ROUTES)} routes, {expected_works:,} canonical work IDs, Panchang, favourites and scoped PWA shell")
     return 0
 
 

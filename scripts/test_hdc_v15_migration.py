@@ -5,7 +5,7 @@ import unittest
 from types import SimpleNamespace
 
 from extract_hdc_v15 import GRIDS, HEADERS, Line, cell_text, extract_catalogue
-from reconcile_hdc_v15 import reconcile
+from reconcile_hdc_v15 import generate, reconcile
 
 
 def line(text, x, y, bold=False, color=0x2D2925):
@@ -80,6 +80,29 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(missing[0]["cwid"], old["cwid"])
         self.assertEqual(len(conflicts), 2)
         self.assertTrue(all(row["exact_source_duplicate"] for row in conflicts))
+
+
+class RouteTests(unittest.TestCase):
+    def test_edition_additions_keep_historical_parts_and_form_routes(self):
+        def make_form(name, count, extras=0):
+            works = [{"cwid": f"{name}-{i}"} for i in range(count)]
+            works.extend({"cwid": f"{name}-new-{i}", "v15_addition": True} for i in range(extras))
+            return {"name": name, "anchor": name, "works": works}
+
+        cat = {"dir": "categories/01-catalogue"}
+        old = {"slug": "section", "forms": [make_form("aarti", 260), make_form("stotram", 70)]}
+        updated = {"slug": "section", "forms": [
+            make_form("aarti", 260, 17), make_form("stotram", 70), make_form("new-form", 0, 12),
+        ]}
+        generate.split_parts(cat, old)
+        generate.split_parts(cat, updated)
+        self.assertEqual(updated["parts"][:len(old["parts"])], old["parts"])
+        self.assertEqual([form["url"] for form in old["forms"]], [form["url"] for form in updated["forms"][:2]])
+        appended = updated["parts"][-1]
+        self.assertEqual(appended["num"], 3)
+        self.assertEqual(appended["count"], 29)
+        self.assertTrue(appended["forms"][0]["continued"])
+        self.assertEqual(updated["forms"][2]["url"], appended["url"])
 
 
 if __name__ == "__main__":

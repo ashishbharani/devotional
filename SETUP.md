@@ -72,7 +72,7 @@ Only needed if you want to see changes before sending them. Codex can also show 
    ```
 3. Double-click **`preview.bat`** in the cloned folder.
 
-The first preview takes a minute or two (it builds all 43,085 works); after that it's quick.
+The first preview builds the entire catalogue and can take several minutes.
 
 ---
 

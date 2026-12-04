@@ -2,30 +2,36 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { createHash } from 'node:crypto';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { SearchEngine, normalize, tokens, editDistance } from '../docs/javascripts/search-core.mjs';
 import { romanizeIndic, phoneticKey } from '../docs/javascripts/search-normalize.mjs';
 
-const json = async name => JSON.parse(await readFile(new URL('../site/assets/' + name, import.meta.url), 'utf8'));
+const site = process.env.HDC_TEST_SITE
+  ? pathToFileURL(resolve(process.env.HDC_TEST_SITE) + sep)
+  : new URL('../site/', import.meta.url);
+const json = async name => JSON.parse(await readFile(new URL('assets/' + name, site), 'utf8'));
 const compact = await json('works-index.json'), index = await json('universal-search.json');
 const graph = await json('identity-graph.json');
+const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
 for (const file of ['javascripts/abp.js', 'javascripts/universal-search.js', 'javascripts/search-core.mjs', 'javascripts/search-normalize.mjs', 'javascripts/search-worker.mjs', 'stylesheets/search.css']) {
-  assert.deepEqual(await readFile(new URL('../docs/' + file, import.meta.url)), await readFile(new URL('../site/' + file, import.meta.url)), 'built search asset matches source: ' + file);
+  assert.deepEqual(await readFile(new URL('../docs/' + file, import.meta.url)), await readFile(new URL(file, site)), 'built search asset matches source: ' + file);
 }
-assert.equal(createHash('sha256').update(await readFile(new URL('../site/assets/works-index.json', import.meta.url))).digest('hex'), index.compactDigest, 'work rows and postings are a matching version');
+assert.equal(createHash('sha256').update(await readFile(new URL('assets/works-index.json', site))).digest('hex'), index.compactDigest, 'work rows and postings are a matching version');
 const start = performance.now(), engine = new SearchEngine(compact, index);
 if(process.env.HDC_PRACTICE_PREVIEW==='1'){
 // Validate the queries emitted by the actual featured identity cards. Compound
 // catalogue labels are preserved for display, but are not necessarily aliases.
-const exploration=await readFile(new URL('../site/explore/index.html',import.meta.url),'utf8');
+const exploration=await readFile(new URL('explore/index.html',site),'utf8');
 const cardQueries=[...exploration.matchAll(/href="\.\.\/find\/\?w=([^"<>]+)">Documented aliases and related identities/g)].map(match=>decodeURIComponent(match[1].replaceAll('+',' ')));
 assert.deepEqual(cardQueries,['Ganesha','Shiva','Vishnu','Hanuman']);
 for(const query of cardQueries)assert.ok(engine.search(query,{}).identities.some(e=>e.name===query),'featured card reaches its real canonical identity: '+query);
 
 }
 console.log('Engine startup ms:', +(performance.now() - start).toFixed(2));
-assert.equal(compact.works.length, 43085);
-assert.equal(index.coverage.categories, 42);
-assert.equal(index.coverage.sections, 2112);
+assert.equal(compact.works.length, edition.work_count);
+assert.equal(index.coverage.categories, edition.category_count);
+assert.equal(index.coverage.sections, edition.groups);
 assert.equal(new Set(compact.works.map(w => w[6])).size, compact.works.length);
 for (let i = 0; i < compact.works.length; i++) {
   const work = compact.works[i];

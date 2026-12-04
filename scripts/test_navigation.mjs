@@ -4,7 +4,9 @@ import { readFile, stat, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const site = path.resolve('site');
+const site = path.resolve(process.env.HDC_TEST_SITE || 'site');
+const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
+const allCategories = `Browse All ${edition.category_count} Categories`;
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -60,9 +62,9 @@ try {
     }
     await sections.nth(1).focus();
     await page.keyboard.press('Enter');
-    await nav.getByRole('link', { name: 'Browse All 42 Categories', exact: true }).click();
+    await nav.getByRole('link', { name: allCategories, exact: true }).click();
     await page.waitForURL(base + 'master-index/');
-    assert.ok(await page.locator('main a[href*="categories/"]').count() >= 42);
+    assert.ok(await page.locator('main a[href*="categories/"]').count() >= edition.category_count);
     assert.equal(await nav.getByRole('link', {name:'HOME',exact:true,includeHidden:true}).getAttribute('aria-current'), null);
     assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).overflow === 'hidden'), false);
     await page.goBack();
@@ -78,7 +80,7 @@ try {
   }
   const page = await browser.newPage({ viewport: {width:1440,height:900} });
   await page.goto(base);
-  for (const [section, label, route] of [[1,'Browse All 42 Categories','master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {
+  for (const [section, label, route] of [[1,allCategories,'master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {
     await page.locator('.abp-navigation__section').nth(section).click();
     await page.locator('#abp-navigation').getByRole('link', {name:label,exact:true}).click();
     await page.waitForURL(base + route);
@@ -96,7 +98,7 @@ try {
   }
   await page.goto(base + 'master-index/');
   const categories = await page.locator('main a[href*="categories/"]').evaluateAll(els => [...new Set(els.map(el => el.href))]);
-  assert.equal(categories.length, 42);
+  assert.equal(categories.length, edition.category_count);
   for (const link of categories) assert.equal((await page.request.get(link)).status(), 200);
   for (const link of [categories[0],categories[20],categories[41]]) {
     await page.goto(link);
@@ -110,7 +112,7 @@ try {
   await page.goto(base);
   await page.locator('.md-search__input').fill('Hanuman');
   await page.waitForFunction(() => document.querySelectorAll('.md-search-result__item').length > 0);
-  console.log('PASS all navigation routes, nested refresh, active states, 42 category links, work and global search');
+  console.log(`PASS all navigation routes, nested refresh, active states, ${edition.category_count} category links, work and global search`);
   const places = JSON.parse(await readFile(path.join(site, 'assets/works-index.json'), 'utf8')).places;
   const first = places[0][0], last = places.at(-1)[0];
   const middle = places.find((entry, i) => i && entry[0].split('#')[0] === places[i - 1][0].split('#')[0]);
