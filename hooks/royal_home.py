@@ -19,7 +19,10 @@ def daily_darshan(panchang, practice_preview=False):
         '<h2 id="hdc-daily-title">Daily Darshan</h2>'
         '<p class="udhc-section-intro">Begin with your local Panchang, choose a prayer or reading, '
         'or return to your private practice. Your path is yours to choose.</p>'
-        + panchang
+        + ('<p class="hdc-daily-resume" data-daily-reader hidden><a href="reader/bhagavad-gita/chapter-2/#gita-2-47">Continue reading: Bhagavad Gita 2.47</a></p>' if practice_preview else '')
+        + '<p class="hdc-daily-resume" data-daily-resume hidden>'
+        '<a href="japa-counter/">Continue Japa: <span data-daily-count></span> repetitions</a>'
+        '</p>'
         + '<nav class="hdc-daily-paths" aria-label="Daily devotional paths">'
         '<a href="japa-counter/">Begin Daily Prayer <span>Open the private Japa counter</span></a>'
         '<a href="categories/01-deities-sub-deities-and-divine-forms/">Explore Deities <span>Browse existing divine forms and traditions</span></a>'
@@ -29,10 +32,8 @@ def daily_darshan(panchang, practice_preview=False):
         '<a href="favourites/">Continue My Journey <span>Return to saved works</span></a>'
         + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
         + '</nav>'
-        + ('<p class="hdc-daily-resume" data-daily-reader hidden><a href="reader/bhagavad-gita/chapter-2/#gita-2-47">Continue reading: Bhagavad Gita 2.47</a></p>' if practice_preview else '')
-        + '<p class="hdc-daily-resume" data-daily-resume hidden>'
-        '<a href="japa-counter/">Continue Japa: <span data-daily-count></span> repetitions</a>'
-        '</p><p class="hdc-daily-note">No daily deity or prayer is prescribed here. '
+        + panchang
+        + '<p class="hdc-daily-note">No daily deity or prayer is prescribed here. '
         'Open the Panchang above for existing observance-linked discovery. '
         'Reading links may open external resources; catalogue availability does not mean full text is hosted here.</p>'
         '</section>'
