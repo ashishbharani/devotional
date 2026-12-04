@@ -1,6 +1,6 @@
 # HDC v15 migration review
 
-**Status: source extraction and comparison only. Hold catalogue import and publication.**
+**Status: PDF extraction complete and limited local catalogue preview prepared. The full edition remains in review.**
 
 The baseline is production commit `610b21989de7a4ea0a6bf6c7d38829f871b89af9` ([successful Pages deployment](https://github.com/ashishbharani/devotional/actions/runs/46551349418)). The PDF is the owner's local HDC v15 nine-column master, 94,384,490 bytes and 10,242 pages. SHA-256: `f4f150a168d6062383f3ff23ede1cf9457f525f2295a96670ae00c1bcdbf5713`. The importer reads catalogue pages 180–10,242 and stages the library from pages 19–28 separately. It reads the original PDF locally and does not write any site files.
 
@@ -37,7 +37,24 @@ The reconciliation uses the site's actual build hook for historical CWIDs, corre
 
 The first three rows total 100,325. The matched and unmatched historical counts total 43,085. All 17,210 matches have changed source page numbers and metadata. Of these, 2,336 also have different raw title text that normalizes to the same match key. The remaining historical IDs are still in the original catalogue. None of the proposed source changes or additions has been applied.
 
-To unblock import, obtain an authoritative category-level and row-level export, or owner-reviewed dispositions for the mismatched rows and uncertain identities. The approved candidate must then pin old CWIDs before metadata changes, preserve historical work and section URLs including split parts, keep unresolved deletions out, validate new IDs, and run the actual candidate build and regression suite before opening a catalogue PR. No production-writing operation is implemented in these staging tools.
+The owner confirmed that the PDF is the surviving source. Continue from the table rows, listening annotations, section labels and existing site evidence. Keep the printed index discrepancies in the record and separate ambiguous same-title or same-link occurrences for review. Do not treat unmatched historical rows as deletions. No production-writing operation is implemented in these staging tools.
+
+## Limited preview from the PDF alone
+
+The preview keeps all 43,085 existing works in the same catalogue locations. It fills previously unverified or empty Best Time and Jyotisha fields where the title, section, group, language, form and listening URL agree exactly. The source values fill 2,899 Best Time and 188 Jyotisha fields across 3,044 existing works. The generator stores their v15 provenance separately and pins a historical CWID before updating a work.
+
+The only new category in the preview is Astra, Shastra & Divyastra. Of the 226 source rows, 165 passed the initial overlap checks. The other 61 stay in the local review file. Titles and listening links are compared across both editions, and the preview treats new works as Tier unspecified. These checks are a conservative inclusion screen, not an assertion that spelling variants or alternate compositions have been fully reconciled.
+
+The preview contains **43,250** searchable works in **43** categories, with the other v15 categories' proposed additions still staged. Its data and rendered site live outside the checkout. The navigation and master-index count labels use the configured number of categories so the same site code works with the production baseline and local preview.
+
+The strict preview build passed. Generated outputs retained all 43,085 baseline search entries, 42 category routes and 7,883 section anchors. The site audit visited 2,213 rendered work locations and verified every preview addition. Search returned all 165 additions under the Category 43 filter, and the T2 filter selected none of them. At 320px and 1440px, browser checks passed for the category index, filtered search, result destination, historical deep link and horizontal overflow. The compact and universal indexes grew by 21,865 and 37,222 bytes respectively. Repeating candidate generation reproduced identical catalogue bytes (SHA-256 `2870ab3b29afa024ff79ce73aaae8d033b1bfe40776e676e188aa639bbb1f25e4`).
+
+```powershell
+$env:HDC_PRACTICE_PREVIEW='1'
+uv run python scripts/preview_hdc_v15.py --staging ../hdc-v15-work/staged --output ../hdc-v15-work/preview --build
+uv run python scripts/check_hdc_v15_preview.py --preview ../hdc-v15-work/preview --audit ../hdc-v15-work/audit --baseline-site site
+node scripts/check_hdc_v15_preview_browser.mjs ../hdc-v15-work/preview
+```
 
 ## Verified website baseline
 
@@ -56,6 +73,6 @@ To unblock import, obtain an authoritative category-level and row-level export, 
 
 The PDF staging dataset contains 2,570 category/group pairs, 11,513 category/group/subsection combinations and 12,584 category/group/visible-Form combinations. These are source labels. They are not candidate website routes or pagination counts. The separate library extraction contains 80 titled cards with link labels. All 24 baseline book titles have an exact normalized match in those cards.
 
-The local production-mode strict MkDocs build passed in **656.22 seconds**. The site's smoke, canonical section navigation, SEO, stylesheet, translation, Reader, artwork, Panchang, ephemeris and universal search checks passed. Reader epics initially needed explicit UTF-8 mode in the Windows shell and passed on rerun. Search browser tests passed at 320, 768 and 1440 pixels across both themes. Baseline search p50/p95 were 14.4/41.3 ms over 30 measured queries. There is no candidate build or post-import performance comparison. No change is made to published data, Reader texts, styles, assets, authentication, astronomy, legal policies, translations, the PWA or deploy workflows.
+The local production-mode strict MkDocs build passed in **656.22 seconds**. The site's smoke, canonical section navigation, SEO, stylesheet, translation, Reader, artwork, Panchang, ephemeris and universal search checks passed. Reader epics initially needed explicit UTF-8 mode in the Windows shell and passed on rerun. Search browser tests passed at 320, 768 and 1440 pixels across both themes. Baseline search p50/p95 were 14.4/41.3 ms over 30 measured queries. No change is made to published data, Reader texts, styles, assets, authentication, astronomy, legal policies, translations, the PWA or deploy workflows.
 
 Local audit files include `reconciliation-summary.json`, `cwid-mapping.json`, `modified-works.json`, `missing-works.json`, `potential-new-works.json`, `conflict-register.json`, `route-baseline.json`, `library-comparison.json`, `baseline-hashes.json`, and a separate annotation audit. Browser captures are retained under `baseline-search/` in the same local audit workspace. These reports contain source evidence and stay off the public branch.

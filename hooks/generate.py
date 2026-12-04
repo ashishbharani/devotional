@@ -6,7 +6,7 @@ creates virtual pages at build time:
     index.md                              cover / home
     foreword.md, disclaimer.md, legend.md, rules.md
     library.md                            Hindu Scriptures & Books Library
-    master-index.md                       Integrated Master Index (42 categories)
+    master-index.md                       Integrated Master Index
     find.md                               full-text work finder
     a-z.md                                alphabetical work directory
     japa-counter.md                       local-only devotional counter
@@ -314,7 +314,7 @@ def load():
         for name in ("corrections", "additions"):
             for row in report[name]:
                 if row.get("category", "").split(".")[0].strip() not in known:
-                    log.warning(f'{name}.csv line {row["_line"]}: category must be a number from 1 to 42 (got "{row.get("category")}")')
+                    log.warning(f'{name}.csv line {row["_line"]}: unknown catalogue category "{row.get("category")}"')
         for cat in _data["categories"]:
             for source_group in cat["groups"]:
                 for source_form in source_group["forms"]:
@@ -609,7 +609,7 @@ def category_bars(d, prefix=""):
 def page_master(d):
     total = sum(c["works_stated"] for c in d["categories"])
     return (
-        titlebar("Devotional Works", f"42 categories · {fmt(total)} works", "abp-titlebar--plum")
+        titlebar("Devotional Works", f'{len(d["categories"])} categories · {fmt(total)} works', "abp-titlebar--plum")
         + category_bars(d, "../")
     )
 
@@ -1157,7 +1157,7 @@ def on_config(config, **kw):
             {"Indian Ephemeris": "tools/indian-ephemeris/index.md"},
         ]},
         {"DEVOTIONAL WORKS": [
-            {"Browse All 42 Categories": "master-index.md"},
+            {f'Browse All {len(d["categories"])} Categories': "master-index.md"},
             {"Find a Work": "find.md"},
             {"A–Z Work Directory": "a-z.md"},
             {"My Favourites": "favourites.md"},
