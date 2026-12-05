@@ -49,6 +49,8 @@ The expanded vocabulary introduced the complete token “Chal,” which previous
 
 The generated-site audit checked 3,239 work pages and their anchors. The compact and universal search indexes are 9,877,929 and 12,903,899 bytes, compared with 5,184,331 and 7,810,272 at baseline. The rebuilt Node search tests verified all work titles, hierarchy postings and graph references. The local run measured 27.5 ms p50 and 53.6 ms p95 across 30 warmed queries. Cold engine setup was approximately 4.05 seconds on this machine during concurrent checks. Search indexes still load on demand.
 
+The final clean, production-mode strict build passed in 593.34 seconds. The generated output preserved 43,085 historical index entries, 42 historical category routes and 7,883 historical section anchors. The audit checked all 35,925 additions. Search found a representative new work in each of the 43 categories, and the 320px and 1440px browser checks passed for Category 43 navigation, filtered search, work landings and a historical deep link. The previously missing Gaudiya Math preview page now serves its original anchors from the clean build.
+
 Of the 100,325 staged source rows, **51,064 are held**: 46,833 for uncertain identity, 3,874 because their matching evidence was insufficient to update an existing entry, and 357 for an additional title, link or group overlap. These are source row occurrences, which may describe works already present. They have not been added as new works. Indexed master counts still disagree with the independently counted table rows in 12 categories, so the candidate is held for review rather than merged or deployed.
 
 ```powershell
