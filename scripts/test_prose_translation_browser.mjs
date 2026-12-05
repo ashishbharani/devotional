@@ -54,8 +54,16 @@ try {
   assert.ok((await paragraphs.allTextContents()).some(value=>value.trim()===introTranslation),'verify translated About prose, not merely its heading');
   assert.deepEqual(await page.locator('.abp-project-info a').evaluateAll(xs=>xs.map(x=>x.href)),links);
   assert.equal(requests.filter(x=>x.endsWith('/hi.json')).length,1);
+  await page.locator('.abp-language-btn').evaluate(button=>button.click());
+  const packStatus=page.locator('[data-local-prose-status]');
+  await packStatus.waitFor({state:'visible'});
+  assert.equal(await packStatus.textContent(),await page.evaluate(count=>window.abpI18n.t('localPackCount')+' '+count.toLocaleString('hi'),Object.keys(hi).length));
+  await page.locator('.abp-language-dialog__close').click();
   await page.evaluate(()=>window.abpI18n.applyLanguage('mr'));
   assert.deepEqual(await paragraphs.allTextContents(),original.map(x=>rendered(x,expectedMr)),'use the selected language or original, never stale Hindi prose');
+  await page.locator('.abp-language-btn').evaluate(button=>button.click());
+  assert.equal(await packStatus.textContent(),await page.evaluate(count=>window.abpI18n.t('localPackCount')+' '+count.toLocaleString('mr'),Object.keys(mr).length));
+  await page.locator('.abp-language-dialog__close').click();
   await page.evaluate(()=>window.abpI18n.applyLanguage('hi'));
   assert.equal(requests.filter(x=>x.endsWith('/hi.json')).length,1,'reuse selected-language cache');
   await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
