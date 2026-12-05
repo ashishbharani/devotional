@@ -1,6 +1,6 @@
 # HDC v15 migration review
 
-**Status: v15 supersedes the previous PDF. A source-complete replacement is staged locally. Publication is pending historical ID and bookmark compatibility.**
+**Status: v15 supersedes the previous PDF. The release branch contains the complete replacement and historical bookmark compatibility.**
 
 ## Full replacement decision
 
@@ -10,11 +10,15 @@ The owner clarified that v15 is a new edition of the same collection. Use its in
 
 The full local preview passed a strict MkDocs build in 280.47 seconds. Search has 100,325 canonical entries and the same verified counts for every category. Desktop and 320px mobile checks passed, including the master index and all 226 Category 43 listings. The complete listing is also available as a CSV in the local replacement audit directory.
 
-Of the 43,085 historical identifiers, **19,907** have a conservatively supported v15 match, and **23,178** still need a match or a legacy fallback. Among matched works, 6,114 move to a different printed catalogue location. The old section audit finds 3,220 targets absent at their previous addresses. All PDF works are included in the candidate regardless of these separate compatibility decisions. Keep the production site unchanged until the previous IDs and bookmarks have a safe migration path.
+The release branch uses all 100,325 source listings and installs compatibility for the 43,085 historical work IDs and 7,883 historical section anchors. The 19,907 confirmed matches reuse their previous IDs. Old links to 6,114 moved matches still land at their previous anchors, with an explicit link to the new location. The 23,178 unmatched IDs preserve their historical titles and listening links in a separate archive, with on-demand lookup for saved routines. The archive does not enter the current catalogue count or work search. No old ID is assigned to an uncertain candidate.
 
 ```powershell
 # --baseline points to a snapshot of the original data files at commit 610b219.
 uv run python scripts/replacement_hdc_v15.py --staging ../hdc-v15-work/staged --annotation-audit ../hdc-v15-work/annotations.json --baseline ../hdc-v15-work/original-edition --output ../hdc-v15-work/full-replacement
+uv run python scripts/install_hdc_v15_replacement.py --baseline ../hdc-v15-work/original-edition --replacement ../hdc-v15-work/full-replacement --apply
+$env:HDC_PRACTICE_PREVIEW='1'
+uv run mkdocs build --strict
+uv run python scripts/test_legacy_catalogue.py
 ```
 
 The baseline is production commit `610b21989de7a4ea0a6bf6c7d38829f871b89af9` ([successful Pages deployment](https://github.com/ashishbharani/devotional/actions/runs/46551349418)). The PDF is the owner's local HDC v15 nine-column master, 94,384,490 bytes and 10,242 pages. SHA-256: `f4f150a168d6062383f3ff23ede1cf9457f525f2295a96670ae00c1bcdbf5713`. The importer reads catalogue pages 180–10,242 and stages the library from pages 19–28 separately. It reads the original PDF locally and does not write any site files.

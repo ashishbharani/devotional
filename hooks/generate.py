@@ -39,7 +39,8 @@ if str(ROOT) not in sys.path:
 from scripts.check_i18n import audit_catalogue  # noqa: E402
 from scripts.search_index import build_search  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan  # noqa: E402
-from hooks.deity_art import APPROVED, portrait as deity_portrait  # noqa: E402
+from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
+from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -1287,6 +1288,8 @@ def on_files(files, config, **kw):
         if file.src_uri in withheld:
             files.remove(file)
     d = load()
+    legacy, legacy_shards = previous_edition(ROOT / "data" / "hdc-v15-legacy.json", d, section_anchors,
+                                            work_anchors=PRACTICE_PREVIEW)
     builders = {
         "index.md": lambda p: page_home(d, contributions_enabled),
         "foreword.md": lambda p: page_foreword(d),
@@ -1314,6 +1317,9 @@ def on_files(files, config, **kw):
             body = page_category(p["cat"])
         else:
             body = builders[src](p)
+        page_url = url_of(src)
+        if page_url in legacy:
+            body += "\n\n" + historical_html(page_url, legacy.pop(page_url), rel)
         meta = {
             "title": p["title"],
             "abp_prev": url_of(_pages[i - 1]["src"]) if i > 0 else None,
@@ -1343,7 +1349,7 @@ def on_files(files, config, **kw):
                 ("music", {14, 15}),
             ) if category_num in numbers), "lotus")
         if p.get("cat", {}).get("num") == 1 and "group" in p:
-            approved = APPROVED.get(p["group"]["name"])
+            approved = approved_portrait(p["group"]["name"])
             portrait = portraits.get(p["group"]["name"])
             if approved:
                 meta["abp_portrait"] = f"assets/images/deities/{approved[0]}-640.webp"
@@ -1354,6 +1360,20 @@ def on_files(files, config, **kw):
                 meta["abp_portrait_name"] = title_case(p["group"]["name"])
         meta = {k: v for k, v in meta.items() if v is not None}
         files.append(File.generated(config, src, content=front_matter(**meta) + body))
+
+    for page_url, previous in legacy.items():
+        src = page_url.rstrip("/") + ".md"
+        if files.get_file_from_path(src):
+            raise ValueError(f"historical route collides with a manual page: {src}")
+        title = previous["title"]
+        body = titlebar(title, "Previous edition", "abp-titlebar--cat")
+        body += historical_html(page_url, previous, rel)
+        files.append(File.generated(config, src, content=front_matter(
+            title=title, hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
+        ) + body))
+    for shard, values in sorted(legacy_shards.items()):
+        files.append(File.generated(config, f"assets/legacy-work-refs/{shard}.json",
+                                    content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
 
     if PRACTICE_PREVIEW:
         from hooks.reader_books import DATA as reader_data, generated_pages, load_books
@@ -1453,6 +1473,8 @@ def on_post_build(config, **kw):
             signature.update(target.read_bytes())
     for name in ("works-index.json", "universal-search.json", *(("section-shortcuts.json",) if PRACTICE_PREVIEW else ())):
         signature.update((site / "assets" / name).read_bytes())
+    for target in sorted((site / "assets" / "legacy-work-refs").glob("*.json")):
+        signature.update(target.read_bytes())
     # The large ephemeris assets affect the cache version but are never
     # precached on the homepage. A changed JS/WASM pair invalidates old caches.
     for target in sorted((site / "assets" / "ephemeris").rglob("*")):

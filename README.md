@@ -3,7 +3,7 @@
 A browsable website version of the PDF publication **Hindu Devotional Collection — Reworked Publication 2026**,
 collected & compiled by Ashish Bharani.
 
-* 79,010 works · 43 master categories · 2,765 deity / tradition groups in the v15 migration candidate
+* 100,325 v15 listings · 43 master categories · 2,570 deity / tradition groups
 * Every work links to the same YouTube search the PDF uses
 * Custom **ABP Devotional** theme (on top of Material for MkDocs) that mirrors the PDF: parchment page,
   glossy category-coloured title bars, the 42 coloured master-index bars, the orange-bordered works tables,

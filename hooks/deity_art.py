@@ -95,9 +95,16 @@ LIFELIKE_PREVIEWS = {
 }
 
 
+V15_NAMES = {"VITTHAL / PANDURANG": "VITTHALA"}
+
+
+def approved_portrait(name):
+    return APPROVED.get(V15_NAMES.get(name, name))
+
+
 def portrait(name, page_url="", css="abp-deity-portrait"):
     """Render only an explicitly approved identity; preserve the whole image."""
-    item = APPROVED.get(name)
+    item = approved_portrait(name)
     if not item:
         return ""
     slug, label = item
