@@ -10,7 +10,18 @@
   const root = document.documentElement;
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+  function normalizePrefs(value) {
+    const p = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    const text = [1,2,3,'1','2','3'].includes(p.text) ? Number(p.text) : 0;
+    return {text, contrast:p.contrast===true, spacing:p.spacing===true, underline:p.underline===true, motion:p.motion===true, noshortcuts:p.noshortcuts===true};
+  }
+  const loadRaw = () => {
+    try {
+      const p = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
+    } catch (e) { return {}; }
+  };
+  const load = () => normalizePrefs(loadRaw());
   const save = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} };
 
   function apply(p) {
@@ -34,6 +45,7 @@
   ];
 
   function openPanel() {
+    if (document.querySelector(".abp-a11y-dialog")) return;
     const p = load();
     const dlg = document.createElement("dialog");
     dlg.className = "abp-a11y-dialog";
@@ -45,6 +57,8 @@
         `<label><input type="radio" name="abp-size" value="${v}" aria-label="${t(nameKey)}"${String(p.text || 0) === v ? " checked" : ""}>` +
         `<span aria-hidden="true" style="font-size:${0.8 + i * 0.14}rem">${label}</span></label>`).join("") +
       "</div></fieldset>" +
+      `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-comfort aria-describedby="abp-comfort-hint">${t("comfortableReading")}</button></div>` +
+      `<p id="abp-comfort-hint">${t("comfortableReadingHint")}</p>` +
       `<fieldset><legend class="abp-sr">${t("displayOptions")}</legend>` +
       TOGGLES.map(([k, labelKey, hintKey]) =>
         `<label class="abp-a11y-toggle"><span>${t(labelKey)}<small>${t(hintKey)}</small></span>` +
@@ -54,13 +68,25 @@
       `<button type="button" class="abp-btn abp-btn--big abp-btn--primary" data-close>${t("done")}</button></div>`;
 
     const update = () => {
-      const next = { text: +dlg.querySelector('input[name="abp-size"]:checked').value };
-      TOGGLES.forEach(([k]) => { if (dlg.querySelector(`input[name="${k}"]`).checked) next[k] = true; });
-      if (!next.text) delete next.text;
+      // Explicit edits replace only known display settings; retain any
+      // unknown keys for compatibility with future versions.
+      const next = {...loadRaw()};
+      const text = +dlg.querySelector('input[name="abp-size"]:checked').value;
+      delete next.text;
+      if (text) next.text = text;
+      TOGGLES.forEach(([k]) => {
+        delete next[k];
+        if (dlg.querySelector('input[name="' + k + '"]').checked) next[k] = true;
+      });
       save(next);
-      apply(next);
+      apply(normalizePrefs(next));
     };
     dlg.addEventListener("change", update);
+    dlg.querySelector("[data-comfort]").addEventListener("click", () => {
+      dlg.querySelector('input[name="abp-size"][value="2"]').checked = true;
+      for (const key of ["spacing","underline","motion"]) dlg.querySelector('input[name="' + key + '"]').checked = true;
+      update();
+    });
     dlg.querySelector("[data-reset]").addEventListener("click", () => {
       dlg.querySelector('input[name="abp-size"][value="0"]').checked = true;
       dlg.querySelectorAll('input[type="checkbox"]').forEach((c) => (c.checked = false));
