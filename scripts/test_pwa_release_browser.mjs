@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdir,stat,writeFile,readdir,readFile} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {layoutMetrics} from './lab_metrics.mjs';
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4337'},stdio:['ignore','pipe','inherit']});
@@ -14,8 +15,17 @@ try{
  const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir('site/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
  const bundled=JSON.parse(await readFile('site/assets/stylesheet-bundle.json','utf8'));
  helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
- report.offlineHelperBytes=0;for(const path of helpers)report.offlineHelperBytes+=(await stat('site/'+path)).size;
- assert.ok(report.offlineHelperBytes<4*1024*1024,'native search/navigation/language cache additions stay below 4 MiB');
+ // Measure both decoded cache content and the compressible transfer size.
+ // Full v15 section coverage makes the native index itself about 4 MiB.
+ report.offlineHelperBytes=0;
+ report.offlineHelperGzipBytes=0;
+ for(const path of helpers){
+  const bytes=await readFile('site/'+path);
+  report.offlineHelperBytes+=bytes.length;
+  report.offlineHelperGzipBytes+=gzipSync(bytes).length;
+ }
+ assert.ok(report.offlineHelperBytes<6*1024*1024,'decoded offline helpers stay below 6 MiB with full catalogue coverage');
+ assert.ok(report.offlineHelperGzipBytes<1024*1024,'gzip-equivalent offline helper transfer stays below 1 MiB');
  for(const width of [375,768,1440]){
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'});
   await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));

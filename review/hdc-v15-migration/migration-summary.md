@@ -14,6 +14,8 @@ The release branch uses all 100,325 source listings and installs compatibility f
 
 The approved translation packs are retained. The v15 source introduces 206 distinct timing descriptors and 95 Jyotisha descriptors. The existing Hindi content pack contains one exact match among these descriptors. Other new descriptors use the site's existing source-text fallback. The translation audit continues to report unregistered content.
 
+The native offline helpers now total about 5.49 MiB decoded and 622 KiB gzip-equivalent for the full edition. The release test checks both budgets (6 MiB decoded and 1 MiB compressed) and confirms the same offline helpers are cached.
+
 ```powershell
 # --baseline points to a snapshot of the original data files at commit 610b219.
 uv run python scripts/replacement_hdc_v15.py --staging ../hdc-v15-work/staged --annotation-audit ../hdc-v15-work/annotations.json --baseline ../hdc-v15-work/original-edition --output ../hdc-v15-work/full-replacement
