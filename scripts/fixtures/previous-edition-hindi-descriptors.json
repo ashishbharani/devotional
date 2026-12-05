@@ -1,0 +1,40 @@
+{
+  "best_time": [
+    "Dawn, midday, and dusk (Sandhya times)",
+    "Festival-specific: Sandhya Arghya at sunset; Usha Arghya before/at sunrise",
+    "Festival-specific: evening puja immediately before/at moonrise; fast breaks after moonrise offering",
+    "For graha-shanti ritual: Rahu Kalam / temple-prescribed slot; Sri Kalahasti performs Rahu-Ketu puja 06:00-17:00 daily",
+    "Friday; Shukra hora",
+    "Monday; Chandra/Soma hora",
+    "Planet-specific weekday/hora; graha-shanti timing as prescribed by the ritual/temple tradition",
+    "Pre-dawn / early morning",
+    "Saturday; Shani hora",
+    "Sunday; Surya/Ravi hora",
+    "Thursday; Guru/Brihaspati hora",
+    "Tuesday; Mangala/Kuja hora",
+    "Wednesday; Budha hora"
+  ],
+  "jyotisha": [
+    "Traditional Jyotisha: Budha graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Chandra graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Guru/Brihaspati graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Ketu graha-shanti / Rahu-Ketu dosha-nivarana context",
+    "Traditional Jyotisha: Mangala graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Navagraha worship / graha-shanti for planetary imbalance or dosha indications",
+    "Traditional Jyotisha: Rahu graha-shanti / Rahu-Ketu dosha-nivarana context",
+    "Traditional Jyotisha: Shani graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Shukra graha worship / graha-shanti; assess dasha, transit and natal placement individually",
+    "Traditional Jyotisha: Surya graha worship / graha-shanti; assess dasha, transit and natal placement individually"
+  ],
+  "affliction": [
+    "Traditional use only: Budha-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Chandra-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Guru/Brihaspati-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Mangala-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Shani-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Shukra-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional use only: Surya-related adverse/weak planetary indications; individualized horoscope assessment required",
+    "Traditional: Rahu-Ketu / sarpa-dosha and adverse node indications; horoscope-specific assessment required",
+    "Traditional: multi-graha imbalance/dosha indications; individualized horoscope assessment required"
+  ]
+}

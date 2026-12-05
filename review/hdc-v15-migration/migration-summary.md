@@ -12,6 +12,8 @@ The full local preview passed a strict MkDocs build in 280.47 seconds. Search ha
 
 The release branch uses all 100,325 source listings and installs compatibility for the 43,085 historical work IDs and 7,883 historical section anchors. The 19,907 confirmed matches reuse their previous IDs. Old links to 6,114 moved matches still land at their previous anchors, with an explicit link to the new location. The 23,178 unmatched IDs preserve their historical titles and listening links in a separate archive, with on-demand lookup for saved routines. The archive does not enter the current catalogue count or work search. No old ID is assigned to an uncertain candidate.
 
+The approved translation packs are retained. The v15 source introduces 206 distinct timing descriptors and 95 Jyotisha descriptors. The existing Hindi content pack contains one exact match among these descriptors. Other new descriptors use the site's existing source-text fallback. The translation audit continues to report unregistered content.
+
 ```powershell
 # --baseline points to a snapshot of the original data files at commit 610b219.
 uv run python scripts/replacement_hdc_v15.py --staging ../hdc-v15-work/staged --annotation-audit ../hdc-v15-work/annotations.json --baseline ../hdc-v15-work/original-edition --output ../hdc-v15-work/full-replacement
