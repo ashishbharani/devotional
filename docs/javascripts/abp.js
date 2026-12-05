@@ -151,7 +151,7 @@
       $('abp-suggestions').innerHTML = result.suggestions.map((s, i) => `<button type="button" data-suggestion="${i}">${esc(s.label)}</button>`).join('');
       $('abp-suggestions').querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
         const suggestion = result.suggestions[Number(button.dataset.suggestion)];
-        q.value = suggestion.query; identity = suggestion.identity; literal = false; run('push'); q.focus();
+        q.value = suggestion.query + (result.intent?.language ? ' in ' + result.intent.language : ''); identity = suggestion.identity; literal = false; run('push'); q.focus();
       }));
       const suggestions = $('abp-suggestions');
       const action = (label, callback) => {
@@ -170,7 +170,7 @@
         note.append(terms); suggestions.prepend(note);
         action('Search original wording', () => { literal = true; nodeLimit = 30; run('push'); q.focus(); });
         action('Edit interpreted search', () => {
-          q.value = result.intent.query + (result.intent.language ? ' ' + result.intent.language : '');
+          q.value = result.intent.query + (result.intent.language ? ' in ' + result.intent.language : '');
           literal = false; nodeLimit = 30; run('push'); q.focus();
         });
       } else if (literal) {
