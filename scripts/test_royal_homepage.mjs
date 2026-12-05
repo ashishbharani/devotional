@@ -6,6 +6,7 @@ import {chromium} from 'playwright';
 import {devotionalContext, GENERAL_LINKS} from '../docs/assets/panchang/festival-links.mjs';
 
 const site = path.resolve('site');
+const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
 const shots = process.env.HOMEPAGE_SCREENSHOTS || 'work/royal-homepage';
 await mkdir(shots, {recursive:true});
 const mime = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.wasm':'application/wasm','.xml':'application/xml'};
@@ -57,7 +58,9 @@ try {
     assert.equal(await page.locator('.udhc-path').count(),4);
     assert.equal(await page.locator('.udhc-category').count(),9);
     assert.equal(await page.locator('.udhc-deities a').count(),10);
-    assert.equal(await page.locator('.udhc-home .abp-stats li').nth(1).locator('b').innerText(),'42');
+    const stats = page.locator('.udhc-home .abp-stats li b');
+    assert.equal(await stats.nth(0).innerText(), edition.work_count.toLocaleString('en-US'));
+    assert.equal(await stats.nth(1).innerText(), String(edition.category_count));
     assert.equal(await page.locator('.udhc-home details.abp-home-index').count(),3);
     const tabLayout = await page.locator('.abp-home-actions').evaluate(nav => {
       const box = nav.getBoundingClientRect(), parent = nav.parentElement.getBoundingClientRect();
