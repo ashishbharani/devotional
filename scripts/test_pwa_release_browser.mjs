@@ -4,6 +4,55 @@ import {mkdir,stat,writeFile,readdir,readFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {layoutMetrics} from './lab_metrics.mjs';
+import {runInNewContext} from 'node:vm';
+
+// Exercise the actual worker template with deterministic storage/network failures.
+// This is a focused VM regression, not a real browser quota observation.
+{
+ const handlers={},warn=[],online={ok:true,type:'basic',clone(){return this;}},cached={name:'cached'},offline={name:'offline'},failed={name:'network-error'};
+ let mode='put-fails',net=true,reads=true,hasCache=false;
+ const worker=(await readFile('hooks/sw.template.js','utf8')).replace('__UDHC_VERSION__','fixture').replace('__UDHC_SHELL__','[]');
+ const scope='https://example.test/devotional/';
+ const api=runInNewContext(worker+'\n({networkFirst,staleWhileRevalidate})',{
+  self:{registration:{scope},addEventListener:(name,fn)=>{handlers[name]=fn;}},
+  URL,Response:{error:()=>failed},
+  console:{warn:m=>warn.push(m)},
+  fetch:async()=>{if(!net)throw Error('offline');return online;},
+  caches:{open:async()=>{if(mode==='open-fails')throw Error('blocked');return {put:async()=>{if(mode==='put-fails')throw Error('quota');}};},
+   match:async request=>{if(!reads)throw Error('blocked read');if(request===scope+'offline/')return offline;return hasCache?cached:undefined;}}
+ });
+ const request={url:scope+'reader/bhagavad-gita/chapter-1/',method:'GET',mode:'navigate'};
+ assert.equal(await api.networkFirst(request,true),online,'quota failure must retain successful HTML');
+ mode='open-fails';
+ assert.equal(await api.networkFirst(request,true),online,'blocked cache must retain successful HTML');
+ reads=false;
+ assert.equal(await api.staleWhileRevalidate(request),online,'blocked cache read must still fetch online');
+ assert.equal(warn.length,1,'cache-write warning is bounded');
+ reads=true;net=false;hasCache=true;
+ assert.equal(await api.networkFirst(request,true),cached,'offline visited page retained');
+ hasCache=false;
+ assert.equal(await api.networkFirst(request,true),offline,'uncached offline HTML uses offline page');
+ assert.equal(await api.networkFirst({url:scope+'stylesheets/navigation.css'}),failed,'CSS failure must not return HTML');
+ reads=false;
+ assert.equal(await api.networkFirst(request,true),failed,'cache failure has explicit error fallback');
+ net=true;reads=true;
+ let response;
+ handlers.fetch({request:{url:scope+'assets/translations/hi.json',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,online,'selected locale pack retained after cache-write failure');
+ handlers.fetch({request:{url:scope+'assets/works-index.json',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,online,'search index response retained after cache-write failure');
+ net=false;hasCache=true;
+ handlers.fetch({request:{url:scope+'assets/works-index.json',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,cached,'offline index retains its matching cached response');
+ net=true;
+ handlers.fetch({request:{url:scope+'assets/legacy-work-refs/a.json',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,online,'v15 legacy reference shard survives cache-write failure');
+ net=false;
+ handlers.fetch({request:{url:scope+'assets/legacy-work-refs/a.json',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,cached,'v15 legacy reference shard is available from offline cache');
+ console.log('PASS service-worker cache failure handling and response-type boundaries (13 focused cases)');
+}
+
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4337'},stdio:['ignore','pipe','inherit']});
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
 const browser=await chromium.launch(),base='http://127.0.0.1:4337/devotional/';

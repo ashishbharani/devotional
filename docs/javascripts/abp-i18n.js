@@ -18,6 +18,8 @@
   };
   const FALLBACK = {
     localTranslationScope: "Choose an in-site language. Untranslated passages retain their original wording; full-text coverage is being expanded.",
+    localPackCount: "Registered local prose entries loaded (not full-text coverage):",
+    localPackUnavailable: "Local prose pack unavailable. Original wording is retained.",
     language: "Language", close: "Close", original: "Original", loading: "Loading…",
     showMore: "Show more", chooseLetter: "Choose a starting letter", other: "Other",
     shown: "shown", noWorks: "No works begin with this selection", errorIndex: "Could not load the works index.",
@@ -267,8 +269,22 @@
         `<button type="button" lang="${code}" dir="ltr" data-lang="${code}"${code === current ? ' aria-current="true"' : ""}>` +
         `<span>${locales[code].name}</span></button>`
       ).join("") + "</div>" +
-      `<p class="abp-language-dialog__note">${t("titleTransliterationNote")}</p>`;
+      `<p class="abp-language-dialog__note">${t("titleTransliterationNote")}</p>` +
+      '<p class="abp-language-dialog__note" data-local-prose-status role="status" aria-live="polite" translate="no" hidden></p>';
     document.body.appendChild(dialog);
+    const packStatus = dialog.querySelector("[data-local-prose-status]");
+    const reportPack = () => {
+      if (!dialog.isConnected) return;
+      packStatus.hidden = current === "en";
+      packStatus.lang = current;
+      if (current === "en") { packStatus.textContent = ""; return; }
+      const loaded = contentCache.get(current);
+      packStatus.textContent = loaded
+        ? t("localPackCount") + " " + loaded.size.toLocaleString(current)
+        : contentLoads.has(current) ? t("loading") : t("localPackUnavailable");
+    };
+    reportPack();
+    languageReady.then(reportPack);
     const close = () => { dialog.close(); dialog.remove(); };
     dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
     dialog.querySelector(".abp-language-dialog__close").addEventListener("click", close);

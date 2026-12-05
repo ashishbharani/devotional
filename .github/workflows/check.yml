@@ -26,6 +26,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+      - name: Test exact-commit release evidence classification
+        run: uv run python scripts/test_release_evidence.py
       - name: Test Panchang calculations and reference fixtures
         run: node scripts/test_panchang.mjs
       - name: Test ephemeris timezone boundaries and native Swiss golden fixtures

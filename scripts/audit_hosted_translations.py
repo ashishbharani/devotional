@@ -73,8 +73,17 @@ def main():
             translations[norm(source)].update({code: section["values"].get(code, [])[index] for code in CODES})
     for source, values in data.get("textTranslations", {}).items():
         translations[norm(source)].update(values)
+    prose_packs = {}
     for code, relative in data.get("contentCatalogues", {}).items():
-        pack = json.loads((ROOT / "docs" / relative).read_text(encoding="utf-8"))
+        source_bytes = (ROOT / "docs" / relative).read_bytes()
+        built_bytes = (args.site / relative).read_bytes()
+        pack = json.loads(source_bytes)
+        if json.loads(built_bytes) != pack:
+            raise SystemExit(f"Built prose catalogue differs from source for {code}; rebuild before auditing")
+        prose_packs[code] = {"sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
+                             "builtSha256": hashlib.sha256(built_bytes).hexdigest(),
+                             "registeredEntries": len(pack.get("translations", {})),
+                             "declaredStatus": pack.get("status", "unspecified")}
         for source, value in pack.get("translations", {}).items():
             if value and value != source:
                 translations[norm(source)][code] = value
@@ -151,7 +160,8 @@ def main():
     report = {
         "status": "incomplete",
         "inputs": {"catalogueSha256": hashlib.sha256(catalogue_bytes).hexdigest(),
-                   "i18nSha256": hashlib.sha256((ROOT / "docs/assets/i18n.json").read_bytes()).hexdigest()},
+                   "i18nSha256": hashlib.sha256((ROOT / "docs/assets/i18n.json").read_bytes()).hexdigest(),
+                   "prosePacks": prose_packs},
         "scope": "Hosted HTML text/attributes PLUS canonical catalogue fields/category/group/form labels, excluding sacred work titles/code. Unknown proper names require review. Runtime-only message variants and translation quality still require browser/native-language review.",
         "pages": len(pages), "canonicalRows": len(works),
         "uniqueHostedCandidates": len(hosted_candidates),
