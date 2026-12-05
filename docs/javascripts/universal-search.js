@@ -95,7 +95,7 @@
             a.textContent = work[0] + ' — ' + place[2];
             region.append(a);
           }
-        } catch { region.textContent = 'Universal search unavailable. Use Find a Work to retry.'; }
+        } catch { if (current === sequence) region.textContent = 'Universal search unavailable. Use Find a Work to retry.'; }
       }, 160);
     });
   }
