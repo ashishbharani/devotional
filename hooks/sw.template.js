@@ -71,7 +71,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   // Search postings and compact work rows must be a matching generated pair.
-  if (/\/assets\/(?:works-index|universal-search)\.json$/.test(url.pathname)) {
+  if (/\/assets\/(?:works-index|universal-search|legacy-work-refs\/[0-9a-f])\.json$/.test(url.pathname)) {
     event.respondWith(fetch(request).then((response) => remember(request, response))
       .catch(async () => (await caches.match(request)) || Response.error()));
     return;

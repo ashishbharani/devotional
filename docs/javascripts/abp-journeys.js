@@ -50,6 +50,7 @@
   const on=(s,e,f)=>q(s).addEventListener(e,f,{signal:controller.signal});
   const referencesList=q('[data-routine-references]'),referenceStatus=q('[data-routine-reference-status]');
   let source,sourcePromise,referenceRun=0,searchRun=0;
+  const previousWorks=new Map(),previousRequests=new Map();
   const current=()=>root.isConnected&&!controller.signal.aborted;
   async function sources(){
    if(!sourcePromise)sourcePromise=window.abpSearch.load().then(service=>{source={service,works:new Map(service.compact.works.map(w=>[w[6],w]))};return source;}).catch(error=>{sourcePromise=undefined;throw error;});
@@ -57,15 +58,34 @@
   }
   function referenceLink(ref){
    if(ref.type==='passage'&&ref.id==='gita-2-47')return {title:'Bhagavad Gita 2.47',url:new URL('../reader/bhagavad-gita/chapter-2/#gita-2-47',location.href).href};
-   const work=source?.works.get(ref.id);if(ref.type!=='work'||!work)return null;
-   const path=source.service.compact.places[work[5]][0].split('#')[0]+'#work-'+work[6],url=new URL(path,source.service.base);
+   if(ref.type!=='work')return null;
+   const work=source?.works.get(ref.id),previous=previousWorks.get(ref.id);
+   if(!work&&!previous)return null;
+   const path=work?source.service.compact.places[work[5]][0].split('#')[0]+'#work-'+work[6]:previous[1];
+   const url=new URL(path,source.service.base);
    if(!path.startsWith('categories/')||url.origin!==location.origin)return null;
-   return {title:work[0],url:url.href};
+   return {title:work?work[0]:previous[0],url:url.href};
+  }
+  async function loadPreviousReferences(refs){
+   const ids=refs.filter(ref=>ref.type==='work'&&!source.works.has(ref.id)).map(ref=>ref.id);
+   await Promise.all(ids.map(async id=>{
+    const shard=id.slice(10,11).toLowerCase();
+    if(!/^[0-9a-f]$/.test(shard))return;
+    if(!previousRequests.has(shard)){
+     previousRequests.set(shard,fetch(new URL('assets/legacy-work-refs/'+shard+'.json',source.service.base))
+      .then(response=>response.ok?response.json():{}).catch(()=>{previousRequests.delete(shard);return {};}));
+    }
+    const row=(await previousRequests.get(shard))?.[id];
+    if(Array.isArray(row)&&typeof row[0]==='string'&&typeof row[1]==='string'&&row[1].endsWith('#work-'+id)){
+     previousWorks.set(id,row);
+    }
+   }));
   }
   async function renderReferences(focusToken){
    if(!referencesList)return;const run=++referenceRun;referencesList.replaceChildren();
    const restoreFocus=()=>{if(focusToken!==undefined&&document.activeElement===document.body){const target=[...referencesList.querySelectorAll('[data-reference-remove]')].find(button=>button.dataset.referenceRemove===focusToken);(target||q('[data-routine-passage-add]')).focus();}};
-   if(draftReferences.some(r=>r.type==='work')){try{await sources();}catch(_){if(current()&&run===referenceRun){referenceStatus.textContent='Catalogue references are unavailable. Saved IDs have been kept; retry the search when online.';restoreFocus();}return;}}
+   const references=draftReferences;
+   if(references.some(r=>r.type==='work')){try{await sources();await loadPreviousReferences(references);}catch(_){if(current()&&run===referenceRun){referenceStatus.textContent='Catalogue references are unavailable. Saved IDs have been kept; retry the search when online.';restoreFocus();}return;}}
    if(!current()||run!==referenceRun)return;
    for(const ref of draftReferences){
     const li=document.createElement('li'),found=referenceLink(ref),label=document.createElement('label'),check=document.createElement('input'),remove=document.createElement('button');

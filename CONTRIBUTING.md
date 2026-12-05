@@ -19,7 +19,7 @@ Fill in the boxes and press **Submit**. That's it — a maintainer turns it into
 
 ## 2. Fix or add works yourself (two small spreadsheet-like files)
 
-The 43,085 works come from the PDF and are **not** edited directly. Instead, fixes and additions go into two small
+Catalogue works come from the PDF and are **not** edited directly. Instead, fixes and additions go into two small
 files that are applied every time the website is built:
 
 | File | Use it to… | One line looks like |
@@ -31,7 +31,7 @@ files that are applied every time the website is built:
 
 | column | what to write |
 | --- | --- |
-| category | the category number, 1–42 (from the Integrated Master Index) |
+| category | the category number, 1–43 (from the Integrated Master Index) |
 | group | the deity / tradition name as shown on the site, e.g. `GANESHA` — or leave empty to fix it everywhere in that category |
 | title | the work's title **exactly** as it appears on the site now |
 | field | what to change: `title`, `language`, `form`, `tier`, `singer`, `purposes`, `best time`, `jyotisha`, `affliction`, `youtube` — or `delete` |

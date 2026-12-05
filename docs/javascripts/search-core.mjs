@@ -118,13 +118,18 @@ export class SearchEngine {
     const read = key => Object.hasOwn(this.index.postings, key) ? this.index.postings[key] : null;
     const exact = read(word) || read(phrase(romanizeIndic(word)));
     if (exact) return new Set(exact);
-    const keys = partial && word.length >= 2 ? this.vocabulary.filter(key => key.startsWith(word)) : [];
-    if (keys.length) return union(keys.map(key => this.index.postings[key]));
+    const prefix = partial && this.prefixRows(word);
+    if (prefix) return prefix;
     if (word.length >= 5 && /^[a-z]+$/.test(word)) {
       const fuzzy = this.vocabulary.filter(key => Math.abs(key.length - word.length) <= 1 && editDistance(word, key) <= 1);
       if (fuzzy.length === 1) return new Set(this.index.postings[fuzzy[0]]);
     }
     return new Set();
+  }
+
+  prefixRows(word) {
+    const keys = word.length >= 2 ? this.vocabulary.filter(key => key.startsWith(word)) : [];
+    return keys.length ? union(keys.map(key => this.index.postings[key])) : null;
   }
 
   connected(id, direction) {
@@ -235,7 +240,10 @@ export class SearchEngine {
     const words = tokens(query);
     let rows;
     for (let i = 0; i < words.length; i++) {
-      const set = this.wordRows(words[i], i === words.length - 1);
+      // The final word being typed is a prefix even when it also exists as
+      // a complete word elsewhere (for example “Chal” and “Chalisa”).
+      const prefix = i === words.length - 1 && this.prefixRows(words[i]);
+      const set = prefix || this.wordRows(words[i]);
       rows = rows ? intersection(rows, set) : set;
     }
     const titles = new Set();

@@ -6,7 +6,7 @@ creates virtual pages at build time:
     index.md                              cover / home
     foreword.md, disclaimer.md, legend.md, rules.md
     library.md                            Hindu Scriptures & Books Library
-    master-index.md                       Integrated Master Index (42 categories)
+    master-index.md                       Integrated Master Index
     find.md                               full-text work finder
     a-z.md                                alphabetical work directory
     japa-counter.md                       local-only devotional counter
@@ -39,7 +39,8 @@ if str(ROOT) not in sys.path:
 from scripts.check_i18n import audit_catalogue  # noqa: E402
 from scripts.search_index import build_search  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan  # noqa: E402
-from hooks.deity_art import APPROVED, portrait as deity_portrait  # noqa: E402
+from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
+from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -314,7 +315,7 @@ def load():
         for name in ("corrections", "additions"):
             for row in report[name]:
                 if row.get("category", "").split(".")[0].strip() not in known:
-                    log.warning(f'{name}.csv line {row["_line"]}: category must be a number from 1 to 42 (got "{row.get("category")}")')
+                    log.warning(f'{name}.csv line {row["_line"]}: unknown catalogue category "{row.get("category")}"')
         for cat in _data["categories"]:
             for source_group in cat["groups"]:
                 for source_form in source_group["forms"]:
@@ -368,19 +369,23 @@ def split_parts(cat: dict, g: dict) -> None:
     <group>/part-N/.
     """
     parts, cur, count, n = [], None, 0, 0
-    for f in g["forms"]:
-        works, i, first = f["works"], 0, True
-        while i < len(works):
-            remaining = len(works) - i
-            if cur is None or count >= PART_SIZE:
-                cur, count = {"forms": [], "start": n}, 0
-                parts.append(cur)
-            take = remaining if count + remaining <= PART_SIZE * 1.25 else PART_SIZE - count
-            cur["forms"].append({"name": f["name"], "anchor": f["anchor"], "works": works[i : i + take],
-                                 "start": n, "continued": not first})
-            if first:
-                f["part"] = len(parts)
-            n, i, count, first = n + take, i + take, count + take, False
+    # Paginate historical rows exactly as before. Appending the new edition
+    # afterwards preserves each old part URL, form anchor and work landing.
+    for additions in (False, True):
+        cur, count = None, 0
+        for f in g["forms"]:
+            works = [w for w in f["works"] if bool(w.get("v15_addition")) == additions]
+            i = 0
+            while i < len(works):
+                remaining = len(works) - i
+                if cur is None or count >= PART_SIZE:
+                    cur, count = {"forms": [], "start": n}, 0
+                    parts.append(cur)
+                take = remaining if count + remaining <= PART_SIZE * 1.25 else PART_SIZE - count
+                cur["forms"].append({"name": f["name"], "anchor": f["anchor"], "works": works[i : i + take],
+                                     "start": n, "continued": i > 0 or "part" in f})
+                f.setdefault("part", len(parts))
+                n, i, count = n + take, i + take, count + take
     for k, part in enumerate(parts, 1):
         part["num"] = k
         part["src"] = f'{cat["dir"]}/{g["slug"]}.md' if k == 1 else f'{cat["dir"]}/{g["slug"]}/part-{k}.md'
@@ -609,7 +614,7 @@ def category_bars(d, prefix=""):
 def page_master(d):
     total = sum(c["works_stated"] for c in d["categories"])
     return (
-        titlebar("Devotional Works", f"42 categories · {fmt(total)} works", "abp-titlebar--plum")
+        titlebar("Devotional Works", f'{len(d["categories"])} categories · {fmt(total)} works', "abp-titlebar--plum")
         + category_bars(d, "../")
     )
 
@@ -1157,7 +1162,7 @@ def on_config(config, **kw):
             {"Indian Ephemeris": "tools/indian-ephemeris/index.md"},
         ]},
         {"DEVOTIONAL WORKS": [
-            {"Browse All 42 Categories": "master-index.md"},
+            {f'Browse All {len(d["categories"])} Categories': "master-index.md"},
             {"Find a Work": "find.md"},
             {"A–Z Work Directory": "a-z.md"},
             {"My Favourites": "favourites.md"},
@@ -1283,6 +1288,8 @@ def on_files(files, config, **kw):
         if file.src_uri in withheld:
             files.remove(file)
     d = load()
+    legacy, legacy_shards = previous_edition(ROOT / "data" / "hdc-v15-legacy.json", d, section_anchors,
+                                            work_anchors=PRACTICE_PREVIEW)
     builders = {
         "index.md": lambda p: page_home(d, contributions_enabled),
         "foreword.md": lambda p: page_foreword(d),
@@ -1310,6 +1317,9 @@ def on_files(files, config, **kw):
             body = page_category(p["cat"])
         else:
             body = builders[src](p)
+        page_url = url_of(src)
+        if page_url in legacy:
+            body += "\n\n" + historical_html(page_url, legacy.pop(page_url), rel)
         meta = {
             "title": p["title"],
             "abp_prev": url_of(_pages[i - 1]["src"]) if i > 0 else None,
@@ -1339,7 +1349,7 @@ def on_files(files, config, **kw):
                 ("music", {14, 15}),
             ) if category_num in numbers), "lotus")
         if p.get("cat", {}).get("num") == 1 and "group" in p:
-            approved = APPROVED.get(p["group"]["name"])
+            approved = approved_portrait(p["group"]["name"])
             portrait = portraits.get(p["group"]["name"])
             if approved:
                 meta["abp_portrait"] = f"assets/images/deities/{approved[0]}-640.webp"
@@ -1350,6 +1360,20 @@ def on_files(files, config, **kw):
                 meta["abp_portrait_name"] = title_case(p["group"]["name"])
         meta = {k: v for k, v in meta.items() if v is not None}
         files.append(File.generated(config, src, content=front_matter(**meta) + body))
+
+    for page_url, previous in legacy.items():
+        src = page_url.rstrip("/") + ".md"
+        if files.get_file_from_path(src):
+            raise ValueError(f"historical route collides with a manual page: {src}")
+        title = previous["title"]
+        body = titlebar(title, "Previous edition", "abp-titlebar--cat")
+        body += historical_html(page_url, previous, rel)
+        files.append(File.generated(config, src, content=front_matter(
+            title=title, hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
+        ) + body))
+    for shard, values in sorted(legacy_shards.items()):
+        files.append(File.generated(config, f"assets/legacy-work-refs/{shard}.json",
+                                    content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
 
     if PRACTICE_PREVIEW:
         from hooks.reader_books import DATA as reader_data, generated_pages, load_books
@@ -1449,6 +1473,8 @@ def on_post_build(config, **kw):
             signature.update(target.read_bytes())
     for name in ("works-index.json", "universal-search.json", *(("section-shortcuts.json",) if PRACTICE_PREVIEW else ())):
         signature.update((site / "assets" / name).read_bytes())
+    for target in sorted((site / "assets" / "legacy-work-refs").glob("*.json")):
+        signature.update(target.read_bytes())
     # The large ephemeris assets affect the cache version but are never
     # precached on the homepage. A changed JS/WASM pair invalidates old caches.
     for target in sorted((site / "assets" / "ephemeris").rglob("*")):

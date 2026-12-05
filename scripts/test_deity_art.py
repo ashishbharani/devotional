@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from hooks.deity_art import APPROVED, PREVIEW_VERSIONS, LIFELIKE_PREVIEWS, portrait  # noqa: E402
+from hooks.deity_art import APPROVED, PREVIEW_VERSIONS, LIFELIKE_PREVIEWS, V15_NAMES, portrait  # noqa: E402
 from hooks import generate  # noqa: E402
 
 assert len(APPROVED) == 55
@@ -26,9 +26,11 @@ for c in data["categories"]:
         assert 'class="abp-deity-portrait"' not in generate.page_category(c)
 groups = {g["name"]: g for g in category["merged"]}
 for name, (slug, label) in APPROVED.items():
-    assert name in groups, name
-    group = groups[name]
-    section = next(s for s in html.split('<section class="abp-group">')[1:] if f'>{name}</span>' in s)
+    labels = [label for label in groups if V15_NAMES.get(label, label) == name]
+    assert len(labels) == 1, (name, labels)
+    current = labels[0]
+    group = groups[current]
+    section = next(s for s in html.split('<section class="abp-group">')[1:] if f'>{current}</span>' in s)
     assert f"/{slug}-640.webp" in section, name
     assert section.count('class="abp-deity-portrait"') == 1
     for width in (640, 1254):

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+const edition=JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json',import.meta.url),'utf8'));
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4336'},stdio:['ignore','pipe','inherit']});
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
 const browser=await chromium.launch(),base='http://127.0.0.1:4336/devotional/';
@@ -41,7 +42,7 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('hdc-journey-state-v1')).sessions.length),1);
   assert.equal(await page.evaluate(()=>localStorage.getItem('abp-japa-state-v1')),'{"count":24}');
   assert.equal(posts.some(p=>p.includes('Synthetic private note')),false,'journal never submitted by this tool');
-  await page.goto(base+'explore/');await page.waitForFunction(()=>document.querySelector('[name="category"]')?.options.length===43,null,{timeout:60000});
+  await page.goto(base+'explore/');await page.waitForFunction(count=>document.querySelector('[name="category"]')?.options.length===count,edition.category_count+1,{timeout:60000});
   await page.evaluate(t=>document.body.setAttribute('data-md-color-scheme',t),theme);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await contrast(page);

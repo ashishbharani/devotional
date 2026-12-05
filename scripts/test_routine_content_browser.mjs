@@ -7,6 +7,21 @@ await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.o
 const browser=await chromium.launch(),base='http://127.0.0.1:4359/devotional/',key='hdc-journey-state-v1',libraryKey='hdc-journey-routines-v1';
 const compact=JSON.parse(await readFile('site/assets/works-index.json','utf8'));
 try{
+ const previous=JSON.parse(await readFile('site/assets/legacy-work-refs/0.json','utf8'));
+ const [oldId,[oldTitle,oldPath]]=Object.entries(previous)[0];
+ assert.ok(!compact.works.some(row=>row[6]===oldId),'archive stays outside the active catalogue');
+ const historical=await browser.newContext({serviceWorkers:'block'});
+ await historical.addInitScript(({key,oldId})=>localStorage.setItem(key,JSON.stringify({references:[{type:'work',id:oldId}]})),{key,oldId});
+ const legacyPage=await historical.newPage();
+ await legacyPage.goto(base+'journeys/');
+ const oldLink=legacyPage.locator(`[data-routine-work-id="${oldId}"]`);
+ await oldLink.waitFor();
+ assert.equal(await oldLink.textContent(),'Open '+oldTitle);
+ assert.equal(await oldLink.getAttribute('href'),new URL(oldPath,base).href);
+ await legacyPage.goto(new URL(oldPath,base).href);
+ assert.equal(await legacyPage.locator(`[id="work-${oldId}"]`).count(),1);
+ await historical.close();
+ console.log('PASS saved previous-edition routine resolves through the historical bookmark');
  for(const width of [375,1440]){
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),errors=[];
   context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));

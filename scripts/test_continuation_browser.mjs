@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+const edition=JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json',import.meta.url),'utf8'));
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4345'},stdio:['ignore','pipe','inherit']});
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
 const browser=await chromium.launch(),base='http://127.0.0.1:4345/devotional/';
@@ -59,7 +60,7 @@ try{
    await writeFile(`work/continuation/reset-failure-${width}.json`,JSON.stringify(diagnostic,null,2));await home.screenshot({path:`work/continuation/reset-failure-${width}.png`});throw error;
   }
   await home.goto(base+'explore/?w=Shiva&category=1#filters');
-  await home.waitForFunction(()=>document.querySelector('[data-discovery] [name=category]')?.options.length===43);
+  await home.waitForFunction(count=>document.querySelector('[data-discovery] [name=category]')?.options.length===count,edition.category_count+1);
   assert.equal(await home.locator('[data-discovery] [name=w]').inputValue(),'Shiva');assert.equal(await home.locator('[data-discovery] [name=category]').inputValue(),'1');
   const language=await home.locator('[name=language] option').nth(1).getAttribute('value');
   await home.locator('[name=language]').selectOption(language);assert.equal(new URL(home.url()).searchParams.get('language'),language);

@@ -3,7 +3,7 @@
 A browsable website version of the PDF publication **Hindu Devotional Collection — Reworked Publication 2026**,
 collected & compiled by Ashish Bharani.
 
-* 43,085 works · 42 master categories · ~2,100 deity / tradition sections
+* 100,325 v15 listings · 43 master categories · 2,570 deity / tradition groups
 * Every work links to the same YouTube search the PDF uses
 * Custom **ABP Devotional** theme (on top of Material for MkDocs) that mirrors the PDF: parchment page,
   glossy category-coloured title bars, the 42 coloured master-index bars, the orange-bordered works tables,
@@ -140,15 +140,11 @@ mkdocs.yml                site configuration
 Pages are **generated**, so there are no thousands of Markdown files to maintain. To override any page, drop a
 hand-written file at the same path under `docs/` (e.g. `docs/foreword.md`) — it wins over the generated one.
 
-### Updating from a new edition of the PDF
+### Updating from the HDC v15 PDF
 
-```bash
-uv run --group extract scripts/extract_pdf.py "path/to/Hindu Devotional Collection.pdf"
-uv run mkdocs build
-```
-
-The extractor reads the PDF's layout (table columns, section bars, link annotations, category colours) and
-checks itself against the counts printed in the PDF's Integrated Master Index.
+Follow the [v15 migration review](review/hdc-v15-migration/migration-summary.md) for staging, reconciliation,
+catalogue generation and validation. The older extractor targets a previous layout and rewrites publication
+assets. Use the v15 tools for this edition.
 
 ### Site map
 

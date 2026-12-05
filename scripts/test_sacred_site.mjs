@@ -6,6 +6,7 @@ import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
 
 const site=path.resolve('site'), shots=process.env.SACRED_SCREENSHOTS || 'work/sacred-site';
+const edition=JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json',import.meta.url),'utf8'));
 let bundle=null;
 try{bundle=JSON.parse(await readFile(path.join(site,'assets/stylesheet-bundle.json'),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
 if(bundle){
@@ -15,7 +16,7 @@ if(bundle){
 await mkdir(shots,{recursive:true});
 const categoryRoot='categories/01-deities-sub-deities-and-divine-forms/';
 const categories=(await readdir(path.join(site,'categories'),{withFileTypes:true})).filter(x=>x.isDirectory());
-assert.equal(categories.length,42,'all existing canonical categories retained');
+assert.equal(categories.length,edition.category_count,'all verified canonical categories retained');
 let total=0, portraits=0;
 async function audit(dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
@@ -41,7 +42,7 @@ async function audit(dir) {
 }
 await audit(site);
 assert.ok(portraits>=7,'verified deity artwork propagated, including paginated groups');
-console.log(`PASS shared theme on all ${total} HTML pages, 42 categories, ${portraits} portrait-bearing pages`);
+console.log(`PASS shared theme on all ${total} HTML pages, ${edition.category_count} categories, ${portraits} portrait-bearing pages`);
 const server=createServer(async(req,res)=>{try{
   const url=new URL(req.url,'http://localhost');
   assert.ok(url.pathname.startsWith('/devotional/'));
@@ -97,7 +98,7 @@ try {
         assert.equal(await page.locator('[data-sacred-kind="catalogue"]').count(),1,route);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`all-category layout: ${route} ${width}`);
       }
-      console.log(`PASS all 42 category layouts at ${width}px`);
+      console.log(`PASS all ${edition.category_count} category layouts at ${width}px`);
     }
     assert.deepEqual(errors,[],`no JS errors: ${width} ${theme}`);
     await context.close();
