@@ -703,6 +703,30 @@ def panchang_timing_sections(level=2):
     )
 
 
+def panchang_reading_guide():
+    """Progressive disclosure only; calculation inputs and output remain untouched."""
+    return (
+        '<details class="abp-location-manual" data-panchang-reading-guide>'
+        '<summary>How to read this Panchang</summary>'
+        '<p>Start with the selected date, location and timezone above. The displayed day is location-dependent.</p>'
+        '<dl>'
+        '<dt>Tithi (lunar day)</dt><dd>A 12-degree interval of the Moon’s angular separation from the Sun. '
+        'The principal tithi is the one at local sunrise; its ending time may fall on another civil date.</dd>'
+        '<dt>Vara (weekday)</dt><dd>The traditional weekday used for the Panchang day.</dd>'
+        '<dt>Nakshatra (lunar mansion)</dt><dd>One of 27 divisions of the Moon’s sidereal position.</dd>'
+        '<dt>Yoga (calendar combination)</dt><dd>One of 27 divisions of the sum of the Sun and Moon’s sidereal longitudes.</dd>'
+        '<dt>Karana (half-tithi)</dt><dd>A six-degree interval of the Moon’s angular separation from the Sun.</dd>'
+        '<dt>Paksha and Masa</dt><dd>The lunar fortnight and month. Amanta months end at the new moon; '
+        'Purnimanta months end at the full moon. Select your tradition above.</dd>'
+        '<dt>Local sunrise and sunset</dt><dd>Solar event times for the selected observer. '
+        'Unavailable events must not be interpreted as zero or midnight.</dd>'
+        '</dl>'
+        '<p class="abp-panchang__note">Observances and traditional timing rules may vary by region and sampradaya. '
+        'These explanations are general calendar guidance, not individual astrological advice.</p>'
+        '</details>'
+    )
+
+
 def page_panchang(d):
     return titlebar("Today’s Panchang", "Daily Hindu calendar for your selected location", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--page" data-panchang-view="full" markdown="0">'
@@ -716,6 +740,7 @@ def page_panchang(d):
         '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
         '<p class="abp-panchang__note" data-panchang-field="location"></p>'
         + panchang_status()
+        + panchang_reading_guide()
         + '<dl class="abp-panchang__details" data-panchang-details></dl>'
         + panchang_timing_sections()
         + '<section class="abp-panchang__timings"><h2>Other Panchanga timings &amp; calendar</h2>'
