@@ -43,6 +43,14 @@
     }
   }
   matchMedia(compactQuery).addEventListener('change', arrangeControls);
+  // A descendant of a registered non-home destination belongs to that
+  // section. Never infer an external route or treat the homepage as a prefix.
+  function routeMatch(path, destination) {
+    const clean = value => value.replace(/\/index\.html$/, '/');
+    path = clean(path); destination = clean(destination);
+    if (path === destination) return 'page';
+    return destination.endsWith('/') && path.startsWith(destination) ? 'location' : '';
+  }
   function init() {
     const nav = document.querySelector('#abp-navigation');
     if (!nav) return;
@@ -50,22 +58,30 @@
     const header = document.querySelector('.abp-navigation-shell > .md-header');
     const searchToggle = document.querySelector('[data-md-toggle="search"]');
     if (header && searchToggle && searchToggle.parentElement !== header.parentElement) header.before(searchToggle);
-    nav.querySelectorAll('a').forEach(link => {
-      if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
+    const items = [...nav.querySelectorAll('.abp-navigation__item')];
+    const homePath = new URL(items[0].querySelector('a').href).pathname;
+    const links = [...nav.querySelectorAll('.abp-navigation__item a[href]')];
+    const exact = links.filter(link => routeMatch(location.pathname, new URL(link.href).pathname) === 'page');
+    const ancestors = links.filter(link => {
+      const url = new URL(link.href);
+      return url.origin === location.origin && url.pathname !== homePath &&
+        routeMatch(location.pathname, url.pathname) === 'location';
     });
+    const longest = Math.max(0, ...ancestors.map(link => new URL(link.href).pathname.length));
+    for (const link of links) {
+      if (exact.includes(link)) link.setAttribute('aria-current', 'page');
+      else if (!exact.length && ancestors.includes(link) && new URL(link.href).pathname.length === longest) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
     nav.querySelectorAll('.abp-navigation__item').forEach(item => {
       const category = location.pathname.includes('/categories/') && [...item.querySelectorAll('a[href]')].some(link => new URL(link.href).pathname.endsWith('/master-index/'));
-      item.classList.toggle('is-active', category || !!item.querySelector('[aria-current="page"]'));
+      item.classList.toggle('is-active', category || !!item.querySelector('[aria-current]'));
     });
-    const items = [...nav.querySelectorAll('.abp-navigation__item')];
     document.querySelectorAll('.hdc-bottom-navigation [data-nav-section]').forEach(control => {
       const active = items[Number(control.dataset.navSection) - 1]?.classList.contains('is-active');
       control.classList.toggle('is-active', !!active);
-      if (control.tagName === 'A') {
-        if (active) control.setAttribute('aria-current', new URL(control.href).pathname === location.pathname ? 'page' : 'location');
-        else control.removeAttribute('aria-current');
-      }
+      if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(location.pathname, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
+      else control.removeAttribute('aria-current');
     });
     arrangeControls();
     if (nav.dataset.ready) return;
@@ -75,6 +91,8 @@
     const mobile = matchMedia(compactQuery);
     const sections = [...nav.querySelectorAll('.abp-navigation__section')];
     const panel = button => document.getElementById(button.getAttribute('aria-controls'));
+    let opener = null;
+    const canFocus = el => el?.isConnected && !el.disabled && !el.closest('[inert]') && el.getClientRects().length;
     function collapse(except) {
       sections.forEach(button => {
         if (button === except) return;
@@ -90,9 +108,14 @@
       shade.hidden = true;
       document.querySelectorAll('.md-container, .md-header, .hdc-bottom-navigation').forEach(el => { el.inert = false; });
       document.querySelectorAll('[data-open-section]').forEach(button => button.setAttribute('aria-expanded','false'));
-      if (restore) toggle.focus();
+      if (restore) {
+        const fallback = [opener, toggle, ...sections, ...nav.querySelectorAll('a')].find(canFocus);
+        fallback?.focus({preventScroll:true});
+      }
+      opener = null;
     }
-    function open(sectionId) {
+    function open(sectionId, trigger = toggle) {
+      opener = trigger;
       nav.classList.add('is-open');
       document.documentElement.classList.add('abp-navigation-open');
       toggle.setAttribute('aria-expanded', 'true');
@@ -103,7 +126,7 @@
       else nav.querySelector('.abp-menu-close').focus();
     }
     toggle.addEventListener('click', () => nav.classList.contains('is-open') ? close(true) : open());
-    document.querySelectorAll('[data-open-section]').forEach(button => button.addEventListener('click', () => { open(button.dataset.openSection); button.setAttribute('aria-expanded','true'); }));
+    document.querySelectorAll('[data-open-section]').forEach(button => button.addEventListener('click', () => { open(button.dataset.openSection, button); button.setAttribute('aria-expanded','true'); }));
     nav.querySelector('.abp-menu-close').addEventListener('click', () => close(true));
     shade.addEventListener('click', () => close(true));
     sections.forEach(button => button.addEventListener('click', () => {
@@ -137,7 +160,7 @@
     nav.addEventListener('focusout', event => {
       if (!mobile.matches && !nav.contains(event.relatedTarget)) collapse();
     });
-    mobile.addEventListener('change', () => close());
+    mobile.addEventListener('change', () => close(nav.classList.contains('is-open')));
     // A tablet multi-window transition need not cross a width breakpoint.
     // Close an open drawer and reflow controls after the usable viewport changes.
     const viewportSize = () => `${window.innerWidth}x${window.innerHeight}:${Math.round(window.visualViewport?.width ?? window.innerWidth)}x${Math.round(window.visualViewport?.height ?? window.innerHeight)}`;
@@ -146,7 +169,7 @@
       const size = viewportSize();
       if (size === previousSize) return;
       previousSize = size;
-      if (nav.classList.contains('is-open')) close();
+      if (nav.classList.contains('is-open')) close(true);
       arrangeControls();
     };
     window.addEventListener('resize', onViewportResize);
