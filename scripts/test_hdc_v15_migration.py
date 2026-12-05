@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 from extract_hdc_v15 import GRIDS, HEADERS, Line, cell_text, extract_catalogue
 from reconcile_hdc_v15 import generate, reconcile
+from replacement_hdc_v15 import match_editions
 
 
 def line(text, x, y, bold=False, color=0x2D2925):
@@ -103,6 +104,24 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(appended["count"], 29)
         self.assertTrue(appended["forms"][0]["continued"])
         self.assertEqual(updated["forms"][2]["url"], appended["url"])
+
+
+class ReplacementTests(unittest.TestCase):
+    def test_repeated_title_in_different_groups_does_not_remove_source_listings(self):
+        row = {"category": 1, "group": "Ganesha", "section": "Aarti", "title": "Shared Title",
+               "language": "Marathi", "form": "Aarti", "url": "https://example.org/recording"}
+        old = [row]
+        new = [row, {**row, "category": 2, "group": "Test community"}]
+        pairs, unresolved = match_editions(old, new)
+        self.assertEqual(set(pairs), {0})
+        self.assertEqual(unresolved, set())
+
+    def test_ambiguous_historical_id_is_left_for_review(self):
+        row = {"category": 1, "group": "Ganesha", "section": "Aarti", "title": "Shared Title",
+               "language": "Marathi", "form": "Aarti", "url": "https://example.org/recording"}
+        pairs, unresolved = match_editions([row], [row, row.copy()])
+        self.assertEqual(pairs, {})
+        self.assertEqual(unresolved, {0})
 
 
 if __name__ == "__main__":

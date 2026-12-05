@@ -1,6 +1,21 @@
 # HDC v15 migration review
 
-**Status: the all-category candidate is applied to the isolated migration branch. Publication remains in review.**
+**Status: v15 supersedes the previous PDF. A source-complete replacement is staged locally. Publication is pending historical ID and bookmark compatibility.**
+
+## Full replacement decision
+
+The owner clarified that v15 is a new edition of the same collection. Use its independently counted **100,325 catalogue rows in 43 categories** as the edition. Do not add the old catalogue count on top. Repeated titles and listening links are retained as their actual PDF listings, including where the PDF lists a work under more than one group. This is a count of listings, not a claim that every row is a distinct composition.
+
+`scripts/replacement_hdc_v15.py` writes a replacement `collection.json` outside the checkout and separate reports for historical ID matches and bookmarks. The full candidate has **zero PDF rows omitted and zero old rows appended**. A separate field-by-field comparison verified the candidate against all 100,325 extracted rows. The earlier 79,010-work additive candidate and its held-row dispositions are historical review artifacts. They do not define the scope of the replacement.
+
+The full local preview passed a strict MkDocs build in 280.47 seconds. Search has 100,325 canonical entries and the same verified counts for every category. Desktop and 320px mobile checks passed, including the master index and all 226 Category 43 listings. The complete listing is also available as a CSV in the local replacement audit directory.
+
+Of the 43,085 historical identifiers, **19,907** have a conservatively supported v15 match, and **23,178** still need a match or a legacy fallback. Among matched works, 6,114 move to a different printed catalogue location. The old section audit finds 3,220 targets absent at their previous addresses. All PDF works are included in the candidate regardless of these separate compatibility decisions. Keep the production site unchanged until the previous IDs and bookmarks have a safe migration path.
+
+```powershell
+# --baseline points to a snapshot of the original data files at commit 610b219.
+uv run python scripts/replacement_hdc_v15.py --staging ../hdc-v15-work/staged --annotation-audit ../hdc-v15-work/annotations.json --baseline ../hdc-v15-work/original-edition --output ../hdc-v15-work/full-replacement
+```
 
 The baseline is production commit `610b21989de7a4ea0a6bf6c7d38829f871b89af9` ([successful Pages deployment](https://github.com/ashishbharani/devotional/actions/runs/46551349418)). The PDF is the owner's local HDC v15 nine-column master, 94,384,490 bytes and 10,242 pages. SHA-256: `f4f150a168d6062383f3ff23ede1cf9457f525f2295a96670ae00c1bcdbf5713`. The importer reads catalogue pages 180–10,242 and stages the library from pages 19–28 separately. It reads the original PDF locally and does not write any site files.
 
@@ -39,7 +54,7 @@ The first three rows total 100,325. The matched and unmatched historical counts 
 
 The owner confirmed that the PDF is the surviving source. Continue from the table rows, listening annotations, section labels and existing site evidence. Keep the printed index discrepancies in the record and separate ambiguous same-title or same-link occurrences for review. Do not treat unmatched historical rows as deletions. No production-writing operation is implemented in these staging tools.
 
-## Applied branch catalogue
+## Earlier additive branch catalogue
 
 The migration branch now contains a generated `data/collection.json` with **79,010 works in all 43 categories**. The candidate adds 35,925 source rows after checking titles, listening links and group identity, and updates metadata or provenance for 13,336 historical works with corroborating title, language, form, subsection and listening-link evidence. Published titles, listening URLs, language, form and Tier for existing entries carry forward. The separate library comparison stays staged, with the existing library and hosted Readers retained.
 
