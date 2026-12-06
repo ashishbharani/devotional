@@ -22,3 +22,47 @@
 @media (min-width: 60.01em) {
   .abp-finder__controls { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
 }
+
+/* Catalogue search help and zero-result recovery */
+.md-typeset #catalogue-assist,
+.abp-search-recovery {
+  margin-block: 1rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--abp-ink-3);
+  border-radius: .6rem;
+  background: var(--abp-paper);
+  color: var(--abp-ink);
+}
+.abp-search-assist { scroll-margin-top: 8rem; }
+.md-typeset #catalogue-assist summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .55rem;
+  font-weight: 700;
+}
+.abp-search-assist p,
+.abp-search-recovery p { margin-block: .5rem; }
+.abp-search-assist label { display: block; font-weight: 600; }
+.abp-search-assist input {
+  width: 100%;
+  min-height: 44px;
+  margin-block: .3rem .6rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--abp-ink-3);
+  border-radius: .35rem;
+  background: var(--abp-paper);
+  color: var(--abp-ink);
+  font-size: 1rem;
+}
+.abp-search-assist__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.abp-search-assist .abp-btn,
+.abp-search-recovery .abp-btn { min-height: 44px; white-space: normal; }
+.abp-search-assist [hidden],
+.abp-search-recovery[hidden],
+.abp-search-recovery [hidden] { display: none; }
+.md-typeset .abp-search-assist__examples a { color: var(--abp-link); text-decoration: underline; }
+[data-assist-apply] { overflow-wrap: anywhere; }

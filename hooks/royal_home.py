@@ -57,6 +57,7 @@ def hero():
         '<label for="udhc-query">What would you like to discover?</label><div>'
         '<input id="udhc-query" type="search" name="w" placeholder="Try Hanuman Chalisa, Shiva, a mantra…" required>'
         '<button type="submit">Search <span aria-hidden="true">→</span></button></div></form>'
+        '<a class="udhc-about-link hdc-home-assist" href="find/#catalogue-assist">Help me find a work</a>'
         '<div class="udhc-actions"><a class="udhc-button" href="master-index/">Browse All Categories →</a>'
         '<a class="udhc-button udhc-button--outline" href="library/">Explore Books Library →</a>'
         '<a class="udhc-about-link" href="foreword/">About This Collection →</a></div>'

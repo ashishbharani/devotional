@@ -16,7 +16,7 @@
       control.disabled = disabled;
       control.dataset.installState = state;
       control.setAttribute("aria-disabled", String(disabled));
-      control.setAttribute("aria-label", "Install HDC App");
+      control.setAttribute("aria-label", t("installApp"));
       control.title = "Install Hindu Devotional Collection";
       control.querySelector(".hdc-install-label").textContent = t("installApp");
     });

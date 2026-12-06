@@ -50,7 +50,7 @@
     const formOrder = [...new Set([...data.forms, ...service.index.forms.map(f => f.name)])].filter(Boolean).sort();
     form.insertAdjacentHTML('beforeend', formOrder.map(f => `<option>${esc(f)}</option>`).join(''));
 
-    const more = $("abp-more");
+    const more = $("abp-more"), recovery = $("abp-search-recovery"), clearFilters = $("abp-clear-filters");
     let hits = [], shown = 0;
 
     function row(w, i, reason) {
@@ -120,6 +120,7 @@
       const current = ++sequence;
       const filters = { category: cat.value, language: lang.value, tier: tier.value, form: form.value, identity };
       status.textContent = t('loading');
+      if (recovery) recovery.hidden = true;
       let result;
       try { result = await service.search(q.value.trim(), { ...filters, nodeLimit }); }
       catch { if (root.isConnected) status.textContent = t('errorIndex'); return; }
@@ -171,9 +172,21 @@
       }
       status.textContent = `${hits.length.toLocaleString()} ${t("works")}`;
       renderMore();
+      if (recovery && !hits.length) {
+        recovery.hidden = false;
+        clearFilters.hidden = !Object.values(filters).some(Boolean);
+      }
     }
 
     more.addEventListener("click", renderMore);
+    clearFilters?.addEventListener("click", () => {
+      clearTimeout(timer);
+      [cat, lang, tier, form].forEach(select => { select.value = ""; });
+      identity = "";
+      nodeLimit = 30;
+      q.focus();
+      run("push");
+    });
     q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); run('push'); } });
 
     let timer;
@@ -189,7 +202,8 @@
     q.value = draft.query; cat.value = draft.category; tier.value = draft.tier;
     if (draft.query !== (initialParams.get('w') || '')) identity = '';
     run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false);
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
+    if (!location.hash && document.activeElement === document.body &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }
 
   /* collapse the "jump to form" chips on phones & tablets; keep them open on desktop */
