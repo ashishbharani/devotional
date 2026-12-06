@@ -24,7 +24,7 @@
 }
 
 /* Catalogue search help and zero-result recovery */
-.abp-search-assist,
+.md-typeset #catalogue-assist,
 .abp-search-recovery {
   margin-block: 1rem;
   padding: .65rem .9rem;
@@ -34,7 +34,7 @@
   color: var(--abp-ink);
 }
 .abp-search-assist { scroll-margin-top: 8rem; }
-.abp-search-assist summary {
+.md-typeset #catalogue-assist summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: .55rem;
