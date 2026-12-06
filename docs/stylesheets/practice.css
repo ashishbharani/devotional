@@ -28,3 +28,9 @@
 @media (prefers-reduced-motion: reduce) { .hdc-diya.has-effects.is-lit { animation: none; } }
 html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
 @media print { .hdc-reader .hdc-practice-controls, .hdc-reader [data-reader-link] { display: none; } .hdc-reader { color: #000; background: #fff; border: 0; } .hdc-verse { color: #000; } }
+
+.hdc-gita-picker { margin-block: 1rem; }
+.hdc-gita-picker label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .25rem .5rem .25rem 0; }
+.hdc-gita-picker button, .hdc-gita-picker select { min-height: 44px; max-width: 100%; padding: .25rem .6rem; margin-block: .2rem; border: 1px solid currentColor; border-radius: .35rem; color: inherit; background: transparent; font: inherit; }
+.hdc-gita-picker button:disabled { opacity: .6; }
+.hdc-gita-picker [data-gita-text] { white-space: pre-line; overflow-wrap: anywhere; }
