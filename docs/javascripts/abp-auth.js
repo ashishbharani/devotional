@@ -70,7 +70,7 @@
     if (!user) {
       button.classList.remove("is-signed-in");
       button.setAttribute("aria-label", t("signInGoogle"));
-      button.innerHTML = '<span class="abp-google" aria-hidden="true">G</span><span data-i18n="signIn">Sign in</span>';
+      button.innerHTML = '<span class="abp-google" aria-hidden="true"></span><span data-i18n="signIn">Sign in</span>';
       menu.hidden = true;
       return;
     }
@@ -79,7 +79,7 @@
     button.setAttribute("aria-label", `${t("account")}: ${name}`);
     button.innerHTML = user.photoURL
       ? `<img src="${String(user.photoURL).replace(/[&<>'"]/g, "")}" alt=""><span>${name.replace(/[&<>]/g, "")}</span>`
-      : `<span class="abp-google" aria-hidden="true">G</span><span>${name.replace(/[&<>]/g, "")}</span>`;
+      : `<span class="abp-google" aria-hidden="true"></span><span>${name.replace(/[&<>]/g, "")}</span>`;
   }
 
   function init() {

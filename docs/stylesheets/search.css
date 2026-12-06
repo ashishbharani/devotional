@@ -64,4 +64,5 @@
 .abp-search-assist [hidden],
 .abp-search-recovery[hidden],
 .abp-search-recovery [hidden] { display: none; }
+.md-typeset .abp-search-assist__examples a { color: var(--abp-link); text-decoration: underline; }
 [data-assist-apply] { overflow-wrap: anywhere; }

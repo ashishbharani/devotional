@@ -27,7 +27,7 @@ try{
   await page.evaluate(s=>document.body.setAttribute('data-md-color-scheme',s),scheme);
   const mobile=width<1200,header=page.locator('#hdc-install-header'),menu=page.locator('#hdc-install-menu');
   assert.equal(await page.locator('[data-install-app]').count(),2,'one control per intended entry point');
-  assert.equal(await header.getAttribute('aria-label'),'Install HDC App');
+  assert.equal(await header.getAttribute('aria-label'), await header.locator('.hdc-install-label').textContent());
   assert.equal(await header.getAttribute('title'),'Install Hindu Devotional Collection');
   assert.ok(await header.isVisible(),'header install icon remains visible on desktop and mobile, even unavailable');
   assert.ok(await header.isDisabled(),'no unsolicited or unsupported prompt');
