@@ -224,7 +224,7 @@ body { background: var(--abp-paper); }
 }
 .abp-table col.c-n { width: 3%; }      .abp-table col.c-w { width: 25%; }
 .abp-table col.c-lang { width: 7.5%; } .abp-table col.c-form { width: 7.5%; }
-.abp-table col.c-tier { width: 4%; }   .abp-table col.c-singer { width: 15.5%; }
+.abp-table col.c-tier { width: 7%; }   .abp-table col.c-singer { width: 12.5%; }
 .abp-table col.c-purp { width: 14.5%; }.abp-table col.c-time { width: 8%; }
 .abp-table col.c-jyo { width: 8%; }    .abp-table col.c-aff { width: 9.5%; }
 
@@ -1202,3 +1202,6 @@ html { scroll-padding-top: 3.4rem; }
   .abp-panchang-calendar__day span { font-size: .65rem; }
   .abp-panchang-calendar__day small { font-size: .58rem; line-height: 1.4; }
 }
+
+.abp-table td.tier { overflow-wrap:anywhere; }
+.abp-country-note { font-size:.72rem; color:var(--abp-ink-3); }

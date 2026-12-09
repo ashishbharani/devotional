@@ -41,6 +41,7 @@ from scripts.search_index import build_search  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
+from hooks import catalogue_country as country  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -67,7 +68,7 @@ COLUMNS = [
     ("Works", "w"),
     ("Language", "lang"),
     ("Form", "form"),
-    ("Tier", "tier"),
+    ("Country", "tier"),
     ("Preferred Singer / Recitation", "singer"),
     ("Traditional Purposes", "purp"),
     ("Best Time", "time"),
@@ -86,7 +87,7 @@ I18N_TEXT = {
     "Works": "works",
     "Language": "language",
     "Form": "form",
-    "Tier": "tier",
+    "Country": "country",
     "Preferred Singer / Recitation": "singer",
     "Traditional Purposes": "purposes",
     "Best Time": "bestTime",
@@ -309,9 +310,12 @@ def _summary(report: dict) -> None:
 def load():
     global _data
     if _data is None:
-        _data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        _data = country.source_edition(DATA_FILE)
+        worldwide = country.validate_worldwide(json.loads((ROOT / "data" / "worldwide-works.json").read_text(encoding="utf-8")))
         report = {"corrections": _read_csv(CORRECTIONS_FILE), "additions": _read_csv(ADDITIONS_FILE), "applied": 0, "added": 0}
         known = {str(c["num"]) for c in _data["categories"]}
+        if set(worldwide) - {int(n) for n in known}:
+            raise ValueError("Worldwide import refers to an unknown canonical category")
         for name in ("corrections", "additions"):
             for row in report[name]:
                 if row.get("category", "").split(".")[0].strip() not in known:
@@ -323,6 +327,7 @@ def load():
                         work["cwid"] = canonical_work_id(
                             cat["num"], source_group["name"], source_form["name"], work
                         )
+                        work["_catalogue_v15"] = True
             merged: OrderedDict[str, dict] = OrderedDict()
             for g in cat["groups"]:
                 tgt = merged.setdefault(g["name"], {"name": g["name"], "page": g["page"], "forms": OrderedDict()})
@@ -330,6 +335,7 @@ def load():
                     base = CONTINUED.sub("", f["name"]).strip()
                     tgt["forms"].setdefault(base, []).extend(f["works"])
             apply_community_edits(cat, merged, report)
+            country.append_worldwide(merged, worldwide.get(cat["num"], ()))
             used = set()
             groups = []
             for g in merged.values():
@@ -371,10 +377,11 @@ def split_parts(cat: dict, g: dict) -> None:
     parts, cur, count, n = [], None, 0, 0
     # Paginate historical rows exactly as before. Appending the new edition
     # afterwards preserves each old part URL, form anchor and work landing.
-    for additions in (False, True):
+    for edition in ("legacy", "v15", "worldwide"):
         cur, count = None, 0
         for f in g["forms"]:
-            works = [w for w in f["works"] if bool(w.get("v15_addition")) == additions]
+            works = [w for w in f["works"] if
+                     ("worldwide" if w.get("_worldwide") else "v15" if w.get("v15_addition") else "legacy") == edition]
             i = 0
             while i < len(works):
                 remaining = len(works) - i
@@ -931,6 +938,20 @@ def cell(v: str, cls: str, label: str) -> str:
     return f'<td class="{cls}" data-label="{label}"{i18n}{value_i18n}{transliterate}>{esc(v)}</td>'
 
 
+def country_cell(work):
+    codes = country.codes(work)
+    if not codes:
+        label = '<span data-i18n="countryUnverified">Unverified</span>'
+    elif codes == ("IN",):
+        label = '<span data-i18n="countryIndia">India</span>'
+    else:
+        label = esc(", ".join(country.COUNTRY_NAMES[code] for code in codes))
+    record = work.get("_worldwide")
+    if record:
+        label += f' <a href="{esc(record["source"])}" rel="noopener noreferrer" target="_blank" title="{esc(record["source_title"])}">Source</a>'
+    return f'<td class="tier" data-label="Country" data-i18n-label="country">{label}</td>'
+
+
 def part_nav(g, part, where="top") -> str:
     if len(g["parts"]) == 1:
         return ""
@@ -992,7 +1013,7 @@ def page_group(c, g, part):
                 'aria-pressed="false" data-i18n-aria="addFavourite" aria-label="Add to favourites"><span aria-hidden="true">♡</span></button></th>'
                 + cell(w["language"], "lang", "Language")
                 + cell(w["form"], "form", "Form")
-                + f'<td class="tier" data-label="Tier" data-i18n-label="tier"><span class="abp-tier abp-tier--{esc(w["tier"].lower())}">{esc(w["tier"] or "—")}</span></td>'
+                + country_cell(w)
                 + cell(w["singer"], "singer", "Preferred Singer / Recitation")
                 + cell(w["purposes"], "purp", "Traditional Purposes")
                 + cell(w["best_time"], "time", "Best Time")
@@ -1023,8 +1044,9 @@ def page_find(d):
         f'<select id="abp-cat" aria-label="Category" data-i18n-aria="category"><option value="" data-i18n="allCategories">All categories</option>{opts}</select>'
         '<select id="abp-lang" aria-label="Language" data-i18n-aria="language"><option value="" data-i18n="allLanguages">All languages</option></select>'
         '<select id="abp-form" aria-label="Devotional form"><option value="">All devotional forms</option></select>'
-        '<select id="abp-tier" aria-label="Tier" data-i18n-aria="tier"><option value="" data-i18n="allTiers">All tiers</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option></select>'
-        "</div>\n"
+        '<select id="abp-country" aria-label="Country" data-i18n-aria="country"><option value="" data-i18n="allCountries">All countries</option></select>'
+        '</div><p class="abp-country-note">Country indicates a catalogue association, not necessarily where a work was composed. The original v15 collection is classified as India.</p>'
+        '<p id="abp-legacy-tier-note" hidden>Only showing matches for the legacy filter in this link. <button type="button" id="abp-clear-legacy-tier">Remove old filter</button></p>\n'
         '<details class="abp-search-assist" id="catalogue-assist">'
         '<summary>Help me find a work</summary>'
         '<form data-assist-form hidden>'
@@ -1052,7 +1074,7 @@ def page_find(d):
         '<div class="abp-sheet"><table class="abp-table abp-table--finder" role="table"><caption class="abp-sr" data-i18n="searchResults">Search results</caption>'
         '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="n">Number</th><th role="columnheader" scope="col" class="w" data-i18n="works">Works</th>'
         '<th role="columnheader" scope="col" class="lang" data-i18n="language">Language</th><th role="columnheader" scope="col" class="form" data-i18n="form">Form</th>'
-        '<th role="columnheader" scope="col" class="tier" data-i18n="tier">Tier</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
+        '<th role="columnheader" scope="col" class="tier" data-i18n="country">Country</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
         '<tbody id="abp-results" role="rowgroup"></tbody></table></div>\n'
         '<p class="abp-finder__more"><button type="button" class="abp-btn abp-btn--big" id="abp-more" data-i18n="showMore" hidden>Show more results</button></p>\n'
         "</div>\n"
@@ -1180,8 +1202,17 @@ def works_index(d) -> str:
                         fi[w["form"]] = len(forms)
                         forms.append(w["form"])
                     url = 0 if w["url"] == YT + quote_plus(w["title"]) else w["url"]
-                    rows.append([w["title"], url, li[w["language"]], fi[w["form"]], w["tier"], pi[key], w["cwid"]])
-    return json.dumps({"langs": langs, "forms": forms, "places": places, "works": rows}, ensure_ascii=False, separators=(",", ":"))
+                    row = [w["title"], url, li[w["language"]], fi[w["form"]], w["tier"], pi[key], w["cwid"]]
+                    # An absent tail is permitted ONLY on the verified source edition.
+                    if not w.get("_catalogue_v15"):
+                        row.append(list(country.codes(w)))
+                    rows.append(row)
+    selected = {country.BASELINE_CODE} | {code for row in rows if len(row) > 7 for code in row[7]}
+    labels = {code: country.COUNTRY_NAMES[code] for code in sorted(selected)}
+    return json.dumps({"langs": langs, "forms": forms, "places": places, "works": rows,
+                       "countries": {"baseline": country.BASELINE_CODE, "labels": labels,
+                                     "hasUnverified": any(len(row) > 7 and not row[7] for row in rows)}},
+                      ensure_ascii=False, separators=(",", ":"))
 
 
 # --------------------------------------------------------------------------- mkdocs events

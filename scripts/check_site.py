@@ -108,7 +108,10 @@ def main() -> int:
 
     index_path = site / "assets" / "works-index.json"
     edition = json.loads((root / "data" / "hdc-v15-edition.json").read_text(encoding="utf-8"))
-    expected_works = edition["work_count"]
+    overlay = json.loads((root / "data" / "worldwide-works.json").read_text(encoding="utf-8"))["records"]
+    expected_extensions = {"HDL2-CWID-" + hashlib.sha256(("worldwide:" + row["id"]).encode()).hexdigest()[:20].upper():
+                           (row["category"], [tag["code"] for tag in row["countries"]]) for row in overlay}
+    expected_works = edition["work_count"] + len(overlay)
     require(hashlib.sha256((root / "data" / "collection.json").read_bytes()).hexdigest() == edition["candidate_sha256"],
             "catalogue bytes do not match the verified edition manifest", errors)
     require(index_path.is_file(), "canonical works index is missing", errors)
@@ -120,9 +123,12 @@ def main() -> int:
         require(len(ids) == expected_works, "not every indexed work has a canonical ID", errors)
         require(len(set(ids)) == len(ids), "canonical work IDs are not unique", errors)
         require(all(work_id.startswith("HDL2-CWID-") for work_id in ids), "canonical work ID format is invalid", errors)
-        actual_counts = Counter(str(works["places"][work[5]][1]) for work in works["works"])
+        actual_counts = Counter(str(works["places"][work[5]][1]) for work in works["works"] if len(work) == 7)
         require(dict(actual_counts) == edition["verified_category_counts"],
-                "indexed works per category differ from the edition manifest", errors)
+                "indexed v15 works per category differ from the edition manifest", errors)
+        require(works.get("countries", {}).get("baseline") == "IN", "verified v15 edition must be classified India", errors)
+        actual_extensions = {work[6]: (works["places"][work[5]][1], work[7]) for work in works["works"] if len(work) > 7}
+        require(actual_extensions == expected_extensions, "worldwide country extensions disagree with reviewed overlay", errors)
         for place, *_ in works.get("places", [])[:: max(1, len(works.get("places", [])) // 6)]:
             path = place.split("#", 1)[0].strip("/")
             require((site / path / "index.html").is_file(), f"canonical work location is missing: {path}", errors)
