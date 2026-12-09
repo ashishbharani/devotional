@@ -23,7 +23,7 @@ Do not provide passwords, card PINs, OTPs or complete banking credentials to Hin
 
 If a payment is lawfully accepted under a future facility, the payment and refund terms presented at that time apply, subject to mandatory law. A voluntary contribution does not create an unconditional right to reversal after lawful application of funds, but nothing excludes mandatory rights concerning an unauthorised, duplicate or erroneous transaction or legally required refund.
 
-For suspected fraud, contact your bank or payment provider immediately. For a payment represented as relating to Hindu Divine Cosmos, contact [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com) with the amount, date, transaction reference, reason and safe proof. Never supply an OTP or banking password. Hindu Divine Cosmos will consider the matter according to applicable law and payment-provider requirements; approved refunds ordinarily use the original lawful payment route. No private procedure bars a statutory or banking remedy.
+For suspected fraud, contact your bank or payment provider immediately. For a payment represented as relating to Hindu Divine Cosmos, contact [hindudivinecosmos@gmail.com](mailto:hindudivinecosmos@gmail.com) with the amount, date, transaction reference, reason and safe proof. Never supply an OTP or banking password. Hindu Divine Cosmos will consider the matter according to applicable law and payment-provider requirements; approved refunds ordinarily use the original lawful payment route. No private procedure bars a statutory or banking remedy.
 
 ## 4. Related policies
 

@@ -121,7 +121,7 @@ def main():
     assert len([i for i in legal.ids if i.startswith("part-")]) == 18
     assert all(f"appendix-{letter}" in legal.ids for letter in "abcd"), "legacy anchors"
     assert "Effective 1 December 2026" in normalise(legal)
-    assert "bharani.law.chambers@gmail.com" in normalise(legal)
+    assert "hindudivinecosmos@gmail.com" in normalise(legal)
     for anchor in ("#clause-70", "#clause-72", "#part-xviii"):
         assert any(a.get("href") == anchor for a in legal.links), anchor
     assert not (ROOT / "site/assets/pdfs/disclaimer.pdf").exists()

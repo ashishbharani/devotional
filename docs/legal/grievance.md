@@ -9,7 +9,7 @@ description: Current operative policy of Hindu Divine Cosmos.
 
 ## 1. Designated contact
 
-Adv. R.K. Bharani, designated grievance contact under the Terms and Conditions; email [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com); postal address P-37, P.O. Lane, Tis Hazari Courts, Delhi, India – 110054. Use a clear subject: Hindu Divine Cosmos Correction, Copyright Notice, Privacy Request, Security Report, Urgent Grievance or Formal Legal Notice. For ordinary reports, the site's feedback facility is also available. Email/form submission is not automatically service of court process or the statutory actual-knowledge event.
+Adv. R.K. Bharani, designated grievance contact under the Terms and Conditions; email [hindudivinecosmos@gmail.com](mailto:hindudivinecosmos@gmail.com). Use a clear subject: Hindu Divine Cosmos Correction, Copyright Notice, Privacy Request, Security Report, Urgent Grievance or Formal Legal Notice. For ordinary reports, the site's feedback facility is also available. Email/form submission is not automatically service of court process or the statutory actual-knowledge event.
 
 ## 2. What to provide
 
