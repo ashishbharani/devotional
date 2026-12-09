@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const site = path.resolve(process.env.PANCHANG_TEST_SITE || path.join(root, "site"));
-const brandName = "HDC — Hindu Devotional Collection";
+const brandName = "Hindu Divine Cosmos";
 const brandWidths = [320, 360, 375, 390, 412, 768, 1024, 1440];
 const shots = process.env.PANCHANG_SCREENSHOTS;
 if (shots) await mkdir(shots, { recursive: true });
@@ -91,21 +91,18 @@ try {
     assert.equal(await cover.locator("img").evaluate((image) => getComputedStyle(image).cursor), "auto");
     assert.equal(await page.locator(".udhc-hero a:not(.udhc-button):not(.udhc-about-link), .udhc-hero [onclick], .udhc-hero area").count(), 0);
     assert.equal(await page.locator("h1").count(), 1);
-    assert.equal(await page.locator("h1").innerText(), "HINDU DEVOTIONAL COLLECTION");
+    assert.equal(await page.locator("h1").innerText(), "HINDU DIVINE COSMOS");
     await page.locator("#udhc-title").focus();
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => !!document.activeElement.closest(".udhc-hero-art")), false, `${width}px: Tab skips the non-interactive picture`);
     assert.ok(await page.locator('a[href$="library/"]').count() > 0, "legitimate library navigation remains");
     assert.ok(await page.locator('a[href$="master-index/"]').count() > 0, "legitimate devotional navigation remains");
-    assert.equal((await page.locator(".md-header__topic").first().innerText()).trim(), width < 1200 ? "HDC" : brandName, `${width}px: approved responsive header brand text`);
+    assert.equal((await page.locator(".md-header__topic").first().innerText()).trim(), brandName, `${width}px: approved responsive header brand text`);
     assert.equal(await page.locator('a[data-md-component="logo"]').getAttribute('aria-label'), brandName, 'compact logo retains full accessible branding');
-    // Desktop uses the approved board wordmark; the semantic title remains
-    // accessible but visually clipped. Mobile retains the live HDC text.
-    const visibleBrand = page.locator(width < 1200 ? '.md-header__title' : '.hdc-wordmark-desktop');
+    // The new wordmark is real text on desktop and mobile.
+    const visibleBrand = page.locator('.md-header__title');
     assert.ok(await visibleBrand.isVisible(), `${width}px: header brand remains visible`);
     if (width >= 1200) {
-      await visibleBrand.evaluate(image => image.decode());
-      assert.ok(await visibleBrand.evaluate(image => image.naturalWidth > 0 && image.getBoundingClientRect().width >= 430), 'desktop wordmark loads at readable size');
     }
     const brandBox = await visibleBrand.boundingBox();
     assert.ok(brandBox && brandBox.x >= -1 && brandBox.x + brandBox.width <= width + 1, `${width}px: header brand stays inside the viewport`);
@@ -147,7 +144,7 @@ try {
     await page.goto(base);
     const manifest = await page.evaluate(async () => (await fetch("manifest.webmanifest")).json());
     assert.equal(manifest.name, brandName);
-    assert.equal(manifest.short_name, "HDC");
+    assert.equal(manifest.short_name, brandName);
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     await context.setOffline(true);

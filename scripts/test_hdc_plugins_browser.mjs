@@ -4,7 +4,7 @@ import {readFile,stat,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium} from 'playwright';
 
-const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='HDC — Hindu Devotional Collection';
+const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='Hindu Divine Cosmos';
 const shots=process.env.HDC_SCREENSHOTS || 'work/hdc-plugin-audit';
 await mkdir(shots,{recursive:true});
 const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-directory','abp-japa','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
@@ -31,7 +31,7 @@ try {
   await page.goto(base);
   assert.equal(await page.title(),brand);
   for(const name of scripts)assert.equal(await page.locator(`script[src$="javascripts/${name}.js"]`).count(),1,`connected once: ${name}`);
-  assert.equal(await page.locator('.md-header__topic').first().innerText(),width<1200?'HDC':brand);
+  assert.equal(await page.locator('.md-header__topic').first().innerText(),brand);
   assert.equal(await page.locator('a[data-md-component="logo"]').getAttribute('aria-label'),brand);
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:UDHC|UHDC)\b|Ultimate Hindu Devotional/i);
   await page.evaluate(()=>localStorage.setItem('abp-japa-state-v1',JSON.stringify({name:'Preserved practice',count:12,target:108,today:12,day:[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,'0'),String(new Date().getDate()).padStart(2,'0')].join('-')})));
@@ -106,7 +106,7 @@ try {
   }
   assert.deepEqual(errors,[]);
   await context.close();
-  console.log(`PASS HDC plugins ${width}px: imports, guest favourites/legacy DB, Japa/legacy state, language, accessibility, persistent theme, navigation, console`);
+  console.log(`PASS Hindu Divine Cosmos plugins ${width}px: imports, guest favourites/legacy DB, Japa/legacy state, language, accessibility, persistent theme, navigation, console`);
  }
  const context=await browser.newContext({serviceWorkers:'allow'}),page=await context.newPage();
  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
@@ -127,5 +127,5 @@ try {
  await page.goto(base+'offline/');
  assert.equal(await page.title(),'You are offline | '+brand);
  await context.close();
- console.log('PASS HDC PWA: real first-install precache includes makeover styles; offline homepage, fallback and canonical branding');
+ console.log('PASS Hindu Divine Cosmos PWA: real first-install precache includes makeover styles; offline homepage, fallback and canonical branding');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

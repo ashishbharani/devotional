@@ -29,8 +29,8 @@ try {
    const ornament=await page.locator('.abp-navigation').evaluate(el=>getComputedStyle(el,'::after').backgroundImage);
    assert.match(ornament,/navigation-lotus/,'approved central lotus divider is actually rendered');
    assert.equal(await page.locator('.hdc-brand-long').evaluate(el=>getComputedStyle(el.parentElement).fontWeight),'400');
-   const wordmark=await page.locator('.hdc-wordmark-desktop').boundingBox();
-   assert.ok(wordmark.width>=430 && Math.abs(wordmark.width/wordmark.height-562/75)<.01,'approved desktop wordmark is full-size and not stretched');
+   const wordmark=await page.locator('.hdc-brand-long').boundingBox();
+   assert.ok(wordmark && wordmark.width>145,'full site name remains readable on desktop');
    if(theme==='abp-dark')assert.equal(await page.locator('.abp-navigation__item > a > .hdc-icon').first().evaluate(el=>getComputedStyle(el).color),'rgb(255, 223, 148)','dark-mode navigation icons use the approved bright gold');
    const list=await page.locator('.abp-navigation__list').boundingBox();
    assert.ok(list.width/header.width>.88,'secondary navigation fills the reference header width');
@@ -79,7 +79,7 @@ try {
       assert.equal(await pane.locator('.hdc-bottom-navigation').evaluate(el=>getComputedStyle(el).borderTopWidth),'2px','approved gold dock outline retained');
     } else {
       assert.equal(await pane.locator('.abp-menu-toggle').isVisible(),false,'no redundant hamburger on wide full-screen tablet');
-      assert.ok(await pane.locator('.hdc-header .hdc-wordmark-desktop').isVisible(),'exact approved desktop wordmark is present');
+      assert.ok(await pane.locator('.hdc-header .hdc-brand-long').isVisible(),'full desktop wordmark is present');
     }
     assert.ok(await pane.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal overflow after window transition');
     await pane.screenshot({path:`work/header-fidelity/tablet-${width}x${height}-${layout}.png`});
