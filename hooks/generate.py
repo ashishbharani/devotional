@@ -542,21 +542,31 @@ def page_rules(d):
 
 
 LIBRARY_READERS = json.loads((ROOT / "hooks" / "library_readers.json").read_text(encoding="utf-8"))
+LIBRARY_V15 = json.loads((ROOT / "hooks" / "library_v15.json").read_text(encoding="utf-8"))["shelves"]
+LIBRARY_BUTTONS = {
+    "open": ("OPEN", "Open {t}"),
+    "english": ("ENGLISH", "{t} in English"),
+    "hindi": ("HINDI", "{t} in Hindi"),
+    "sanskrit": ("SANSKRIT", "{t} in Sanskrit"),
+    "find_english": ("FIND EN", "FIND EN: Search for {t} in English"),
+    "find_hindi": ("FIND HI", "FIND HI: Search for {t} in Hindi"),
+    "find_text": ("FIND TEXT", "FIND TEXT: Search for the text of {t}"),
+    "listen": ("LISTEN", "Listen to {t} on YouTube"),
+}
 
 
 def library_content(d):
     out = []
-    for shelf in d["library"]:
+    for shelf in (*d["library"], *LIBRARY_V15):
         out.append(f'<h2 class="abp-shelf">{esc(shelf["subtitle"].title().replace("•", "·"))}</h2>\n')
         cards = []
         for b in shelf["books"]:
             reader = LIBRARY_READERS.get(b["title"], {})
             links = {**b["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
-            names = {"open": "Open {t}", "english": "{t} in English", "hindi": "{t} in Hindi", "listen": "Listen to {t} on YouTube"}
             btns = "".join(
                 f'<a class="abp-btn" href="{esc(links[k])}" target="_blank" rel="noopener noreferrer" '
-                f'aria-label="{esc(names[k].format(t=b["title"]))} (opens in a new tab)">{k.upper()}</a>'
-                for k in ("open", "english", "hindi", "listen")
+                f'aria-label="{esc(name.format(t=b["title"]))} (opens in a new tab)">{label}</a>'
+                for k, (label, name) in LIBRARY_BUTTONS.items()
                 if k in links
             )
             cards.append(
@@ -572,6 +582,8 @@ def library_content(d):
 def page_library(d):
     return (
         titlebar("Hindu Scriptures & Books Library", "Epics · Vedas · Upanishads · Puranas · Darshana", "abp-titlebar--slate")
+        + '<p class="abp-library-help">Browse 80 titles from the v15 collection. '
+          'FIND buttons open a search for an available edition. Reading and listening links open on external sites.</p>'
         + library_content(d)
     )
 
