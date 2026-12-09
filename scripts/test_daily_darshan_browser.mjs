@@ -80,5 +80,29 @@ try {
     dispatchEvent(new Event('pageshow'));
   });
   assert.equal(await page.locator('[data-daily-resume]').isVisible(),false,'blocked storage keeps neutral paths usable');
-  await context.close();console.log('PASS invalid storage, guest fallback, cross-tab resume and clearing');
+  // Actual chapter interactions update the same local Reader store.
+  await other.goto(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
+  await other.locator('[data-bookmark]').click();
+  const savedLink=page.locator('[data-daily-reader] a');
+  await page.waitForFunction(()=>document.querySelector('[data-daily-reader] a')?.getAttribute('href')==='/devotional/reader/bhagavad-gita/chapter-1/#gita-1-1');
+  assert.equal(await savedLink.isVisible(),true);
+  await savedLink.click();
+  await page.waitForURL(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
+  await page.goto(base);
+  await other.goto(base+'reader/ramcharitmanas/chapter-7/part-6/#manas-7-130');
+  await other.locator('[data-read]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-daily-reader] a')?.getAttribute('href')==='/devotional/reader/ramcharitmanas/chapter-7/part-6/#manas-7-130');
+  await savedLink.click();
+  await page.waitForURL(base+'reader/ramcharitmanas/chapter-7/part-6/#manas-7-130');
+  await page.goto(base);
+  // No external, traversal, query-bearing or cross-scope saved link.
+  for (const invalid of ['https://example.org/reader/book/chapter-1/','//example.org/reader/book/chapter-1/','/reader/book/chapter-1/','/devotional/reader/../reader/book/chapter-1/','/devotional/reader/book/chapter-1/?private=1']) {
+    await page.evaluate(path=>{localStorage.setItem('hdc-reader-v1',JSON.stringify({lastPassage:'gita-1-1',lastReadingPath:path,passages:{'gita-1-1':{bookmark:true}}}));dispatchEvent(new StorageEvent('storage',{key:'hdc-reader-v1'}));},invalid);
+    assert.equal(await page.locator('[data-daily-reader]').isVisible(),false);
+  }
+  await page.evaluate(()=>{localStorage.setItem('hdc-reader-v1','{"bookmark":true}');dispatchEvent(new StorageEvent('storage',{key:'hdc-reader-v1'}));});
+  assert.equal(await savedLink.isVisible(),true,'legacy bookmark remains usable');
+  assert.equal(new URL(await savedLink.getAttribute('href'),base).href,base+'reader/bhagavad-gita/chapter-2/#gita-2-47');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('hdc-reader-v1')),'{"bookmark":true}','resume reads but never migrates user records');
+  await context.close();console.log('PASS invalid storage, guest fallback, cross-tab resume, exact chapter links, unsafe path rejection and legacy compatibility');
 } finally {await browser.close();server.kill();}
