@@ -12,6 +12,7 @@ collected & compiled by Ashish Bharani.
 * Light "parchment" and dark "lamp-light" colour schemes, responsive card layout on phones
 * **Find a Work** page: instant client-side search over all works with category / language / tier filters
   (link straight to a search with `find/?w=hanuman+chalisa`)
+* **Catalogue Search Assist**: turn a short English request into a search you can review. Guided search runs locally in the page. Supported desktop browsers can optionally use their on-device AI to suggest search terms. No API key or account is required.
 * **A–Z Directory**: fast, letter-by-letter browsing from the same canonical work index, rendered in small batches
 * **Japa / Devotional Counter**: private, device-local counting with 108-bead mala totals, targets, undo and persistence
 * Optional **Google sign-in and favourites**: guests use a local IndexedDB store; signed-in users synchronize only their saved-work metadata through their own protected Firestore path

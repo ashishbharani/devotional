@@ -149,8 +149,45 @@ export class SearchEngine {
     return result;
   }
 
+  // Bounded grammar; never infer religious relationships or reinterpret exact titles.
+  interpretIntent(query) {
+    const original = phrase(query);
+    if (!original || original.length > 300 || this.titleRows.has(original) || this.aliases.has(original)) return null;
+    let core = original, language = '';
+    const identity = value => this.aliases.get(value)?.some(a => a.entity);
+    const form = value => this.aliases.get(value)?.some(a => a.form);
+    core = core.replace(/^(?:please )?(?:find(?: me)?|show me|search for|look for|i am looking for|i want to find) /, '');
+    if (/^मुझे .+ (?:दिखाओ|दिखाइए)$/.test(core)) core = core.replace(/^मुझे /, '').replace(/ (?:दिखाओ|दिखाइए)$/, '');
+    for (const item of this.index.languages) {
+      for (const alias of [item.name, ...item.aliases]) {
+        const key = phrase(alias);
+        const suffix = [' in ' + key, ' ' + key + ' में'].find(s => core.endsWith(s) && core.length > s.length);
+        if (!suffix) continue;
+        core = core.slice(0, -suffix.length); language = item.name; break;
+      }
+      if (language) break;
+    }
+    // Generic prayer requests are not a canonical form. Require a verified identity.
+    const generic = core.match(/^(?:prayers?|devotional works?) (?:for|of|to) (.+)$/) ||
+      core.match(/^(.+) (?:prayers?|devotional works?)$/);
+    if (generic && identity(generic[1])) core = generic[1];
+    const hindi = core.match(/^(.+) (?:की|के|का) (.+)$/);
+    if (hindi && identity(hindi[1]) && (form(hindi[2]) || ['प्रार्थना','प्रार्थनाएँ'].includes(hindi[2]))) {
+      core = hindi[1] + (form(hindi[2]) ? ' ' + hindi[2] : '');
+    }
+    const plural = core.match(/^(.+) (aartis|bhajans|mantras|stotras|chalisas|kirtans)$/);
+    if (plural && identity(plural[1]) && form(plural[2].slice(0, -1))) core = plural[1] + ' ' + plural[2].slice(0, -1);
+    const words = tokens(core);
+    const known = this.titleRows.has(core) || words.some((_, i) =>
+      words.slice(i, i + 8).some((_, j) => this.aliases.get(words.slice(i, i + j + 1).join(' '))?.some(a => a.entity || a.work || a.node || a.form)));
+    if (!known || (!language && core === original)) return null;
+    return { query: core, language };
+  }
+
   search(query, filters = {}) {
-    const began = performance.now(), parsed = this.resolve(query), full = phrase(query);
+    const began = performance.now(), intent = filters.literal ? null : this.interpretIntent(query);
+    const effectiveQuery = intent?.query ?? query;
+    const parsed = this.resolve(effectiveQuery), full = phrase(effectiveQuery);
     let ids = [...new Set(parsed.matches.filter(m => m.entity).map(m => m.entity))];
     if (filters.identity && this.entities.has(filters.identity)) ids = [filters.identity];
     const identities = ids.map(id => {
@@ -179,10 +216,12 @@ export class SearchEngine {
     for (const name of formNames) constrain(union([...(this.formMatches.get(name) || [])].map(id => this.facets.form.get(id) || [])));
     if (languages.length) constrain(union(this.recordedLanguages.flatMap((name, id) =>
       languages.some(language => (' ' + name + ' ').includes(' ' + language + ' ')) ? [this.facets.language.get(id) || []] : [])));
+    if (intent?.language) constrain(union(this.recordedLanguages.flatMap((name, id) =>
+      (' ' + name + ' ').includes(' ' + phrase(intent.language) + ' ') ? [this.facets.language.get(id) || []] : [])));
     if (filters.category) constrain(this.facets.category.get(Number(filters.category)) || new Set());
     if (filters.language !== undefined && filters.language !== '') constrain(this.facets.language.get(Number(filters.language)) || new Set());
     if (filters.tier) constrain(this.facets.tier.get(filters.tier) || new Set());
-    if (!candidates) candidates = new Set(full || Object.entries(filters).some(([key, value]) => key !== 'nodeLimit' && Boolean(value)) ? this.allRows : []);
+    if (!candidates) candidates = new Set(full || Object.entries(filters).some(([key, value]) => !['nodeLimit', 'literal'].includes(key) && Boolean(value)) ? this.allRows : []);
     for (const row of this.titleRows.get(full) || []) candidates.add(row);
     const hits = [], seen = new Set();
     for (const index of candidates) {
@@ -191,6 +230,8 @@ export class SearchEngine {
       if (filters.language !== undefined && filters.language !== '' && work[2] !== Number(filters.language)) continue;
       if (filters.tier && work[4] !== filters.tier) continue;
       const recordedLanguage = this.recordedLanguages[work[2]];
+      // Even exact-title candidates must respect an explicit intent language.
+      if (intent?.language && !(' ' + recordedLanguage + ' ').includes(' ' + phrase(intent.language) + ' ')) continue;
       const exactTitle = this.titles[index] === full;
       if (!exactTitle && languages.length && !languages.some(name => (' ' + recordedLanguage + ' ').includes(' ' + name + ' '))) continue;
       const requiredForms = exactTitle ? filters.form ? [phrase(filters.form)] : [] : formNames;
@@ -213,7 +254,7 @@ export class SearchEngine {
       .filter(n => !filters.category || n.category === Number(filters.category));
     const nodes = nodeHits.slice(0, Math.max(30, Math.min(10000, Number(filters.nodeLimit) || 30)));
     return { hits, identities, nodes, nodeCount: nodeHits.length, parsed: { forms: formNames, languages, residual: parsed.residual },
-      suggestions: this.suggest(query), elapsedMs: performance.now() - began };
+      intent, suggestions: this.suggest(effectiveQuery), elapsedMs: performance.now() - began };
   }
 
   suggest(query) {

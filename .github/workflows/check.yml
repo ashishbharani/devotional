@@ -70,6 +70,8 @@ jobs:
         with:
           name: universal-search-screenshots
           path: work/search-browser
+      - name: Test guided catalogue search and recovery
+        run: node scripts/test_search_assist_browser.mjs
       - name: Test official pages, PDFs and responsive footer
         run: node scripts/test_project_info_browser.mjs
         env:

@@ -113,3 +113,27 @@ measurements.sort((a, b) => a - b);
 console.log(JSON.stringify({ coverage: index.coverage, aliases: index.aliases.length, graphEdges: graph.length,
   measuredQueries: measurements.length, p50ms: measurements[Math.floor(measurements.length * .5)], p95ms: measurements[Math.floor(measurements.length * .95)] }, null, 2));
 console.log('PASS multilingual aliases, typo tolerance, ambiguity, combined queries, ranking and all-category filtering');
+
+// HDC-01: 500 bounded intent grammar cases, distinct from full-catalogue ranking.
+const intentNames = ['Hanuman','Shiva','Ganesha','Vishnu','Krishna','Banke Bihari','Balaji','Bholenath','Anjaneya','Pillaiyar'];
+const intentLanguages = ['Hindi','English','Sanskrit','Marathi','Gujarati','Bengali','Punjabi','Tamil','Telugu','Kannada'];
+const intentPrefixes = ['find me','show me','search for','look for','i want to find'];
+let intentCases = 0;
+for (const deity of intentNames) for (const language of intentLanguages) for (const prefix of intentPrefixes) {
+  const query = prefix + ' ' + deity + ' prayers in ' + language;
+  assert.deepEqual(engine.interpretIntent(query), {query: deity.toLowerCase(), language}, query);
+  intentCases++;
+}
+assert.equal(intentCases, 500);
+for (const query of ['Hanuman Chalisa','Balaji','Shyam Baba','शिव कवच','in Hindi','find me a-completely-unpublished-word-zzqqxx']) assert.equal(engine.interpretIntent(query), null, query);
+assert.deepEqual(engine.interpretIntent('मुझे शिव की आरती हिंदी में दिखाओ'), {query:'शिव आरती',language:'Hindi'});
+assert.deepEqual(engine.interpretIntent('Show me Hanuman bhajans in Hindi'), {query:'hanuman bhajan',language:'Hindi'});
+const natural = engine.search('Find me Hanuman prayers in Hindi');
+assert.ok(natural.hits.length, 'natural-language request reaches actual catalogue');
+assert.ok(natural.hits.every(hit => (' ' + normalize(compact.langs[compact.works[hit.index][2]]) + ' ').includes(' hindi ')), 'explicit intent language constrains all results');
+assert.deepEqual(natural.identities.map(e=>e.id),engine.search('Hanuman').identities.map(e=>e.id));
+assert.ok(engine.search('Show me Balaji prayers in Hindi').identities.length > 1,'natural language preserves ambiguous identities');
+assert.equal(engine.search('Find me Hanuman prayers in Hindi',{literal:true}).intent,null);
+assert.equal(engine.search('',{literal:true}).hits.length,0,'literal mode alone never opens the entire catalogue');
+assert.equal(engine.search('Find me Hanuman prayers in Hindi',{language:-1}).hits.length,0,'explicit unavailable filter does not broaden an interpreted query');
+console.log('PASS 500 bounded grammar cases and actual catalogue intent, ambiguity and constraint checks');
