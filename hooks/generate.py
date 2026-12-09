@@ -548,9 +548,9 @@ LIBRARY_BUTTONS = {
     "english": ("ENGLISH", "{t} in English"),
     "hindi": ("HINDI", "{t} in Hindi"),
     "sanskrit": ("SANSKRIT", "{t} in Sanskrit"),
-    "find_english": ("FIND EN", "Search for {t} in English"),
-    "find_hindi": ("FIND HI", "Search for {t} in Hindi"),
-    "find_text": ("FIND TEXT", "Search for the text of {t}"),
+    "find_english": ("FIND EN", "FIND EN: Search for {t} in English"),
+    "find_hindi": ("FIND HI", "FIND HI: Search for {t} in Hindi"),
+    "find_text": ("FIND TEXT", "FIND TEXT: Search for the text of {t}"),
     "listen": ("LISTEN", "Listen to {t} on YouTube"),
 }
 

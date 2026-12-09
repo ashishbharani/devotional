@@ -48,6 +48,11 @@ try {
      assert.equal(await link.getAttribute('target'),'_blank');
      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
      assert.match(await link.getAttribute('aria-label'),/opens in a new tab/);
+     if(key.startsWith('find_')) {
+      const visible=(await link.innerText()).trim();
+      assert.ok((await link.getAttribute('aria-label')).startsWith(visible+': '),
+       'The spoken name must begin with the visible FIND label');
+     }
      if((existing.includes(b)&&key==='english')||sampled.has(b.title)) {
       const pending=page.waitForEvent('popup');await link.click();const popup=await pending;
       await popup.waitForLoadState();assert.equal(popup.url(),new URL(expected).href);await popup.close();
