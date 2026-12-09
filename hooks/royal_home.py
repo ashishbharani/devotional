@@ -29,7 +29,22 @@ def daily_darshan(panchang, practice_preview=False):
         '<a href="favourites/">Continue My Journey <span>Return to saved works</span></a>'
         + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
         + '</nav>'
-        + ('<p class="hdc-daily-resume" data-daily-reader hidden><a href="reader/bhagavad-gita/chapter-2/#gita-2-47">Continue reading: Bhagavad Gita 2.47</a></p>' if practice_preview else '')
+        + ('''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
+<h3 id="hdc-gita-title">Bhagavad Gita</h3>
+<p class="hdc-daily-resume" data-daily-reader data-reader-home="reader/" hidden><a href="reader/">Continue reading</a></p>
+<p><a data-gita-link href="reader/bhagavad-gita/">Read the Bhagavad Gita</a></p>
+<button type="button" data-gita-open>Choose a verse</button>
+<div data-gita-controls hidden>
+<label>Chapter <select data-gita-chapter></select></label>
+<label>Verse <select data-gita-verse></select></label>
+<p class="hdc-verse notranslate" lang="sa" translate="no" data-gita-text></p>
+<button type="button" data-gita-prev>Previous verse</button>
+<button type="button" data-gita-next>Next verse</button>
+<button type="button" data-gita-play>Read Sanskrit aloud</button>
+<button type="button" data-gita-stop disabled>Stop</button>
+</div>
+<p data-gita-status role="status"></p>
+</section>''' if practice_preview else '')
         + '<p class="hdc-daily-resume" data-daily-resume hidden>'
         '<a href="japa-counter/">Continue Japa: <span data-daily-count></span> repetitions</a>'
         '</p><p class="hdc-daily-note">No daily deity or prayer is prescribed here. '

@@ -17,7 +17,25 @@
     if (reader) {
       let saved;
       try { saved = JSON.parse(localStorage.getItem('hdc-reader-v1') || 'null'); } catch (_) {}
-      reader.hidden = saved?.bookmark !== true && saved?.read !== true;
+      const link = reader.querySelector('a');
+      const base = new URL(reader.dataset.readerHome, location.href);
+      let target;
+      if (typeof saved?.lastReadingPath === 'string' && /^[-a-z0-9]{1,80}$/.test(saved.lastPassage || '')) {
+        const flags = saved.lastPassage === 'gita-2-47' ? saved : saved.passages?.[saved.lastPassage];
+        try {
+          const url = new URL(saved.lastReadingPath, location.origin);
+          if (url.origin === base.origin && url.pathname.startsWith(base.pathname) && !url.search && !url.hash &&
+              (flags?.bookmark === true || flags?.read === true)) {
+            url.hash = saved.lastPassage;
+            target = url;
+          }
+        } catch (_) { /* Ignore malformed saved paths. */ }
+      }
+      if (!target && (saved?.bookmark === true || saved?.read === true)) {
+        target = new URL('bhagavad-gita/chapter-2/#gita-2-47', base);
+      }
+      reader.hidden = !target;
+      if (target) link.href = target;
     }
   }
   window.addEventListener('storage', event => {
