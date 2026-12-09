@@ -74,14 +74,17 @@
   {#- apply saved accessibility preferences before first paint (no flash) -#}
   <script>
     try {
-      var a = JSON.parse(localStorage.getItem("abp-a11y") || "{}"), c = document.documentElement.classList;
-      if (a.text) c.add("abp-text-" + a.text);
-      if (a.contrast) c.add("abp-hc");
-      if (a.spacing) c.add("abp-spacing");
-      if (a.underline) c.add("abp-underline");
-      if (a.motion) c.add("abp-still");
-      if (a.noshortcuts) c.add("abp-noshortcuts");
-      if (a.text >= 2) c.add("abp-cards");
+      var a = {}, c = document.documentElement.classList;
+      try { a = JSON.parse(localStorage.getItem("abp-a11y") || "{}"); } catch (e) {}
+      if (!a || typeof a !== "object" || Array.isArray(a)) a = {};
+      var size = [1,2,3,"1","2","3"].includes(a.text) ? Number(a.text) : 0;
+      if (size) c.add("abp-text-" + size);
+      if (a.contrast === true) c.add("abp-hc");
+      if (a.spacing === true) c.add("abp-spacing");
+      if (a.underline === true) c.add("abp-underline");
+      if (a.motion === true) c.add("abp-still");
+      if (a.noshortcuts === true) c.add("abp-noshortcuts");
+      if (size >= 2) c.add("abp-cards");
       var l = localStorage.getItem("abp-language") || "en";
       if (["en","hi","mr","gu","bn","pa","te","kn","ml","ta"].indexOf(l) < 0) l = "en";
       document.documentElement.lang = l;
