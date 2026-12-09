@@ -16,7 +16,7 @@ try {
   await page.clock.setFixedTime(new Date(instant));
   await page.goto(base+path,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('[data-living-status]')?.textContent.match(/Automatic reviewed|disabled by|appearance selected|No applicable/));
-  await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('/puja-muhurta-registry.json')));
+  await page.locator('[data-living-puja][data-puja-state=ready]').waitFor({state:'attached'});
  };
  const panel=page.locator('[data-living-puja]'),city=page.locator('[data-puja-city]');
  for(const [instant,visible] of [['2027-02-27T18:29:59Z',false],['2027-02-27T18:30:00Z',true],['2027-03-07T18:29:59Z',true],['2027-03-07T18:30:00Z',false]]){

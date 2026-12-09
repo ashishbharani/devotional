@@ -18,6 +18,7 @@
   const panel=document.querySelector('[data-living-puja]');
   if(!panel)return;
   panel.hidden=true;
+  panel.dataset.pujaState='loading';
   try{
    pujaResources||=Promise.all([import(new URL('puja-muhurta.mjs',assets)),
     fetch(new URL('puja-muhurta-registry.json',assets)).then(response=>{if(!response.ok)throw Error('Timing data unavailable');return response.json();})]);
@@ -47,9 +48,10 @@
    }
    select.addEventListener('change',()=>{pujaCity=select.value;render();},{signal});
    render();
+   panel.dataset.pujaState='ready';
   }catch(_){
    pujaResources=undefined;
-   if(!signal.aborted)panel.hidden=true;
+   if(!signal.aborted){panel.hidden=true;panel.dataset.pujaState='unavailable';}
   }
  }
  const restore=()=>{
