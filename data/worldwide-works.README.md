@@ -1,0 +1,8 @@
+# Append-only worldwide works
+The JSON overlay starts empty. Do not change collection.json, the original PDF, or legacy identifiers. Catalogue-country-names.json is the ISO 3166-1 alpha-2 name list derived from Debian's iso-codes 3166-1 data (common name preferred).
+
+Only the exact v15 source byte digest and count (100,325) receive owner-confirmed India, as a catalogue association. A community addition or worldwide import is never assigned India automatically. Evidence for the content and for any claimed geographic association must be reviewed. Geography is not deduced from language, script or web domain.
+
+Each reviewed record supplies a stable lower-case slug ID (never reused), existing integer category, exact existing group and form, English title or Roman transliteration, language, HTTPS primary source, source_title, ISO source_date, a short evidence note and countries. Each country uses { "code": "XX", "relation": "tradition" }, with relationship one of tradition, edition, composition, or documented-practice. Use [] when association is not verified. Optional aliases are sourced alternative/original-script titles. Optional url is a pre-reviewed YouTube destination; the default remains a labelled YouTube title search, not a claim of a recording.
+
+IDs and source/title identities must be distinct. Check all existing groups and alternative titles before proposing a new entry, including ambiguous or language-variant titles, and reject non-distinct editions. Keep each new record's provenance evidence and any rights/availability limits with the proposal. Enter a separate reviewed PR; never overwrite prior rows or generate speculative metadata. Legacy pages precede the v15 and worldwide append-only parts to preserve inbound URLs.

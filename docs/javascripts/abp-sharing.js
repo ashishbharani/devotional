@@ -7,7 +7,7 @@
   const route = source.pathname.slice(base.pathname.length).replace(/index\.html$/, '');
   if (/^(?:journeys|favourites|reader|sanctuary)(?:\/|$)/.test(route)) return null;
   const safe = new URL(source.pathname, base.origin);
-  const keys = route === 'find/' ? ['w','category','language','tier','form','identity','literal'] :
+  const keys = route === 'find/' ? ['w','category','language','tier','country','form','identity','literal'] :
     route === 'explore/' ? ['w','category','language','form'] : route === 'a-z/' ? ['letter'] : [];
   for (const [key,value] of source.searchParams) {
     if (keys.includes(key) && source.searchParams.getAll(key).length === 1 &&

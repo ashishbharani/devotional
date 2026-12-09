@@ -120,6 +120,13 @@ def build_search(catalogue, compact, registry_path):
                     subsection = node("subsection", group["name"] + " › " + form["name"], url, section["id"], cat["num"], rows)
                     section["works"].extend(rows)
                     category["works"].extend(rows)
+                    for model in form["works"]:
+                        addition = model.get("_worldwide")
+                        if addition:
+                            aliases.extend({"text": alias, "work": model["cwid"], "canonical": model["title"],
+                                            "source": addition["source"], "status": "verified",
+                                            "type": "ALTERNATIVE_NAME", "scope": "sourced original title"}
+                                           for alias in addition.get("aliases", []))
                     for row in rows:
                         work = compact["works"][row]
                         edges.append({"from": work[6], "to": subsection["id"], "type": "WORK_BELONGS_TO_SECTION", "source": "collection"})

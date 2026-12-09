@@ -25,12 +25,12 @@
     const indexUrl = new URL(root.dataset.index, location.href);
     const siteRoot = new URL("../", indexUrl);
     const $ = (id) => root.querySelector("#" + id);
-    const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), tier = $("abp-tier"), form = $("abp-form");
+    const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), country = $("abp-country"), form = $("abp-form");
     const status = $("abp-status"), out = $("abp-results");
     const initialParams = new URLSearchParams(location.search);
     if (!q.value) q.value = initialParams.get('w') || '';
     selectValue(cat, initialParams.get('category') || '');
-    selectValue(tier, initialParams.get('tier') || '');
+    let legacyTier = initialParams.get('tier') || '';
 
     let data, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     try {
@@ -50,6 +50,15 @@
     const formOrder = [...new Set([...data.forms, ...service.index.forms.map(f => f.name)])].filter(Boolean).sort();
     form.insertAdjacentHTML('beforeend', formOrder.map(f => `<option>${esc(f)}</option>`).join(''));
 
+    const countryLabels = data.countries?.labels || {};
+    const countryLabel = code => code === 'IN' ? t('countryIndia') : code === 'unverified' ? t('countryUnverified') : countryLabels[code] || code;
+    function updateCountryLabels() {
+      for (const option of country.options) if (option.value && !option.dataset.unavailable) option.textContent = countryLabel(option.value);
+    }
+    const codes = Object.keys(countryLabels).sort((a,b) => countryLabels[a].localeCompare(countryLabels[b]));
+    if (data.countries?.hasUnverified) codes.push('unverified');
+    for (const code of codes) country.append(new Option(countryLabel(code),code));
+    const legacyNote = $("abp-legacy-tier-note");
     const more = $("abp-more"), recovery = $("abp-search-recovery"), clearFilters = $("abp-clear-filters");
     let hits = [], shown = 0;
 
@@ -57,6 +66,8 @@
       const place = data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
+      const workCountries = Array.isArray(w[7]) ? w[7] : data.countries?.baseline ? [data.countries.baseline] : [];
+      const countryText = (workCountries.length ? workCountries : ['unverified']).map(countryLabel).join(', ');
       const favourite = window.abpFavourites?.buttonHTML({
         id: w[6], title: w[0], category: place[3] || String(place[1]), group: grp,
         language: data.langs[w[2]], form: data.forms[w[3]], tier: w[4],
@@ -67,7 +78,7 @@
         `<th role="rowheader" scope="row" class="w"><a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}<small class="abp-search-reason">${esc(reason)}</small></th>` +
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
-        `<td role="cell" class="tier" data-label="${esc(t("tier"))}" data-i18n-label="tier"><span class="abp-tier abp-tier--${esc((w[4] || "").toLowerCase())}">${esc(w[4] || "—")}</span></td>` +
+        `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
         `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a href="${new URL(place[0], siteRoot).href}">${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
         `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small></td></tr>`
       );
@@ -112,15 +123,18 @@
       const language = params.get('language') || '';
       const languageValue = /^\d+$/.test(language) ? language : language ? String(data.langs.indexOf(language)) : '';
       selectValue(lang, languageValue, language);
-      selectValue(tier, params.get('tier') || '');
+      legacyTier = params.get('tier') || '';
+      const requestedCountry = params.get('country') || '';
+      selectValue(country, requestedCountry.toLowerCase() === 'unverified' ? 'unverified' : requestedCountry.toUpperCase(), requestedCountry);
       selectValue(form, params.get('form') || '');
       identity = params.get('identity') || '';
       literal = params.get('literal') === '1';
     }
     async function run(historyMode = 'replace') {
       const current = ++sequence;
-      const filters = { category: cat.value, language: lang.value, tier: tier.value, form: form.value, identity, literal: literal ? '1' : '' };
+      const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
       status.textContent = t('loading');
+      if (legacyNote) legacyNote.hidden = !legacyTier;
       if (recovery) recovery.hidden = true;
       let result;
       try { result = await service.search(q.value.trim(), { ...filters, nodeLimit }); }
@@ -177,11 +191,6 @@
       } else if (literal) {
         action('Interpret natural-language query', () => { literal = false; nodeLimit = 30; run('push'); q.focus(); });
       }
-      if (!q.value.trim() && ![cat.value, lang.value, tier.value, form.value, identity].some(Boolean)) {
-        status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
-        more.hidden = true;
-        return;
-      }
       if (historyMode) {
         const url = new URL(location.href);
         const urlFilters = { ...filters, language: lang.value === '' ? '' : data.langs[Number(lang.value)] ?? lang.selectedOptions[0]?.dataset.requested ?? '' };
@@ -194,36 +203,51 @@
           committedURL = url.href;
         } else if (url.href !== location.href) history.replaceState({}, '', url);
       }
+      if (!q.value.trim() && ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean)) {
+        status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
+        more.hidden = true;
+        return;
+      }
       status.textContent = `${hits.length.toLocaleString()} ${t("works")}`;
       renderMore();
       if (recovery && !hits.length) {
         recovery.hidden = false;
-        clearFilters.hidden = ![cat.value, lang.value, tier.value, form.value, identity].some(Boolean);
+        clearFilters.hidden = ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean);
       }
     }
 
     more.addEventListener("click", renderMore);
     clearFilters?.addEventListener("click", () => {
       clearTimeout(timer);
-      [cat, lang, tier, form].forEach(select => { select.value = ""; });
+      [cat, lang, country, form].forEach(select => { select.value = ""; });
+      legacyTier = "";
       identity = "";
       nodeLimit = 30;
       q.focus();
       run("push");
+    });
+    $("abp-clear-legacy-tier")?.addEventListener("click", () => {
+      legacyTier = '';
+      const url = new URL(location.href);
+      url.searchParams.delete('tier');
+      history.replaceState(history.state, '', url);
+      committedURL = url.href;
+      country.focus();
+      run('replace');
     });
     q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); run('push'); } });
 
     let timer;
     const debounced = () => { identity = ''; literal = false; nodeLimit = 30; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
     q.addEventListener("input", debounced);
-    [cat, lang, tier, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
-    document.addEventListener("abp-languagechange", () => { if (root.isConnected) run(false); });
+    [cat, lang, country, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
+    document.addEventListener("abp-languagechange", () => { if (root.isConnected) { updateCountryLabels(); run(false); } });
     window.addEventListener('popstate', () => { if (root.isConnected) { committedURL = location.href; restore(); run(false); } });
     // Preserve text and available filters entered while the lazy index/worker
     // was loading; restoring URL defaults must not erase an early keystroke.
-    const draft = { query: q.value, category: cat.value, tier: tier.value };
+    const draft = { query: q.value, category: cat.value };
     restore();
-    q.value = draft.query; cat.value = draft.category; tier.value = draft.tier;
+    q.value = draft.query; cat.value = draft.category;
     if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
     run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false);
     if (!location.hash && document.activeElement === document.body &&
