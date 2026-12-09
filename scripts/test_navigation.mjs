@@ -118,7 +118,9 @@ try {
     assert.equal(await readerLink.getAttribute('aria-current'),'location','Reader descendants retain their registered parent');
     assert.ok(await readerLink.evaluate(el=>el.closest('.abp-navigation__item').classList.contains('is-active')));
     assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),'location');
-    assert.equal(await page.locator('#abp-navigation a[href="'+new URL(base).pathname+'"]').getAttribute('aria-current'),null);
+    const homeLink = page.locator('#abp-navigation').getByRole('link', {name:'HOME',exact:true});
+    assert.equal(await homeLink.evaluate(el => el.href),base,'Home may be a relative link on a nested route');
+    assert.equal(await homeLink.getAttribute('aria-current'),null,'Home is not a catch-all parent route');
   }
   await page.goto(base + 'find/');
   await page.locator('#abp-q').fill('Hanuman Chalisa');
