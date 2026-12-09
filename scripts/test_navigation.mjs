@@ -38,6 +38,12 @@ try {
     assert.equal(await nav.locator('a[href*="categories/"]').count(), 0);
     const mobile = width < 1200;
     if (mobile) {
+      const tools = page.locator('.hdc-bottom-navigation button[data-open-section]');
+      await tools.click();
+      assert.equal(await tools.getAttribute('aria-expanded'),'true');
+      await page.keyboard.press('Escape');
+      assert.equal(await tools.getAttribute('aria-expanded'),'false');
+      assert.equal(await tools.evaluate(el=>document.activeElement===el),true,'Escape restores focus to the actual dock opener');
       await page.locator('.abp-menu-toggle').click();
       assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).overflow), 'hidden');
       await nav.locator('.abp-menu-close').focus();
@@ -104,6 +110,15 @@ try {
     await page.goto(link);
     assert.equal(await page.locator('.abp-crumbs').count(), 1);
     assert.ok(await page.locator('.abp-navigation__item.is-active').innerText().then(x => x.includes('DEVOTIONAL WORKS')));
+  }
+  if (await page.locator('#abp-navigation a[href$="/reader/"]').count()) {
+    await page.goto(base + 'reader/bhagavad-gita/chapter-1/');
+    const readerLink=page.locator('#abp-navigation a[href$="/reader/"]');
+    await page.waitForFunction(()=>document.querySelector('#abp-navigation a[href$="/reader/"]')?.getAttribute('aria-current')==='location');
+    assert.equal(await readerLink.getAttribute('aria-current'),'location','Reader descendants retain their registered parent');
+    assert.ok(await readerLink.evaluate(el=>el.closest('.abp-navigation__item').classList.contains('is-active')));
+    assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),'location');
+    assert.equal(await page.locator('#abp-navigation a[href="'+new URL(base).pathname+'"]').getAttribute('aria-current'),null);
   }
   await page.goto(base + 'find/');
   await page.locator('#abp-q').fill('Hanuman Chalisa');
