@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const base = process.env.HDC_PREVIEW_URL || "http://127.0.0.1:8912/devotional/";
+const browser = await chromium.launch({executablePath: process.env.HDC_CHROME || undefined});
+try {
+  for (const [width,height] of [[320,760],[390,844],[1024,768],[1440,900]]) {
+    const context = await browser.newContext({viewport:{width,height}, colorScheme:width===1440?"dark":"light", serviceWorkers:"block"});
+    // This test is for local UI, not networked accounts or fonts.
+    await context.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    const page = await context.newPage();
+    await page.goto(base);
+    const hero = page.locator("[data-hdc-threshold]");
+    const button = hero.locator("[data-hdc-motion]");
+    await button.waitFor();
+    await page.waitForFunction(() => document.querySelector("[data-hdc-motion]")?.getAttribute("aria-pressed") === "true");
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),"");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForFunction(() => document.querySelector("[data-hdc-threshold]")?.hasAttribute("data-hdc-paused"));
+    assert.equal(await artPlayState(), "paused");
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() => !document.querySelector("[data-hdc-threshold]")?.hasAttribute("data-hdc-paused"));
+    await button.focus(); await page.keyboard.press("Space");
+    assert.equal(await button.getAttribute("aria-pressed"),"false");
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    function artPlayState() { return hero.locator(".udhc-hero-art img").evaluate(img => getComputedStyle(img).animationPlayState); }
+    const art=hero.locator(".udhc-hero-art img");
+    assert.equal(await art.evaluate(img => img.complete && img.naturalWidth > 0),true);
+    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"none");
+    assert.equal(await hero.locator(".hdc-threshold__frame").evaluate(el => getComputedStyle(el).pointerEvents),"none");
+    if (process.env.HDC_PREVIEW_SHOTS) await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}.png`});
+    const paths = hero.locator("nav a");
+    assert.deepEqual(await paths.evaluateAll(nodes => nodes.map(a => a.getAttribute("href"))),["library/","find/","panchang/"].map(path => new URL(path,base).href));
+    for (const path of await paths.all()) await path.click({trial:true});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await page.locator(".abp-feedback-float").evaluate(e => getComputedStyle(e).position),"static");
+    await button.focus(); await page.keyboard.press("Space");
+    assert.equal(await button.getAttribute("aria-pressed"),"true");
+    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"hdc-threshold-drift");
+    assert.equal(await hero.locator(".hdc-threshold__light").evaluate(el => getComputedStyle(el).animationName),"hdc-lamplight");
+    if (process.env.HDC_PREVIEW_SHOTS) {
+      await page.waitForTimeout(1100);
+      await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}-motion.png`});
+    }
+    await page.keyboard.press("Space");
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await button.waitFor({state:"hidden"});
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    await page.reload();
+    await hero.waitFor();
+    assert.equal(await button.isVisible(),false);
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    await paths.first().click();
+    await page.waitForURL(new URL("library/",base).href);
+    await page.locator(".abp-book").first().waitFor();
+    assert.equal(await page.locator(".abp-book").count(),80);
+    await context.close();
+    console.log(`${width}px: hero, autoplay, motion, feedback, and the existing 80-book library passed`);
+  }
+  const savedData = await browser.newContext({serviceWorkers:"block"});
+  await savedData.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+  await savedData.addInitScript(() => {
+    Object.defineProperty(navigator, "connection", {value:{saveData:true, addEventListener() {}}});
+  });
+  const savedDataPage = await savedData.newPage();
+  await savedDataPage.goto(base);
+  assert.equal(await savedDataPage.locator("[data-hdc-motion]").isVisible(),false);
+  assert.equal(await savedDataPage.locator("[data-hdc-threshold]").getAttribute("data-hdc-cinematic"),null);
+  await savedData.close();
+  console.log("Data saver suppresses the opening animation and replay control");
+} finally { await browser.close(); }

@@ -110,7 +110,13 @@ try {
     // before a full-page screenshot (ordinary visitors load them while scrolling).
     await page.locator('.udhc-home img').evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode();})));
     assert.ok(await page.locator('#abp-navigation').isVisible() || width <1200);
-    await page.locator('#udhc-title').focus(); await page.keyboard.press('Tab');
+    await page.locator('#udhc-title').focus();
+    for (const destination of ['library/','find/','panchang/']) {
+      await page.keyboard.press('Tab');
+      const focused = await page.evaluate(() => document.activeElement.href);
+      assert.equal(focused, new URL(destination,base).href, 'Hero links follow their visual order before search');
+    }
+    await page.keyboard.press('Tab');
     assert.equal(await page.locator('#udhc-query').evaluate(el=>el===document.activeElement),true);
     if (width===390) {
       await page.locator('html').evaluate(el=>el.classList.add('abp-hc','abp-text-2','abp-still'));

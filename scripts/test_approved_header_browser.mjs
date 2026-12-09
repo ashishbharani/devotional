@@ -59,8 +59,15 @@ try{
   assert.equal(await header.getAttribute('data-install-state'),'installed');
   assert.ok(await header.isHidden());assert.ok(await menu.isHidden());
   if(mobile){await page.locator('.abp-menu-close').click();
-    const bottom=await page.locator('.hdc-bottom-navigation').boundingBox(),feedback=await page.locator('.abp-feedback-float').boundingBox();
-    assert.ok(feedback.y+feedback.height<=bottom.y,'feedback is above, never covering bottom navigation');
+    const feedback=page.locator('.abp-feedback-float');
+    assert.equal(await feedback.evaluate(el=>getComputedStyle(el).position),'static','homepage feedback is in flow, never floating over content');
+    await feedback.scrollIntoViewIfNeeded();
+    const bottom=await page.locator('.hdc-bottom-navigation').boundingBox(),box=await feedback.boundingBox();
+    assert.ok(box.y>=0 && box.y+box.height<=bottom.y,'footer feedback is reachable and does not cover bottom navigation');
+    await feedback.click();
+    await page.locator('#abp-feedback-dialog').waitFor({state:'visible'});
+    await page.keyboard.press('Escape');
+    await page.locator('#abp-feedback-dialog').waitFor({state:'hidden'});
   }
   await page.goto(base+'library/');
   assert.equal(await page.locator('.abp-language-btn').count(),1,'no duplicate controls after navigation');
