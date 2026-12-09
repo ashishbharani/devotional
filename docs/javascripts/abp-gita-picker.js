@@ -1,10 +1,12 @@
 (() => {
   'use strict';
-  let dispose = () => {};
+  let activeRoot = null, dispose = () => {}, pause = () => {};
 
   function init() {
-    dispose();
     const root = document.querySelector('[data-gita-picker]');
+    if (root === activeRoot) return;
+    dispose();
+    activeRoot = root;
     if (!root) return;
     const get = name => root.querySelector(`[data-gita-${name}]`);
     const controller = new AbortController();
@@ -20,7 +22,13 @@
       synth.cancel();
       get('stop').disabled = true;
     }
-    dispose = () => { controller.abort(); stop(); };
+    pause = stop;
+    dispose = () => {
+      controller.abort();
+      stop();
+      activeRoot = null;
+      pause = () => {};
+    };
 
     function select(passage) {
       stop();
@@ -97,7 +105,11 @@
     });
   }
 
-  window.addEventListener('pagehide', () => dispose());
+  window.addEventListener('pagehide', event => {
+    // A back/forward-cache restore keeps this DOM and its current selection.
+    if (event.persisted) pause();
+    else dispose();
+  });
   window.addEventListener('pageshow', event => { if (event.persisted) init(); });
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});

@@ -67,7 +67,7 @@ try {
    await page.goto(base+route);await waitForI18n(page);
    await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
    const originalUnits=await page.locator('.abp-project-info').evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),out=[];let node;while(node=walker.nextNode())if(node.textContent.trim())out.push(node.textContent);return out;});
-   const identity=new Set(['Ashish Bharani','HDC — Hindu Devotional Collection']);
+   const identity=new Set(['Ashish Bharani','Hindu Divine Cosmos']);
    const missing=originalUnits.map(x=>x.trim()).filter(x=>/[A-Za-z]/.test(x)&&!expected.has(normalize(x))&&!identity.has(x)&&!/^https:\/\//.test(x));
    coverage.push({width,route,missingUnits:missing});
    // Draft functionality supports exact English fallback. Completion is a

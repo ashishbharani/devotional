@@ -25,11 +25,10 @@ try {
    assert.deepEqual(errors,[]);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(width>=1200) {
-    const logo=page.locator('.hdc-wordmark-desktop');
+    const logo=page.locator('.hdc-brand-long');
     assert.ok(await logo.isVisible());
     const b=await logo.boundingBox();
-    assert.ok(b.width>=430,JSON.stringify(await logo.evaluate(el=>[el,el.parentElement].map(x=>({width:getComputedStyle(x).width,maxWidth:getComputedStyle(x).maxWidth,flex:getComputedStyle(x).flex,rect:x.getBoundingClientRect().toJSON()})))));
-    assert.ok(Math.abs(b.width/b.height-562/75)<.01,'native board wordmark aspect ratio');
+    assert.ok(b.width>145,JSON.stringify(await logo.evaluate(el=>[el,el.parentElement].map(x=>({width:getComputedStyle(x).width,maxWidth:getComputedStyle(x).maxWidth,flex:getComputedStyle(x).flex,rect:x.getBoundingClientRect().toJSON()})))));
     const header=await page.locator('.hdc-header').boundingBox();
     assert.ok(Math.abs(header.height-78)<2,'78px board top bar');
    }

@@ -3,7 +3,7 @@ from html import escape
 from urllib.parse import urlencode
 from hooks.deity_art import portrait as deity_portrait
 
-HOME_TITLE = "HINDU DEVOTIONAL COLLECTION"
+HOME_TITLE = "HINDU DIVINE COSMOS"
 ART = "assets/images/royal-home/"
 
 

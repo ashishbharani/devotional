@@ -40,6 +40,21 @@ try {
         return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)>=4.5;
       });
     }),'all new card, note and resume text meets 4.5:1 including focused state');
+    if ((width===320 && theme==='abp-light') || (width===1440 && theme==='abp-dark')) {
+      await page.getByRole('button',{name:'Choose a verse'}).click();
+      const chapter=page.locator('[data-gita-chapter]'),verse=page.locator('[data-gita-verse]');
+      await chapter.waitFor();
+      assert.equal(await chapter.locator('option').count(),18);
+      await chapter.selectOption('2');
+      await verse.selectOption('gita-2-46');
+      await page.evaluate(()=>{
+        dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+        dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+      });
+      await page.getByRole('button',{name:'Next verse',exact:true}).click();
+      assert.equal(await verse.inputValue(),'gita-2-47','restored controls keep their selected chapter and handlers');
+      assert.match(await page.locator('[data-gita-link]').getAttribute('href'),/chapter-2\/#gita-2-47$/);
+    }
     await page.locator('.hdc-daily').scrollIntoViewIfNeeded();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no overflow');
     assert.match(await page.locator('.udhc-hero-art img').getAttribute('src'),/temple-ghat-hero.webp$/);
