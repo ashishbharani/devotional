@@ -631,7 +631,7 @@ button.abp-btn { cursor: pointer; }
   .md-typeset .abp-table tr td.n, .md-typeset .abp-table tr:first-child td.n { display: none; }
   .md-typeset .abp-table .w, .md-typeset .abp-table .where { grid-column: 1 / -1; padding-bottom: .3rem; }
   .md-typeset .abp-table .w a { font-size: .8rem; }
-  .md-typeset .abp-table td[data-label]::before {
+  .md-typeset .abp-table td[data-label]:not([data-i18n-label="country"])::before {
     content: attr(data-label); content: attr(data-label) / ""; display: block;
     font-size: .5rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--abp-ink-3);
   }
@@ -830,7 +830,7 @@ html.abp-cards .md-typeset .abp-table tr {
 html.abp-cards .md-typeset .abp-table :is(td, tbody th) { display: block; border: 0; padding: .1rem 0; text-align: left; background: transparent; font-size: .6rem; }
 html.abp-cards .md-typeset .abp-table tr td.n, html.abp-cards .md-typeset .abp-table tr td.is-empty { display: none; }
 html.abp-cards .md-typeset .abp-table .w, html.abp-cards .md-typeset .abp-table .where { grid-column: 1 / -1; }
-html.abp-cards .md-typeset .abp-table td[data-label]::before {
+html.abp-cards .md-typeset .abp-table td[data-label]:not([data-i18n-label="country"])::before {
   content: attr(data-label); content: attr(data-label) / ""; display: block;
   font-size: .5rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--abp-ink-3);
 }
