@@ -333,3 +333,13 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
 .md-typeset .hdc-panchang-location-line .abp-panchang__note { margin:0; }
 .hdc-panchang-change-city { min-height:44px; color:var(--abp-link); cursor:pointer; font:inherit; font-weight:700; text-decoration:underline; }
 .hdc-panchang-change-city:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
+/* In the dedicated Library, titles and hosted reading should come before the
+   decorative cover. Keep the homepage shelf presentation unchanged. */
+.md-typeset .abp-sacred-page:has(.abp-library-help) .abp-book h3 {
+  order:-2; margin-block:.2rem .55rem;
+}
+.md-typeset .abp-sacred-page:has(.abp-library-help) .hdc-library-read-here { order:-1; }
+.md-typeset .abp-sacred-page:has(.abp-library-help) .abp-book__cover {
+  order:1; margin-block-start:.65rem; height:3.65rem; width:2.8rem; padding:.4rem 0 .6rem;
+}
