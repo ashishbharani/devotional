@@ -2,9 +2,10 @@
   "schema": 1,
   "enabled": false,
   "previewEnabled": true,
+  "releaseEnabled": true,
   "disabledIds": [],
   "disabledFamilies": [],
   "priorities": {},
   "overrides": [],
-  "note": "Research/prototypes are incomplete. This version-controlled kill switch stays OFF. Separate HDC_LIVING_FESTIVAL_PREVIEW=1 build flag is also required; never enable it in deployment until gates pass."
+  "note": "Automatic scheduling stays off in development previews. The separately gated public build enables only the reviewed calendar and disables design previews."
 }

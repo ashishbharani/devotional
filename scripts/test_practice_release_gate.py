@@ -4,8 +4,9 @@ import sys
 import json
 import re
 
-assert sys.argv[1:] in [['enabled'], ['disabled']]
-enabled = sys.argv[1] == 'enabled'
+assert sys.argv[1:] in [['enabled'], ['disabled'], ['festival-release']]
+living = sys.argv[1] == 'festival-release'
+enabled = sys.argv[1] != 'disabled'
 site = Path(__file__).resolve().parent.parent / 'site'
 home = (site / 'index.html').read_text(encoding='utf-8')
 worker = (site / 'sw.js').read_text(encoding='utf-8')
@@ -18,20 +19,35 @@ if enabled:
     assert (site / bundled['bundle']).is_file()
 for route in ('reader', 'journeys', 'explore'):
     assert (site / route / 'index.html').exists() == enabled, route
-for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css', 'javascripts/abp-practice.js', 'stylesheets/festivals.css', 'javascripts/abp-festivals.js', 'javascripts/abp-journeys.js', 'javascripts/abp-discovery.js', 'javascripts/abp-sharing.js', 'javascripts/abp-japa-history.js', 'javascripts/abp-section-shortcuts.js'):
+for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css', 'javascripts/abp-practice.js', 'javascripts/abp-journeys.js', 'javascripts/abp-discovery.js', 'javascripts/abp-sharing.js', 'javascripts/abp-japa-history.js', 'javascripts/abp-section-shortcuts.js'):
     if asset.startswith('stylesheets/'):
         assert (asset in [item['path'] for item in bundled['sources']]) == enabled, asset
     else:
         assert (asset in home) == enabled, asset
     assert (asset in worker) == enabled, asset
-assert ('assets/festivals/themes.mjs' in worker) == enabled
+sources = [item['path'] for item in bundled['sources']]
+assert ('stylesheets/festivals.css' in sources) == (enabled and not living)
+assert ('stylesheets/living-festivals.css' in sources) == living
+for asset in ('javascripts/abp-festivals.js', 'stylesheets/festivals.css', 'assets/festivals/themes.mjs'):
+    assert (asset in shell) == (enabled and not living), asset
+assert ('javascripts/abp-festivals.js' in home) == (enabled and not living)
+for asset in ('javascripts/abp-living-festivals.js', 'stylesheets/living-festivals.css', 'assets/festivals/living-policy.json',
+              'assets/festivals/puja-muhurta.mjs', 'assets/festivals/puja-muhurta-registry.json'):
+    assert (asset in shell) == living, asset
+assert ('javascripts/abp-living-festivals.js' in home) == living
+if living:
+    policy = json.loads((site / 'assets/festivals/living-policy.json').read_text(encoding='utf-8'))
+    assert policy['enabled'] is True and policy['previewEnabled'] is False
+    assert 'Festival appearance — development preview' not in home
+    assert 'data-living-puja' in (site / 'panchang/index.html').read_text(encoding='utf-8')
 assert 'Devotional Sanctuary' not in home
 assert not (site / 'sanctuary/index.html').exists()
 assert 'sanctuary/' not in worker
 assert ('class="hdc-daily-reader-tab"' in home) == enabled
 assert 'Open the Sacred Reader' not in home
 assert 'Festival appearance (preview)' not in home
-assert ('data-festival-experience' in home) == enabled
+assert ('data-festival-experience' in home) == (enabled and not living)
+assert ('data-living-festival' in home) == living
 assert ('data-share-page' in home) == enabled
 assert ('data-daily-reader' in home) == enabled
 for minutes in (5,10,20):
