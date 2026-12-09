@@ -42,14 +42,21 @@ try {
     assert.equal(await card.locator('a').count(),4);
     const override=readers[b.title]||{};
     for(const key of Object.keys(b.links)) {
-     const link=card.getByRole('link',{name:/opens in a new tab/}).filter({hasText:new RegExp(`^${labels[key]}$`)});
+     const link=card.locator(`[data-book-action="${key}"]`);
+     assert.equal((await link.locator('span').textContent()).trim(),labels[key]);
      const expected=override[key]||b.links[key];
      assert.equal(await link.getAttribute('href'),expected);
      assert.equal(await link.getAttribute('target'),'_blank');
      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
      assert.match(await link.getAttribute('aria-label'),/opens in a new tab/);
-     if(key.startsWith('find_')) {
-      const visible=(await link.innerText()).trim();
+     const host=new URL(expected).hostname.replace(/^www\./,'');
+     const kind=key.startsWith('find_')?'edition-search':key==='listen'?'audio-search':'source';
+     const cue=kind==='edition-search'?'Web search':kind==='audio-search'?'YouTube search':host;
+     assert.equal(await link.getAttribute('data-book-link-kind'),kind);
+     assert.equal(await link.getAttribute('aria-description'),cue);
+     assert.equal(await link.locator('small').innerText(),cue);
+     if(key.startsWith('find_') || key==='listen') {
+      const visible=(await link.locator('span').innerText()).trim();
       assert.ok((await link.getAttribute('aria-label')).startsWith(visible+': '),
        'The spoken name must begin with the visible FIND label');
      }

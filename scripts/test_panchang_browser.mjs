@@ -228,6 +228,12 @@ try {
     assert.equal(await page.locator("[data-panchang-muhurtas] dt").count(), 4);
     await checkLayout(page, `daily ${width}`);
     if (shots) await page.screenshot({ path: path.join(shots, `daily-${width}.png`), fullPage: true });
+    const settings = page.locator("[data-hdc-panchang-settings]");
+    assert.equal(await settings.evaluate(el=>el.open),false,"location controls do not displace today's information");
+    assert.match(await page.locator(".hdc-panchang-orientation [data-panchang-field='location']").innerText(),/Delhi/);
+    assert.equal(await page.locator(".hdc-panchang-glance dd").count(),3);
+    assert.ok(await page.locator(".hdc-panchang-glance dd").evaluateAll(els=>els.every(el=>el.textContent!=="—")));
+    await settings.locator(":scope > summary").press("Enter");
     const location = page.locator("[data-panchang-location]");
     await location.fill("Mumbai, Maharashtra");
     await page.waitForFunction(() => document.querySelector("[data-panchang-field='location']")?.textContent.includes("Mumbai"));
@@ -285,6 +291,7 @@ try {
   await deniedPage.locator("[data-panchang-date]").dispatchEvent("change");
   await deniedPage.waitForFunction(() => document.querySelector("[data-panchang-field='date']")?.textContent.includes("3 October 2026"));
   await ready(deniedPage);
+  await deniedPage.locator("[data-hdc-panchang-settings] > summary").click();
   await deniedPage.locator("[data-panchang-geolocate]").click();
   assert.match(await deniedPage.locator("[data-location-message]").innerText(), /permission was denied.*previous location has been kept/);
   assert.equal(await deniedPage.locator("[data-panchang-location]").inputValue(), "Delhi, India");

@@ -13,6 +13,16 @@
     const listen = (name, event, fn) => get(name).addEventListener(event, fn, {signal: controller.signal});
     const chapter = get('chapter'), verse = get('verse'), status = get('status');
     const bookURL = new URL(get('link').href);
+    const homeURL = new URL('../../', bookURL);
+    const historyKey = 'hdcGitaPickerV1';
+    const persisted = (choice) => choice?.path === homeURL.pathname &&
+      typeof choice.id === 'string' && /^gita-\d{1,2}-[\d-]{1,12}$/.test(choice.id) &&
+      Number.isFinite(choice.at) && choice.at <= Date.now() && Date.now() - choice.at < 8 * 3600000;
+    let tabChoice;
+    try { tabChoice = JSON.parse(sessionStorage.getItem(historyKey) || 'null'); }
+    catch (_) { /* Browsers may disable this tab's memory. */ }
+    const entryChoice = history.state?.[historyKey];
+    const restoreId = persisted(entryChoice) ? entryChoice.id : persisted(tabChoice) ? tabChoice.id : null;
     const synth = window.speechSynthesis;
     let utterance, chapters, ordered;
 
@@ -45,10 +55,20 @@
       get('prev').disabled = index === 0;
       get('next').disabled = index === ordered.length - 1;
       status.textContent = '';
+      // Keep the choice on this tab's homepage history entry, not the URL.
+      if (location.pathname === homeURL.pathname) {
+        const choice = {path:homeURL.pathname, id:passage.id, at:Date.now()};
+        try { history.replaceState({...history.state, [historyKey]:choice}, ''); }
+        catch (_) { /* Browsing history may be unavailable. */ }
+        // Some instant navigation implementations replace history state.
+        try { sessionStorage.setItem(historyKey, JSON.stringify(choice)); }
+        catch (_) { /* The chooser still works without storage. */ }
+      }
     }
 
     const current = () => chapters.get(chapter.value).find(item => item.id === verse.value);
-    listen('open', 'click', async () => {
+    async function openPicker({ focus, preferredId }) {
+      if (get('open').disabled) return;
       get('open').disabled = true;
       status.textContent = 'Loading verses…';
       try {
@@ -66,16 +86,20 @@
         try {
           lastPassage = JSON.parse(localStorage.getItem('hdc-reader-v1') || 'null')?.lastPassage;
         } catch (_) { /* The picker also works without storage. */ }
-        select(ordered.find(passage => passage.id === lastPassage) || ordered[0]);
+        const preferred = ordered.find(passage => passage.id === preferredId);
+        select(preferred || ordered.find(passage => passage.id === lastPassage) || ordered[0]);
         get('controls').hidden = false;
-        chapter.focus();
+        if (focus) chapter.focus();
         get('open').hidden = true;
       } catch (_) {
         if (controller.signal.aborted) return;
         status.textContent = 'Could not load verses. Try again or open the Reader.';
         get('open').disabled = false;
       }
-    });
+    }
+
+    listen('open', 'click', () => openPicker({focus:true, preferredId:null}));
+    if (restoreId) openPicker({focus:false, preferredId:restoreId});
 
     listen('chapter', 'change', () => select(chapters.get(chapter.value)[0]));
     listen('verse', 'change', () => select(current()));

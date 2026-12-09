@@ -2,8 +2,13 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 const base=process.env.HDC_PREVIEW_URL || 'http://127.0.0.1:8921/devotional/';
-const data=JSON.parse(await readFile('site/assets/works-index.json','utf8'));
+const data=JSON.parse(await readFile((process.env.HDC_SITE_DIR||'site')+'/assets/works-index.json','utf8'));
 const legacy=data.works.find(w=>w[4]&&w[0].length>10);
+const pseudo=(loc)=>loc.evaluate(el=>getComputedStyle(el,'::before').content);
+const assertUnprefixed=async cell=>{
+  assert.equal((await cell.textContent()).trim(),'India');
+  assert.match(await pseudo(cell),/^(none|normal)$/,'no synthetic Country prefix precedes the country name');
+};
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 try{
  for(const width of [320,390,1440]){
@@ -18,7 +23,9 @@ try{
   assert.equal(await page.getByRole('columnheader',{name:'Tier',exact:true}).count(),0);
   await country.selectOption('IN');
   await page.waitForURL(u=>u.searchParams.get('country')==='IN');
-  assert.equal((await results.first().locator('td.tier').textContent()).trim(),'India');
+  const finderCell=results.first().locator('td.tier');
+  await assertUnprefixed(finderCell);
+  if(width<700) assert.doesNotMatch(await pseudo(results.first().locator('td.lang')),/^(none|normal)$/,'other useful card labels remain');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   const legacyUrl=new URL('find/',base);
   legacyUrl.searchParams.set('w',legacy[0]); legacyUrl.searchParams.set('tier',legacy[4]);
@@ -31,7 +38,10 @@ try{
   assert.equal(await country.evaluate(el=>el===document.activeElement),true);
   await page.goto(new URL(data.places[legacy[5]][0].split('#')[0],base).href);
   const cell=page.locator('tr[data-work-id] td[data-label="Country"]').first();
-  assert.equal((await cell.textContent()).trim(),'India');
+  await assertUnprefixed(cell);
+  await page.locator('html').evaluate(el=>el.classList.add('abp-cards'));
+  await assertUnprefixed(cell);
+  assert.doesNotMatch(await pseudo(page.locator('tr[data-work-id] td[data-i18n-label="language"]').first()),/^(none|normal)$/,'card mode preserves other labels');
   assert.equal(await page.locator('td[data-label="Tier"]').count(),0);
   const sourceHeading=page.locator('th[data-i18n="country"]').first();assert.equal((await sourceHeading.textContent()).trim(),'Country');
   await ctx.close();

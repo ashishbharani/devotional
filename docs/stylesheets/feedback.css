@@ -59,3 +59,12 @@ html.abp-hc :is(.abp-feedback-float, .abp-feedback-dialog) { background: var(--a
 html.abp-spacing .abp-feedback-dialog { line-height: 1.75; letter-spacing: .04em; word-spacing: .16em; }
 @media (max-width: 480px) { .abp-feedback-dialog { padding: 16px; } .abp-feedback-pair { grid-template-columns: 1fr; gap: 0; } .abp-feedback-dialog h2 { font-size: calc(20px * var(--abp-scale, 1)); } }
 @media print { .abp-feedback-float, .abp-feedback-report, .abp-feedback-dialog { display: none !important; } body:has(.abp-feedback-float) { padding-bottom: 0; } }
+
+/* On phones the feedback entry follows the page, never covering content. */
+@media (max-width: 760px) {
+  .abp-feedback-float {
+    position: static; display: block;
+    margin: 12px auto calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.abp-feedback-float) { padding-bottom: 0; }
+}

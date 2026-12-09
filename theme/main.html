@@ -94,9 +94,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@500;600;700&display=swap">
-  {% if page.is_homepage %}
-  <link rel="preload" as="image" type="image/webp" href="{{ 'assets/images/royal-home/temple-ghat-hero.webp' | url }}">
-  {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -122,8 +119,9 @@
 
 {% block content %}
   {%- set m = page.meta or {} -%}
+  {% set hdc_core_room = {'library/':'library','reader/':'reader','find/':'find','panchang/':'calendar','hindu-calendar/':'calendar'}.get(page.url, '') %}
   {% set sacred_kind = 'home' if page.is_homepage else ('catalogue' if m.abp_category else ('manuscript' if page.url == 'library/' else ('astronomy' if page.url in ['panchang/', 'hindu-calendar/', 'date-converter/', 'tools/indian-ephemeris/'] else ('discovery' if page.url in ['find/', 'a-z/', 'master-index/', 'favourites/'] else 'editorial')))) %}
-  <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
+  <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if hdc_core_room %} hdc-core-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
     {% if not page.is_homepage %}
     {% include "partials/sacred-intro.html" %}
     {% endif %}

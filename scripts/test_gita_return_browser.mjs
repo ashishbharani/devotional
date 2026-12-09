@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const base=process.env.HDC_PREVIEW_URL || "http://127.0.0.1:8917/devotional/";
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined,args:["--disable-back-forward-cache"]});
+try{
+ const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+ await context.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ const page=await context.newPage();
+ await page.goto(base);
+ const picker=page.locator("[data-gita-picker]");
+ const chooser=picker.locator("[data-gita-open]");
+ const chapter=picker.locator("[data-gita-chapter]");
+ const verse=picker.locator("[data-gita-verse]");
+ const link=picker.locator("[data-gita-link]");
+ await chooser.click();
+ await chapter.selectOption("2");await verse.selectOption("gita-2-47");
+ assert.equal(await verse.inputValue(),"gita-2-47");
+ assert.equal(new URL(page.url()).hash,"");
+ assert.equal(new URL(page.url()).search,"");
+ await link.click();await page.waitForURL("**/reader/bhagavad-gita/chapter-2/#gita-2-47");
+ await page.goBack();await verse.waitFor();
+ assert.equal(await verse.inputValue(),"gita-2-47");
+ await page.reload();await verse.waitFor();
+ assert.equal(await verse.inputValue(),"gita-2-47");
+ assert.notEqual(await chapter.evaluate(el=>el===document.activeElement),true,"restoration does not move focus");
+ await verse.selectOption("gita-2-48");
+ assert.match(await link.getAttribute("href"),/#gita-2-48$/);
+ const fresh=await context.newPage();
+ await fresh.goto(base);
+ assert.ok(await fresh.locator("[data-gita-open]").isVisible(),"choice from a different visit must not open this page");
+ await context.close();
+ console.log("PASS exact Gita verse across Reader Back without bfcache and reload; fresh page closed, no URL state or focus theft.");
+}finally{await browser.close();}

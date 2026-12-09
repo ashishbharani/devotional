@@ -79,6 +79,7 @@ extra_javascript:
   - javascripts/abp-a11y.js
   - javascripts/feedback.js
   - javascripts/hdc-threshold.js
+  - javascripts/hdc-library-guide.js
   - javascripts/abp-festivals.js
   - javascripts/abp-journeys.js
   - javascripts/abp-discovery.js
