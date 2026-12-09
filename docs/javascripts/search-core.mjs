@@ -68,13 +68,22 @@ export class SearchEngine {
       this.phoneticAliases.get(phonetic).push(key);
     }
     this.allRows = Array.from({ length: compact.works.length }, (_, i) => i);
-    this.facets = { category: new Map(), language: new Map(), form: new Map(), tier: new Map() };
+    this.facets = { category: new Map(), language: new Map(), form: new Map(), tier: new Map(), country: new Map() };
     compact.works.forEach((work, i) => {
       for (const [key, value] of Object.entries({ category: compact.places[work[5]][1], language: work[2], form: work[3], tier: work[4] })) {
         if (!this.facets[key].has(value)) this.facets[key].set(value, new Set());
         this.facets[key].get(value).add(i);
       }
+      const countries = this.countryCodes(work);
+      for (const code of countries.length ? countries : ['unverified']) {
+        if (!this.facets.country.has(code)) this.facets.country.set(code, new Set());
+        this.facets.country.get(code).add(i);
+      }
     });
+  }
+
+  countryCodes(work) {
+    return Array.isArray(work[7]) ? work[7] : this.data.countries?.baseline ? [this.data.countries.baseline] : [];
   }
 
   resolve(query) {
@@ -221,6 +230,8 @@ export class SearchEngine {
     if (filters.category) constrain(this.facets.category.get(Number(filters.category)) || new Set());
     if (filters.language !== undefined && filters.language !== '') constrain(this.facets.language.get(Number(filters.language)) || new Set());
     if (filters.tier) constrain(this.facets.tier.get(filters.tier) || new Set());
+    const countryRows = filters.country ? this.facets.country.get(filters.country) || new Set() : null;
+    if (countryRows) constrain(countryRows);
     if (!candidates) candidates = new Set(full || Object.entries(filters).some(([key, value]) => !['nodeLimit', 'literal'].includes(key) && Boolean(value)) ? this.allRows : []);
     for (const row of this.titleRows.get(full) || []) candidates.add(row);
     const hits = [], seen = new Set();
@@ -229,6 +240,7 @@ export class SearchEngine {
       if (filters.category && place[1] !== Number(filters.category)) continue;
       if (filters.language !== undefined && filters.language !== '' && work[2] !== Number(filters.language)) continue;
       if (filters.tier && work[4] !== filters.tier) continue;
+      if (countryRows && !countryRows.has(index)) continue;
       const recordedLanguage = this.recordedLanguages[work[2]];
       // Even exact-title candidates must respect an explicit intent language.
       if (intent?.language && !(' ' + recordedLanguage + ' ').includes(' ' + phrase(intent.language) + ' ')) continue;

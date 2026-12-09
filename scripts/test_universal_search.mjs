@@ -29,7 +29,11 @@ for(const query of cardQueries)assert.ok(engine.search(query,{}).identities.some
 
 }
 console.log('Engine startup ms:', +(performance.now() - start).toFixed(2));
-assert.equal(compact.works.length, edition.work_count);
+const overlay=JSON.parse(await readFile(new URL('../data/worldwide-works.json', import.meta.url),'utf8')).records;
+assert.equal(compact.works.length, edition.work_count+overlay.length);
+assert.equal(compact.works.filter(row=>row.length===7).length,edition.work_count);
+assert.equal(compact.countries.baseline,'IN');
+assert.equal(engine.facets.country.get('IN').size,edition.work_count+overlay.filter(row=>row.countries.some(tag=>tag.code==='IN')).length);
 assert.equal(index.coverage.categories, edition.category_count);
 assert.equal(index.coverage.sections, edition.groups);
 assert.equal(new Set(compact.works.map(w => w[6])).size, compact.works.length);
