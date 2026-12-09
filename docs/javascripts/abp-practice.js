@@ -6,6 +6,48 @@
   const sanctuary=globalThis.hdcLocalState?.create({key:'hdc-sanctuary-v1',defaults:{effects:false},validate:value=>!Object.hasOwn(value,'schema')&&optional(value,'effects',v=>typeof v==='boolean')});
   const passageState=value=>value&&typeof value==='object'&&!Array.isArray(value)&&!Object.hasOwn(value,'schema')&&optional(value,'bookmark',v=>typeof v==='boolean')&&optional(value,'read',v=>typeof v==='boolean');
   const reader=globalThis.hdcLocalState?.create({key:'hdc-reader-v1',defaults:{bookmark:false,read:false,size:1,spacing:1.8},validate:value=>!Object.hasOwn(value,'schema')&&optional(value,'bookmark',v=>typeof v==='boolean')&&optional(value,'read',v=>typeof v==='boolean')&&optional(value,'size',v=>[1,1.25,1.5].includes(v))&&optional(value,'spacing',v=>[1.8,2.2].includes(v))&&optional(value,'lastPassage',v=>typeof v==='string'&&/^[-a-z0-9]{1,80}$/.test(v))&&optional(value,'history',v=>Array.isArray(v)&&v.length<=50&&v.every(row=>row&&typeof row.id==='string'&&/^[-a-z0-9]{1,80}$/.test(row.id)&&typeof row.at==='string'&&Number.isFinite(Date.parse(row.at))&&new Date(row.at).toISOString()===row.at))&&optional(value,'passages',v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,entry])=>/^[-a-z0-9]{1,80}$/.test(id)&&passageState(entry)))});
+  const siteRoot = new URL('../', document.currentScript.src);
+  const readerTitles = {
+    'bhagavad-gita': 'Bhagavad Gita', 'ramcharitmanas': 'Ramcharitmanas',
+    'mahabharata': 'Mahabharata', 'valmiki-ramayana': 'Valmiki Ramayana',
+  };
+  function readingLink(path,id) {
+    if (typeof path !== 'string' || !/^[-a-z0-9]{1,80}$/.test(id || '')) return null;
+    try {
+      const url = new URL(path, location.origin);
+      if (url.origin !== location.origin || !url.pathname.startsWith(siteRoot.pathname+'reader/') ||
+          url.search || url.hash || url.username || url.password) return null;
+      url.hash = id;
+      return url.pathname + url.hash;
+    } catch (_) { return null; }
+  }
+  function initReaderHub() {
+    const panel = document.querySelector('[data-reader-hub-resume]');
+    const link = panel?.querySelector('[data-reader-hub-continue]');
+    if (!link) return () => {};
+    const controller = new AbortController();
+    const render = () => {
+      panel.hidden = true;
+      link.removeAttribute('href');
+      try {
+        const value = reader?.get();
+        const href = readingLink(value?.lastReadingPath, value?.lastPassage);
+        const slug = href?.slice((siteRoot.pathname+'reader/').length).split('/')[0];
+        if (!href || !Object.hasOwn(readerTitles,slug)) return;
+        const verse = value.lastPassage.match(/^gita-(\d+)-(\d+)$/);
+        link.textContent = 'Continue reading: ' + readerTitles[slug] + (verse ? ` ${verse[1]}.${verse[2]}` : '');
+        link.href = href;
+        panel.hidden = false;
+      } catch (_) { /* Unavailable or corrupt state does not become a link. */ }
+    };
+    window.addEventListener('storage', event => {
+      if (event.key !== 'hdc-reader-v1' && event.key !== null) return;
+      reader?.changed();
+      render();
+    }, {signal:controller.signal});
+    render();
+    return () => controller.abort();
+  }
   const unavailable=status=>{status.textContent='Saved preferences are unavailable, changed elsewhere or have an unsupported format. Existing saved data and visit-only changes have been kept; this action was not saved.';};
   function load(record,status){try{if(!record)throw new Error('Unavailable local records');return record.get();}catch(_){unavailable(status);return record?.snapshot()||{};}}
   function save(record,edit,status){
@@ -15,7 +57,7 @@
   function init() {
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
-    if (!root) { cleanup = () => {}; return; }
+    if (!root) { cleanup = initReaderHub(); return; }
     const controller = new AbortController(), q = selector => root.querySelector(selector);
     const on = (selector, event, listener) => q(selector)?.addEventListener(event, listener, {signal:controller.signal});
     let stop = () => {};
@@ -92,12 +134,6 @@
       const key='hdc-reader-v1',status=q('[data-reader-status]'),previous=load(reader,status),passages=[...root.querySelectorAll('[data-reader-passage]')];
       if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector('.hdc-verse[lang]:not([lang$="-Latn"])')?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Pilot text unavailable. Use the Books Library links.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
-      // Only permit recorded same-origin Reader paths. Never turn an unknown
-      // saved field into an external link, query leak or executable URL.
-      const readingLink=(path,id)=>{
-        if(typeof path!=='string'||!/^[-a-z0-9]{1,80}$/.test(id||''))return null;
-        try{const url=new URL(path,location.origin),base=new URL(window.abpSiteRoot||'./',location.href);if(url.origin!==location.origin||!url.pathname.startsWith(base.pathname+'reader/')||url.search||url.hash)return null;url.hash=id;return url.pathname+url.hash;}catch(_){return null;}
-      };
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
       // Legacy scalar flags remain authoritative for the original permanent passage.
       const flags=(value,id)=>id===primary?{bookmark:value.bookmark===true,read:value.read===true}:value.passages?.[id]||{};

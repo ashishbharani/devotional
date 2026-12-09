@@ -790,7 +790,9 @@ def page_panchang(d):
         '<section class="abp-panchang abp-panchang--page" data-panchang-view="full" markdown="0">'
         '<header class="hdc-panchang-orientation">'
         '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
-        '<p class="abp-panchang__note" data-panchang-field="location">Location loading…</p></header>'
+        '<div class="hdc-panchang-location-line"><p class="abp-panchang__note" data-panchang-field="location">Location loading…</p>'
+        '<button class="hdc-panchang-change-city" type="button" data-panchang-change-city aria-controls="abp-panchang-location-full" hidden>Change city</button>'
+        '</div></header>'
         + panchang_status()
         + '<dl class="hdc-panchang-glance" aria-label="Panchang at a glance">'
         '<div><dt>Sunrise</dt><dd data-panchang-field="sunrise">—</dd></div>'

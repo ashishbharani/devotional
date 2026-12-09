@@ -24,6 +24,9 @@ try{
   const page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.message));
   await page.goto(base+"library/");
+  await page.evaluate(()=>localStorage.setItem("hdc-reader-v1",JSON.stringify({
+    lastReadingPath:"/devotional/reader/bhagavad-gita/chapter-2/",lastPassage:"gita-2-47"
+  })));
   for(const [i,[route,key]] of cases.entries()){
    await page.waitForURL(base+route);
    const nav=page.locator(".hdc-core-journey");
@@ -34,6 +37,11 @@ try{
     document.documentElement.classList.toggle("abp-hc",highContrast);
     document.documentElement.classList.toggle("abp-text-2",highContrast);
    },{scheme,highContrast});
+   if (route==="reader/") {
+    const resume=page.getByRole("link",{name:"Continue reading: Bhagavad Gita 2.47"});
+    await resume.waitFor();
+    assert.equal(await resume.getAttribute("href"),"/devotional/reader/bhagavad-gita/chapter-2/#gita-2-47");
+   }
    assert.equal(await nav.count(),1);
    assert.equal(await nav.locator("a").count(),4);
    assert.equal(await current.getAttribute("aria-current"),"page");

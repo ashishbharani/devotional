@@ -324,3 +324,12 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   .md-typeset .abp-library-help { font-size:.7rem; margin-block:.5rem; }
   .hdc-library-query input { flex-basis:8rem; }
 }
+
+.md-typeset .hdc-reader-hub-resume[hidden], .hdc-panchang-change-city[hidden] { display:none!important; }
+.md-typeset .hdc-reader-hub-resume { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .65rem; padding:.45rem .7rem; background:var(--abp-paper-2); border:1px solid var(--abp-gold); border-radius:.45rem; }
+.hdc-reader-hub-resume a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; }
+.hdc-reader-hub-resume small { color:var(--abp-ink-3); }
+.hdc-panchang-location-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.55rem; }
+.md-typeset .hdc-panchang-location-line .abp-panchang__note { margin:0; }
+.hdc-panchang-change-city { min-height:44px; color:var(--abp-link); cursor:pointer; font:inherit; font-weight:700; text-decoration:underline; }
+.hdc-panchang-change-city:focus-visible { outline:2px solid currentColor; outline-offset:2px; }

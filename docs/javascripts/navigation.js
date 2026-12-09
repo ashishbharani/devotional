@@ -77,8 +77,17 @@
       const category = location.pathname.includes('/categories/') && [...item.querySelectorAll('a[href]')].some(link => new URL(link.href).pathname.endsWith('/master-index/'));
       item.classList.toggle('is-active', category || !!item.querySelector('[aria-current]'));
     });
+    let directMatch = false;
+    document.querySelectorAll('.hdc-bottom-navigation [data-dock-route]').forEach(link => {
+      const match = routeMatch(location.pathname, new URL(link.href).pathname);
+      link.classList.toggle('is-active', !!match);
+      if (match) {
+        link.setAttribute('aria-current', match);
+        directMatch = true;
+      } else link.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.hdc-bottom-navigation [data-nav-section]').forEach(control => {
-      const active = items[Number(control.dataset.navSection) - 1]?.classList.contains('is-active');
+      const active = !directMatch && items[Number(control.dataset.navSection) - 1]?.classList.contains('is-active');
       control.classList.toggle('is-active', !!active);
       if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(location.pathname, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
       else control.removeAttribute('aria-current');

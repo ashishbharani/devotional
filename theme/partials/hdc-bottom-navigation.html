@@ -3,11 +3,19 @@
 <nav class="hdc-bottom-navigation" aria-label="Mobile navigation">
   {% for item in nav %}
     {% set active = item.active or (item.title == 'DEVOTIONAL WORKS' and page and page.meta and page.meta.abp_category) %}
-    {% if item.title == 'TOOLS' %}
+    {% if config.extra.hdc_practice_preview and item.title in ['DEVOTIONAL WORKS','ABOUT'] %}
+      {# Both remain in the full menu. The compact dock favors the everyday journeys. #}
+    {% elif item.title == 'TOOLS' %}
       <button type="button" data-nav-section="{{ loop.index }}" data-open-section="abp-menu-{{ loop.index }}" aria-controls="abp-navigation" aria-expanded="false" aria-label="Open Tools menu"{% if active %} class="is-active"{% endif %}>{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></button>
     {% else %}
       {% set destination = item.children[0].url if item.children else item.url %}
       <a href="{{ config.extra.navigation_base }}{{ destination }}"{% if active %} class="is-active" aria-current="{{ 'page' if item == page else 'location' }}"{% endif %} data-nav-section="{{ loop.index }}">{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></a>
+    {% endif %}
+    {% if config.extra.hdc_practice_preview and item.title == 'TODAY PANCHANG' %}
+      {% for route, label, glyph in [('find/','Find','FIND'), ('reader/','Reader','READER')] %}
+        {% set selected = page and (page.url == route or page.url.startswith(route)) %}
+        <a href="{{ config.extra.navigation_base }}{{ route }}" data-dock-route{% if selected %} class="is-active" aria-current="{{ 'page' if page.url == route else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
+      {% endfor %}
     {% endif %}
   {% endfor %}
 </nav>
