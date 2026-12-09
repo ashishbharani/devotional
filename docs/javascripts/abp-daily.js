@@ -19,23 +19,27 @@
       try { saved = JSON.parse(localStorage.getItem('hdc-reader-v1') || 'null'); } catch (_) {}
       const link = reader.querySelector('a');
       const base = new URL(reader.dataset.readerHome, location.href);
-      let target;
-      if (typeof saved?.lastReadingPath === 'string' && /^[-a-z0-9]{1,80}$/.test(saved.lastPassage || '')) {
-        const flags = saved.lastPassage === 'gita-2-47' ? saved : saved.passages?.[saved.lastPassage];
-        try {
-          const url = new URL(saved.lastReadingPath, location.origin);
-          if (url.origin === base.origin && url.pathname.startsWith(base.pathname) && !url.search && !url.hash &&
-              (flags?.bookmark === true || flags?.read === true)) {
-            url.hash = saved.lastPassage;
-            target = url;
-          }
-        } catch (_) { /* Ignore malformed saved paths. */ }
+      const record = saved && typeof saved === 'object' && !Array.isArray(saved) && !Object.hasOwn(saved, 'schema');
+      let target, label = 'Continue reading';
+      if (record && typeof saved.lastReadingPath === 'string' &&
+          typeof saved.lastPassage === 'string' && /^[-a-z0-9]{1,80}$/.test(saved.lastPassage)) {
+        const { lastReadingPath:path, lastPassage:id, passages } = saved;
+        const flags = id === 'gita-2-47' ? saved :
+          passages && typeof passages === 'object' && !Array.isArray(passages) && Object.hasOwn(passages,id) ? passages[id] : null;
+        if (path.startsWith(base.pathname) &&
+            /^[-a-z0-9]+\/chapter-[1-9]\d*\/(?:part-[1-9]\d*\/)?$/.test(path.slice(base.pathname.length)) &&
+            (flags?.bookmark === true || flags?.read === true)) {
+          target = path + '#' + id;
+          if (id === 'gita-2-47') label = 'Continue reading: Bhagavad Gita 2.47';
+        }
       }
-      if (!target && (saved?.bookmark === true || saved?.read === true)) {
-        target = new URL('bhagavad-gita/chapter-2/#gita-2-47', base);
+      if (!target && record && (saved.bookmark === true || saved.read === true)) {
+        target = new URL('bhagavad-gita/chapter-2/#gita-2-47', base).href;
+        label = 'Continue reading: Bhagavad Gita 2.47';
       }
       reader.hidden = !target;
-      if (target) link.href = target;
+      link.setAttribute('href', target || base.href);
+      link.textContent = label;
     }
   }
   window.addEventListener('storage', event => {

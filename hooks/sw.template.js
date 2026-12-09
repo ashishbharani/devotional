@@ -37,24 +37,40 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+let warnedCacheWrite = false;
 async function remember(request, response) {
   if (response && response.ok && response.type === "basic") {
-    const cache = await caches.open(RUNTIME_CACHE);
-    await cache.put(request, response.clone());
+    try {
+      const cache = await caches.open(RUNTIME_CACHE);
+      await cache.put(request, response.clone());
+    } catch (_) {
+      // A full or restricted cache must never replace a successful online response.
+      if (!warnedCacheWrite) {
+        warnedCacheWrite = true;
+        console.warn("HDC could not save offline content; online response retained.");
+      }
+    }
   }
   return response;
 }
 
-async function networkFirst(request) {
+async function safeMatch(request) {
+  try { return await caches.match(request); }
+  catch (_) { return undefined; }
+}
+
+async function networkFirst(request, allowOfflinePage = false) {
   try {
     return await remember(request, await fetch(request));
   } catch (error) {
-    return (await caches.match(request)) || (await caches.match(new URL("offline/", scopeUrl).href));
+    return (await safeMatch(request)) ||
+      (allowOfflinePage && await safeMatch(new URL("offline/", scopeUrl).href)) ||
+      Response.error();
   }
 }
 
 async function staleWhileRevalidate(request) {
-  const cached = await caches.match(request);
+  const cached = await safeMatch(request);
   const network = fetch(request).then((response) => remember(request, response)).catch(() => null);
   return cached || (await network) || Response.error();
 }
@@ -67,26 +83,27 @@ self.addEventListener("fetch", (event) => {
   // only when selected. Revalidate online; reuse that version's pack offline.
   if (url.pathname.includes("/assets/translations/") || url.pathname.includes("/assets/reader-translations/")) {
     event.respondWith(fetch(request, { cache: "reload" }).then((response) => remember(request, response))
-      .catch(async () => (await caches.match(request)) || Response.error()));
+      .catch(async () => (await safeMatch(request)) || Response.error()));
     return;
   }
   // Search postings and compact work rows must be a matching generated pair.
   if (/\/assets\/(?:works-index|universal-search|legacy-work-refs\/[0-9a-f])\.json$/.test(url.pathname)) {
     event.respondWith(fetch(request).then((response) => remember(request, response))
-      .catch(async () => (await caches.match(request)) || Response.error()));
+      .catch(async () => (await safeMatch(request)) || Response.error()));
     return;
   }
   // Engine modules/data are loaded only on demand. Network first avoids
   // mixing a stale module with a new WASM; offline reuse is same-version only.
   if (url.pathname.includes("/assets/ephemeris/") || url.pathname.endsWith("/stylesheets/ephemeris.css")) {
     event.respondWith(fetch(request).then((response) => remember(request, response))
-      .catch(async () => (await caches.match(request)) || Response.error()));
+      .catch(async () => (await safeMatch(request)) || Response.error()));
     return;
   }
   // Material instant-navigation HTML requests also need to cache visited
   // book pages; they are not navigation-mode requests. Never prefetch books.
-  if (request.mode === "navigate" || /^reader\/(?:bhagavad-gita|ramcharitmanas|mahabharata|valmiki-ramayana)\//.test(url.pathname.slice(scopeUrl.pathname.length))) {
-    event.respondWith(networkFirst(request));
+  const readerHtml = /^reader\/(?:bhagavad-gita|ramcharitmanas|mahabharata|valmiki-ramayana)\/(?:chapter-[1-9]\d*\/(?:part-[1-9]\d*\/)?)?(?:index\.html)?$/.test(url.pathname.slice(scopeUrl.pathname.length));
+  if (request.mode === "navigate" || readerHtml) {
+    event.respondWith(networkFirst(request, true));
     return;
   }
   // Material bootstraps instant navigation from this XML even while offline.
