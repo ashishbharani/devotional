@@ -135,7 +135,7 @@ html.abp-still .udhc-home * { transition:none!important; animation:none!importan
 @media (max-width: 900px) { .hdc-daily-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 500px) { .hdc-daily-paths { grid-template-columns: minmax(0, 1fr); } }
 
-/* The Lamp-Lit Threshold is also complete in its still state. */
+/* Lamp-Lit Threshold preview: a still composition first, motion only on request. */
 .udhc-hero.hdc-threshold { min-height:0; border:1px solid #d3a049; color:#fff5dd; background:#22101a; }
 .hdc-threshold.udhc-hero::before { background:linear-gradient(90deg,#2d111cee 12%,#31111cde 48%,#3c061a54 88%),linear-gradient(0deg,#250d1caa,transparent 65%); }
 .hdc-threshold.udhc-hero::after { inset:0; content:""; opacity:.72; z-index:-1; background:radial-gradient(ellipse 56% 80% at 90% 84%,#efad4938,transparent 68%); }
@@ -166,6 +166,25 @@ html.abp-still .udhc-home * { transition:none!important; animation:none!importan
 }
 html.abp-still .hdc-threshold .hdc-threshold__motion { display:none; }
 html.abp-still .hdc-threshold.udhc-hero::after { animation:none!important; }
+
+.hdc-library-guide {
+  margin-block: 1rem 2rem; padding: clamp(.8rem, 3vw, 1.4rem);
+  border: 1px solid var(--abp-gold); border-radius: 18px; background: var(--abp-paper-2);
+}
+.hdc-library-guide :is(label, input, button) { font: inherit; }
+.hdc-library-guide label { display: block; font-weight: 700; }
+.hdc-library-query { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
+.hdc-library-query :is(input, button), .hdc-library-guide nav a {
+  min-height: 44px; border: 1px solid var(--abp-ink-3); border-radius: 8px;
+  background: var(--abp-paper); padding: .35rem .65rem; color: var(--abp-ink);
+}
+.hdc-library-query input { flex: 1 1 11rem; min-width: 0; max-width: 29rem; }
+.hdc-library-query button { cursor: pointer; }
+.hdc-library-guide nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hdc-library-guide nav a { align-content: center; text-decoration: underline; }
+.hdc-library-guide :focus-visible { outline: 3px solid var(--abp-link); outline-offset: 2px; }
+.hdc-library-guide :is(a, div)[hidden], :is(.abp-books,.abp-book,.abp-shelf)[hidden] { display: none !important; }
+.abp-shelf[id^="library-shelf-"] { scroll-margin-block-start: 6rem; }
 
 /* A film-like composition even with all motion disabled. Effects stay behind controls. */
 .hdc-threshold.udhc-hero { background:#210f19; }
@@ -225,17 +244,65 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   .hdc-threshold__utility { justify-content:center; }
   .hdc-threshold__frame { inset:6px; }
 }
-/* Keep the homepage panorama and its controls unobstructed at every width. */
-body:has(.hdc-threshold) .abp-feedback-float {
-  position:static; display:block; margin:16px auto;
+/* Keep the homepage panorama and statistics unobstructed on large screens. */
+@media (min-width:761px) {
+  body:has(.hdc-threshold) .abp-feedback-float {
+    position:static; display:block; margin:16px auto;
+  }
+  body:has(.hdc-threshold):has(.abp-feedback-float) { padding-bottom:var(--hdc-bottom-space, 0px); }
 }
-body:has(.hdc-threshold):has(.abp-feedback-float) { padding-bottom:var(--hdc-bottom-space, 0px); }
 /* The visibility pause wins over each animation shorthand. */
 .hdc-threshold[data-hdc-cinematic][data-hdc-paused] :is(.udhc-hero-art img,.hdc-threshold__light),
 .hdc-threshold[data-hdc-cinematic][data-hdc-paused]::after { animation-play-state:paused; }
+
+/* Library: quieter reading surfaces, with visible provenance on every action. */
+.abp-books .abp-book {
+  border:1px solid var(--abp-gold);
+  border-radius:16px;
+  background:linear-gradient(165deg,var(--abp-paper-2),var(--abp-paper));
+}
+.abp-books .abp-book__cover {
+  border-radius:5px 9px 9px 5px;
+  box-shadow:0 8px 14px var(--abp-shadow);
+}
+.abp-book .abp-book__btns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.abp-book__btns .abp-btn[data-book-link-kind] {
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  min-width:0; min-height:52px; padding:.3rem .24rem; gap:.11rem;
+  color:var(--abp-ink); background:var(--abp-paper);
+}
+.abp-book__btns .abp-btn[data-book-link-kind="source"] {
+  border-color:var(--abp-gold); background:var(--abp-paper-2);
+}
+.abp-book__btns :is([data-book-link-kind="edition-search"],[data-book-link-kind="audio-search"]) {
+  border-style:dashed;
+}
+.abp-book__btns [data-book-link-kind] small { font-size:.56rem; font-weight:400; line-height:1.25; overflow-wrap:anywhere; }
+.abp-book__btns [data-book-link-kind]:focus-visible { outline:3px solid var(--abp-link); outline-offset:2px; }
 
 /* Retain the approved Sanskrit invocation without blocking the establishing shot. */
 .hdc-threshold .udhc-plaque { margin:0 0 8px; padding:3px 12px; font-size:.68rem; }
 @media (max-width:650px) {
   .hdc-threshold .udhc-plaque { top:15px; right:16px; margin:0; }
+}
+.abp-book__btns [data-book-link-kind] small { text-transform:none; letter-spacing:normal; }
+
+/* Panchang: the selected location and its key calculated values come first. */
+.hdc-panchang-orientation { text-align:center; }
+.hdc-panchang-orientation .abp-panchang__selected-date { margin:.4rem 0 .15rem; }
+.hdc-panchang-orientation .abp-panchang__note { margin:.2rem 0 .7rem; }
+.hdc-panchang-glance {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem;
+  margin:.8rem 0; font-family:var(--abp-sans);
+}
+.hdc-panchang-glance > div {
+  min-width:0; padding:.55rem; background:var(--abp-paper-2);
+  border:1px solid var(--abp-gold); border-radius:10px;
+}
+.hdc-panchang-glance dt { font-size:.65rem; color:var(--abp-ink-3); }
+.md-typeset .hdc-panchang-glance dd { margin:0; font-weight:700; font-size:.78rem; line-height:1.4; overflow-wrap:anywhere; }
+.hdc-panchang-settings > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+@media (max-width:370px) {
+  .hdc-panchang-glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hdc-panchang-glance > div:last-child { grid-column:1/-1; }
 }

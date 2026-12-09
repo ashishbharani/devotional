@@ -35,7 +35,11 @@ assert len({b["title"].casefold() for b in books}) == 80
 assert [s["page"] for s in LIBRARY_V15] == list(range(22, 29))
 assert all(len(s["books"]) == 8 for s in LIBRARY_V15)
 assert set(LIBRARY_READERS) <= {b["title"] for b in books}
-links = Links(rendered).links
+rendered_links = Links(rendered).links
+links = [a for a in rendered_links if "data-book-action" in a]
+shelf_links = [a["href"] for a in rendered_links if "data-book-action" not in a]
+assert shelf_links == [f"#library-shelf-{i}" for i in range(1, 11)]
+assert all(f'id="{href[1:]}"' in rendered for href in shelf_links)
 expected = []
 for b in books:
     override = LIBRARY_READERS.get(b["title"], {})
@@ -50,6 +54,14 @@ for b in books:
     if b in existing and b["title"] != "Valmiki Ramayana":
         assert urls["hindi"] == b["links"]["hindi"] and urls["open"] == b["links"]["open"]
 assert [a["href"] for a in links] == expected
+for a in links:
+    key, kind = a["data-book-action"], a["data-book-link-kind"]
+    if key.startswith("find_"):
+        assert (kind, a["aria-description"]) == ("edition-search", "Web search")
+    elif key == "listen":
+        assert (kind, a["aria-description"]) == ("audio-search", "YouTube search")
+    else:
+        assert (kind, a["aria-description"]) == ("source", urlsplit(a["href"]).hostname.removeprefix("www."))
 assert all(a["href"].startswith("https://") and a["target"] == "_blank" and a["rel"] == "noopener noreferrer" for a in links)
 assert 'iframe' not in rendered and 'data-book-reader' not in rendered
 for route in ("index.html", "library/index.html"):

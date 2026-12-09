@@ -23,6 +23,8 @@ export async function testLocationWorkflow(browser, base) {
     await page.goto(base + "panchang/?date=2026-10-03");
     const ready = () => page.waitForFunction(() => document.querySelector("[data-panchang-status]")?.dataset.state === "ready");
     await ready();
+    const settings = page.locator("[data-hdc-panchang-settings] > summary");
+    if (await settings.count()) await settings.click();
     const input = page.locator("[data-panchang-location]");
     await input.fill("No");
     await input.press("Enter");

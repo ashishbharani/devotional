@@ -83,3 +83,70 @@ html.abp-hc .md-content { box-shadow: none; border-color: var(--abp-ink); }
   .abp-sacred-intro { display: none; }
   .md-content { border: 0; box-shadow: none; }
 }
+
+/* The same path and active marker carry the four main rooms; use the
+   compact form in place of the decorative inner-page banner. */
+.abp-sacred-intro[data-hdc-core-intro] {
+  gap: .55rem;
+  padding: .2rem 0 .4rem;
+  margin-block-end: .6rem;
+}
+[data-hdc-core-intro] .abp-sacred-emblem {
+  width: 2rem;
+  height: 2rem;
+  flex-basis: 2rem;
+}
+.hdc-core-journey {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .2rem;
+  width: min(100%, 30rem);
+  min-width: 0;
+}
+.md-typeset .hdc-core-journey a {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: .15rem .2rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--sacred-radius) * .75);
+  color: var(--abp-ink);
+  font: 600 .65rem/1.3 var(--abp-sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.md-typeset .hdc-core-journey a:is(:hover,[aria-current]) {
+  border-color: var(--abp-gold);
+  background: var(--abp-paper-2);
+}
+.md-typeset .hdc-core-journey a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.md-typeset .hdc-core-journey a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  [data-hdc-core-intro] .abp-sacred-emblem { display: none; }
+  .hdc-core-page .abp-titlebar { padding-block: .6rem; }
+}
+@media (max-width: 480px) {
+  .abp-sacred-intro[data-hdc-core-intro] { display: flex; }
+}
+html.abp-hc .md-typeset .hdc-core-journey a[aria-current] {
+  border-color: currentColor;
+  border-width: 2px;
+}
+
+/* Replace Material's default blue disclosure with the same room palette. */
+.md-typeset details.hdc-panchang-settings { border-color: var(--abp-gold); }
+.md-typeset details.hdc-panchang-settings > summary {
+  background: var(--abp-paper-2);
+  border-color: var(--abp-gold);
+  color: var(--abp-ink);
+}
+.md-typeset details.hdc-panchang-settings > summary::before { background-color: var(--abp-ink); }
+html.abp-hc .md-typeset details.hdc-panchang-settings { border-color: var(--abp-ink); }

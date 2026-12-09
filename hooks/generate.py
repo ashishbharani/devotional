@@ -551,24 +551,49 @@ LIBRARY_BUTTONS = {
     "find_english": ("FIND EN", "FIND EN: Search for {t} in English"),
     "find_hindi": ("FIND HI", "FIND HI: Search for {t} in Hindi"),
     "find_text": ("FIND TEXT", "FIND TEXT: Search for the text of {t}"),
-    "listen": ("LISTEN", "Listen to {t} on YouTube"),
+    "listen": ("LISTEN", "LISTEN: Find recordings of {t} on YouTube"),
 }
 
 
+def library_link(button, value, title):
+    """Distinguish search results from source links without changing their URLs."""
+    label, accessible = LIBRARY_BUTTONS[button]
+    url = urlsplit(value)
+    host = (url.hostname or "").removeprefix("www.")
+    if button.startswith("find_"):
+        kind, cue = "edition-search", "Web search"
+    elif button == "listen" and host == "youtube.com" and url.path == "/results":
+        kind, cue = "audio-search", "YouTube search"
+    else:
+        kind, cue = "source", host
+    return (
+        f'<a class="abp-btn" data-book-action="{button}" data-book-link-kind="{kind}" href="{esc(value)}" target="_blank" rel="noopener noreferrer" '
+        f'aria-label="{esc(accessible.format(t=title))} (opens in a new tab)" aria-description="{esc(cue)}">'
+        f'<span>{label}</span><small aria-hidden="true">{esc(cue)}</small></a>'
+    )
+
+
 def library_content(d):
-    out = []
-    for shelf in (*d["library"], *LIBRARY_V15):
-        out.append(f'<h2 class="abp-shelf">{esc(shelf["subtitle"].title().replace("•", "·"))}</h2>\n')
+    shelves = (*d["library"], *LIBRARY_V15)
+    shelf_links = "".join(
+        f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
+        for i, shelf in enumerate(shelves, 1)
+    )
+    out = [
+        '<div class="hdc-library-guide" markdown="0" data-hdc-library>',
+        '<div data-library-filter hidden><label for="hdc-library-query">Find a book by title</label>'
+        '<div class="hdc-library-query"><input id="hdc-library-query" type="search" maxlength="160">'
+        '<button type="button" data-library-clear>Clear</button></div>'
+        '<p role="status" aria-live="polite" data-library-count></p></div>',
+        f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
+    ]
+    for i, shelf in enumerate(shelves, 1):
+        out.append(f'<h2 class="abp-shelf" id="library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</h2>\n')
         cards = []
         for b in shelf["books"]:
             reader = LIBRARY_READERS.get(b["title"], {})
             links = {**b["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
-            btns = "".join(
-                f'<a class="abp-btn" href="{esc(links[k])}" target="_blank" rel="noopener noreferrer" '
-                f'aria-label="{esc(name.format(t=b["title"]))} (opens in a new tab)">{label}</a>'
-                for k, (label, name) in LIBRARY_BUTTONS.items()
-                if k in links
-            )
+            btns = "".join(library_link(k, links[k], b["title"]) for k in LIBRARY_BUTTONS if k in links)
             cards.append(
                 f'<div class="abp-book"><div class="abp-book__cover" aria-hidden="true" style="--cover:{b["cover"]}">'
                 f'<span>SACRED TEXT</span><i></i></div><h3>{esc(b["title"])}</h3>'
@@ -583,7 +608,8 @@ def page_library(d):
     return (
         titlebar("Hindu Scriptures & Books Library", "Epics · Vedas · Upanishads · Puranas · Darshana", "abp-titlebar--slate")
         + '<p class="abp-library-help">Browse 80 titles from the v15 collection. '
-          'FIND buttons open a search for an available edition. Reading and listening links open on external sites.</p>'
+          'Reading links name the external source. FIND searches for editions, and LISTEN searches YouTube for recordings. '
+          'An external source may offer an excerpt or a partial edition.</p>'
         + library_content(d)
     )
 
@@ -742,16 +768,23 @@ def panchang_reading_guide():
 def page_panchang(d):
     return titlebar("Today’s Panchang", "Daily Hindu calendar for your selected location", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--page" data-panchang-view="full" markdown="0">'
-        + panchang_location_controls("full")
-        + '<div class="abp-panchang__daynav">'
+        '<header class="hdc-panchang-orientation">'
+        '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
+        '<p class="abp-panchang__note" data-panchang-field="location">Location loading…</p></header>'
+        + panchang_status()
+        + '<dl class="hdc-panchang-glance" aria-label="Panchang at a glance">'
+        '<div><dt>Sunrise</dt><dd data-panchang-field="sunrise">—</dd></div>'
+        '<div><dt>Tithi at sunrise</dt><dd data-panchang-field="tithi">—</dd></div>'
+        '<div><dt>Nakshatra</dt><dd data-panchang-field="nakshatra">—</dd></div></dl>'
+        '<div class="abp-panchang__daynav">'
         '<button type="button" class="abp-btn" data-date-shift="-1">← Previous Day</button>'
         '<button type="button" class="abp-btn" data-date-today>Today</button>'
         '<label for="abp-panchang-date"><span class="abp-sr">Choose date</span>'
         '<input id="abp-panchang-date" type="date" data-panchang-date></label>'
         '<button type="button" class="abp-btn" data-date-shift="1">Next Day →</button></div>'
-        '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
-        '<p class="abp-panchang__note" data-panchang-field="location"></p>'
-        + panchang_status()
+        '<details class="hdc-panchang-settings" data-hdc-panchang-settings>'
+        '<summary>Change location and calendar settings</summary>'
+        + panchang_location_controls("full") + '</details>'
         + panchang_reading_guide()
         + '<dl class="abp-panchang__details" data-panchang-details></dl>'
         + panchang_timing_sections()

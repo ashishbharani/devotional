@@ -1,0 +1,12 @@
+{# One orientation strip for the core landing pages; no JS or new assets. #}
+{% set destinations = [
+  ('library','library/','Library','coreNavLibrary'),
+  ('reader','reader/','Reader','coreNavReader'),
+  ('find','find/','Find','coreNavFind'),
+  ('calendar','panchang/','Panchang','coreNavCalendar')
+] %}
+<nav class="hdc-core-journey" aria-label="Explore Hindu Divine Cosmos" data-i18n-aria="coreNavLabel">
+  {% for room, route, label, key in destinations if room != 'reader' or config.extra.hdc_practice_preview %}
+    <a href="{{ route | url }}"{% if hdc_core_room == room %} aria-current="{{ 'page' if page.url == route else 'location' }}"{% endif %} data-i18n="{{ key }}">{{ label }}</a>
+  {% endfor %}
+</nav>

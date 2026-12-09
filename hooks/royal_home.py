@@ -26,7 +26,7 @@ def daily_darshan(panchang, practice_preview=False):
         '<a href="library/">Read Sacred Texts <span>Open the existing Books Library</span></a>'
         '<a href="hindu-calendar/">Discover Festivals <span>Local calendar; traditions may vary</span></a>'
         '<a href="find/">Find a Devotional Work <span>Search verified catalogue identities</span></a>'
-        '<a href="favourites/">Continue My Journey <span>Return to saved works</span></a>'
+        '<a href="journeys/">My Devotional Journey <span>Resume reading or practice</span></a>'
         + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
         + '</nav>'
         + ('''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
@@ -58,7 +58,9 @@ def hero():
     return (
         '<section class="udhc-hero hdc-threshold" aria-labelledby="udhc-title" data-hdc-threshold>'
         '<div class="udhc-hero-art" aria-hidden="true">'
-        f'<img src="{ART}temple-ghat-hero.webp" width="1536" height="1024" fetchpriority="high" alt="">'
+        f'<picture><source media="(max-width: 650px)" sizes="100vw" '
+        f'srcset="{ART}temple-ghat-hero-640.webp 640w, {ART}temple-ghat-hero-960.webp 960w">'
+        f'<img src="{ART}temple-ghat-hero.webp" width="1536" height="1024" fetchpriority="high" alt=""></picture>'
         '</div><span class="hdc-threshold__light" aria-hidden="true"></span>'
         '<span class="hdc-threshold__frame" aria-hidden="true"></span><div class="udhc-hero-copy">'
         '<p class="udhc-plaque" lang="sa">श्री गणेश</p>'
