@@ -61,6 +61,7 @@ def hero():
         f'<img src="{ART}temple-ghat-hero.webp" width="1536" height="1024" fetchpriority="high" alt="">'
         '</div><span class="hdc-threshold__light" aria-hidden="true"></span>'
         '<span class="hdc-threshold__frame" aria-hidden="true"></span><div class="udhc-hero-copy">'
+        '<p class="udhc-plaque" lang="sa">श्री गणेश</p>'
         '<p class="udhc-kicker">A digital sanctuary of sacred knowledge</p>'
         f'<h1 id="udhc-title" tabindex="-1">{HOME_TITLE}</h1>'
         '<p class="udhc-intro">Read a sacred text, find a devotional work, or see today’s local calendar.</p>'

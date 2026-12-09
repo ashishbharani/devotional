@@ -233,3 +233,9 @@ body:has(.hdc-threshold):has(.abp-feedback-float) { padding-bottom:var(--hdc-bot
 /* The visibility pause wins over each animation shorthand. */
 .hdc-threshold[data-hdc-cinematic][data-hdc-paused] :is(.udhc-hero-art img,.hdc-threshold__light),
 .hdc-threshold[data-hdc-cinematic][data-hdc-paused]::after { animation-play-state:paused; }
+
+/* Retain the approved Sanskrit invocation without blocking the establishing shot. */
+.hdc-threshold .udhc-plaque { margin:0 0 8px; padding:3px 12px; font-size:.68rem; }
+@media (max-width:650px) {
+  .hdc-threshold .udhc-plaque { top:15px; right:16px; margin:0; }
+}
