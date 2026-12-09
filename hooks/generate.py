@@ -50,7 +50,8 @@ CORRECTIONS_FILE = ROOT / "data" / "corrections.csv"  # community fixes (see CON
 ADDITIONS_FILE = ROOT / "data" / "additions.csv"  # community additions
 SITE_NAME = ""  # populated from the canonical site_name in mkdocs.yml
 PRACTICE_PREVIEW = False  # no partial public launch; explicitly enabled in staging only
-LIVING_FESTIVAL_PREVIEW = False  # independent, never enabled by the deployment workflow
+LIVING_FESTIVAL_PREVIEW = False  # V2 includes both development and public release modes
+LIVING_FESTIVAL_RELEASE = False
 EDITABLE = {
     "title": "title", "language": "language", "form": "form", "tier": "tier",
     "singer": "singer", "preferred singer": "singer", "recitation": "singer",
@@ -1219,14 +1220,18 @@ def works_index(d) -> str:
 
 
 def on_config(config, **kw):
-    global SITE_NAME, PRACTICE_PREVIEW, LIVING_FESTIVAL_PREVIEW
+    global SITE_NAME, PRACTICE_PREVIEW, LIVING_FESTIVAL_PREVIEW, LIVING_FESTIVAL_RELEASE
     SITE_NAME = config["site_name"]
     PRACTICE_PREVIEW = os.environ.get("HDC_PRACTICE_PREVIEW") == "1"
     config["extra"]["hdc_practice_preview"] = PRACTICE_PREVIEW
-    LIVING_FESTIVAL_PREVIEW = PRACTICE_PREVIEW and os.environ.get("HDC_LIVING_FESTIVAL_PREVIEW") == "1"
+    LIVING_FESTIVAL_RELEASE = PRACTICE_PREVIEW and os.environ.get("HDC_LIVING_FESTIVAL_RELEASE") == "1"
+    LIVING_FESTIVAL_PREVIEW = PRACTICE_PREVIEW and (
+        LIVING_FESTIVAL_RELEASE or os.environ.get("HDC_LIVING_FESTIVAL_PREVIEW") == "1"
+    )
+    config["extra"]["hdc_living_festival_release"] = LIVING_FESTIVAL_RELEASE
     config["extra"]["hdc_living_festival_preview"] = LIVING_FESTIVAL_PREVIEW
     if LIVING_FESTIVAL_PREVIEW:
-        # Replace the old panel in an explicit local review build, never run two engines.
+        # Never load the retired and current engines together.
         config["extra_css"] = [p for p in config["extra_css"] if p != "stylesheets/festivals.css"] + ["stylesheets/living-festivals.css"]
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) != "javascripts/abp-festivals.js"] + ["javascripts/abp-living-festivals.js"]
     if not PRACTICE_PREVIEW:
@@ -1532,6 +1537,16 @@ def on_files(files, config, **kw):
 def on_post_build(config, **kw):
     """Publish a versioned shell; preview adds bounded Material search helpers."""
     site = Path(config["site_dir"])
+    if LIVING_FESTIVAL_RELEASE:
+        policy_path = site / "assets" / "festivals" / "living-policy.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        if policy.get("schema") != 1:
+            raise ValueError("Living Festival release policy schema mismatch")
+        if policy.get("releaseEnabled") is not True:
+            raise ValueError("Release build requested without a reviewed festival policy")
+        policy.update(enabled=True, previewEnabled=False, note="Public reviewed festival schedules; design previews are disabled.")
+        policy.pop("releaseEnabled")
+        policy_path.write_text(json.dumps(policy, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     # Ship larger Android launcher artwork without modifying approved source PNGs.
     from scripts.pwa_icon import publish_maskable
     publish_maskable(site)
@@ -1558,18 +1573,18 @@ def on_post_build(config, **kw):
         # Public route metadata only. Loaded on demand; never duplicate work favourites.
         shortcut_registry = {"schema": 1, "sections": [{"path": url_of(p["src"]), "title": p["title"]} for p in _pages if "cat" in p]}
         (site / "assets" / "section-shortcuts.json").write_text(json.dumps(shortcut_registry, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        shell.extend(["stylesheets/practice.css", "stylesheets/festivals.css", "reader/", "journeys/", "explore/", "japa-counter/"])
+        shell.extend(["stylesheets/practice.css", "reader/", "journeys/", "explore/", "japa-counter/"])
+        shell.append("stylesheets/living-festivals.css" if LIVING_FESTIVAL_PREVIEW else "stylesheets/festivals.css")
         # Material requests these even on an offline shell page. Keep its
         # built-in text search and instant-navigation bootstrap available;
         # the larger universal-search payload pair remains on demand.
         shell.extend(["sitemap.xml", "assets/i18n.json", "search/search_index.json"])
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "javascripts" / "workers").glob("search.*.min.js")))
         shell.extend(["assets/images/deities/ganesha-640.webp", "assets/images/deities/shiva-640.webp"])
-        shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and (LIVING_FESTIVAL_PREVIEW or not path.name.startswith(("living-", "puja-muhurta"))))
-        if LIVING_FESTIVAL_PREVIEW:
-            shell.append("stylesheets/living-festivals.css")
+        shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and path.name.startswith(("living-", "puja-muhurta")) == LIVING_FESTIVAL_PREVIEW)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
-                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js"))
+                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
+                 and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
     shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "panchang").glob("*.mjs")))
     shell.extend(path.relative_to(site).as_posix() for pattern in (

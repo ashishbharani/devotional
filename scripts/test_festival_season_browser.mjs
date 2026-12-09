@@ -10,7 +10,15 @@ const browser = await chromium.launch({executablePath: process.env.HDC_CHROME ||
 try {
  const context = await browser.newContext({viewport:{width:390,height:844}, timezoneId:'America/Los_Angeles', reducedMotion:'reduce', serviceWorkers:'block'});
  await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
- await context.route('**/assets/festivals/living-policy.json',r=>r.fulfill({json:{schema:1,enabled:true,previewEnabled:true}}));
+ const release = process.env.HDC_SEASON_RELEASE_CHECK === '1';
+ if (!release) await context.route('**/assets/festivals/living-policy.json',r=>r.fulfill({json:{schema:1,enabled:true,previewEnabled:true}}));
+ else {
+  const served=await context.request.get(base+'assets/festivals/living-policy.json');
+  assert.ok(served.ok());
+  const policy=await served.json();
+  assert.equal(policy.enabled,true);
+  assert.equal(policy.previewEnabled,false);
+ }
  const page = await context.newPage();
  const at = async (instant,path='panchang/')=>{
   await page.clock.setFixedTime(new Date(instant));
@@ -37,6 +45,13 @@ try {
   }
  }
  const season=page.locator('[data-living-season]');
+ if(release){
+  await at('2027-01-01T06:00:00Z','');
+  assert.match(await season.innerText(),/Pongal.*Chennai/i);
+  assert.equal(await page.locator('[data-living-previews]').isVisible(),false);
+  assert.equal(await page.locator('[data-living-settings] > summary').innerText(),'Festival appearance');
+  assert.equal(await panel.isVisible(),false);
+ }
  for(const [instant,visible] of [['2026-10-22T18:29:59Z',false],['2026-10-22T18:30:00Z',true]]){
   await at(instant,'');
   assert.equal(await season.isVisible(),visible);
