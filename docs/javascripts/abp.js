@@ -27,6 +27,7 @@
     const $ = (id) => root.querySelector("#" + id);
     const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), country = $("abp-country"), form = $("abp-form");
     const status = $("abp-status"), out = $("abp-results");
+    const filterPanel = $("abp-advanced-filters"), filterCount = $("abp-active-filters");
     const initialParams = new URLSearchParams(location.search);
     if (!q.value) q.value = initialParams.get('w') || '';
     selectValue(cat, initialParams.get('category') || '');
@@ -131,6 +132,11 @@
       literal = params.get('literal') === '1';
     }
     async function run(historyMode = 'replace') {
+      if (filterCount) {
+        const count = [cat.value, lang.value, country.value, form.value].filter(Boolean).length;
+        filterCount.hidden = count === 0;
+        filterCount.textContent = count ? `(${count})` : "";
+      }
       const current = ++sequence;
       const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
       status.textContent = t('loading');
@@ -232,6 +238,7 @@
       url.searchParams.delete('tier');
       history.replaceState(history.state, '', url);
       committedURL = url.href;
+      if (filterPanel) filterPanel.open = true;
       country.focus();
       run('replace');
     });

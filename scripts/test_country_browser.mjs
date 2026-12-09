@@ -21,8 +21,15 @@ try{
   assert.match(await results.first().innerText(),/Hanuman Chalisa/);
   assert.equal(await page.getByRole('columnheader',{name:'Country',exact:true}).count(),1);
   assert.equal(await page.getByRole('columnheader',{name:'Tier',exact:true}).count(),0);
+  const filters=page.locator('#abp-advanced-filters');
+  assert.equal(await filters.evaluate(el=>el.open),false,'results first; advanced fields initially collapsed');
+  assert.equal(await country.isVisible(),false);
+  await filters.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await filters.evaluate(el=>el.open),true);
   await country.selectOption('IN');
   await page.waitForURL(u=>u.searchParams.get('country')==='IN');
+  assert.equal(await page.locator('#abp-active-filters').textContent(),'(1)');
   const finderCell=results.first().locator('td.tier');
   await assertUnprefixed(finderCell);
   if(width<700) assert.doesNotMatch(await pseudo(results.first().locator('td.lang')),/^(none|normal)$/,'other useful card labels remain');

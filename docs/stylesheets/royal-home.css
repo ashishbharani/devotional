@@ -306,3 +306,21 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   .hdc-panchang-glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .hdc-panchang-glance > div:last-child { grid-column:1/-1; }
 }
+
+/* Results and the first book, not their filters, lead the mobile journey. */
+.md-typeset .abp-finder .abp-finder__controls { grid-template-columns:minmax(0,1fr); margin-block-end:.3rem; }
+.md-typeset .abp-finder :is(.hdc-finder-filters,.abp-search-assist) { margin-block:.35rem; }
+.md-typeset .hdc-finder-filters summary { min-height:44px; cursor:pointer; }
+.hdc-finder-filters__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; padding-block:.35rem; }
+.hdc-finder-filters__fields select { min-height:44px; }
+.md-typeset .hdc-library-guide { margin-block:.5rem .65rem; padding:.5rem .65rem; }
+.md-typeset .hdc-library-guide [data-library-count] { margin:.25rem 0; font-size:.68rem; }
+.hdc-library-guide nav { flex-wrap:nowrap; overflow-x:auto; padding: .2rem .25rem .35rem; scroll-padding-inline:.25rem; }
+.hdc-library-guide nav a { flex:0 0 auto; white-space:nowrap; font-size:.68rem; }
+.md-typeset .hdc-library-read-here { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:44px; padding:.3rem .65rem; margin-block:0 .45rem; border:1px solid currentColor; border-radius:.4rem; color:var(--abp-link); background:var(--abp-paper); font-weight:700; }
+.hdc-library-read-here small { font-weight:400; }
+.md-typeset .abp-book__btns [data-book-action] > span { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:34em) {
+  .md-typeset .abp-library-help { font-size:.7rem; margin-block:.5rem; }
+  .hdc-library-query input { flex-basis:8rem; }
+}

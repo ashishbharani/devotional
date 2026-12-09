@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from hooks.generate import LIBRARY_BUTTONS, LIBRARY_READERS, LIBRARY_V15, library_content, load, page_vrat_katha_parayan
+from hooks.generate import HOSTED_LIBRARY_BOOKS, LIBRARY_BUTTONS, LIBRARY_READERS, LIBRARY_V15, library_content, load, page_vrat_katha_parayan
 
 
 class Links(HTMLParser):
@@ -64,12 +64,23 @@ for a in links:
         assert (kind, a["aria-description"]) == ("source", urlsplit(a["href"]).hostname.removeprefix("www."))
 assert all(a["href"].startswith("https://") and a["target"] == "_blank" and a["rel"] == "noopener noreferrer" for a in links)
 assert 'iframe' not in rendered and 'data-book-reader' not in rendered
+hosted = [a for a in Links(library_content(raw, "../reader/")).links if "data-book-reader" in a]
+assert len(hosted) == len(HOSTED_LIBRARY_BOOKS) == 4
+assert {a["href"] for a in hosted} == {"../reader/" + slug + "/" for slug in HOSTED_LIBRARY_BOOKS.values()}
+assert all("target" not in a for a in hosted)
 for route in ("index.html", "library/index.html"):
     html = (ROOT / "site" / route).read_text(encoding="utf-8")
     actual = [a for a in Links(html).links if "abp-btn" in a.get("class", "") and a.get("aria-label", "").endswith("(opens in a new tab)")]
     # Other page tools have links too: select exact existing book accessible names.
     actual = [a for a in actual if any(a["aria-label"].startswith(prefix) for b in books for prefix in tuple(name.format(t=b["title"]) for _, name in LIBRARY_BUTTONS.values()))]
     assert [a["href"] for a in actual] == expected, route
+    if (ROOT / "site/reader/index.html").is_file():
+        native = [a for a in Links(html).links if "data-book-reader" in a]
+        assert len(native) == 4
+        for a in native:
+            assert "target" not in a
+            resolved = urlsplit(urljoin("https://example.test/devotional/" + route, a["href"]))
+            assert (ROOT / "site" / resolved.path.removeprefix("/devotional/") / "index.html").is_file(), resolved.path
 
 data = load()
 hub = page_vrat_katha_parayan(data)
