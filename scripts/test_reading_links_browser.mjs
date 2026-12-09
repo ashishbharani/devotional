@@ -6,7 +6,12 @@ import {chromium} from 'playwright';
 const site=path.resolve('site'), shots='work/reading-links';
 const raw=JSON.parse(await readFile('data/collection.json','utf8'));
 const readers=JSON.parse(await readFile('hooks/library_readers.json','utf8'));
-const books=raw.library.flatMap(s=>s.books);
+const edition=JSON.parse(await readFile('hooks/library_v15.json','utf8'));
+const existing=raw.library.flatMap(s=>s.books);
+const books=existing.concat(edition.shelves.flatMap(s=>s.books));
+const labels={open:'OPEN',english:'ENGLISH',hindi:'HINDI',sanskrit:'SANSKRIT',
+ find_english:'FIND EN',find_hindi:'FIND HI',find_text:'FIND TEXT',listen:'LISTEN'};
+const sampled=new Set(['Chandogya Upanishad','Adhyatma Ramayanam Kilippattu','Garga Samhita','Padma Samhita']);
 const server=createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
  assert.ok(url.pathname.startsWith('/devotional/'));
@@ -30,22 +35,22 @@ try {
   for(const route of ['', 'library/']) {
    await page.goto(base+route);
    if(!route)await page.locator('.abp-home-library > summary').click();
-   assert.equal(await page.locator('.abp-book').count(),24);
+   assert.equal(await page.locator('.abp-book').count(),80);
    for(const b of books) {
     const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:b.title,exact:true})});
     assert.equal(await card.count(),1);
     assert.equal(await card.locator('a').count(),4);
     const override=readers[b.title]||{};
-    for(const key of ['open','english','hindi','listen']) {
-     const link=card.locator('a').filter({hasText:new RegExp(`^${key.toUpperCase()}$`)});
+    for(const key of Object.keys(b.links)) {
+     const link=card.getByRole('link',{name:/opens in a new tab/}).filter({hasText:new RegExp(`^${labels[key]}$`)});
      const expected=override[key]||b.links[key];
      assert.equal(await link.getAttribute('href'),expected);
      assert.equal(await link.getAttribute('target'),'_blank');
      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
      assert.match(await link.getAttribute('aria-label'),/opens in a new tab/);
-     if(key==='english') {
+     if((existing.includes(b)&&key==='english')||sampled.has(b.title)) {
       const pending=page.waitForEvent('popup');await link.click();const popup=await pending;
-      await popup.waitForLoadState();assert.equal(popup.url(),expected);await popup.close();
+      await popup.waitForLoadState();assert.equal(popup.url(),new URL(expected).href);await popup.close();
       const box=await link.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);
      }
     }
@@ -54,7 +59,7 @@ try {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:'Valmiki Ramayana',exact:true})});
    await card.screenshot({path:`${shots}/${route?'library':'home'}-${width}.png`});
-   console.log(`PASS ${route||'home'} ${width}px: 24 books, 96 correct links, 24 safe English popups, Listen/Hindi preserved, no iframe or overflow`);
+   console.log(`PASS ${route||'home'} ${width}px: 80 books, 320 correct links, safe sampled popups, Listen/Hindi preserved, no iframe or overflow`);
   }
   await page.goto(base);
   await page.locator('.udhc-category').filter({hasText:'Vrat Katha & Parayan'}).click();
