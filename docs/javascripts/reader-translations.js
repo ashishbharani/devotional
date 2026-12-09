@@ -17,6 +17,7 @@
     readerPageMissing: 'No reviewed translations are available on this page. The original remains visible.',
     readerError: 'Reviewed translations could not be verified. The original remains visible.',
     readerTranslationTitle: 'Reviewed translation',
+    readerPageCoverage: 'Reviewed translations on this reading page (originals preserved):',
   };
   const t = key => {
     const value = window.abpI18n?.t(key);
@@ -104,7 +105,8 @@
       const units = await translation(entry.path, book, code, entry.sourceSha256);
       if (token !== requestToken || !root.isConnected) return;
       let shown = 0;
-      for (const article of root.querySelectorAll('[data-reader-passage][data-reader-source-sha256]')) {
+      const articles = root.querySelectorAll('[data-reader-passage][data-reader-source-sha256]');
+      for (const article of articles) {
         const data = units[article.id];
         if (!data || typeof data.text !== 'string' || !data.text.trim()
             || data.sourceSha256 !== article.dataset.readerSourceSha256) continue;
@@ -120,7 +122,7 @@
         shown++;
       }
       status.textContent = shown
-        ? t('readerShown')
+        ? t('readerPageCoverage') + ' ' + shown.toLocaleString(code) + '/' + articles.length.toLocaleString(code)
         : t('readerPageMissing');
     } catch (error) {
       if (token !== requestToken || !root.isConnected) return;

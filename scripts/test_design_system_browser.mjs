@@ -56,4 +56,30 @@ try{
   }
   assert.deepEqual(errors,[]);await context.close();console.log(`PASS shared tokens, contrast, enlarged high contrast and focus: ${width}px ${theme}`);
  }
+ const context=await browser.newContext({viewport:{width:320,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await context.addInitScript(()=>{if(localStorage.getItem('abp-a11y')===null)localStorage.setItem('abp-a11y','null');});
+ await page.goto(base);
+ const aa=page.locator('.abp-a11y-btn'),dlg=page.locator('.abp-a11y-dialog');
+ await aa.click();
+ assert.equal(await dlg.locator('input[name="abp-size"][value="0"]').isChecked(),true);
+ await dlg.locator('[data-close]').click();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('abp-a11y')),'null','opening malformed state does not rewrite it');
+ await page.evaluate(()=>localStorage.setItem('abp-a11y',JSON.stringify({text:'2 invalid',contrast:'false',futureField:'keep'})));
+ await page.reload();await aa.click();
+ assert.equal(await dlg.locator('input[name="abp-size"][value="0"]').isChecked(),true);
+ await dlg.locator('[data-comfort]').click();
+ assert.ok(await page.evaluate(()=>['abp-text-2','abp-cards','abp-spacing','abp-underline','abp-still'].every(c=>document.documentElement.classList.contains(c))));
+ const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('abp-a11y')));
+ assert.deepEqual(stored,{futureField:'keep',text:2,spacing:true,underline:true,motion:true});
+ await dlg.locator('[data-close]').click();
+ assert.equal(await aa.evaluate(el=>el===document.activeElement),true,'focus returns to Aa');
+ await page.reload();await aa.click();
+ assert.equal(await dlg.locator('input[name="abp-size"][value="2"]').isChecked(),true);
+ await dlg.locator('[data-reset]').click();
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('abp-a11y'))),{futureField:'keep'});
+ await dlg.locator('[data-close]').click();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.deepEqual(errors,[]);await context.close();
+ console.log('PASS Aa malformed storage, explicit preset, reload, reset, unknown-key preservation and focus return');
 }finally{await writeFile('work/design-system/report.json',JSON.stringify(report,null,2));await browser.close();server.kill();}
