@@ -27,4 +27,6 @@ createServer(async(req,res)=>{try{
     body=await encoded.get(file);headers['Content-Encoding']='gzip';headers.Vary='Accept-Encoding';
   }else body=await readFile(file);
   res.writeHead(200,headers).end(body);
-}catch{res.writeHead(404).end('Not found');}}).listen(port,'127.0.0.1',()=>console.log(`HDC STAGING ONLY: http://127.0.0.1:${port}/devotional/`));
+}catch{res.writeHead(404).end('Not found');}}).listen(port,'127.0.0.1',function () {
+  console.log(`HDC STAGING ONLY: http://127.0.0.1:${this.address().port}/devotional/`);
+});

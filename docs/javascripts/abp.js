@@ -32,7 +32,7 @@
     selectValue(cat, initialParams.get('category') || '');
     selectValue(tier, initialParams.get('tier') || '');
 
-    let data, service, sequence = 0, identity = '', committedURL = location.href, nodeLimit = 30;
+    let data, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     try {
       service = await window.abpSearch.load();
       data = service.compact;
@@ -50,7 +50,7 @@
     const formOrder = [...new Set([...data.forms, ...service.index.forms.map(f => f.name)])].filter(Boolean).sort();
     form.insertAdjacentHTML('beforeend', formOrder.map(f => `<option>${esc(f)}</option>`).join(''));
 
-    const more = $("abp-more");
+    const more = $("abp-more"), recovery = $("abp-search-recovery"), clearFilters = $("abp-clear-filters");
     let hits = [], shown = 0;
 
     function row(w, i, reason) {
@@ -115,14 +115,16 @@
       selectValue(tier, params.get('tier') || '');
       selectValue(form, params.get('form') || '');
       identity = params.get('identity') || '';
+      literal = params.get('literal') === '1';
     }
     async function run(historyMode = 'replace') {
       const current = ++sequence;
-      const filters = { category: cat.value, language: lang.value, tier: tier.value, form: form.value, identity };
+      const filters = { category: cat.value, language: lang.value, tier: tier.value, form: form.value, identity, literal: literal ? '1' : '' };
       status.textContent = t('loading');
+      if (recovery) recovery.hidden = true;
       let result;
       try { result = await service.search(q.value.trim(), { ...filters, nodeLimit }); }
-      catch { if (root.isConnected) status.textContent = t('errorIndex'); return; }
+      catch { if (current === sequence && root.isConnected) status.textContent = t('errorIndex'); return; }
       if (current !== sequence || !root.isConnected) return;
       out.innerHTML = "";
       hits = result.hits;
@@ -150,9 +152,32 @@
       $('abp-suggestions').innerHTML = result.suggestions.map((s, i) => `<button type="button" data-suggestion="${i}">${esc(s.label)}</button>`).join('');
       $('abp-suggestions').querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
         const suggestion = result.suggestions[Number(button.dataset.suggestion)];
-        q.value = suggestion.query; identity = suggestion.identity; run('push'); q.focus();
+        q.value = suggestion.query + (result.intent?.language ? ' in ' + result.intent.language : ''); identity = suggestion.identity; literal = false; run('push'); q.focus();
       }));
-      if (!q.value.trim() && !Object.values(filters).some(Boolean)) {
+      const suggestions = $('abp-suggestions');
+      const action = (label, callback) => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.textContent = label;
+        button.addEventListener('click', callback);
+        suggestions.append(button);
+      };
+      if (result.intent) {
+        const note = document.createElement('p');
+        note.className = 'abp-intent-note';
+        note.append('Interpreted search: ');
+        const terms = document.createElement('span');
+        terms.setAttribute('translate', 'no');
+        terms.textContent = result.intent.query + (result.intent.language ? ' · ' + result.intent.language : '');
+        note.append(terms); suggestions.prepend(note);
+        action('Search original wording', () => { literal = true; nodeLimit = 30; run('push'); q.focus(); });
+        action('Edit interpreted search', () => {
+          q.value = result.intent.query + (result.intent.language ? ' in ' + result.intent.language : '');
+          literal = false; nodeLimit = 30; run('push'); q.focus();
+        });
+      } else if (literal) {
+        action('Interpret natural-language query', () => { literal = false; nodeLimit = 30; run('push'); q.focus(); });
+      }
+      if (!q.value.trim() && ![cat.value, lang.value, tier.value, form.value, identity].some(Boolean)) {
         status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
         more.hidden = true;
         return;
@@ -171,13 +196,25 @@
       }
       status.textContent = `${hits.length.toLocaleString()} ${t("works")}`;
       renderMore();
+      if (recovery && !hits.length) {
+        recovery.hidden = false;
+        clearFilters.hidden = ![cat.value, lang.value, tier.value, form.value, identity].some(Boolean);
+      }
     }
 
     more.addEventListener("click", renderMore);
+    clearFilters?.addEventListener("click", () => {
+      clearTimeout(timer);
+      [cat, lang, tier, form].forEach(select => { select.value = ""; });
+      identity = "";
+      nodeLimit = 30;
+      q.focus();
+      run("push");
+    });
     q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); run('push'); } });
 
     let timer;
-    const debounced = () => { identity = ''; nodeLimit = 30; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
+    const debounced = () => { identity = ''; literal = false; nodeLimit = 30; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
     q.addEventListener("input", debounced);
     [cat, lang, tier, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
     document.addEventListener("abp-languagechange", () => { if (root.isConnected) run(false); });
@@ -187,9 +224,10 @@
     const draft = { query: q.value, category: cat.value, tier: tier.value };
     restore();
     q.value = draft.query; cat.value = draft.category; tier.value = draft.tier;
-    if (draft.query !== (initialParams.get('w') || '')) identity = '';
+    if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
     run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false);
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
+    if (!location.hash && document.activeElement === document.body &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }
 
   /* collapse the "jump to form" chips on phones & tablets; keep them open on desktop */
