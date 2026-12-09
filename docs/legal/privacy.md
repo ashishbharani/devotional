@@ -5,7 +5,7 @@ description: Current operative policy of Hindu Divine Cosmos.
 
 # Privacy and personal data protection policy
 
-**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md). Operator: Ashish Bharani, Hindu Divine Cosmos. Contact: [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com). This notice describes the personal data associated with Hindu Divine Cosmos and its optional features.
+**Effective 1 December 2026.** Read with the [Terms and Conditions](../disclaimer.md). Operator: Ashish Bharani, Hindu Divine Cosmos. Contact: [hindudivinecosmos@gmail.com](mailto:hindudivinecosmos@gmail.com). This notice describes the personal data associated with Hindu Divine Cosmos and its optional features.
 
 ## 1. Principles and applicable law
 

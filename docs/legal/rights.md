@@ -19,7 +19,7 @@ Open <a href="../../favourites/#account">My Favourites and Account</a> and remov
 
 ## 3. Request access, correction, erasure or withdrawal
 
-Send an email to [Hindu Divine Cosmos privacy contact](mailto:bharani.law.chambers@gmail.com?subject=Hindu Divine Cosmos%20Privacy%20Request) with the subject Hindu Divine Cosmos Privacy Request. Specify the action you seek: information about processing, correction or updating, erasure, account closure, withdrawal of consent, nomination, or another applicable privacy right. Identify the feature, account or record where necessary and a safe reply address. Do not send your password, OTP, identity documents unless specifically necessary and securely requested, or private devotional journal.
+Send an email to [Hindu Divine Cosmos privacy contact](mailto:hindudivinecosmos@gmail.com?subject=Hindu%20Divine%20Cosmos%20Privacy%20Request) with the subject Hindu Divine Cosmos Privacy Request. Specify the action you seek: information about processing, correction or updating, erasure, account closure, withdrawal of consent, nomination, or another applicable privacy right. Identify the feature, account or record where necessary and a safe reply address. Do not send your password, OTP, identity documents unless specifically necessary and securely requested, or private devotional journal.
 
 Hindu Divine Cosmos may ask for proportionate verification, including a representative's authority where necessary. Applicable rights and deadlines depend on the law in force. Hindu Divine Cosmos will explain lawful restrictions, remaining retention duties or relevant provider action. A request to remove browser-only data cannot be fulfilled remotely by Hindu Divine Cosmos.
 
@@ -27,10 +27,10 @@ Hindu Divine Cosmos may ask for proportionate verification, including a represen
 
 The following email links open your own email application. They do not submit information automatically or perform deletion. Send only necessary particulars and a safe reply address.
 
-- [Request access or correction](mailto:bharani.law.chambers@gmail.com?subject=Hindu Divine Cosmos%20Access%20or%20Correction%20Request)
-- [Request erasure or account closure](mailto:bharani.law.chambers@gmail.com?subject=Hindu Divine Cosmos%20Erasure%20or%20Account%20Closure%20Request)
-- [Withdraw consent or request nomination assistance](mailto:bharani.law.chambers@gmail.com?subject=Hindu Divine Cosmos%20Consent%20or%20Nomination%20Request)
-- [Submit a privacy grievance](mailto:bharani.law.chambers@gmail.com?subject=Hindu Divine Cosmos%20Privacy%20Grievance)
+- [Request access or correction](mailto:hindudivinecosmos@gmail.com?subject=Hindu%20Divine%20Cosmos%20Access%20or%20Correction%20Request)
+- [Request erasure or account closure](mailto:hindudivinecosmos@gmail.com?subject=Hindu%20Divine%20Cosmos%20Erasure%20or%20Account%20Closure%20Request)
+- [Withdraw consent or request nomination assistance](mailto:hindudivinecosmos@gmail.com?subject=Hindu%20Divine%20Cosmos%20Consent%20or%20Nomination%20Request)
+- [Submit a privacy grievance](mailto:hindudivinecosmos@gmail.com?subject=Hindu%20Divine%20Cosmos%20Privacy%20Grievance)
 
 ## 5. Complaints and escalation
 

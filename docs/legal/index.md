@@ -30,6 +30,6 @@ Read the current [Terms and Conditions](../disclaimer.md) together with the poli
 
 ## Contact
 
-Designated grievance contact: Adv. R.K. Bharani, P-37, P.O. Lane, Tis Hazari Courts, Delhi, India – 110054; [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com).
+Designated grievance contact: Adv. R.K. Bharani; [hindudivinecosmos@gmail.com](mailto:hindudivinecosmos@gmail.com).
 
 Identify the relevant page and issue. Do not send passwords, OTPs, private devotional journals or complete financial credentials. For urgent risks use the appropriate statutory or emergency channel.

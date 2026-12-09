@@ -13,7 +13,7 @@ Hindu Divine Cosmos uses a static GitHub Pages site with optional provider servi
 
 ## 2. Responsible vulnerability reporting
 
-Email [bharani.law.chambers@gmail.com](mailto:bharani.law.chambers@gmail.com) with subject Hindu Divine Cosmos Security Report and a safe description, affected URL/component, minimal reproducible evidence, severity/impact and reply address. Do not include live tokens, real user data, passwords or unnecessary exploit material. Test only with your own data and authorisation, avoid destructive activity, excessive traffic, social engineering, persistence, privilege escalation into others' accounts, access to private data, or disruption. Stop if private data is encountered and report immediately; do not copy or publish it. This is a reporting channel, not an unrestricted testing authorisation, legal immunity or bug bounty. Coordinate reasonable disclosure consistent with law and safety.
+Email [hindudivinecosmos@gmail.com](mailto:hindudivinecosmos@gmail.com) with subject Hindu Divine Cosmos Security Report and a safe description, affected URL/component, minimal reproducible evidence, severity/impact and reply address. Do not include live tokens, real user data, passwords or unnecessary exploit material. Test only with your own data and authorisation, avoid destructive activity, excessive traffic, social engineering, persistence, privilege escalation into others' accounts, access to private data, or disruption. Stop if private data is encountered and report immediately; do not copy or publish it. This is a reporting channel, not an unrestricted testing authorisation, legal immunity or bug bounty. Coordinate reasonable disclosure consistent with law and safety.
 
 ## 3. Incident response and records
 

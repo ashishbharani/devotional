@@ -100,7 +100,7 @@ try {
             const box = target.getBoundingClientRect();
             return box.height > 0 && box.top >= (header?.getBoundingClientRect().bottom || 100) && box.top < innerHeight;
           });
-          assert.match(await page.locator('.abp-project-info').innerText(), /bharani\.law\.chambers@gmail\.com/);
+          assert.match(await page.locator('.abp-project-info').innerText(), /hindudivinecosmos@gmail\.com/);
         }
         if (route === 'about' || route === 'contribution') {
           const image = page.locator(route === 'about' ? '.abp-author-portrait' : '.abp-contribution-qr');
