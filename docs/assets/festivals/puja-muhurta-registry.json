@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "cities": [
+    {"id": "new-delhi", "label": "New Delhi", "timeZone": "Asia/Kolkata"},
+    {"id": "mumbai", "label": "Mumbai", "timeZone": "Asia/Kolkata"}
+  ],
+  "records": [
+    {
+      "id": "maha-shivaratri-2027-new-delhi-nishita",
+      "status": "source-verified",
+      "festivalId": "maha-shivaratri",
+      "festivalName": "Maha Shivaratri",
+      "pujaName": "Nishita Kaal Shiva Puja",
+      "cityId": "new-delhi",
+      "traditionId": "nishita-kaal",
+      "tradition": "Nishita observance on the night of 6–7 March; the time is after midnight.",
+      "observanceDate": "2027-03-06",
+      "pujaDate": "2027-03-07",
+      "festivalEnd": "2027-03-07",
+      "startAt": "2027-03-07T00:07:00+05:30",
+      "endAt": "2027-03-07T00:57:00+05:30",
+      "recommendedStart": null,
+      "sources": [
+        {
+          "url": "https://www.drikpanchang.com/festivals/maha-shivaratri/maha-shivaratri-date-time.html?geoname-id=1261481&year=2027",
+          "label": "Drik Panchang — New Delhi Nishita and overnight observance",
+          "pinpoint": "2027 Maha Shivaratri for New Delhi, Nishita Kaal Puja Time is 12:07–12:57 AM on 7 Mar at published minute precision; fourth Prahar ends on 7 Mar."
+        },
+        {
+          "url": "https://www.mypanchang.com/mahashivaratri/delhi?yr=2027",
+          "label": "myPanchang — Delhi calculation for comparison",
+          "pinpoint": "Panchanga Siddhanti Pundit Mahesh Shastri gives 00:07:30–00:56:44; small boundary differences reflect calculation and precision."
+        },
+        {
+          "url": "https://packolkata.imd.gov.in/panchang/en/festivals",
+          "label": "IMD Rashtriya Panchanga — civil date reference",
+          "pinpoint": "Saka 1948, A.D. 2027 row 81 gives 6 Mar for Maha Shivaratri. Does not supply local ritual times."
+        }
+      ]
+    },
+    {
+      "id": "maha-shivaratri-2027-mumbai-nishita",
+      "status": "source-verified",
+      "festivalId": "maha-shivaratri",
+      "festivalName": "Maha Shivaratri",
+      "pujaName": "Nishita Kaal Shiva Puja",
+      "cityId": "mumbai",
+      "traditionId": "nishita-kaal",
+      "tradition": "Nishita observance on the night of 6–7 March; the time is after midnight.",
+      "observanceDate": "2027-03-06",
+      "pujaDate": "2027-03-07",
+      "festivalEnd": "2027-03-07",
+      "startAt": "2027-03-07T00:25:00+05:30",
+      "endAt": "2027-03-07T01:14:00+05:30",
+      "recommendedStart": null,
+      "sources": [
+        {
+          "url": "https://www.drikpanchang.com/festivals/maha-shivaratri/maha-shivaratri-date-time.html?geoname-id=1275339&year=2027",
+          "label": "Drik Panchang — Mumbai Nishita and overnight observance",
+          "pinpoint": "2027 Maha Shivaratri for Mumbai, Nishita Kaal Puja Time is 12:25–1:14 AM on 7 Mar at published minute precision; fourth Prahar ends on 7 Mar."
+        },
+        {
+          "url": "https://www.mypanchang.com/mahashivaratri/mumbai?yr=2027",
+          "label": "myPanchang — Mumbai calculation for comparison",
+          "pinpoint": "Panchanga Siddhanti Pundit Mahesh Shastri gives 00:25:28–01:14:07; small boundary differences reflect calculation and precision."
+        },
+        {
+          "url": "https://packolkata.imd.gov.in/panchang/en/festivals",
+          "label": "IMD Rashtriya Panchanga — civil date reference",
+          "pinpoint": "Saka 1948, A.D. 2027 row 81 gives 6 Mar for Maha Shivaratri. Does not supply local ritual times."
+        }
+      ]
+    },
+    {
+      "id": "diwali-2027-new-delhi-pradosh",
+      "status": "source-verified",
+      "festivalId": "diwali",
+      "festivalName": "Diwali",
+      "pujaName": "Lakshmi Puja",
+      "cityId": "new-delhi",
+      "traditionId": "pradosh",
+      "tradition": "New Delhi Pradosh-window tradition; this calendar closes the Diwali sequence with Bhaiya Dooj.",
+      "observanceDate": "2027-10-29",
+      "pujaDate": "2027-10-29",
+      "festivalEnd": "2027-10-31",
+      "startAt": "2027-10-29T18:34:00+05:30",
+      "endAt": "2027-10-29T19:05:00+05:30",
+      "recommendedStart": null,
+      "sources": [
+        {
+          "url": "https://www.drikpanchang.com/festivals/lakshmipuja/festivals-lakshmipuja-timings.html?geoname-id=1261481&year=2027",
+          "label": "Drik Panchang — New Delhi Lakshmi Puja during Pradosh",
+          "pinpoint": "Lakshmi Puja Muhurat, 29 Oct 2027, 18:34–19:05 at published minute precision; no Nishita overlap given."
+        },
+        {
+          "url": "https://www.drikpanchang.com/diwali/diwali-puja-calendar.html?geoname-id=1261481&year=2027",
+          "label": "Drik Panchang — New Delhi Diwali calendar",
+          "pinpoint": "Lakshmi Puja is 29 Oct; Govardhan Puja is 30 Oct; Bhaiya Dooj is 31 Oct, the closing observance for the stated tradition."
+        }
+      ]
+    }
+  ]
+}

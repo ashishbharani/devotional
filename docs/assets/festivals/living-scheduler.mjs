@@ -1,6 +1,7 @@
 // V2 scheduling core. Pure, clock-injected, and deliberately not wired to production.
 // A verified family window is a reviewed record, never inferred from member dates.
 const DAY=86400000,OFFSET=330*60000;
+export const SEASON_LEAD_DAYS=14;
 export const TIME_ZONE='Asia/Kolkata'; // Modern Indian civil dates have no DST.
 const id=value=>typeof value==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const text=value=>typeof value==='string'&&value.trim().length>0;
@@ -29,7 +30,7 @@ export function nextMidnightDelay(now){
 export function stageFor(start,end,day){
  if(ordinal(end)<ordinal(start))throw Error('Invalid period');
  const delta=ordinal(start)-ordinal(day);
- if(delta>7||ordinal(day)>ordinal(end))return null;
+ if(delta>SEASON_LEAD_DAYS||ordinal(day)>ordinal(end))return null;
  return delta>=4?'anticipation':delta>=1?'approach':'celebration';
 }
 function evidence(record){

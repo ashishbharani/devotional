@@ -8,7 +8,7 @@ import {chromium} from 'playwright';
 import {THEMES,quality} from '../docs/assets/festivals/living-presentation.mjs';
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4380'},stdio:['ignore','pipe','inherit']});
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
-const browser=await chromium.launch(),base='http://127.0.0.1:4380/devotional/',out='work/living-festival/screenshots';
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined}),base='http://127.0.0.1:4380/devotional/',out='work/living-festival/screenshots';
 await mkdir(out,{recursive:true});
 const bundled=JSON.parse(await readFile('docs/assets/festivals/living-registry.json','utf8'));
 const approval={approved:true,reviewer:'Synthetic test only',reviewedOn:'2026-01-01'},sources=[{url:'https://example.invalid/test-only',label:'Synthetic evidence, not publication data',reviewedOn:'2026-01-01'}];
@@ -68,10 +68,10 @@ try{
   // Exercise the shared scheduler on a content page. Fast-forwarding every
   // browser timer on Home also expires the independent astronomy worker's
   // watchdog before that real worker can answer; that is a test-clock artefact.
-  const {context,page}=await contextFor({timezone,time:'2026-11-03T18:29:59Z'});await page.goto(base+'foreword/');await ready(page);
+  const {context,page}=await contextFor({timezone,time:'2026-10-27T18:29:59Z'});await page.goto(base+'foreword/');await ready(page);
   assert.equal(await page.locator('[data-hdc-festival]').count(),0);
   await page.clock.fastForward(1000);await page.waitForFunction(()=>document.documentElement.dataset.hdcStage==='anticipation');
-  await page.clock.fastForward(4*86400000);await page.waitForFunction(()=>document.documentElement.dataset.hdcStage==='approach');
+  await page.clock.fastForward(11*86400000);await page.waitForFunction(()=>document.documentElement.dataset.hdcStage==='approach');
   await page.clock.fastForward(3*86400000);await page.waitForFunction(()=>document.documentElement.dataset.hdcStage==='celebration');
   await page.reload();await ready(page);assert.equal(await page.locator('html').getAttribute('data-hdc-stage'),'celebration');
   await page.clock.fastForward(86400000);await page.waitForFunction(()=>document.querySelector('[data-living-countdown]')?.textContent.includes('Synthetic day variation'));

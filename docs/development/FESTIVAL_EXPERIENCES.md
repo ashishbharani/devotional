@@ -3,7 +3,32 @@
 This is not a new Panchang engine. No astronomical algorithms, dates returned by
 the existing Panchang, devotional identities or canonical data are modified.
 
-## Current availability — important
+## Seasonal experience and puja timing (V2 development preview)
+
+- The theme's anticipation starts **14 Indian calendar days** before the reviewed
+  start. The last three days are the approach stage. Celebration takes priority
+  over competing anticipation, and the regular appearance returns after the
+  final reviewed civil date, unless another applicable season is already open.
+  Regional schedules keep their own documented dates and names.
+- Atmosphere is visual and silent; collection artwork and reading surfaces are
+  unchanged. Original appearance remains available in Festival settings; reduced motion, high
+  contrast, lower-powered devices and data saver retain a still experience.
+- The separate **Puja muhurta** panel on Home and Panchang opens **7 local civil
+  days before each puja date** and is hidden after the last verified festival
+  day. It never uses atmosphere or the selected regional theme as evidence for a
+  time. The visitor explicitly chooses an available source city; no city is
+  inferred from their device or another city's timing. After-midnight windows
+  show their actual civil date and local time zone.
+- Sources give an exact local window and earliest admissible start. A single
+  recommended minute is shown only if the tradition has an explicitly cited rule
+  or published recommendation; there is no unsourced midpoint. Current review
+  examples are Maha Shivaratri (New Delhi and Mumbai) and Lakshmi Puja (New
+  Delhi). Time data is authored reference data, not a new astronomical engine.
+- This work leaves the deployment flag and administrative switch off. Test dates
+  or local policy overrides are isolated to preview QA; they are not release
+  evidence. Do not enable unsupported city, year, or tradition combinations.
+
+## Current production-path V1 behavior (unchanged by the V2 preview)
 
 The 2026 presentation registry remains empty. The owner approved one bounded 2027 reference civil day on 3 November 2026: **Maha Shivaratri, 6 March 2027**, India reference eligibility, priority 10, existing Shiva artwork and a seven-day preparation window. The approval/evidence is retained in `review/festivals/2027-candidates.json`; the actual record is in `docs/assets/festivals/2027.json`.
 

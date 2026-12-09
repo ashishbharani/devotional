@@ -7,7 +7,51 @@
  const modules=Promise.all([import(new URL('living-scheduler.mjs',assets)),import(new URL('living-presentation.mjs',assets))]);
  // Avoid an unhandled rejection if an offline asset is missing before init awaits it.
  modules.catch(()=>{});
- let release=()=>{},resources,epoch=0,visitPrefs;
+ let release=()=>{},resources,pujaResources,pujaCity='',epoch=0,visitPrefs;
+ const node=(tag,content)=>{
+  const element=document.createElement(tag);if(content)element.textContent=content;return element;
+ };
+ const formatMoment=(instant,zone)=>new Intl.DateTimeFormat('en-IN',{
+  timeZone:zone,day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'
+ }).format(new Date(instant));
+ async function initPuja(signal){
+  const panel=document.querySelector('[data-living-puja]');
+  if(!panel)return;
+  panel.hidden=true;
+  try{
+   pujaResources||=Promise.all([import(new URL('puja-muhurta.mjs',assets)),
+    fetch(new URL('puja-muhurta-registry.json',assets)).then(response=>{if(!response.ok)throw Error('Timing data unavailable');return response.json();})]);
+   const [timing,data]=await pujaResources;
+   if(signal.aborted||!panel.isConnected)return;
+   const now=new Date(),cities=timing.listPujaCities(data,{now,openOnly:true});
+   const select=panel.querySelector('[data-puja-city]'),times=panel.querySelector('[data-puja-times]');
+   const placeholder=node('option','Choose a city');placeholder.value='';
+   select.replaceChildren(placeholder,...cities.map(city=>{const option=node('option',city.label);option.value=city.id;return option;}));
+   select.value=cities.some(city=>city.id===pujaCity)?pujaCity:'';
+   function render(){
+    times.replaceChildren();
+    const current=new Date(),cityId=select.value;
+    panel.hidden=!timing.listPujaCities(data,{now:current,openOnly:true}).length;
+    if(panel.hidden||!cityId)return;
+    for(const record of timing.selectPujaMuhurta(data,{now:current,cityId})){
+     const article=node('article');
+     article.append(node('h3',record.festivalName+' · '+record.pujaName),
+      node('p',record.cityLabel+' · '+record.tradition),
+      node('p','Observance date: '+new Intl.DateTimeFormat('en-IN',{timeZone:'UTC',dateStyle:'long'}).format(new Date(record.observanceDate+'T00:00:00Z'))),
+      node('p','Published window: '+formatMoment(record.startAt,record.timeZone)+' to '+formatMoment(record.endAt,record.timeZone)),
+      node('p',record.recommendedStart?'Recommended start: '+formatMoment(record.recommendedStart.at,record.timeZone)+' · '+record.recommendedStart.rule:'Earliest published start: '+formatMoment(record.startAt,record.timeZone)+'. This source does not specify a single best minute.'));
+     const sources=node('ul');
+     for(const source of [...record.sources,...(record.recommendedStart?[record.recommendedStart.source]:[])]){const item=node('li'),a=node('a',source.label);a.href=source.url;item.append(a);sources.append(item);}
+     article.append(sources);times.append(article);
+    }
+   }
+   select.addEventListener('change',()=>{pujaCity=select.value;render();},{signal});
+   render();
+  }catch(_){
+   pujaResources=undefined;
+   if(!signal.aborted)panel.hidden=true;
+  }
+ }
  const restore=()=>{
   for(const field of ['hdcFestival','hdcStage','hdcQuality','hdcVariant'])delete document.documentElement.dataset[field];
   document.querySelector('.hdc-living-scenery')?.remove();document.querySelector('.hdc-living-hero')?.remove();
@@ -20,6 +64,10 @@
   const controller=new AbortController(),{signal}=controller,q=s=>root.querySelector(s);let timer,preview=null,storageNote='',ready=false;
   release=()=>{controller.abort();clearTimeout(timer);};
   const status=q('[data-living-status]');
+  q('[data-living-open-settings]').addEventListener('click',()=>{
+   const settings=q('[data-living-settings]');
+   settings.open=true;settings.querySelector('summary').focus();
+  },{signal});
   q('[data-living-original]').addEventListener('click',()=>{
    restore();
    if(!ready){
@@ -91,6 +139,12 @@
    const manual=policy.previewEnabled===true?(preview||(mode==='preview'?savedPreviewTheme:null)):null,themeId=manual||result.theme,theme=Object.hasOwn(THEMES,themeId)?THEMES[themeId]:null;
    const event=result.kind==='festival'?registry.windows.find(w=>w.id===result.id):null;
    const info=q('[data-living-info]'),sources=q('[data-living-sources]');sources.replaceChildren();
+   const strip=q('[data-living-season]');strip.hidden=!theme;
+   if(theme){
+    const stage=manual?q('[data-living-stage]').value:result.stage;
+    q('[data-living-season-title]').textContent=manual?`${theme.name} · design preview`:event.name;
+    q('[data-living-season-stage]').textContent=manual?'Visual preview · no festival date implied':stage==='celebration'?'Celebration is underway':`${result.daysUntil} ${result.daysUntil===1?'day':'days'} to the festival · ${stage==='approach'?'Almost here':'Festival season has begun'}`;
+   }
    if(!theme){
     restore();info.hidden=true;
     status.textContent=(result.reason==='visitor-opt-out'?'Original Hindu Divine Cosmos appearance selected.':result.reason==='administrator-disabled'?'Automatic festival themes are disabled by the maintainer.':'No applicable verified festival period. Original Hindu Divine Cosmos appearance retained.')+storageNote;
@@ -146,7 +200,9 @@
   navigator.connection?.addEventListener('change',render,{signal});
   const observer=new MutationObserver(render);observer.observe(document.documentElement,{attributeFilter:['class']});
   const previousRelease=release;release=()=>{observer.disconnect();previousRelease();};
-  ready=true;render();timer=setTimeout(init,Math.max(100,scheduler.nextMidnightDelay(Date.now())));
+  ready=true;render();
+  if(policy.enabled===true||policy.previewEnabled===true)void initPuja(signal);
+  timer=setTimeout(init,Math.max(100,scheduler.nextMidnightDelay(Date.now())));
  }
  window.addEventListener('storage',event=>{if(event.key===key||event.key==='hdc-festival-preferences-v1'||event.key===null){record?.changed();init();}});
  window.addEventListener('pagehide',()=>{release();restore();});window.addEventListener('pageshow',init);

@@ -128,6 +128,7 @@
     {% if m.abp_category %}
       {% include "partials/abp-breadcrumb.html" %}
     {% endif %}
+    {% if config.extra.hdc_living_festival_preview and page.url == "panchang/" %}{% include "partials/festival-puja.html" %}{% endif %}
     {{ page.content }}
     {% include "partials/section-shortcut.html" %}
     {% include "partials/festival-experience.html" %}

@@ -1565,7 +1565,7 @@ def on_post_build(config, **kw):
         shell.extend(["sitemap.xml", "assets/i18n.json", "search/search_index.json"])
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "javascripts" / "workers").glob("search.*.min.js")))
         shell.extend(["assets/images/deities/ganesha-640.webp", "assets/images/deities/shiva-640.webp"])
-        shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and (LIVING_FESTIVAL_PREVIEW or not path.name.startswith("living-")))
+        shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and (LIVING_FESTIVAL_PREVIEW or not path.name.startswith(("living-", "puja-muhurta"))))
         if LIVING_FESTIVAL_PREVIEW:
             shell.append("stylesheets/living-festivals.css")
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
