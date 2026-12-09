@@ -16,13 +16,13 @@
       control.disabled = disabled;
       control.dataset.installState = state;
       control.setAttribute("aria-disabled", String(disabled));
-      control.setAttribute("aria-label", "Install HDC App");
-      control.title = "Install Hindu Devotional Collection";
+      control.setAttribute("aria-label", "Install Hindu Divine Cosmos App");
+      control.title = "Install Hindu Divine Cosmos";
       control.querySelector(".hdc-install-label").textContent = t("installApp");
     });
     const hint = message || (state === "ios" ? "In Safari, use Share, then Add to Home Screen. Select Install App for instructions." :
-      state === "ready" ? "Install HDC using this browser's installation prompt." :
-      state === "installed" ? "HDC is installed." :
+      state === "ready" ? "Install Hindu Divine Cosmos using this browser's installation prompt." :
+      state === "installed" ? "Hindu Divine Cosmos is installed." :
       "Installation is not available here yet. Use your browser's Install or Add to Home Screen menu where supported.");
     document.querySelectorAll("[data-install-guidance]").forEach(node => node.textContent = hint);
     const announce = document.getElementById("hdc-install-announcement");
@@ -36,7 +36,7 @@
     dialog.className = "hdc-install-help";
     dialog.setAttribute("aria-labelledby", "hdc-install-help-title");
     const title = document.createElement("h2");
-    title.id = "hdc-install-help-title"; title.textContent = "Install HDC App";
+    title.id = "hdc-install-help-title"; title.textContent = "Install Hindu Divine Cosmos App";
     const text = document.createElement("p");
     text.textContent = "Open this website in Safari. Tap Share (the square with an upward arrow), choose Add to Home Screen, then Add. If you cannot find that option, check your browser's Share menu. This website cannot display a native installation prompt on iPhone or iPad.";
     const close = document.createElement("button");
@@ -77,7 +77,7 @@
   mode.addEventListener("change", render);
   document.addEventListener("abp-languagechange", render);
   if ("serviceWorker" in navigator) window.addEventListener("load", () => {
-    navigator.serviceWorker.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("HDC — Hindu Devotional Collection offline support could not start", error));
+    navigator.serviceWorker.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("Hindu Divine Cosmos offline support could not start", error));
   }, { once: true });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();

@@ -84,7 +84,7 @@ def main():
         native = " ".join(" ".join(page.native_text).split())
         # Freeze the reviewed replacement HTML, including the owner's domain
         # omission. Historical PDF assets have separate immutable-byte checks.
-        native = native.replace("HDC — Hindu Devotional Collection", "Hindu Devotional Collections")
+        native = native.replace("Hindu Divine Cosmos", "Hindu Devotional Collection").replace("HDC — Hindu Devotional Collection", "Hindu Devotional Collections")
         assert sha256(native.encode()).hexdigest() == NATIVE_TEXT_SHA[route], f"native source text changed: {route}"
         assert not any(a.get("href", "").lower().endswith(".pdf") for a in page.links), f"PDF dependency: {route}"
         for image in page.images:

@@ -23,7 +23,7 @@ description: "The supplied foreword by Ashish Bharani, dedicated to his parents:
 <p>Connection with faith. Connection with memory. Connection with family. Connection with the generations who came before us - and, I hope, with those who will come after us.</p>
 <p>If someone rediscovers a prayer remembered from childhood; if a parent finds something meaningful to share with a child; if a younger person becomes curious about a tradition that had begun to feel distant; if an old bhajan unexpectedly brings back the memory of someone who once sang it at home - then the work has already served a purpose that no count of pages can express. FROM THE BOOK TO THE WEBSITE</p>
 <p>As the collection grew, it eventually outgrew the idea of being only a book. It found another home on the web.</p>
-<p>The Hindu Devotional Collection website is not a separate project. It is another chapter of the same journey - another way of making the collection easier to search, discover, hear, use and share.</p>
+<p>The Hindu Divine Cosmos website is not a separate project. It is another chapter of the same journey - another way of making the collection easier to search, discover, hear, use and share.</p>
 <p>https://ashishbharani.github.io/devotional/</p>
 <p>Technology has changed the form of the work, but not its reason for existing. A list became a book. A book found a place online. The underlying hope remained the same: that something difficult to find might become easier to reach, and that something worth preserving might become easier to pass on.</p>
 <h2>BETWEEN REALISM AND FAITH</h2>
@@ -51,5 +51,5 @@ description: "The supplied foreword by Ashish Bharani, dedicated to his parents:
 <p>These books began because of you. The website grew from that beginning. Whatever this collection may become in the years ahead, a part of both of you will always remain within it.</p>
 <p>May something that began within our family find its way into many more. May an old prayer be remembered. May a forgotten tradition be rediscovered. May a parent find something worth passing to a child, and may that child one day pass it further.</p>
 <p>And if, somewhere along its journey, this work brings even one person a little closer to faith, family, memory or devotion - that will be blessing enough.</p>
-<p>With Pranam, Ashish Bharani Collector &amp; Compiler | Hindu Devotional Collection</p>
+<p>With Pranam, Ashish Bharani Collector &amp; Compiler | Hindu Divine Cosmos</p>
 </article>

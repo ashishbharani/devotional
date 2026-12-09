@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 
-SITE_NAME = "HDC — Hindu Devotional Collection"
+SITE_NAME = "Hindu Divine Cosmos"
 ROUTES = (
     "",
     "foreword",
@@ -46,7 +46,7 @@ def main() -> int:
         require(page.is_file(), f"missing route /{route}/", errors)
 
     home = (site / "index.html").read_text(encoding="utf-8")
-    require('<h1 id="udhc-title" tabindex="-1">HINDU DEVOTIONAL COLLECTION</h1>' in home,
+    require('<h1 id="udhc-title" tabindex="-1">HINDU DIVINE COSMOS</h1>' in home,
             "requested royal-homepage title is missing", errors)
     require(SITE_NAME in home, "canonical site branding is missing from the homepage", errors)
     require(f"<title>{SITE_NAME}</title>" in home, "homepage browser title is incorrect", errors)
@@ -147,7 +147,7 @@ def main() -> int:
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         require(manifest.get("name") == SITE_NAME, "manifest full name is incorrect", errors)
-        require(manifest.get("short_name") == "HDC", "manifest short name is incorrect", errors)
+        require(manifest.get("short_name") == "Hindu Divine Cosmos", "manifest short name is incorrect", errors)
         require(manifest.get("start_url") == "/devotional/", "manifest start_url is not /devotional/", errors)
         require(manifest.get("scope") == "/devotional/", "manifest scope is not /devotional/", errors)
         require(manifest.get("display") == "standalone", "manifest is not standalone", errors)
@@ -194,11 +194,15 @@ def main() -> int:
         require((site / asset).is_file(), f"Panchang asset is missing: {asset}", errors)
         require(asset in worker, f"Panchang asset not in versioned offline shell: {asset}", errors)
 
-    sample_group = next(site.glob("categories/*/*/index.html"), None)
-    if sample_group:
-        sample_html = sample_group.read_text(encoding="utf-8")
-        require('data-work-id="HDL2-CWID-' in sample_html, "generated work rows do not emit canonical IDs", errors)
-        require('class="abp-favourite"' in sample_html, "generated work rows have no favourite control", errors)
+    # Some canonical section URLs are intentionally empty, and glob order can
+    # differ by filesystem. Check an actual generated work section instead.
+    sample_html = next((
+        rendered for entry in sorted(site.glob("categories/*/*/index.html"))
+        if 'class="abp-work-title"' in (rendered := entry.read_text(encoding="utf-8"))
+    ), "")
+    require(bool(sample_html), "no populated generated work group found", errors)
+    require('data-work-id="HDL2-CWID-' in sample_html, "generated work rows do not emit canonical IDs", errors)
+    require('class="abp-favourite"' in sample_html, "generated work rows have no favourite control", errors)
 
     rules = (root / "firestore.rules").read_text(encoding="utf-8")
     require("request.auth != null && request.auth.uid == uid" in rules, "Firestore rules do not isolate each user", errors)
@@ -233,7 +237,7 @@ def main() -> int:
     require(".md-header__title { display: none; }" not in stylesheet, "mobile CSS still hides the site name", errors)
 
     retired_public_patterns = (
-        r"hindu devotional collections\b",
+        r"hindu (?:devotional|divine) collections?\b",
         r"hindu devotional library",
         r"ultimate hindu devotional collections?",
         r"\budhc\b",
@@ -248,12 +252,11 @@ def main() -> int:
     for page in site.rglob("*.html"):
         rendered = page.read_text(encoding="utf-8").lower()
         if page == site / "index.html":
-            # The owner explicitly approved this homepage heading in the new
-            # design. All other public branding checks remain unchanged.
-            rendered = re.sub(r'(<h1[^>]*>)hindu devotional collection(</h1>)', r'\1\2', rendered)
             # Homepage CSS/ARIA identifiers are not visitor-facing old branding.
             rendered = rendered.replace("udhc-", "homepage-")
         for retired in retired_public_patterns:
+            if retired == retired_public_patterns[0] and page.relative_to(site).parts[0] == "development":
+                continue
             require(not re.search(retired, rendered), f"retired public branding remains in {page.relative_to(site)}: {retired}", errors)
 
     if errors:

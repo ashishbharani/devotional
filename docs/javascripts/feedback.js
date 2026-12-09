@@ -84,7 +84,7 @@
     modal.setAttribute("aria-describedby", "abp-feedback-intro");
     // Static trusted markup only. Context, visitor input and responses use text/value.
     modal.innerHTML = `<button type="button" class="abp-feedback-close" aria-label="Close feedback form">×</button>
-      <h2 id="abp-feedback-title">Help Improve the Hindu Devotional Collection</h2>
+      <h2 id="abp-feedback-title">Help Improve the Hindu Divine Cosmos</h2>
       <p id="abp-feedback-intro">Suggestions, corrections and reports help improve and preserve this free devotional collection. Thank you for taking the time to help.</p>
       <form novalidate>
         <label for="abp-feedback-type">Report Type</label><select id="abp-feedback-type" name="report_type"></select>

@@ -1,6 +1,6 @@
 ---
 title: Editorial, cultural and AI transparency policy
-description: Current operative policy of Hindu Devotional Collection.
+description: Current operative policy of Hindu Divine Cosmos.
 ---
 
 # Editorial, cultural and AI transparency policy
@@ -9,7 +9,7 @@ description: Current operative policy of Hindu Devotional Collection.
 
 ## 1. Editorial mission and independence
 
-HDC's aim is devotional discovery, preservation of cultural references and educational access, not determination of universal religious truth. No sect, lineage, publisher, performer, contributor or financial supporter is entitled to preferential placement. Documented religious differences should be described respectfully, with appropriate geographical, linguistic, historical and tradition-specific context. Avoid gratuitous denigration, deliberate misquotation, incitement and decontextualised assertions. Inclusion and classification do not establish affiliation or authority.
+Hindu Divine Cosmos's aim is devotional discovery, preservation of cultural references and educational access, not determination of universal religious truth. No sect, lineage, publisher, performer, contributor or financial supporter is entitled to preferential placement. Documented religious differences should be described respectfully, with appropriate geographical, linguistic, historical and tradition-specific context. Avoid gratuitous denigration, deliberate misquotation, incitement and decontextualised assertions. Inclusion and classification do not establish affiliation or authority.
 
 ## 2. Provenance and quality standard
 
@@ -17,11 +17,11 @@ Where feasible record title, author/attribution, language, work form, tradition,
 
 ## 3. AI and automation
 
-HDC may use automation or AI-assisted tools for coding, catalogue reconciliation, classification, translation drafts, summarisation, transcription, artwork, metadata or other editorial support. AI output can fabricate sources, merge traditions, misread scripts, invent attributions or depict sacred imagery inaccurately. Do not treat a generated response, illustration or label as primary evidence or authentic historical documentation. Material AI assistance is identified where relevant, subject to the availability of source information and applicable law; generated or illustrative images must not be presented as verified portraits, authentic manuscripts or documentary photographs. HDC distinguishes verified source material from unverified references and makes corrections when substantiated. Private feedback and journals are subject to the Privacy Policy; they are not a general licence for unrelated AI processing. Where statutory synthetic-information obligations apply to a qualifying function, follow the operative rules rather than assuming an exemption.
+Hindu Divine Cosmos may use automation or AI-assisted tools for coding, catalogue reconciliation, classification, translation drafts, summarisation, transcription, artwork, metadata or other editorial support. AI output can fabricate sources, merge traditions, misread scripts, invent attributions or depict sacred imagery inaccurately. Do not treat a generated response, illustration or label as primary evidence or authentic historical documentation. Material AI assistance is identified where relevant, subject to the availability of source information and applicable law; generated or illustrative images must not be presented as verified portraits, authentic manuscripts or documentary photographs. Hindu Divine Cosmos distinguishes verified source material from unverified references and makes corrections when substantiated. Private feedback and journals are subject to the Privacy Policy; they are not a general licence for unrelated AI processing. Where statutory synthetic-information obligations apply to a qualifying function, follow the operative rules rather than assuming an exemption.
 
 ## 4. Corrections and publication
 
-Report a discrepancy with the exact HDC page, title, disputed passage/metadata, proposed correction, and verifiable source or edition. HDC may correct, annotate uncertainty, remove unreliable or unlawful material, seek clarification, or decline unsupported changes with reasons where appropriate. Material corrections may identify the date and relevant source where practicable. A 90-day ordinary review target never displaces statutory/urgent deadlines. Corrections are not automatic admissions of fault. Do not publish unsolicited personal contact details or copyrighted full copies as evidence. A contributor retains rights subject to the limited permission in [Terms of Use](terms.md).
+Report a discrepancy with the exact Hindu Divine Cosmos page, title, disputed passage/metadata, proposed correction, and verifiable source or edition. Hindu Divine Cosmos may correct, annotate uncertainty, remove unreliable or unlawful material, seek clarification, or decline unsupported changes with reasons where appropriate. Material corrections may identify the date and relevant source where practicable. A 90-day ordinary review target never displaces statutory/urgent deadlines. Corrections are not automatic admissions of fault. Do not publish unsolicited personal contact details or copyrighted full copies as evidence. A contributor retains rights subject to the limited permission in [Terms of Use](terms.md).
 
 ## 5. Translation and reading tools
 
@@ -29,8 +29,8 @@ Translations, transliterations and pronunciation aids may differ by school and l
 
 ## 6. Classification and culturally sensitive material
 
-An entry may be grouped by deity, language, form, occasion, textual tradition or another editorial convention. Multiple classifications may be legitimate. A classification does not decide a person's religious identity, imply superiority or authenticate a claimed lineage. HDC respects differing regional calendars, oral traditions, schools, sects and recensions, including divergent interpretations. Disputed attributions are considered in context; legitimate criticism and scholarly disagreement are not prohibited merely because they are unwelcome. HDC may decline misleading, unlawful or unsupported material.
+An entry may be grouped by deity, language, form, occasion, textual tradition or another editorial convention. Multiple classifications may be legitimate. A classification does not decide a person's religious identity, imply superiority or authenticate a claimed lineage. Hindu Divine Cosmos respects differing regional calendars, oral traditions, schools, sects and recensions, including divergent interpretations. Disputed attributions are considered in context; legitimate criticism and scholarly disagreement are not prohibited merely because they are unwelcome. Hindu Divine Cosmos may decline misleading, unlawful or unsupported material.
 
 ## 7. Corrections, clarification and withdrawal
 
-A substantiated material error may be corrected, qualified or withdrawn. Where a correction affects how a user understands an important passage or observance, HDC may identify the correction and relevant source. A rights dispute is referred to the Copyright Policy; a privacy concern to the Privacy Policy; an urgent or statutory grievance to the applicable procedure. A correction request does not require public disclosure of the complainant's identity or private evidence.
+A substantiated material error may be corrected, qualified or withdrawn. Where a correction affects how a user understands an important passage or observance, Hindu Divine Cosmos may identify the correction and relevant source. A rights dispute is referred to the Copyright Policy; a privacy concern to the Privacy Policy; an urgent or statutory grievance to the applicable procedure. A correction request does not require public disclosure of the complainant's identity or private evidence.

@@ -54,7 +54,7 @@ try {
     assert.deepEqual(await guardians.evaluateAll(images => images.map(img => new URL(img.currentSrc).pathname.split('/').at(-1))), ['ganesha-640.webp','shiva-640.webp']);
     assert.ok(await guardians.evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0 && getComputedStyle(img).objectFit === 'contain')));
     assert.equal(await page.locator('h1').count(),1);
-    assert.equal(await page.locator('h1').innerText(),'HINDU DEVOTIONAL COLLECTION');
+    assert.equal(await page.locator('h1').innerText(),'HINDU DIVINE COSMOS');
     assert.equal(await page.locator('.udhc-path').count(),4);
     assert.equal(await page.locator('.udhc-category').count(),9);
     assert.equal(await page.locator('.udhc-deities a').count(),10);
