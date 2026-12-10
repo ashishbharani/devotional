@@ -62,6 +62,7 @@
     const legacyNote = $("abp-legacy-tier-note");
     const more = $("abp-more"), recovery = $("abp-search-recovery"), clearFilters = $("abp-clear-filters");
     let hits = [], shown = 0;
+    const readerRoutes = new Map(JSON.parse(root.dataset.readerRoutes || "[]").map(([title, path]) => [title.toLowerCase(), path]));
 
     function row(w, i, reason) {
       const place = data.places[w[5]];
@@ -69,6 +70,8 @@
       const [grp, form] = place[2].split(" › ");
       const workCountries = Array.isArray(w[7]) ? w[7] : data.countries?.baseline ? [data.countries.baseline] : [];
       const countryText = (workCountries.length ? workCountries : ['unverified']).map(countryLabel).join(', ');
+      const readerPath = readerRoutes.get(w[0].toLowerCase());
+      const readHere = readerPath ? `<br><a class="abp-reading-link" href="${esc(readerPath)}" aria-label="Read ${esc(w[0])} here, original text">Read here</a>` : "";
       const favourite = window.abpFavourites?.buttonHTML({
         id: w[6], title: w[0], category: place[3] || String(place[1]), group: grp,
         language: data.langs[w[2]], form: data.forms[w[3]], tier: w[4],
@@ -76,7 +79,7 @@
       }) || "";
       return (
         `<tr role="row"><td role="cell" class="n">${i + 1}</td>` +
-        `<th role="rowheader" scope="row" class="w"><a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}<small class="abp-search-reason">${esc(reason)}</small></th>` +
+        `<th role="rowheader" scope="row" class="w"><a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +

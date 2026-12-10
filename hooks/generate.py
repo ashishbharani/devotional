@@ -1051,10 +1051,58 @@ def page_group(c, g, part):
     return "\n".join(out)
 
 
+def ask_library_records(d):
+    # Only publish exact actions backed by generated catalogue/Reader records.
+    works = []
+    for cat in d["categories"]:
+        if str(cat["num"]).lstrip("0") != "1":
+            continue
+        for group in cat["merged"]:
+            if group["name"].casefold() != "hanuman":
+                continue
+            for part in group["parts"]:
+                for form in part["forms"]:
+                    for work in form["works"]:
+                        if work["title"].casefold() == "hanuman chalisa" and form["name"].casefold() == "chalisa":
+                            works.append([work["title"], work["language"], rel("ask-library/", part["url"]) + "#" + form["anchor"],
+                                          YT + quote_plus(work["title"])])
+    books, verses = [], {}
+    if PRACTICE_PREVIEW:
+        from hooks.reader_books import load_books, pages
+        for book in load_books():
+            books.append([book["title"], "../reader/" + book["id"] + "/"])
+            if book["id"] == "bhagavad-gita":
+                for page in pages(book):
+                    for passage in page["passages"]:
+                        chapter, verse = passage["id"].removeprefix("gita-").split("-", 1)
+                        path = "../" + page["path"]
+                        verses.setdefault(chapter, {}).setdefault(path, []).append(verse)
+    return {"works": works, "books": books, "verses": verses}
+
+
+def page_ask_library(d):
+    shortcuts = esc(json.dumps(ask_library_records(d), ensure_ascii=False, separators=(",", ":")))
+    return titlebar("Ask the Library", "Get a quick route to a known work or verse", "abp-titlebar--slate") + (
+        f'<section class="abp-search-assist" markdown="0" data-ask-library="{shortcuts}">'
+        '<form action="../find/" method="get">'
+        '<label for="ask-library-request">What would you like to read or find?</label>'
+        '<input id="ask-library-request" name="w" type="search" maxlength="160" required autocomplete="off" '
+        'placeholder="Open Hanuman Chalisa in Hindi">'
+        '<div class="abp-search-assist__actions"><button class="abp-btn" type="submit">Find a route</button></div>'
+        '</form>'
+        '<p>Try “Open Hanuman Chalisa in Hindi” or “Take me to Gita 2.47”. '
+        'This looks up selected exact matches without using AI or downloading the full catalogue.</p>'
+        '<p data-ask-status role="status"></p><ul data-ask-actions hidden></ul>'
+        '<p><a href="../find/">Open full catalogue search</a></p></section>'
+    )
+
+
 def page_find(d):
     opts = "".join(f'<option value="{c["num"]}">{c["num"]}. {esc(title_case(c["title"]))}</option>' for c in d["categories"])
+    reader_routes = esc(json.dumps(ask_library_records(d)["books"], ensure_ascii=False, separators=(",", ":")))
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
-        '<div class="abp-finder" markdown="0" data-index="../assets/works-index.json">\n'
+        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}">\n'
+        '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
         '<div class="abp-finder__controls">'
         '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
         '</div><details class="hdc-finder-filters" id="abp-advanced-filters"><summary>Filters <span id="abp-active-filters" hidden></span></summary>'
@@ -1285,6 +1333,7 @@ def on_config(config, **kw):
                 title = g["name"] if len(g["parts"]) == 1 else f'{g["name"]} (page {part["num"]} of {len(g["parts"])})'
                 add(part["src"], title, c["num"], cat=c, group=g, part=part)
     add("find.md", "Find a Work", "tools")
+    add("ask-library.md", "Ask the Library", "tools")
     add("a-z.md", "A–Z Work Directory", "tools")
     add("japa-counter.md", "Japa / Devotional Counter", "tools")
     add("favourites.md", "My Favourites", "tools")
@@ -1308,6 +1357,7 @@ def on_config(config, **kw):
         {"DEVOTIONAL WORKS": [
             {f'Browse All {len(d["categories"])} Categories': "master-index.md"},
             {"Find a Work": "find.md"},
+            {"Ask the Library": "ask-library.md"},
             {"A–Z Work Directory": "a-z.md"},
             {"My Favourites": "favourites.md"},
         ]},
@@ -1468,6 +1518,7 @@ def on_files(files, config, **kw):
         "vrat-katha-parayan.md": lambda p: page_vrat_katha_parayan(d),
         "master-index.md": lambda p: page_master(d),
         "find.md": lambda p: page_find(d),
+        "ask-library.md": lambda p: page_ask_library(d),
         "a-z.md": lambda p: page_az(d),
         "japa-counter.md": lambda p: page_japa(d),
         "favourites.md": lambda p: page_favourites(d),

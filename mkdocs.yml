@@ -66,6 +66,7 @@ extra_javascript:
   - javascripts/abp-auth.js
   - javascripts/abp.js
   - javascripts/abp-search-assist.js
+  - javascripts/abp-ask-library.js
   - javascripts/abp-directory.js
   - javascripts/abp-japa.js
   - javascripts/abp-local-state.js
