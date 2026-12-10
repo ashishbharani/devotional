@@ -453,3 +453,24 @@ html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-th
  display:inline-flex; align-items:center; min-height:44px;
  font-weight:700; text-decoration:underline; text-underline-offset:.15em;
 }
+
+/* Bring the first book closer without hiding any filters or shelf links. */
+.md-typeset .hdc-early-content:has(> #hdc-originals-title) { margin-block:.3rem .45rem; padding-block:.35rem; }
+.md-typeset .hdc-early-content:has(> #hdc-originals-title) ul { row-gap:0; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide { padding-block:.32rem; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-filter]:not([hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+}
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-filter] > :is(label:first-child,.hdc-library-query) { grid-column:1/-1; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-query { flex-wrap:nowrap; margin-block-start:.3rem; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-query input { flex-basis:0; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-count] { margin:0 0 0 .35rem; max-width:12ch; text-align:end; }
+.md-typeset:has(#hdc-originals-title) h2.abp-shelf { margin-block:.65rem .4rem; }
+@media (max-width:34em) {
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-titlebar { margin-block-end:.42rem; padding-block:.42rem; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-sacred-intro { margin-block-end:.42rem; }
+  .md-typeset:has(#hdc-originals-title) .hdc-library-guide nav { padding-block:.08rem; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-library-help { margin-block:.24rem; line-height:1.35; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-book { padding-block-start:.55rem; }
+  .md-typeset #hdc-originals-title { margin-block-end:.15rem; }
+}
