@@ -39,7 +39,7 @@ try {
    assert.equal(await page.locator('.abp-book').count(),80);
    if(route) {
      const firstBook=await page.locator('.abp-book h3').first().boundingBox();
-     assert.ok(firstBook && firstBook.y<850,'the first real title is visible without scrolling a typical phone viewport');
+     assert.ok(firstBook && firstBook.y<850,`the first real title is visible without scrolling at ${width}px (top: ${firstBook?.y ?? "missing"}px)`);
    }
    for(const b of books) {
     const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:b.title,exact:true})});
