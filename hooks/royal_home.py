@@ -70,7 +70,7 @@ def hero(practice_preview=False):
         '<label for="udhc-query">Search devotional works</label><div>'
         '<input id="udhc-query" type="search" name="w" placeholder="Try Hanuman Chalisa" required>'
         '<button type="submit">Search <span aria-hidden="true">→</span></button></div></form>'
-        + ('<p class="hdc-home-resume" data-daily-reader data-reader-home="reader/" hidden><a href="reader/">Continue reading</a></p>' if practice_preview else '')
+        + ('<p class="hdc-home-resume" data-daily-reader data-reader-home="reader/" hidden><a class="udhc-button udhc-button--outline" href="reader/">Continue reading</a></p>' if practice_preview else '')
         + '<nav class="udhc-actions hdc-threshold__paths" aria-label="Choose a devotional path">'
         '<a class="udhc-button" href="library/">Read sacred texts</a>'
         '<a class="udhc-button udhc-button--outline" href="panchang/">Today’s Panchang</a>'
