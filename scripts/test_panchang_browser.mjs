@@ -273,14 +273,26 @@ try {
   await scopedPage.locator("[data-panchang-convention]").selectOption("purnimanta");
   await scopedPage.waitForFunction(() => document.querySelector("[data-panchang-setting=convention]")?.textContent === "Purnimanta");
   const route = path => scopedPage.locator(`[data-panchang-route="${path}"]`);
+  const expectSharedSettings = async (view) => {
+    // Instant navigation can update the URL before the destination initializes.
+    // Wait for the destination's restored settings before reading its fields.
+    await scopedPage.waitForFunction((view) => {
+      const root = document.querySelector(`[data-panchang-view="${view}"]`);
+      const place = root?.querySelector("[data-panchang-setting=place]");
+      const convention = root?.querySelector("[data-panchang-setting=convention]");
+      return /Mumbai.*Asia\/Kolkata/.test(place?.textContent ?? "") && convention?.textContent === "Purnimanta";
+    }, view);
+  };
   await route("hindu-calendar").click();
   await scopedPage.waitForURL("**/hindu-calendar/?date=2026-01-10");
+  await expectSharedSettings("calendar");
   await ready(scopedPage);
   assert.equal(await scopedPage.locator("[data-calendar-month]").inputValue(),"1");
   assert.match(await scopedPage.locator("[data-panchang-setting=place]").innerText(),/Mumbai.*Asia\/Kolkata/);
   assert.equal(await scopedPage.locator("[data-panchang-setting=convention]").innerText(),"Purnimanta");
   await route("date-converter").click();
   await scopedPage.waitForURL("**/date-converter/?date=2026-01-10");
+  await expectSharedSettings("converter");
   await scopedPage.waitForFunction(() => document.querySelector("[data-convert-gregorian]")?.value === "2026-01-10");
   assert.equal(await scopedPage.locator("[data-convert-gregorian]").inputValue(),"2026-01-10");
   assert.equal(await scopedPage.locator("[data-panchang-setting=convention]").innerText(),"Purnimanta");

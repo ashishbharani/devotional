@@ -1254,6 +1254,7 @@ def page_find(d, compact, quick_revision):
         '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
         '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
+        '<div id="abp-recovery-filters" class="abp-search-assist__actions"></div>'
         '<button type="button" class="abp-btn" id="abp-clear-filters" hidden>Clear search filters</button></div>'
         '<div class="abp-sheet"><table class="abp-table abp-table--finder" role="table"><caption class="abp-sr" data-i18n="searchResults">Search results</caption>'
         '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="n">Number</th><th role="columnheader" scope="col" class="w" data-i18n="works">Works</th>'

@@ -218,6 +218,32 @@
       ['abp-search-identities', 'abp-search-hierarchy', 'abp-search-related', 'abp-suggestions']
         .forEach(id => $(id).replaceChildren());
     }
+    function offerFilterRemoval() {
+      if (!recovery) return;
+      const choices = $('abp-recovery-filters');
+      choices.replaceChildren();
+      const append = (label, remove) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'abp-btn';
+        button.textContent = 'Remove ' + label;
+        button.addEventListener('click', () => {
+          clearTimeout(timer);
+          remove();
+          nodeLimit = 30;
+          q.focus();
+          run('push');
+        });
+        choices.append(button);
+      };
+      for (const [select, label] of [[cat, 'category'], [lang, 'language'], [country, 'country'], [form, 'form']]) {
+        if (select.value) append(label + ': ' + (select.selectedOptions[0]?.textContent || select.value), () => { select.value = ''; });
+      }
+      if (legacyTier) append('old tier filter', () => { legacyTier = ''; });
+      if (identity) append('identity filter', () => { identity = ''; });
+      clearFilters.hidden = !choices.childElementCount;
+      recovery.hidden = false;
+    }
     let explicitlyRequested = false;
     async function run(historyMode = 'replace', explicit = false) {
       explicitlyRequested = explicit;
@@ -275,6 +301,7 @@
         }
       }
       quickMode = false;
+      clearResults();
       status.textContent = t('loading');
       let result;
       try {
@@ -288,7 +315,8 @@
         result = await service.search(query, { ...filters, nodeLimit });
       } catch {
         if (current === sequence && root.isConnected) {
-          status.textContent = t('errorIndex');
+          status.textContent = navigator.onLine ? t('errorIndex') : 'You’re offline. Reconnect and retry. Your search is still here.';
+          setURL(historyMode, filters);
           retry.hidden = false;
         }
         return;
@@ -354,10 +382,7 @@
       }
       status.textContent = `${hits.length.toLocaleString()} ${t("works")}`;
       renderMore();
-      if (recovery && !hits.length) {
-        recovery.hidden = false;
-        clearFilters.hidden = ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean);
-      }
+      if (!hits.length) offerFilterRemoval();
     }
 
     more.addEventListener("click", renderMore);
