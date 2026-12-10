@@ -8,7 +8,19 @@
   async function initialize() {
     const roots = document.querySelectorAll("[data-panchang-view]:not([data-panchang-ready])");
     if (!roots.length) return;
-    roots.forEach((root) => { root.dataset.panchangReady = "loading"; });
+    roots.forEach(root => {
+      root.dataset.panchangReady = "loading";
+      const changeCity = root.querySelector("[data-panchang-change-city]");
+      const settings = root.querySelector("[data-hdc-panchang-settings]");
+      const field = settings?.querySelector("[data-panchang-location]");
+      if (changeCity && field) {
+        changeCity.addEventListener("click", () => {
+          settings.open = true;
+          field.focus();
+        });
+        changeCity.hidden = false;
+      }
+    });
     try {
       const app = await import(moduleUrl);
       roots.forEach((root) => app.initializePanchang(root, { siteRoot }));

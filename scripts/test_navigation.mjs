@@ -38,7 +38,13 @@ try {
     assert.equal(await nav.locator('a[href*="categories/"]').count(), 0);
     const mobile = width < 1200;
     if (mobile) {
-      const tools = page.locator('.hdc-bottom-navigation button[data-open-section]');
+      const dock = page.locator('.hdc-bottom-navigation');
+      if(await dock.locator('[data-dock-route]').count()) {
+        assert.deepEqual(await dock.locator(':scope > :is(a,button) > span:not(.hdc-icon)').allTextContents(), ['Home','Panchang','Find','Reader','Library','Tools']);
+        assert.match(await dock.getByRole('link',{name:'Find',exact:true}).getAttribute('href'),/\/find\/$/);
+        assert.match(await dock.getByRole('link',{name:'Reader',exact:true}).getAttribute('href'),/\/reader\/$/);
+      }
+      const tools = dock.locator('button[data-open-section]');
       await tools.click();
       assert.equal(await tools.getAttribute('aria-expanded'),'true');
       await page.keyboard.press('Escape');
@@ -117,7 +123,9 @@ try {
     await page.waitForFunction(()=>document.querySelector('#abp-navigation a[href$="/reader/"]')?.getAttribute('aria-current')==='location');
     assert.equal(await readerLink.getAttribute('aria-current'),'location','Reader descendants retain their registered parent');
     assert.ok(await readerLink.evaluate(el=>el.closest('.abp-navigation__item').classList.contains('is-active')));
-    assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),'location');
+    const dockReader=page.locator('.hdc-bottom-navigation [data-dock-route][href$="reader/"]');
+    assert.equal(await dockReader.getAttribute('aria-current'),'location');
+    assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),null);
     const homeLink = page.locator('#abp-navigation').getByRole('link', {name:'HOME',exact:true});
     assert.equal(await homeLink.evaluate(el => el.href),base,'Home may be a relative link on a nested route');
     assert.equal(await homeLink.getAttribute('aria-current'),null,'Home is not a catch-all parent route');

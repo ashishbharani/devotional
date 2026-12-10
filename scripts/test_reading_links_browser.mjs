@@ -9,8 +9,9 @@ const readers=JSON.parse(await readFile('hooks/library_readers.json','utf8'));
 const edition=JSON.parse(await readFile('hooks/library_v15.json','utf8'));
 const existing=raw.library.flatMap(s=>s.books);
 const books=existing.concat(edition.shelves.flatMap(s=>s.books));
-const labels={open:'OPEN',english:'ENGLISH',hindi:'HINDI',sanskrit:'SANSKRIT',
- find_english:'FIND EN',find_hindi:'FIND HI',find_text:'FIND TEXT',listen:'LISTEN'};
+const labels={open:'EXTERNAL EDITION',english:'ENGLISH',hindi:'HINDI',sanskrit:'SANSKRIT',
+ find_english:'FIND EN',find_hindi:'FIND HI',find_text:'FIND TEXT',listen:'FIND RECORDINGS'};
+const native=new Map([['Bhagavad Gita','bhagavad-gita'],['Valmiki Ramayana','valmiki-ramayana'],['Ramcharitmanas','ramcharitmanas'],['Mahabharata','mahabharata']]);
 const sampled=new Set(['Chandogya Upanishad','Adhyatma Ramayanam Kilippattu','Garga Samhita','Padma Samhita']);
 const server=createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
@@ -36,10 +37,22 @@ try {
    await page.goto(base+route);
    if(!route)await page.locator('.abp-home-library > summary').click();
    assert.equal(await page.locator('.abp-book').count(),80);
+   if(route) {
+     const firstBook=await page.locator('.abp-book h3').first().boundingBox();
+     assert.ok(firstBook && firstBook.y<850,'the first real title is visible without scrolling a typical phone viewport');
+   }
    for(const b of books) {
     const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:b.title,exact:true})});
     assert.equal(await card.count(),1);
-    assert.equal(await card.locator('a').count(),4);
+    assert.equal(await card.locator('[data-book-action]').count(),4);
+    const readHere=card.locator('[data-book-reader]');
+    assert.equal(await readHere.count(),native.has(b.title)?1:0);
+    if(native.has(b.title)) {
+      assert.equal(await readHere.getAttribute('target'),null);
+      const dest=new URL(await readHere.getAttribute('href'),page.url());
+      assert.equal(dest.pathname,`/devotional/reader/${native.get(b.title)}/`);
+      assert.equal((await page.request.get(dest.href)).status(),200);
+    }
     const override=readers[b.title]||{};
     for(const key of Object.keys(b.links)) {
      const link=card.locator(`[data-book-action="${key}"]`);

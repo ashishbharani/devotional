@@ -552,14 +552,14 @@ def page_rules(d):
 LIBRARY_READERS = json.loads((ROOT / "hooks" / "library_readers.json").read_text(encoding="utf-8"))
 LIBRARY_V15 = json.loads((ROOT / "hooks" / "library_v15.json").read_text(encoding="utf-8"))["shelves"]
 LIBRARY_BUTTONS = {
-    "open": ("OPEN", "Open {t}"),
+    "open": ("EXTERNAL EDITION", "EXTERNAL EDITION: Open {t} at its source"),
     "english": ("ENGLISH", "{t} in English"),
     "hindi": ("HINDI", "{t} in Hindi"),
     "sanskrit": ("SANSKRIT", "{t} in Sanskrit"),
     "find_english": ("FIND EN", "FIND EN: Search for {t} in English"),
     "find_hindi": ("FIND HI", "FIND HI: Search for {t} in Hindi"),
     "find_text": ("FIND TEXT", "FIND TEXT: Search for the text of {t}"),
-    "listen": ("LISTEN", "LISTEN: Find recordings of {t} on YouTube"),
+    "listen": ("FIND RECORDINGS", "FIND RECORDINGS: Search YouTube for {t}"),
 }
 
 
@@ -581,7 +581,15 @@ def library_link(button, value, title):
     )
 
 
-def library_content(d):
+HOSTED_LIBRARY_BOOKS = {
+    "Bhagavad Gita": "bhagavad-gita",
+    "Valmiki Ramayana": "valmiki-ramayana",
+    "Ramcharitmanas": "ramcharitmanas",
+    "Mahabharata": "mahabharata",
+}
+
+
+def library_content(d, reader_base=None):
     shelves = (*d["library"], *LIBRARY_V15)
     shelf_links = "".join(
         f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
@@ -602,9 +610,15 @@ def library_content(d):
             reader = LIBRARY_READERS.get(b["title"], {})
             links = {**b["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
             btns = "".join(library_link(k, links[k], b["title"]) for k in LIBRARY_BUTTONS if k in links)
+            hosted_slug = HOSTED_LIBRARY_BOOKS.get(b["title"])
+            hosted_link = (
+                f'<a class="hdc-library-read-here" data-book-reader href="{esc(reader_base + hosted_slug + "/")}" '
+                f'aria-label="Read here: {esc(b["title"])}"><span>Read here</span><small>Original text</small></a>'
+                if reader_base and hosted_slug else ""
+            )
             cards.append(
                 f'<div class="abp-book"><div class="abp-book__cover" aria-hidden="true" style="--cover:{b["cover"]}">'
-                f'<span>SACRED TEXT</span><i></i></div><h3>{esc(b["title"])}</h3>'
+                f'<span>SACRED TEXT</span><i></i></div><h3>{esc(b["title"])}</h3>{hosted_link}'
                 f'<div class="abp-book__btns">{btns}</div>'
                 + (f'<p class="abp-book__edition">{esc(reader["note"])}</p>' if reader.get("note") else "") + '</div>'
             )
@@ -614,11 +628,9 @@ def library_content(d):
 
 def page_library(d):
     return (
-        titlebar("Hindu Scriptures & Books Library", "Epics · Vedas · Upanishads · Puranas · Darshana", "abp-titlebar--slate")
-        + '<p class="abp-library-help">Browse 80 titles from the v15 collection. '
-          'Reading links name the external source. FIND searches for editions, and LISTEN searches YouTube for recordings. '
-          'An external source may offer an excerpt or a partial edition.</p>'
-        + library_content(d)
+        titlebar("Hindu Scriptures & Books Library", "Find a title or browse the shelves", "abp-titlebar--slate")
+        + '<p class="abp-library-help">Read hosted originals here. External editions may be partial; recording links open a YouTube search.</p>'
+        + library_content(d, "../reader/" if PRACTICE_PREVIEW else None)
     )
 
 
@@ -778,7 +790,9 @@ def page_panchang(d):
         '<section class="abp-panchang abp-panchang--page" data-panchang-view="full" markdown="0">'
         '<header class="hdc-panchang-orientation">'
         '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
-        '<p class="abp-panchang__note" data-panchang-field="location">Location loading…</p></header>'
+        '<div class="hdc-panchang-location-line"><p class="abp-panchang__note" data-panchang-field="location">Location loading…</p>'
+        '<button class="hdc-panchang-change-city" type="button" data-panchang-change-city aria-controls="abp-panchang-location-full" hidden>Change city</button>'
+        '</div></header>'
         + panchang_status()
         + '<dl class="hdc-panchang-glance" aria-label="Panchang at a glance">'
         '<div><dt>Sunrise</dt><dd data-panchang-field="sunrise">—</dd></div>'
@@ -878,7 +892,7 @@ def page_home(d, contributions_enabled=False):
         + '<details class="abp-home-index abp-home-library" markdown="0">'
         '<summary><span aria-hidden="true">📚</span><span data-i18n="library">Scriptures &amp; Books Library</span></summary>'
         '<p class="abp-home-index__link"><a href="library/" data-i18n="viewFullLibrary">View the full Scriptures &amp; Books Library page</a></p>'
-        + library_content(d)
+        + library_content(d, "reader/" if PRACTICE_PREVIEW else None)
         + "</details>\n"
         '<details class="abp-home-index" markdown="0">'
         '<summary><span aria-hidden="true">🕉</span><span data-i18n="index">Devotional Works</span></summary>'
@@ -1038,15 +1052,17 @@ def page_group(c, g, part):
 
 def page_find(d):
     opts = "".join(f'<option value="{c["num"]}">{c["num"]}. {esc(title_case(c["title"]))}</option>' for c in d["categories"])
-    return titlebar("Find a Work", "Search titles, verified names, identities and the complete collection hierarchy", "abp-titlebar--slate") + (
+    return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
         '<div class="abp-finder" markdown="0" data-index="../assets/works-index.json">\n'
         '<div class="abp-finder__controls">'
-        '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Type a title, e.g. Hanuman Chalisa, Ganesha Ashtakam…" autocomplete="off">'
+        '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
+        '</div><details class="hdc-finder-filters" id="abp-advanced-filters"><summary>Filters <span id="abp-active-filters" hidden></span></summary>'
+        '<div class="hdc-finder-filters__fields">'
         f'<select id="abp-cat" aria-label="Category" data-i18n-aria="category"><option value="" data-i18n="allCategories">All categories</option>{opts}</select>'
         '<select id="abp-lang" aria-label="Language" data-i18n-aria="language"><option value="" data-i18n="allLanguages">All languages</option></select>'
         '<select id="abp-form" aria-label="Devotional form"><option value="">All devotional forms</option></select>'
         '<select id="abp-country" aria-label="Country" data-i18n-aria="country"><option value="" data-i18n="allCountries">All countries</option></select>'
-        '</div><p class="abp-country-note">Country indicates a catalogue association, not necessarily where a work was composed. The original v15 collection is classified as India.</p>'
+        '</div><p class="abp-country-note">Country indicates a catalogue association, not necessarily where a work was composed. The original v15 collection is classified as India.</p></details>'
         '<p id="abp-legacy-tier-note" hidden>Only showing matches for the legacy filter in this link. <button type="button" id="abp-clear-legacy-tier">Remove old filter</button></p>\n'
         '<details class="abp-search-assist" id="catalogue-assist">'
         '<summary>Help me find a work</summary>'
@@ -1071,13 +1087,13 @@ def page_find(d):
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
         '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
         '<button type="button" class="abp-btn" id="abp-clear-filters" hidden>Clear search filters</button></div>'
-        '<div id="abp-search-identities"></div><div id="abp-search-hierarchy"></div><div id="abp-search-related"></div>'
         '<div class="abp-sheet"><table class="abp-table abp-table--finder" role="table"><caption class="abp-sr" data-i18n="searchResults">Search results</caption>'
         '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="n">Number</th><th role="columnheader" scope="col" class="w" data-i18n="works">Works</th>'
         '<th role="columnheader" scope="col" class="lang" data-i18n="language">Language</th><th role="columnheader" scope="col" class="form" data-i18n="form">Form</th>'
         '<th role="columnheader" scope="col" class="tier" data-i18n="country">Country</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
         '<tbody id="abp-results" role="rowgroup"></tbody></table></div>\n'
         '<p class="abp-finder__more"><button type="button" class="abp-btn abp-btn--big" id="abp-more" data-i18n="showMore" hidden>Show more results</button></p>\n'
+        '<div id="abp-search-identities"></div><div id="abp-search-hierarchy"></div><div id="abp-search-related"></div>'
         "</div>\n"
     )
 

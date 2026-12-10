@@ -26,8 +26,11 @@ try{
   const dock=page.locator(".hdc-bottom-navigation");
   const bottom=await dock.isVisible()?(await dock.boundingBox()).y:844;
   assert.ok(box.y>=0&&box.y+box.height<=bottom,"all key timing tiles fit above the dock in the initial viewport");
-  await settings.locator(":scope > summary").focus();await page.keyboard.press("Enter");
+  const changeCity=page.getByRole("button",{name:"Change city",exact:true});
+  await changeCity.focus();await page.keyboard.press("Enter");
   const city=settings.locator("[data-panchang-location]");
+  assert.equal(await settings.evaluate(el=>el.open),true);
+  assert.equal(await city.evaluate(el=>document.activeElement===el),true);
   await city.fill("Mumbai, Maharashtra");
   await page.waitForFunction(()=>document.querySelector(".hdc-panchang-orientation [data-panchang-field=location]")?.textContent.includes("Mumbai"));
   await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready");

@@ -306,3 +306,40 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   .hdc-panchang-glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .hdc-panchang-glance > div:last-child { grid-column:1/-1; }
 }
+
+/* Results and the first book, not their filters, lead the mobile journey. */
+.md-typeset .abp-finder .abp-finder__controls { grid-template-columns:minmax(0,1fr); margin-block-end:.3rem; }
+.md-typeset .abp-finder :is(.hdc-finder-filters,.abp-search-assist) { margin-block:.35rem; }
+.md-typeset .hdc-finder-filters summary { min-height:44px; cursor:pointer; }
+.hdc-finder-filters__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; padding-block:.35rem; }
+.hdc-finder-filters__fields select { min-height:44px; }
+.md-typeset .hdc-library-guide { margin-block:.5rem .65rem; padding:.5rem .65rem; }
+.md-typeset .hdc-library-guide [data-library-count] { margin:.25rem 0; font-size:.68rem; }
+.hdc-library-guide nav { flex-wrap:nowrap; overflow-x:auto; padding: .2rem .25rem .35rem; scroll-padding-inline:.25rem; }
+.hdc-library-guide nav a { flex:0 0 auto; white-space:nowrap; font-size:.68rem; }
+.md-typeset .hdc-library-read-here { display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%; min-height:44px; padding:.3rem .65rem; margin-block:0 .45rem; border:1px solid currentColor; border-radius:.4rem; color:var(--abp-link); background:var(--abp-paper); font-weight:700; }
+.hdc-library-read-here small { font-weight:400; }
+.md-typeset .abp-book__btns [data-book-action] > span { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:34em) {
+  .md-typeset .abp-library-help { font-size:.7rem; margin-block:.5rem; }
+  .hdc-library-query input { flex-basis:8rem; }
+}
+
+.md-typeset .hdc-reader-hub-resume[hidden], .hdc-panchang-change-city[hidden] { display:none!important; }
+.md-typeset .hdc-reader-hub-resume { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .65rem; padding:.45rem .7rem; background:var(--abp-paper-2); border:1px solid var(--abp-gold); border-radius:.45rem; }
+.hdc-reader-hub-resume a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; }
+.hdc-reader-hub-resume small { color:var(--abp-ink-3); }
+.hdc-panchang-location-line { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.55rem; }
+.md-typeset .hdc-panchang-location-line .abp-panchang__note { margin:0; }
+.hdc-panchang-change-city { min-height:44px; color:var(--abp-link); cursor:pointer; font:inherit; font-weight:700; text-decoration:underline; }
+.hdc-panchang-change-city:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
+/* In the dedicated Library, titles and hosted reading should come before the
+   decorative cover. Keep the homepage shelf presentation unchanged. */
+.md-typeset .abp-sacred-page:has(.abp-library-help) .abp-book h3 {
+  order:-2; margin-block:.2rem .55rem;
+}
+.md-typeset .abp-sacred-page:has(.abp-library-help) .hdc-library-read-here { order:-1; }
+.md-typeset .abp-sacred-page:has(.abp-library-help) .abp-book__cover {
+  order:1; margin-block-start:.65rem; height:3.65rem; width:2.8rem; padding:.4rem 0 .6rem;
+}

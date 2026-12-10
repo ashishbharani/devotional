@@ -40,7 +40,11 @@ def pages(book):
 
 
 def hub():
-    out = ['<section aria-label="Complete original-language books"><h2>Choose a book</h2>',
+    out = [
+           '<section aria-label="Complete original-language books" markdown="0">',
+           '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
+           '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
+           '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
     for book in load_books():
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
