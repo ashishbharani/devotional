@@ -353,3 +353,8 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   color:#fff1bf!important; background:#3d1427; border:1px solid #e7bd74;
   border-radius:5px; font:600 .76rem/1.4 var(--abp-sans); text-decoration:underline;
 }
+@media (max-width:420px) {
+  .hdc-threshold .udhc-hero-copy { padding-top:47px; }
+  .hdc-threshold .udhc-intro { margin-block:.35rem .55rem; }
+  .hdc-threshold .udhc-search { margin-block:.5rem; }
+}

@@ -123,7 +123,10 @@ try {
     }
     if (width <= 390) {
       const hero = page.locator('[data-hdc-threshold]');
-      assert.ok(await hero.locator('#udhc-query').evaluate(el=>el.getBoundingClientRect().bottom <= 580),'Search fits a short phone’s first screen');
+      const searchBottom = await hero.locator('#udhc-query').evaluate(el=>el.getBoundingClientRect().bottom);
+      const readingBottom = await hero.getByRole('link',{name:'Read sacred texts',exact:true}).evaluate(el=>el.getBoundingClientRect().bottom);
+      // Reserve 82px for the fixed dock on a 568px-tall small phone.
+      assert.ok(Math.max(searchBottom, readingBottom) <= 486,'Search and reading fit above the dock on a short phone');
     }
     if (width===390) {
       await page.locator('html').evaluate(el=>el.classList.add('abp-hc','abp-text-2','abp-still'));
