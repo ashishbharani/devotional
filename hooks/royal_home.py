@@ -31,7 +31,6 @@ def daily_darshan(panchang, practice_preview=False):
         + '</nav>'
         + ('''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
 <h3 id="hdc-gita-title">Bhagavad Gita</h3>
-<p class="hdc-daily-resume" data-daily-reader data-reader-home="reader/" hidden><a href="reader/">Continue reading</a></p>
 <p><a data-gita-link href="reader/bhagavad-gita/">Read the Bhagavad Gita</a></p>
 <button type="button" data-gita-open>Choose a verse</button>
 <div data-gita-controls hidden>
@@ -54,7 +53,7 @@ def daily_darshan(panchang, practice_preview=False):
     )
 
 
-def hero():
+def hero(practice_preview=False):
     return (
         '<section class="udhc-hero hdc-threshold" aria-labelledby="udhc-title" data-hdc-threshold>'
         '<div class="udhc-hero-art" aria-hidden="true">'
@@ -66,16 +65,17 @@ def hero():
         '<p class="udhc-plaque" lang="sa">श्री गणेश</p>'
         '<p class="udhc-kicker">A digital sanctuary of sacred knowledge</p>'
         f'<h1 id="udhc-title" tabindex="-1">{HOME_TITLE}</h1>'
-        '<p class="udhc-intro">Read a sacred text, find a devotional work, or see today’s local calendar.</p>'
-        '<nav class="udhc-actions hdc-threshold__paths" aria-label="Choose a devotional path">'
-        '<a class="udhc-button" href="library/">Read</a>'
-        '<a class="udhc-button udhc-button--outline" href="find/">Listen &amp; Explore</a>'
-        '<a class="udhc-button udhc-button--outline" href="panchang/">Today’s Panchang</a>'
-        '</nav>'
+        '<p class="udhc-intro">Sacred texts, devotional works and your local Hindu calendar.</p>'
         '<form class="udhc-search" data-universal-search-form action="find/" method="get" role="search" aria-label="Search the collection">'
-        '<label for="udhc-query">What would you like to discover?</label><div>'
-        '<input id="udhc-query" type="search" name="w" placeholder="Try Hanuman Chalisa, Shiva, a mantra…" required>'
+        '<label for="udhc-query">Search devotional works</label><div>'
+        '<input id="udhc-query" type="search" name="w" placeholder="Try Hanuman Chalisa" required>'
         '<button type="submit">Search <span aria-hidden="true">→</span></button></div></form>'
+        + ('<p class="hdc-home-resume" data-daily-reader data-reader-home="reader/" hidden><a class="udhc-button udhc-button--outline" href="reader/">Continue reading</a></p>' if practice_preview else '')
+        + '<nav class="udhc-actions hdc-threshold__paths" aria-label="Choose a devotional path">'
+        '<a class="udhc-button" href="library/">Read sacred texts</a>'
+        '<a class="udhc-button udhc-button--outline" href="panchang/">Today’s Panchang</a>'
+        '<a class="udhc-button udhc-button--outline" href="master-index/">Browse by category</a>'
+        '</nav>'
         '<div class="hdc-threshold__utility"><a class="udhc-about-link hdc-home-assist" href="find/#catalogue-assist">Help me find a work</a>'
         '<button hidden type="button" class="hdc-threshold__motion" data-hdc-motion aria-pressed="false">'
         '<span aria-hidden="true" class="hdc-threshold__play"></span>Cinematic motion</button></div>'

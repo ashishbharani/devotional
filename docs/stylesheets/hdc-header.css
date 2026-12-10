@@ -210,3 +210,12 @@ html.abp-hc .abp-navigation { background: var(--abp-paper); color: var(--abp-ink
   .hdc-bottom-navigation { background: linear-gradient(130deg, #5b0b10, #270204 65%); border-radius: 16px; }
   .hdc-bottom-navigation .is-active { background: radial-gradient(ellipse at center, #c45e16aa, #76200d55); box-shadow: inset 0 -3px #f8cd72, 0 0 15px #ec8d2455; }
 }
+
+/* On the smallest phones, give the name room to wrap between whole words. */
+@media (max-width:380px) {
+  .hdc-header .md-header__button.md-logo { display:none; }
+  .hdc-header .md-header__topic:first-child {
+    font-size:clamp(13px,4vw,15px); line-height:1.15; word-break:normal;
+  }
+  html[lang="en"] .hdc-header .md-header__topic:first-child { overflow-wrap:normal; }
+}

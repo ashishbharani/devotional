@@ -86,6 +86,7 @@ try {
   const savedLink=page.locator('[data-daily-reader] a');
   await page.waitForFunction(()=>document.querySelector('[data-daily-reader] a')?.getAttribute('href')==='/devotional/reader/bhagavad-gita/chapter-1/#gita-1-1');
   assert.equal(await savedLink.isVisible(),true);
+  assert.equal(await page.locator('[data-hdc-threshold] [data-daily-reader] a').count(),1, 'Resume lives in the home hero');
   await savedLink.click();
   await page.waitForURL(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
   await page.goto(base);
