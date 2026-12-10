@@ -34,4 +34,48 @@ try {
  assert.match(await row.locator('.abp-work-title').innerText(),/^(?:Sri |Shri |Shree )?Hanuman Chalisa$/i);
  await context.close();
  console.log('PASS: stale index pair refetch and an unresponsive worker recover without losing the typed search');
+ for (const width of [390,1440]) {
+  const c=await browser.newContext({viewport:{width,height:844},hasTouch:width===390,serviceWorkers:'block'});
+  let disconnected=true;
+  await c.route('**/*',route=>{
+   const url=route.request().url();
+   if(!url.startsWith(base))return route.abort();
+   if(disconnected && /\/(works-index|universal-search)\.json$/.test(url))return route.abort();
+   return route.continue();
+  });
+  await c.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>!window.__fixtureOffline,configurable:true}));
+  const page=await c.newPage();
+  await page.goto(base+'find/');
+  await page.evaluate(()=>{window.__fixtureOffline=true;});
+  const input=page.getByRole('searchbox',{name:'Search works'});
+  await input.fill('Hanuman Chalisa');
+  await page.getByRole('button',{name:'Search full catalogue',exact:true}).click();
+  const retry=page.getByRole('button',{name:'Retry search',exact:true});
+  await retry.waitFor();
+  assert.match(await page.locator('#abp-status').innerText(),/offline.*search is still here/i);
+  assert.equal(await input.inputValue(),'Hanuman Chalisa');
+  assert.equal(new URL(page.url()).searchParams.get('w'),'Hanuman Chalisa');
+  assert.equal(await page.locator('#abp-results tr').count(),0,'not a stale catalogue result');
+  disconnected=false;
+  await page.evaluate(()=>{window.__fixtureOffline=false;});
+  await retry.click();
+  await page.locator('#abp-results tr').first().waitFor({timeout:55000});
+  assert.match(await page.locator('#abp-results tr').first().innerText(),/Hanuman Chalisa/i);
+  assert.equal(await retry.isVisible(),false);
+  await page.goto(base+'find/?w=zzzz99999&country=IN&language=Hindi&full=1');
+  const remove=page.getByRole('button',{name:'Remove language: Hindi',exact:true});
+  await remove.waitFor({timeout:55000});
+  if(width===390)await remove.tap(); else {await remove.focus(); await page.keyboard.press('Enter');}
+  await page.waitForURL(url=>!url.searchParams.has('language'));
+  assert.equal(await input.inputValue(),'zzzz99999');
+  assert.equal(new URL(page.url()).searchParams.get('country'),'IN');
+  assert.ok(await input.evaluate(e=>e===document.activeElement));
+  assert.equal(await page.getByRole('button',{name:'Remove country: India',exact:true}).isVisible(),true);
+  await page.goBack();
+  await page.getByRole('button',{name:'Remove language: Hindi',exact:true}).waitFor({timeout:55000});
+  assert.equal(await input.inputValue(),'zzzz99999');
+  await c.close();
+  console.log('PASS search recovery',width,'offline, retry, single-filter removal and Back');
+ }
+
 }finally{await browser.close();}

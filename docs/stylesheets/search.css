@@ -13,7 +13,8 @@
 .abp-universal-entry label { flex: 1; min-width: min(100%, 12rem); }
 .abp-universal-entry input { display: block; width: 100%; min-height: 44px; padding: .5rem; border: 1px solid var(--abp-gold); border-radius: .5rem; color: var(--abp-ink-2); background: var(--abp-paper-2); box-sizing: border-box; }
 .abp-universal-entry :is(input, button):focus-visible { outline: 3px solid var(--abp-focus); outline-offset: 3px; }
-.abp-finder #abp-more[hidden] { display: none; }
+.abp-finder #abp-more[hidden],
+.abp-finder #abp-retry-full[hidden] { display: none; }
 .abp-search-reason { margin-top: .25rem; }
 .abp-universal-overlay { padding: .75rem; background: var(--abp-paper); color: var(--abp-ink-2); }
 .abp-universal-overlay:empty { display: none; }
