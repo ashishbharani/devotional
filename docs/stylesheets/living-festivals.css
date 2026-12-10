@@ -84,10 +84,13 @@ html[data-hdc-festival="navratri"][data-hdc-variant="purple"] { --fest-light:#c5
 html[data-hdc-festival="navratri"][data-hdc-variant="pink"] { --fest-light:#e7acc9; }
 html[data-hdc-festival="navratri"][data-hdc-variant="peacock-green"] { --fest-light:#82c6b8; }
 html[data-hdc-festival="navratri"][data-hdc-variant="sky-blue"] { --fest-light:#b2d3eb; }
-html[data-hdc-quality="full"] .hdc-living-scenery svg { animation:hdc-living-drift 9s ease-in-out infinite alternate; }
-html[data-hdc-quality="full"] .hdc-living-scenery svg:nth-child(even) { animation-delay:-4s; }
-html[data-hdc-quality="full"] .hdc-living-hero svg { animation:hdc-living-drift 9s ease-in-out infinite alternate; }
-@keyframes hdc-living-drift { from { transform:translateY(-5px); opacity:.5; } to { transform:translateY(7px); opacity:.9; } }
+/* Accent the frame once, rather than moving the background throughout reading. */
+@media (min-width:651px) and (prefers-reduced-motion:no-preference) {
+  html[data-hdc-quality="full"]:not(.abp-still) .hdc-living-hero::after {
+    animation:hdc-festival-frame 1.2s ease-out 1 both;
+  }
+}
+@keyframes hdc-festival-frame { from { opacity:0; } to { opacity:.17; } }
 @media(max-width:1100px) { .hdc-living-scenery svg { opacity:.35; } }
 @media(prefers-reduced-motion:reduce) { :is(.hdc-living-scenery,.hdc-living-hero) svg { animation:none!important; } }
 html.abp-still :is(.hdc-living-scenery,.hdc-living-hero) svg { animation:none!important; }
@@ -100,9 +103,15 @@ html.abp-hc[data-hdc-festival] .udhc-hero::before { background:#3c061ae8; }
 
 /* A shared seasonal frame; artwork, readable surfaces and navigation stay put. */
 .hdc-season-strip { display:flex; align-items:center; justify-content:space-between; gap:.65rem; flex-wrap:wrap; padding:.8rem 1rem; margin:0 0 .6rem; border-radius:.45rem; background:radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--fest-second) 32%,transparent),transparent 64%),var(--fest-night); border:1px solid var(--fest-light); color:#fff8e9; }
-.hdc-season-strip :is(strong,p,span) { color:inherit; }
-.hdc-season-strip strong { display:block; font:600 clamp(1.15rem,3.6vw,1.65rem)/1.3 var(--abp-serif,serif); }
+.hdc-season-strip :is(h2,p,span) { color:inherit; }
+.md-typeset .hdc-season-strip h2 { display:block; margin:0; font:600 clamp(1.15rem,3.6vw,1.65rem)/1.3 var(--abp-serif,serif); }
 .hdc-season-strip p { margin:.2rem 0 0; font-size:.9rem; }
+.hdc-season-strip__links { display:flex; flex-wrap:wrap; gap:.35rem .9rem; flex-basis:100%; }
+.hdc-living .hdc-season-strip a { display:inline-flex; align-items:center; color:inherit; text-underline-offset:.16em; }
+.hdc-living .hdc-season-strip a:focus-visible { outline-color:currentColor; }
+.md-typeset .hdc-living .hdc-season-strip__evidence { flex-basis:100%; margin:0; color:inherit; background:none; }
+.md-typeset .hdc-living .hdc-season-strip__evidence > summary { color:inherit; border:none; background:none; font-size:.9rem; }
+.hdc-season-strip__evidence :is(p,ul) { margin:.3rem .7rem; }
 .hdc-season-strip__kicker { font-size:.75rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
 html[data-hdc-festival] :is(.md-header,.md-tabs) { box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--fest-light) 68%,transparent); }
 html[data-hdc-festival] .hdc-core-journey { border-inline-start:3px solid color-mix(in srgb,var(--fest-light) 68%,var(--fest-night)); }

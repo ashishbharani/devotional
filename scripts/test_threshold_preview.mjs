@@ -7,8 +7,22 @@ try {
     const context = await browser.newContext({viewport:{width,height}, colorScheme:width===1440?"dark":"light", serviceWorkers:"block"});
     // This test is for local UI, not networked accounts or fonts.
     await context.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    const mobile = width <= 650;
+    let releaseArtwork;
+    const artworkReady = new Promise(resolve => { releaseArtwork = resolve; });
+    await context.route("**/temple-ghat-hero*.webp", async route => {
+      await artworkReady;
+      await route.continue();
+    });
     const page = await context.newPage();
-    await page.goto(base);
+    const navigation = page.goto(base, {waitUntil:"domcontentloaded"});
+    const primary = page.locator(".hdc-threshold__paths a").first();
+    try {
+      await primary.click({trial:true});
+      assert.equal(await page.locator("[data-hdc-threshold]").getAttribute("data-hdc-cinematic"),null,
+        "Native reading link is actionable while artwork is loading");
+    } finally { releaseArtwork(); }
+    await navigation;
     const hero = page.locator("[data-hdc-threshold]");
     const button = hero.locator("[data-hdc-motion]");
     await button.waitFor();
@@ -24,10 +38,18 @@ try {
     assert.equal(await hero.getAttribute("data-hdc-cinematic"),"");
     assert.equal(await button.innerText(),"Resume scene");
     assert.equal(await artPlayState(),"paused");
-    function artPlayState() { return hero.locator(".udhc-hero-art img").evaluate(img => getComputedStyle(img).animationPlayState); }
+    const playedLayer = () => hero.evaluate((el, phone) => phone
+      ? getComputedStyle(el,"::after").animationName
+      : getComputedStyle(el.querySelector(".udhc-hero-art img")).animationName, mobile);
+    function artPlayState() {
+      return hero.evaluate((el, phone) => phone
+        ? getComputedStyle(el,"::after").animationPlayState
+        : getComputedStyle(el.querySelector(".udhc-hero-art img")).animationPlayState, mobile);
+    }
+    const animation = mobile ? "hdc-threshold-phone-light" : "hdc-threshold-drift";
     const art=hero.locator(".udhc-hero-art img");
     assert.equal(await art.evaluate(img => img.complete && img.naturalWidth > 0),true);
-    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"hdc-threshold-drift");
+    assert.equal(await playedLayer(),animation);
     assert.equal(await hero.locator(".hdc-threshold__frame").evaluate(el => getComputedStyle(el).pointerEvents),"none");
     if (process.env.HDC_PREVIEW_SHOTS) await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}.png`});
     const paths = hero.locator("nav a");
@@ -37,13 +59,19 @@ try {
     assert.equal(await page.locator(".abp-feedback-float").evaluate(e => getComputedStyle(e).position),"static");
     await button.focus(); await page.keyboard.press("Space");
     assert.equal(await button.getAttribute("data-motion-state"),"playing");
-    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"hdc-threshold-drift");
-    assert.equal(await hero.locator(".hdc-threshold__light").evaluate(el => getComputedStyle(el).animationName),"hdc-lamplight");
+    assert.equal(await playedLayer(),animation);
+    assert.equal(await hero.locator(".hdc-threshold__light").evaluate(el => getComputedStyle(el).display === "none" || getComputedStyle(el).animationName === "hdc-lamplight"),true);
+    if (mobile) {
+      assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"none");
+      assert.equal(await hero.locator(".hdc-threshold__light").evaluate(el => getComputedStyle(el).display),"none");
+    }
     if (process.env.HDC_PREVIEW_SHOTS) {
       await page.waitForTimeout(1100);
       await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}-motion.png`});
     }
-    await hero.evaluate(el => el.querySelector("img").dispatchEvent(new AnimationEvent("animationend",{animationName:"hdc-threshold-drift",bubbles:true})));
+    await hero.evaluate((el, phone) => (phone ? el : el.querySelector(".udhc-hero-art img")).dispatchEvent(
+      new AnimationEvent("animationend",{animationName:phone ? "hdc-threshold-phone-light" : "hdc-threshold-drift",
+        pseudoElement:phone ? "::after" : "", bubbles:true})),mobile);
     assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
     assert.equal(await button.innerText(),"Replay scene");
     await page.reload();

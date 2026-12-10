@@ -1,10 +1,22 @@
 {# Explicit V2 release or isolated development preview, never both engines. #}
-<aside class="hdc-living" data-living-festival lang="en" aria-label="Festival appearance">
- <div class="hdc-season-strip" data-living-season hidden>
-  <div><span class="hdc-season-strip__kicker">Festival season</span><strong data-living-season-title></strong>
-  <p data-living-season-stage></p></div>
+<aside class="hdc-living" data-living-festival lang="en" aria-label="Festivals and appearance">
+ <section class="hdc-season-strip" data-living-season aria-labelledby="hdc-season-title" hidden>
+  <div><span class="hdc-season-strip__kicker" data-living-season-kicker>Festival season</span>
+   <h2 id="hdc-season-title" data-living-season-title></h2>
+   <p data-living-season-stage></p>
+  </div>
+  <div class="hdc-season-strip__links" data-living-season-links hidden>
+   <a data-living-season-read>Explore related devotional works</a>
+   <a data-living-season-panchang>Open local Panchang</a>
+  </div>
+  <details class="hdc-season-strip__evidence" data-living-season-evidence hidden>
+   <summary>Observance dates and sources</summary>
+   <p><span data-living-season-tradition></span><br><span data-living-season-dates></span></p>
+   <p>These are reference-calendar dates, not puja timings. Dates may differ by tradition or location.</p>
+   <ul data-living-season-source-list></ul>
+  </details>
   <button type="button" data-living-open-settings>Festival settings</button>
- </div>
+ </section>
  {% if page and page.is_homepage %}{% include "partials/festival-puja.html" %}{% endif %}
  <details data-living-settings>
   <summary>Festival appearance{% if not config.extra.hdc_living_festival_release %} — development preview{% endif %}</summary>

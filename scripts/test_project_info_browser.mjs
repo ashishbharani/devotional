@@ -108,7 +108,7 @@ try {
           assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0));
         }
         const footerLinks = page.locator('.abp-project-footer a');
-        assert.deepEqual((await footerLinks.allTextContents()).map(text => text.trim()), ['About Me', 'Foreword', 'Disclaimer & Terms', 'Legal & Compliance Centre', 'Privacy Policy']);
+        assert.deepEqual((await footerLinks.allTextContents()).map(text => text.trim()), ['About Me', 'Foreword', 'Catalogue updates', 'Disclaimer & Terms', 'Legal & Compliance Centre', 'Privacy Policy']);
         const footerCount = await footerLinks.count();
         // Seed the second link, then enter the first with a real keyboard action.
         // Programmatic focus after a pointer action need not match :focus-visible.

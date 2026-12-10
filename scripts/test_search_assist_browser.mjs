@@ -19,7 +19,8 @@ try {
     const page = await context.newPage();
     await page.route("https://fonts.googleapis.com/**", route => route.fulfill({ contentType: "text/css", body: "" }));
     await page.goto(base);
-    await page.getByRole("link", { name: "Help me find a work" }).click();
+    await page.getByRole("link", { name: "Ask the Library", exact:true }).first().click();
+    await page.getByRole("link", { name: "Guided search and optional on-device AI", exact:true }).click();
     const panel = page.locator("#catalogue-assist");
     await panel.locator("form").waitFor();
     assert.equal(await panel.getAttribute("open"), "");
