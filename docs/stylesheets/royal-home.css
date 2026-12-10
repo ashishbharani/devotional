@@ -234,7 +234,9 @@ html.abp-still .hdc-threshold.udhc-hero::after { animation:none!important; }
 .hdc-threshold :is(a,button,input):focus-visible { outline-color:#fbe8ac; }
 html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
 @media (max-width:650px) {
-  .hdc-threshold .udhc-hero-copy { padding:clamp(112px,28vw,152px) 17px 20px; }
+  .hdc-threshold .udhc-hero-copy { padding:clamp(68px,20vw,120px) 16px 16px; }
+  .hdc-threshold .udhc-plaque { margin-bottom:8px; padding:4px 12px; }
+  .hdc-threshold .udhc-actions .udhc-button { padding:9px 7px; }
   .hdc-threshold .udhc-hero-art { inset:0 0 auto; height:clamp(168px,47vw,235px); overflow:hidden; }
   .hdc-threshold .udhc-hero-art img { object-position:62% 49%; }
   .hdc-threshold.udhc-hero::before {
@@ -342,4 +344,12 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
 .md-typeset .abp-sacred-page:has(.abp-library-help) .hdc-library-read-here { order:-1; }
 .md-typeset .abp-sacred-page:has(.abp-library-help) .abp-book__cover {
   order:1; margin-block-start:.65rem; height:3.65rem; width:2.8rem; padding:.4rem 0 .6rem;
+}
+
+/* A saved passage is a shortcut, not a new navigation layer. */
+.hdc-threshold .hdc-home-resume { margin:.2rem 0 .65rem; }
+.hdc-home-resume a {
+  display:inline-flex; align-items:center; min-height:44px; padding:6px 12px;
+  color:#fff1bf!important; background:#3d1427; border:1px solid #e7bd74;
+  border-radius:5px; font:600 .76rem/1.4 var(--abp-sans); text-decoration:underline;
 }

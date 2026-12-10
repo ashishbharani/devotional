@@ -873,7 +873,7 @@ def page_home(d, contributions_enabled=False):
     total = sum(c["works_stated"] for c in d["categories"])
     groups = sum(len(c["merged"]) for c in d["categories"])
     return (
-        '<div class="udhc-home" markdown="0">' + hero()
+        '<div class="udhc-home" markdown="0">' + hero(PRACTICE_PREVIEW)
         + '<ul class="abp-stats" aria-label="The collection in numbers">'
         f'<li><b>{fmt(total)}</b> <span data-i18n="works">works</span></li>'
         f'<li><b>{len(d["categories"])}</b> <span data-i18n="categories">categories</span></li>'
