@@ -14,8 +14,8 @@ URL = "https://www.youtube.com/results?search_query=Test%2B+work&sp=X"
 
 def fixture():
     base = dict(title="Fixture work", url=URL, language="Hindi", form="Aarti",
-                singer="", purposes="Reflection", best_time="", jyotisha="",
-                affliction="", _catalogue_v15=True)
+                singer="-", purposes="Reflection", best_time="", jyotisha="—",
+                affliction="—", _catalogue_v15=True)
     cat = dict(num=1, title="Fixture category", dir="categories/fixture")
     works = [dict(base, cwid="fixture-1", source_v15={"page": 180}),
              dict(base, cwid="fixture-2", title="Second work")]
@@ -34,6 +34,10 @@ def main():
     assert "data-work-correction" in markup
     assert [unescape(url) for _, url in PAGE_ROW.findall(markup)] == [URL, URL]
     assert "singer is-empty" in markup and "Reflection" in markup
+    assert "jyo is-empty" in markup and "aff is-empty" in markup
+    assert ">-</td>" in markup, "preserve the original display string in research tables"
+    assert "is-empty" not in generate.cell("Mourning – dawn", "time", "Best Time")
+    assert "is-empty" not in generate.cell("—", "lang", "Language")
     assert "data-source-page" not in generate.work_evidence({"source_v15": {"page": True}, "_catalogue_v15": True})
     assert "not a verified recording" not in generate.work_evidence({"url": "https://example.org/results?test"})
     data = generate.load()
