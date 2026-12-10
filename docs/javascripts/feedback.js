@@ -12,6 +12,7 @@
   const reporters = new WeakMap();
   const sources = new WeakMap();
   let modal, form, trigger, context = {}, sending = false, sent = false, lastSuccess = 0;
+  let correctionTemplate = "";
   let observer, observed, queued = false, epoch = 0;
   const clean = (value, limit = 300) => String(value || "").replace(/\s+/g, " ").trim().slice(0, limit);
   const text = (node) => clean(node?.textContent);
@@ -46,7 +47,7 @@
     }
     return "";
   }
-  function collect(anchor) {
+  function collect(anchor, correction = false) {
     // Do not automatically transmit query strings (which may contain account tokens
     // or precise Panchang coordinates). The explicitly reported URL stays exact.
     const page = new URL(location.href);
@@ -57,11 +58,19 @@
     const book = anchor?.closest(".abp-book, .book-card, [data-book-title]");
     const table = anchor?.closest("[data-category], table");
     const workTitle = value(["data-title", "data-work-title"]) || text(row?.querySelector(".abp-work-title, th[scope='row'] a"));
+    const cwid = value(["data-cwid", "data-work-id"]);
+    const sourcePage = correction ? attribute(anchor, ["data-source-page"]) : "";
+    if (correction) {
+      const section = row?.querySelector(".abp-favourite[data-location]")?.getAttribute("data-location");
+      const hash = section?.split("#")[1];
+      page.hash = row?.id === `work-${cwid}` ? row.id : (hash || "");
+    }
     return {
       page_url: page.href, page_title: clean(document.title),
-      reported_url: anchor ? httpURL(anchor.href) : "", anchor_text: text(anchor),
+      reported_url: anchor && !correction ? httpURL(anchor.href) : "", anchor_text: correction ? "" : text(anchor),
       heading: anchor ? headingBefore(anchor) : text(document.querySelector(".md-content h1")),
-      work_title: workTitle, cwid: value(["data-cwid", "data-work-id"]),
+      work_title: workTitle, cwid,
+      source_v15_page: /^[1-9]\d*$/.test(sourcePage) ? sourcePage : "",
       category: value(["data-category"]) || text(document.querySelector(".abp-breadcrumb")),
       section: value(["data-section", "data-group"]) || (anchor ? headingBefore(anchor, "h2") : ""),
       form: clean(table?.getAttribute("data-form")),
@@ -89,8 +98,8 @@
       <form novalidate>
         <label for="abp-feedback-type">Report Type</label><select id="abp-feedback-type" name="report_type"></select>
         <div data-feedback-link hidden><label for="abp-feedback-url">Reported Link</label>
-          <input id="abp-feedback-url" name="reported_url" type="url" maxlength="8192" placeholder="https://…">
-          <p class="abp-feedback-context" data-feedback-context></p></div>
+          <input id="abp-feedback-url" name="reported_url" type="url" maxlength="8192" placeholder="https://…"></div>
+        <p class="abp-feedback-context" data-feedback-context hidden></p>
         <label for="abp-feedback-message">Message / Description (required)</label>
         <textarea id="abp-feedback-message" name="message" required maxlength="3000" rows="5" aria-describedby="abp-feedback-count"></textarea>
         <small id="abp-feedback-count">0 / 3,000 characters</small>
@@ -133,7 +142,7 @@
     form.addEventListener("submit", submit);
     document.body.appendChild(modal);
   }
-  function open(opener, anchor) {
+  function open(opener, anchor, correction = false) {
     if (!modal) createModal();
     if (typeof modal.showModal !== "function") {
       // Unsupported old browsers retain the small Tools page rather than an
@@ -143,27 +152,33 @@
     }
     if (sending) { if (!modal.open) modal.showModal(); document.documentElement.classList.add("abp-feedback-open"); return; }
     trigger = opener;
-    context = collect(anchor);
+    context = collect(correction ? opener : anchor, correction);
     form.reset();
     sent = false;
     field("message").setCustomValidity("");
-    field("report_type").value = anchor ? TYPES[1] : TYPES[0];
+    field("report_type").value = correction ? TYPES[2] : anchor ? TYPES[1] : TYPES[0];
+    correctionTemplate = correction ? "What should change?\n\nSource or evidence (if available):\n" : "";
+    field("message").value = correctionTemplate;
     field("reported_url").value = context.reported_url;
-    modal.querySelector("[data-feedback-context]").textContent = [context.work_title || context.book_title, context.cwid, context.anchor_text].filter(Boolean).join(" · ");
-    modal.querySelector("#abp-feedback-count").textContent = "0 / 3,000 characters";
+    const details = modal.querySelector("[data-feedback-context]");
+    details.textContent = [context.work_title || context.book_title, context.cwid, context.anchor_text,
+      context.source_v15_page && `v15 page ${context.source_v15_page}`].filter(Boolean).join(" · ");
+    details.hidden = !details.textContent;
+    modal.querySelector("#abp-feedback-count").textContent = `${correctionTemplate.length} / 3,000 characters`;
     linkField();
     form.querySelector('[type="submit"]').disabled = !endpoint();
-    status(endpoint() ? "" : "Feedback sending is not yet enabled. The site owner needs to connect the receiving form. Your message has not been sent.");
+    status(endpoint() ? (correction ? "Review this draft and describe the correction. Nothing has been sent." : "") : "Feedback sending is not yet enabled. The site owner needs to connect the receiving form. Your message has not been sent.");
     if (!modal.open) modal.showModal();
     document.documentElement.classList.add("abp-feedback-open");
-    field("report_type").focus();
+    if (correction) { field("message").focus(); field("message").setSelectionRange(20, 20); }
+    else field("report_type").focus();
   }
   async function submit(event) {
     event.preventDefault();
     if (sending || sent) return;
     if (field("_gotcha").value) { status("Unable to send this submission. Please reopen the form and try again.", true); return; }
     const message = field("message").value.trim();
-    field("message").setCustomValidity(!message ? "Please describe your suggestion or issue." : message.length > 3000 ? "Please use no more than 3,000 characters." : "");
+    field("message").setCustomValidity((!message || message === correctionTemplate.trim()) ? "Please describe your suggestion or issue." : message.length > 3000 ? "Please use no more than 3,000 characters." : "");
     if (!TYPES.includes(field("report_type").value)) { status("Please select a valid report type.", true); return; }
     if (!form.reportValidity()) return;
     const url = field("reported_url").disabled ? "" : httpURL(field("reported_url").value);
@@ -278,11 +293,11 @@
     if (action && !action.dataset.feedbackInvoked) { action.dataset.feedbackInvoked = "true"; open(action); }
   }
   document.addEventListener("click", (event) => {
-    const button = event.target.closest?.(".abp-feedback-float, .abp-feedback-report, [data-feedback-open]");
+    const button = event.target.closest?.(".abp-feedback-float, .abp-feedback-report, [data-feedback-open], [data-work-correction]");
     if (!button) return;
     const anchor = sources.get(button);
     if (anchor && !qualifies(anchor)) return;
-    event.preventDefault(); open(button, anchor);
+    event.preventDefault(); open(button, anchor, button.hasAttribute("data-work-correction"));
   });
   // The install-help banner can appear independently of page navigation.
   const bodyObserver = new MutationObserver(floatingPosition);
