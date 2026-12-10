@@ -11,6 +11,9 @@
  const node=(tag,content)=>{
   const element=document.createElement(tag);if(content)element.textContent=content;return element;
  };
+ const dateLabel=new Intl.DateTimeFormat('en-IN',{timeZone:'UTC',dateStyle:'long'});
+ const civilDate=date=>dateLabel.format(new Date(date+'T00:00:00Z'));
+ function timeNode(date){const el=node('time',civilDate(date));el.dateTime=date;return el;}
  const formatMoment=(instant,zone)=>new Intl.DateTimeFormat('en-IN',{
   timeZone:zone,day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'
  }).format(new Date(instant));
@@ -38,7 +41,7 @@
      const article=node('article');
      article.append(node('h3',record.festivalName+' · '+record.pujaName),
       node('p',record.cityLabel+' · '+record.tradition),
-      node('p','Observance date: '+new Intl.DateTimeFormat('en-IN',{timeZone:'UTC',dateStyle:'long'}).format(new Date(record.observanceDate+'T00:00:00Z'))),
+      node('p','Observance date: '+civilDate(record.observanceDate)),
       node('p','Published window: '+formatMoment(record.startAt,record.timeZone)+' to '+formatMoment(record.endAt,record.timeZone)),
       node('p',record.recommendedStart?'Recommended start: '+formatMoment(record.recommendedStart.at,record.timeZone)+' · '+record.recommendedStart.rule:'Earliest published start: '+formatMoment(record.startAt,record.timeZone)+'. This source does not specify a single best minute.'));
      const sources=node('ul');
@@ -141,11 +144,30 @@
    const manual=policy.previewEnabled===true?(preview||(mode==='preview'?savedPreviewTheme:null)):null,themeId=manual||result.theme,theme=Object.hasOwn(THEMES,themeId)?THEMES[themeId]:null;
    const event=result.kind==='festival'?registry.windows.find(w=>w.id===result.id):null;
    const info=q('[data-living-info]'),sources=q('[data-living-sources]');sources.replaceChildren();
-   const strip=q('[data-living-season]');strip.hidden=!theme;
+   const strip=q('[data-living-season]'),seasonEvidence=q('[data-living-season-evidence]');
+   const seasonSources=q('[data-living-season-source-list]'),seasonLinks=q('[data-living-season-links]');
+   const activeEvent=Boolean(theme&&event&&!manual);
+   strip.hidden=!theme;
+   seasonLinks.hidden=seasonEvidence.hidden=!activeEvent;
+   if(!activeEvent){seasonEvidence.open=false;seasonEvidence.removeAttribute('data-event');}
    if(theme){
     const stage=manual?q('[data-living-stage]').value:result.stage;
-    q('[data-living-season-title]').textContent=manual?`${theme.name} · design preview`:event.name;
-    q('[data-living-season-stage]').textContent=manual?'Visual preview · no festival date implied':stage==='celebration'?'Celebration is underway':`${result.daysUntil} ${result.daysUntil===1?'day':'days'} to the festival · ${stage==='approach'?'Almost here':'Festival season has begun'}`;
+    q('[data-living-season-kicker]').textContent=manual?'Design preview':'Festival season';
+    q('[data-living-season-title]').textContent=manual?theme.name:event.name;
+    q('[data-living-season-stage]').textContent=manual?'Visual preview · no festival date implied':stage==='celebration'?'Celebration under the reference calendar':`${result.daysUntil} ${result.daysUntil===1?'day':'days'} until the reference observance begins`;
+   }
+   if(activeEvent&&seasonEvidence.dataset.event!==event.id){
+    seasonEvidence.open=false;
+    seasonEvidence.dataset.event=event.id;
+    q('[data-living-season-read]').href=new URL(theme.path,base).href;
+    q('[data-living-season-panchang]').href=new URL('panchang/',base).href;
+    q('[data-living-season-tradition]').textContent=event.tradition;
+    const dates=q('[data-living-season-dates]');
+    dates.replaceChildren('Published dates: ',timeNode(event.start));
+    if(event.start!==event.end)dates.append(' to ',timeNode(event.end));
+    seasonSources.replaceChildren(...event.sources.map(source=>{
+     const a=node('a',source.label),li=node('li');a.href=source.url;li.append(a);return li;
+    }));
    }
    if(!theme){
     restore();info.hidden=true;

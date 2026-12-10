@@ -57,6 +57,21 @@ try {
   assert.equal(await season.isVisible(),visible);
   if(visible){
    assert.match(await season.innerText(),/14 days/);
+   assert.ok(await season.getByRole('link',{name:'Explore related devotional works'}).isVisible());
+   assert.equal(await season.getByRole('link',{name:'Open local Panchang'}).getAttribute('href'),base+'panchang/');
+   const evidence=season.locator('[data-living-season-evidence]');
+   await evidence.getByText('Observance dates and sources').click();
+   assert.match(await evidence.innerText(),/not puja timings/);
+   assert.ok(await evidence.locator('time[datetime]').count());
+   assert.ok(await evidence.getByRole('link').count());
+   if (!release) {
+    await season.getByRole('button',{name:'Festival settings'}).click();
+    await page.getByText('Preview festival designs').click();
+    await page.getByRole('button',{name:'Pongal',exact:true}).click();
+    assert.match(await season.innerText(),/no festival date implied/);
+    assert.equal(await season.locator('[data-living-season-links]').isVisible(),false);
+    assert.equal(await evidence.isVisible(),false);
+   }
    await season.getByRole('button',{name:'Festival settings'}).click();
    await page.getByRole('button',{name:'Restore original appearance now'}).click();
    assert.equal(await season.isVisible(),false);

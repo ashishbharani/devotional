@@ -243,6 +243,10 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
     background:linear-gradient(180deg,#24111900 12px,#25111a22 64px,#241019dc 130px,#210f19 192px);
   }
   .hdc-threshold.udhc-hero::after { background:radial-gradient(ellipse 62% 26% at 91% 20%,#fbb85127,transparent 73%); }
+  /* One composited glow; avoid simultaneous image zoom, gradients and light layers. */
+  .hdc-threshold .hdc-threshold__light { display:none; }
+  .hdc-threshold[data-hdc-cinematic] .udhc-hero-art img { animation:none; }
+  .hdc-threshold[data-hdc-cinematic].udhc-hero::after { animation:hdc-threshold-phone-light 8s ease-in-out 1 both; }
   .hdc-threshold__utility { justify-content:center; }
   .hdc-threshold__frame { inset:6px; }
 }
@@ -253,9 +257,18 @@ html.abp-hc .hdc-threshold.udhc-hero::before { background:#211018ef; }
   }
   body:has(.hdc-threshold):has(.abp-feedback-float) { padding-bottom:var(--hdc-bottom-space, 0px); }
 }
+@keyframes hdc-threshold-phone-light {
+  0%,100% { opacity:.72; }
+  49% { opacity:1; }
+}
 /* The visibility pause wins over each animation shorthand. */
 .hdc-threshold[data-hdc-cinematic][data-hdc-paused] :is(.udhc-hero-art img,.hdc-threshold__light),
-.hdc-threshold[data-hdc-cinematic][data-hdc-paused]::after { animation-play-state:paused; }
+.hdc-threshold[data-hdc-cinematic][data-hdc-paused].udhc-hero::after { animation-play-state:paused; }
+
+@media (prefers-reduced-motion:reduce) {
+  .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-threshold__light) { animation:none!important; }
+}
+html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-threshold__light) { animation:none!important; }
 
 /* Library: quieter reading surfaces, with visible provenance on every action. */
 .abp-books .abp-book {

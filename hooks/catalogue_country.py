@@ -14,7 +14,8 @@ BASELINE_CODE = "IN"
 COUNTRY_NAMES = json.loads((DATA / "catalogue-country-names.json").read_text(encoding="utf-8"))
 RELATIONSHIPS = {"tradition", "edition", "composition", "documented-practice"}
 FIELDS = {"id", "category", "group", "form", "title", "language", "source", "source_title",
-          "source_date", "evidence", "countries", "aliases", "url"}
+          "source_date", "evidence", "countries", "aliases", "url", "verified_on", "published_on"}
+OPTIONAL_FIELDS = {"aliases", "url", "verified_on", "published_on"}
 
 
 def source_edition(path):
@@ -48,7 +49,7 @@ def validate_worldwide(doc):
         raise ValueError("Invalid worldwide catalogue schema")
     by_category, identities, sources = {}, set(), set()
     for row in doc["records"]:
-        if not isinstance(row, dict) or not (FIELDS - {"aliases", "url"}) <= set(row) <= FIELDS:
+        if not isinstance(row, dict) or not (FIELDS - OPTIONAL_FIELDS) <= set(row) <= FIELDS:
             raise ValueError("Worldwide work has missing or unexpected fields")
         for field in ("id", "group", "form", "title", "language", "source", "source_title", "source_date", "evidence"):
             if not isinstance(row[field], str) or row[field] != row[field].strip() or not 1 <= len(row[field]) <= 1000:
@@ -68,6 +69,15 @@ def validate_worldwide(doc):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["source_date"]):
             raise ValueError(f"{key}: source date must be YYYY-MM-DD")
         date.fromisoformat(row["source_date"])
+        publication_dates = {"verified_on", "published_on"} & row.keys()
+        if publication_dates and len(publication_dates) != 2:
+            raise ValueError(f"{key}: verification and batch dates must be supplied together")
+        for field in publication_dates:
+            if not isinstance(row[field], str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row[field]):
+                raise ValueError(f"{key}: {field} must be YYYY-MM-DD")
+            date.fromisoformat(row[field])
+        if publication_dates and row["verified_on"] > row["published_on"]:
+            raise ValueError(f"{key}: batch date cannot precede verification")
         evidence_identity = (row["source"], norm(row["title"]))
         if evidence_identity in sources:
             raise ValueError(f"Duplicate worldwide source/title: {key}")

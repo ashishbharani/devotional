@@ -46,6 +46,8 @@ jobs:
           uv run python scripts/test_seo_structure.py enabled
           uv run python scripts/test_section_pager.py
           uv run python scripts/test_legacy_catalogue.py
+          uv run python scripts/test_catalogue_country.py
+          uv run python scripts/test_catalogue_updates.py
           uv run python scripts/check_i18n.py
           uv run python scripts/test_local_translation_catalogue.py
           uv run python scripts/test_translation_review_export.py
@@ -84,6 +86,7 @@ jobs:
           node scripts/test_dock_focus_browser.mjs
           node scripts/test_threshold_preview.mjs
           node scripts/test_explore_light_browser.mjs
+          node scripts/test_ask_library_browser.mjs
       - name: Test guided catalogue search and recovery
         run: node scripts/test_search_assist_browser.mjs
       - name: Test official pages, PDFs and responsive footer

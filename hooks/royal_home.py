@@ -76,7 +76,7 @@ def hero(practice_preview=False):
         '<a class="udhc-button udhc-button--outline" href="panchang/">Today’s Panchang</a>'
         '<a class="udhc-button udhc-button--outline" href="master-index/">Browse by category</a>'
         '</nav>'
-        '<div class="hdc-threshold__utility"><a class="udhc-about-link hdc-home-assist" href="find/#catalogue-assist">Help me find a work</a>'
+        '<div class="hdc-threshold__utility"><a class="udhc-about-link hdc-home-assist" href="ask-library/">Ask the Library</a>'
         '<button hidden type="button" class="hdc-threshold__motion" data-hdc-motion data-motion-state="idle">'
         '<span aria-hidden="true" class="hdc-threshold__play"></span><span data-hdc-motion-label>Replay scene</span></button></div>'
         '</div><div class="udhc-guardians" aria-label="Devotional illustrations">'

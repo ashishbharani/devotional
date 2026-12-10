@@ -19,7 +19,17 @@
     if (!label) return;
     const controller = new AbortController();
     const opts = {signal: controller.signal};
-    let inView = false, state = "idle", openingPending = !seen;
+    const art = root.querySelector(".udhc-hero-art img");
+    const paths = root.querySelector(".hdc-threshold__paths a[href]");
+    let inView = false, painted = false, state = "idle", openingPending = !seen;
+    let firstFrame, secondFrame;
+    // Give the browser an initial paint with usable native links before spending
+    // any of the frame budget on scenery. Failed artwork leaves a usable scene.
+    const afterPaint = () => {
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => { painted = true; sync(); });
+      });
+    };
     const allowed = () => !media.matches && !navigator.connection?.saveData &&
       !document.documentElement.classList.contains("abp-still");
     const setState = (next) => {
@@ -36,7 +46,7 @@
       if (!eligible) {
         openingPending = false;
         setState("idle");
-      } else if (openingPending && visible) {
+      } else if (openingPending && visible && painted && paths?.getClientRects().length && art?.naturalWidth) {
         openingPending = false;
         rememberOpening();
         setState("playing");
@@ -58,9 +68,20 @@
     navigator.connection?.addEventListener("change", sync, opts);
     button.addEventListener("click", startOrStop, opts);
     root.addEventListener("animationend", (event) => {
-      if (event.animationName === "hdc-threshold-drift") setState("idle");
+      if (state !== "idle" && (
+        (event.target === art && event.animationName === "hdc-threshold-drift") ||
+        (event.target === root && event.pseudoElement === "::after" && event.animationName === "hdc-threshold-phone-light")
+      )) setState("idle");
     }, opts);
-    dispose = () => { controller.abort(); view.disconnect(); preferences.disconnect(); };
+    if (!art?.complete) art?.addEventListener("load", sync, {...opts, once:true});
+    dispose = () => {
+      controller.abort();
+      view.disconnect();
+      preferences.disconnect();
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+    afterPaint();
     sync();
   };
   if (typeof document$ !== "undefined") document$.subscribe(mount);
