@@ -10,7 +10,8 @@ permissions:
 jobs:
   build:
     name: Build the site (strict)
-    runs-on: ubuntu-latest
+    # Browser dependencies are tested on this Playwright-supported image.
+    runs-on: ubuntu-24.04
     env:
       HDC_PRACTICE_PREVIEW: '1'
     steps:
