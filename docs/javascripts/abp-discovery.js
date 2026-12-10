@@ -1,13 +1,15 @@
 /* Forms are ready at render time, even when the full search indexes are unavailable. */
 (() => {
  'use strict';
- let cleanup = () => {};
+ let cleanup = () => {}, activeRoot;
  function init() {
-  cleanup();
   const root = document.querySelector('[data-discovery]');
+  if (root && root === activeRoot) return;
+  cleanup();
   if (!root) return;
   const controller = new AbortController(), {signal} = controller;
-  cleanup = () => controller.abort();
+  activeRoot = root;
+  cleanup = () => { controller.abort(); activeRoot = null; };
   const form = root.querySelector('form'), status = root.querySelector('[data-discovery-status]');
   const names = ['w', 'category', 'language', 'form'];
   const field = name => form.elements.namedItem(name);

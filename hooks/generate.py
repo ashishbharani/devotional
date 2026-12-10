@@ -1388,7 +1388,7 @@ def discovery_paths(d):
         '<nav aria-label="Choose how to explore" class="hdc-core-journey">'
         '<a href="#featured-devotion">Browse by deity</a>'
         '<a href="#documented-pathways">Browse by tradition</a>'
-        '<a href="../library/">Open the book library</a></nav>',
+        '<a href="../library/">Scriptures and Books Library</a></nav>',
         '<h2 id="featured-devotion">Browse by deity</h2><div class="abp-cards" data-discovery-cards>',
     ]
     groups = {g["name"]: g for g in categories[1]["merged"]}
