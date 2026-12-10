@@ -3,7 +3,15 @@
   {% set m = {} %}{% set sacred_kind = 'editorial' %}
   <div class="abp-page abp-sacred-page" data-sacred-kind="editorial">
     {% include "partials/sacred-intro.html" %}
-    <h1>404 - Not found</h1>
-    <p>This page could not be found. <a href="{{ config.extra.navigation_base }}">Return to the homepage</a> or <a href="{{ config.extra.navigation_base }}find/">search the collection</a>.</p>
+    <h1>Page not found</h1>
+    <p>This address may be outdated or mistyped. Search for the work or section by name, or start again from a main destination.</p>
+    <ul aria-label="Ways to continue">
+      <li><a href="{{ config.extra.navigation_base }}find/">Find a work or title</a></li>
+      <li><a href="{{ config.extra.navigation_base }}master-index/">Browse devotional categories</a></li>
+      <li><a href="{{ config.extra.navigation_base }}library/">Open the Scriptures and Books Library</a></li>
+      {% if config.extra.hdc_practice_preview %}<li><a href="{{ config.extra.navigation_base }}reader/">Open Sacred Reader</a></li>{% endif %}
+      <li><a href="{{ config.extra.navigation_base }}">Return to the homepage</a></li>
+    </ul>
+    <p>If an existing site page sent you here, <a href="{{ config.extra.navigation_base }}tools/feedback/">report a broken link</a>.</p>
   </div>
 {% endblock %}

@@ -40,16 +40,34 @@ def pages(book):
 
 
 def hub():
+    from hooks.reader_translations import review_inventory
+    books = load_books()
+    inventory = review_inventory(books)["books"]
+    labels = {"en": "English", "hi": "Hindi", "mr": "Marathi", "gu": "Gujarati",
+              "bn": "Bengali", "pa": "Punjabi", "te": "Telugu", "kn": "Kannada",
+              "ml": "Malayalam", "ta": "Tamil"}
     out = [
            '<section aria-label="Complete original-language books" markdown="0">',
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
            '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
-    for book in load_books():
+    for book in books:
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
         out.append(f'<article><h3><a href="{book["id"]}/">{html.escape(book["title"])}</a></h3><p>{len(book["chapters"])} reading chapters · Original {"Awadhi and Sanskrit" if book["language"]=="awa" else "Sanskrit"}</p><a href="{book["id"]}/">Choose a chapter →</a>{legacy}</article>')
-    out.append('</div><p>Original-language texts; Hindi translations are not included. Open chapters online before reading them offline.</p></section>')
+    out.append(
+        '</div><details id="translation-coverage" class="hdc-practice-details">'
+        '<summary>What can I read in another language?</summary>'
+        '<p>Changing the site language changes the interface where translations are available. '
+        'It does not translate the scripture. Only separately reviewed, source-linked Reader passages count below. '
+        'The Library also lists external editions whose coverage can differ.</p><ul>')
+    for book in books:
+        row = inventory[book["id"]]
+        coverage = [f'{labels[code]}: {value["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages'
+                    for code, value in row["languages"].items() if value["reviewedPassages"]]
+        status = "; ".join(coverage) or "No reviewed on-site passage translations yet"
+        out.append(f'<li><strong>{html.escape(book["title"])}</strong> · {html.escape(status)}</li>')
+    out.append('</ul></details><p>Open chapters online before reading them offline.</p></section>')
     return "\n".join(out)
 
 
@@ -79,6 +97,7 @@ def controls():
 <label>Text size <select data-reader-size><option value="1">Comfortable</option><option value="1.25">Large</option><option value="1.5">Extra large</option></select></label>
 <label>Line spacing <select data-reader-spacing><option value="1.8">Comfortable</option><option value="2.2">Spacious</option></select></label>
 <button type="button" data-reader-share>Share passage link</button>
+<button type="button" data-reader-cite>Copy passage citation</button>
 <button type="button" data-reader-print>Print passage</button>
 <button type="button" data-reader-clear>Clear this page's progress and reader history</button>
 </div></details>
@@ -95,13 +114,13 @@ def render(book, page, all_pages):
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">Choose another chapter</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
            f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}" aria-label="Original-language book reader">', controls(),
-           '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. Select a language to see reviewed passage translations.</p>']
+           '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     for passage in page["passages"]:
         lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
         out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p></details><p><a href="#{passage["id"]}">Permanent passage link</a></p></article>')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
-                '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label></section>'])
+                '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
     index = all_pages.index(page)
     out.append('<nav aria-label="Book reading order"><ul>')
     for label, neighbour in [('Previous reading page', index - 1), ('Next reading page', index + 1)]:

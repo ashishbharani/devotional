@@ -130,6 +130,13 @@ export function listPujaCities(registry, { now = new Date(), openOnly = false, f
   return [...cities.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+// Coverage lists only validated city names and a count. It never exposes a
+// date or ritual time outside the independent seven-day publication gate.
+export function describePujaCoverage(registry) {
+  const records = validated(registry);
+  return { recordCount: records.length, cities: listPujaCities(registry) };
+}
+
 // Delay to the next local date, not 24 hours or browser midnight. Binary-search
 // the transition rather than assuming an IANA zone has a constant offset.
 export function nextPujaMidnightDelay(now = new Date(), timeZone = 'Asia/Kolkata') {

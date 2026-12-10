@@ -23,13 +23,13 @@ try {
   };
  });
  const p=await context.newPage();
- await p.goto(base+'find/?w=Hanuman+Chalisa');
+ await p.goto(base+'find/?w=Hanuman+Chalisa&full=1');
  const row=p.locator('#abp-results tr').first();
  await row.waitFor({timeout:55000});
  assert.match(await row.innerText(),/Hanuman Chalisa/i);
  assert.equal(indexRequests,2,'both generated constituents should be refetched once on a mismatch');
  assert.equal(await p.locator('#abp-q').inputValue(),'Hanuman Chalisa');
- await p.goto(base+'find/?w=show+me+Hanuman+Chalisa+in+Hindi');
+ await p.goto(base+'find/?w=show+me+Hanuman+Chalisa+in+Hindi&full=1');
  await row.waitFor({timeout:55000});
  assert.match(await row.locator('.abp-work-title').innerText(),/^(?:Sri |Shri |Shree )?Hanuman Chalisa$/i);
  await context.close();

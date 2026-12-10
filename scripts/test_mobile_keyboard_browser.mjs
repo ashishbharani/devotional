@@ -35,7 +35,10 @@ try{
   // Match the full path segment; Ask the Library is a separate route.
   if(await page.locator('.hdc-bottom-navigation').isVisible())await page.locator('.hdc-bottom-navigation a[href$="/library/"]').click();
   else{await page.locator('#abp-navigation .abp-navigation__section').nth(2).click();await page.locator('#abp-navigation a[href$="/library/"]').first().click();}
-  await page.waitForURL(/\/library\/$/);assert.equal(await page.locator('#__search').count(),1);
+  await page.waitForURL(/\/library\/$/);
+  // Instant navigation can update the URL before attaching the new header.
+  await page.locator('#__search').first().waitFor({state:'attached'});
+  assert.equal(await page.locator('#__search').count(),1);
   assert.deepEqual(errors,[]);await context.close();console.log(`PASS native header search/results, reduced viewport, focus, recovery and library navigation ${width} ${theme}`);
  }
 }finally{await browser.close();server.kill();}

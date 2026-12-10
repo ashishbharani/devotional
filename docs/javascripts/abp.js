@@ -1,6 +1,6 @@
 /* ABP Devotional theme — client helpers.
- * The "Find a Work" page loads assets/works-index.json (built by hooks/generate.py)
- * and filters all works in the browser. Works with Material's instant navigation.
+ * Exact titles use bounded shards. Broad, filtered and literal searches retain
+ * the existing full search service. Both support Material instant navigation.
  */
 (function () {
   "use strict";
@@ -33,23 +33,80 @@
     selectValue(cat, initialParams.get('category') || '');
     let legacyTier = initialParams.get('tier') || '';
 
-    let data, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
-    try {
-      service = await window.abpSearch.load();
-      data = service.compact;
-      if (window.abpI18n?.ready) await window.abpI18n.ready;
-    } catch (e) {
-      status.textContent = t("errorIndex");
-      const retry = document.createElement('button');
-      retry.type = 'button'; retry.className = 'abp-btn'; retry.textContent = 'Retry search';
-      retry.addEventListener('click', () => { delete root.dataset.ready; retry.remove(); initFinder(); });
-      status.after(retry);
-      return;
-    }
+    const quick = JSON.parse(root.dataset.quickSearch);
+    let data = quick, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
+    let forceFull = initialParams.get('full') === '1';
     const langOrder = data.langs.map((l, i) => [l, i]).sort((a, b) => a[0].localeCompare(b[0]));
     lang.insertAdjacentHTML("beforeend", langOrder.map(([l, i]) => `<option value="${i}">${esc(l || "—")}</option>`).join(""));
-    const formOrder = [...new Set([...data.forms, ...service.index.forms.map(f => f.name)])].filter(Boolean).sort();
-    form.insertAdjacentHTML('beforeend', formOrder.map(f => `<option>${esc(f)}</option>`).join(''));
+    const offeredForms = new Set();
+    function addForms(forms) {
+      for (const name of [...new Set(forms)].filter(Boolean).sort()) {
+        if (offeredForms.has(name)) continue;
+        offeredForms.add(name);
+        const old = [...form.options].find(option => option.value === name && option.dataset.unavailable);
+        if (old) { delete old.dataset.unavailable; delete old.dataset.requested; old.textContent = name; }
+        else form.add(new Option(name, name));
+      }
+    }
+    addForms(data.forms);
+    const exactSource = $("abp-exact-source"), fullButton = $("abp-full-search"), retry = $("abp-retry-full");
+    const normalized = phrase => phrase.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ');
+    const shards = new Map();
+    let quickRows = null, quickMode = false;
+    async function lookup(key) {
+      let hash = 2166136261;
+      for (const char of key) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
+      const name = (hash & 255).toString(16).padStart(2, '0');
+      if (!shards.has(name)) {
+        // Bound stored shards to twelve; browsing many exact titles stays small.
+        if (shards.size >= 12) shards.delete(shards.keys().next().value);
+        shards.set(name, fetch(new URL('assets/exact-find/' + quick.revision + '/' + name + '.json', siteRoot),
+          { signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined }).then(response => {
+          if (!response.ok) throw Error('Exact title index unavailable');
+          return response.json();
+        }).catch(error => { shards.delete(name); throw error; }));
+      }
+      const entries = await shards.get(name);
+      return Object.hasOwn(entries, key) ? entries[key] : [];
+    }
+    function identify(phrase) {
+      const cleaned = phrase.replace(/[?!]+$/, '').trim()
+        .replace(/^(?:please\s+)?(?:(?:take|bring)\s+me\s+to|(?:show|find|give)(?:\s+me)?|open|read|(?:listen|hear)(?:\s+to)?)\s+/i, '');
+      const match = cleaned.match(/\s+in\s+([a-z]+)$/i);
+      const requested = match?.[1].toLowerCase() || '';
+      const key = normalized(match ? cleaned.slice(0, -match[0].length) : cleaned);
+      const hanuman = /^(?:(?:shri|sri|shree) )?hanum[aā]n ch[aā]l[iī]s[aā]$|^(?:श्री )?हनुमान चालीसा$/u.test(key);
+      const gita = /^(?:bhagavad[ -]+)?g[iī]t[aā]$|^(?:भगवद्?\s*)?गीता$/u.test(key) && readerRoutes.has('bhagavad gita');
+      if (hanuman && quick.works.length) return { kind: 'hanuman', key: 'hanuman chalisa', requested };
+      if (gita) return { kind: 'gita', key: 'bhagavad gita', requested };
+      return null;
+    }
+    function sourceCard(known, filtered = false) {
+      if (!known) { exactSource.replaceChildren(); exactSource.hidden = true; return; }
+      const isHanuman = known.kind === 'hanuman';
+      const ref = isHanuman ? quick.works[0] : ['Bhagavad Gita', 'Sanskrit', readerRoutes.get('bhagavad gita')];
+      const isRequestedOriginal = !known.requested || known.requested === ref[1].toLowerCase();
+      const heading = document.createElement('h2');
+      heading.textContent = filtered ? 'Original-language reference (separate from filters)' : 'Original-language reference';
+      const text = document.createElement('p');
+      text.textContent = ref[0] + ' · Original ' + ref[1] + '. ' +
+        (isRequestedOriginal ? '' : 'No verified on-site ' + known.requested[0].toUpperCase() + known.requested.slice(1) +
+          ' translation is offered by this shortcut. ') +
+        (isHanuman ? 'Search recordings opens YouTube results, not a specific recording.' : 'The hosted Reader opens the original text.');
+      const actions = document.createElement('p');
+      const add = (label, path) => {
+        const link = document.createElement('a');
+        link.className = 'abp-reading-link';
+        link.textContent = label;
+        link.href = path;
+        if (actions.childNodes.length) actions.append(' · ');
+        actions.append(link);
+      };
+      add(isHanuman ? 'View exact catalogue reference' : 'Read original here', ref[2]);
+      if (isHanuman) add('Search recordings on YouTube', ref[3]);
+      exactSource.replaceChildren(heading, text, actions);
+      exactSource.hidden = false;
+    }
 
     const countryLabels = data.countries?.labels || {};
     const countryLabel = code => code === 'IN' ? t('countryIndia') : code === 'unverified' ? t('countryUnverified') : countryLabels[code] || code;
@@ -65,7 +122,7 @@
     const readerRoutes = new Map(JSON.parse(root.dataset.readerRoutes || "[]").map(([title, path]) => [title.toLowerCase(), path]));
 
     function row(w, i, reason) {
-      const place = data.places[w[5]];
+      const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
       const workCountries = Array.isArray(w[7]) ? w[7] : data.countries?.baseline ? [data.countries.baseline] : [];
@@ -90,7 +147,7 @@
 
     function renderMore() {
       const next = hits.slice(shown, shown + BATCH());
-      out.insertAdjacentHTML("beforeend", next.map((hit, i) => row(data.works[hit.index], shown + i, hit.reason)).join(""));
+      out.insertAdjacentHTML("beforeend", next.map((hit, i) => row(quickRows ? quickRows[hit.index] : data.works[hit.index], shown + i, hit.reason)).join(""));
       window.abpFavourites?.paintButtons(out);
       if (window.abpI18n) window.abpI18n.translate(out);
       // The existing transliterator intentionally replaces title text. Apply
@@ -98,7 +155,9 @@
       out.querySelectorAll('.abp-work-title').forEach(title => { title.innerHTML = highlight(title.textContent, q.value); });
       shown += next.length;
       more.hidden = shown >= hits.length;
-      if (hits.length) status.textContent = `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
+      if (hits.length) status.textContent = quickMode
+        ? `${hits.length.toLocaleString()} exact catalogue ${hits.length === 1 ? 'entry' : 'entries'} · ${shown.toLocaleString()} ${t("shown")}`
+        : `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
       more.textContent = `${t("showMore")} (${(hits.length - shown).toLocaleString()})`;
     }
 
@@ -133,8 +192,35 @@
       selectValue(form, params.get('form') || '');
       identity = params.get('identity') || '';
       literal = params.get('literal') === '1';
+      forceFull = params.get('full') === '1';
     }
-    async function run(historyMode = 'replace') {
+    function setURL(historyMode, filters) {
+      if (!historyMode) return;
+      const url = new URL(location.href);
+      const urlFilters = { ...filters,
+        language: lang.value === '' ? '' : data.langs[Number(lang.value)] ?? lang.selectedOptions[0]?.dataset.requested ?? '',
+        full: forceFull ? '1' : '' };
+      for (const [key, value] of Object.entries({ w: q.value.trim(), ...urlFilters })) {
+        value !== '' ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+      }
+      if (historyMode === 'push' && url.href !== committedURL) {
+        history.replaceState({}, '', committedURL);
+        history.pushState({}, '', url);
+        committedURL = url.href;
+      } else if (url.href !== location.href) history.replaceState({}, '', url);
+    }
+    function clearResults() {
+      out.replaceChildren();
+      hits = [];
+      quickRows = null;
+      shown = 0;
+      more.hidden = true;
+      ['abp-search-identities', 'abp-search-hierarchy', 'abp-search-related', 'abp-suggestions']
+        .forEach(id => $(id).replaceChildren());
+    }
+    let explicitlyRequested = false;
+    async function run(historyMode = 'replace', explicit = false) {
+      explicitlyRequested = explicit;
       if (filterCount) {
         const count = [cat.value, lang.value, country.value, form.value].filter(Boolean).length;
         filterCount.hidden = count === 0;
@@ -142,14 +228,74 @@
       }
       const current = ++sequence;
       const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
-      status.textContent = t('loading');
+      const query = q.value.trim();
+      const hasFilter = Object.values(filters).some(Boolean);
+      const known = identify(query);
+      sourceCard(known, hasFilter);
       if (legacyNote) legacyNote.hidden = !legacyTier;
       if (recovery) recovery.hidden = true;
+      retry.hidden = true;
+      if (!query && !hasFilter && !forceFull) {
+        clearResults();
+        status.textContent = `${quick.total.toLocaleString()} ${t("works")} · Enter a title or choose a filter.`;
+        setURL(historyMode, filters);
+        return;
+      }
+      if (!hasFilter && !forceFull && (known || !service)) {
+        clearResults();
+        status.textContent = known ? 'Original reference available. Looking up exact entries…' : 'Looking up exact catalogue titles…';
+        let exact = [], quickUnavailable = false;
+        try {
+          const key = known?.key || normalized(query);
+          if (key.length <= 250) exact = await lookup(key);
+        } catch { quickUnavailable = true; }
+        if (current !== sequence || !root.isConnected) return;
+        if (exact.length || known) {
+          quickMode = true;
+          if (known?.kind === 'hanuman') {
+            const preferred = key => key[5][2].toLowerCase() === 'hanuman › chalisa' ? 0 : 1;
+            exact = [...exact].sort((a, b) => preferred(a) - preferred(b));
+          }
+          // An inferred language request cannot turn the primary work into a
+          // translation. Display only applicable exact rows; keep the source.
+          if (known?.requested) exact = exact.filter(work =>
+            (quick.langs[work[2]] || '').toLowerCase() === known.requested);
+          quickRows = exact;
+          hits = exact.map((_, index) => ({ index, reason: 'Exact catalogue title' }));
+          if (hits.length) renderMore();
+          else status.textContent = 'See the original reference above. Search the full catalogue for other editions and variants.';
+          setURL(historyMode, filters);
+          return;
+        }
+        if (!explicit) {
+          status.textContent = quickUnavailable ? 'Quick lookup is unavailable. Press Search to try the full catalogue.'
+            : 'No exact title found. Press Search for related works and other spellings.';
+          setURL(historyMode, filters);
+          return;
+        }
+      }
+      quickMode = false;
+      status.textContent = t('loading');
       let result;
-      try { result = await service.search(q.value.trim(), { ...filters, nodeLimit }); }
-      catch { if (current === sequence && root.isConnected) status.textContent = t('errorIndex'); return; }
+      try {
+        const active = service || await window.abpSearch.load();
+        if (!service) {
+          service = active;
+          data = service.compact;
+          addForms(service.index.forms.map(f => f.name));
+        }
+        if (current !== sequence || !root.isConnected) return;
+        result = await service.search(query, { ...filters, nodeLimit });
+      } catch {
+        if (current === sequence && root.isConnected) {
+          status.textContent = t('errorIndex');
+          retry.hidden = false;
+        }
+        return;
+      }
       if (current !== sequence || !root.isConnected) return;
-      out.innerHTML = "";
+      out.replaceChildren();
+      quickRows = null;
       hits = result.hits;
       shown = 0;
       group('abp-search-identities', 'Deities and Divine Identities', result.identities.map(e =>
@@ -200,18 +346,7 @@
       } else if (literal) {
         action('Interpret natural-language query', () => { literal = false; nodeLimit = 30; run('push'); q.focus(); });
       }
-      if (historyMode) {
-        const url = new URL(location.href);
-        const urlFilters = { ...filters, language: lang.value === '' ? '' : data.langs[Number(lang.value)] ?? lang.selectedOptions[0]?.dataset.requested ?? '' };
-        for (const [key, value] of Object.entries({ w: q.value.trim(), ...urlFilters })) {
-          value !== '' ? url.searchParams.set(key, value) : url.searchParams.delete(key);
-        }
-        if (historyMode === 'push' && url.href !== committedURL) {
-          history.replaceState({}, '', committedURL);
-          history.pushState({}, '', url);
-          committedURL = url.href;
-        } else if (url.href !== location.href) history.replaceState({}, '', url);
-      }
+      setURL(historyMode, filters);
       if (!q.value.trim() && ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean)) {
         status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
         more.hidden = true;
@@ -226,6 +361,10 @@
     }
 
     more.addEventListener("click", renderMore);
+    const submit = () => { clearTimeout(timer); run('push', true); };
+    $("abp-exact-submit").addEventListener('click', submit);
+    fullButton.addEventListener('click', () => { forceFull = true; submit(); });
+    retry.addEventListener('click', submit);
     clearFilters?.addEventListener("click", () => {
       clearTimeout(timer);
       [cat, lang, country, form].forEach(select => { select.value = ""; });
@@ -245,21 +384,21 @@
       country.focus();
       run('replace');
     });
-    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); run('push'); } });
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
 
     let timer;
-    const debounced = () => { identity = ''; literal = false; nodeLimit = 30; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
+    const debounced = () => { identity = ''; literal = false; nodeLimit = 30; forceFull = false; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
     q.addEventListener("input", debounced);
     [cat, lang, country, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
-    document.addEventListener("abp-languagechange", () => { if (root.isConnected) { updateCountryLabels(); run(false); } });
-    window.addEventListener('popstate', () => { if (root.isConnected) { committedURL = location.href; restore(); run(false); } });
+    document.addEventListener("abp-languagechange", () => { if (root.isConnected) { updateCountryLabels(); run(false, explicitlyRequested); } });
+    window.addEventListener('popstate', () => { if (root.isConnected) { committedURL = location.href; restore(); run(false, true); } });
     // Preserve text and available filters entered while the lazy index/worker
     // was loading; restoring URL defaults must not erase an early keystroke.
     const draft = { query: q.value, category: cat.value };
     restore();
     q.value = draft.query; cat.value = draft.category;
     if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
-    run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false);
+    run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false, draft.query === (initialParams.get('w') || ''));
     if (!location.hash && document.activeElement === document.body &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }

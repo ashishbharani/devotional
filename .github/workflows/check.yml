@@ -28,6 +28,8 @@ jobs:
           enable-cache: true
       - name: Test exact-commit release evidence classification
         run: uv run python scripts/test_release_evidence.py
+      - name: Test guest privacy and explicit account restoration
+        run: node --test scripts/test_firebase_guest_boundary.mjs
       - name: Test Panchang calculations and reference fixtures
         run: node scripts/test_panchang.mjs
       - name: Test ephemeris timezone boundaries and native Swiss golden fixtures
@@ -40,6 +42,7 @@ jobs:
       - name: Audit generated routes, canonical IDs, translations and PWA shell
         run: |
           uv run python scripts/check_site.py
+          uv run python scripts/test_protected_catalogue_links.py
           uv run python scripts/test_social_metadata.py
           uv run python scripts/test_practice_release_gate.py enabled
           uv run python scripts/test_stylesheet_bundle.py
@@ -87,8 +90,11 @@ jobs:
           node scripts/test_threshold_preview.mjs
           node scripts/test_explore_light_browser.mjs
           node scripts/test_ask_library_browser.mjs
+          node scripts/test_home_library_shortcuts.mjs
       - name: Test guided catalogue search and recovery
         run: node scripts/test_search_assist_browser.mjs
+      - name: Verify guest privacy and exact Reader citations in browser
+        run: node scripts/test_guest_reader_browser.mjs
       - name: Test official pages, PDFs and responsive footer
         run: node scripts/test_project_info_browser.mjs
         env:

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { listPujaCities, nextPujaMidnightDelay, selectPujaMuhurta } from '../docs/assets/festivals/puja-muhurta.mjs';
+import { describePujaCoverage, listPujaCities, nextPujaMidnightDelay, selectPujaMuhurta } from '../docs/assets/festivals/puja-muhurta.mjs';
 
 const registry = JSON.parse(readFileSync(new URL('../docs/assets/festivals/puja-muhurta-registry.json', import.meta.url)));
 const shiva = 'maha-shivaratri';
@@ -76,4 +76,13 @@ test('next refresh follows the venue date, including a DST transition and millis
   assert.equal(nextPujaMidnightDelay('2027-03-14T05:00:00Z', 'America/New_York'), 23 * 3600000);
   assert.equal(nextPujaMidnightDelay('2027-03-07'), null);
   assert.equal(nextPujaMidnightDelay('2027-03-07T18:30:00Z', 'NoSuch/City'), null);
+});
+
+test('public coverage description contains no dates, timing values or unverified records', () => {
+  const data = structuredClone(registry);
+  data.records.push({ ...data.records[0], id: 'unverified-extra', status: 'draft' });
+  const coverage = describePujaCoverage(data);
+  assert.equal(coverage.recordCount, 3);
+  assert.deepEqual(coverage.cities.map(c => c.label), ['Mumbai', 'New Delhi']);
+  assert.doesNotMatch(JSON.stringify(coverage), /2027|startAt|endAt|observanceDate/);
 });

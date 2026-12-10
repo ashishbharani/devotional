@@ -38,7 +38,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.check_i18n import audit_catalogue  # noqa: E402
 from scripts.search_index import build_search  # noqa: E402
-from hooks.royal_home import hero, discovery, closing, daily_darshan  # noqa: E402
+from hooks.royal_home import hero, discovery, closing, daily_darshan, home_destinations  # noqa: E402
+from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import catalogue_country as country  # noqa: E402
@@ -590,7 +591,7 @@ HOSTED_LIBRARY_BOOKS = {
 }
 
 
-def library_content(d, reader_base=None):
+def library_content(d, reader_base=None, show_hosted_filter=False):
     shelves = (*d["library"], *LIBRARY_V15)
     shelf_links = "".join(
         f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
@@ -601,7 +602,9 @@ def library_content(d, reader_base=None):
         '<div data-library-filter hidden><label for="hdc-library-query">Find a book by title</label>'
         '<div class="hdc-library-query"><input id="hdc-library-query" type="search" maxlength="160">'
         '<button type="button" data-library-clear>Clear</button></div>'
-        '<p role="status" aria-live="polite" data-library-count></p></div>',
+        + ('<label class="hdc-library-access"><input type="checkbox" data-library-hosted-only> Hosted originals only</label>'
+           if show_hosted_filter else '')
+        + '<p role="status" aria-live="polite" data-library-count></p></div>',
         f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
     ]
     for i, shelf in enumerate(shelves, 1):
@@ -628,10 +631,21 @@ def library_content(d, reader_base=None):
 
 
 def page_library(d):
+    reader_base = "../reader/" if PRACTICE_PREVIEW else None
+    originals = ""
+    if reader_base:
+        originals = (
+            '<section class="hdc-early-content" aria-labelledby="hdc-originals-title">'
+            '<h2 id="hdc-originals-title">Read original texts here</h2><ul>'
+            + "".join(f'<li><a href="{esc(reader_base + slug + "/")}">{esc(title)}</a></li>'
+                      for title, slug in HOSTED_LIBRARY_BOOKS.items())
+            + '</ul></section>'
+        )
     return (
         titlebar("Hindu Scriptures & Books Library", "Find a title or browse the shelves", "abp-titlebar--slate")
-        + '<p class="abp-library-help">Read hosted originals here. External editions may be partial; recording links open a YouTube search.</p>'
-        + library_content(d, "../reader/" if PRACTICE_PREVIEW else None)
+        + originals
+        + '<p class="abp-library-help">External editions may be partial; recording links open a YouTube search.</p>'
+        + library_content(d, reader_base, show_hosted_filter=bool(reader_base))
     )
 
 
@@ -786,6 +800,23 @@ def panchang_reading_guide():
     )
 
 
+def panchang_scope_navigation(view):
+    """Ordinary links work without JS; the app adds the current civil date."""
+    return '<nav class="hdc-panchang-crosslinks" aria-label="Calendar tools">' + ''.join(
+        f'<a href="../{path}/" data-panchang-route="{path}">{label}</a>'
+        for path, label in (("panchang", "Daily Panchang"), ("hindu-calendar", "Monthly calendar"),
+                            ("date-converter", "Date converter")) if path != view
+    ) + '</nav>'
+
+
+def panchang_setting_context():
+    return (
+        '<p class="hdc-panchang-setting-context" aria-label="Current calculation settings">'
+        '<span data-panchang-setting="place">Loading location…</span>'
+        '<span>Calendar: <b data-panchang-setting="convention">—</b></span></p>'
+    )
+
+
 def page_panchang(d):
     return titlebar("Today’s Panchang", "Daily Hindu calendar for your selected location", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--page" data-panchang-view="full" markdown="0">'
@@ -793,7 +824,8 @@ def page_panchang(d):
         '<h2 class="abp-panchang__selected-date" data-panchang-field="date">Selected date</h2>'
         '<div class="hdc-panchang-location-line"><p class="abp-panchang__note" data-panchang-field="location">Location loading…</p>'
         '<button class="hdc-panchang-change-city" type="button" data-panchang-change-city aria-controls="abp-panchang-location-full" hidden>Change city</button>'
-        '</div></header>'
+        '</div><p class="hdc-panchang-setting-context">Calendar: <b data-panchang-setting="convention">—</b></p>'
+        '</header>'
         + panchang_status()
         + '<dl class="hdc-panchang-glance" aria-label="Panchang at a glance">'
         '<div><dt>Sunrise</dt><dd data-panchang-field="sunrise">—</dd></div>'
@@ -805,8 +837,11 @@ def page_panchang(d):
         '<label for="abp-panchang-date"><span class="abp-sr">Choose date</span>'
         '<input id="abp-panchang-date" type="date" data-panchang-date></label>'
         '<button type="button" class="abp-btn" data-date-shift="1">Next Day →</button></div>'
-        '<details class="hdc-panchang-settings" data-hdc-panchang-settings>'
+        + panchang_scope_navigation("panchang")
+        + '<details class="hdc-panchang-settings" data-hdc-panchang-settings>'
         '<summary>Change location and calendar settings</summary>'
+        '<p class="abp-panchang__note">The selected place and convention change these calculations, not the published festival puja window.</p>'
+        '<p class="abp-panchang__note" data-puja-coverage-tip>Published festival puja timings have separate city coverage.</p>'
         + panchang_location_controls("full") + '</details>'
         + panchang_reading_guide()
         + '<dl class="abp-panchang__details" data-panchang-details></dl>'
@@ -814,7 +849,8 @@ def page_panchang(d):
         + '<section class="abp-panchang__timings"><h2>Other Panchanga timings &amp; calendar</h2>'
         '<dl class="abp-panchang__details" data-panchang-additional></dl></section>'
         + '<section class="abp-panchang__observances"><h2>Festivals &amp; Vratas</h2><ul data-panchang-festivals></ul>'
-        '<p>Festival and vrata dates can vary by sampradaya, region and local sunrise rules.</p></section>'
+        '<p>These are rule-based observances, not a local puja timetable. The festival-season display uses published civil dates; '
+        'a sourced puja window, when available, is specific to a city and tradition.</p></section>'
         '<aside class="abp-panchang__devotional" data-panchang-devotional hidden><h2>Related devotional collection</h2>'
         '<p data-panchang-significance hidden></p><ul></ul></aside></section>\n'
     )
@@ -829,6 +865,8 @@ def page_hindu_calendar(d):
     weekdays = "".join(f'<span>{day}</span>' for day in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"))
     return titlebar("Hindu Monthly Calendar", "Tithi and supported observances by civil month", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
+        + panchang_setting_context()
+        + panchang_scope_navigation("hindu-calendar")
         + panchang_location_controls("calendar")
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
@@ -850,6 +888,8 @@ def page_date_converter(d):
     )
     return titlebar("Hindu Date Converter", "Convert between Gregorian and Hindu lunar dates", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--converter" data-panchang-view="converter" markdown="0">'
+        + panchang_setting_context()
+        + panchang_scope_navigation("date-converter")
         + panchang_location_controls("converter")
         + '<fieldset class="abp-converter__modes"><legend>Conversion direction</legend>'
         '<label><input type="radio" name="abp-converter-mode" value="gregorian" checked> Gregorian → Hindu</label>'
@@ -875,11 +915,13 @@ def page_home(d, contributions_enabled=False):
     groups = sum(len(c["merged"]) for c in d["categories"])
     return (
         '<div class="udhc-home" markdown="0">' + hero(PRACTICE_PREVIEW)
+        + daily_darshan(panchang_summary_card(), PRACTICE_PREVIEW)
+        + home_destinations()
         + '<ul class="abp-stats" aria-label="The collection in numbers">'
         f'<li><b>{fmt(total)}</b> <span data-i18n="works">works</span></li>'
         f'<li><b>{len(d["categories"])}</b> <span data-i18n="categories">categories</span></li>'
         f'<li><b>{fmt(groups)}</b> <span data-i18n="deitiesGroups">deities, traditions &amp; groups</span></li>'
-        "</ul>\n\n" + daily_darshan(panchang_summary_card(), PRACTICE_PREVIEW) + discovery(d) +
+        "</ul>\n\n" + discovery(d) +
         '<nav class="abp-home-actions" markdown="0" aria-label="Main sections" data-i18n-aria="mainSections">'
         '<div class="abp-home-actions__row">'
         '<a class="abp-btn abp-btn--big" href="foreword/" data-i18n="foreword">Foreword</a>'
@@ -1088,25 +1130,35 @@ def page_ask_library(d):
         '<form action="../find/" method="get">'
         '<label for="ask-library-request">What would you like to read or find?</label>'
         '<input id="ask-library-request" name="w" type="search" maxlength="160" required autocomplete="off" '
-        'placeholder="Open Hanuman Chalisa in Hindi">'
+        'placeholder="Title or verse" aria-describedby="ask-library-scope">'
         '<div class="abp-search-assist__actions"><button class="abp-btn" type="submit">Find a route</button></div>'
         '</form>'
-        '<p>Try “Open Hanuman Chalisa in Hindi” or “Take me to Gita 2.47”. '
-        'This looks up selected exact matches without using AI or downloading the full catalogue.</p>'
+        '<div class="hdc-ask-examples" data-ask-examples hidden role="group" aria-label="Try an example">'
+        '<button type="button" data-ask-example="Open Hanuman Chalisa in Hindi">Hanuman Chalisa in Hindi</button>'
+        '<button type="button" data-ask-example="Gita 2.47">Gita 2.47</button></div>'
+        '<p id="ask-library-scope">Selected exact matches, without AI or the full catalogue download.</p>'
         '<p data-ask-status role="status"></p><ul data-ask-actions hidden></ul>'
         '<p><a href="../find/">Open full catalogue search</a> · '
         '<a href="../find/#catalogue-assist">Guided search and optional on-device AI</a></p></section>'
     )
 
 
-def page_find(d):
+def page_find(d, compact, quick_revision):
     opts = "".join(f'<option value="{c["num"]}">{c["num"]}. {esc(title_case(c["title"]))}</option>' for c in d["categories"])
-    reader_routes = esc(json.dumps(ask_library_records(d)["books"], ensure_ascii=False, separators=(",", ":")))
+    verified = ask_library_records(d)
+    reader_routes = esc(json.dumps(verified["books"], ensure_ascii=False, separators=(",", ":")))
+    quick = esc(json.dumps({"works": verified["works"], **{k: compact[k] for k in ("langs", "forms", "countries")},
+                            "total": len(compact["works"]), "revision": quick_revision}, ensure_ascii=False, separators=(",", ":")))
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
-        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}">\n'
+        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" data-quick-search="{quick}">\n'
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
         '<div class="abp-finder__controls">'
         '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
+        '<div class="abp-search-assist__actions"><button class="abp-btn" type="button" id="abp-exact-submit">Search</button>'
+        '<button class="abp-btn" type="button" id="abp-full-search">Search full catalogue</button></div>'
+        '<p id="abp-exact-help">Enter a title for a quick match, or search the full catalogue for names and related works.</p>'
+        '<noscript><p>Search needs JavaScript. <a href="../master-index/">Browse the category index</a> instead.</p></noscript>'
+        '<div id="abp-exact-source" hidden></div>'
         '</div><details class="hdc-finder-filters" id="abp-advanced-filters"><summary>Filters <span id="abp-active-filters" hidden></span></summary>'
         '<div class="hdc-finder-filters__fields">'
         f'<select id="abp-cat" aria-label="Category" data-i18n-aria="category"><option value="" data-i18n="allCategories">All categories</option>{opts}</select>'
@@ -1134,7 +1186,7 @@ def page_find(d):
         ' or <a href="?w=Hanuman+Chalisa">Hanuman Chalisa</a>.</p>'
         '</details>'
         '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
-        '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite" data-i18n="loading">Loading index…</p>\n'
+        '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
         '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
         '<button type="button" class="abp-btn" id="abp-clear-filters" hidden>Clear search filters</button></div>'
@@ -1144,6 +1196,7 @@ def page_find(d):
         '<th role="columnheader" scope="col" class="tier" data-i18n="country">Country</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
         '<tbody id="abp-results" role="rowgroup"></tbody></table></div>\n'
         '<p class="abp-finder__more"><button type="button" class="abp-btn abp-btn--big" id="abp-more" data-i18n="showMore" hidden>Show more results</button></p>\n'
+        '<p><button type="button" class="abp-btn" id="abp-retry-full" hidden>Retry search</button></p>'
         '<div id="abp-search-identities"></div><div id="abp-search-hierarchy"></div><div id="abp-search-related"></div>'
         "</div>\n"
     )
@@ -1224,7 +1277,7 @@ def page_favourites(d):
         '<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n'
         '<p class="abp-favourites-page__privacy" data-i18n="favouritesPrivacy">Guest favourites stay on this device. Sign in to synchronize favourites across your devices.</p>'
         '<section class="abp-favourites-page__account" id="account"><h2 data-i18n="account">Account</h2><p id="abp-account-summary" data-i18n="signInGoogle">Sign in with Google</p>'
-        '<p>Optional Google sign-in uses Firebase Authentication and synchronizes saved works. Signing out does not delete cloud records. <a href="../legal/privacy/">Privacy Policy</a> · <a href="../legal/rights/">Manage personal data and account requests</a>.</p></section>'
+        '<p>Optional Google sign-in uses Firebase Authentication and synchronizes saved works. Signing out does not delete cloud records. Japa history, private journal, routines and Sacred Reader progress do not sync with your account. <a href="../legal/privacy/">Privacy Policy</a> · <a href="../legal/rights/">Manage personal data and account requests</a>.</p></section>'
         '<div class="abp-favourites-page__controls">'
         '<label><span data-i18n="searchFavourites">Search favourites</span><input type="search" id="abp-favourites-search" autocomplete="off"></label>'
         '<label><span data-i18n="category">Category</span><select id="abp-favourites-category"><option value="" data-i18n="allCategories">All categories</option></select></label>'
@@ -1245,6 +1298,11 @@ def page_offline(d):
         '<p><a class="abp-btn abp-btn--big" href="../" data-i18n="home">Home</a> '
         '<a class="abp-btn abp-btn--big" href="../favourites/" data-i18n="myFavourites">My Favourites</a></p>'
         '<p data-i18n="externalOnlineOnly">YouTube and external resources require an internet connection.</p>'
+        '<details class="hdc-practice-details"><summary>What works offline?</summary><ul>'
+        '<li><strong>Sacred Reader:</strong> chapters you opened while online may remain available on this device. Installing the app does not download whole books.</li>'
+        '<li><strong>Saved works:</strong> browser-only favourites can remain available locally; account sync needs a connection.</li>'
+        '<li><strong>Search and Panchang:</strong> an uncached index or calculation may need internet. Always confirm the city and date before using a saved timing.</li>'
+        '</ul><p>Your browser can clear saved pages or space. Reconnect to load anything that is missing.</p></details>'
         '</div>\n'
     )
 
@@ -1433,6 +1491,19 @@ def discovery_filters(data):
     )
 
 
+def discovery_start(d):
+    category = next(c for c in d["categories"] if c["num"] == 1)
+    groups = {g["name"]: g for g in category["merged"]}
+    return (
+        '<section class="hdc-early-content" aria-labelledby="hdc-explore-start-title">'
+        '<h2 id="hdc-explore-start-title">Browse popular deities</h2><ul>'
+        + "".join(f'<li><a href="../{esc(groups[key]["url"])}">{label}</a></li>'
+                  for key, label in (("GANESHA", "Ganesha"), ("SHIVA / MAHESH", "Shiva"),
+                                     ("VISHNU", "Vishnu"), ("HANUMAN", "Hanuman")))
+        + '</ul></section>'
+    )
+
+
 def discovery_paths(d):
     """Preview discovery derived from existing catalogue groups; no new classifications."""
     categories = {c["num"]: c for c in d["categories"]}
@@ -1482,6 +1553,7 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_books import hub
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
+        markdown = markdown.replace("<!-- HDC_DISCOVERY_START -->", discovery_start(load()))
         markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
         markdown = markdown.replace("<!-- HDC_DISCOVERY_PATHS -->", discovery_paths(load()))
     # Also apply to hand-written overrides of catalogue pages.
@@ -1511,6 +1583,9 @@ def on_files(files, config, **kw):
         if file.src_uri in withheld:
             files.remove(file)
     d = load()
+    compact = works_index(d)
+    compact_data = json.loads(compact)
+    quick_revision = hashlib.sha256(compact.encode("utf-8")).hexdigest()[:16]
     legacy, legacy_shards = previous_edition(ROOT / "data" / "hdc-v15-legacy.json", d, section_anchors,
                                             work_anchors=PRACTICE_PREVIEW)
     builders = {
@@ -1522,7 +1597,7 @@ def on_files(files, config, **kw):
         "library.md": lambda p: page_library(d),
         "vrat-katha-parayan.md": lambda p: page_vrat_katha_parayan(d),
         "master-index.md": lambda p: page_master(d),
-        "find.md": lambda p: page_find(d),
+        "find.md": lambda p: page_find(d, compact_data, quick_revision),
         "ask-library.md": lambda p: page_ask_library(d),
         "a-z.md": lambda p: page_az(d),
         "japa-counter.md": lambda p: page_japa(d),
@@ -1616,9 +1691,9 @@ def on_files(files, config, **kw):
             if source.is_file() and source.suffix in {".json", ".txt"}:
                 files.append(File.generated(config, "assets/reader-books/" + source.name, content=source.read_bytes()))
 
-    compact = works_index(d)
     files.append(File.generated(config, "assets/works-index.json", content=compact))
-    compact_data = json.loads(compact)
+    for shard, value in build_shards(compact_data):
+        files.append(File.generated(config, f"assets/exact-find/{quick_revision}/{shard}.json", content=value))
     _discovery_filters = discovery_filters(compact_data) if PRACTICE_PREVIEW else ""
     search = build_search(d, compact_data, ROOT / "data" / "search-registry.json")
     graph = search.pop("edges")

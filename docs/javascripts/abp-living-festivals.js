@@ -19,29 +19,41 @@
  }).format(new Date(instant));
  async function initPuja(signal){
   const panel=document.querySelector('[data-living-puja]');
-  if(!panel)return;
-  panel.hidden=true;
-  panel.dataset.pujaState='loading';
+  const coverageTip=document.querySelector('[data-puja-coverage-tip]');
+  if(!panel&&!coverageTip)return;
+  if(panel){panel.hidden=true;panel.dataset.pujaState='loading';}
   try{
    pujaResources||=Promise.all([import(new URL('puja-muhurta.mjs',assets)),
     fetch(new URL('puja-muhurta-registry.json',assets)).then(response=>{if(!response.ok)throw Error('Timing data unavailable');return response.json();})]);
    const [timing,data]=await pujaResources;
-   if(signal.aborted||!panel.isConnected)return;
-   const now=new Date(),cities=timing.listPujaCities(data,{now,openOnly:true});
-   const select=panel.querySelector('[data-puja-city]'),times=panel.querySelector('[data-puja-times]');
+   if(signal.aborted)return;
+   const {recordCount,cities}=timing.describePujaCoverage(data);
+   const names=new Intl.ListFormat('en-IN',{style:'long',type:'conjunction'}).format(cities.map(city=>city.label));
+   const coverage=recordCount?`Verified registry: ${recordCount} festival ${recordCount===1?'window':'windows'} for ${names}.`:'No source-verified festival puja windows are listed.';
+   if(coverageTip?.isConnected)coverageTip.textContent=coverage;
+   if(!panel?.isConnected)return;
+   panel.querySelector('[data-puja-coverage]').textContent=coverage;
+   const select=panel.querySelector('[data-puja-city]'),times=panel.querySelector('[data-puja-times]'),message=panel.querySelector('[data-puja-message]');
    const placeholder=node('option','Choose a city');placeholder.value='';
-   select.replaceChildren(placeholder,...cities.map(city=>{const option=node('option',city.label);option.value=city.id;return option;}));
-   select.value=cities.some(city=>city.id===pujaCity)?pujaCity:'';
+   const other=node('option','Another city');other.value='unsupported';
+   select.replaceChildren(placeholder,...cities.map(city=>{const option=node('option',city.label);option.value=city.id;return option;}),other);
+   select.value=cities.some(city=>city.id===pujaCity)||pujaCity==='unsupported'?pujaCity:'';
    function render(){
     times.replaceChildren();
     const current=new Date(),cityId=select.value;
     panel.hidden=!timing.listPujaCities(data,{now:current,openOnly:true}).length;
-    if(panel.hidden||!cityId)return;
-    for(const record of timing.selectPujaMuhurta(data,{now:current,cityId})){
+    message.textContent='';
+    if(panel.hidden)return;
+    if(!cityId){message.textContent='Choose a city to check for an open publication window.';return;}
+    if(cityId==='unsupported'){message.textContent='No verified festival puja window is listed for another city. Use your local tradition’s source; the Panchang does not replace it.';return;}
+    const records=timing.selectPujaMuhurta(data,{now:current,cityId});
+    if(!records.length){message.textContent='No verified festival puja window is currently open for this city.';return;}
+    for(const record of records){
      const article=node('article');
      article.append(node('h3',record.festivalName+' · '+record.pujaName),
       node('p',record.cityLabel+' · '+record.tradition),
       node('p','Observance date: '+civilDate(record.observanceDate)),
+      ...(record.pujaDate!==record.observanceDate?[node('p','Puja takes place after midnight, on '+civilDate(record.pujaDate)+'.')]:[]),
       node('p','Published window: '+formatMoment(record.startAt,record.timeZone)+' to '+formatMoment(record.endAt,record.timeZone)),
       node('p',record.recommendedStart?'Recommended start: '+formatMoment(record.recommendedStart.at,record.timeZone)+' · '+record.recommendedStart.rule:'Earliest published start: '+formatMoment(record.startAt,record.timeZone)+'. This source does not specify a single best minute.'));
      const sources=node('ul');
@@ -54,7 +66,10 @@
    panel.dataset.pujaState='ready';
   }catch(_){
    pujaResources=undefined;
-   if(!signal.aborted){panel.hidden=true;panel.dataset.pujaState='unavailable';}
+   if(!signal.aborted){
+    if(panel){panel.hidden=true;panel.dataset.pujaState='unavailable';}
+    if(coverageTip?.isConnected)coverageTip.textContent='Published puja coverage could not be loaded. Panchang calculations do not replace a sourced festival window.';
+   }
   }
  }
  const restore=()=>{

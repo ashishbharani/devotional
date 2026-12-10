@@ -5,7 +5,7 @@
   const DB_NAME = "udhc-favourites";
   const DB_VERSION = 1;
   const GUEST = "guest";
-  const LAST_SCOPE = "udhc-last-favourite-scope";
+  const LAST_SCOPE = window.abpFirebase.accountScopeKey || "udhc-last-favourite-scope";
   const esc = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]
   ));
