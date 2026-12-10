@@ -988,8 +988,10 @@ COLGROUP = (
 
 def cell(v: str, cls: str, label: str) -> str:
     i18n = i18n_attr(label, "data-i18n-label")
-    if not v:
-        return f'<td class="{cls} is-empty" data-label="{label}"{i18n}>—</td>'
+    # The published catalogue stores many absent optional values as literal dashes.
+    blank_optional = bool(v) and cls in {"singer", "purp", "time", "jyo", "aff"} and v.strip() in {"-", "–", "—"}
+    if not v or blank_optional:
+        return f'<td class="{cls} is-empty" data-label="{label}"{i18n}>{esc(v) if v else "—"}</td>'
     value_key = VALUE_I18N.get(_norm(v))
     value_i18n = f' data-i18n-value="{value_key}"' if value_key else ""
     transliterate = " data-transliterate-ui" if cls in ("form",) and not value_key else ""
