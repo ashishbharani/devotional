@@ -32,8 +32,9 @@ try{
   const compact=await page.locator('.abp-menu-toggle').isVisible();
   if(compact){await page.locator('.abp-menu-toggle').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'true');await page.locator('#abp-navigation .abp-menu-close').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'false');}
   await page.setViewportSize({width,height:900});
-  if(await page.locator('.hdc-bottom-navigation').isVisible())await page.locator('.hdc-bottom-navigation a[href$="library/"]').click();
-  else{await page.locator('#abp-navigation .abp-navigation__section').nth(2).click();await page.locator('#abp-navigation a[href$="library/"]').first().click();}
+  // Match the full path segment; Ask the Library is a separate route.
+  if(await page.locator('.hdc-bottom-navigation').isVisible())await page.locator('.hdc-bottom-navigation a[href$="/library/"]').click();
+  else{await page.locator('#abp-navigation .abp-navigation__section').nth(2).click();await page.locator('#abp-navigation a[href$="/library/"]').first().click();}
   await page.waitForURL(/\/library\/$/);assert.equal(await page.locator('#__search').count(),1);
   assert.deepEqual(errors,[]);await context.close();console.log(`PASS native header search/results, reduced viewport, focus, recovery and library navigation ${width} ${theme}`);
  }
