@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -13,10 +14,17 @@ class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.links, self.images, self.ids, self.works, self.pathways = [], [], set(), {}, []
+        self.options = {}
+        self.select = None
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'select' and a.get('name') in {'category', 'language', 'form'}:
+            self.select = a['name']
+            self.options[self.select] = []
+        if tag == 'option' and self.select and a.get('value'):
+            self.options[self.select].append(a['value'])
         if a.get('id'):
             assert a['id'] not in self.ids, ('duplicate ID', a['id'])
             self.ids.add(a['id'])
@@ -29,11 +37,22 @@ class Page(HTMLParser):
         if 'data-discovery-pathway' in a:
             self.pathways.append(int(a['data-discovery-pathway']))
 
+    def handle_endtag(self, tag):
+        if tag == 'select':
+            self.select = None
+
 
 site = ROOT / 'site'
 html = (site / 'explore/index.html').read_text(encoding='utf-8')
 page = Page(html)
 data = generate.load()
+compact = json.loads((site / 'assets/works-index.json').read_text(encoding='utf-8'))
+assert page.options == {
+    'category': [str(n) for n in sorted({row[1] for row in compact['places']})],
+    'language': compact['langs'],
+    'form': compact['forms'],
+}, 'rendered options must match canonical search exactly'
+assert '<!-- HDC_DISCOVERY_FILTERS -->' not in html
 assert page.pathways == [12, 3, 7, 5, 9]
 for category in data['categories']:
     if category['num'] in page.pathways:
