@@ -150,3 +150,20 @@ html.abp-hc .md-typeset .hdc-core-journey a[aria-current] {
 }
 .md-typeset details.hdc-panchang-settings > summary::before { background-color: var(--abp-ink); }
 html.abp-hc .md-typeset details.hdc-panchang-settings { border-color: var(--abp-ink); }
+
+/* A lightweight visual echo of the riverfront frame. These room headings
+   are still by design and never sit over the actual reading surface. */
+[data-hdc-room-scene] .abp-sacred-intro {
+  --hdc-room-light: var(--abp-gold);
+  background: radial-gradient(ellipse at 96% 0, color-mix(in srgb,var(--hdc-room-light) 18%,transparent), transparent 68%),
+    linear-gradient(120deg,var(--abp-paper-2),var(--abp-paper) 74%);
+  border: 1px solid var(--abp-gold);
+  border-block-end: 3px double var(--abp-gold);
+  border-radius: var(--sacred-radius) var(--sacred-radius) .22rem .22rem;
+  padding: .2rem clamp(.38rem,1.2vw,.7rem);
+}
+[data-hdc-room-scene="astronomy"] .abp-sacred-intro { --hdc-room-light: var(--abp-maroon); }
+[data-hdc-room-scene="discovery"] .abp-sacred-intro { --hdc-room-light: var(--sacred-saffron); }
+[data-hdc-room-scene="journal"] .abp-sacred-intro { --hdc-room-light: var(--abp-ink-3); }
+html.abp-hc [data-hdc-room-scene] .abp-sacred-intro { background: var(--abp-paper); border-color: currentColor; }
+@media print { [data-hdc-room-scene] .abp-sacred-intro { display:none; } }

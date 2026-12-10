@@ -3,63 +3,84 @@
   'use strict';
   const script = document.currentScript;
   const base = new URL('../', script.src);
-  let loading, worker, serial = 0, workerFailed = false;
+  let loading, worker, serial = 0;
   const pending = new Map();
+  function stopWorker(error) {
+    const active = worker;
+    worker = null;
+    active?.terminate();
+    for (const request of pending.values()) {
+      clearTimeout(request.timer);
+      request.reject(error);
+    }
+    pending.clear();
+  }
   const call = message => new Promise((resolve, reject) => {
-    if (workerFailed) { reject(new Error('Search worker unavailable')); return; }
+    if (!worker) { reject(new Error('Search worker unavailable')); return; }
     const id = ++serial;
-    pending.set(id, { resolve, reject });
-    worker.postMessage({ ...message, id });
+    const timer = setTimeout(() => stopWorker(new Error('Search worker did not respond')), message.type === 'init' ? 9000 : 5000);
+    pending.set(id, { resolve, reject, timer });
+    try { worker.postMessage({ ...message, id }); }
+    catch (error) { stopWorker(error); }
   });
+  async function fetchPair(cache) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 55000);
+    const json = async name => {
+      const response = await fetch(new URL('assets/' + name, base), {signal:controller.signal, cache});
+      if (!response.ok) throw new Error('Search index unavailable (' + response.status + ')');
+      const raw = await response.text();
+      return { value: JSON.parse(raw), raw };
+    };
+    try {
+      const [works, index] = await Promise.all([json('works-index.json'), json('universal-search.json')]);
+      if (!crypto.subtle) throw new Error('Search integrity verification requires HTTPS');
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(works.raw));
+      const actual = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, '0')).join('');
+      return actual === index.value.compactDigest ? {compact: works.value, index: index.value} : null;
+    } finally {
+      clearTimeout(timeout);
+      controller.abort();
+    }
+  }
   async function load() {
     if (!loading) loading = (async () => {
-      const json = async name => {
-        const response = await fetch(new URL('assets/' + name, base));
-        if (!response.ok) throw new Error('Search index unavailable (' + response.status + ')');
-        const text = await response.text();
-        return { value: JSON.parse(text), text };
+      // A release can briefly mix old and new cached responses. Retry both
+      // together once, but never search against an unmatched catalogue.
+      const pair = await fetchPair('default') || await fetchPair('reload');
+      if (!pair) throw new Error('Search assets are from different versions; retry shortly');
+      const {compact, index} = pair;
+      let enginePromise;
+      const fallbackSearch = async (query, filters) => {
+        if (!enginePromise) enginePromise = import(new URL('javascripts/search-core.mjs', base))
+          .then(({SearchEngine}) => new SearchEngine(compact, index))
+          .catch(error => { enginePromise = null; throw error; });
+        return (await enginePromise).search(query, filters);
       };
-      const [worksAsset, indexAsset] = await Promise.all([json('works-index.json'), json('universal-search.json')]);
-      const compact = worksAsset.value, index = indexAsset.value;
-      if (!crypto.subtle) throw new Error('Search integrity verification requires HTTPS');
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(worksAsset.text));
-      const actual = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, '0')).join('');
-      if (actual !== index.compactDigest) throw new Error('Search assets are from different versions; reload and retry');
-      let search;
       if (typeof Worker !== 'undefined') {
         try {
-          worker = new Worker(new URL('javascripts/search-worker.mjs', base), { type: 'module' });
-          workerFailed = false;
-          worker.onmessage = ({ data }) => {
-            const request = pending.get(data.id);
+          const active = worker = new Worker(new URL('javascripts/search-worker.mjs', base), { type: 'module' });
+          active.onmessage = ({ data }) => {
+            if (worker !== active) return;
+            const request = pending.get(data?.id);
             if (!request) return;
             pending.delete(data.id);
+            clearTimeout(request.timer);
             data.error ? request.reject(new Error(data.error)) : request.resolve(data.result);
           };
-          worker.onerror = () => {
-            workerFailed = true;
-            for (const request of pending.values()) request.reject(new Error('Search worker could not start'));
-            pending.clear();
+          active.onerror = active.onmessageerror = () => {
+            if (worker === active) stopWorker(new Error('Search worker could not respond'));
           };
           await call({ type: 'init', compact, index });
-          let fallback;
-          search = async (query, filters) => {
-            try { return await call({ type: 'search', query, filters }); }
-            catch {
-              if (!fallback) {
-                const { SearchEngine } = await import(new URL('javascripts/search-core.mjs', base));
-                fallback = new SearchEngine(compact, index);
-              }
-              return fallback.search(query, filters);
-            }
-          };
-        } catch { worker?.terminate(); worker = null; }
+        } catch (error) { stopWorker(error); }
       }
-      if (!search) {
-        const { SearchEngine } = await import(new URL('javascripts/search-core.mjs', base));
-        const engine = new SearchEngine(compact, index);
-        search = async (query, filters) => engine.search(query, filters);
-      }
+      const search = async (query, filters) => {
+        if (worker) {
+          try { return await call({ type: 'search', query, filters }); }
+          catch { /* Keep the typed request and finish with the local engine. */ }
+        }
+        return fallbackSearch(query, filters);
+      };
       return { compact, index, search, base };
     })().catch(error => { loading = null; throw error; });
     return loading;

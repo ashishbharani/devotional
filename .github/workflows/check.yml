@@ -70,6 +70,19 @@ jobs:
         with:
           name: universal-search-screenshots
           path: work/search-browser
+      - name: Test motion controls and search recovery under release faults
+        run: |
+          node scripts/serve_header_preview.mjs > /tmp/hdc-motion-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4310/devotional/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          export HDC_PREVIEW_URL=http://127.0.0.1:4310/devotional/
+          node scripts/test_search_recovery_browser.mjs
+          node scripts/test_dock_focus_browser.mjs
+          node scripts/test_threshold_preview.mjs
       - name: Test guided catalogue search and recovery
         run: node scripts/test_search_assist_browser.mjs
       - name: Test official pages, PDFs and responsive footer

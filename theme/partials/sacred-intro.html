@@ -1,6 +1,6 @@
 {# Original decorative line drawings. Inline paths intentionally have no href:
    Material instant navigation rewrites [href] and cannot assign SVGUseElement.href. #}
-{% set symbol = m.abp_symbol | default('sun' if sacred_kind == 'astronomy' else ('manuscript' if sacred_kind == 'manuscript' else 'lotus')) %}
+{% set symbol = m.abp_symbol | default('sun' if sacred_kind == 'astronomy' else ('manuscript' if hdc_room_scene == 'manuscript' else ('journey' if hdc_room_scene == 'journal' else ('lamp' if hdc_room_scene == 'discovery' else 'lotus')))) %}
 {% set drawings = {
   'lotus': 'M24 5c-13 13-13 24 0 33C37 29 37 18 24 5ZM24 38C9 39 4 29 5 17c12 2 18 9 19 21Zm0 0c15 1 20-9 19-21-12 2-18 9-19 21ZM8 42h32',
   'manuscript': 'M5 10c8-3 13-2 19 2 6-4 11-5 19-2v29c-8-3-13-2-19 2-6-4-11-5-19-2ZM24 12v29M10 17l8 2m-8 5 8 2m12-7 8-2m-8 9 8-2',
