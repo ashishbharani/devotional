@@ -80,3 +80,22 @@ The first preview builds the entire catalogue and can take several minutes.
 
 Open an issue on GitHub (**Issues → New issue**) or ask the maintainer. You can't break the live website: every change is
 checked automatically and reviewed before it goes live.
+
+## Reproduce the public release locally
+
+From the repository root, set both flags to mirror the current GitHub Pages
+build. Despite its name, `HDC_PRACTICE_PREVIEW=1` enables the owner-approved
+Reader and practice bundle in production. The separate festival release flag
+enables reviewed seasonal windows and suppresses public design previews.
+
+```bash
+HDC_PRACTICE_PREVIEW=1 HDC_LIVING_FESTIVAL_RELEASE=1 uv run mkdocs build --strict
+uv run python scripts/check_site.py
+uv run python scripts/test_protected_catalogue_links.py
+uv run python scripts/test_practice_release_gate.py festival-release
+```
+
+A no-flag build is a separate gated test build, not the public release. An
+enabled practice build without the festival release flag is a development
+preview, not the public scheduler configuration. Compare the deployed Pages
+workflow and live routes against the exact merged commit, not a branch preview.

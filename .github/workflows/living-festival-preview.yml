@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    # Browser dependencies are tested on this Playwright-supported image.
+    runs-on: ubuntu-24.04
     env:
       HDC_PRACTICE_PREVIEW: '1'
       HDC_LIVING_FESTIVAL_PREVIEW: '1'
@@ -45,7 +46,8 @@ jobs:
       # No Pages permission, merge, date approval or deployment action.
   release-gate:
     name: Verify exact festival production configuration
-    runs-on: ubuntu-latest
+    # Browser dependencies are tested on this Playwright-supported image.
+    runs-on: ubuntu-24.04
     env:
       HDC_PRACTICE_PREVIEW: '1'
       HDC_LIVING_FESTIVAL_RELEASE: '1'

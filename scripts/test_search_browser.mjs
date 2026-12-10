@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, stat, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { gzipSync } from 'node:zlib';
 
 const site = path.resolve('site');
 const baseline = process.env.SEARCH_BASELINE_SITE ? path.resolve(process.env.SEARCH_BASELINE_SITE) : null;
@@ -91,6 +92,46 @@ try {
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`PASS universal search browser: ${width}px ${scheme}, worker, aliases, native script, history, pagination, suggestions, safe links`);
+  }
+  for (const width of [390, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    await context.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
+    const page = await context.newPage(), full = [], lightweight = new Set();
+    page.on('request', r => {
+      if (/assets\/(works-index|universal-search)\.json$/.test(r.url())) full.push(r.url());
+      const key = new URL(r.url()).pathname;
+      if (/\/(?:assets\/exact-find\/[0-9a-f]{16}\/[0-9a-f]{2}|search\/search_index)\.json$/.test(key)) lightweight.add(key.slice('/devotional/'.length));
+    });
+    await page.goto(base + 'find/');
+    const input = page.locator('#abp-q');
+    assert.equal(full.length, 0, 'blank Find must not request the full index pair');
+    await input.fill('हनुमान चालीसा');
+    await page.locator('#abp-results tr').first().waitFor();
+    const source = page.locator('#abp-exact-source');
+    assert.match(await source.textContent(), /Original Awadhi/);
+    assert.match(await source.getByRole('link',{name:'View exact catalogue reference'}).getAttribute('href'), /hanuman\/#work-HDL2-CWID-/);
+    assert.equal(await source.getByRole('link',{name:'Search recordings on YouTube'}).getAttribute('href'), 'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
+    assert.match(await page.locator('#abp-results .where a').first().getAttribute('href'), /\/hanuman\//);
+    await input.fill('show me Hanuman Chalisa in Hindi');
+    await input.press('Enter');
+    await page.waitForFunction(() => document.querySelector('#abp-exact-source')?.textContent.includes('No verified on-site Hindi translation'));
+    assert.ok((await page.locator('#abp-q').inputValue()).includes('in Hindi'));
+    await input.fill('Bhagavad Gita');
+    await page.locator('#abp-exact-submit').click();
+    const read = source.getByRole('link',{name:'Read original here'});
+    await read.waitFor();
+    assert.equal(await read.getAttribute('href'), '../reader/bhagavad-gita/');
+    assert.match(await source.textContent(), /Original Sanskrit/);
+    assert.equal(full.length, 0, 'both known-source journeys avoid the full index pair');
+    const q = await [...lightweight].reduce(async (previous,name) => (await previous) +
+      gzipSync(await readFile(path.join(site,name))).length, Promise.resolve(0));
+    assert.ok(q < 1_000_000, 'transferred search-index inputs for both quick titles are under 1 MB gzip-equivalent');
+    await page.getByRole('button',{name:'Search full catalogue'}).click();
+    await page.waitForURL(/full=1/);
+    assert.equal(full.length, 2, 'the explicit full search releases the intact full index pair');
+    assert.ok(await page.locator('#abp-results tr').count());
+    await context.close();
+    console.log(`PASS quick Find, original-language source, preserved recording-search action and explicit full catalogue at ${width}px (${q} gzip-equivalent index bytes)`);
   }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
   const page = await context.newPage();

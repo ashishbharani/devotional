@@ -10,6 +10,7 @@ copyright: Hindu Divine Cosmos · Collected &amp; compiled by Ashish Bharani · 
 docs_dir: docs
 hooks:
   - hooks/generate.py
+  - hooks/seo.py
 
 theme:
   name: material

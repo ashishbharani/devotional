@@ -262,6 +262,35 @@ try {
     console.log(`PASS browser viewport ${width}: Today, keyboard disclosures, daily, location, Vriddhi, monthly, layout, console`);
     await context.close();
   }
+  // Follow the actual cross-tool navigation; only a civil date is shared in URLs.
+  const scoped = await browser.newContext({ viewport:{width:390,height:844}, serviceWorkers:"block" });
+  await scoped.route("https://fonts.googleapis.com/**", r => r.fulfill({body:"",contentType:"text/css"}));
+  const scopedPage = await scoped.newPage();
+  await scopedPage.goto(base + "panchang/?date=2026-01-10");
+  await ready(scopedPage);
+  await scopedPage.locator("[data-panchang-change-city]").click();
+  await scopedPage.locator("[data-panchang-location]").fill("Mumbai, Maharashtra");
+  await scopedPage.locator("[data-panchang-convention]").selectOption("purnimanta");
+  await scopedPage.waitForFunction(() => document.querySelector("[data-panchang-setting=convention]")?.textContent === "Purnimanta");
+  const route = path => scopedPage.locator(`[data-panchang-route="${path}"]`);
+  await route("hindu-calendar").click();
+  await scopedPage.waitForURL("**/hindu-calendar/?date=2026-01-10");
+  await ready(scopedPage);
+  assert.equal(await scopedPage.locator("[data-calendar-month]").inputValue(),"1");
+  assert.match(await scopedPage.locator("[data-panchang-setting=place]").innerText(),/Mumbai.*Asia\/Kolkata/);
+  assert.equal(await scopedPage.locator("[data-panchang-setting=convention]").innerText(),"Purnimanta");
+  await route("date-converter").click();
+  await scopedPage.waitForURL("**/date-converter/?date=2026-01-10");
+  await scopedPage.waitForFunction(() => document.querySelector("[data-convert-gregorian]")?.value === "2026-01-10");
+  assert.equal(await scopedPage.locator("[data-convert-gregorian]").inputValue(),"2026-01-10");
+  assert.equal(await scopedPage.locator("[data-panchang-setting=convention]").innerText(),"Purnimanta");
+  await route("panchang").click();
+  await scopedPage.waitForURL("**/panchang/?date=2026-01-10");
+  await ready(scopedPage);
+  assert.match(await scopedPage.locator(".hdc-panchang-orientation").innerText(),/Mumbai[\s\S]*Purnimanta/);
+  assert.deepEqual([...new URL(scopedPage.url()).searchParams.keys()],["date"]);
+  await scoped.close();
+  console.log("PASS daily/monthly/converter links preserve civil date and shared Mumbai / Purnimanta context without adding location data to the URL");
   // Engine/module failure must yield an honest message rather than stale data.
   const context = await browser.newContext({ serviceWorkers: "block" });
   const page = await context.newPage();

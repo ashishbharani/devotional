@@ -371,3 +371,106 @@ html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-th
   .hdc-threshold .udhc-intro { margin-block:.35rem .55rem; }
   .hdc-threshold .udhc-search { margin-block:.5rem; }
 }
+
+/* Real browse and reading links before the longer catalogues. */
+.md-typeset .hdc-early-content {
+  margin-block: .45rem .7rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--abp-gold);
+  border-radius: .55rem;
+  background: var(--abp-paper-2);
+  color: var(--abp-ink);
+}
+.md-typeset .hdc-early-content h2 {
+  margin: 0 0 .3rem;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.md-typeset .hdc-early-content ul {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .25rem .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .hdc-early-content li { margin: 0; }
+.md-typeset .hdc-early-content a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .18rem .3rem;
+  color: var(--abp-link);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.md-typeset :is(.hdc-early-content a, .hdc-ask-examples button):focus-visible {
+  outline: 3px solid var(--abp-focus);
+  outline-offset: 2px;
+}
+.md-typeset .hdc-library-guide .hdc-library-access {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  min-height:44px;
+  cursor:pointer;
+}
+.hdc-library-access input { accent-color: var(--abp-link); }
+.hdc-ask-examples {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  margin-block:.5rem;
+}
+.hdc-ask-examples button {
+  min-height:44px;
+  padding:.35rem .55rem;
+  border:1px solid currentColor;
+  border-radius:.4rem;
+  color:var(--abp-link);
+  background:var(--abp-paper-2);
+  font:inherit;
+  cursor:pointer;
+}
+@media (min-width: 60em) {
+  .md-typeset .hdc-early-content ul { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:34em) {
+  .md-typeset .udhc-home .hdc-daily { padding-block-start: .5rem; }
+  .md-typeset .udhc-home .hdc-daily > .udhc-kicker { display:none; }
+  .md-typeset .udhc-home .hdc-daily > h2 { margin-block: 0 .3rem; }
+  .md-typeset .udhc-home .hdc-daily > details > summary { padding-block: .7rem; }
+}
+
+/* Compact context and cross-links for the related calendar tools. */
+.md-typeset .hdc-panchang-setting-context {
+ display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem .85rem;
+ margin:.25rem 0 .6rem; font-size:.72rem; color:var(--abp-ink-2);
+}
+.hdc-panchang-setting-context > span { overflow-wrap:anywhere; }
+.hdc-panchang-crosslinks { display:flex; flex-wrap:wrap; gap:.25rem .8rem; align-items:center; margin:.3rem 0; }
+.md-typeset .hdc-panchang-crosslinks a {
+ display:inline-flex; align-items:center; min-height:44px;
+ font-weight:700; text-decoration:underline; text-underline-offset:.15em;
+}
+
+/* Bring the first book closer without hiding any filters or shelf links. */
+.md-typeset .hdc-early-content:has(> #hdc-originals-title) { margin-block:.3rem .45rem; padding-block:.35rem; }
+.md-typeset .hdc-early-content:has(> #hdc-originals-title) ul { row-gap:0; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide { padding-block:.32rem; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-filter]:not([hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+}
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-filter] > :is(label:first-child,.hdc-library-query) { grid-column:1/-1; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-query { flex-wrap:nowrap; margin-block-start:.3rem; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-query input { flex-basis:0; }
+.md-typeset:has(#hdc-originals-title) .hdc-library-guide [data-library-count] { margin:0 0 0 .35rem; max-width:12ch; text-align:end; }
+.md-typeset:has(#hdc-originals-title) h2.abp-shelf { margin-block:.65rem .4rem; }
+@media (max-width:34em) {
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-titlebar { margin-block-end:.42rem; padding-block:.42rem; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-sacred-intro { margin-block-end:.42rem; }
+  .md-typeset:has(#hdc-originals-title) .hdc-library-guide nav { padding-block:.08rem; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-library-help { margin-block:.24rem; line-height:1.35; }
+  .md-typeset .abp-sacred-page:has(#hdc-originals-title) .abp-book { padding-block-start:.55rem; }
+  .md-typeset #hdc-originals-title { margin-block-end:.15rem; }
+}

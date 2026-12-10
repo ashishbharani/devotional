@@ -17,10 +17,10 @@ def daily_darshan(panchang, practice_preview=False):
         '<section class="udhc-section hdc-daily" aria-labelledby="hdc-daily-title">'
         '<p class="udhc-kicker">Your daily devotional companion</p>'
         '<h2 id="hdc-daily-title">Daily Darshan</h2>'
-        '<p class="udhc-section-intro">Begin with your local Panchang, choose a prayer or reading, '
-        'or return to your private practice. Your path is yours to choose.</p>'
         + panchang
-        + '<nav class="hdc-daily-paths" aria-label="Daily devotional paths">'
+        + '<p class="udhc-section-intro">Begin with your local Panchang, choose a prayer or reading, '
+        'or return to your private practice. Your path is yours to choose.</p>'
+        '<nav class="hdc-daily-paths" aria-label="Daily devotional paths">'
         '<a href="japa-counter/">Begin Daily Prayer <span>Open the private Japa counter</span></a>'
         '<a href="categories/01-deities-sub-deities-and-divine-forms/">Explore Deities <span>Browse existing divine forms and traditions</span></a>'
         '<a href="library/">Read Sacred Texts <span>Open the existing Books Library</span></a>'
@@ -86,6 +86,11 @@ def hero(practice_preview=False):
         '<div class="udhc-sacred-strip"><span aria-hidden="true">✦</span> '
         '<span lang="sa">ॐ सर्वे भवन्तु सुखिनः</span> · THE LIGHT OF DEVOTION · THE WISDOM OF BHARAT '
         '<span aria-hidden="true">✦</span></div>'
+    )
+
+
+def home_destinations():
+    return (
         '<details class="udhc-home-links"><summary>More homepage links</summary>'
         '<nav class="udhc-quick-nav" aria-label="Homepage destinations">'
         + ''.join(f'<a href="{url}">{name}</a>' for name, url in [

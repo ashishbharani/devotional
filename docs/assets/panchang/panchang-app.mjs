@@ -44,6 +44,26 @@ function setText(root, field, value) {
   root.querySelectorAll(`[data-panchang-field="${field}"]`).forEach((element) => { element.textContent = value; });
 }
 
+function selectedDateFromURL() {
+  const value = new URL(location.href).searchParams.get("date");
+  return parseDateKey(value) ? value : null;
+}
+
+function scopeContext(root, state, date) {
+  const put = (field, value) => {
+    root.querySelectorAll(`[data-panchang-setting="${field}"]`).forEach(node => { node.textContent = value; });
+  };
+  put("place", `${state.location.name} · ${state.location.timezone}`);
+  put("convention", state.convention === "purnimanta" ? "Purnimanta" : "Amanta");
+  for (const link of root.querySelectorAll("[data-panchang-route]")) {
+    // Only a civil date crosses pages; no location or personal settings are
+    // added to the URL. Existing device-only location state stays unchanged.
+    const url = new URL(link.dataset.panchangRoute + "/", root._siteRoot);
+    if (parseDateKey(date)) url.searchParams.set("date", date);
+    link.href = url.href;
+  }
+}
+
 function observances(result) {
   return [...new Set(observanceNames(result))];
 }
@@ -243,6 +263,7 @@ async function renderFull(root, state, isCurrent = () => true) {
   const input = root.querySelector("[data-panchang-date]");
   const selected = parseDateKey(input?.value) ? input.value : partsDate(new Date(), state.location.timezone);
   if (input) input.value = selected;
+  scopeContext(root, state, selected);
   setStatus(root, "Calculating Panchang…", "loading");
   const result = await calculatePanchangDay(selected, state);
   if (!isCurrent()) return;
@@ -287,6 +308,12 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   const year = Math.min(2200, Math.max(1800, Number(yearInput.value) || now.year));
   monthInput.value = month;
   yearInput.value = year;
+  const incoming = selectedDateFromURL(), parts = parseDateKey(incoming);
+  const selected = parts?.year === year && parts.month === month ? incoming : dateKeyFromParts({ year, month, day: 1 });
+  scopeContext(root, state, selected);
+  const url = new URL(location.href);
+  url.searchParams.set("date", selected);
+  history.replaceState(history.state, "", url);
   setStatus(root, "Calculating the monthly Hindu calendar…", "loading");
   const grid = root.querySelector("[data-calendar-grid]");
   grid.replaceChildren();
@@ -437,8 +464,7 @@ async function convertHindu(root, state, current = () => true) {
 
 function setupFullNavigation(root, refresh) {
   const input = root.querySelector("[data-panchang-date]");
-  const queryDate = new URL(location.href).searchParams.get("date");
-  input.value = parseDateKey(queryDate) ? queryDate : partsDate(new Date(), root._panchangSettings.location.timezone);
+  input.value = selectedDateFromURL() || partsDate(new Date(), root._panchangSettings.location.timezone);
   input.addEventListener("change", refresh);
   root.querySelectorAll("[data-date-shift]").forEach((button) => button.addEventListener("click", () => {
     const current = parseDateKey(input.value) ? input.value : partsDate(new Date(), root._panchangSettings.location.timezone);
@@ -454,9 +480,9 @@ function setupFullNavigation(root, refresh) {
 function setupCalendarNavigation(root, refresh) {
   const month = root.querySelector("[data-calendar-month]");
   const year = root.querySelector("[data-calendar-year]");
-  const now = localDateParts(new Date(), root._panchangSettings.location.timezone);
-  month.value = now.month;
-  year.value = now.year;
+  const initial = parseDateKey(selectedDateFromURL()) || localDateParts(new Date(), root._panchangSettings.location.timezone);
+  month.value = initial.month;
+  year.value = initial.year;
   const shift = (amount) => {
     const date = new Date(Date.UTC(Number(year.value), Number(month.value) - 1 + amount, 1));
     month.value = date.getUTCMonth() + 1;
@@ -466,6 +492,11 @@ function setupCalendarNavigation(root, refresh) {
   root.querySelector("[data-month-prev]")?.addEventListener("click", () => shift(-1));
   root.querySelector("[data-month-next]")?.addEventListener("click", () => shift(1));
   root.querySelector("[data-month-today]")?.addEventListener("click", () => {
+    const today = new Date();
+    const now = localDateParts(today, root._panchangSettings.location.timezone);
+    const url = new URL(location.href);
+    url.searchParams.set("date", partsDate(today, root._panchangSettings.location.timezone));
+    history.replaceState(history.state, "", url);
     month.value = now.month;
     year.value = now.year;
     refresh();
@@ -476,7 +507,10 @@ function setupCalendarNavigation(root, refresh) {
 
 function setupConverter(root, state) {
   const today = partsDate(new Date(), state.location.timezone);
-  root.querySelector("[data-convert-gregorian]").value = today;
+  const date = root.querySelector("[data-convert-gregorian]");
+  date.value = selectedDateFromURL() || today;
+  scopeContext(root, state, date.value);
+  date.addEventListener("change", () => scopeContext(root, state, date.value));
   const modeButtons = root.querySelectorAll("[name=abp-converter-mode]");
   const updateMode = () => {
     const mode = root.querySelector("[name=abp-converter-mode]:checked").value;
@@ -519,6 +553,7 @@ export function initializePanchang(root, { siteRoot }) {
       if (view === "full") await renderFull(root, state, current);
       if (view === "calendar") await renderCalendar(root, state, current);
       if (view === "converter") {
+        scopeContext(root, state, root.querySelector("[data-convert-gregorian]").value);
         root._converterGeneration = (root._converterGeneration || 0) + 1;
         root.querySelector("[data-converter-output]").hidden = true;
         setStatus(root, "Location updated. Convert to update results.");

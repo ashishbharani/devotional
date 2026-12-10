@@ -1,6 +1,9 @@
 <section class="hdc-puja" data-living-puja aria-label="Puja muhurta" lang="en" hidden>
- <h2>Puja muhurta</h2>
- <p>Choose your city to see a published local worship window. Timings follow the named tradition and may differ elsewhere.</p>
- <label>City for puja timings <select data-puja-city><option value="">Choose a city</option></select></label>
+ <h2>Published festival puja windows</h2>
+ <p>These are sourced windows for a named festival, city and tradition. They are not Panchang calculations or general observance dates.</p>
+ <p data-puja-coverage>Checking verified city coverage…</p>
+ <label>City for puja timings <select data-puja-city aria-describedby="hdc-puja-city-help"><option value="">Choose a city</option></select></label>
+ <p id="hdc-puja-city-help">This choice does not change your Panchang location. We never substitute another city’s timing.</p>
+ <p data-puja-message role="status"></p>
  <div data-puja-times aria-live="polite"></div>
 </section>

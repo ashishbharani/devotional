@@ -7,6 +7,9 @@
   const config = window.abpFirebaseConfig || {};
   const configured = ["apiKey", "authDomain", "projectId", "appId"]
     .every((key) => config[key] && config[key] !== "REPLACE_ME");
+  // Shared with local favourites. A legacy account scope only decides whether
+  // to try restoring Firebase; it is never proof of authentication.
+  const accountScopeKey = "udhc-last-favourite-scope";
   const observers = new Set();
   let state = { user: null, configured, ready: false, error: null };
   let servicesPromise = null;
@@ -90,7 +93,18 @@
     return () => observers.delete(callback);
   }
 
-  window.abpFirebase = { configured, observe, services, signIn, signOut, readFavourites, writeFavourites, friendlyError };
-  if (configured) services().catch(() => {});
+  function hasPriorAccountScope() {
+    try {
+      const scope = window.localStorage.getItem(accountScopeKey);
+      return Boolean(scope && scope !== "guest");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  window.abpFirebase = { configured, accountScopeKey, observe, services, signIn, signOut, readFavourites, writeFavourites, friendlyError };
+  // Public browsing and guest favourites need no provider requests. Returning
+  // signed-in browsers keep their existing session restoration behaviour.
+  if (configured && hasPriorAccountScope()) services().catch(() => {});
   else queueMicrotask(() => publish({ ready: true }));
 })();

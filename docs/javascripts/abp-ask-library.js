@@ -77,6 +77,16 @@
       fallback(query || input.value.trim(), language);
     });
     input.addEventListener("input", reset);
+    const examples = panel.querySelector("[data-ask-examples]");
+    if (examples) {
+      examples.hidden = false;
+      for (const button of examples.querySelectorAll("[data-ask-example]")) {
+        button.addEventListener("click", () => {
+          input.value = button.dataset.askExample;
+          form.requestSubmit();
+        });
+      }
+    }
   }
   if (typeof document$ !== "undefined") document$.subscribe(init);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

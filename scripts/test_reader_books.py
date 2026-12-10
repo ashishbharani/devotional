@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from hooks.reader_books import DATA, generated_pages, load_books, pages
+from hooks.reader_books import DATA, generated_pages, hub, load_books, pages
 from scripts.audit_hosted_translations import Texts
 
 books = load_books()
@@ -103,3 +103,12 @@ if len(sys.argv)>1:
         assert all('Text source and reuse' not in body and 'Text source, edition and reuse' not in body for _,_,body in generated)
     else:assert not (site/'assets/reader-books').exists()
     print(f'PASS Reader book routes, links, source downloads and release gate: {sys.argv[1]}')
+
+from hooks.reader_translations import review_inventory
+coverage = review_inventory(books)["books"]
+hub_text = hub()
+assert 'id="translation-coverage"' in hub_text
+assert 'does not translate the scripture' in hub_text
+unavailable = sum(not any(v["reviewedPassages"] for v in b["languages"].values()) for b in coverage.values())
+assert hub_text.count("No reviewed on-site passage translations yet") == unavailable
+print("PASS Reader availability is generated from the reviewed-passage inventory, separate from interface languages")

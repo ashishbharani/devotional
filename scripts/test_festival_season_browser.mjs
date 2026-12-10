@@ -31,9 +31,15 @@ try {
   await at(instant);
   if (visible) {
    await panel.waitFor({state:'visible'});
+   assert.match(await panel.locator('[data-puja-coverage]').innerText(), /3 festival windows for Mumbai and New Delhi/);
+   assert.match(await panel.innerText(), /not Panchang calculations or general observance dates/);
+   await city.selectOption('unsupported');
+   assert.match(await panel.locator('[data-puja-message]').innerText(), /No verified festival puja window/);
+   assert.equal(await panel.locator('article').count(),0);
    await city.selectOption({label:'New Delhi'});
    assert.match(await panel.innerText(),/Shivaratri/i);
    assert.match(await panel.innerText(),/Published window:/);
+   assert.match(await panel.innerText(),/after midnight/);
    assert.match(await panel.innerText(),/7 Mar 2027/i);
    assert.match(await panel.innerText(),/12:07\s*am/i);
    assert.match(await panel.innerText(),/12:57\s*am/i);
@@ -44,6 +50,16 @@ try {
    assert.equal(await panel.locator('article').count(),0);
   }
  }
+ await page.locator('[data-panchang-change-city]').click();
+ assert.match(await page.locator('[data-puja-coverage-tip]').innerText(), /3 festival windows for Mumbai and New Delhi/);
+ assert.equal(await panel.isVisible(),false,'Coverage metadata must not reveal gated times');
+
+ await at('2027-10-23T06:00:00Z');
+ await city.selectOption({label:'New Delhi'});
+ assert.match(await panel.innerText(), /Diwali/i);
+ await city.selectOption({label:'Mumbai'});
+ assert.match(await panel.locator('[data-puja-message]').innerText(), /No verified festival puja window is currently open for this city/);
+ assert.equal(await panel.locator('article').count(),0,'Never substitute Delhi for Mumbai');
  const season=page.locator('[data-living-season]');
  if(release){
   await at('2027-01-01T06:00:00Z','');

@@ -3,13 +3,13 @@
 
 {#- Canonical public branding comes from mkdocs.yml. -#}
 {% set brand_name = config.site_name %}
-{% set document_title = brand_name if page.is_homepage else (page.title or "Page not found") ~ " | " ~ brand_name %}
+{% set document_title = brand_name if page.is_homepage else ((page.meta and page.meta.hdc_document_title) or page.title or "Page not found") ~ " | " ~ brand_name %}
 {% set social_description = (page.meta and page.meta.description) or (('Explore the existing devotional catalogue: ' ~ page.title ~ ' — ' ~ page.meta.abp_category) if config.extra.hdc_practice_preview and page.meta and page.meta.abp_category else config.site_description) %}
 {# Approved square artwork, absolute URL for crawlers (including nested routes). #}
 {% set social_image = config.site_url ~ 'assets/images/hdc-brand/icon-512.png' %}
 
 {% block htmltitle %}
-  <title>{{ document_title }}</title>
+  <title>{{ document_title | e }}</title>
 {% endblock %}
 
 {#- Mobile-first head: notch-aware viewport, normal browser icons, per-scheme browser chrome colour -#}
@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="{{ social_description }}">
   <meta name="author" content="{{ config.site_author }}">
-  {% if config.extra.hdc_practice_preview and page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots }}">{% endif %}
+  {% if page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots | e }}">{% elif not page %}<meta name="robots" content="noindex,follow">{% endif %}
   {% if page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#590817">

@@ -8,6 +8,7 @@ description: Search existing devotional works or browse documented deities, trad
 Search for a work you know, or browse by deity, tradition or book.
 
 <section class="hdc-practice" data-discovery aria-label="Explore devotional works">
+<!-- HDC_DISCOVERY_START -->
 <form id="filters" action="../find/" method="get" role="search" aria-label="Explore existing works">
 <label>Title, deity or phrase <input type="search" name="w" placeholder="Try Hanuman Chalisa"></label>
 <!-- HDC_DISCOVERY_FILTERS -->

@@ -197,6 +197,25 @@
       window.addEventListener('hashchange',()=>revealPassage(location.hash.slice(1)),{signal:controller.signal});
       on('[data-reader-clear]','click',()=>persist(value=>({...value,...(byId.has(primary)?{bookmark:false,read:false}:{}),history:[],passages:{...value.passages,...Object.fromEntries(passages.map(p=>[p.id,{...value.passages?.[p.id],bookmark:false,read:false}]))}})));
       on('[data-reader-print]','click',()=>window.print());
+      on('[data-reader-cite]','click',async()=>{
+        const href=readingLink(location.pathname,active.id);
+        const title=readerTitles[root.dataset.readerBook];
+        if(!href||!title)return;
+        const unit=active.querySelector('h2')?.textContent.trim()||active.id;
+        const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Hindu Divine Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error('manual');
+          await navigator.clipboard.writeText(citation);
+          if(root.isConnected)status.textContent='Passage citation copied.';
+        }catch(_){
+          if(!root.isConnected)return;
+          const field=q('[data-reader-citation]');
+          if(!field)return;
+          field.hidden=false;
+          const text=field.querySelector('textarea');text.value=citation;text.focus();text.select();
+          status.textContent='Copy the passage citation manually below.';
+        }
+      });
       on('[data-reader-share]','click',async()=>{
         const url=new URL(location.pathname,location.origin);url.hash=active.id;
         try {
