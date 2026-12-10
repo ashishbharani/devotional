@@ -252,8 +252,15 @@ export class SearchEngine {
       seen.add(work[6]);
       const title = this.titles[index];
       const exact = full && title === full, titleMatch = full && title.includes(full);
-      const score = exact ? 1500 : workMatches.has(index) ? 1400 : titleMatch ? 1200 : direct.has(index) ? 900 : child.has(index) ? 600 : parent.has(index) ? 300 : 500;
-      const reason = exact ? 'Exact work title' : workMatches.has(index) ? 'Verified alternative work title' : titleMatch ? 'Work title match' : direct.has(index)
+      // Respect explicit language/form filters and exact titles first. A
+      // leading honorific is not an adaptation, and a descriptive variant
+      // should not outrank a plain title in the requested language.
+      const honorific = titleMatch && !exact && full.includes(' ') &&
+        title.replace(/^(?:(?:shri|shree|sri|श्री) )+/, '') === full;
+      const variant = titleMatch && !exact && !honorific &&
+        /^(?:screen rendition|film rendition|commentary|explained)(?: |$)/.test(title.slice(title.indexOf(full) + full.length).trim());
+      const score = exact ? 1500 : honorific ? 1450 : variant ? 1120 : workMatches.has(index) ? 1400 : titleMatch ? 1200 : direct.has(index) ? 900 : child.has(index) ? 600 : parent.has(index) ? 300 : 500;
+      const reason = exact ? 'Exact work title' : honorific ? 'Work title with honorific' : variant ? 'Adaptation or commentary' : workMatches.has(index) ? 'Verified alternative work title' : titleMatch ? 'Work title match' : direct.has(index)
         ? `Matched through alternate name: ${identities.map(e => e.matched).join(' / ')}`
         : parent.has(index) ? `Broader related deity: ${[...parentIds].map(id => this.entities.get(id).name).join(' / ')}`
         : child.has(index) ? 'Verified related devotional form' : nodeRows.has(index) ? 'Canonical section match' : 'Title, hierarchy or recorded metadata match';

@@ -12,7 +12,7 @@ try {
     const hero = page.locator("[data-hdc-threshold]");
     const button = hero.locator("[data-hdc-motion]");
     await button.waitFor();
-    await page.waitForFunction(() => document.querySelector("[data-hdc-motion]")?.getAttribute("aria-pressed") === "true");
+    await page.waitForFunction(() => document.querySelector("[data-hdc-motion]")?.getAttribute("data-motion-state") === "playing");
     assert.equal(await hero.getAttribute("data-hdc-cinematic"),"");
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForFunction(() => document.querySelector("[data-hdc-threshold]")?.hasAttribute("data-hdc-paused"));
@@ -20,29 +20,37 @@ try {
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForFunction(() => !document.querySelector("[data-hdc-threshold]")?.hasAttribute("data-hdc-paused"));
     await button.focus(); await page.keyboard.press("Space");
-    assert.equal(await button.getAttribute("aria-pressed"),"false");
-    assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    assert.equal(await button.getAttribute("data-motion-state"),"paused");
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),"");
+    assert.equal(await button.innerText(),"Resume scene");
+    assert.equal(await artPlayState(),"paused");
     function artPlayState() { return hero.locator(".udhc-hero-art img").evaluate(img => getComputedStyle(img).animationPlayState); }
     const art=hero.locator(".udhc-hero-art img");
     assert.equal(await art.evaluate(img => img.complete && img.naturalWidth > 0),true);
-    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"none");
+    assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"hdc-threshold-drift");
     assert.equal(await hero.locator(".hdc-threshold__frame").evaluate(el => getComputedStyle(el).pointerEvents),"none");
     if (process.env.HDC_PREVIEW_SHOTS) await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}.png`});
     const paths = hero.locator("nav a");
-    assert.deepEqual(await paths.evaluateAll(nodes => nodes.map(a => a.getAttribute("href"))),["library/","find/","panchang/"].map(path => new URL(path,base).href));
+    assert.deepEqual(await paths.evaluateAll(nodes => nodes.map(a => a.getAttribute("href"))),["library/","panchang/","master-index/"].map(path => new URL(path,base).href));
     for (const path of await paths.all()) await path.click({trial:true});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.equal(await page.locator(".abp-feedback-float").evaluate(e => getComputedStyle(e).position),"static");
     await button.focus(); await page.keyboard.press("Space");
-    assert.equal(await button.getAttribute("aria-pressed"),"true");
+    assert.equal(await button.getAttribute("data-motion-state"),"playing");
     assert.equal(await art.evaluate(img => getComputedStyle(img).animationName),"hdc-threshold-drift");
     assert.equal(await hero.locator(".hdc-threshold__light").evaluate(el => getComputedStyle(el).animationName),"hdc-lamplight");
     if (process.env.HDC_PREVIEW_SHOTS) {
       await page.waitForTimeout(1100);
       await page.screenshot({path:`${process.env.HDC_PREVIEW_SHOTS}/threshold-${width}-motion.png`});
     }
-    await page.keyboard.press("Space");
+    await hero.evaluate(el => el.querySelector("img").dispatchEvent(new AnimationEvent("animationend",{animationName:"hdc-threshold-drift",bubbles:true})));
     assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);
+    assert.equal(await button.innerText(),"Replay scene");
+    await page.reload();
+    await button.waitFor();
+    assert.equal(await button.innerText(),"Replay scene","opening only runs automatically once per tab session");
+    await button.click();
+    assert.equal(await hero.getAttribute("data-hdc-cinematic"),"");
     await page.emulateMedia({reducedMotion:"reduce"});
     await button.waitFor({state:"hidden"});
     assert.equal(await hero.getAttribute("data-hdc-cinematic"),null);

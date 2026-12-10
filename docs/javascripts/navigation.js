@@ -43,6 +43,23 @@
     }
   }
   matchMedia(compactQuery).addEventListener('change', arrangeControls);
+  // The browser can consider a keyboard target in view even when our fixed
+  // dock covers it. Adjust only a focused page control that intersects it.
+  document.addEventListener('focusin', event => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.closest('.md-main, .md-footer')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target || !target.matches(':focus-visible')) return;
+      const dock = document.querySelector('.hdc-bottom-navigation');
+      if (!dock || getComputedStyle(dock).visibility !== 'visible') return;
+      const bounds = dock.getBoundingClientRect(), focused = target.getBoundingClientRect();
+      if (bounds.height && focused.height && focused.left < bounds.right && focused.right > bounds.left &&
+          focused.bottom > bounds.top - 6 && focused.top < bounds.bottom) {
+        window.scrollBy({top: Math.ceil(focused.bottom - bounds.top + 8), behavior:'instant'});
+      }
+    });
+  });
+
   // A descendant of a registered non-home destination belongs to that
   // section. Never infer an external route or treat the homepage as a prefix.
   function routeMatch(path, destination) {
