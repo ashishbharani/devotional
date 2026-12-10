@@ -1205,3 +1205,45 @@ html { scroll-padding-top: 3.4rem; }
 
 .abp-table td.tier { overflow-wrap:anywhere; }
 .abp-country-note { font-size:.72rem; color:var(--abp-ink-3); }
+
+/* Related source information stays in its work row, separate from the media link. */
+.md-typeset .abp-table .abp-work-evidence {
+  clear: both; margin: .15rem 0 0; padding: 0; border: 0; box-shadow: none;
+  background: transparent; color: var(--abp-ink-3); font-size: .61rem; font-weight: 500;
+}
+.md-typeset .abp-work-evidence > summary {
+  display: inline-flex; align-items: center; gap: .25rem; min-height: 32px;
+  margin: 0; padding: 0 .15rem; background: transparent; color: var(--abp-link); cursor: pointer;
+}
+.md-typeset .abp-work-evidence > summary::before { content: "▸"; position: static; width: auto; height: auto; background: none; }
+.md-typeset .abp-work-evidence[open] > summary::before { content: "▾"; transform: none; }
+.md-typeset .abp-work-evidence > summary::after { content: none; }
+.md-typeset .abp-work-evidence > p { margin: .15rem 0; overflow-wrap: anywhere; }
+.md-typeset .abp-work-evidence > button {
+  display: inline-block; min-height: 32px; padding-inline: .15rem; color: var(--abp-link);
+  text-align: start; text-decoration: underline; cursor: pointer;
+}
+.md-typeset .abp-work-evidence > :is(summary,button):focus-visible {
+  outline: 2px solid var(--abp-focus); outline-offset: 1px;
+}
+.md-typeset .abp-catalogue-card-note { display: none; color: var(--abp-ink-3); font-size: .68rem; }
+html.abp-cards .md-typeset .abp-catalogue-card-note { display: block; }
+@media screen and (max-width: 60em) {
+  .md-typeset .abp-catalogue-card-note { display: block; }
+}
+@media (pointer: coarse) {
+  .md-typeset .abp-work-evidence > :is(summary,button) { min-height: 44px; }
+}
+
+.md-typeset .hdc-work-room {
+  max-inline-size: 36rem; margin: 1.25rem auto; padding: clamp(.9rem, 4vw, 2.2rem);
+  background: var(--abp-row); color: var(--abp-ink); border: 1px solid var(--abp-gold);
+  border-radius: .75rem; box-shadow: 0 .4rem 1.6rem var(--abp-shadow);
+}
+.md-typeset .hdc-work-room header { padding: 1rem 0; border-block-end: 1px solid var(--abp-gold); }
+.md-typeset .hdc-work-room h1 { margin: .25rem 0 .55rem; }
+.md-typeset .hdc-work-room h2 { font-size: 1rem; margin: 1.2rem 0 .45rem; }
+.md-typeset .hdc-work-room__label { color: var(--abp-ink-3); text-transform: uppercase; letter-spacing: .09em; font-size: .66rem; }
+.md-typeset .hdc-work-room__id { display: block; overflow-wrap: anywhere; font-size: .73rem; color: var(--abp-ink-3); }
+.md-typeset .hdc-work-room a { text-decoration: underline; text-underline-offset: .12em; }
+.md-typeset .hdc-work-room a:focus-visible { outline: 2px solid var(--abp-focus); outline-offset: 2px; }

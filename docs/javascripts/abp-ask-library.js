@@ -71,6 +71,7 @@
           + " Recording search opens YouTube; it is not a verified recording.";
         add("View catalogue reference", work[2]);
         add("Find recordings on YouTube", work[3]);
+        if (work[4]) add("Work overview", work[4]);
         return;
       }
       status.textContent = "No verified shortcut for this request. You can try the full catalogue instead.";

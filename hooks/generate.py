@@ -1024,6 +1024,28 @@ def part_nav(g, part, where="top") -> str:
     return f'<nav class="abp-parts" markdown="0" aria-label="{label}"><span aria-hidden="true">Page</span>{"".join(links)}</nav>\n'
 
 
+def work_evidence(work: dict) -> str:
+    """Describe only the evidence present in this row; preserve its outbound URL."""
+    source = work.get("source_v15")
+    page = source.get("page") if isinstance(source, dict) else None
+    if type(page) is int and page > 0 and work.get("_catalogue_v15"):
+        page_attr = f' data-source-page="{page}"'
+        source_text = f'Source: v15 publication, page {page}.'
+    else:
+        page_attr = ""
+        source_text = "No v15 page recorded for this work."
+    search = str(work.get("url", "")).startswith("https://www.youtube.com/results?")
+    availability = ("YouTube search results, not a verified recording." if search
+                    else "Playback is not verified by this catalogue.")
+    return (f'<details class="abp-work-evidence"{page_attr}><summary>Source &amp; availability</summary>'
+            f'<p>{source_text} {availability}</p>'
+            '<button type="button" data-work-correction aria-haspopup="dialog">Suggest a correction</button></details>')
+
+
+HANUMAN_CHALISA_ID = "HDL2-CWID-25F980F2BD34A2107382"
+HANUMAN_CHALISA_ROOM = "works/hanuman-chalisa/"
+
+
 def page_group(c, g, part):
     out = [titlebar(f"{c['num']}. {c['title']}", "", "abp-titlebar--cat")]
     head = "".join(f'<th class="{k}"{i18n_attr(h)}>{esc(h)}</th>' for h, k in COLUMNS)
@@ -1036,6 +1058,7 @@ def page_group(c, g, part):
         f"<thead><tr>{head}</tr></thead></table></div>\n"
         f'<div class="abp-groupbar" markdown="0"><h2 data-transliterate-ui>{esc(g["name"])}</h2><p>{info}</p></div>\n'
     )
+    out.append('<p class="abp-catalogue-card-note" markdown="0">Blank fields are omitted from compact cards.</p>')
     out.append(part_nav(g, part))
     if len(g["forms"]) > 1:
         here = {f["name"] for f in part["forms"]}
@@ -1063,12 +1086,13 @@ def page_group(c, g, part):
         for n, w in enumerate(f["works"], f["start"] + 1):
             rows.append(
                 f'<tr data-work-id="{esc(w["cwid"])}"'
-                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW else "") + ">"
+                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW or w["cwid"] == HANUMAN_CHALISA_ID else "") + ">"
                 + f'<td class="n">{n}</td>'
                 f'<th scope="row" class="w"><a href="{esc(w["url"])}" target="_blank" rel="noopener" title="Search YouTube for this work">'
                 f'<span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">{esc(w["title"])}</span></a>'
                 f'<button type="button" class="abp-favourite" data-work-id="{esc(w["cwid"])}" data-title="{esc(w["title"])}" data-location="{esc(canonical_location)}" '
-                'aria-pressed="false" data-i18n-aria="addFavourite" aria-label="Add to favourites"><span aria-hidden="true">♡</span></button></th>'
+                'aria-pressed="false" data-i18n-aria="addFavourite" aria-label="Add to favourites"><span aria-hidden="true">♡</span></button>'
+                + work_evidence(w) + "</th>"
                 + cell(w["language"], "lang", "Language")
                 + cell(w["form"], "form", "Form")
                 + country_cell(w)
@@ -1107,8 +1131,13 @@ def ask_library_records(d):
                     for work in form["works"]:
                         if work["title"].casefold() == "hanuman chalisa" and form["name"].casefold() == "chalisa":
                             anchor = "work-" + work["cwid"] if PRACTICE_PREVIEW else form["anchor"]
-                            works.append([work["title"], work["language"], rel("ask-library/", part["url"]) + "#" + anchor,
-                                          YT + quote_plus(work["title"])])
+                            entry = [work["title"], work["language"], rel("ask-library/", part["url"]) + "#" + anchor,
+                                     YT + quote_plus(work["title"])]
+                            if work["cwid"] == HANUMAN_CHALISA_ID and work.get("_catalogue_v15"):
+                                entry.append(rel("ask-library/", HANUMAN_CHALISA_ROOM))
+                                works.insert(0, entry)
+                            else:
+                                works.append(entry)
     books, verses = [], {}
     if PRACTICE_PREVIEW:
         from hooks.reader_books import load_books, pages
@@ -1121,6 +1150,40 @@ def ask_library_records(d):
                         path = "../" + page["path"]
                         verses.setdefault(chapter, {}).setdefault(path, []).append(verse)
     return {"works": works, "books": books, "verses": verses}
+
+
+def page_hanuman_chalisa(d):
+    """Build a quiet work overview from the exact existing v15 row, never title guesses."""
+    matches = [
+        (part["url"], work)
+        for category in d["categories"] if int(category["num"]) == 1
+        for group in category["merged"] if group["name"].casefold() == "hanuman"
+        for part in group["parts"]
+        for form in part["forms"] if form["name"].casefold() == "chalisa"
+        for work in form["works"] if work["cwid"] == HANUMAN_CHALISA_ID and work.get("_catalogue_v15")
+    ]
+    if len(matches) != 1:
+        raise ValueError("Hanuman Chalisa work overview needs exactly one canonical v15 row")
+    path, work = matches[0]
+    if (work["title"], work["language"]) != ("Hanuman Chalisa", "Awadhi") or not work["url"].startswith(YT):
+        raise ValueError("Review the Hanuman Chalisa work overview: verified source facts changed")
+    catalogue = rel(HANUMAN_CHALISA_ROOM, path) + "#work-" + work["cwid"]
+    source = work.get("source_v15")
+    page = source.get("page") if isinstance(source, dict) else None
+    citation = f"v15 publication, page {page}" if type(page) is int and page > 0 else "v15 catalogue entry; page not recorded"
+    return (
+        '<article class="hdc-work-room" aria-labelledby="work-overview-title" markdown="0">'
+        f'<p><a href="{rel(HANUMAN_CHALISA_ROOM, "ask-library/")}">← Back to Ask the Library</a></p>'
+        '<header><p class="hdc-work-room__label">Reading room · Work overview</p>'
+        f'<h1 id="work-overview-title">{esc(work["title"])}</h1>'
+        '<p>Original language: <strong>Awadhi</strong>. No full text or verified Hindi translation is hosted on this page.</p></header>'
+        '<section aria-labelledby="work-formats"><h2 id="work-formats">Available formats</h2><ul>'
+        f'<li><a href="{esc(catalogue)}">View catalogue reference</a> · Source record and details</li>'
+        f'<li><a href="{esc(work["url"])}">Find recordings on YouTube</a> · Search results, not a verified recording</li>'
+        '</ul></section><section aria-labelledby="work-source"><h2 id="work-source">Source</h2>'
+        f'<p>{esc(citation)}. <span class="hdc-work-room__id">Record ID: {esc(work["cwid"])}</span></p>'
+        '</section></article>'
+    )
 
 
 def page_ask_library(d):
@@ -1546,6 +1609,8 @@ def discovery_paths(d):
 
 
 def on_page_markdown(markdown, page, config, **kw):
+    if page.file.src_uri == "works/hanuman-chalisa/index.md":
+        markdown = markdown.replace("<!-- HDC_HANUMAN_CHALISA -->", page_hanuman_chalisa(load()))
     if page.file.src_uri == "catalogue-updates.md":
         from hooks.catalogue_updates import render_updates
         markdown = markdown.replace("<!-- HDC_CATALOGUE_UPDATES -->", render_updates(load(), PRACTICE_PREVIEW))

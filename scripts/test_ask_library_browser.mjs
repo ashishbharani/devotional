@@ -23,6 +23,9 @@ try {
     const href = await ref.getAttribute("href");
     assert.match(href, /hanuman\/(?:part-\d+\/)?#work-HDL2-CWID-[A-F0-9]{20}$/);
     assert.match(await page.getByRole("link", {name:"Find recordings on YouTube"}).getAttribute("href"), /^https:\/\/www\.youtube\.com\/results/);
+    const overview = page.getByRole("link", { name: "Work overview", exact: true });
+    const overviewURL = await overview.getAttribute("href");
+    assert.match(overviewURL, /works\/hanuman-chalisa\/$/);
     await input.fill("Take me to Gita 2.47");
     await input.press("Enter");
     const reader = page.getByRole("link", {name:"Read Bhagavad Gita 2.47"});
@@ -37,6 +40,15 @@ try {
     assert.match(await page.getByRole("link", {name:"Search the full catalogue"}).getAttribute("href"), /find\/\?w=Gita\+2\.999/);
     assert.deepEqual(heavyRequests, []);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.goto(new URL(overviewURL, base + "ask-library/").href);
+    assert.equal(await page.getByRole("heading", { name:"Hanuman Chalisa", level:1, exact:true }).count(), 1);
+    assert.match(await page.locator(".hdc-work-room").innerText(), /Awadhi.*No full text or verified Hindi translation/);
+    const workSource = new URL(await page.getByRole("link", { name:"View catalogue reference", exact:true }).getAttribute("href"), page.url());
+    assert.equal(workSource.href, new URL(href, base + "ask-library/").href);
+    assert.equal(await page.getByRole("link", { name:"Find recordings on YouTube", exact:true }).getAttribute("href"), "https://www.youtube.com/results?search_query=Hanuman+Chalisa");
+    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
+    assert.equal(await page.locator('.abp-sacred-intro, [data-festival-experience], [data-living-festival]').count(), 0);
+    assert.deepEqual(heavyRequests, []);
     await page.goto(new URL(target, base + "ask-library/").href);
     assert.equal(await page.locator("#gita-2-47[data-reader-passage]").count(), 1);
     await page.goto(new URL(href, base + "ask-library/").href);
