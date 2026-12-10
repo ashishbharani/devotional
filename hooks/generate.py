@@ -115,6 +115,7 @@ VALUE_I18N = {
 _data: dict | None = None
 _pages: list[dict] = []  # linear reading order
 _section_navigation: dict = {}
+_discovery_filters: str = ""
 
 
 # --------------------------------------------------------------------------- helpers
@@ -1364,10 +1365,32 @@ def canonical_section_navigation(d):
     return neighbours
 
 
+def discovery_filters(data):
+    """Render native filter options from the same compact catalogue as Find."""
+    categories = sorted({row[1]: row[3] for row in data["places"]}.items())
+    fields = (
+        ("category", "Category", "All categories", categories),
+        ("language", "Language", "All languages", [(v, v) for v in data["langs"]]),
+        ("form", "Devotional form", "All forms", [(v, v) for v in data["forms"]]),
+    )
+    return "\n".join(
+        f'<label>{esc(label)} <select name="{name}"><option value="">{esc(empty)}</option>'
+        + "".join(f'<option value="{esc(str(value))}">{esc(text)}</option>' for value, text in values)
+        + "</select></label>"
+        for name, label, empty, values in fields
+    )
+
+
 def discovery_paths(d):
     """Preview discovery derived from existing catalogue groups; no new classifications."""
     categories = {c["num"]: c for c in d["categories"]}
-    out = ['<h2 id="featured-devotion">Explore devotional identities</h2><div class="abp-cards" data-discovery-cards>']
+    out = [
+        '<nav aria-label="Choose how to explore" class="hdc-core-journey">'
+        '<a href="#featured-devotion">Browse by deity</a>'
+        '<a href="#documented-pathways">Browse by tradition</a>'
+        '<a href="../library/">Scriptures and Books Library</a></nav>',
+        '<h2 id="featured-devotion">Browse by deity</h2><div class="abp-cards" data-discovery-cards>',
+    ]
     groups = {g["name"]: g for g in categories[1]["merged"]}
     for name, query in (("GANESHA", "Ganesha"), ("SHIVA / MAHESH", "Shiva"), ("VISHNU", "Vishnu"), ("HANUMAN", "Hanuman")):
         group = groups[name]
@@ -1388,7 +1411,7 @@ def discovery_paths(d):
     if found != featured:
         raise ValueError("Featured discovery work identities are missing; review the source rather than invent a replacement")
     out.append('</ul><p>Each link identifies an existing catalogue record in its original context. Other records with the same title remain distinct. Reading and listening availability remain those of the catalogue.</p>')
-    out.append('<h2 id="documented-pathways">Discover documented traditions</h2><p>These paths use existing catalogue classifications, not inferred birthplace, family deity, festival dates or new relationships. Expand a path to browse all its existing sections.</p>')
+    out.append('<h2 id="documented-pathways">Browse by tradition or practice</h2><p>Open a category to see its sections.</p>')
     for number in (12, 3, 7, 5, 9):
         category = categories[number]
         out.append(f'<details class="hdc-practice-details" data-discovery-pathway="{number}"><summary>{esc(category["title"])}</summary><p><a href="../{esc(category["url"])}">Open complete category</a></p><ul>')
@@ -1404,6 +1427,7 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_books import hub
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
+        markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
         markdown = markdown.replace("<!-- HDC_DISCOVERY_PATHS -->", discovery_paths(load()))
     # Also apply to hand-written overrides of catalogue pages.
     sections = _section_navigation.get(url_of(page.file.src_uri))
@@ -1421,6 +1445,7 @@ def on_page_markdown(markdown, page, config, **kw):
 
 
 def on_files(files, config, **kw):
+    global _discovery_filters
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
@@ -1537,7 +1562,9 @@ def on_files(files, config, **kw):
 
     compact = works_index(d)
     files.append(File.generated(config, "assets/works-index.json", content=compact))
-    search = build_search(d, json.loads(compact), ROOT / "data" / "search-registry.json")
+    compact_data = json.loads(compact)
+    _discovery_filters = discovery_filters(compact_data) if PRACTICE_PREVIEW else ""
+    search = build_search(d, compact_data, ROOT / "data" / "search-registry.json")
     graph = search.pop("edges")
     for name, value in (("universal-search.json", search), ("identity-graph.json", graph)):
         files.append(File.generated(config, "assets/" + name, content=json.dumps(value, ensure_ascii=False, separators=(",", ":"))))
