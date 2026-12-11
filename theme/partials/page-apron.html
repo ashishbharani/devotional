@@ -1,0 +1,18 @@
+{# Extend site structure without duplicating book text, forms, inputs or table rows. #}
+{% set gateway = route in ['find/', 'library/', 'panchang/', 'hindu-calendar/', 'date-converter/'] %}
+<div class="sc-room-layout sc-room-{{ living_scene }}{% if gateway %} sc-room-gateway{% endif %}">
+  {% if gateway %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+  <div class="sc-room-main" id="sc-main-tools">
+    {% if not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}
+    {% if m.abp_category %}{% include "partials/abp-breadcrumb.html" %}{% endif %}
+    {% if config.extra.hdc_living_festival_preview and page.url == "panchang/" %}{% include "partials/festival-puja.html" %}{% endif %}
+    {{ page.content }}
+    {% if not m.quiet_work_room %}
+      {% include "partials/section-shortcut.html" %}
+      {% include "partials/festival-experience.html" %}
+      {% include "partials/page-sharing.html" %}
+      {% include "partials/abp-pager.html" %}
+    {% endif %}
+  </div>
+  {% if not gateway %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+</div>

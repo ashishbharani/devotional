@@ -88,6 +88,18 @@ jobs:
         run: node scripts/test_navigation.mjs
       - name: Test feedback UI, context and mocked submissions
         run: node scripts/test_feedback_browser.mjs
+      - name: Build the approved Living Light site and verify real route handoffs
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+        run: |
+          uv run mkdocs build --strict
+          python scripts/install_living_light.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          node scripts/test_living_light_release.mjs
       - name: Capture exact release witnesses
         run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"
       - name: Upload same-run verification evidence

@@ -305,6 +305,18 @@ jobs:
         with:
           name: panchang-browser-screenshots
           path: work/panchang-browser
+      - name: Build the approved Living Light site and verify real route handoffs
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+        run: |
+          uv run mkdocs build --strict
+          python scripts/install_living_light.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          node scripts/test_living_light_release.mjs
       - name: Verify default production keeps unfinished practice features disabled
         env:
           HDC_PRACTICE_PREVIEW: ''

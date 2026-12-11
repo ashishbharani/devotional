@@ -48,6 +48,11 @@
 {% endblock %}
 
 {% block extrahead %}
+  {% if config.extra.hdc_cinematic_review | string == '1' %}
+  <meta name="hdc-cinematic-review" content="living-light">
+  <link rel="stylesheet" href="{{ 'stylesheets/hdc-cinematic-review.css' | url }}">
+  <script defer src="{{ 'javascripts/hdc-cinematic-review.js' | url }}"></script>
+  {% endif %}
   <script type="application/ld+json">
     {{ {
       "@context": "https://schema.org",
@@ -126,7 +131,12 @@
   {% set hdc_core_room = {'library/':'library','reader/':'reader','find/':'find','panchang/':'calendar','hindu-calendar/':'calendar'}.get(page.url, '') %}
   {% set hdc_room_scene = {'library/':'manuscript','reader/':'manuscript','find/':'discovery','panchang/':'astronomy','hindu-calendar/':'astronomy','master-index/':'discovery','explore/':'discovery','journeys/':'journal'}.get(page.url, '') %}
   {% set sacred_kind = 'home' if page.is_homepage else ('catalogue' if m.abp_category else ('manuscript' if page.url == 'library/' else ('astronomy' if page.url in ['panchang/', 'hindu-calendar/', 'date-converter/', 'tools/indian-ephemeris/'] else ('discovery' if page.url in ['find/', 'a-z/', 'master-index/', 'favourites/'] else 'editorial')))) %}
-  <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if hdc_core_room %} hdc-core-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if hdc_room_scene %} data-hdc-room-scene="{{ hdc_room_scene }}"{% endif %}{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
+  {% set route = page.url or '' %}
+  {% set living_scene = 'darshan' if page.is_homepage else ('reader' if m.quiet_work_room or route.startswith('reader/') else ('library' if route.startswith('library/') else ('calendar' if route in ['panchang/', 'hindu-calendar/', 'date-converter/'] or route.startswith('tools/indian-ephemeris/') or route.startswith('festivals/') else ('catalogue' if m.abp_category or route.startswith('works/') else ('discovery' if route in ['find/', 'ask-library/', 'a-z/', 'master-index/', 'explore/'] else ('practice' if route.startswith('practice/') or route.startswith('journeys/') or route.startswith('tools/') else 'editorial')))))) %}
+  <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if hdc_core_room %} hdc-core-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="{{ living_scene }}"{% endif %}{% if hdc_room_scene %} data-hdc-room-scene="{{ hdc_room_scene }}"{% endif %}{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
+    {% if config.extra.hdc_cinematic_review | string == '1' and not page.is_homepage %}
+      {% include "partials/page-apron.html" %}
+    {% else %}
     {% if not page.is_homepage and not m.quiet_work_room %}
     {% include "partials/sacred-intro.html" %}
     {% endif %}
@@ -140,6 +150,7 @@
     {% include "partials/festival-experience.html" %}
     {% include "partials/page-sharing.html" %}
     {% include "partials/abp-pager.html" %}
+    {% endif %}
     {% endif %}
   </div>
 {% endblock %}

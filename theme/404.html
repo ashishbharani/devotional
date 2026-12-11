@@ -1,7 +1,8 @@
 {% extends "main.html" %}
 {% block content %}
-  {% set m = {} %}{% set sacred_kind = 'editorial' %}
-  <div class="abp-page abp-sacred-page" data-sacred-kind="editorial">
+  {% set m = {} %}{% set sacred_kind = 'editorial' %}{% set living_scene = 'editorial' %}{% set route = '404.html' %}
+  <div class="abp-page abp-sacred-page" data-sacred-kind="editorial"{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="editorial"{% endif %}>
+    {% if config.extra.hdc_cinematic_review | string == '1' %}<div class="sc-room-layout sc-room-editorial"><div class="sc-room-main">{% endif %}
     {% include "partials/sacred-intro.html" %}
     <h1>Page not found</h1>
     <p>This address may be outdated or mistyped. Search for the work or section by name, or start again from a main destination.</p>
@@ -13,5 +14,6 @@
       <li><a href="{{ config.extra.navigation_base }}">Return to the homepage</a></li>
     </ul>
     <p>If an existing site page sent you here, <a href="{{ config.extra.navigation_base }}tools/feedback/">report a broken link</a>.</p>
+    {% if config.extra.hdc_cinematic_review | string == '1' %}</div>{% include "partials/sanctuary-rail.html" %}</div>{% endif %}
   </div>
 {% endblock %}
