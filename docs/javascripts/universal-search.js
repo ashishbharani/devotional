@@ -99,41 +99,36 @@
     input.addEventListener('input', () => {
       clearTimeout(timer);
       const current = ++sequence, query = input.value.trim();
-      if (query.length < 2) { region.replaceChildren(); return; }
+      region.replaceChildren();
+      if (query.length < 2) return;
+      // The exact typed query stays usable if the optional suggestions are slow
+      // or unavailable. Replacing it on completion would also lose keyboard focus.
+      const all = document.createElement('a');
+      const url = new URL('find/', base);
+      url.searchParams.set('w', query);
+      all.href = url.href;
+      all.textContent = 'Search the catalogue for “' + query + '”';
+      const suggestions = document.createElement('div');
+      region.append(all, suggestions);
       timer = setTimeout(async () => {
         try {
           const service = await load(), result = await service.search(query, {});
           if (current !== sequence) return;
-          region.replaceChildren();
-          const all = document.createElement('a');
-          const url = new URL('find/', base); url.searchParams.set('w', query);
-          all.href = url.href; all.textContent = 'Universal catalogue search — ' + result.hits.length.toLocaleString() + ' works';
-          region.append(all);
           for (const hit of result.hits.slice(0, 5)) {
             const work = service.compact.works[hit.index], place = service.compact.places[work[5]];
             const a = document.createElement('a');
             a.href = new URL(place[0], base).href;
             a.textContent = work[0] + ' — ' + place[2];
-            region.append(a);
+            suggestions.append(a);
           }
-        } catch { if (current === sequence) region.textContent = 'Universal search unavailable. Use Find a Work to retry.'; }
+        } catch {
+          if (current === sequence) suggestions.textContent = 'Quick suggestions are unavailable. You can still open Find.';
+        }
       }, 160);
     });
   }
   function init() {
     initOverlay();
-    document.querySelectorAll('[data-universal-search-form]').forEach(form => {
-      if (form.dataset.ready) return;
-      form.dataset.ready = '1';
-      form.action = new URL('find/', base).href;
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const url = new URL('find/', base);
-        const input = form.querySelector('input');
-        url.searchParams.set('w', input.value.trim());
-        location.assign(url.href);
-      });
-    });
   }
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
