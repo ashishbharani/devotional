@@ -4,6 +4,10 @@
  */
 (function () {
   "use strict";
+  // Material owns navigation between pages. Remember its last destination
+  // so an in-flight navigation away from Find can still be cancelled by Back.
+  let themePath = location.pathname;
+  window.location$?.subscribe?.(url => { themePath = url.pathname; });
   const YT = "https://www.youtube.com/results?search_query=";
   // smaller batches on phones keep the DOM light; "Show more" appends the next batch
   const BATCH = () => (window.matchMedia("(max-width: 37.5em)").matches ? 60 : 200);
@@ -29,6 +33,7 @@
     const status = $("abp-status"), out = $("abp-results");
     const filterPanel = $("abp-advanced-filters"), filterCount = $("abp-active-filters");
     const initialParams = new URLSearchParams(location.search);
+    let searchLocation = new URL(location.href);
     if (!q.value) q.value = initialParams.get('w') || '';
     selectValue(cat, initialParams.get('category') || '');
     let legacyTier = initialParams.get('tier') || '';
@@ -204,10 +209,11 @@
         value !== '' ? url.searchParams.set(key, value) : url.searchParams.delete(key);
       }
       if (historyMode === 'push' && url.href !== committedURL) {
-        history.replaceState({}, '', committedURL);
-        history.pushState({}, '', url);
+        history.replaceState(history.state, '', committedURL);
+        history.pushState(null, '', url);
         committedURL = url.href;
-      } else if (url.href !== location.href) history.replaceState({}, '', url);
+      } else if (url.href !== location.href) history.replaceState(history.state, '', url);
+      searchLocation = new URL(location.href);
     }
     function clearResults() {
       out.replaceChildren();
@@ -405,6 +411,7 @@
       url.searchParams.delete('tier');
       history.replaceState(history.state, '', url);
       committedURL = url.href;
+      searchLocation = url;
       if (filterPanel) filterPanel.open = true;
       country.focus();
       run('replace');
@@ -416,7 +423,21 @@
     q.addEventListener("input", debounced);
     [cat, lang, country, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
     document.addEventListener("abp-languagechange", () => { if (root.isConnected) { updateCountryLabels(); run(false, explicitlyRequested); } });
-    window.addEventListener('popstate', () => { if (root.isConnected) { committedURL = location.href; restore(); run(false, true); } });
+    window.abpFindHistory = event => {
+      if (!root.isConnected) return;
+      const next = new URL(location.href), before = searchLocation;
+      searchLocation = next;
+      if (next.pathname !== before.pathname || next.pathname !== themePath) return;
+      if (next.hash !== before.hash || next.search === before.search) return;
+      // Query-only history belongs to Find. Don't let Material fetch a new
+      // document and replace the input while the next search is being typed.
+      event.stopImmediatePropagation();
+      clearTimeout(timer);
+      committedURL = next.href;
+      restore();
+      run(false, true);
+      if (Number.isFinite(event.state?.y)) window.scrollTo(0, event.state.y);
+    };
     // Preserve text and available filters entered while the lazy index/worker
     // was loading; restoring URL defaults must not erase an early keystroke.
     const draft = { query: q.value, category: cat.value };

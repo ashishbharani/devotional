@@ -71,6 +71,10 @@
   {% if page.url.rstrip('/') ~ '/' != page.meta.abp_category_url %}{% set _ = crumbs.append({"@type":"ListItem","position":4,"name":page.title,"item":page.canonical_url ~ ""}) %}{% endif %}
   <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":crumbs} | tojson }}</script>
   {% endif %}
+  {#- Register before Material, so same-page Find history can keep its input mounted. -#}
+  <script>
+    window.addEventListener("popstate", function (event) { window.abpFindHistory?.(event); }, true);
+  </script>
   {#- apply saved accessibility preferences before first paint (no flash) -#}
   <script>
     try {
