@@ -1790,8 +1790,9 @@ def on_post_build(config, **kw):
         policy.pop("releaseEnabled")
         policy_path.write_text(json.dumps(policy, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     # Ship larger Android launcher artwork without modifying approved source PNGs.
-    from scripts.pwa_icon import publish_maskable
+    from scripts.pwa_icon import publish_maskable, publish_shrine_maskable
     publish_maskable(site)
+    publish_shrine_maskable(site)
     bundle = None
     if PRACTICE_PREVIEW:
         from scripts.stylesheet_bundle import publish_bundle
@@ -1809,6 +1810,7 @@ def on_post_build(config, **kw):
         "navigation-corner-light.webp", "navigation-corner-dark.webp", "navigation-lotus-clear.webp",
         "navigation-corner-light-right.webp", "navigation-corner-dark-right.webp",
         "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-512-v2.png", "apple-touch-icon.png",
+        "pwa-shrine-192-v1.png", "pwa-shrine-512-v1.png", "pwa-shrine-maskable-512-v1.png",
     ))
     if PRACTICE_PREVIEW:
         shell.extend([bundle, "assets/stylesheet-bundle.json"])
