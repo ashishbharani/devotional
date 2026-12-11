@@ -4,7 +4,7 @@ import {readFile,stat,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium} from 'playwright';
 
-const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='Hindu Divine Cosmos';
+const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='Divine Hindu Cosmos';
 const shots=process.env.HDC_SCREENSHOTS || 'work/hdc-plugin-audit';
 await mkdir(shots,{recursive:true});
 const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-directory','abp-japa','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
@@ -106,7 +106,7 @@ try {
   }
   assert.deepEqual(errors,[]);
   await context.close();
-  console.log(`PASS Hindu Divine Cosmos plugins ${width}px: imports, guest favourites/legacy DB, Japa/legacy state, language, accessibility, persistent theme, navigation, console`);
+  console.log(`PASS Divine Hindu Cosmos plugins ${width}px: imports, guest favourites/legacy DB, Japa/legacy state, language, accessibility, persistent theme, navigation, console`);
  }
  const context=await browser.newContext({serviceWorkers:'allow'}),page=await context.newPage();
  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
@@ -127,5 +127,5 @@ try {
  await page.goto(base+'offline/');
  assert.equal(await page.title(),'You are offline | '+brand);
  await context.close();
- console.log('PASS Hindu Divine Cosmos PWA: real first-install precache includes makeover styles; offline homepage, fallback and canonical branding');
+ console.log('PASS Divine Hindu Cosmos PWA: real first-install precache includes makeover styles; offline homepage, fallback and canonical branding');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

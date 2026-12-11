@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const site = path.resolve(process.env.PANCHANG_TEST_SITE || path.join(root, "site"));
-const brandName = "Hindu Divine Cosmos";
+const brandName = "Divine Hindu Cosmos";
 const brandWidths = [320, 360, 375, 390, 412, 768, 1024, 1440];
 const shots = process.env.PANCHANG_SCREENSHOTS;
 if (shots) await mkdir(shots, { recursive: true });
@@ -91,7 +91,7 @@ try {
     assert.equal(await cover.locator("img").evaluate((image) => getComputedStyle(image).cursor), "auto");
     assert.equal(await page.locator(".udhc-hero a:not(.udhc-button):not(.udhc-about-link), .udhc-hero [onclick], .udhc-hero area").count(), 0);
     assert.equal(await page.locator("h1").count(), 1);
-    assert.equal(await page.locator("h1").innerText(), "HINDU DIVINE COSMOS");
+    assert.equal(await page.locator("h1").innerText(), "DIVINE HINDU COSMOS");
     await page.locator("#udhc-title").focus();
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => !!document.activeElement.closest(".udhc-hero-art")), false, `${width}px: Tab skips the non-interactive picture`);

@@ -202,7 +202,7 @@
         const title=readerTitles[root.dataset.readerBook];
         if(!href||!title)return;
         const unit=active.querySelector('h2')?.textContent.trim()||active.id;
-        const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Hindu Divine Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
+        const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
         try {
           if(!navigator.clipboard?.writeText)throw new Error('manual');
           await navigator.clipboard.writeText(citation);
@@ -219,7 +219,7 @@
       on('[data-reader-share]','click',async()=>{
         const url=new URL(location.pathname,location.origin);url.hash=active.id;
         try {
-          if(navigator.share)await navigator.share({title:`${active.querySelector('h2')?.textContent||active.id} — Hindu Divine Cosmos`,url:url.href});
+          if(navigator.share)await navigator.share({title:`${active.querySelector('h2')?.textContent||active.id} — Divine Hindu Cosmos`,url:url.href});
           else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);status.textContent='Passage link copied.';}
           else throw new Error('manual');
         }catch(error){

@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 
-SITE_NAME = "Hindu Divine Cosmos"
+SITE_NAME = "Divine Hindu Cosmos"
 ROUTES = (
     "",
     "foreword",
@@ -46,7 +46,7 @@ def main() -> int:
         require(page.is_file(), f"missing route /{route}/", errors)
 
     home = (site / "index.html").read_text(encoding="utf-8")
-    require('<h1 id="udhc-title" tabindex="-1">HINDU DIVINE COSMOS</h1>' in home,
+    require('<h1 id="udhc-title" tabindex="-1">DIVINE HINDU COSMOS</h1>' in home,
             "requested royal-homepage title is missing", errors)
     require(SITE_NAME in home, "canonical site branding is missing from the homepage", errors)
     require(f"<title>{SITE_NAME}</title>" in home, "homepage browser title is incorrect", errors)
@@ -153,7 +153,7 @@ def main() -> int:
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         require(manifest.get("name") == SITE_NAME, "manifest full name is incorrect", errors)
-        require(manifest.get("short_name") == "Hindu Divine Cosmos", "manifest short name is incorrect", errors)
+        require(manifest.get("short_name") == "Divine Hindu Cosmos", "manifest short name is incorrect", errors)
         require(manifest.get("start_url") == "/devotional/", "manifest start_url is not /devotional/", errors)
         require(manifest.get("scope") == "/devotional/", "manifest scope is not /devotional/", errors)
         require(manifest.get("display") == "standalone", "manifest is not standalone", errors)
@@ -264,6 +264,9 @@ def main() -> int:
 
     retired_public_patterns = (
         r"hindu (?:devotional|divine) collections?\b",
+        r"hindu\s+divine\s+cosmos",
+        r"hindu%20divine%20cosmos",
+        r"hindudivinecosmos@gmail\.com",
         r"hindu devotional library",
         r"ultimate hindu devotional collections?",
         r"\budhc\b",

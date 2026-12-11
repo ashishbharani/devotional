@@ -1,6 +1,6 @@
 ---
 title: Terms of use and acceptable use
-description: Current operative policy of Hindu Divine Cosmos.
+description: Current operative policy of Divine Hindu Cosmos.
 ---
 
 # Terms of use and acceptable use
@@ -9,7 +9,7 @@ description: Current operative policy of Hindu Divine Cosmos.
 
 ## 1. Scope and parties
 
-Hindu Divine Cosmos includes creator-controlled pages, catalogues, metadata, research and search tools, reader, favourites, counters, calendars, ephemeris, downloads, and links. Ashish Bharani is the Operator/Compiler; references to Hindu Divine Cosmos do not imply a separately incorporated organisation. An external work or service remains subject to its own owner, platform and licence. Hindu Divine Cosmos provides public reference access, not a sale or subscription to linked devotional works.
+Divine Hindu Cosmos includes creator-controlled pages, catalogues, metadata, research and search tools, reader, favourites, counters, calendars, ephemeris, downloads, and links. Ashish Bharani is the Operator/Compiler; references to Divine Hindu Cosmos do not imply a separately incorporated organisation. An external work or service remains subject to its own owner, platform and licence. Divine Hindu Cosmos provides public reference access, not a sale or subscription to linked devotional works.
 
 ## 2. Notice, capacity and acceptance
 
@@ -17,15 +17,15 @@ Read the applicable version before using the Service. Contractual assent require
 
 ## 3. Permitted use and restrictions
 
-Personal lawful reading, browsing, searching and devotional reference are permitted within applicable licences. Respect authorship, attribution, copyright and access restrictions. Do not use Hindu Divine Cosmos to distribute unlawful, threatening, fraudulent, defamatory, sexually exploitative, privacy-invasive or rights-infringing material; impersonate the Operator or a religious authority; solicit funds falsely in Hindu Divine Cosmos's name; introduce malicious code; interfere with systems; bypass authentication or technical safeguards; harvest private records; or overload infrastructure by abusive automation. Lawful research, fair dealing, statutory exceptions and software licence rights remain unaffected. Do not remove or falsify provenance, imply endorsement, or represent a modified compilation as an official Hindu Divine Cosmos release.
+Personal lawful reading, browsing, searching and devotional reference are permitted within applicable licences. Respect authorship, attribution, copyright and access restrictions. Do not use Divine Hindu Cosmos to distribute unlawful, threatening, fraudulent, defamatory, sexually exploitative, privacy-invasive or rights-infringing material; impersonate the Operator or a religious authority; solicit funds falsely in Divine Hindu Cosmos's name; introduce malicious code; interfere with systems; bypass authentication or technical safeguards; harvest private records; or overload infrastructure by abusive automation. Lawful research, fair dealing, statutory exceptions and software licence rights remain unaffected. Do not remove or falsify provenance, imply endorsement, or represent a modified compilation as an official Divine Hindu Cosmos release.
 
 ## 4. Accounts, local data and submissions
 
-Guest access is available; optional Google sign-in is for favourites synchronization, not a condition of devotion or public reading. Keep devices and credentials secure; sign out on shared devices. Local records can be lost when browser data is erased. See the [Privacy Policy](privacy.md) and [Browser Policy](browser.md). Feedback is not a confidential professional consultation. Submit only material you may lawfully provide. You retain your rights and grant a non-exclusive, royalty-free permission, limited to receiving, evaluating, correcting, formatting, incorporating and attributing the submitted material for Hindu Divine Cosmos's purposes; no transfer of third-party rights is presumed. Withdrawal and preservation requests are considered subject to law, prior lawful publication and provenance needs.
+Guest access is available; optional Google sign-in is for favourites synchronization, not a condition of devotion or public reading. Keep devices and credentials secure; sign out on shared devices. Local records can be lost when browser data is erased. See the [Privacy Policy](privacy.md) and [Browser Policy](browser.md). Feedback is not a confidential professional consultation. Submit only material you may lawfully provide. You retain your rights and grant a non-exclusive, royalty-free permission, limited to receiving, evaluating, correcting, formatting, incorporating and attributing the submitted material for Divine Hindu Cosmos's purposes; no transfer of third-party rights is presumed. Withdrawal and preservation requests are considered subject to law, prior lawful publication and provenance needs.
 
 ## 5. Availability and enforcement
 
-Hindu Divine Cosmos may correct, suspend, disable or retire features and material for legitimate operational, security, legal or editorial reasons. Proportionate restriction or suspension may be used for abuse, with notice or an opportunity to clarify where practicable and lawful. There is no undertaking of uninterrupted availability, compatibility, continuous monitoring or recovery of private browser data. Appropriate evidence may be preserved for compliance. Use [Grievance Redressal](grievance.md) to challenge a restriction; statutory remedies remain available.
+Divine Hindu Cosmos may correct, suspend, disable or retire features and material for legitimate operational, security, legal or editorial reasons. Proportionate restriction or suspension may be used for abuse, with notice or an opportunity to clarify where practicable and lawful. There is no undertaking of uninterrupted availability, compatibility, continuous monitoring or recovery of private browser data. Appropriate evidence may be preserved for compliance. Use [Grievance Redressal](grievance.md) to challenge a restriction; statutory remedies remain available.
 
 ## 6. Liability, indemnity and disputes
 
@@ -37,10 +37,10 @@ Material amendments are communicated by conspicuous notice and operate prospecti
 
 ## 8. Additional user obligations
 
-Do not use Hindu Divine Cosmos to falsely solicit contributions or impersonate an author, religious institution, publisher or Hindu Divine Cosmos representative. Do not transmit illegal content, non-consensual intimate material, child sexual abuse material, threats, incitement to violence, malicious software, deceptive synthetic media or personal information that you have no authority to disclose. Do not falsely alter attribution, misstate a work's licence, circumvent lawful access controls or use automated access in a way that materially disrupts the service. These restrictions do not prohibit lawful criticism, legitimate research, accessibility aids, statutory exceptions or activities authorised by applicable software licences.
+Do not use Divine Hindu Cosmos to falsely solicit contributions or impersonate an author, religious institution, publisher or Divine Hindu Cosmos representative. Do not transmit illegal content, non-consensual intimate material, child sexual abuse material, threats, incitement to violence, malicious software, deceptive synthetic media or personal information that you have no authority to disclose. Do not falsely alter attribution, misstate a work's licence, circumvent lawful access controls or use automated access in a way that materially disrupts the service. These restrictions do not prohibit lawful criticism, legitimate research, accessibility aids, statutory exceptions or activities authorised by applicable software licences.
 
-A notice about alleged misconduct is not itself a determination of wrongdoing. Hindu Divine Cosmos may take proportionate lawful measures and offer review where appropriate. Users remain responsible for their own conduct and independent transactions with external parties.
+A notice about alleged misconduct is not itself a determination of wrongdoing. Divine Hindu Cosmos may take proportionate lawful measures and offer review where appropriate. Users remain responsible for their own conduct and independent transactions with external parties.
 
 ## 9. Contract interpretation and non-waivable rights
 
-The published Terms and Conditions govern contractual liability. Any monetary limitation applies only where lawful; it does not displace fraud, wilful misconduct, statutory compensation or mandatory remedies. No person becomes an agent, partner, trustee, fiduciary or professional client by using Hindu Divine Cosmos or submitting feedback. An affected user may seek lawful relief without first completing a voluntary complaint process. Any competent court or authority retains its mandatory powers. An unenforceable term is severed or narrowed only as permitted by law; remaining valid provisions continue. Changes apply prospectively unless otherwise lawfully agreed. Use the [Grievance Policy](grievance.md) for contact.
+The published Terms and Conditions govern contractual liability. Any monetary limitation applies only where lawful; it does not displace fraud, wilful misconduct, statutory compensation or mandatory remedies. No person becomes an agent, partner, trustee, fiduciary or professional client by using Divine Hindu Cosmos or submitting feedback. An affected user may seek lawful relief without first completing a voluntary complaint process. Any competent court or authority retains its mandatory powers. An unenforceable term is severed or narrowed only as permitted by law; remaining valid provisions continue. Changes apply prospectively unless otherwise lawfully agreed. Use the [Grievance Policy](grievance.md) for contact.

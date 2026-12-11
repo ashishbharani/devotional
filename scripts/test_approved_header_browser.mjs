@@ -27,8 +27,8 @@ try{
   await page.evaluate(s=>document.body.setAttribute('data-md-color-scheme',s),scheme);
   const mobile=width<1200,header=page.locator('#hdc-install-header'),menu=page.locator('#hdc-install-menu');
   assert.equal(await page.locator('[data-install-app]').count(),2,'one control per intended entry point');
-  assert.equal(await header.getAttribute('aria-label'),'Install Hindu Divine Cosmos App');
-  assert.equal(await header.getAttribute('title'),'Install Hindu Divine Cosmos');
+  assert.equal(await header.getAttribute('aria-label'),'Install Divine Hindu Cosmos App');
+  assert.equal(await header.getAttribute('title'),'Install Divine Hindu Cosmos');
   assert.ok(await header.isVisible(),'header install icon remains visible on desktop and mobile, even unavailable');
   assert.ok(await header.isDisabled(),'no unsolicited or unsupported prompt');
   assert.equal(await page.locator('.hdc-bottom-navigation').isVisible(),mobile);

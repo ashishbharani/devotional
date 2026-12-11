@@ -1,13 +1,13 @@
 ---
 title: Contribution
-description: Voluntary support for maintenance, preservation and continuity of the free Hindu Divine Cosmos.
+description: Voluntary support for maintenance, preservation and continuity of the free Divine Hindu Cosmos.
 ---
 
 <article class="abp-project-info">
 <h1>Contribution</h1>
-<h2>Support the Preservation of the Hindu Divine Cosmos</h2>
+<h2>Support the Preservation of the Divine Hindu Cosmos</h2>
 <p>Maintenance | Preservation | Continuity</p>
-<p>The Hindu Divine Cosmos is maintained as a free, non-commercial devotional reference. Access does not depend upon contribution. Voluntary support helps meet the practical costs of keeping the collection available, secure, backed up and usable over time.</p>
+<p>The Divine Hindu Cosmos is maintained as a free, non-commercial devotional reference. Access does not depend upon contribution. Voluntary support helps meet the practical costs of keeping the collection available, secure, backed up and usable over time.</p>
 <h2>Why Support Is Needed</h2>
 <p>A growing digital collection requires continuing technical care. Contributions are intended only to support reasonable project-related expenditure connected with maintenance, preservation and continuity.</p>
 <div class="abp-support-grid">

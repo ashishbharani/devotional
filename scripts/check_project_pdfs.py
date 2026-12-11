@@ -84,7 +84,7 @@ def main():
         native = " ".join(" ".join(page.native_text).split())
         # Freeze the reviewed replacement HTML, including the owner's domain
         # omission. Historical PDF assets have separate immutable-byte checks.
-        native = native.replace("Hindu Divine Cosmos", "Hindu Devotional Collection").replace("HDC — Hindu Devotional Collection", "Hindu Devotional Collections")
+        native = native.replace("Divine Hindu Cosmos", "Hindu Devotional Collection").replace("HDC — Hindu Devotional Collection", "Hindu Devotional Collections")
         assert sha256(native.encode()).hexdigest() == NATIVE_TEXT_SHA[route], f"native source text changed: {route}"
         assert not any(a.get("href", "").lower().endswith(".pdf") for a in page.links), f"PDF dependency: {route}"
         for image in page.images:
@@ -121,7 +121,7 @@ def main():
     assert len([i for i in legal.ids if i.startswith("part-")]) == 18
     assert all(f"appendix-{letter}" in legal.ids for letter in "abcd"), "legacy anchors"
     assert "Effective 1 December 2026" in normalise(legal)
-    assert "hindudivinecosmos@gmail.com" in normalise(legal)
+    assert "divinehinducosmos@gmail.com" in normalise(legal)
     for anchor in ("#clause-70", "#clause-72", "#part-xviii"):
         assert any(a.get("href") == anchor for a in legal.links), anchor
     assert not (ROOT / "site/assets/pdfs/disclaimer.pdf").exists()

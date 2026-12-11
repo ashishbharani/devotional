@@ -186,7 +186,7 @@
    }
    if(!theme){
     restore();info.hidden=true;
-    status.textContent=(result.reason==='visitor-opt-out'?'Original Hindu Divine Cosmos appearance selected.':result.reason==='administrator-disabled'?'Automatic festival themes are disabled by the maintainer.':'No applicable verified festival period. Original Hindu Divine Cosmos appearance retained.')+storageNote;
+    status.textContent=(result.reason==='visitor-opt-out'?'Original Divine Hindu Cosmos appearance selected.':result.reason==='administrator-disabled'?'Automatic festival themes are disabled by the maintainer.':'No applicable verified festival period. Original Divine Hindu Cosmos appearance retained.')+storageNote;
    }else{
     const stage=manual?q('[data-living-stage]').value:result.stage;
     document.documentElement.dataset.hdcFestival=themeId;document.documentElement.dataset.hdcStage=stage;
