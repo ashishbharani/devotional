@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "identity": {
+ "roman": [["Krishn","Krishna"],["Krsna","Krishna"],["Bankey Bihari","Banke Bihari"],["Bholenath","Shiva"],["Anjaneya","Hanuman"],["Bajrang Bali","Hanuman"],["Ganapati","Ganesha"],["Pillaiyar","Ganesha"],["Tirupati Balaji","Venkateswara"],["Mehndipur Balaji","Mehandipur Balaji"],["Kartikeya","Murugan"],["Rangaraja","Ranganatha"]],
+ "diacritics": [["Kṛṣṇa","Krishna"],["Śiva","Shiva"],["Viṣṇu","Vishnu"],["Rāma","Rama"],["Durgā","Durga"],["Lakṣmī","Lakshmi"]],
+ "devanagari": [["श्रीकृष्ण","Krishna"],["कन्हैया","Krishna"],["ठाकुर बाँके बिहारी","Banke Bihari"],["शिव","Shiva"],["आञ्जनेय","Hanuman"],["गणपति","Ganesha"],["नारायण","Vishnu"],["मेहंदीपुर बालाजी","Mehandipur Balaji"],["श्याम बाबा","Khatu Shyam"],["रङ्गनाथ","Ranganatha"],["श्रीराम","Rama"],["दुर्गा","Durga"],["लक्ष्मी","Lakshmi"],["सरस्वती","Saraswati"],["नवग्रह","Navagraha"]],
+ "regional": [["கிருஷ்ணர்","Krishna"],["కృష్ణుడు","Krishna"],["சிவன்","Shiva"],["శివుడు","Shiva"],["ಶಿವ","Shiva"],["ശിവൻ","Shiva"],["শিব","Shiva"],["શિવ","Shiva"],["பிள்ளையார்","Ganesha"],["తిరుమలేశుని","Venkateswara"],["முருகன்","Murugan"],["சுப்பிரமணிய","Murugan"]]
+ },
+ "ambiguous": [["Balaji",["Venkateswara","Mehandipur Balaji"]],["Madhava",["Vishnu","Krishna"]],["Shyam",["Khatu Shyam","Krishna"]]],
+ "original": [
+ ["Hanuman Chalisa","Original Awadhi","hanuman"],
+ ["हनुमान चालीसा","Original Awadhi","hanuman"],
+ ["śrī hanumān chālīsā","Original Awadhi","hanuman"],
+ ["Read Śrī Hanumān Chālīsā","Original Awadhi","hanuman"],
+ ["Listen to Hanuman Chalisa","Original Awadhi","hanuman"],
+ ["show me Hanuman Chalisa in Hindi","No verified on-site Hindi translation","hanuman"],
+ ["Bhagavad Gita","Original Sanskrit","gita"],
+ ["भगवद्गीता","Original Sanskrit","gita"],
+ ["Bhagavad Gītā","Original Sanskrit","gita"],
+ ["Read the Bhagavad Gita","Original Sanskrit","gita"],
+ ["show me Bhagavad Gita in Tamil","No verified on-site Tamil translation","gita"],
+ ["show me Hanuman Chalisa in English","No verified on-site English translation","hanuman"]
+ ]
+}
