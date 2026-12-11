@@ -193,9 +193,31 @@
   }
   window.abpEnhanceTables = enhanceTables;
 
+  // The entrance shortcut uses the same preferences and dialog as the header.
+  // Keep any existing larger type, contrast and keyboard choices.
+  function addReadingShortcut() {
+    const button = document.querySelector("[data-hdc-reading-quick]");
+    if (!button || button.dataset.ready) return;
+    button.dataset.ready = "1";
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const initial = load();
+      if (initial.text >= 2 && initial.spacing && initial.underline && initial.motion) {
+        openPanel();
+        return;
+      }
+      const next = { ...initial, text: Math.max(2, initial.text), spacing:true, underline:true, motion:true };
+      save({ ...loadRaw(), ...next });
+      apply(next);
+      const status = document.querySelector("[data-hdc-reading-status]");
+      if (status) status.textContent = "Easy reading is on. Select Easy reading again to change settings.";
+    });
+  }
+
   let first = true;
   function onPage() {
     addButton();
+    addReadingShortcut();
     ensureSkipLink();
     fixMaterial();
     enhanceTables();
