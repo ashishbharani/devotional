@@ -49,6 +49,7 @@ jobs:
       - name: Audit generated routes, canonical IDs, translations and PWA shell
         run: |
           uv run python scripts/check_site.py
+          uv run python scripts/check_internal_refs.py site
           uv run python scripts/test_protected_catalogue_links.py
           uv run python scripts/test_practice_release_gate.py festival-release
           uv run python scripts/test_stylesheet_bundle.py
@@ -87,6 +88,15 @@ jobs:
         run: node scripts/test_navigation.mjs
       - name: Test feedback UI, context and mocked submissions
         run: node scripts/test_feedback_browser.mjs
+      - name: Capture exact release witnesses
+        run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"
+      - name: Upload same-run verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-release-witnesses-${{ github.sha }}
+          path: ${{ runner.temp }}/pages-release-witnesses.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -100,3 +110,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+
+
+  verify-public:
+    needs: deploy
+    # This job cannot write to Pages or the repository and runs only after deploy succeeds.
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-release-witnesses-${{ github.sha }}
+          path: ${{ runner.temp }}/pages-release-evidence
+      - name: Verify public pages for the deployed commit
+        run: python scripts/pages_release_smoke.py verify --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-evidence/pages-release-witnesses.json"
