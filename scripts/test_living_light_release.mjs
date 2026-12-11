@@ -86,7 +86,8 @@ try {
   assert.equal(await p.locator("[data-book-contents] a").count(),18);
   await p.goto(base+"panchang/");
   assert(await p.locator("#abp-panchang-location-full").count());
-  assert(await p.locator('.sc-room-gateway a[href="#sc-main-tools"]').count());
+  const calendarJump=p.locator('.sc-room-gateway a[aria-current="page"]').first();
+  assert.equal(await calendarJump.evaluate(el=>new URL(el.href).hash),'#sc-main-tools');
   const full=await p.goto(base+"full-site-tools.html");
   assert(full.ok());
   assert(await p.locator('meta[name="robots"][content="noindex,follow"]').count());
