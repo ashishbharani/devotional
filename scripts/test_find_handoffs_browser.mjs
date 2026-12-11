@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const base = process.env.HDC_PREVIEW_URL || 'http://127.0.0.1:4310/devotional/';
+const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
+const outbound = '**/{works-index,universal-search}.json*';
+function assertFind(url, expected) {
+  const actual = new URL(url);
+  assert.equal(actual.pathname, new URL('find/',base).pathname);
+  assert.equal(actual.searchParams.get('w'),expected);
+}
+try {
+  for (const width of [320,390,1440]) {
+    const context = await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
+    await context.route('**/*',route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    let release;
+    const waitForFailure = new Promise(resolve => { release = resolve; });
+    await context.route(outbound, async route => { await waitForFailure; await route.abort(); });
+    const page = await context.newPage();
+    const phrase = 'Śrī Hanumān Chālīsā';
+    try {
+      await page.goto(base);
+      const openSearch = page.locator('label.md-header__button[for="__search"]');
+      if (await openSearch.isVisible()) await openSearch.click();
+      const input = page.locator('[data-md-component="search-query"]');
+      await input.fill('Old text');
+      await input.fill(phrase);
+      const direct = page.locator('.abp-universal-overlay > a');
+      await direct.waitFor();
+      assert.equal(await page.locator('.abp-universal-overlay > a').count(),1);
+      assertFind(await direct.getAttribute('href'),phrase);
+      await direct.focus();
+      release();
+      await page.getByText('Quick suggestions are unavailable.',{exact:false}).waitFor();
+      assert.equal(await direct.evaluate(el => document.activeElement === el),true);
+      await direct.press('Enter');
+      await page.waitForURL(url => url.pathname.endsWith('/find/'));
+      assertFind(page.url(),phrase);
+      await page.getByText('Hanuman Chalisa · Original Awadhi.',{exact:false}).waitFor();
+    } finally {
+      release();
+      await context.close();
+    }
+    console.log('PASS header-to-Find handoff with unavailable suggestions at '+width+'px');
+  }
+  const context = await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block'});
+  const page = await context.newPage();
+  for (const path of ['', 'a-z/','explore/','ask-library/']) {
+    await page.goto(base+path);
+    const form = page.locator('form:has(input[name=w])');
+    const query = 'गीता २.४७';
+    await form.locator('input[name=w]').fill(query);
+    await form.locator('button[type=submit]').click();
+    await page.waitForURL(url => url.pathname.endsWith('/find/'));
+    assertFind(page.url(),query);
+    assert.match(await page.locator('.abp-finder noscript').innerHTML(), /href="..\/master-index\/"/);
+  }
+  await context.close();
+  console.log('PASS four native Find handoffs and category fallback without JavaScript');
+} finally {await browser.close();}

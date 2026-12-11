@@ -1275,7 +1275,7 @@ def page_az(d):
     )
     return titlebar("A–Z Work Directory", "Browse the canonical collection alphabetically", "abp-titlebar--slate") + (
         '<div class="abp-directory" markdown="0" data-index="../assets/works-index.json">\n'
-        '<form class="abp-universal-entry" data-universal-search-form><label>Search all names and works <input name="w" type="search" autocomplete="off"></label><button class="abp-btn" type="submit">Search</button></form>'
+        '<form class="abp-universal-entry" data-universal-search-form action="../find/" method="get" role="search" aria-label="Search the collection"><label>Search all names and works <input name="w" type="search" autocomplete="off" required></label><button class="abp-btn" type="submit">Search</button></form>'
         '<p class="abp-lede" data-i18n="directoryIntro">Choose a letter to browse works. Results are shown in small batches for speed.</p>\n'
         '<nav class="abp-directory__letters" aria-label="Choose a starting letter" data-i18n-aria="chooseLetter">'
         + letters

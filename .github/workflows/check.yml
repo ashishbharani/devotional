@@ -92,6 +92,7 @@ jobs:
           node scripts/test_explore_light_browser.mjs
           node scripts/test_ask_library_browser.mjs
           node scripts/test_home_library_shortcuts.mjs
+          node scripts/test_find_handoffs_browser.mjs
       - name: Verify work source evidence and the quiet Hanuman overview
         run: |
           uv run python scripts/test_work_evidence.py
