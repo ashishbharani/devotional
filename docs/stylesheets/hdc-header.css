@@ -220,3 +220,25 @@ html.abp-hc .abp-navigation { background: var(--abp-paper); color: var(--abp-ink
   }
   html[lang="en"] .hdc-header .md-header__topic:first-child { overflow-wrap:normal; }
 }
+
+/* Shared navigation: tactile bronze rail, larger labels, unchanged destinations. */
+@media (max-width: 1199px), (max-height: 599px) and (any-pointer: coarse) {
+  :root { --hdc-bottom-space: 78px; }
+  .hdc-bottom-navigation {
+    grid-template-columns: .92fr 1.22fr .92fr .98fr 1fr .96fr;
+    background: linear-gradient(180deg,#552218 0%,#2e1112 53%,#1b0c0d 100%);
+    box-shadow: inset 0 2px 0 #ffd48570,inset 0 -3px 0 #100808,0 8px 20px #190a0bb3;
+  }
+  .hdc-bottom-navigation > :is(a,button) {
+    min-height: 64px;
+    gap: 4px;
+    font-size: clamp(11px, 3.13vw, 15px);
+    font-weight: 650;
+  }
+  .hdc-bottom-navigation .is-active {
+    background: radial-gradient(ellipse at 50% 20%,#a25026,#572418 82%);
+    box-shadow: inset 0 1px #ffe0a178,inset 0 -3px #f8cd72;
+  }
+  html.abp-hc .hdc-bottom-navigation { background: #000; }
+  html.abp-hc .hdc-bottom-navigation .is-active { background: #252525; }
+}
