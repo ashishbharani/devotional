@@ -64,11 +64,26 @@ try {
     await page.waitForFunction(() => document.querySelector('#abp-search-identities')?.textContent.includes('disambiguate'));
     assert.match(await page.locator('#abp-search-identities').textContent(), /Venkateswara/);
     assert.match(await page.locator('#abp-search-identities').textContent(), /Mehandipur/);
+    const finderBeforeBack = await page.locator('.abp-finder').elementHandle();
+    let redundantFindFetches = 0;
+    const findQueryRoute = '**/devotional/find/?w=*';
+    const delayInstantFetch = async route => {
+      if (route.request().resourceType() !== 'document') {
+        redundantFindFetches++;
+        await new Promise(resolve => setTimeout(resolve, 450));
+      }
+      await route.continue();
+    };
+    await page.route(findQueryRoute, delayInstantFetch);
     await page.goBack();
     await page.waitForFunction(() => document.querySelector('#abp-q')?.value === 'शिव कवच');
     await input.fill('Krishna'); await input.press('Enter');
     await page.waitForFunction(() => document.querySelector('#abp-search-identities')?.textContent.includes('Krishna'));
     await page.locator('#abp-results mark').first().waitFor();
+    assert.equal(redundantFindFetches, 0, 'query history must not fetch Find as a new page');
+    assert.ok(await finderBeforeBack.evaluate(el => el === document.querySelector('.abp-finder')),
+      'the search field survives Back and immediate resubmission');
+    await page.unroute(findQueryRoute, delayInstantFetch);
     const initial = await page.locator('#abp-results tr').count();
     await page.locator('#abp-more').click();
     assert.ok(await page.locator('#abp-results tr').count() > initial);
@@ -92,6 +107,26 @@ try {
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`PASS universal search browser: ${width}px ${scheme}, worker, aliases, native script, history, pagination, suggestions, safe links`);
+  }
+  // The ownership guard is only for same-page query history, not a normal
+  // transition from Find to another document and Back.
+  {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto(base + 'find/?w=Hanuman+Chalisa');
+    await page.locator('#abp-results tr').first().waitFor();
+    await page.locator('.abp-project-footer a[href$="/foreword/"]').click();
+    await page.waitForURL(/\/foreword\/$/);
+    await page.locator('#abp-q').waitFor({ state: 'detached' });
+    await page.goBack();
+    await page.waitForURL(/\/find\/\?w=Hanuman\+Chalisa$/);
+    await page.waitForFunction(() => document.querySelector('#abp-q')?.value === 'Hanuman Chalisa');
+    await page.locator('#abp-results tr').first().waitFor();
+    await page.goForward();
+    await page.waitForURL(/\/foreword\/$/);
+    await page.locator('#abp-q').waitFor({ state: 'detached' });
+    await context.close();
+    console.log('PASS cross-page Back and Forward remain under normal site navigation');
   }
   for (const width of [390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
