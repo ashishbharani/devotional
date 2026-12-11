@@ -1,0 +1,142 @@
+"""Record and independently verify exact public Pages release witnesses."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+import time
+from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+PUBLIC = "https://ashishbharani.github.io/devotional/"
+HANUMAN = "categories/01-deities-sub-deities-and-divine-forms/hanuman/"
+HTML_WITNESSES = {
+    "": ("udhc-title", "udhc-query"),
+    "find/": ("abp-q", "catalogue-assist"),
+    "explore/": ("featured-devotion", "documented-pathways"),
+    "ask-library/": ("ask-library-request",),
+    "library/": ("hdc-library-query",),
+    "panchang/": ("abp-panchang-location-full",),
+    "reader/bhagavad-gita/chapter-2/": ("gita-2-47",),
+    "works/hanuman-chalisa/": (),
+    HANUMAN: ("work-HDL2-CWID-25F980F2BD34A2107382",),
+}
+REQUIRED_LINKS = (
+    ("ask-library/", "find/#catalogue-assist"),
+    ("works/hanuman-chalisa/", HANUMAN + "#work-HDL2-CWID-25F980F2BD34A2107382"),
+)
+ASSET = "javascripts/universal-search.js"
+EXPECTED = (*HTML_WITNESSES, ASSET)
+COMMIT = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+MAX_BYTES = 8 * 1024 * 1024
+
+
+class Elements(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.links = set()
+        self.feed(html.decode("utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href"):
+            self.links.add(attrs["href"])
+
+
+def assert_witnesses(files):
+    parsed = {path: Elements(files[path]) for path in HTML_WITNESSES}
+    for path, ids in HTML_WITNESSES.items():
+        missing = set(ids) - parsed[path].ids
+        if missing:
+            raise ValueError(f"/{path} missing expected anchors {sorted(missing)}")
+    for source, destination in REQUIRED_LINKS:
+        actual = {urljoin(PUBLIC + source, link) for link in parsed[source].links}
+        if PUBLIC + destination not in actual:
+            raise ValueError(f"/{source} missing link to /{destination}")
+
+
+def hash_files(files):
+    return {path: sha256(data).hexdigest() for path, data in files.items()}
+
+
+def capture(site, commit):
+    files = {
+        path: (site / (path + "index.html" if path in HTML_WITNESSES else path)).read_bytes()
+        for path in EXPECTED
+    }
+    assert_witnesses(files)
+    return {"commit": commit, "witnesses": hash_files(files)}
+
+
+class RejectRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("Public witness unexpectedly attempted a redirect")
+
+
+def read_exact(path, commit, attempt):
+    expected = PUBLIC + path
+    url = expected + "?" + urlencode({"release_check": commit, "retry": attempt})
+    request = Request(url, headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+    with build_opener(RejectRedirects()).open(request, timeout=20) as response:
+        final = urlsplit(response.geturl())
+        if final._replace(query="", fragment="").geturl() != expected:
+            raise ValueError(f"/{path} unexpectedly redirected")
+        payload = response.read(MAX_BYTES + 1)
+        if len(payload) > MAX_BYTES:
+            raise ValueError(f"/{path} exceeds the witness size limit")
+        return payload
+
+
+def compare(files, expected):
+    actual = hash_files(files)
+    differing = sorted(path for path in EXPECTED if actual.get(path) != expected[path])
+    if differing:
+        raise ValueError("public bytes differ: " + ", ".join("/" + path for path in differing))
+    assert_witnesses(files)
+
+
+def verify(manifest, commit, reader=read_exact, attempts=5, sleep=time.sleep):
+    expected = manifest.get("witnesses", {})
+    if (manifest.get("commit") != commit or set(expected) != set(EXPECTED)
+            or any(not isinstance(v, str) or not DIGEST.fullmatch(v) for v in expected.values())):
+        raise ValueError("witness manifest does not match the exact expected commit and paths")
+    for attempt in range(attempts):
+        try:
+            # Verify a fresh complete batch. Never combine assets from separate attempts.
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                files = dict(zip(EXPECTED, pool.map(lambda p: reader(p, commit, attempt), EXPECTED)))
+            compare(files, expected)
+            return
+        except (OSError, ValueError) as exc:
+            if attempt == attempts - 1:
+                raise
+            print(f"Public release check {attempt + 1} inconclusive: {exc}", file=sys.stderr)
+            sleep(15)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("operation", choices=("capture", "verify"))
+    cli.add_argument("--commit", required=True)
+    cli.add_argument("--manifest", required=True, type=Path)
+    cli.add_argument("--site", type=Path, default=Path("site"))
+    args = cli.parse_args()
+    if not COMMIT.fullmatch(args.commit):
+        cli.error("--commit must be a full lowercase commit SHA")
+    if args.operation == "capture":
+        args.manifest.write_text(json.dumps(capture(args.site, args.commit), indent=2) + "\n", encoding="utf-8")
+        print("Captured exact release hashes and checked critical routes, links and anchors.")
+    else:
+        verify(json.loads(args.manifest.read_text(encoding="utf-8")), args.commit)
+        print(f"Verified {len(EXPECTED)} exact bytes witnesses on live Pages for {args.commit}.")
+
+
+if __name__ == "__main__":
+    main()
