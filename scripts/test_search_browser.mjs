@@ -161,6 +161,28 @@ try {
     const q = await [...lightweight].reduce(async (previous,name) => (await previous) +
       gzipSync(await readFile(path.join(site,name))).length, Promise.resolve(0));
     assert.ok(q < 1_000_000, 'transferred search-index inputs for both quick titles are under 1 MB gzip-equivalent');
+    if (width === 390) {
+      const fixture = JSON.parse(await readFile(new URL('./find-benchmark.json', import.meta.url), 'utf8'));
+      for (const [query, expected, kind] of fixture.original) {
+        await input.fill('');
+        await source.waitFor({ state: 'hidden' });
+        await input.fill(query);
+        await page.waitForFunction(text => {
+          const card = document.querySelector('#abp-exact-source');
+          return card && !card.hidden && card.textContent.includes(text);
+        }, expected);
+        if (kind === 'hanuman') {
+          assert.match(await source.getByRole('link', {name: 'View exact catalogue reference'}).getAttribute('href'), /hanuman\/#work-HDL2-CWID-/);
+          assert.equal(await source.getByRole('link', {name: 'Search recordings on YouTube'}).getAttribute('href'), 'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
+        } else {
+          assert.equal(await read.getAttribute('href'), '../reader/bhagavad-gita/');
+        }
+      }
+      await input.fill('Bhagavad Gita');
+      await read.waitFor();
+      console.log('PASS 12 original-source benchmark queries with exact actions and honest language labels');
+    }
+    assert.equal(full.length, 0, 'benchmark shortcuts never load the full index pair');
     await page.getByRole('button',{name:'Search full catalogue'}).click();
     await page.waitForURL(/full=1/);
     assert.equal(full.length, 2, 'the explicit full search releases the intact full index pair');

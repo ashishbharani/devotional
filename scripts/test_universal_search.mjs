@@ -19,6 +19,27 @@ for (const file of ['javascripts/abp.js', 'javascripts/universal-search.js', 'ja
 }
 assert.equal(createHash('sha256').update(await readFile(new URL('assets/works-index.json', site))).digest('hex'), index.compactDigest, 'work rows and postings are a matching version');
 const start = performance.now(), engine = new SearchEngine(compact, index);
+const benchmark = JSON.parse(await readFile(new URL('./find-benchmark.json', import.meta.url), 'utf8'));
+let benchmarkCount = benchmark.original.length;
+for (const [kind, rows] of Object.entries(benchmark.identity)) {
+  let rankOne = 0;
+  for (const [query, expected] of rows) {
+    const top = engine.search(query).identities.slice(0, 3).map(result => result.name);
+    if (top[0] === expected) rankOne++;
+    assert.equal(top[0], expected, kind + ': first verified identity for ' + query);
+    benchmarkCount++;
+  }
+  console.log('Find benchmark ' + kind + ': rank 1 = ' + rankOne + '/' + rows.length);
+}
+for (const [query, expected] of benchmark.ambiguous) {
+  const top = engine.search(query).identities.slice(0, 3);
+  for (const name of expected) {
+    assert.ok(top.some(result => result.name === name && result.ambiguous),
+      query + ': preserve distinct ambiguous identity ' + name);
+  }
+  benchmarkCount++;
+}
+assert.equal(benchmarkCount, 60, 'five search classes and curated original-source fixtures');
 if(process.env.HDC_PRACTICE_PREVIEW==='1'){
 // Validate the queries emitted by the actual featured identity cards. Compound
 // catalogue labels are preserved for display, but are not necessarily aliases.

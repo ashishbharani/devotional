@@ -80,8 +80,11 @@
       const match = cleaned.match(/\s+in\s+([a-z]+)$/i);
       const requested = match?.[1].toLowerCase() || '';
       const key = normalized(match ? cleaned.slice(0, -match[0].length) : cleaned);
-      const hanuman = /^(?:(?:shri|sri|shree) )?hanum[aā]n ch[aā]l[iī]s[aā]$|^(?:श्री )?हनुमान चालीसा$/u.test(key);
-      const gita = /^(?:bhagavad[ -]+)?g[iī]t[aā]$|^(?:भगवद्?\s*)?गीता$/u.test(key) && readerRoutes.has('bhagavad gita');
+      // These prefixes are accepted only for the two curated original-source
+      // shortcuts; do not alter the catalogue query or infer an edition.
+      const sourceKey = key.replace(/^the /, '');
+      const hanuman = /^(?:(?:shri|sri|shree|śrī) )?hanum[aā]n ch[aā]l[iī]s[aā]$|^(?:श्री )?हनुमान चालीसा$/u.test(sourceKey);
+      const gita = /^(?:bhagavad[ -]+)?g[iī]t[aā]$|^(?:भगवद्?\s*)?गीता$/u.test(sourceKey) && readerRoutes.has('bhagavad gita');
       if (hanuman && quick.works.length) return { kind: 'hanuman', key: 'hanuman chalisa', requested };
       if (gita) return { kind: 'gita', key: 'bhagavad gita', requested };
       return null;
