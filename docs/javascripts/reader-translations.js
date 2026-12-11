@@ -127,7 +127,7 @@
     } catch (error) {
       if (token !== requestToken || !root.isConnected) return;
       status.textContent = t('readerError');
-      console.warn('Hindu Divine Cosmos Reader translations:', error);
+      console.warn('Divine Hindu Cosmos Reader translations:', error);
     }
   }
   document.addEventListener('abp-languagechange', render);

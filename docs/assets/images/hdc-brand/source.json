@@ -102,11 +102,11 @@
   "maskableArtworkFraction": 0.52,
   "ornamentAlphaMethod": "Exact gold pixels with parchment/wine matte removed by chroma alpha; no repainting.",
   "currentWordmarks": {
-    "name": "Hindu Divine Cosmos",
+    "name": "Divine Hindu Cosmos",
     "assets": [
       "logo-full.webp",
       "logo-horizontal.webp"
     ],
-    "method": "Lettering redone from the original approved wordmark panels during the public brand rename. The crop-box records describe the original board. Other artwork remains from the original source."
+    "method": "New wordmark panels relettered for the current brand name using the two previous designs as visual references. The crop-box records describe the original board, not these derived panels. App icon artwork is unchanged."
   }
 }

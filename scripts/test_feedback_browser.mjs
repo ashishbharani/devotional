@@ -42,7 +42,7 @@ await context.route("https://feedback.test/submit", async (route) => {
   if (mode === "network") return route.abort("failed");
   await route.fulfill({ status: mode === "failure" ? 422 : 200, contentType: "application/json", body: mode === "failure" ? '{"errors":[{"message":"<script>bad</script>"}]}' : '{"ok":true}' });
 });
-const dialog = page.getByRole("dialog", { name: "Help Improve the Hindu Divine Cosmos", exact: true });
+const dialog = page.getByRole("dialog", { name: "Help Improve the Divine Hindu Cosmos", exact: true });
 const floating = page.getByRole("button", { name: "💡 Suggestion / Report Issue", exact: true });
 const message = page.getByLabel("Message / Description (required)");
 const send = page.getByRole("button", { name: "Send Feedback", exact: true });
