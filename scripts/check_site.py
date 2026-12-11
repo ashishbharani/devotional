@@ -230,18 +230,17 @@ def main() -> int:
         require(pixels[:4] == bytes((*BACKGROUND, 255)),
                 "maskable icon must retain the full-bleed burgundy background", errors)
     manifest = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8"))
-    # Only the original transparent shrine sizes are advertised for installs.
-    # The burgundy-backed derivative is kept at its old URL solely as a backup.
+    # Install choices have the historic burgundy field; transparent originals remain available.
     expected_icons = [
-        ("pwa-shrine-192-v1.png", 192, "any"),
-        ("pwa-shrine-512-v1.png", 512, "any"),
+        ("pwa-shrine-192-burgundy-v2.png", 192, "any"),
+        ("pwa-shrine-512-burgundy-v2.png", 512, "any"),
     ]
     worker = (site / "sw.js").read_text(encoding="utf-8")
     actual = [(icon.get("src"), icon.get("sizes"), icon.get("type"), icon.get("purpose", "any"))
               for icon in manifest.get("icons", [])]
     require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", purpose)
                        for name, size, purpose in expected_icons],
-            "PWA manifest must point to only the two transparent shrine icon variants", errors)
+            "PWA manifest must point to only the two burgundy-backed shrine icon variants", errors)
     for name, size, purpose in expected_icons:
         file = brand / name
         require(file.is_file(), f"new PWA icon missing: {name}", errors)
@@ -252,9 +251,18 @@ def main() -> int:
         data = file.read_bytes()
         width, height, pixels = decode_rgba_png(data)
         require((width, height) == (size, size), f"bad PWA icon dimensions: {name}", errors)
-        alpha = pixels[3::4]
-        require(all(alpha[i] == 0 for i in (0, size - 1, size * (size - 1), size * size - 1))
-                and 255 in alpha, f"shrine icon must have transparent corners and a solid subject: {name}", errors)
+        require(pixels[:4] == bytes((*BACKGROUND, 255)) and all(a == 255 for a in pixels[3::4]),
+                f"shrine icon must have a full-bleed burgundy field: {name}", errors)
+        original = brand / f"pwa-shrine-{size}-v1.png"
+        require(original.is_file(), f"transparent source must remain available: {size}", errors)
+        if original.is_file():
+            ow, oh, rgba = decode_rgba_png(original.read_bytes())
+            require((ow, oh) == (width, height) and rgba[3] == 0 and 255 in rgba[3::4],
+                    f"transparent shrine geometry changed: {name}", errors)
+            require(all(pixels[i + k] == (rgba[i + k] * rgba[i + 3] +
+                        BACKGROUND[k] * (255 - rgba[i + 3]) + 127) // 255
+                        for i in range(0, len(rgba), 4) for k in range(3)),
+                    f"published shrine must change only by burgundy compositing: {name}", errors)
     require("assets/images/hdc-brand/pwa-shrine-maskable-512-v1.png" not in worker,
             "retired burgundy-backed shrine must not be in the offline install shell", errors)
     require(MASKABLE_FILL >= .7, "maskable artwork is still too small", errors)

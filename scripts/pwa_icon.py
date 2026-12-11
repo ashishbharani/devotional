@@ -141,3 +141,25 @@ def publish_shrine_maskable(site: Path) -> None:
     source = folder / "pwa-shrine-512-v1.png"
     target = folder / "pwa-shrine-maskable-512-v1.png"
     target.write_bytes(enlarge_maskable_icon(source.read_bytes(), fill=SHRINE_MASKABLE_FILL))
+
+def backed_shrine_icon(source: bytes) -> bytes:
+    """Restore the historical field without changing the artwork dimensions or position."""
+    width, height, rgba = decode_rgba_png(source)
+    if width != height or width not in (192, 512):
+        raise ValueError("Unexpected PWA shrine icon size")
+    result = bytearray(rgba)
+    for i in range(0, len(result), 4):
+        alpha = rgba[i + 3]
+        if alpha != 255:
+            for channel, background in enumerate(BACKGROUND):
+                result[i + channel] = (rgba[i + channel] * alpha + background * (255 - alpha) + 127) // 255
+            result[i + 3] = 255
+    return encode_rgba_png(width, height, bytes(result))
+
+
+def publish_backed_shrine(site: Path) -> None:
+    folder = site / "assets" / "images" / "hdc-brand"
+    for size in (192, 512):
+        source = folder / f"pwa-shrine-{size}-v1.png"
+        target = folder / f"pwa-shrine-{size}-burgundy-v2.png"
+        target.write_bytes(backed_shrine_icon(source.read_bytes()))
