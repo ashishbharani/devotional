@@ -215,7 +215,7 @@ def main() -> int:
     require("allow read, write: if false" in rules, "Firestore rules have no default deny", errors)
 
     # Validate the actual published launcher icon, not merely PNG dimensions.
-    from pwa_icon import BACKGROUND, MASKABLE_FILL, decode_rgba_png, enlarge_maskable_icon
+    from pwa_icon import BACKGROUND, MASKABLE_FILL, SHRINE_MASKABLE_FILL, decode_rgba_png, enlarge_maskable_icon
     brand = site / "assets" / "images" / "hdc-brand"
     source_icon = brand / "icon-512.png"
     enlarged_icon = brand / "icon-maskable-512-v2.png"
@@ -230,13 +230,46 @@ def main() -> int:
         require(pixels[:4] == bytes((*BACKGROUND, 255)),
                 "maskable icon must retain the full-bleed burgundy background", errors)
     manifest = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8"))
-    require(any(icon.get("purpose") == "maskable" and
-                icon.get("src") == "assets/images/hdc-brand/icon-maskable-512-v2.png"
-                for icon in manifest.get("icons", [])),
-            "PWA manifest must reference the larger, versioned Android icon", errors)
-    require("assets/images/hdc-brand/icon-maskable-512-v2.png" in
-            (site / "sw.js").read_text(encoding="utf-8"),
-            "new PWA launcher icon is missing from the offline shell", errors)
+    # The legacy art remains byte-for-byte available, but new installs use
+    # versioned URLs for the shrine so old cached assets cannot substitute.
+    expected_icons = [
+        ("pwa-shrine-192-v1.png", 192, "any"),
+        ("pwa-shrine-512-v1.png", 512, "any"),
+        ("pwa-shrine-maskable-512-v1.png", 512, "maskable"),
+    ]
+    worker = (site / "sw.js").read_text(encoding="utf-8")
+    actual = [(icon.get("src"), icon.get("sizes"), icon.get("type"), icon.get("purpose", "any"))
+              for icon in manifest.get("icons", [])]
+    require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", purpose)
+                       for name, size, purpose in expected_icons],
+            "PWA manifest must point to the three reviewed shrine icon variants", errors)
+    for name, size, purpose in expected_icons:
+        file = brand / name
+        require(file.is_file(), f"new PWA icon missing: {name}", errors)
+        require(f"assets/images/hdc-brand/{name}" in worker,
+                f"new PWA icon missing from offline shell: {name}", errors)
+        if not file.is_file():
+            continue
+        data = file.read_bytes()
+        width, height, pixels = decode_rgba_png(data)
+        require((width, height) == (size, size), f"bad PWA icon dimensions: {name}", errors)
+        alpha = pixels[3::4]
+        if purpose == "any":
+            require(all(alpha[i] == 0 for i in (0, size - 1, size * (size - 1), size * size - 1))
+                    and 255 in alpha, f"shrine icon must have transparent corners and a solid subject: {name}", errors)
+        elif width == height == 512:
+            require(all(a == 255 for a in alpha), "maskable shrine must be fully opaque", errors)
+            current = brand / "pwa-shrine-512-v1.png"
+            if current.is_file():
+                require(data == enlarge_maskable_icon(current.read_bytes(), fill=SHRINE_MASKABLE_FILL),
+                        "maskable shrine must be derived from the same transparent icon", errors)
+            radius = 0.4 * width
+            background = bytes((*BACKGROUND, 255))
+            require(all(pixels[i:i+4] == background
+                        for y in range(height) for x in range(width)
+                        if (x + .5 - width / 2)**2 + (y + .5 - height / 2)**2 > radius**2
+                        for i in [(y * width + x) * 4]),
+                    "maskable shrine artwork extends beyond the protected circular safe area", errors)
     require(MASKABLE_FILL >= .7, "maskable artwork is still too small", errors)
 
     stylesheet = (site / "stylesheets" / "abp.css").read_text(encoding="utf-8")

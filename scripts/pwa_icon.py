@@ -12,6 +12,7 @@ from pathlib import Path
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MASKABLE_FILL = 0.72  # previously 0.52; balance visibility and masking
 BACKGROUND = (73, 7, 20)
+SHRINE_MASKABLE_FILL = 0.69  # Keep the complete taller shrine within the launcher safe circle.
 
 
 def _chunk(name: bytes, data: bytes) -> bytes:
@@ -132,3 +133,11 @@ def publish_maskable(site: Path) -> None:
     if not source.is_file():
         raise FileNotFoundError("HDC PWA icon sources missing from build")
     target.write_bytes(enlarge_maskable_icon(source.read_bytes()))
+
+
+def publish_shrine_maskable(site: Path) -> None:
+    """Generate a padded, opaque Android icon from the transparent shrine."""
+    folder = site / "assets" / "images" / "hdc-brand"
+    source = folder / "pwa-shrine-512-v1.png"
+    target = folder / "pwa-shrine-maskable-512-v1.png"
+    target.write_bytes(enlarge_maskable_icon(source.read_bytes(), fill=SHRINE_MASKABLE_FILL))
