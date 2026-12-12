@@ -119,7 +119,7 @@ try {
   const full=await p.goto(base+"full-site-tools.html");
   assert(full.ok());
   await p.waitForURL(base+"tools/",{waitUntil:"domcontentloaded"});
-  assert(await p.locator("#udhc-query").isVisible());
+  assert(await p.getByRole("searchbox",{name:"Search devotional works",exact:true}).isVisible());
   assert.equal(await p.locator("#hdc-daily-title").count(),0);
   assert(await p.locator('[data-gita-picker]').count());
   await p.locator('[data-gita-open]').click();
