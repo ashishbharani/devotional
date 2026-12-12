@@ -6,7 +6,8 @@
 {% set document_title = brand_name if page.is_homepage else ((page.meta and page.meta.hdc_document_title) or page.title or "Page not found") ~ " | " ~ brand_name %}
 {% set social_description = (page.meta and page.meta.description) or (('Explore the existing devotional catalogue: ' ~ page.title ~ ' — ' ~ page.meta.abp_category) if config.extra.hdc_practice_preview and page.meta and page.meta.abp_category else config.site_description) %}
 {# Approved square artwork, absolute URL for crawlers (including nested routes). #}
-{% set social_image = config.site_url ~ 'assets/images/hdc-brand/icon-512.png' %}
+{% set living_brand = config.extra.hdc_cinematic_review | string == '1' %}
+{% set social_image = config.site_url ~ ('assets/living-light/31adb186ec68cff4.png' if living_brand else 'assets/images/hdc-brand/icon-512.png') %}
 
 {% block htmltitle %}
   <title>{{ document_title | e }}</title>
@@ -21,8 +22,12 @@
   {% if page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots | e }}">{% elif not page %}<meta name="robots" content="noindex,follow">{% endif %}
   {% if page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
   <meta name="format-detection" content="telephone=no">
+  {% if living_brand %}
+  <meta id="living-chrome-colour" name="theme-color" content="#aebed1">
+  {% else %}
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#590817">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#21070b">
+  {% endif %}
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="{{ brand_name }}">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,8 +37,8 @@
   <meta property="og:title" content="{{ document_title | e }}">
   <meta property="og:description" content="{{ social_description }}">
   <meta property="og:image" content="{{ social_image }}">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
+  <meta property="og:image:width" content="{{ 256 if living_brand else 512 }}">
+  <meta property="og:image:height" content="{{ 256 if living_brand else 512 }}">
   <meta property="og:image:alt" content="Divine Hindu Cosmos temple gateway emblem">
   {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
   <meta name="twitter:card" content="summary">
@@ -42,13 +47,23 @@
   <meta name="twitter:image" content="{{ social_image }}">
   <meta name="twitter:image:alt" content="Divine Hindu Cosmos temple gateway emblem">
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  {% if config.extra.hdc_cinematic_review | string == '1' %}
+  <link rel="icon" href="{{ 'assets/living-light/31adb186ec68cff4.png' | url }}" sizes="256x256" type="image/png">
+  {% else %}
   <link rel="icon" href="{{ 'assets/images/hdc-brand/favicon-32.png' | url }}" sizes="32x32" type="image/png">
   <link rel="icon" href="{{ 'assets/images/hdc-brand/favicon-48.png' | url }}" sizes="48x48" type="image/png">
+  {% endif %}
   <link rel="apple-touch-icon" href="{{ 'assets/images/hdc-brand/apple-touch-icon.png' | url }}" sizes="180x180">
 {% endblock %}
 
 {% block extrahead %}
   {% if config.extra.hdc_cinematic_review | string == '1' %}
+  {% if page.url == 'tools/puja-companion/' %}
+  <script defer src="{{ 'javascripts/dhc-puja-companion.js' | url }}"></script>
+  {% endif %}
+  {% if page.url == 'reader/companion/' %}
+  <script defer src="{{ 'javascripts/dhc-scripture-companion.js' | url }}"></script>
+  {% endif %}
   <meta name="hdc-cinematic-review" content="living-light">
   <link rel="stylesheet" href="{{ 'stylesheets/hdc-cinematic-review.css' | url }}">
   <script defer src="{{ 'javascripts/hdc-cinematic-review.js' | url }}"></script>
@@ -135,7 +150,13 @@
   {% set living_scene = 'darshan' if page.is_homepage else ('reader' if m.quiet_work_room or route.startswith('reader/') else ('library' if route.startswith('library/') else ('calendar' if route in ['panchang/', 'hindu-calendar/', 'date-converter/'] or route.startswith('tools/indian-ephemeris/') or route.startswith('festivals/') else ('catalogue' if m.abp_category or route.startswith('works/') else ('discovery' if route in ['find/', 'ask-library/', 'a-z/', 'master-index/', 'explore/'] else ('practice' if route.startswith('practice/') or route.startswith('journeys/') or route.startswith('tools/') else 'editorial')))))) %}
   <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if hdc_core_room %} hdc-core-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="{{ living_scene }}"{% endif %}{% if hdc_room_scene %} data-hdc-room-scene="{{ hdc_room_scene }}"{% endif %}{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
     {% if config.extra.hdc_cinematic_review | string == '1' and not page.is_homepage %}
-      {% include "partials/page-apron.html" %}
+      {% if route == 'welcome/' %}
+        {{ page.content }}
+      {% elif route in ['about/', 'foreword/', 'disclaimer/'] or route.startswith('legal/') %}
+        {% include "partials/living-editorial.html" %}
+      {% else %}
+        {% include "partials/page-apron.html" %}
+      {% endif %}
     {% else %}
     {% if not page.is_homepage and not m.quiet_work_room %}
     {% include "partials/sacred-intro.html" %}

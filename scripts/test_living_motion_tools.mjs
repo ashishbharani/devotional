@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {createReadStream, statSync} from "node:fs";
+import {resolve, sep, extname} from "node:path";
+import {createRequire} from "node:module";
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||"playwright");
+const build=resolve(process.env.HDC_SITE_DIR||"site");
+const mime={".html":"text/html;charset=utf-8",".css":"text/css",".js":"text/javascript",".mjs":"text/javascript",".wasm":"application/wasm",".json":"application/json",".woff2":"font/woff2",".webp":"image/webp",".png":"image/png"};
+const server=createServer((req,res)=>{
+  const u=new URL(req.url,"http://local");
+  if(!u.pathname.startsWith("/devotional/"))return res.writeHead(404).end();
+  const p=decodeURIComponent(u.pathname.slice("/devotional/".length));
+  const f=resolve(build,p.endsWith("/")||!p?p+"index.html":p);
+  if(!f.startsWith(build+sep))return res.writeHead(404).end();
+  try{if(!statSync(f).isFile())return res.writeHead(404).end();}
+  catch{return res.writeHead(404).end();}
+  res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"});
+  createReadStream(f).pipe(res);
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const base="http://127.0.0.1:"+server.address().port+"/devotional/";
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+
+try {
+  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+  for (const p of [phone]) await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await phone.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+  await phone.waitForFunction(()=>document.querySelector("[data-living-arrival]"));
+  assert.equal(await phone.locator("#diya").isVisible(),true);
+  await phone.locator("#screen-comfort").tap();
+  await phone.locator("#motion").tap();
+  assert.equal(await phone.locator("html[data-still]").count(),1);
+  await phone.keyboard.press("Escape");
+  await phone.goto(base+"tools/",{waitUntil:"domcontentloaded"});
+  assert.equal(await phone.locator("html.abp-still").count(),1,"Pause must persist on internal pages");
+  assert.equal(await phone.locator("html.ll-satin-arrival").count(),0);
+  const tools=phone.getByRole("navigation",{name:"Site tools",exact:true});
+  assert.equal(await tools.getByRole("heading").count(),5);
+  assert.equal(await tools.getByRole("link").count(),17);
+  assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
+  await phone.goto(base,{waitUntil:"domcontentloaded"});
+  assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
+  await phone.locator("#screen-comfort").tap();
+  await phone.locator("#motion").tap();
+  await phone.keyboard.press("Escape");
+  await phone.goto(base+"panchang/",{waitUntil:"domcontentloaded"});
+  await phone.waitForFunction(()=>document.documentElement.classList.contains("ll-satin-arrival"));
+  await phone.waitForFunction(()=>!document.documentElement.classList.contains("ll-satin-arrival"));
+  await phone.emulateMedia({reducedMotion:"reduce"});
+  await phone.goto(base+"tools/",{waitUntil:"domcontentloaded"});
+  assert.equal(await phone.locator("html.ll-satin-arrival").count(),0);
+  assert(await tools.getByRole("link",{name:"Date Converter",exact:true}).isVisible());
+  await tools.getByRole("link",{name:"Date Converter",exact:true}).tap();
+  await phone.waitForURL("**/date-converter/",{waitUntil:"domcontentloaded"});
+  await phone.locator('input[value="hindu"]').check();
+  await phone.locator("[data-convert-hindu-button]").click();
+  await phone.waitForFunction(()=>document.querySelectorAll("[data-converter-matches] li").length>0,{},{timeout:90000});
+  assert(await phone.locator("[data-converter-matches] li").count()>0);
+  await phone.locator('input[value="gregorian"]').check();
+  await phone.locator("[data-convert-gregorian]").fill("2026-12-11");
+  await phone.locator("[data-convert-gregorian-button]").click();
+  await phone.getByText("Date conversion complete.",{exact:true}).waitFor({timeout:30000});
+  assert.equal(await phone.locator("[data-converter-matches] li").count(),0,"Forward result must not show old reverse results");
+  assert(await phone.locator("[data-converter-output] dl dt").count()>0);
+  await phone.locator('input[value="hindu"]').check();
+  await phone.evaluate(()=>{
+    document.querySelector("[data-convert-hindu-button]").click();
+    document.querySelector('input[value="gregorian"]').click();
+  });
+  assert(await phone.getByText("Choose a date to convert.",{exact:true}).isVisible());
+  await phone.waitForTimeout(650);
+  assert(await phone.locator("[data-converter-output]").isHidden(),"An abandoned search must not re-open results");
+  await phone.close();
+  console.log("PASS finite site-wide light, persistent pause, Android-sized Tools grouping and reverse-to-forward Date Converter");
+}finally{await browser.close();server.close();}

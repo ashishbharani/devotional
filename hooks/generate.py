@@ -591,7 +591,15 @@ HOSTED_LIBRARY_BOOKS = {
 }
 
 
+def hosted_library_books():
+    from hooks.reader_books import additions_enabled, load_books
+    if not additions_enabled():
+        return HOSTED_LIBRARY_BOOKS
+    return {**HOSTED_LIBRARY_BOOKS, **{b["title"]: b["id"] for b in load_books() if b.get("edition")}}
+
+
 def library_content(d, reader_base=None, show_hosted_filter=False):
+    hosted = hosted_library_books() if reader_base else {}
     shelves = (*d["library"], *LIBRARY_V15)
     shelf_links = "".join(
         f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
@@ -614,7 +622,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False):
             reader = LIBRARY_READERS.get(b["title"], {})
             links = {**b["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
             btns = "".join(library_link(k, links[k], b["title"]) for k in LIBRARY_BUTTONS if k in links)
-            hosted_slug = HOSTED_LIBRARY_BOOKS.get(b["title"])
+            hosted_slug = hosted.get(b["title"])
             hosted_link = (
                 f'<a class="hdc-library-read-here" data-book-reader href="{esc(reader_base + hosted_slug + "/")}" '
                 f'aria-label="Read here: {esc(b["title"])}"><span>Read here</span><small>Original text</small></a>'
@@ -638,7 +646,7 @@ def page_library(d):
             '<section class="hdc-early-content" aria-labelledby="hdc-originals-title">'
             '<h2 id="hdc-originals-title">Read original texts here</h2><ul>'
             + "".join(f'<li><a href="{esc(reader_base + slug + "/")}">{esc(title)}</a></li>'
-                      for title, slug in HOSTED_LIBRARY_BOOKS.items())
+                      for title, slug in hosted_library_books().items())
             + '</ul></section>'
         )
     return (
@@ -1169,6 +1177,9 @@ def page_hanuman_chalisa(d):
     path, work = matches[0]
     if (work["title"], work["language"]) != ("Hanuman Chalisa", "Awadhi") or not work["url"].startswith(YT):
         raise ValueError("Review the Hanuman Chalisa work overview: verified source facts changed")
+    from hooks.reader_books import additions_enabled
+    reader_link = (f'<li><a href="{rel(HANUMAN_CHALISA_ROOM, "reader/hanuman-chalisa/chapter-1/")}">Read the complete original Awadhi text</a> · Sacred Reader</li>'
+                   if PRACTICE_PREVIEW and additions_enabled() else '')
     catalogue = rel(HANUMAN_CHALISA_ROOM, path) + "#work-" + work["cwid"]
     source = work.get("source_v15")
     page = source.get("page") if isinstance(source, dict) else None
@@ -1180,7 +1191,7 @@ def page_hanuman_chalisa(d):
         f'<h1 id="work-overview-title">{esc(work["title"])}</h1>'
         '<p>Original language: <strong>Awadhi</strong>. No full text or verified Hindi translation is hosted on this page.</p></header>'
         '<section aria-labelledby="work-formats"><h2 id="work-formats">Available formats</h2><ul>'
-        f'<li><a href="{esc(catalogue)}">View catalogue reference</a> · Source record and details</li>'
+        + reader_link + f'<li><a href="{esc(catalogue)}">View catalogue reference</a> · Source record and details</li>'
         f'<li><a href="{esc(work["url"])}">Find recordings on YouTube</a> · Search results, not a verified recording</li>'
         '</ul></section><section aria-labelledby="work-source"><h2 id="work-source">Source</h2>'
         f'<p>{esc(citation)}. <span class="hdc-work-room__id">Record ID: {esc(work["cwid"])}</span></p>'
@@ -1441,9 +1452,10 @@ def on_config(config, **kw):
     def add(src, title, section, **meta):
         _pages.append({"src": src, "title": title, "section": section, **meta})
 
+    clean_release = str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
     add("index.md", "Home", "front")
     add("foreword.md", "Foreword", "front")
-    add("about.md", "About Me", "front")
+    add("about.md", "About Divine Hindu Cosmos" if clean_release else "About Me", "front")
     if config.get("extra", {}).get("contributions_enabled", False):
         add("contribution.md", "Support the Project", "front")
     add("disclaimer.md", "Disclaimer & Terms", "front")
@@ -1458,6 +1470,8 @@ def on_config(config, **kw):
             for part in g["parts"]:
                 title = g["name"] if len(g["parts"]) == 1 else f'{g["name"]} (page {part["num"]} of {len(g["parts"])})'
                 add(part["src"], title, c["num"], cat=c, group=g, part=part)
+    if PRACTICE_PREVIEW:
+        add("tools/index.md", "Site tools", "tools")
     add("find.md", "Find a Work", "tools")
     add("ask-library.md", "Ask the Library", "tools")
     add("a-z.md", "A–Z Work Directory", "tools")
@@ -1489,6 +1503,7 @@ def on_config(config, **kw):
         ]},
         {"SCRIPTURES & BOOKS": "library.md"},
         {"TOOLS": [
+            *([{"Site tools": "tools/index.md"}] if PRACTICE_PREVIEW else []),
             *([{"My Devotional Journey": "journeys.md"}, {"Explore the Collection": "explore.md"}, {"Sacred Reader": "reader/index.md"}] if PRACTICE_PREVIEW else []),
             {"Find a Work": "find.md"},
             {"A–Z Work Directory": "a-z.md"},
@@ -1498,8 +1513,8 @@ def on_config(config, **kw):
         ]},
         {
             "ABOUT": [
-                {"Foreword": "foreword.md"},
-                {"About Me": "about.md"},
+                {("Foreword"): "foreword.md"},
+                {("About Divine Hindu Cosmos" if clean_release else "About Me"): "about.md"},
                 *([{"Contribution": "contribution.md"}] if config.get("extra", {}).get("contributions_enabled", False) else []),
                 {"Disclaimer & Terms": "disclaimer.md"},
                 {"Legend": "legend.md"},
@@ -1612,6 +1627,19 @@ def discovery_paths(d):
 
 
 def on_page_markdown(markdown, page, config, **kw):
+    if (str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
+        and page.file.src_uri in {"about.md", "foreword.md"}):
+        # The old editorial remains in source control, not in the redesigned build.
+        path = ROOT / "templates" / "living-light" / "editorial" / page.file.src_uri
+        _, front, markdown = path.read_text(encoding="utf-8").split("---", 2)
+        for header in front.strip().splitlines():
+            name, _, value = header.partition(":")
+            if name in {"title", "description"}:
+                page.meta[name] = value.strip()
+        page.title = page.meta["title"]
+    if page.file.src_uri == "tools/index.md":
+        from hooks.royal_home import gita_picker
+        markdown = markdown.replace("<!-- HDC_TOOLS_GITA_PICKER -->", gita_picker("../") if PRACTICE_PREVIEW else "")
     if page.file.src_uri == "works/hanuman-chalisa/index.md":
         markdown = markdown.replace("<!-- HDC_HANUMAN_CHALISA -->", page_hanuman_chalisa(load()))
     if page.file.src_uri == "catalogue-updates.md":
@@ -1644,11 +1672,15 @@ def on_files(files, config, **kw):
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
-        withheld.update({"sanctuary.md", "reader/index.md", "journeys.md", "explore.md"})
+        withheld.update({"sanctuary.md", "reader/index.md", "journeys.md", "explore.md", "tools/index.md"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):
-        if file.src_uri in withheld:
+        if file.src_uri in withheld or (
+            str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
+            and (file.src_uri.startswith("development/")
+                 or file.src_uri == "assets/images/ashish-bharani-portrait.png")
+        ):
             files.remove(file)
     d = load()
     compact = works_index(d)
@@ -1743,7 +1775,7 @@ def on_files(files, config, **kw):
                                     content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
 
     if PRACTICE_PREVIEW:
-        from hooks.reader_books import DATA as reader_data, generated_pages, load_books
+        from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books
         from hooks.reader_translations import collect
         reader_translation_index, reader_translation_assets = collect(load_books())
         files.append(File.generated(config, "assets/reader-translations/index.json",
@@ -1755,7 +1787,7 @@ def on_files(files, config, **kw):
             # first-install Material index; the chapter hub stays searchable,
             # and each reading page retains its original-text search control.
             files.append(File.generated(config, src, content=front_matter(title=title, hide=["toc"], search={"exclude": True}) + body))
-        for source in sorted(reader_data.iterdir()):
+        for source in [*sorted(reader_data.iterdir()), *addition_assets()]:
             if source.is_file() and source.suffix in {".json", ".txt"}:
                 files.append(File.generated(config, "assets/reader-books/" + source.name, content=source.read_bytes()))
 

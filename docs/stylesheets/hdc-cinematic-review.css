@@ -500,3 +500,829 @@ html:not(.abp-hc) [data-sc-sanctuary-home] .udhc-hero-art{
 
 .md-typeset .sc-rail-content nav .sc-enter-tool{background:#244d7b;color:#f3f8ff;border-color:#91b8e3}
 #abp-q,#sc-main-tools{scroll-margin-top:calc(var(--hdc-header-space,140px) + 1rem)}
+
+/* Living Light reading rooms for editorial and policy pages. */
+.ll-editorial {
+  --ll-editorial-edge:#8aa6c2;
+  --ll-editorial-surface:#d0deeb;
+  --ll-editorial-ink:#142b43;
+  --ll-editorial-link:#164e83;
+  --ll-editorial-accent:#805720;
+  color:var(--ll-editorial-ink);
+  width:min(100%,66rem);
+  margin-inline:auto;
+  padding:clamp(.65rem,2.8vw,1.8rem) clamp(.1rem,1vw,.55rem) 1.6rem;
+}
+[data-md-color-scheme="abp-dark"] .ll-editorial {
+  --ll-editorial-edge:#527499;
+  --ll-editorial-surface:#172e49;
+  --ll-editorial-ink:#edf4fa;
+  --ll-editorial-link:#a8d4ff;
+  --ll-editorial-accent:#f1cc88;
+}
+.ll-editorial :is(.ll-editorial-nav,.ll-legal-shortcuts,.ll-editorial-return) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.28rem .65rem;
+  margin-block:.65rem 1rem;
+}
+.ll-editorial :is(.ll-editorial-nav,.ll-legal-shortcuts,.ll-editorial-return) a {
+  display:inline-flex;
+  align-items:center;
+  padding:.38rem .7rem;
+  min-height:44px;
+  color:var(--ll-editorial-link);
+  font-weight:660;
+  border:1px solid transparent;
+  border-radius:.5rem;
+  text-decoration:underline;
+  text-underline-offset:.18em;
+}
+.ll-editorial a[aria-current="page"] {
+  background:var(--ll-editorial-surface);
+  border-color:var(--ll-editorial-edge);
+}
+.ll-editorial a:focus-visible,.ll-editorial summary:focus-visible {
+  outline:3px solid var(--ll-editorial-link);
+  outline-offset:3px;
+}
+.ll-editorial .ll-editorial-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #799abf;
+  border-radius:1rem;
+  padding:clamp(1.3rem,4.5vw,3.35rem);
+  color:#eff5fc;
+  background:radial-gradient(ellipse at 84% 0%,#2c5684 0%,transparent 59%),linear-gradient(130deg,#102842,#173454);
+  box-shadow:0 10px 28px -18px #020e22;
+}
+.ll-editorial-hero::after {
+  content:"";
+  position:absolute;
+  inset:.48rem;
+  z-index:-1;
+  border:1px solid #bb955860;
+  border-radius:.75rem;
+  pointer-events:none;
+}
+.ll-editorial .ll-editorial-hero p {margin:.28rem 0;color:inherit;max-width:42rem}
+.ll-editorial .ll-editorial-hero .ll-editorial-kicker {
+  color:#f3d69e;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.75em;
+}
+.ll-editorial .ll-editorial-hero .ll-editorial-title {
+  font:normal clamp(2rem,5vw,3.85rem)/1.12 Georgia,serif;
+  margin:.3rem 0 .55rem;
+  letter-spacing:-.03em;
+}
+.ll-editorial--foreword .ll-editorial-hero {
+  background:radial-gradient(ellipse at 76% 10%,#74573082 0%,transparent 57%),linear-gradient(135deg,#102842,#204164);
+}
+.ll-editorial .ll-editorial-body {
+  background:var(--ll-editorial-surface);
+  color:var(--ll-editorial-ink);
+  border:1px solid var(--ll-editorial-edge);
+  border-radius:1rem;
+  padding:clamp(1rem,4vw,2.6rem);
+  margin-top:1rem;
+  overflow-wrap:anywhere;
+  line-height:1.68;
+}
+.ll-editorial .ll-editorial-body :where(h1,h2,h3,h4,p,li,dt,dd,summary,th,td) {color:var(--ll-editorial-ink)}
+.ll-editorial .ll-editorial-body :is(h1,h2,h3) {line-height:1.28;scroll-margin-top:7rem}
+.ll-editorial .ll-editorial-body h1 {margin:0 0 1rem;font-size:clamp(1.5rem,4vw,2.35rem)}
+.ll-editorial .ll-editorial-body h2 {border-bottom:1px solid var(--ll-editorial-edge);padding-bottom:.37rem}
+.ll-editorial .ll-editorial-body a {color:var(--ll-editorial-link);text-decoration:underline;text-underline-offset:.16em}
+.ll-editorial--foreword .ll-editorial-body p {max-width:69ch}
+.ll-editorial .abp-project-info--legal {
+  max-width:none;
+  width:auto;
+  margin:0;
+  padding:0;
+  border:0;
+  box-shadow:none;
+  background:transparent;
+}
+.ll-editorial .abp-info-contents details {
+  border:1px solid var(--ll-editorial-edge);
+  border-radius:.65rem;
+  margin:0 0 1.2rem;
+  padding:.55rem .85rem;
+  background:none;
+}
+.ll-editorial .abp-info-contents summary {
+  cursor:pointer;
+  min-height:44px;
+  padding:.55rem 0;
+  color:var(--ll-editorial-ink);
+}
+.ll-legal-index > ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  list-style:none;
+  padding:0;
+  gap:.6rem;
+}
+.ll-legal-index > ul > li {
+  margin:0!important;
+  padding:.7rem .85rem;
+  border:1px solid var(--ll-editorial-edge);
+  border-radius:.6rem;
+}
+.ll-legal-index > ul > li > a {display:inline-block;font-weight:700}
+@media (max-width:480px) {
+  .ll-editorial :is(.ll-editorial-nav,.ll-legal-shortcuts) {gap:.15rem}
+  .ll-editorial :is(.ll-editorial-nav,.ll-legal-shortcuts) a {padding-inline:.45rem}
+}
+@media print {
+  .ll-editorial {width:100%;padding:0}
+  .ll-editorial :is(.ll-editorial-nav,.ll-editorial-hero,.ll-legal-shortcuts,.ll-editorial-return) {display:none}
+  .ll-editorial .ll-editorial-body {background:#fff;color:#000;border:0;padding:0}
+  .ll-editorial .ll-editorial-body :where(h1,h2,h3,h4,p,li,dt,dd,summary,th,td,a) {color:#000}
+}
+
+/* Living Light navigation finish. Do not recolor artwork or install assets. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme] {
+  --ll-control-ink:#234f79;
+  --ll-control-stroke:#8199b8;
+  --ll-control-hover:#9cb0ca55;
+  --ll-control-focus:#1d507d;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme="abp-dark"] {
+  --ll-control-ink:#bfd7f3;
+  --ll-control-stroke:#6984a4;
+  --ll-control-hover:#78a8e14a;
+  --ll-control-focus:#c6e3ff;
+}
+html:has(meta[name="hdc-cinematic-review"]) .hdc-header .md-logo {
+  width:clamp(2.3rem,5.5vw,3.7rem);
+  min-width:clamp(2.3rem,5.5vw,3.7rem);
+  flex-shrink:0;
+}
+html:has(meta[name="hdc-cinematic-review"]) .hdc-header .md-logo img.hdc-emblem-living-light {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation-shell {
+  box-shadow:inset 0 1px 0 #a0bde781,0 7px 23px -14px #071c39b0;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-menu-toggle {
+  color:#e6f0fb;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-menu-close {
+  color:var(--ll-control-ink);
+  background:var(--ll-paper-up);
+  border-color:var(--ll-control-stroke);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header :is(.hdc-install-control,.hdc-install-label,.hdc-brand-motto) {
+  color:#dceaf9;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header :is(.hdc-install-control,.md-search__form) {
+  border-color:#93b1d7a0;
+  box-shadow:none;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-install-control:hover:not(:disabled) {
+  box-shadow:none;background:#7a9fc64c;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation)
+  :is(.hdc-icon,.hdc-icon svg) {
+  color:var(--ll-control-ink);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation__item,.hdc-bottom-navigation)
+  > :is(a,button) {border-color:var(--ll-control-stroke)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button) {
+  color:var(--ll-paper-ink);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation)
+  :is(.is-active,[aria-current="page"]) :is(.hdc-icon,.hdc-icon svg) {
+  color:#f0f6ff;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.hdc-bottom-navigation > .is-active,.abp-navigation li.is-active > :is(a,button)) {
+  color:#f0f6ff;
+  box-shadow:inset 0 1px 3px #0c234591;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__submenu {
+  color:var(--ll-paper-ink);
+  background:var(--ll-paper-up);
+  border-color:var(--ll-control-stroke);
+  box-shadow:0 8px 24px #051b394d;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__submenu a {border-color:var(--ll-control-stroke)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation) :is(a,button):not(.is-active):hover {
+  background-color:var(--ll-control-hover);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation) :is(a,button):focus-visible {
+  outline:3px solid var(--ll-control-focus);
+  outline-offset:-3px;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.hdc-header,.abp-navigation-shell) :is(.abp-menu-toggle,.hdc-header a,.hdc-header button):focus-visible {
+  outline-color:#cee4ff;
+}
+@media (max-width:600px){
+  html:has(meta[name="hdc-cinematic-review"]) .hdc-header .md-header__topic {
+    font-size:clamp(.7rem,4.25vw,1.02rem);
+  }
+}
+
+/* Material derives an additional browser theme tag from this computed colour. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header {background-color:#aebed1}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme="abp-dark"] .hdc-header {background-color:#102642}
+
+/* The broad audit caught legacy red on native form actions and hard layers on intro panels. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-layout .abp-sacred-intro {
+  box-shadow:inset 0 1px 0 #d8eaff55,0 8px 20px -16px var(--ll-surface-depth);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(a,button).abp-btn:not(.is-disabled) {
+  background:var(--ll-paper-up);
+  color:var(--ll-control-ink);
+  border-color:var(--ll-control-stroke);
+  box-shadow:inset 0 1px 0 #d9eaff3d,0 2px 5px #142b4620;
+  text-transform:none;
+  letter-spacing:0;
+  min-height:44px;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(a,button).abp-btn--primary,
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) form.abp-search-form button[type="submit"] {
+  color:#eff6ff;
+  background:#244b77;
+  border-color:#557ea9;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(a,button).abp-btn:focus-visible {
+  outline:3px solid var(--ll-control-focus);
+  outline-offset:2px;
+}
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset .abp-search-form {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:.45rem;
+  max-width:36rem;
+  align-items:center;
+  margin-block:1rem;
+}
+html:has(meta[name="hdc-cinematic-review"]) .abp-search-form label {grid-column:1/-1;font-weight:670}
+html:has(meta[name="hdc-cinematic-review"]) .abp-search-form input[type="search"] {
+  min-width:0;
+  width:100%;
+  min-height:44px;
+  padding:.45rem .6rem;
+  border:1px solid var(--ll-control-stroke,#7896bc);
+  border-radius:.45rem;
+  color:var(--ll-paper-ink);
+  background:var(--ll-paper-up);
+}
+html:has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] {
+  display:block;
+  border:0;
+  background:none;
+  padding:0;
+  box-shadow:none;
+}
+html:has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  gap:.5rem;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+html:has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] li {margin:0}
+html:has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] a {
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  height:100%;
+  min-height:44px;
+  text-align:start;
+  text-decoration:underline;
+  text-underline-offset:.14em;
+  border-radius:.48rem;
+}
+
+/* Seamless tile edges: keep selected fills, labels and keyboard focus. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__item+.abp-navigation__item,
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button),
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__submenu a {
+  border-color:transparent;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button):not(.is-active),
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__item > :is(a,button):not([aria-current]),
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation__submenu a:not([aria-current]) {
+  box-shadow:none;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+  .hdc-reader-card,.abp-book,.abp-panchang__tile,.ll-legal-index>ul>li,
+  nav[aria-label="Site tools"] a
+) {
+  border-color:transparent;
+  box-shadow:0 2px 8px -5px var(--ll-surface-depth);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset
+  nav[aria-label="Site tools"] a {background:var(--ll-paper-up)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset
+  :is(.hdc-reader-card,.abp-book,.ll-legal-index>ul>li) :is(a,button):focus-visible,
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset
+  nav[aria-label="Site tools"] a:focus-visible {
+  outline:3px solid var(--ll-control-focus);
+  outline-offset:2px;
+}
+html:has(meta[name="hdc-cinematic-review"]) .ll-depth-step {
+  background:radial-gradient(ellipse at 57% 18%,color-mix(in srgb,var(--ll-horizon),transparent 44%),transparent 67%);
+}
+
+/* Satin depth for the utility tiles without restoring seam or grid lines. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme] {
+  --ll-satin-lit:#d5e3ef;
+  --ll-satin-deep:#9fb9d5;
+  --ll-satin-title:#183553;
+  --ll-satin-light:#edf6ffb8;
+  --ll-satin-warm:#e1bc8d69;
+  --ll-satin-shadow:#19375c66;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme="abp-dark"] {
+  --ll-satin-lit:#385781;
+  --ll-satin-deep:#182b47;
+  --ll-satin-title:#ecf5ff;
+  --ll-satin-light:#8cb8ef62;
+  --ll-satin-warm:#d3a7764a;
+  --ll-satin-shadow:#040e20be;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+ nav[aria-label="Site tools"] a,.abp-panchang__tile,.hdc-reader-card,.ll-legal-index>ul>li
+) {
+  border-color:transparent;
+  background:
+    radial-gradient(ellipse 70% 106% at 1% 0%,var(--ll-satin-light),transparent 70%),
+    radial-gradient(ellipse 66% 104% at 100% 98%,var(--ll-satin-warm),transparent 75%),
+    linear-gradient(147deg,var(--ll-satin-lit) 6%,var(--ll-satin-deep));
+  box-shadow:0 12px 17px -12px var(--ll-satin-shadow),inset -10px -12px 22px -21px var(--ll-satin-shadow);
+  color:var(--ll-satin-title);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset nav[aria-label="Site tools"] a {
+  position:relative;gap:.58rem;min-height:50px;
+  padding:.62rem .84rem;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset nav[aria-label="Site tools"] a::before {
+  content:"";display:inline-block;flex:0 0 .36rem;block-size:.36rem;border-radius:50%;
+  background:radial-gradient(circle at 34% 24%,#eed5a6,#9e6730 83%);
+  box-shadow:0 2px 4px #17294065;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset nav[aria-label="Site tools"] a:hover {
+  color:var(--ll-satin-title);
+  box-shadow:0 16px 22px -14px var(--ll-satin-shadow);
+}
+
+/* The introduction is readable text; no generic circular insignia before it. */
+html:has(meta[name="hdc-cinematic-review"]) .abp-sacred-intro>.abp-sacred-emblem {
+  display:none;
+}
+html:has(meta[name="hdc-cinematic-review"]) .abp-sacred-intro:not(:has(>img)):not([data-hdc-core-intro]) {
+  justify-content:flex-start;
+  min-height:0;
+  padding-block:.68rem;
+}
+
+/* Sculpted sapphire: one raised material per surface, never a stack of rules. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) {
+ --ll-gilt:#e5bc78;
+ --ll-velvet:#06142c;
+ --ll-cobalt:#386ca9;
+ --ll-polish:linear-gradient(105deg,transparent 29%,#d2e3fc34 46%,#ead0a777 51%,transparent 66%);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header {
+ position:relative;isolation:isolate;
+ background:radial-gradient(ellipse at 16% -35%,#447fc1 0,transparent 64%),linear-gradient(106deg,#122f56,#102345 52%,#081831);
+ box-shadow:inset 0 -10px 20px -17px #010819;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.hdc-header,.sc-room-rail)::before {
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:var(--ll-polish);background-size:235% 100%;background-position:100% 50%;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header::before {z-index:-1}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-rail {
+ position:relative;isolation:isolate;border-color:transparent;
+ background:radial-gradient(ellipse at 1% 0%,var(--ll-satin-light),transparent 63%),
+   radial-gradient(ellipse at 100% 100%,var(--ll-satin-warm),transparent 60%),
+   linear-gradient(151deg,var(--ll-paper-up),var(--ll-paper));
+ box-shadow:0 22px 38px -26px var(--ll-satin-shadow),inset 0 -22px 35px -33px #081d3c;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-rail::before {z-index:-1}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-rail-art {
+ background-size:contain;
+ border-color:transparent;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-rail-art::after {border-color:transparent}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-main>.abp-sacred-intro {
+ border-color:transparent;
+ box-shadow:0 14px 26px -19px var(--ll-satin-shadow),inset 0 -12px 26px -25px var(--ll-satin-shadow);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-project-footer {
+ border-block-start-color:transparent;
+ background:radial-gradient(ellipse at 90% 4%,var(--ll-satin-warm),transparent 44%),linear-gradient(159deg,var(--ll-paper-up),var(--ll-paper));
+ box-shadow:inset 0 24px 38px -37px var(--ll-satin-shadow);
+}
+@keyframes ll-satin-light-pass {
+ 0% {opacity:0;background-position:100% 50%}
+ 35% {opacity:.75}
+ 100% {opacity:0;background-position:0% 50%}
+}
+@keyframes ll-room-bloom {
+ from {opacity:.22;transform:translateY(4px)}
+ to {opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ html.ll-satin-arrival:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header::before,
+ html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-enter .sc-room-rail::before {
+   animation:ll-satin-light-pass 1.4s ease-in-out both;
+ }
+ html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-hdc-living-scene]:not([data-hdc-living-scene="reader"]).ll-enter .ll-depth-arch {
+   animation:ll-room-bloom 1.2s cubic-bezier(.19,.65,.26,1) both;
+ }
+ html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation__item > a,.hdc-bottom-navigation > :is(a,button),.sc-rail-content nav a,nav[aria-label="Site tools"] a,.abp-btn) {
+   transition:transform 160ms ease-out,box-shadow 220ms ease-out;
+ }
+ html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation__item > a,.hdc-bottom-navigation > :is(a,button),.sc-rail-content nav a,nav[aria-label="Site tools"] a,.abp-btn):active {transform:translateY(1px) scale(.98)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.sc-rail-content nav a,nav[aria-label="Site tools"] a):hover:not(:active) {
+   transform:translateY(-2px);
+   box-shadow:0 18px 22px -16px var(--ll-satin-shadow);
+ }
+}
+@media print {
+ .ll-depth-world,.ll-depth-plinth,.sc-room-rail {display:none!important}
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] h2 {
+ margin-block:1.35rem .45rem;
+ color:var(--ll-satin-title);
+ font:660 .99rem/1.3 var(--abp-serif);
+}
+html:has(meta[name="hdc-cinematic-review"]) nav[aria-label="Site tools"] h2:first-child {margin-block-start:.7rem}
+
+/* Removable Puja Companion controls and print path. */
+[data-dhc-puja] .dhc-puja-check{display:flex;align-items:center;gap:.65rem;min-height:44px;cursor:pointer}
+[data-dhc-puja] .dhc-puja-check input{inline-size:1.15rem;block-size:1.15rem;flex:none;accent-color:#32639c}
+[data-dhc-puja] .dhc-puja-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-block:1rem}
+[data-dhc-puja] .dhc-puja-actions button{min-height:44px}
+[data-dhc-puja] :is(input,button):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+[data-dhc-puja] .dhc-puja-guide:not([hidden]){border-radius:.8rem;padding:.8rem 1rem;background:var(--ll-paper-up);box-shadow:0 10px 22px -18px var(--ll-satin-shadow)}
+@media print{[data-dhc-puja] :is(.dhc-puja-actions,.dhc-puja-guide,[data-puja-progress]){display:none!important}[data-dhc-puja] .dhc-puja-check{min-height:auto}}
+
+/* Scripture Companion uses the same generous reading and focus controls. */
+[data-dhc-scripture] form{display:grid;gap:.5rem;max-width:32rem;margin-block:1rem}
+[data-dhc-scripture] form :is(input,select){width:100%;min-height:44px;min-width:0;padding:.35rem .55rem;border:1px solid var(--ll-edge);border-radius:.5rem;background:var(--ll-paper-up);color:var(--ll-paper-ink)}
+[data-dhc-scripture] button{min-height:44px;max-width:100%}
+[data-dhc-scripture] [data-sc-compare]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem}
+[data-dhc-scripture] li{overflow-wrap:anywhere}
+
+/* A reading action must be distinguishable without relying on hue. */
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset .hdc-reader-books [data-reader-edition] > a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: .09em;
+}
+
+/* Room materials: measured brass, folio stitching, and a workshop drawer rail.
+   Decorative only: no movement, text overlays, art requests, or added controls. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-discovery .sc-rail-kicker::after,
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-library .sc-rail-kicker::after{
+  content:"";display:inline-block;vertical-align:middle;inline-size:3.5em;block-size:.54em;
+  margin-inline-start:.72em;opacity:.86;color:#876630;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-dark"] :is(.sc-room-discovery,.sc-room-library) .sc-rail-kicker::after{color:#debc81}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-discovery .sc-rail-kicker::after{
+  background:linear-gradient(currentColor,currentColor) center bottom/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px);
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-library .sc-rail-kicker::after{
+  background:linear-gradient(135deg,transparent 41%,currentColor 42% 56%,transparent 57%) 0 50%/8px 8px repeat-x;
+  border-block-end:1px solid currentColor;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-tools-grid{
+  --ll-workshop-edge:#99743b;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-md-color-scheme="abp-dark"] .ll-tools-grid{
+  --ll-workshop-edge:#d8b185;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-tools-grid > h2{
+  border-block-start:1px solid color-mix(in srgb,var(--ll-workshop-edge) 52%,transparent);
+  padding-block-start:.65em;
+}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-tools-grid > h2::after{
+  content:"";display:inline-block;vertical-align:middle;inline-size:2.3em;block-size:.43em;
+  margin-inline-start:.52em;border:1px solid var(--ll-workshop-edge);border-radius:999px;
+  background:radial-gradient(circle,var(--ll-workshop-edge) 0 1px,transparent 1.5px) center/5px 5px repeat-x;
+}
+
+/* Living Light signature: blue enamel, patinated brass and room-specific relief.
+   All content and controls retain the existing markup, state and responsive paths. */
+@media screen and (forced-colors:none) {
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) {
+   --sig-navy:#0b2038;--sig-cobalt:#183e6a;--sig-brass:#e7c48a;--sig-title:#fff0d7;
+   --sig-label:#e3edf8;--sig-muted:#c1d2e7;--sig-lift:0 16px 39px -27px #06162c;
+   --sig-cove:radial-gradient(ellipse 65% 120% at 14% -48%,#426c9e 0%,transparent 86%),
+     linear-gradient(151deg,#18365b,#102744 54%,#0a1b30);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-navigation-shell{
+   border-color:#9ab2ca66;box-shadow:0 9px 24px -13px #081b35;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header{
+   background:var(--sig-cove);color:var(--sig-label);box-shadow:none;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header .hdc-brand-long{
+   color:var(--sig-title);font-family:Georgia,var(--abp-serif),serif;letter-spacing:.01em;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-header .hdc-brand-motto{color:var(--sig-muted)}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation){
+   background:linear-gradient(176deg,#142d49,#0b1f35);
+   color:var(--sig-label);--hdc-nav-icon:var(--sig-brass);border-color:#7d99b064;
+   box-shadow:inset 0 1px #a5bfd13d,0 10px 20px -16px #021027;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation>ul>li,.hdc-bottom-navigation)>:is(a,button){
+   color:var(--sig-label);border-color:transparent;box-shadow:none;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation li.is-active>:is(a,button),.hdc-bottom-navigation>:is(.is-active,[aria-current])){
+   background:radial-gradient(ellipse at 50% 100%,#b68b5570,transparent 78%);color:var(--sig-title);
+   box-shadow:inset 0 -2px #e7c48a;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-navigation,.hdc-bottom-navigation) :is(a,button):focus-visible{
+   outline:3px solid #ffe0ae;outline-offset:-3px;
+ }
+ [data-hdc-living-scene] {--sig-etched:#a9c4df;--sig-tint:#7293b24d}
+ [data-hdc-living-scene="discovery"]{--sig-etched:#c0defe;--sig-tint:#5e92d28a}
+ [data-hdc-living-scene="library"]{--sig-etched:#ead0b1;--sig-tint:#be956363}
+ [data-hdc-living-scene="calendar"]{--sig-etched:#cdddff;--sig-tint:#7f9ed285}
+ [data-hdc-living-scene="catalogue"]{--sig-etched:#efd0a1;--sig-tint:#a8845666}
+ [data-hdc-living-scene="practice"]{--sig-etched:#c2d7ea;--sig-tint:#748fa76b}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-room-rail{
+   background:
+     radial-gradient(ellipse at 88% 8%,var(--sig-tint),transparent 56%),
+     var(--sig-cove);
+   color:var(--sig-label);border:1px solid #947b56;border-radius:clamp(.72rem,1.9vw,1.35rem);
+   box-shadow:inset 0 0 0 3px #102644,inset 0 0 0 4px #e7c48a42,var(--sig-lift);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-art{
+   mask-image:none;background-position:center;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-art::after{
+   inset:auto 12% 3% 12%;height:1px;transform:none;
+   background:linear-gradient(90deg,transparent,#d7b77c76,transparent);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-content :is(h2,p){
+   color:var(--sig-label);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-content h2{color:var(--sig-title)}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-rail-kicker{
+   display:flex;align-items:center;gap:.52rem;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sig-room-seal{
+   width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;
+   color:#f1cf98;background:radial-gradient(circle at 41% 20%,#45638a,#132d4a 74%);
+   box-shadow:inset 0 0 0 1px #cca96c,inset 0 0 0 3px #233a55,0 3px 8px #0610226e;
+ }
+ .sig-room-seal svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-room-gateway .sc-rail-content nav a{
+   border:1px solid transparent;border-bottom-color:#809bb861;border-radius:5px;background:none;
+   color:var(--sig-label);box-shadow:none;padding:.54rem .58rem;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-room-gateway .sc-rail-content nav a:is(.sc-enter-tool,[aria-current]){
+   color:#ffebc1;background:#143153;border-color:#a58c61;text-decoration:underline;text-underline-offset:.19em;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-room-gateway .sc-rail-content nav a:hover{
+   background:#29496c;color:#fff0d6;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-room-gateway .sc-rail-content nav a:focus-visible{
+   outline:3px solid #ffe0ae;outline-offset:-3px;
+ }
+ /* Readable working surfaces share the stone profile, not the dark gallery treatment. */
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-main>:is(.abp-sacred-intro,.abp-sheet),
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.ll-editorial-body,.ll-legal-index>ul>li){
+   border-color:transparent;box-shadow:0 14px 27px -23px #06132988,inset 0 1px #b6cbe06e;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.abp-book,.hdc-reader-card,.abp-panchang__tile){
+   border-color:transparent;box-shadow:0 11px 23px -18px #010b21a8,inset 0 1px #a8c0db7e;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-library .abp-book{
+   border-inline-start:3px solid #9d794f;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-reader .hdc-reader-card{
+   border-inline-start:2px solid #9a885e;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-editorial-hero{
+   background:var(--sig-cove);color:var(--sig-label);
+   box-shadow:inset 0 0 0 1px #d7b47996,inset 0 0 0 4px #10233b,var(--sig-lift);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-editorial-hero .ll-editorial-title{color:var(--sig-title)}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-editorial-hero::after{opacity:.16}
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .abp-project-footer{
+   border-block-start:1px solid #9a7c4b87;
+ }
+ @media(max-width:750px){
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-art{
+     background-size:contain;max-height:none;
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-content {
+     padding:clamp(.86rem,4.2vw,1.4rem);
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-gateway .sc-rail-content nav{
+     gap:.34rem .52rem;margin-block-start:.55rem;
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-discovery .sc-enter-tool{flex:1 1 100%}
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation>:is(a,button){
+     border-radius:4px;color:var(--sig-label);
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .hdc-bottom-navigation > :is(a,button) :is(.hdc-icon,svg){
+     color:var(--sig-brass);fill:currentColor;filter:drop-shadow(0 1px 1px #020a18);
+   }
+   html:not(.abp-hc,.abp-text-1,.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-header .hdc-brand-long{
+     font-size:clamp(.70rem,3.7vw,.89rem);
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-layout .hdc-core-journey{
+     gap:.24rem .48rem;
+   }
+   html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-room-layout .hdc-core-journey a{
+     overflow-wrap:normal;word-break:normal;padding-inline:.45rem;
+   }
+ }
+ @media(prefers-reduced-motion:no-preference){
+   html:not(.abp-still,.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-enter .sig-room-seal{
+     animation:sig-inlay 540ms ease-out both;
+   }
+ }
+ @keyframes sig-inlay{
+   from{box-shadow:inset 0 0 0 1px #cca96c,inset 0 0 0 3px #233a55,0 0 15px #eac0857a}
+   to{box-shadow:inset 0 0 0 1px #cca96c,inset 0 0 0 3px #233a55,0 3px 8px #0610226e}
+ }
+}
+
+/* Respect OS-forced colors. Decorative relief must not turn into a large
+   solid glyph; the fixed dock needs an opaque system-color surface. */
+@media (forced-colors:active) {
+ html:has(meta[name="hdc-cinematic-review"]) .sig-room-seal{display:none!important}
+ html:has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation{
+   background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText;
+ }
+ html:has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button) :is(.hdc-icon,svg){
+   color:LinkText!important;fill:currentColor!important;filter:none!important;
+ }
+}
+
+/* Text enlargement: labels must stay words, not split across tiny dock cells.
+   The existing dock ResizeObserver updates the protected keyboard scroll area. */
+@media screen and (max-width:640px){
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button){
+  flex-direction:row;gap:.26em;min-height:44px;padding:3px 4px;
+  overflow-wrap:normal;word-break:normal;
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation .hdc-icon{
+  width:1.13em;height:1.13em;flex:none;
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-library-guide nav[aria-label="Library shelves"]{
+  flex-wrap:wrap;overflow:visible;
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-library-guide nav[aria-label="Library shelves"] a{
+  min-height:44px;max-width:100%;white-space:normal;overflow-wrap:break-word;
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .sc-room-layout .hdc-core-journey{
+  grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;
+  padding-inline:0;gap:.26rem .34rem;
+ }
+ html:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .sc-room-layout .hdc-core-journey a{
+  padding-inline:.16rem;overflow-wrap:break-word;
+ }
+}
+
+/* Sacred Reader: fine woven cloth parchment for the original printed words.
+   The base color alone is readable; the weave is static, quiet, and asset-free. */
+@media screen and (forced-colors:none) {
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-hdc-living-scene="reader"]{
+   --folio-cloth:#e1d2af;
+   --folio-light:#f1e5c74d;
+   --folio-fold:#9b79484f;
+   --folio-thread:#6f55350b;
+   --folio-cross:#fffae528;
+   --folio-ink:#35271e;
+   --folio-edge:#907452;
+   --folio-seam:#8a704570;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-dark"] [data-hdc-living-scene="reader"]{
+   --folio-cloth:#2a3b4c;
+   --folio-light:#65778a45;
+   --folio-fold:#101d2e70;
+   --folio-thread:#0a162712;
+   --folio-cross:#d0bc9521;
+   --folio-ink:#f4e6c9;
+   --folio-edge:#86745a;
+   --folio-seam:#b19b727a;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) [data-hdc-living-scene="reader"] .hdc-reader :is([data-reader-passage] > .hdc-verse,[data-reader-opening]){
+   min-inline-size:0;box-sizing:border-box;
+   margin-block:.75em 1em;
+   padding:clamp(.72rem,2.5vw,1.45rem) clamp(.7rem,3.1vw,1.7rem);
+   color:var(--folio-ink);background-color:var(--folio-cloth);
+   background-image:
+     repeating-linear-gradient(0deg,var(--folio-thread) 0 1px,transparent 1px 4px),
+     repeating-linear-gradient(90deg,var(--folio-cross) 0 1px,transparent 1px 5px),
+     radial-gradient(ellipse at 23% -7%,var(--folio-light),transparent 78%),
+     linear-gradient(90deg,var(--folio-fold),transparent 1.35rem,transparent calc(100% - .85rem),var(--folio-fold));
+   border:1px solid var(--folio-edge);border-radius:.26rem .42rem .42rem .26rem;
+   box-shadow:inset .22rem 0 0 var(--folio-seam),0 3px 10px -6px #0613268a;
+   overflow-wrap:anywhere;
+ }
+}
+
+/* Private mineral daylight: brighten the blue, not the glare. Dark and cloth
+   parchment retain their own tones, and operational alerts retain semantic colors. */
+@media screen and (forced-colors:none){
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"]{
+  --ll-floor:#c5d9ef;--ll-paper:#d4e5f4;--ll-paper-up:#e0edf9;
+  --ll-paper-ink:#10264a;--ll-edge:#5a7fa7;--ll-satin-title:#183657;
+  --ll-satin-lit:#e0edf9;--ll-satin-deep:#bdd5ec;
+  --ll-control-ink:#10264a;--abp-ink-3:#27446c;
+  background:radial-gradient(ellipse at 70% 0,#a1c4e86c,transparent 62%),var(--ll-floor);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .md-typeset :is(a,button).abp-btn--primary{
+  color:#f5ebd6;background:#1548a7;border-color:#1548a7;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .md-typeset :is(a,button).abp-btn--primary:focus-visible{
+  outline:3px solid #1548a7;outline-offset:3px;
+ }
+}
+.dhc-ghat-welcome{
+ position:relative;overflow:hidden;isolation:isolate;max-width:67rem;margin-inline:auto;
+ border-radius:1rem;border:1px solid #9c815d;background:#102747;color:#f5ebd6;
+ box-shadow:0 23px 42px -32px #041126;
+}
+.dhc-ghat-welcome figure{margin:0;padding:0}
+.dhc-ghat-welcome figure img{width:100%;height:auto;display:block;object-fit:contain}
+.md-typeset .dhc-ghat-welcome figcaption{
+ margin:0;padding:.35rem .9rem;text-align:start;color:#d7e8fb;font-size:.7rem;font-style:normal;
+}
+.dhc-ghat-welcome-copy{padding:clamp(1rem,3.5vw,2.6rem)}
+.md-typeset .dhc-ghat-welcome-copy :is(h1,p){color:#f5ebd6}
+.md-typeset .dhc-ghat-welcome-copy h1{font:500 clamp(1.65rem,4.8vw,3.05rem)/1.12 Georgia,var(--abp-serif),serif;margin:.35rem 0 .6rem}
+.md-typeset .dhc-ghat-welcome-copy .welcome-kicker{color:#eacc92;letter-spacing:.09em;font-weight:650}
+.dhc-ghat-welcome nav{display:flex;flex-wrap:wrap;align-items:center;gap:.42rem .76rem;margin-block-start:1rem}
+.md-typeset .dhc-ghat-welcome nav a{display:inline-flex;align-items:center;min-height:44px;padding:.32rem .54rem;color:#f5ebd6;text-decoration:underline;text-underline-offset:.18em}
+.md-typeset .dhc-ghat-welcome nav .abp-btn--primary{padding:.48rem .8rem;background:#1548a7}
+.md-typeset .dhc-ghat-welcome nav a:focus-visible{outline:3px solid #eacc92;outline-offset:2px}
+@media(forced-colors:active){
+ .dhc-ghat-welcome,.md-typeset .dhc-ghat-welcome :is(h1,p,figcaption,a){color:CanvasText;background:Canvas}
+ .dhc-ghat-welcome{border-color:CanvasText}
+ .dhc-ghat-welcome a:focus-visible{outline-color:Highlight}
+}
+
+/* Quiet optional subject context only on selected catalogue roots. */
+.dhc-category-guide{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+ gap:clamp(.75rem,3vw,1.65rem);align-items:center;
+ margin-block:1rem 1.25rem;padding:clamp(.65rem,2vw,1rem);
+ border:1px solid #a68c64;border-radius:.8rem;background:#122a46;color:#e4eef9;
+}
+.md-typeset .dhc-category-guide :is(h2,p,figcaption){color:inherit}
+.md-typeset .dhc-category-guide h2{margin:.15rem 0 .3rem;font-family:Georgia,var(--abp-serif),serif}
+.md-typeset .dhc-category-guide p{margin:.3rem 0}
+.md-typeset .dhc-category-guide figure{margin:0;text-align:start}
+.md-typeset .dhc-category-guide figcaption{margin:.35rem 0 0;text-align:start;font-size:.67rem}
+.dhc-category-guide img{display:block;width:100%;height:auto;object-fit:contain;border-radius:.48rem}
+.md-typeset .dhc-category-guide a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .1rem;color:#ffe0a7;text-decoration:underline;text-underline-offset:.18em}
+.md-typeset .dhc-category-guide a:focus-visible{outline:3px solid #ffe0a7;outline-offset:3px}
+@media(max-width:620px){.dhc-category-guide{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.dhc-category-guide,.md-typeset .dhc-category-guide a{background:Canvas;color:CanvasText}.md-typeset .dhc-category-guide a{text-decoration:underline;color:LinkText}}
+html.abp-hc .dhc-category-guide{background:var(--abp-paper);color:var(--abp-ink);border-color:currentColor}
+html.abp-hc .md-typeset .dhc-category-guide a{color:var(--abp-link);outline-color:var(--abp-link)}
+
+/* Soft room finish: indigo lacquer, aged brass and quiet blue reading surfaces.
+   No animated texture, light overlays on text, or change to the cloth passages. */
+@media screen and (forced-colors:none){
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"]{
+  --ll-floor:#a4bed7;--ll-paper:#bdd0e2;--ll-paper-up:#cfdfed;
+  --ll-paper-ink:#152b43;--ll-edge:#687f99;--ll-satin-title:#17324e;
+  --ll-satin-lit:#d1e0ee;--ll-satin-deep:#a9c1d9;--abp-ink-3:#2b4663;
+  background:radial-gradient(ellipse at 38% -10%,#d6e2ed,transparent 57%),
+    repeating-linear-gradient(132deg,#142d4a0b 0 1px,transparent 1px 7px),
+    linear-gradient(156deg,#bdd1e2,#a4bed7 65%,#87a4c3);
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] :is(.hdc-header,.hdc-bottom-navigation){
+  background-image:linear-gradient(125deg,#192f4c,#2e4d70 52%,#132744);
+  border-color:#a4875c;box-shadow:inset 0 1px #f5d69a55,0 4px 12px #162d4650;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .md-typeset :is(.dhc-category-guide,.dhc-ghat-welcome){
+  background:radial-gradient(ellipse at 2% 0,#5b789646,transparent 82%),linear-gradient(140deg,#1c3b5c,#112944);
+  border-color:#a78b60;box-shadow:inset 0 1px #f5d69a60,0 3px 0 #6f5e4a,0 12px 27px #17345765;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .md-typeset :is(.abp-sacred-intro,.sc-room-rail){
+  border-color:#748ba4;box-shadow:inset 0 1px #e7eef4ad,0 3px 0 #8094a9,0 9px 19px #1b3b5437;
+ }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-12",
+  "editions": {
+    "hanuman-chalisa": {
+      "languageLabel": "Traditional Awadhi in Devanagari",
+      "credit": "Adiyogi Arts contributors",
+      "sourceUrl": "https://github.com/AdiyogiArts/hanuman-chalisa-json/blob/462e8d077c0c85d6b574aabb80e4d01721e69a4b/hanuman-chalisa.json",
+      "sourceSha256": "1146826669c0156a203b3afbe8285a3de1d765c1e3e0d31f0a2cb6714d592863",
+      "license": "MIT",
+      "licenseUrl": "HANUMAN-MIT.txt",
+      "note": "Two opening dohas, 40 chaupais and one closing doha from this electronic witness. Line breaks and reading labels adapted. No Hindi translation or audio.",
+      "download": "hanuman-chalisa.json",
+      "sha256": "0bdeee490fddcf98a06ea1c4e70e4d31d81ebd252f0835e691acf5f27d3d43d2"
+    },
+    "ashtavakra-gita": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "John Richards (data entry), Robert Drecogna (corrections), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_aSTAvakragItA.xml",
+      "sourceSha256": "5c4f17e954d1322031cbad72a3c37e77f91d1138a3cd9c68f7b5e2d921b18305",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Numbered verses and speaker labels from the GRETIL witness; duplicate analyses excluded. Reading labels and format adapted. No translation.",
+      "download": "ashtavakra-gita.json",
+      "sha256": "490081fef68b7b33eea4cb685a34bce47aa4c4112b596f584678d9fac31eecd3"
+    },
+    "patanjali-yoga-sutras": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Philipp A. Maas (input and proofreading), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_pataJjali-yogasUtra.xml",
+      "sourceSha256": "a67ffe906ef7ef88ebaeec3b704f74577dcfec052562ffbd59e3663a2c273461",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "K. S. Āgāśe’s 1904 Pune edition, 195 sutras in four chapters; other editions may number them differently. Reading labels and format adapted. No commentary or translation.",
+      "download": "patanjali-yoga-sutras.json",
+      "sha256": "9170c0ce692fce093bff8b1b50dba8f4426c18959e2df4d08cbb7ce1ea15f164"
+    },
+    "katha-upanishad": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Vienna University Student Team (input and proofreading), Reinhold Grünendahl and Maximilian Mehner (normalization), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kathopaniSad.xml",
+      "sourceSha256": "ac31945118366350dfed03e90d6c605e8d9750a5677afc8ae36f9260d9769dc7",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Six vallīs from the GRETIL Sanskrit witness based on Patrick Olivelle’s 1998 edition. Refrains joined to the passages to which the source assigns them. Source transliteration retained; reading labels and format adapted. No modern translation reproduced.",
+      "download": "katha-upanishad.json",
+      "sha256": "1c282ed05b9a2cd5a1e8ede300fa74fc537a2f59fcc3db842265011278a29384"
+    },
+    "isha-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari",
+      "credit": "Sanskrit Wikisource contributors (see the pinned source and its revision history)",
+      "sourceUrl": "https://sa.wikisource.org/wiki/Special:PermanentLink/37761",
+      "sourceSha256": "bc46e0e4c9bb9ed017b5d9db2caf8e18f2c8f47731889786e081a23a74c09b11",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Adapted for the Reader from Sanskrit Wikisource revision 37761. Verse numbering and source openings and closings retained where present. Reading labels, layout and machine-readable format adapted. No commentary, translation or audio.",
+      "download": "isha-upanishad.json",
+      "sha256": "96e9bdd868356ed58119a91051757809948fd6afb746065e62720abe0c9b31ed"
+    },
+    "kena-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari",
+      "credit": "Sanskrit Wikisource contributors (see the pinned source and its revision history)",
+      "sourceUrl": "https://sa.wikisource.org/wiki/Special:PermanentLink/407400",
+      "sourceSha256": "f93b1789373742f8e7c77931a6b7bb555e2ac2bee5db980850621541376baa66",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Adapted for the Reader from Sanskrit Wikisource revision 407400. Verse numbering and source openings and closings retained where present. Reading labels, layout and machine-readable format adapted. No commentary, translation or audio.",
+      "download": "kena-upanishad.json",
+      "sha256": "72d9a3b76edd28058cb90158f1b5396ca46273b31c8de0972b285be29a2ad28b"
+    },
+    "mundaka-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari",
+      "credit": "Sanskrit Wikisource contributors (see the pinned source and its revision history)",
+      "sourceUrl": "https://sa.wikisource.org/wiki/Special:PermanentLink/415828",
+      "sourceSha256": "d1458ee60f18db61daf4d8bf803332a6f7525493a332bd6c0b01fcb05d445dec",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Adapted for the Reader from Sanskrit Wikisource revision 415828. Verse numbering and source openings and closings retained where present. Reading labels, layout and machine-readable format adapted. No commentary, translation or audio.",
+      "download": "mundaka-upanishad.json",
+      "sha256": "eb6d0f0b552ba74ad59d2565a8eb41df89d610b3824cea23743e91e6bda6989c"
+    },
+    "aitareya-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari",
+      "credit": "Sanskrit Wikisource contributors (see the pinned source and its revision history)",
+      "sourceUrl": "https://sa.wikisource.org/wiki/Special:PermanentLink/230282",
+      "sourceSha256": "6fbb99d28e7877a1fd0ef39888f77131745667a0ed51f3a6208d9c86949abe59",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Adapted for the Reader from Sanskrit Wikisource revision 230282. Verse numbering and source openings and closings retained where present. Reading labels, layout and machine-readable format adapted. No commentary, translation or audio.",
+      "download": "aitareya-upanishad.json",
+      "sha256": "1fa78558b82daaaca36e91a7a58bd221267f0a551dddfa77b19b6e454108a438"
+    },
+    "prashna-upanishad": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Sansknet Project; Reinhold Grünendahl and Maximilian Mehner (normalization); GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_praznopaniSad-comm.xml",
+      "sourceSha256": "4c23695a408f690ea9e06c85239917873e58f38ca90b599eb882920dc031977b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Complete six-question root text of this source. Source invocation retained; reading labels and formatting adapted; commentary and translation excluded.",
+      "download": "prashna-upanishad.json",
+      "sha256": "30b46468323c9c1d7564d07ef5dc026f9251302bb8172107bd184a3582f0a182"
+    },
+    "taittiriya-upanishad": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Ivan Andrijanić (input and contribution); Maximilian Mehner (TEI normalization); GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_taittirIyopaniSad-zaMkarabhASya.xml",
+      "sourceSha256": "cd4be84057fba6a6cf8332ff47deb7e7f8ce96d5834be3cfc699d0d84e02627d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Complete three-vallī root text of this witness. Section endings and separately marked peace invocations retained; reading format adapted; commentary and translation excluded.",
+      "download": "taittiriya-upanishad.json",
+      "sha256": "5e7dff78f53106da90d7d76bf3a6cacca574c1353e4f661bdc1a9d8715dd851e"
+    },
+    "tiruppavai": {
+      "languageLabel": "Original Tamil",
+      "credit": "Tamil Wikisource contributors (revision 1526476)",
+      "sourceUrl": "https://ta.wikisource.org/wiki/Special:PermanentLink/1526476",
+      "sourceSha256": "c89d1aaa30d65a688daf347494aa38572b4706e160468b4a45c72a7968d9b042",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Thirty original poems of Andal. Bracketed glossary notes and one repeated heading omitted; formatting adapted. The source’s combined final line in poem 29 is retained. No translation.",
+      "download": "tiruppavai.json",
+      "sha256": "a9629ffd30b37da531ed62eba3e398a0cffff9c807b775cc680037e891f9bb4f"
+    },
+    "manache-shlok": {
+      "languageLabel": "Original Marathi",
+      "credit": "Marathi Wikisource contributors (revision 227113)",
+      "sourceUrl": "https://mr.wikisource.org/wiki/Special:PermanentLink/227113",
+      "sourceSha256": "4f3031663ec9812e4e733aa719882b3d14197dcc5f24999710b36e30c6fe55aa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "205 numbered verses of Samarth Ramdas with their source punctuation. Reading sections adapted; source grouping labels omitted. No translation.",
+      "download": "manache-shlok.json",
+      "sha256": "ef404f155d380decbd2d2b2de11f5baf730c004e2748224864e56e209b9f32b5"
+    },
+    "gunamala": {
+      "languageLabel": "Original Assamese",
+      "credit": "Assamese Wikisource contributors (revision 209372)",
+      "sourceUrl": "https://as.wikisource.org/wiki/Special:PermanentLink/209372",
+      "sourceSha256": "994966644a8169bc128b1adf70418b8dfb6d6ee20d69097119588161a4c00032",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Complete poem as transcribed in this facsimile-based witness, from invocation through colophon. Source block grouping and reading format adapted; publisher’s preface omitted. No translation.",
+      "download": "gunamala.json",
+      "sha256": "d206f36b26e40eb4cbfdb830f91fecf52610cf3ad313876c0001b9ad2bae8da2"
+    }
+  }
+}

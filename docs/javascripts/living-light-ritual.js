@@ -1,0 +1,425 @@
+const tabs=document.querySelector('.tabs'), home=document.querySelector('.taskbar .brand'), anchors=[...tabs.querySelectorAll('a')], root=document.documentElement, motion=document.querySelector('#motion'),lamp=document.querySelector('#diya'), words=document.querySelector('#diya-status');
+function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');tabs.style.setProperty('--w',a.offsetWidth+'px');tabs.dataset.motionReady='yes';}
+function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
+let currentRoom;
+function select(focus=false){
+ const selected=anchors.find(a=>a.hash===location.hash)||
+   (location.hash==='#main'&&anchors.find(a=>a.hash==='#'+currentRoom))||home;
+ [home,...anchors].forEach(a=>a===selected?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ const view=selected.hash.slice(1);root.dataset.roomActive=view;
+ let next=null;
+ document.querySelectorAll('[data-room]').forEach(v=>{v.hidden=v.dataset.room!==view;if(!v.hidden)next=v;});
+ if(focus&&currentRoom!==view){window.scrollTo(0,0);next?.querySelector('h1')?.focus({preventScroll:true});}
+ currentRoom=view;if(selected!==home)move(selected);
+}
+anchors.forEach(a=>{a.addEventListener('pointerenter',()=>move(a));a.addEventListener('focus',()=>move(a));});tabs.addEventListener('pointerleave',()=>move(current()));tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))move(current());});window.addEventListener('hashchange',()=>select(true));window.addEventListener('resize',()=>move(current()));select();
+function pause(on){root.toggleAttribute('data-still',on);motion.setAttribute('aria-pressed',String(on));motion.textContent=on?'Resume motion':'Pause motion';}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const storedMotion=()=>{try{
+ const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');
+ return typeof saved?.motion==='boolean'?saved.motion:localStorage.getItem('dhc-preview-comfort-still')==='yes';
+}catch{return false;}};
+function applyMotion(){motion.hidden=reduce.matches;pause(reduce.matches||storedMotion());}
+applyMotion();reduce.addEventListener('change',applyMotion);
+addEventListener('storage',event=>{if(event.key==='abp-a11y')applyMotion();});
+motion.onclick=()=>{const off=!root.hasAttribute('data-still');try{const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');localStorage.setItem('abp-a11y',JSON.stringify({...saved,motion:off}));}catch{}pause(off);};
+const soundButton=document.getElementById('sound');
+let sound=true;
+try {sound=localStorage.getItem('dhc-ritual-audio')!=='muted';} catch {}
+function updateSound(){soundButton.setAttribute('aria-pressed',String(sound));soundButton.textContent=sound?'Sound on':'Sound off';}
+soundButton.hidden=false;updateSound();
+soundButton.onclick=()=>{sound=!sound;try{localStorage.setItem('dhc-ritual-audio',sound?'enabled':'muted');}catch{}updateSound();if(!sound)stopBellAudio();};
+const shrine=document.querySelector('#darshan');
+const lampPairs=[...shrine.querySelectorAll('.wick-flame')].map(el=>[el,el.previousElementSibling]);
+const lampStops=[0, 530, 1030, 1490, 1940, 2360, 2850, 3300, 3690, 4120, 4310, 4435, 4560, 4685, 4810, 4935, 5060, 5185, 5310, 5435, 5560, 5685, 5810, 5935];
+let lampTimers=[];
+function revealShrine(){
+ if(root.hasAttribute('data-still')||innerWidth>760)return;
+ const art=shrine.querySelector('.temple-shot'), box=art.getBoundingClientRect();
+ const top=document.querySelector('.taskbar').getBoundingClientRect().bottom+8;
+ if(box.top<top||box.bottom>innerHeight-56)window.scrollTo({top:Math.max(0,window.scrollY+box.top-top),behavior:'smooth'});
+}
+function lightWicks(on){
+ lampTimers.forEach(clearTimeout);lampTimers=[];
+ const still=root.hasAttribute('data-still');
+ shrine.classList.remove('lamps-established');
+ shrine.classList.toggle('lit',on);
+ for(const pair of lampPairs) for(const wick of pair)wick.classList.remove('is-lit');
+ if(!on){if(!offeringActive)words.textContent='The diyas are extinguished.';return;}
+ const ignite=(pair)=>pair.forEach(wick=>wick.classList.add('is-lit'));
+ if(still){lampPairs.forEach(ignite);words.textContent='The diyas are lit. Motion is off.';return;}
+ words.textContent='The diyas are lighting one by one.';
+ lampPairs.forEach((pair,i)=>{if(i===0)ignite(pair);else lampTimers.push(setTimeout(()=>ignite(pair),lampStops[i]));});
+ lampTimers.push(setTimeout(()=>{if(!offeringActive)words.textContent='The diyas are lit.';},lampStops.at(-1)+830));
+}
+lamp.hidden=false;
+lamp.onclick=()=>{
+ const on=lamp.getAttribute('aria-pressed')==='false';
+ lamp.setAttribute('aria-pressed',String(on));
+ lamp.textContent=on?'Extinguish the diyas':'Light the diyas';
+ lightWicks(on);
+ if(on)revealShrine();
+};
+new MutationObserver(()=>{if(root.hasAttribute('data-still')&&lamp.getAttribute('aria-pressed')==='true')lightWicks(true);}).observe(root,{attributeFilter:['data-still']});
+const ring=document.querySelector('#temple-bell'), petals=document.querySelector('.petal-layer');
+let bellContext, petalTimer, latestRing=0;
+// Four separate tunings and strengths. Attacks occur inside 145ms, then overlap.
+const shrineVoices=[
+ {delay:0,pan:-.44,hz:[220,463,595,792,1091,1618],gain:[.227,.131,.073,.047,.032,.014],decay:[2.56,1.94,1.32,.86,.50,.27]},
+ {delay:.048,pan:-.68,hz:[512,1077,1388,1843,2538,3763],gain:[.116,.075,.047,.027,.018,.009],decay:[1.52,1.03,.73,.49,.28,.14]},
+ {delay:.096,pan:.67,hz:[297,624,803,1069,1473,2183],gain:[.163,.095,.064,.038,.025,.012],decay:[2.15,1.62,1.11,.70,.42,.22]},
+ {delay:.144,pan:.44,hz:[369,775,997,1329,1830,2712],gain:[.137,.086,.055,.031,.022,.010],decay:[1.89,1.35,.95,.59,.34,.18]}
+];
+const bellProgram=[
+ [[0,0,1],[.046,1,.95],[.094,2,.94],[.142,3,.96],[.78,3,.72],[1.18,0,.72],[1.36,1,.64],[1.95,2,.75],[2.16,3,.72],[2.84,1,.75],[3.10,2,.73],[3.58,0,.74],[3.65,3,.55]],
+ [[0,2,.96],[.062,0,.84],[.14,3,.91],[.21,1,.86],[.62,1,.69],[1.03,3,.78],[1.12,2,.72],[1.72,0,.88],[2.28,3,.73],[2.38,1,.71],[2.93,2,.82],[3.18,0,.65],[3.55,3,.66]]
+];
+const bellDuration=8;
+function scheduleBellQuartet(ac, destination, start) {
+ const master=ac.createGain(), compressor=ac.createDynamicsCompressor(), output=ac.createGain();
+ master.gain.value=.79;
+ compressor.threshold.value=-15;compressor.knee.value=6;compressor.ratio.value=8;
+ compressor.attack.value=.003;compressor.release.value=.15;
+ output.gain.setValueAtTime(.94,start);
+ output.gain.setValueAtTime(.94,start+7.42);
+ output.gain.linearRampToValueAtTime(0,start+bellDuration);
+ master.connect(compressor);compressor.connect(output);output.connect(destination);
+ const positions=shrineVoices.map(voice=>{
+  if(typeof ac.createStereoPanner!=="function")return master;
+  const pan=ac.createStereoPanner();pan.pan.value=voice.pan;pan.connect(master);return pan;
+ });
+ bellProgram.forEach((chapter,k)=>chapter.forEach(([offset,index,strength])=>{
+  const voice=shrineVoices[index],onset=start+4*k+offset;
+  voice.hz.forEach((f,i)=>{
+   const osc=ac.createOscillator(),env=ac.createGain(),tail=Math.min(onset+voice.decay[i],start+bellDuration);
+   const attack=.011+i*.001;
+   osc.frequency.setValueAtTime(f,onset);
+   env.gain.setValueAtTime(.0001,onset);
+   env.gain.exponentialRampToValueAtTime(voice.gain[i]*strength,onset+attack);
+   env.gain.exponentialRampToValueAtTime(.0001,tail);
+   osc.connect(env);env.connect(positions[index]);osc.start(onset);osc.stop(tail+.012);
+  });
+ }));
+ return {master,compressor,output,positions};
+}
+let activeBellAudio=null, audioGeneration=0;
+function stopBellAudio(){
+ ++audioGeneration;
+ if(!activeBellAudio)return;
+ const run=activeBellAudio;
+ activeBellAudio=null;
+ const now=bellContext.currentTime;
+ run.output.gain.cancelScheduledValues(now);
+ run.output.gain.setTargetAtTime(0,now,.018);
+ setTimeout(()=>run.finish(),120);
+}
+function ringChime() {
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return Promise.resolve(false);
+ try{
+  stopBellAudio();
+  const ticket=audioGeneration;
+  bellContext??=new AC();
+  return bellContext.resume().then(()=>{
+   if(!sound||ticket!==audioGeneration)return false;
+   const run=scheduleBellQuartet(bellContext,bellContext.destination,bellContext.currentTime+.014);
+   let timer;
+   run.finish=()=>{
+    clearTimeout(timer);
+    if(activeBellAudio===run)activeBellAudio=null;
+    new Set([run.master,run.compressor,run.output,...run.positions]).forEach(node=>node.disconnect());
+   };
+   activeBellAudio=run;
+   timer=setTimeout(run.finish,8300);
+   return true;
+  }).catch(()=>false);
+ }catch{return Promise.resolve(false);}
+}
+let showerGeneration=0, waveTimers=[], offeringActive=false;
+function stopShower(){
+ ++showerGeneration;
+ offeringActive=false;
+ clearTimeout(petalTimer);
+ waveTimers.forEach(clearTimeout);waveTimers=[];
+ petals.replaceChildren();
+}
+function shower(){
+ stopShower();
+ const run=showerGeneration;
+ offeringActive=true;
+ const mobile=matchMedia('(max-width:680px)').matches;
+ const showerDuration=15000;
+ const starts=[0,960,1910,2850,3780,4720,5670,6630,7560,8500,9460,10410,11360,12310,13250];
+ const total=mobile?18:25;
+ function wave(index,start){
+  if(run!==showerGeneration||root.hasAttribute('data-still')||!petals.clientHeight)return;
+  const height=petals.clientHeight;
+  const frag=document.createDocumentFragment();
+  for(let j=0;j<total;j++){
+   const i=j+index*53, dot=document.createElement('i');
+   dot.className='petal';
+   const band=i%3;
+   dot.style.setProperty('--x',(band===0?83+(i*17%15):band===1?35+(i*19%20):(i%2===0?54+(i*17%9):79+(i*17%17)))+'%');
+   dot.style.setProperty('--size','clamp('+(6+i%7)+'px,'+(0.95+(i%11)*.105)+'vw,'+(15+i%12)+'px)');
+   dot.style.setProperty('--turn',(i*37%360)+'deg');
+   dot.style.top=(3+i*29%18)+'%';
+   dot.style.setProperty('--drift',((i*11%40)-20)+'px');
+   dot.style.setProperty('--end',((i*21%60)-30)+'px');
+   dot.style.setProperty('--land',((i*17%86)-43)+'px');
+   dot.style.setProperty('--fall',Math.round(height*(.65+(i%7)*.029))+'px');
+   let delay=i*97%530, duration=1160+i*119%780;
+   if(j===total-1){delay=430;duration=1780;}
+   if(index===starts.length-1&&j===total-1){delay=420;duration=1330;}
+   dot.style.setProperty('--delay',delay+'ms');
+   dot.style.setProperty('--dur',Math.min(duration,showerDuration-start-delay)+'ms');
+   dot.addEventListener('animationend',()=>dot.remove(),{once:true});
+   frag.append(dot);
+  }
+  petals.append(frag);
+ }
+ wave(0,0);
+ starts.slice(1).forEach((start,i)=>waveTimers.push(setTimeout(()=>wave(i+1,start),start)));
+ petalTimer=setTimeout(()=>{
+   if(run!==showerGeneration)return;
+   stopShower();
+   words.textContent='The flower offering is complete.';
+ },showerDuration);
+}
+const stopMotionShower=()=>{
+ if(root.hasAttribute('data-still')&&petals.childElementCount){stopShower();words.textContent='Flower offering made. Motion is off.';}
+};
+new MutationObserver(stopMotionShower).observe(root,{attributeFilter:['data-still']});
+window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#darshan'&&petals.childElementCount){stopShower();words.textContent='Choose Offer flowers to make a flower offering.';}});
+ring.hidden=false;
+const offerButton=document.getElementById('offer-flowers');
+offerButton.hidden=false;
+offerButton.onclick=()=>{
+ const show=!root.hasAttribute('data-still');
+ if(show){revealShrine();shower();}
+ words.textContent=show?'A 15-second flower offering falls around the shrine.':'Flower offering made. Motion is off.';
+};
+ring.onclick=()=>{
+ if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
+ const show=!root.hasAttribute('data-still');
+ if(show){ringOriginalBell();revealShrine();}
+ if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':'The bell offering is made. Sound and motion are off.';
+ if(sound)ringChime();
+};
+
+/* Animate two silhouettes from the unmodified photographic plate. */
+const plate=shrine.querySelector("#shrine-plate"), bellCanvas=shrine.querySelector("#original-bell");
+const ctx=bellCanvas.getContext("2d");
+const area={left:577,top:0,width:1095,height:332};
+const bells=[
+ {p:new Path2D("M696 122 Q702 121 707 126 Q714 130 713 141 L712 147 Q731 151 734 165 L736 175 Q742 179 738 185 L737 188 Q742 208 746 214 Q751 225 754 233 Q754 238 744 242 Q728 248 708 247 L707 251 Q707 257 701 260 Q695 257 693 250 L693 246 Q668 246 653 242 Q645 240 646 234 Q651 222 655 218 L661 204 L665 187 Q659 185 663 181 Q666 177 666 170 Q669 156 686 150 L690 147 Q685 145 687 142 L689 133 Q690 127 696 122 Z"),
+  pivot:[701,0], box:[644,119,113,144], sides:[642,756], onset:0, amp:.048, rate:5.3, damping:.390, chain:[674,0,56,148], chainSides:[674,730], chainPath:"M692 0 L712 0 L711 91 L708 98 Q720 100 726 115 L728 130 Q725 139 714 145 L688 145 Q675 138 676 126 Q675 109 690 103 L693 96 Z"},
+ {p:new Path2D("M631 219 C625 219 620 224 621 231 C621 237 625 241 626 243 C619 246 617 253 615 261 L609 281 L603 291 Q598 297 602 302 Q613 307 630 306 L630 310 Q633 315 636 309 L636 306 Q659 307 668 300 C669 296 665 292 661 288 L653 269 C650 257 648 249 639 244 Q646 240 646 231 Q645 219 637 219 Z"),
+  pivot:[637,0], box:[594,216,80,102], sides:[591,674], onset:.071, amp:-.047, rate:6.0, damping:.440, chain:[618,0,37,245], chainSides:[618,655], chainPath:"M627 0 L646 0 Q649 77 646 143 L646 212 Q649 221 648 230 Q646 238 641 242 L625 242 Q617 233 619 224 Q622 217 626 215 Z"}
+];
+for(const b of bells) b.chainSilhouette=new Path2D(b.chainPath);
+function rightPath(shape) {
+ const result=new Path2D();
+ result.addPath(new Path2D(shape),new DOMMatrix([1/3,0,0,1/3,1470,0]));
+ return result;
+}
+// The silhouettes follow the two bells actually pictured on the right side.
+bells.push({
+ p:rightPath("M393 285 Q416 274 434 290 Q449 309 441 333 L439 342 Q489 350 504 390 L515 418 Q529 431 519 442 Q529 491 548 518 Q566 535 574 566 Q580 583 564 594 Q537 608 460 614 L442 615 Q443 640 424 648 Q392 652 385 630 L389 615 Q320 617 283 603 Q249 591 254 578 Q261 548 281 535 Q300 514 305 481 L313 448 Q294 449 306 432 Q305 417 315 404 Q324 360 380 347 L377 335 Q369 326 380 319 L380 301 Z"),
+ chainSilhouette:rightPath("M388 0 L429 0 Q447 19 444 48 Q439 83 423 92 L417 113 Q451 133 448 174 Q446 203 423 216 L426 222 Q468 227 474 251 L481 263 Q477 274 466 274 Q462 302 441 320 L433 332 L373 330 Q350 311 345 285 Q329 277 337 263 L348 253 Q359 227 390 219 L399 205 Q366 186 374 153 Q378 130 394 117 L394 101 Q370 96 372 65 Q370 45 391 23 Z"),
+ pivot:[1606,0],box:[1551,91,113,128],chain:[1578,0,54,114],onset:.096,amp:.050,rate:5.7,damping:.4094
+},{
+ p:rightPath("M198 662 Q212 652 229 660 Q242 673 241 687 Q246 695 237 704 Q284 715 294 742 L304 764 Q310 775 300 782 L312 829 Q330 846 341 876 Q343 893 323 901 Q292 910 246 903 L242 917 Q236 932 217 937 Q200 929 200 912 L194 906 Q145 909 112 895 Q96 888 94 878 Q100 856 116 841 L126 819 L139 780 Q128 775 137 761 Q141 735 156 723 Q172 707 192 704 L191 692 Q178 688 186 676 Z"),
+ chainSilhouette:rightPath("M182 0 L221 0 Q232 45 213 73 L216 99 Q246 114 231 153 L214 169 Q238 189 219 221 Q240 251 218 277 Q245 302 225 330 Q242 350 221 372 Q239 397 226 418 Q249 450 225 473 L224 498 Q239 515 223 538 Q245 550 239 577 Q236 600 220 612 Q249 623 258 644 Q274 657 263 667 Q260 685 239 698 L184 702 Q165 690 164 665 Q151 657 162 648 Q172 622 194 614 L196 603 Q172 594 171 573 Q170 549 187 532 Q173 507 186 479 Q167 460 180 431 Q165 402 183 377 Q166 357 180 333 Q167 306 182 279 Q163 254 178 229 Q163 208 181 184 Q163 169 181 151 Q164 125 178 107 L181 80 Q167 57 176 28 Z"),
+ pivot:[1536,0],box:[1498,216,89,99],chain:[1518,0,44,236],onset:.144,amp:-.039,rate:6.4,damping:.475
+});
+// One cached background replaces both static silhouettes throughout the animation.
+// Pad the removal mask beyond the visible metal edges, independently of the sprite clips.
+let cleanPlate;
+function prepareCleanPlate() {
+ if(cleanPlate)return cleanPlate;
+ const {left,top,width,height}=area;
+ const make=()=>Object.assign(document.createElement("canvas"),{width,height});
+ const source=make(), mask=make();
+ const sample=source.getContext("2d",{willReadFrequently:true}), mark=mask.getContext("2d",{willReadFrequently:true});
+ sample.drawImage(plate,left,top,width,height,0,0,width,height);
+ mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
+ for(const bell of bells){
+  mark.lineWidth=19;mark.stroke(bell.p);mark.fill(bell.p);
+  mark.lineWidth=13;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);
+ }
+ const base=sample.getImageData(0,0,width,height).data, maskData=mark.getImageData(0,0,width,height).data;
+ const backdrop=sample.createImageData(width,height), rgba=backdrop.data;
+ for(let y=0;y<height;y++){
+  const off=y*width*4;
+  let x=0;
+  while(x<width){
+   if(!maskData[off+4*x+3]){x++;continue;}
+   const start=x;
+   while(x<width&&maskData[off+4*x+3])x++;
+   const end=x-1, l=Math.max(0,start-1), r=Math.min(width-1,end+1);
+   for(let i=start;i<=end;i++){
+    const mix=(i-l)/Math.max(1,r-l);
+    for(let c=0;c<3;c++){
+     const lv=(2*base[off+4*l+c]+base[off+4*Math.max(l-2,0)+c])/3;
+     const rv=(2*base[off+4*r+c]+base[off+4*Math.min(r+2,width-1)+c])/3;
+     rgba[off+4*i+c]=lv+(rv-lv)*mix;
+    }
+    rgba[off+4*i+3]=maskData[off+4*i+3];
+   }
+  }
+ }
+ sample.clearRect(0,0,width,height);sample.putImageData(backdrop,0,0);
+ cleanPlate=source;return source;
+}
+
+const bellSwaySeconds=8;
+let swingFrame=0;
+function stopOriginalBell(){
+ cancelAnimationFrame(swingFrame);swingFrame=0;
+ bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;
+}
+function ringOriginalBell(){
+ stopOriginalBell();
+ if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still"))return;
+ const backdrop=prepareCleanPlate();
+ const started=performance.now();
+ function advance(now){
+  const t=(now-started)/1000;
+  if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden){stopOriginalBell();return;}
+  const moving=bells.map(b=>{
+   const age=t-b.onset;
+   return {b,angle:age<0?0:b.amp*Math.sin(age*b.rate)*Math.exp(-b.damping*age)*Math.min(1,Math.max(0,(bellSwaySeconds-t)/.40))};
+  });
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);ctx.drawImage(backdrop,0,0);
+  ctx.setTransform(1,0,0,1,-area.left,-area.top);
+  function drawPart(path, box){
+   const [x,y,w,h]=box;
+   ctx.save();ctx.clip(path);
+   ctx.drawImage(plate,x,y,w,h,x,y,w,h);ctx.restore();
+  }
+  for(const {b,angle} of moving){
+   const [px,py]=b.pivot;
+   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.translate(-px,-py);
+   drawPart(b.chainSilhouette,b.chain);
+   drawPart(b.p,b.box);ctx.restore();
+  }
+  bellCanvas.style.visibility="visible";
+  bellCanvas.dataset.swing=moving.map(({angle})=>angle.toFixed(4)).join(",");
+  swingFrame=requestAnimationFrame(advance);
+ }
+ swingFrame=requestAnimationFrame(advance);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopOriginalBell();});
+new MutationObserver(()=>{
+ if(root.hasAttribute('data-still'))stopOriginalBell();
+}).observe(root,{attributeFilter:['data-still']});
+window.addEventListener('hashchange',()=>{
+ if(location.hash&&location.hash!=='#darshan'){stopOriginalBell();stopBellAudio();}
+});
+
+const bigger=document.querySelector('#large-reading');bigger.onclick=()=>{const on=bigger.getAttribute('aria-pressed')==='false';bigger.setAttribute('aria-pressed',String(on));document.querySelector('.folio').classList.toggle('big',on);bigger.textContent=on?'Standard text':'Larger text';};
+
+root.dataset.tone='midnight';
+const light=document.querySelector('#light-mode');
+function chooseLight(on){root.toggleAttribute('data-light',on);document.querySelector('#living-chrome-colour').content=on?'#aebed1':'#102642';light.setAttribute('aria-pressed',String(on));light.textContent=on?'Switch to Dark':'Switch to Soft';document.querySelector('#mode-desc').textContent=on?'Soft':'Dark';}
+let savedMode='';try{savedMode=localStorage.getItem('dhc-blend-display');}catch{}
+chooseLight(savedMode!=='dark');
+light.addEventListener('click',()=>{const on=!root.hasAttribute('data-light');chooseLight(on);try{localStorage.setItem('dhc-blend-display',on?'light':'dark');}catch{}});
+
+
+const comfort=document.getElementById('screen-comfort'), comfortSheet=document.getElementById('screen-comfort-dialog');
+const sizeInputs=[...comfortSheet.querySelectorAll('input[name="comfort-size"]')];
+const knownSizes=['normal','large','largest'];
+function localRead(key){try{return localStorage.getItem(key)}catch{return null}}
+function localWrite(key,value){try{localStorage.setItem(key,value)}catch{}}
+function setComfortSize(value){
+ if(!knownSizes.includes(value))value='normal';
+ if(value==='normal')root.removeAttribute('data-comfort');else root.dataset.comfort=value;
+ sizeInputs.forEach(input=>input.checked=input.value===value);
+ move(current());
+}
+const liveComfortKey='abp-a11y';
+function sharedDisplay(){
+ const raw=localRead(liveComfortKey);
+ if(raw===null)return null;
+ try{const p=JSON.parse(raw);return p&&typeof p==='object'&&!Array.isArray(p)?p:null;}catch{return null;}
+}
+function saveDisplayChange(key,value){
+ const p=sharedDisplay()||{
+  ...(knownSizes.indexOf(localRead('dhc-preview-comfort-size'))>0&&{text:knownSizes.indexOf(localRead('dhc-preview-comfort-size'))}),
+  ...(localRead('dhc-preview-contrast')==='yes'&&{contrast:true})
+ };
+ if(value)p[key]=value;else delete p[key];
+ localWrite(liveComfortKey,JSON.stringify(p));
+}
+function restoreSharedDisplay(){
+ const p=sharedDisplay();
+ const oldSize=localRead('dhc-preview-comfort-size');
+ const oldContrast=localRead('dhc-preview-contrast')==='yes';
+ const text=Number(p?.text);
+ const size=text===1?'large':([2,3].includes(text)?'largest':(p?'normal':oldSize));
+ setComfortSize(size);
+ clearContrast(p?p.contrast===true:oldContrast);
+}
+sizeInputs.forEach(input=>input.addEventListener('change',()=>{
+ if(!input.checked)return;
+ setComfortSize(input.value);
+ saveDisplayChange('text',knownSizes.indexOf(input.value));
+}));
+if(typeof comfortSheet.showModal==='function'){comfort.hidden=false;comfort.onclick=()=>comfortSheet.showModal();}
+
+document.querySelectorAll('[data-room-link]').forEach(link=>{link.href='#'+link.dataset.roomLink;});
+const savedVerseKey='dhc-preview-saved-verse', savedVerse='bhagavad-gita-2.47';
+const verseButton=document.getElementById('save-preview-verse');
+const verseStatus=document.getElementById('verse-saved-status');
+const verseTarget=document.getElementById('preview-verse');
+function updateVerse(saved){
+ verseButton.setAttribute('aria-pressed',String(saved));
+ verseButton.textContent=saved?'Remove saved verse':'Save this verse';
+ document.getElementById('resume-verse').hidden=!saved;
+ document.getElementById('resume-from-library').hidden=!saved;
+}
+verseButton.hidden=false;
+updateVerse(localRead(savedVerseKey)===savedVerse);
+verseButton.onclick=()=>{
+ const want=verseButton.getAttribute('aria-pressed')!=='true';
+ try{if(want)localStorage.setItem(savedVerseKey,savedVerse);else localStorage.removeItem(savedVerseKey);}
+ catch{verseStatus.textContent='This browser does not allow saving the verse.';return;}
+ updateVerse(want);verseStatus.textContent=want?'Verse saved on this device.':'Saved verse removed.';
+};
+document.querySelectorAll('[data-resume-verse]').forEach(link=>link.addEventListener('click',e=>{
+ e.preventDefault();
+ if(location.hash!=='#reader')location.hash='reader';
+ select();
+ requestAnimationFrame(()=>{verseTarget.focus({preventScroll:true});verseTarget.scrollIntoView({block:'nearest'});});
+}));
+
+const contrastButton=document.getElementById('contrast-toggle'), quietButton=document.getElementById('reader-focus-toggle');
+function clearContrast(on){
+ root.toggleAttribute('data-clear',on);
+ contrastButton.setAttribute('aria-pressed',String(on));
+ contrastButton.textContent=on?'Use standard contrast':'Stronger contrast';
+}
+function quietReader(on){
+ root.toggleAttribute('data-reading-focus',on);
+ quietButton.setAttribute('aria-pressed',String(on));
+ quietButton.textContent=on?'Exit quiet reading':'Quiet reading';
+}
+restoreSharedDisplay();
+addEventListener('storage',event=>{if(event.key===liveComfortKey)restoreSharedDisplay();});
+quietReader(localRead('dhc-preview-quiet-reader')==='yes');
+contrastButton.onclick=()=>{
+ const on=!root.hasAttribute('data-clear');clearContrast(on);
+ saveDisplayChange('contrast',on);
+};
+quietButton.hidden=false;
+quietButton.onclick=()=>{
+ const on=!root.hasAttribute('data-reading-focus');quietReader(on);
+ localWrite('dhc-preview-quiet-reader',on?'yes':'no');
+};
+
+document.querySelectorAll('.gallery').forEach(scene=>{
+ const art=scene.querySelector('.feature-art img');if(!art)return;
+ const wash=document.createElement('span');wash.className='scene-wash';wash.setAttribute('aria-hidden','true');
+ wash.style.setProperty('--echo','url("'+art.src+'")');scene.prepend(wash);
+});

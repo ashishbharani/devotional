@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "id": "katha-upanishad",
+  "title": "Katha Upanishad",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Vienna University Student Team and GRETIL",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Vallī 1",
+      "passages": [
+        {
+          "id": "katha-1-1",
+          "label": "Sanskrit passage 1.1",
+          "text": "uśan ha vai vājaśravasaḥ sarvavedasaṃ dadau /\ntasya ha naciketā nāma putra āsa //"
+        },
+        {
+          "id": "katha-1-2",
+          "label": "Sanskrit passage 1.2",
+          "text": "taṃ ha kumāraṃ santaṃ dakṣiṇāsu nīyamānāsu śraddhāviveśa /\nso 'manyata //"
+        },
+        {
+          "id": "katha-1-3",
+          "label": "Sanskrit passage 1.3",
+          "text": "pītodakā jagdhatṛṇā dugdhadohā nirindriyāḥ /\nanandā nāma te lokās tān sa gacchati tā dadat //"
+        },
+        {
+          "id": "katha-1-4",
+          "label": "Sanskrit passage 1.4",
+          "text": "sa hovāca pitaraṃ tata kasmai māṃ dāsyasīti /\ndvitīyaṃ tṛtīyam /\ntaṃ hovāca mṛtyave tvā dadāmīti //"
+        },
+        {
+          "id": "katha-1-5",
+          "label": "Sanskrit passage 1.5",
+          "text": "bahūnām emi prathamo bahūnām emi madhyamaḥ /\nkiṃ svid yamasya kartavyaṃ yan mayādya kariṣyati //"
+        },
+        {
+          "id": "katha-1-6",
+          "label": "Sanskrit passage 1.6",
+          "text": "anupaśya yathā pūrve pratipaśya tathāpare /\nsasyam iva martyaḥ pacyate sasyam ivājāyate punaḥ //"
+        },
+        {
+          "id": "katha-1-7",
+          "label": "Sanskrit passage 1.7",
+          "text": "vaiśvānaraḥ praviśati atithir brāhmaṇo gṛhān /\ntasyaitāṃ śāntiṃ kurvanti hara vaivasvatodakam //"
+        },
+        {
+          "id": "katha-1-8",
+          "label": "Sanskrit passage 1.8",
+          "text": "āśāpratīkṣe saṃgataṃ sūnṛtāṃ ca iṣṭāpūrte putrapaśūṃś ca sarvān /\netad vṛṅkte puruṣasyālpamedhaso yasyānaśnan vasati brāhmaṇo gṛhe //"
+        },
+        {
+          "id": "katha-1-9",
+          "label": "Sanskrit passage 1.9",
+          "text": "tisro rātrīr yad avatsīr gṛhe me anaśnan brahmann atithir namasyaḥ /\nnamas te 'stu brahman svasti me 'stu tasmāt prati trīn varān vṛṇīṣva //"
+        },
+        {
+          "id": "katha-1-10",
+          "label": "Sanskrit passage 1.10",
+          "text": "śāntasaṅkalpaḥ sumanā yathā syād vītamanyur gautamo mābhi mṛtyo /\ntvatprasṛṣṭaṃ mābhivadet pratīta etat trayāṇāṃ prathamaṃ varaṃ vṛṇe //"
+        },
+        {
+          "id": "katha-1-11",
+          "label": "Sanskrit passage 1.11",
+          "text": "yathā purastād bhavitā pratīta auddālakir āruṇir matprasṛṣṭaḥ /\nsukhaṃ rātrīḥ śayitā vītamanyus tvāṃ dadṛśivān mṛtyumukhāt pramuktam //"
+        },
+        {
+          "id": "katha-1-12",
+          "label": "Sanskrit passage 1.12",
+          "text": "svarge loke na bhayaṃ kiṃcanāsti na tatra tvaṃ na jarayā bibheti /\nubhe tīrtvā aśanāyāpipāse śokātigo modate svargaloke //"
+        },
+        {
+          "id": "katha-1-13",
+          "label": "Sanskrit passage 1.13",
+          "text": "sa tvam agniṃ svargyam adhyeṣi mṛtyo prabrūhi taṃ śraddadhānāya mahyam /\nsvargalokā amṛtatvaṃ bhajanta etad dvitīyena vṛṇe vareṇa //"
+        },
+        {
+          "id": "katha-1-14",
+          "label": "Sanskrit passage 1.14",
+          "text": "pra te bravīmi tad u me nibodha svargyam agniṃ naciketaḥ prajānan /\nanantalokāptim atho pratiṣṭhāṃ viddhi tvam etaṃ nihitaṃ guhāyām //"
+        },
+        {
+          "id": "katha-1-15",
+          "label": "Sanskrit passage 1.15",
+          "text": "lokādim agniṃ tam uvāca tasmai yā iṣṭakā yāvatīr vā yathā vā /\nsa cāpi tat pratyavadad yathoktam athāsya mṛtyuḥ punar āha tuṣṭaḥ //"
+        },
+        {
+          "id": "katha-1-16",
+          "label": "Sanskrit passage 1.16",
+          "text": "tam abravīt prīyamāṇo mahātmā varaṃ tavehādya dadāmi bhūyaḥ /\ntavaiva nāmnā bhavitāyam agniḥ sṛṅkāṃ cemām anekarūpāṃ gṛhāṇa //"
+        },
+        {
+          "id": "katha-1-17",
+          "label": "Sanskrit passage 1.17",
+          "text": "triṇāciketas tribhir etya sandhiṃ trikarmakṛt tarati janmamṛtyū /\nbrahmajajñaṃ devam īḍyaṃ viditvā nicāyyemāṃ śāntim atyantam eti //"
+        },
+        {
+          "id": "katha-1-18",
+          "label": "Sanskrit passage 1.18",
+          "text": "triṇāciketas trayam etad viditvā ya evaṃ vidvāṃś cinute nāciketam /\nsa mṛtyupāśān purataḥ praṇodya śokātigo modate svargaloke //"
+        },
+        {
+          "id": "katha-1-19",
+          "label": "Sanskrit passage 1.19",
+          "text": "eṣa te 'gnir naciketaḥ svargyo yam avṛṇīthā dvitīyena vareṇa /\netam agniṃ tavaiva pravakṣyanti janāsas tṛtīyaṃ varaṃ naciketo vṛṇīṣva //"
+        },
+        {
+          "id": "katha-1-20",
+          "label": "Sanskrit passage 1.20",
+          "text": "yeyaṃ prete vicikitsā manuṣye astīty eke nāyam astīti caike /\netad vidyām anuśiṣṭas tvayāhaṃ varāṇām eṣa varas tṛtīyaḥ //"
+        },
+        {
+          "id": "katha-1-21",
+          "label": "Sanskrit passage 1.21",
+          "text": "devair atrāpi vicikitsitaṃ purā na hi sujñeyam aṇur eṣa dharmaḥ /\nanyaṃ varaṃ naciketo vṛṇīṣva mā moparotsīr ati mā sṛjainam //"
+        },
+        {
+          "id": "katha-1-22",
+          "label": "Sanskrit passage 1.22",
+          "text": "devair atrāpi vicikitsitaṃ kila tvaṃ ca mṛtyo yan na sujñeyam āttha /\nvaktā cāsya tvādṛg anyo na labhyo nānyo varas tulya etasya kaścit //"
+        },
+        {
+          "id": "katha-1-23",
+          "label": "Sanskrit passage 1.23",
+          "text": "śatāyuṣaḥ putrapautrān vṛṇīṣva bahūn paśūn hastihiraṇyam aśvān /\nbhūmer mahad āyatanaṃ vṛṇīṣva svayaṃ ca jīva śarado yāvad icchasi //"
+        },
+        {
+          "id": "katha-1-24",
+          "label": "Sanskrit passage 1.24",
+          "text": "etat tulyaṃ yadi manyase varaṃ vṛṇīṣva vittaṃ cirajīvikāṃ ca /\nmahābhūmau naciketas tvam edhi kāmānāṃ tvā kāmabhājaṃ karomi //"
+        },
+        {
+          "id": "katha-1-25",
+          "label": "Sanskrit passage 1.25",
+          "text": "ye ye kāmā durlabhā martyaloke sarvān kāmāṃś chandataḥ prārthayasva /\nimā rāmāḥ sarathāḥ satūryā na hīdṛśā lambhanīyā manuṣyaiḥ /\nābhir matprattābhiḥ paricārayasva naciketo maraṇaṃ mānuprākṣīḥ //"
+        },
+        {
+          "id": "katha-1-26",
+          "label": "Sanskrit passage 1.26",
+          "text": "śvobhāvā martyasya yad antakaitat sarvendriyāṇāṃ jarayanti tejaḥ /\napi sarvaṃ jīvitam alpam eva tavaiva vāhās tava nṛtyagīte //"
+        },
+        {
+          "id": "katha-1-27",
+          "label": "Sanskrit passage 1.27",
+          "text": "na vittena tarpaṇīyo manuṣyo lapsyāmahe vittam adrākṣma cet tvā /\njīviṣyāmo yāvad īśiṣyasi tvaṃ varas tu me varaṇīyaḥ sa eva //"
+        },
+        {
+          "id": "katha-1-28",
+          "label": "Sanskrit passage 1.28",
+          "text": "ajīryatām amṛtānām upetya jīryan martyaḥ kvadhaḥsthaḥ prajānan /\nabhidhyāyan varṇaratipramodān atidīrghe jīvite ko rameta //"
+        },
+        {
+          "id": "katha-1-29",
+          "label": "Sanskrit passage 1.29",
+          "text": "yasminn idaṃ vicikitsanti mṛtyo yat sāmparāye mahati brūhi nas tat /\nyo 'yaṃ varo gūḍham anupraviṣṭo nānyaṃ tasmān naciketā vṛṇīte //"
+        }
+      ],
+      "closingNote": "// iti prathamā vallī //"
+    },
+    {
+      "number": 2,
+      "title": "Vallī 2",
+      "passages": [
+        {
+          "id": "katha-2-1",
+          "label": "Sanskrit passage 2.1",
+          "text": "anyac chreyo 'nyad utaiva preyas te ubhe nānārthe puruṣaṃ sinītaḥ /\ntayoḥ śreya ādadānasya sādhu bhavati hīyate 'rthād ya u preyo vṛṇīte //"
+        },
+        {
+          "id": "katha-2-2",
+          "label": "Sanskrit passage 2.2",
+          "text": "śreyaś ca preyaś ca manuṣyam etas tau saṃparītya vivinakti dhīraḥ /\nśreyo hi dhīro 'bhi preyaso vṛṇīte preyo mando yogakṣemād vṛṇīte //"
+        },
+        {
+          "id": "katha-2-3",
+          "label": "Sanskrit passage 2.3",
+          "text": "sa tvaṃ priyān priyarūpāṃś ca kāmān abhidhyāyan naciketo 'tyasrākṣīḥ /\nnaitāṃ sṛṅkāṃ vittamayīm avāpto yasyāṃ majjanti bahavo manuṣyāḥ //"
+        },
+        {
+          "id": "katha-2-4",
+          "label": "Sanskrit passage 2.4",
+          "text": "dūram ete viparīte viṣūcī avidyā yā ca vidyeti jñātā /\nvidyābhīpsinaṃ naciketasaṃ manye na tvā kāmā bahavo 'lolupanta //"
+        },
+        {
+          "id": "katha-2-5",
+          "label": "Sanskrit passage 2.5",
+          "text": "avidyāyām antare vartamānāḥ svayaṃ dhīrāḥ paṇḍitaṃ manyamānāḥ /\ndandramyamāṇāḥ pariyanti mūḍhā andhenaiva nīyamānā yathāndhāḥ //"
+        },
+        {
+          "id": "katha-2-6",
+          "label": "Sanskrit passage 2.6",
+          "text": "na sāmparāyaḥ pratibhāti bālaṃ pramādyantaṃ vittamohena mūḍham /\nayaṃ loko nāsti para iti mānī punaḥ punar vaśam āpadyate me //"
+        },
+        {
+          "id": "katha-2-7",
+          "label": "Sanskrit passage 2.7",
+          "text": "śravaṇāyāpi bahubhir yo na labhyaḥ śṛṇvanto 'pi bahavo yaṃ na vidyuḥ /\nāścaryo vaktā kuśalo 'sya labdhā āścaryo jñātā kuśalānuśiṣṭaḥ //"
+        },
+        {
+          "id": "katha-2-8",
+          "label": "Sanskrit passage 2.8",
+          "text": "na nareṇāvareṇa prokta eṣa suvijñeyo bahudhā cintyamānaḥ /\nananyaprokte gatir atra nāsty aṇīyān hy atarkyam aṇupramāṇāt //"
+        },
+        {
+          "id": "katha-2-9",
+          "label": "Sanskrit passage 2.9",
+          "text": "naiṣā tarkeṇa matir āpaneyā proktānyenaiva sujñānāya preṣṭha /\nyāṃ tvam āpaḥ satyadhṛtir batāsi tvādṛṅ no bhūyān naciketaḥ preṣṭā //"
+        },
+        {
+          "id": "katha-2-10",
+          "label": "Sanskrit passage 2.10",
+          "text": "jānāmy ahaṃ śevadhir ity anityaṃ na hy adhruvaiḥ prāpyate hi dhruvaṃ tat /\ntato mayā nāciketaś cito 'gnir anityair dravyaiḥ prāptavān asmi nityam //"
+        },
+        {
+          "id": "katha-2-11",
+          "label": "Sanskrit passage 2.11",
+          "text": "kāmasya āptiṃ jagataḥ pratiṣṭhāṃ krator anantyam abhayasya pāram /\nstomamahad urugāyaṃ pratiṣṭhāṃ dṛṣṭvā dhṛtyā dhīro naciketo 'tyasrākṣīḥ //"
+        },
+        {
+          "id": "katha-2-12",
+          "label": "Sanskrit passage 2.12",
+          "text": "taṃ durdarśaṃ gūḍham anupraviṣṭaṃ guhāhitaṃ gahvareṣṭhaṃ purāṇam /\nadhyātmayogādhigamena devaṃ matvā dhīro harṣaśokau jahāti //"
+        },
+        {
+          "id": "katha-2-13",
+          "label": "Sanskrit passage 2.13",
+          "text": "etac chrutvā saṃparigṛhya martyaḥ pravṛhya dharmyam aṇum etam āpya /\nsa modate modanīyaṃ hi labdhvā vivṛtaṃ sadma naciketasaṃ manye //"
+        },
+        {
+          "id": "katha-2-14",
+          "label": "Sanskrit passage 2.14",
+          "text": "anyatra dharmād anyatrādharmād anyatrāsmāt kṛtākṛtāt /\nanyatra bhūtāc ca bhavyāc ca yat tat paśyasi tad vada //"
+        },
+        {
+          "id": "katha-2-15",
+          "label": "Sanskrit passage 2.15",
+          "text": "sarve vedā yat padam āmananti tapāṃsi sarvāṇi ca yad vadanti /\nyad icchanto brahmacaryaṃ caranti tat te padaṃ saṃgraheṇa bravīmi //\nom ity etat //"
+        },
+        {
+          "id": "katha-2-16",
+          "label": "Sanskrit passage 2.16",
+          "text": "etad dhy evākṣaraṃ brahma etad dhy evākṣaraṃ param /\netad dhy evākṣaraṃ jñātvā yo yad icchati tasya tat //"
+        },
+        {
+          "id": "katha-2-17",
+          "label": "Sanskrit passage 2.17",
+          "text": "etad ālambanaṃ śreṣṭham etad ālambanaṃ param /\netad ālambanaṃ jñātvā brahmaloke mahīyate //"
+        },
+        {
+          "id": "katha-2-18",
+          "label": "Sanskrit passage 2.18",
+          "text": "na jāyate mriyate vā vipaścin nāyaṃ kutaścin na babhūva kaścit /\najo nityaḥ śāśvato 'yaṃ purāṇo na hanyate hanyamāne śarīre //"
+        },
+        {
+          "id": "katha-2-19",
+          "label": "Sanskrit passage 2.19",
+          "text": "hantā cen manyate hantuṃ hataś cen manyate hatam /\nubhau tau na vijānīto nāyaṃ hanti na hanyate //"
+        },
+        {
+          "id": "katha-2-20",
+          "label": "Sanskrit passage 2.20",
+          "text": "aṇor aṇīyān mahato mahīyān ātmāsya jantor nihito guhāyām /\ntam akratuḥ paśyati vītaśoko dhātuprasādān mahimānam ātmanaḥ //"
+        },
+        {
+          "id": "katha-2-21",
+          "label": "Sanskrit passage 2.21",
+          "text": "āsīno dūraṃ vrajati śayāno yāti sarvataḥ /\nkas taṃ madāmadaṃ devaṃ mad anyo jñātum arhati //"
+        },
+        {
+          "id": "katha-2-22",
+          "label": "Sanskrit passage 2.22",
+          "text": "aśarīraṃ śarīreṣu anavastheṣv avasthitam /\nmahāntaṃ vibhum ātmānaṃ matvā dhīro na śocati //"
+        },
+        {
+          "id": "katha-2-23",
+          "label": "Sanskrit passage 2.23",
+          "text": "nāyam ātmā pravacanena labhyo na medhayā na bahunā śrutena /\nyam evaiṣa vṛṇute tena labhyas tasyaiṣa ātmā vivṛṇute tanūṃ svām //"
+        },
+        {
+          "id": "katha-2-24",
+          "label": "Sanskrit passage 2.24",
+          "text": "nāvirato duścaritān nāśānto nāsamāhitaḥ /\nnāśāntamānaso vāpi prajñānenainam āpnuyāt //"
+        },
+        {
+          "id": "katha-2-25",
+          "label": "Sanskrit passage 2.25",
+          "text": "yasya brahma ca kṣatraṃ ca ubhe bhavata odanaḥ /\nmṛtyur yasyopasecanaṃ ka itthā veda yatra saḥ //"
+        }
+      ],
+      "closingNote": "// iti dvitīyā vallī //"
+    },
+    {
+      "number": 3,
+      "title": "Vallī 3",
+      "passages": [
+        {
+          "id": "katha-3-1",
+          "label": "Sanskrit passage 3.1",
+          "text": "ṛtaṃ pibantau sukṛtasya loke guhāṃ praviṣṭau parame parārdhe /\nchāyātapau brahmavido vadanti pañcāgnayo ye ca triṇāciketāḥ //"
+        },
+        {
+          "id": "katha-3-2",
+          "label": "Sanskrit passage 3.2",
+          "text": "yaḥ setur ījānānām akṣaraṃ brahma yat param /\nabhayaṃ titīrṣatāṃ pāraṃ nāciketaṃ śakemahi //"
+        },
+        {
+          "id": "katha-3-3",
+          "label": "Sanskrit passage 3.3",
+          "text": "ātmānaṃ rathinaṃ viddhi śarīraṃ ratham eva tu /\nbuddhiṃ tu sārathiṃ viddhi manaḥ pragraham eva ca //"
+        },
+        {
+          "id": "katha-3-4",
+          "label": "Sanskrit passage 3.4",
+          "text": "indriyāṇi hayān āhur viṣayāṃs teṣu gocarān /\nātmendriyamanoyuktaṃ bhoktety āhur manīṣiṇaḥ //"
+        },
+        {
+          "id": "katha-3-5",
+          "label": "Sanskrit passage 3.5",
+          "text": "yas tv avijñānavān bhavaty ayuktena manasā sadā /\ntasyendriyāṇy avaśyāni duṣṭāśvā iva sāratheḥ //"
+        },
+        {
+          "id": "katha-3-6",
+          "label": "Sanskrit passage 3.6",
+          "text": "yas tu vijñānavān bhavati yuktena manasā sadā /\ntasyendriyāṇi vaśyāni sadaśvā iva sāratheḥ //"
+        },
+        {
+          "id": "katha-3-7",
+          "label": "Sanskrit passage 3.7",
+          "text": "yas tv avijñānavān bhavaty amanaskaḥ sadāśuciḥ /\nna sa tat padam āpnoti saṃsāraṃ cādhigacchati //"
+        },
+        {
+          "id": "katha-3-8",
+          "label": "Sanskrit passage 3.8",
+          "text": "yas tu vijñānavān bhavati samanaskaḥ sadā śuciḥ /\nsa tu tat padam āpnoti yasmād bhūyo na jāyate //"
+        },
+        {
+          "id": "katha-3-9",
+          "label": "Sanskrit passage 3.9",
+          "text": "vijñānasārathir yas tu manaḥ pragrahavān naraḥ /\nso 'dhvanaḥ pāram āpnoti tad viṣṇoḥ paramaṃ padam //"
+        },
+        {
+          "id": "katha-3-10",
+          "label": "Sanskrit passage 3.10",
+          "text": "indriyebhyaḥ parā hy arthā arthebhyaś ca paraṃ manaḥ /\nmanasas tu parā buddhir buddher ātmā mahān paraḥ //"
+        },
+        {
+          "id": "katha-3-11",
+          "label": "Sanskrit passage 3.11",
+          "text": "mahataḥ param avyaktam avyaktāt puruṣaḥ paraḥ /\npuruśān na paraṃ kiṃcit sā kāṣṭhā sā parā gatiḥ //"
+        },
+        {
+          "id": "katha-3-12",
+          "label": "Sanskrit passage 3.12",
+          "text": "eṣa sarveṣu bhūteṣu gūḍho 'tmā na prakāśate /\ndṛṣyate tv agryayā buddhyā sūkṣmayā sūkṣmadarśibhiḥ //"
+        },
+        {
+          "id": "katha-3-13",
+          "label": "Sanskrit passage 3.13",
+          "text": "yacched vāṅmanasī prājñas tad yacchej jñāna ātmani /\njñānam ātmani mahati niyacchet tad yacchec chānta ātmani //"
+        },
+        {
+          "id": "katha-3-14",
+          "label": "Sanskrit passage 3.14",
+          "text": "uttiṣṭhata jāgrata prāpya varān nibodhata /\nkṣurasya dhārā niśitā duratyayā durgaṃ pathas tat kavayo vadanti //"
+        },
+        {
+          "id": "katha-3-15",
+          "label": "Sanskrit passage 3.15",
+          "text": "aśabdam asparśam arūpam avyayaṃ tathārasaṃ nityam agandhavac ca yat /\nanādy anantaṃ mahataḥ paraṃ dhruvaṃ nicāyya tan mṛtyumukhāt pramucyate //"
+        },
+        {
+          "id": "katha-3-16",
+          "label": "Sanskrit passage 3.16",
+          "text": "nāciketam upākhyānaṃ mṛtyuproktaṃ sanātanam /\nuktvā śrutvā ca medhāvī brahmaloke mahīyate //"
+        },
+        {
+          "id": "katha-3-17",
+          "label": "Sanskrit passage 3.17",
+          "text": "ya imaṃ paramaṃ guhyaṃ śrāvayed brahmasaṃsadi /\nprayataḥ śrāddhakāle vā tad ānantyāya kalpate /\ntad ānantyāya kalpata iti //"
+        }
+      ],
+      "closingNote": "// iti tṛtīyā vallī //"
+    },
+    {
+      "number": 4,
+      "title": "Vallī 4",
+      "passages": [
+        {
+          "id": "katha-4-1",
+          "label": "Sanskrit passage 4.1",
+          "text": "parāñci khāni vyatṛṇat svayaṃbhūs tasmāt parāṅ paśyati nāntarātman /\nkaścid dhīraḥ pratyag ātmānam aikṣad āvṛttacakṣur amṛtatvam icchan //"
+        },
+        {
+          "id": "katha-4-2",
+          "label": "Sanskrit passage 4.2",
+          "text": "parācaḥ kāmān anuyanti bālās te mṛtyor yanti vitatasya pāśam /\natha dhīrā amṛtatvaṃ viditvā dhruvam adhruveṣv iha na prārthayante //"
+        },
+        {
+          "id": "katha-4-3",
+          "label": "Sanskrit passage 4.3",
+          "text": "yena rūpaṃ rasaṃ gandhaṃ śabdān sparśīṃś ca maithunān /\netenaiva vijānāti kim atra pariśiṣyate //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-4",
+          "label": "Sanskrit passage 4.4",
+          "text": "svapnāntaṃ jāgaritāntaṃ cobhau yenānupaśyati /\nmahāntaṃ vibhum ātmānaṃ matvā dhīro na śocati //"
+        },
+        {
+          "id": "katha-4-5",
+          "label": "Sanskrit passage 4.5",
+          "text": "ya imaṃ madhvadaṃ veda ātmānaṃ jīvam antikāt /\nīśānaṃ bhūtabhavyasya na tato vijugupsate //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-6",
+          "label": "Sanskrit passage 4.6",
+          "text": "yaḥ pūrvaṃ tapaso jātam adbhyaḥ pūrvam ajāyata /\nguhāṃ praviśya tiṣṭhantaṃ yo bhūtebhir vyapaśyata //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-7",
+          "label": "Sanskrit passage 4.7",
+          "text": "yā prāṇena saṃbhavati aditir devatāmayī /\nguhāṃ praviśya tiṣṭhantīṃ yā bhūtebhir vyajāyata //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-8",
+          "label": "Sanskrit passage 4.8",
+          "text": "araṇyor nihito jātavedā garbha iva subhṛto garbhiṇībhiḥ /\ndivediva īḍyo jāgṛvadbhir haviṣmadbhir manuṣyebhir agniḥ //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-9",
+          "label": "Sanskrit passage 4.9",
+          "text": "yataś codeti sūryo astaṃ yatra ca gacchati /\ntaṃ devāḥ sarve arpitās tad u nātyeti kaścana //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-10",
+          "label": "Sanskrit passage 4.10",
+          "text": "yad eveha tad amutra yad amutra tad anv iha /\nmṛtyoḥ sa mṛtyum āpnoti ya iha nāneva paśyati //"
+        },
+        {
+          "id": "katha-4-11",
+          "label": "Sanskrit passage 4.11",
+          "text": "manasaivedam āptavyaṃ neha nānāsti kiṃcana /\nmṛtyoḥ sa mṛtyuṃ gacchati ya iha nāneva paśyati //"
+        },
+        {
+          "id": "katha-4-12",
+          "label": "Sanskrit passage 4.12",
+          "text": "aṅguṣṭhamātraḥ puruṣo madhya ātmani tiṣṭhati /\nīśāno bhūtabhavyasya na tato vijugupsate //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-13",
+          "label": "Sanskrit passage 4.13",
+          "text": "aṅguṣṭhamātraḥ puruṣo jyotir iva adhūmakaḥ /\nīśāno bhūtabhavyasya sa evādya sa u śvaḥ //\netad vai tat //"
+        },
+        {
+          "id": "katha-4-14",
+          "label": "Sanskrit passage 4.14",
+          "text": "yathodakaṃ durge vṛṣṭaṃ parvateṣu vidhāvati /\nevaṃ dharmān pṛthak paśyaṃs tān evānu vidhāvati //"
+        },
+        {
+          "id": "katha-4-15",
+          "label": "Sanskrit passage 4.15",
+          "text": "yathodakaṃ śuddhe śuddham āsiktaṃ tādṛg eva bhavati /\nevaṃ muner vijānata ātmā bhavati gautama //"
+        }
+      ],
+      "closingNote": "// iti caturthī vallī //"
+    },
+    {
+      "number": 5,
+      "title": "Vallī 5",
+      "passages": [
+        {
+          "id": "katha-5-1",
+          "label": "Sanskrit passage 5.1",
+          "text": "puram ekādaśadvāram ajasyāvakracetasaḥ /\nanuṣṭhāya na śocati vimuktaś ca vimucyate //\netad vai tat //"
+        },
+        {
+          "id": "katha-5-2",
+          "label": "Sanskrit passage 5.2",
+          "text": "haṃsaḥ śuciṣad vasur antarikṣasad dhotā vediṣad atithir duroṇasat /\nnṛṣad varasad ṛtasad vyomasad abjā gojā ṛtajā adrijā ṛtaṃ bṛhat //"
+        },
+        {
+          "id": "katha-5-3",
+          "label": "Sanskrit passage 5.3",
+          "text": "ūrdhvaṃ prāṇam unnayati apānaṃ pratyag asyati /\nmadhye vāmanam āsīnaṃ viśve devā upāsate //"
+        },
+        {
+          "id": "katha-5-4",
+          "label": "Sanskrit passage 5.4",
+          "text": "asya visraṃsamānasya śarīrasthasya dehinaḥ /\ndehād vimucyamānasya kim atra pariśiṣyate //\netad vai tat //"
+        },
+        {
+          "id": "katha-5-5",
+          "label": "Sanskrit passage 5.5",
+          "text": "na prāṇena nāpānena martyo jīvati kaścana /\nitareṇa tu jīvanti yasminn etāv upāśritau //"
+        },
+        {
+          "id": "katha-5-6",
+          "label": "Sanskrit passage 5.6",
+          "text": "hanta ta idaṃ pravakṣyāmi guhyaṃ brahma sanātanam /\nyathā ca maraṇaṃ prāpya ātmā bhavati gautama //"
+        },
+        {
+          "id": "katha-5-7",
+          "label": "Sanskrit passage 5.7",
+          "text": "yonim anye prapadyante śarīratvāya dehinaḥ /\nsthāṇum anye 'nusaṃyanti yathākarma yathāśrutam //"
+        },
+        {
+          "id": "katha-5-8",
+          "label": "Sanskrit passage 5.8",
+          "text": "ya eṣa supteṣu jāgarti kāmaṃ kāmaṃ puruṣo nirmimāṇaḥ /\ntad eva śukraṃ tad brahma tad evāmṛtam ucyate /\ntasmiṃl lokāḥ śritāḥ sarve tad u nātyeti kaścana //\netad vai tat //"
+        },
+        {
+          "id": "katha-5-9",
+          "label": "Sanskrit passage 5.9",
+          "text": "agnir yathaiko bhuvanaṃ praviṣṭo rūpaṃ rūpaṃ pratirūpo babhūva /\nekas tathā sarvabhūtāntarātmā rūpaṃ rūpaṃ pratirūpo bahiś ca //"
+        },
+        {
+          "id": "katha-5-10",
+          "label": "Sanskrit passage 5.10",
+          "text": "vāyur yathaiko bhuvanaṃ praviṣṭo rūpaṃ rūpaṃ pratirūpo babhūva /\nekas tathā sarvabhūtāntarātmā rūpaṃ rūpaṃ pratirūpo bahiś ca //"
+        },
+        {
+          "id": "katha-5-11",
+          "label": "Sanskrit passage 5.11",
+          "text": "sūryo yathā sarvalokasya cakṣur na lipyate cākṣuṣair bāhyadoṣaiḥ /\nekas tathā sarvabhūtāntarātmā na lipyate lokaduḥkhena bāhyaḥ //"
+        },
+        {
+          "id": "katha-5-12",
+          "label": "Sanskrit passage 5.12",
+          "text": "eko vaśī sarvabhūtāntarātmā ekaṃ rūpaṃ bahudhā yaḥ karoti /\ntam ātmasthaṃ ye 'nupaśyanti dhīrās teṣāṃ sukhaṃ śāśvataṃ netareṣām //"
+        },
+        {
+          "id": "katha-5-13",
+          "label": "Sanskrit passage 5.13",
+          "text": "nityo 'nityānāṃ cetanaś cetanānām eko bahūnāṃ yo vidadhāti kāmān /\ntam ātmasthaṃ ye 'nupaśyanti dhīrās teṣaṃ śāntiḥ śāśvatī netareṣām //"
+        },
+        {
+          "id": "katha-5-14",
+          "label": "Sanskrit passage 5.14",
+          "text": "tad etad iti manyante 'nirdeśyaṃ paramaṃ sukham /\nkathaṃ nu tad vijānīyāṃ kim u bhāti vibhāti vā //"
+        },
+        {
+          "id": "katha-5-15",
+          "label": "Sanskrit passage 5.15",
+          "text": "na tatra sūryo bhāti na candratārakaṃ nemā vidyuto bhānti kuto 'yam agniḥ /\ntam eva bhāntam anu bhāti sarvaṃ tasya bhāsā sarvam idaṃ vibhāti //"
+        }
+      ],
+      "closingNote": "// iti pañcamī vallī //"
+    },
+    {
+      "number": 6,
+      "title": "Vallī 6",
+      "passages": [
+        {
+          "id": "katha-6-1",
+          "label": "Sanskrit passage 6.1",
+          "text": "ūrdhvamūlo avākśākha eṣo 'śvatthaḥ sanātanaḥ /\ntad eva śukraṃ tad brahma tad evāmṛtam ucyate /\ntasmiṃl lokāḥ śritāḥ sarve tad u nātyeti kaścana //\netad vai tat //"
+        },
+        {
+          "id": "katha-6-2",
+          "label": "Sanskrit passage 6.2",
+          "text": "yad idaṃ kiṃca jagat sarvaṃ prāṇa ejati niḥsṛtam /\nmahad bhayaṃ vajram udyataṃ ya etad vidur amṛtās te bhavanti //"
+        },
+        {
+          "id": "katha-6-3",
+          "label": "Sanskrit passage 6.3",
+          "text": "bhayād asyāgnis tapati bhayāt tapati sūryaḥ /\nbhayād indraś ca vāyuś ca mṛtyur dhāvati pañcamaḥ //"
+        },
+        {
+          "id": "katha-6-4",
+          "label": "Sanskrit passage 6.4",
+          "text": "iha ced aśakad boddhuṃ prākśarīrasya visrasaḥ /\ntataḥ sargeṣu lokeṣu śarīratvāya kalpate //"
+        },
+        {
+          "id": "katha-6-5",
+          "label": "Sanskrit passage 6.5",
+          "text": "yathādarśe tathātmani yathā svapne tathā pitṛloke /\nyathāpsu parīva dadṛśe tathā gandharvaloke chāyātapayor iva brahmaloke //"
+        },
+        {
+          "id": "katha-6-6",
+          "label": "Sanskrit passage 6.6",
+          "text": "indriyāṇāṃ pṛthagbhāvam udayāstamayau ca yat /\npṛthag utpadyamānānāṃ matvā dhīro na śocati //"
+        },
+        {
+          "id": "katha-6-7",
+          "label": "Sanskrit passage 6.7",
+          "text": "indriyebhyaḥ paraṃ mano manasaḥ sattvam uttamam /\nsattvād adhi mahānātmā mahato 'vyaktam uttamam //"
+        },
+        {
+          "id": "katha-6-8",
+          "label": "Sanskrit passage 6.8",
+          "text": "avyaktāt tu paraḥ puruṣo vyāpako 'liṅga eva ca /\nyaṃ jñātvā mucyate jantur amṛtatvaṃ ca gacchati //"
+        },
+        {
+          "id": "katha-6-9",
+          "label": "Sanskrit passage 6.9",
+          "text": "na saṃdṛśe tiṣṭhati rūpam asya na cakṣuṣā paśyati kaścanainam /\nhṛdā manīṣā manasābhikḷpto ya etad vidur amṛtās te bhavanti //"
+        },
+        {
+          "id": "katha-6-10",
+          "label": "Sanskrit passage 6.10",
+          "text": "yadā pañcāvatiṣṭhante jñānāni manasā saha /\nbuddhiś ca na viceṣṭati tām āhuḥ paramāṃ gatim //"
+        },
+        {
+          "id": "katha-6-11",
+          "label": "Sanskrit passage 6.11",
+          "text": "tāṃ yogam iti manyante sthirām indriyadhāraṇām /\napramattas tadā bhavati yogo hi prabhavāpyayau //"
+        },
+        {
+          "id": "katha-6-12",
+          "label": "Sanskrit passage 6.12",
+          "text": "naiva vācā na manasā prāptuṃ śakyo na cakṣuṣā /\nastīti bruvato 'nyatra kathaṃ tad upalabhyate //"
+        },
+        {
+          "id": "katha-6-13",
+          "label": "Sanskrit passage 6.13",
+          "text": "astīty evopalabdhavyas tattvabhāvena cobhayoḥ /\nastīty evopalabdhasya tattvabhāvaḥ prasīdati //"
+        },
+        {
+          "id": "katha-6-14",
+          "label": "Sanskrit passage 6.14",
+          "text": "yadā sarve pramucyante kāmā ye 'sya hṛdi śritāḥ /\natha martyo 'mṛto bhavaty atra brahma samaśnute //"
+        },
+        {
+          "id": "katha-6-15",
+          "label": "Sanskrit passage 6.15",
+          "text": "yadā sarve prabhidyante hṛdayasyeha granthayaḥ /\natha martyo 'mṛto bhavaty etāvad dhy anuśāsanam //"
+        },
+        {
+          "id": "katha-6-16",
+          "label": "Sanskrit passage 6.16",
+          "text": "śataṃ caikā ca hṛdayasya nāḍyas tāsāṃ mūrdhānam abhiniḥsṛtaikā /\ntayordhvam āyann amṛtatvam eti viṣvaṅṅ anyā utkramaṇe bhavati //"
+        },
+        {
+          "id": "katha-6-17",
+          "label": "Sanskrit passage 6.17",
+          "text": "aṅguṣṭhamātraḥ puruṣo 'ntarātmā sadā janānāṃ hṛdaye saṃniviṣṭaḥ /\ntaṃ svāc charīrāt pravṛhen muñjād iveṣīkāṃ dhairyeṇa /\ntaṃ vidyāc chukram amṛtaṃ taṃ vidyāc chukram amṛtam iti //"
+        },
+        {
+          "id": "katha-6-18",
+          "label": "Sanskrit passage 6.18",
+          "text": "mṛtyuproktāṃ naciketo 'tha labdhvā vidyām etāṃ yogavidhiṃ ca kṛtsnam /\nbrahmaprāpto virajo 'bhūd vimṛtyur anyo 'py evaṃ yo vid adhyātmam eva //"
+        }
+      ],
+      "closingNote": "// iti ṣaṣṭhī vallī //\n// iti kaṭhopaniṣat //"
+    }
+  ]
+}

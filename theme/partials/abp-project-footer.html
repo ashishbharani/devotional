@@ -1,5 +1,5 @@
 <nav class="abp-project-footer" aria-label="About this project">
-  <a href="{{ config.extra.navigation_base }}about/">About Me</a>
+  <a href="{{ config.extra.navigation_base }}about/">{% if config.extra.hdc_cinematic_review | string == "1" %}About{% else %}About Me{% endif %}</a>
   <a href="{{ config.extra.navigation_base }}foreword/">Foreword</a>
   <a href="{{ config.extra.navigation_base }}catalogue-updates/">Catalogue updates</a>
   {% if config.extra.contributions_enabled %}<a href="{{ config.extra.navigation_base }}contribution/">Contribution</a>{% endif %}

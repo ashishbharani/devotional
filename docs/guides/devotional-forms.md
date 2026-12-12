@@ -1,0 +1,28 @@
+---
+title: Devotional literary forms and genres
+description: Distinguish a bhajan, stotra, aarti, mantra and chalisa, and choose a way to read or listen.
+hide:
+  - toc
+---
+
+# Devotional literary forms and genres
+
+The same work can be read, sung or recited. A category label describes one useful way to find it; it does not always tell you what a particular performance will sound like or how a community uses it.
+
+## Five labels you may encounter
+
+| Form | What the label helps you find |
+| --- | --- |
+| **Bhajan** | A devotional song. A solo rendition and group singing may set the same words differently. See [IGNCA’s classification of Maithili songs](https://ignca.gov.in/hi/classification-of-maithili-songs-by-kailash-mishra/) for a regional example of bhajan and kirtan rather than a rule for every region. |
+| **Stotra or stotram** | A hymn of praise. It may be read from an edition, recited aloud or set to music. Look for the work’s opening line as well as its title when matching versions. |
+| **Aarti or arti** | The label may mean an act of worship, the words sung during it, or a recording. [BAPS describes its own sung aarti](https://www.baps.org/Spiritual-Living/Hindu-Practices/Aarti.aspx), with a named tradition and setting. |
+| **Mantra** | Look for the source and context of recitation. In Vedic material, [the Vedic Heritage Portal’s guide to chandas](https://vedicheritage.gov.in/vedangas/chanda/) explains the role of metre. A recording labelled simply “mantra” does not identify a textual source or method. |
+| **Chalisa** | A devotional form named for forty. Opening and closing verses may sit outside the forty main verses. The [Hanuman Chalisa page](../works/hanuman-chalisa/index.md) distinguishes the forty chaupais from the opening and closing dohas. |
+
+## Choose how you’d like to explore
+
+- **To read:** Start with the [Hanuman Chalisa page](../works/hanuman-chalisa/index.md) and look for its original-language reading link. A translation is separate from the wording of the original.
+- **To practise:** The [Recitation Studio](../tools/recitation-studio/index.md) lets you practise with the Bhagavad Gita at your own pace. It is not a teacher’s recording or a guide to Vedic accents.
+- **To listen:** Use the [forms and genres catalogue](../categories/10-devotional-literary-forms-and-genres/index.md) to choose a form. Its YouTube search links are for discovery; check the recording’s performer and description if you want to match a particular version.
+
+The artwork is an imagined arrangement of hand cymbals and a folio, not a claim that every form uses accompaniment.

@@ -25,6 +25,7 @@
   function clear() {
     clearTimeout(stop);
     previous?.classList.remove("ll-enter");
+    if (root.classList.contains("ll-satin-arrival")) root.classList.remove("ll-satin-arrival");
   }
   function allowed() {
     return !reduced.matches && !root.classList.contains("abp-still") && !root.classList.contains("abp-hc");
@@ -35,17 +36,18 @@
     const first = !previous;
     clear();
     previous = page;
-    if (page.dataset.hdcLivingScene === "reader") return;
+    const incoming = takeMarker();
+    if (page.dataset.hdcLivingScene === "reader" || !allowed()) return;
     if (!page.querySelector(".ll-light-track")) {
       const track = document.createElement("span");
       track.className = "ll-light-track";
       track.setAttribute("aria-hidden", "true");
       page.prepend(track);
     }
-    const incoming = takeMarker();
-    if (first && !incoming || !allowed()) return;
+    if (first && !incoming && document.visibilityState === "hidden") return;
     page.classList.add("ll-enter");
-    stop = setTimeout(clear, 1140);
+    root.classList.add("ll-satin-arrival");
+    stop = setTimeout(clear, 1480);
   }
   reduced.addEventListener("change", () => { if (!allowed()) clear(); });
   new MutationObserver(() => { if (!allowed()) clear(); }).observe(root, { attributes: true, attributeFilter: ["class"] });

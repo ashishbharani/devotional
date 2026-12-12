@@ -1,0 +1,33 @@
+{# Visual wrapper only. The complete legal document, links and anchors remain untouched. #}
+{% set editorial_kind = 'about' if route == 'about/' else ('foreword' if route == 'foreword/' else 'legal') %}
+{% set here = 'About' if editorial_kind == 'about' else ('Foreword' if editorial_kind == 'foreword' else 'Legal') %}
+<div class="ll-editorial ll-editorial--{{ editorial_kind }}" id="sc-main-tools">
+  <nav class="ll-editorial-nav" aria-label="Project information">
+    <a href="{{ config.extra.navigation_base }}">Home</a>
+    <a href="{{ config.extra.navigation_base }}about/"{% if editorial_kind == 'about' %} aria-current="page"{% endif %}>About</a>
+    <a href="{{ config.extra.navigation_base }}foreword/"{% if editorial_kind == 'foreword' %} aria-current="page"{% endif %}>Foreword</a>
+    <a href="{{ config.extra.navigation_base }}legal/"{% if route == 'legal/' %} aria-current="page"{% endif %}>Legal centre</a>
+  </nav>
+  <header class="ll-editorial-hero">
+    <p class="ll-editorial-kicker">Divine Hindu Cosmos</p>
+    <p class="ll-editorial-title">{{ here }}</p>
+    {% if editorial_kind == 'about' %}<p>Find a prayer. Open a book. Follow a tradition.</p>
+    {% elif editorial_kind == 'foreword' %}<p>A place to begin, and a place to return.</p>
+    {% else %}<p>Terms, privacy, rights and how to contact us.</p>{% endif %}
+  </header>
+  {% if editorial_kind == 'legal' %}
+    <nav class="ll-legal-shortcuts" aria-label="Frequently used policies">
+      <a href="{{ config.extra.navigation_base }}disclaimer/"{% if route == 'disclaimer/' %} aria-current="page"{% endif %}>Terms &amp; Disclaimer</a>
+      <a href="{{ config.extra.navigation_base }}legal/privacy/"{% if route == 'legal/privacy/' %} aria-current="page"{% endif %}>Privacy</a>
+      <a href="{{ config.extra.navigation_base }}legal/rights/"{% if route == 'legal/rights/' %} aria-current="page"{% endif %}>Your rights</a>
+      <a href="{{ config.extra.navigation_base }}legal/grievance/"{% if route == 'legal/grievance/' %} aria-current="page"{% endif %}>Grievance contact</a>
+    </nav>
+  {% endif %}
+  <div class="ll-editorial-body{% if route == 'legal/' %} ll-legal-index{% endif %}"{% if editorial_kind == 'legal' %} data-legal-policy-body{% endif %}>
+    {{ page.content }}
+  </div>
+  <nav class="ll-editorial-return" aria-label="Continue exploring">
+    <a href="{{ config.extra.navigation_base }}{% if editorial_kind == 'legal' and route != 'legal/' %}legal/{% endif %}">{% if editorial_kind == 'legal' and route != 'legal/' %}Back to the Legal centre{% else %}Back to Divine Hindu Cosmos{% endif %}</a>
+    {% if editorial_kind != 'legal' %}<a href="{{ config.extra.navigation_base }}library/">Explore the Library</a>{% endif %}
+  </nav>
+</div>

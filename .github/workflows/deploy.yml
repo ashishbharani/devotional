@@ -94,12 +94,18 @@ jobs:
           HDC_PRACTICE_PREVIEW: '1'
           HDC_LIVING_FESTIVAL_RELEASE: '1'
           HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
+          node scripts/test_living_editorial.mjs
+          node scripts/test_living_nav_finish.mjs
+          uv run python scripts/test_reader_additions.py enabled
+          node scripts/test_reader_additions_browser.mjs
+          node scripts/test_dhc_practice_companions.mjs
       - name: Capture exact release witnesses
         run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"
       - name: Upload same-run verification evidence

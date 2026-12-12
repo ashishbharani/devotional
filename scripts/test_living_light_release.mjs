@@ -34,6 +34,11 @@ try {
     await p.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
     await p.goto(base,{waitUntil:"domcontentloaded"});
     assert(await p.locator("html[data-living-light-home]").isVisible());
+    assert(await p.locator("#ghat-home-title").isVisible());
+    await p.getByRole("link",{name:"Enter Darshan",exact:true}).click();
+    assert.match(await p.locator(".temple-copy>p").nth(1).innerText(),/Take a quiet moment with Shri Ganesha/);
+    for (const [id,name] of [["diya","Light the diyas"],["temple-bell","Ring the bells"],["offer-flowers","Offer flowers"]])
+      assert.equal((await p.locator("#"+id).innerText()).trim(),name);
     const hero = p.locator(".temple-shot img");
     await hero.evaluate(async e=>{await e.decode()});
     assert.equal(await hero.evaluate(e=>e.naturalWidth),1672);
@@ -56,33 +61,56 @@ try {
   }
   const p = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
   await p.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
-  await p.goto(base);
+  await p.goto(base+"#darshan");
+  assert.equal(await p.evaluate(()=>typeof bellContext), "undefined", "Audio stays silent until ring");
+  const features=["#diya","#temple-bell","#offer-flowers","#sound"];
+  for(const selector of features) assert((await p.locator(selector).boundingBox()).height>=44,selector);
   await p.locator("#diya").tap();
   assert.equal(await p.locator("#diya").getAttribute("aria-pressed"),"true");
+  assert.equal(await p.locator(".wick-flame").count(),24);
+  assert.equal(await p.locator(".wick-flame[data-depth]").count(),14);
+  assert.equal(await p.locator("#sound").getAttribute("aria-pressed"),"true");
+  await p.waitForFunction(()=>document.querySelectorAll(".wick-flame.is-lit").length===24);
+  const audio=await p.evaluate(async()=>{
+    const hz=16000,ctx=new OfflineAudioContext(2,9*hz,hz);
+    scheduleBellQuartet(ctx,ctx.destination,0);
+    const pcm=(await ctx.startRendering()).getChannelData(0);
+    const peak=(a,b)=>{let v=0;for(let i=Math.round(a*hz);i<Math.round(b*hz);i++)v=Math.max(v,Math.abs(pcm[i]));return v;};
+    return {p1:peak(0,4),p2:peak(4,8),tail:peak(7.65,7.92),post:peak(8.01,9)};
+  });
+  assert(audio.p1>=.04&&audio.p2>=.04&&audio.p1<1&&audio.p2<1&&audio.tail>.00001&&audio.post<.000001,JSON.stringify(audio));
   const t=await p.evaluate(()=>new Promise((resolve,reject)=>{
-    const words=document.getElementById("diya-status"),start=performance.now();
-    const timeout=setTimeout(()=>reject(new Error(words.textContent)),14000);
+    const words=document.getElementById("diya-status"),canvas=document.getElementById("original-bell"),start=performance.now();
+    let sawFour=false,sway=0;
+    const pulse=setInterval(()=>{
+      if(canvas.dataset.swing?.split(",").length===4)sawFour=true;
+      if(sawFour&&!canvas.dataset.swing&&!sway)sway=performance.now()-start;
+    },30);
+    const timeout=setTimeout(()=>{clearInterval(pulse);reject(new Error(words.textContent));},19000);
     const obs=new MutationObserver(()=>{
       if(words.textContent==="The flower offering is complete."){
-        clearTimeout(timeout);obs.disconnect();resolve(performance.now()-start);
+        clearTimeout(timeout);clearInterval(pulse);obs.disconnect();resolve({petals:performance.now()-start,sway});
       }
     });
     obs.observe(words,{childList:true});
+    // First action: no petals. Second: petals do not retrigger the bells.
     document.getElementById("temple-bell").click();
+    if(document.querySelectorAll(".petal-layer .petal").length) return reject(Error("Ringing unexpectedly added petals"));
+    document.getElementById("offer-flowers").click();
   }));
-  assert(t>=9900 && t<=11700,t);
+  assert(t.petals>=14900 && t.petals<=16700&&t.sway>=7900&&t.sway<=8350,JSON.stringify(t));
   await p.emulateMedia({reducedMotion:"reduce"});
-  await p.locator("#temple-bell").tap();
+  await p.locator("#offer-flowers").tap();
   assert.equal(await p.locator(".petal-layer .petal").count(),0);
   await p.locator('.tabs a[href="#find"]').tap();
   await p.locator("#udhc-query").fill("Hanuman Chalisa");
   await p.locator("#udhc-query").press("Enter");
-  await p.waitForURL(u=>u.pathname===prefix+"find/"&&u.searchParams.get("w")==="Hanuman Chalisa");
+  await p.waitForURL(u=>u.pathname===prefix+"find/"&&u.searchParams.get("w")==="Hanuman Chalisa",{waitUntil:"domcontentloaded"});
   await p.waitForFunction(()=>document.querySelector("#abp-q")?.value==="Hanuman Chalisa");
   assert(await p.locator(".sc-room-gateway .sc-enter-tool").isVisible());
   await p.goto(base+"library/");
   await p.locator(".sc-room-rail").getByRole("link",{name:"Bhagavad Gita"}).tap();
-  await p.waitForURL(base+"reader/bhagavad-gita/");
+  await p.waitForURL(base+"reader/bhagavad-gita/",{waitUntil:"domcontentloaded"});
   assert.equal(await p.locator("[data-book-contents] a").count(),18);
   await p.goto(base+"panchang/");
   assert(await p.locator("#abp-panchang-location-full").count());
@@ -90,9 +118,28 @@ try {
   assert.equal(await calendarJump.evaluate(el=>new URL(el.href).hash),'#sc-main-tools');
   const full=await p.goto(base+"full-site-tools.html");
   assert(full.ok());
-  assert(await p.locator('meta[name="robots"][content="noindex,follow"]').count());
+  await p.waitForURL(base+"tools/",{waitUntil:"domcontentloaded"});
   assert(await p.locator("#udhc-query").isVisible());
-  console.log("PASS exact HTML home, working tools, original Reader, responsive layout and",Math.round(t),"ms offering");
+  assert.equal(await p.locator("#hdc-daily-title").count(),0);
+  assert(await p.locator('[data-gita-picker]').count());
+  await p.locator('[data-gita-open]').click();
+  await p.waitForFunction(()=>document.querySelector('[data-gita-text]')?.textContent.trim().length>0);
+  const navIndex = await (await p.request.get(base+"search/search_index.json")).json();
+  assert(navIndex.docs.some(entry=>entry.location.startsWith("reader/")));
+  assert(!navIndex.docs.some(entry=>["",".","./","index.html"].includes(entry.location.split("#")[0])));
+  const about = await p.goto(base+"about/");
+  assert(about.ok());
+  assert(await p.getByRole("heading",{name:"About Divine Hindu Cosmos",exact:true}).count());
+  assert.equal(await p.locator(".abp-author-portrait").count(),0);
+  const welcome = await p.goto(base+"foreword/");
+  assert(welcome.ok());
+  assert(await p.getByRole("heading",{name:"Foreword",exact:true}).count());
+  assert(!((await p.locator("body").innerText()).includes("Dedicated to My Parents")));
+  assert.equal((await p.request.get(base+"development/RELEASE_QA/")).status(),404);
+  for (const retired of ["assets/pdfs/about-me.pdf","assets/pdfs/foreword.pdf","assets/images/ashish-bharani-portrait.png","assets/images/signature.png"]) {
+    assert.equal((await p.request.get(base+retired)).status(),404);
+  }
+  console.log("PASS exact HTML home, working tools, original Reader, responsive layout and",Math.round(t.petals),"ms offering and",Math.round(t.sway),"ms swing");
 } finally {
   await browser.close();
   server.close();
