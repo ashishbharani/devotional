@@ -24,8 +24,16 @@ async function audit(dir) {
     if(entry.isDirectory()) await audit(file);
     else if(entry.name.endsWith('.html')) {
       const html=await readFile(file,'utf8');
-      assert.ok(html.includes(bundle?.bundle||'stylesheets/sacred-site.css'),`shared exact-source theme delivery: ${file}`);
-      assert.ok(html.includes('data-sacred-kind='),`shared page shell: ${file}`);
+      const standalone=file===path.join(site,'assets/scripture-companion/recitation-studio.html');
+      if(standalone) {
+        // The downloaded studio retains its own inline theme and offline script.
+        assert.match(html,/<style>[\s\S]+?<\/style>/i);
+        assert.doesNotMatch(html,/<link\b[^>]*\brel=["']stylesheet["']|<script\b[^>]*\bsrc=/i);
+        assert.ok(html.includes('<h1>Recitation Studio</h1>'),`standalone practice heading: ${file}`);
+      } else {
+        assert.ok(html.includes(bundle?.bundle||'stylesheets/sacred-site.css'),`shared exact-source theme delivery: ${file}`);
+        assert.ok(html.includes('data-sacred-kind='),`shared page shell: ${file}`);
+      }
       assert.equal((html.match(/<h1\b/g)||[]).length,1,`preserve one main heading: ${file}`);
       assert.ok(!/<use\b[^>]*\bhref=/.test(html),'no SVG href incompatible with Material instant navigation');
       if(html.includes('abp-sacred-intro')) {
@@ -42,7 +50,7 @@ async function audit(dir) {
 }
 await audit(site);
 assert.ok(portraits>=7,'verified deity artwork propagated, including paginated groups');
-console.log(`PASS shared theme on all ${total} HTML pages, ${edition.category_count} categories, ${portraits} portrait-bearing pages`);
+console.log(`PASS shared theme or offline shell across ${total} HTML pages, ${edition.category_count} categories, ${portraits} portrait-bearing pages`);
 const server=createServer(async(req,res)=>{try{
   const url=new URL(req.url,'http://localhost');
   assert.ok(url.pathname.startsWith('/devotional/'));
