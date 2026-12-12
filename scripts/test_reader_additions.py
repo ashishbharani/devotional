@@ -26,6 +26,8 @@ ADDED = {
  "gunamala":[5,7,7,8,7,9],
  "yamuna-catuhshloki":[4],
  "yamuna-stotraratna":[64],
+ "hatha-yoga-pradipika":[70,78,130,114],
+ "devi-mahatmya":[78,70,44,38,79,20,26,61,39,27,51,38,17],
 }
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
@@ -78,7 +80,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors)==1269
+assert len(anchors)==2249
 extra={b["id"]:b for b in books[4:]}
 for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
     assert chapter["openingNote"].endswith(("śāntiḥ /","śāntiḥ //"))
@@ -93,6 +95,21 @@ for slug, offsets in {"yamuna-catuhshloki":[4], "yamuna-stotraratna":[25,25,14]}
     assert work["language"]=="sa-Latn"
     for no, passage in enumerate(work["chapters"][0]["passages"],1):
         assert passage["id"]==f"{slug}-{no}" and len(passage["text"].splitlines())==2
+hatha=extra["hatha-yoga-pradipika"]
+assert len(pages(hatha))==18
+assert all(ch.get("openingNote") and ch.get("closingNote") for ch in hatha["chapters"])
+for ch in hatha["chapters"]:
+    assert [p["id"] for p in ch["passages"]]==[f"hatha-yoga-{ch['number']}-{i}" for i in range(1,len(ch["passages"])+1)]
+assert hatha["chapters"][1]["passages"][1]["text"]=="cale vāte calaṃ cittaṃ niścale niścalaṃ bhavet //\nyogī sthāṇutvam āpnoti tato vāyuṃ nirodhayet //"
+assert pages(hatha)[-1]["path"]=="reader/hatha-yoga-pradipika/chapter-4/part-5/"
+assert pages(hatha)[-1]["passages"][-1]["id"]=="hatha-yoga-4-114"
+devi=extra["devi-mahatmya"]
+assert all(ch.get("openingNote") and ch.get("closingNote") for ch in devi["chapters"])
+for ch in devi["chapters"]:
+    assert [p["id"] for p in ch["passages"]]==[f"devi-mahatmya-{ch['number']}-{i}" for i in range(1,len(ch["passages"])+1)]
+assert devi["chapters"][9]["passages"][-1]["text"].splitlines()[-1].startswith("jajvaluścāgnayaḥ")
+assert pages(devi)[-1]["path"]=="reader/devi-mahatmya/chapter-13/"
+assert pages(devi)[-1]["passages"][-1]["id"]=="devi-mahatmya-13-17"
 short=books[4];hanuman=pages(short)
 assert len(hanuman)==1 and len(hanuman[0]["passages"])==43
 assert [x["id"] for x in hanuman[0]["passages"][2:42]]==[f"chalisa-chaupai-{i}" for i in range(1,41)]
@@ -103,4 +120,4 @@ assert "om ity etat" in katha["chapters"][1]["passages"][14]["text"]
 if mode=="enabled":
     overview=(site/"works/hanuman-chalisa/index.html").read_text()
     assert "../../reader/hanuman-chalisa/chapter-1/" in overview
-print(f"PASS {mode}: 1,269 edition-pinned anchors, 43 on one Chalisa page, fourteen full additions, all four inherited books intact")
+print(f"PASS {mode}: 2,249 edition-pinned anchors, 43 on one Chalisa page, sixteen full additions, all four inherited books intact")
