@@ -191,8 +191,9 @@
       const params = new URLSearchParams(location.search);
       q.value = params.get('w') || '';
       selectValue(cat, params.get('category') || '');
-      const language = params.get('language') || '';
-      const languageValue = /^\d+$/.test(language) ? language : language ? String(data.langs.indexOf(language)) : '';
+      const language = (params.get('language') || '').trim();
+      const key = normalized(language);
+      const languageValue = /^\d+$/.test(language) ? language : language ? String(data.langs.findIndex(label => normalized(label) === key)) : '';
       selectValue(lang, languageValue, language);
       legacyTier = params.get('tier') || '';
       const requestedCountry = params.get('country') || '';
@@ -253,7 +254,7 @@
       clearFilters.hidden = !choices.childElementCount;
       recovery.hidden = false;
     }
-    let explicitlyRequested = false;
+    let explicitlyRequested = false, retryExact = false;
     async function run(historyMode = 'replace', explicit = false) {
       explicitlyRequested = explicit;
       if (filterCount) {
@@ -269,7 +270,7 @@
       sourceCard(known, hasFilter);
       if (legacyNote) legacyNote.hidden = !legacyTier;
       if (recovery) recovery.hidden = true;
-      retry.hidden = true;
+      retry.hidden = true; retryExact = false;
       if (!query && !hasFilter && !forceFull) {
         clearResults();
         status.textContent = `${quick.total.toLocaleString()} ${t("works")} · Enter a title or choose a filter.`;
@@ -285,6 +286,16 @@
           if (key.length <= 250) exact = await lookup(key);
         } catch { quickUnavailable = true; }
         if (current !== sequence || !root.isConnected) return;
+        if (quickUnavailable && (known || !explicit)) {
+          status.textContent = navigator.onLine
+            ? 'Exact-title lookup is unavailable. Retry it or choose Search full catalogue.'
+            : 'You’re offline and this exact-title index is unavailable. Reconnect and retry. Your search is still here.';
+          retryExact = true;
+          retry.textContent = 'Retry exact-title lookup';
+          retry.hidden = false;
+          setURL(historyMode, filters);
+          return;
+        }
         if (exact.length || known) {
           quickMode = true;
           if (known?.kind === 'hanuman') {
@@ -303,8 +314,7 @@
           return;
         }
         if (!explicit) {
-          status.textContent = quickUnavailable ? 'Quick lookup is unavailable. Press Search to try the full catalogue.'
-            : 'No exact title found. Press Search for related works and other spellings.';
+          status.textContent = 'No exact title found. Press Search for related works and other spellings.';
           setURL(historyMode, filters);
           return;
         }
@@ -326,6 +336,7 @@
         if (current === sequence && root.isConnected) {
           status.textContent = navigator.onLine ? t('errorIndex') : 'You’re offline. Reconnect and retry. Your search is still here.';
           setURL(historyMode, filters);
+          retry.textContent = 'Retry search';
           retry.hidden = false;
         }
         return;
@@ -398,7 +409,7 @@
     const submit = () => { clearTimeout(timer); run('push', true); };
     $("abp-exact-submit").addEventListener('click', submit);
     fullButton.addEventListener('click', () => { forceFull = true; submit(); });
-    retry.addEventListener('click', submit);
+    retry.addEventListener('click', () => { if (retryExact) { clearTimeout(timer); run('push'); } else submit(); });
     clearFilters?.addEventListener("click", () => {
       clearTimeout(timer);
       [cat, lang, country, form].forEach(select => { select.value = ""; });

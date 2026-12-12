@@ -113,4 +113,24 @@ test('explicit validated snapshot loading needs no second storage read',()=>{
  assert.deepEqual(plain(f.record.reload(raw)),JSON.parse(raw));
  assert.equal(f.record.dirty,false);assert.equal(f.data.get('test'),raw);
 });
+test('legacy homepage bookmark is imported once, without discarding a reading record or marker',()=>{
+ const f=fixture(),state=f.context.hdcLocalState;
+ const path='/devotional/reader/bhagavad-gita/chapter-2/';
+ f.data.set('dhc-preview-saved-verse','bhagavad-gita-2.47');
+ f.data.set('hdc-reader-v1',JSON.stringify({read:true,lastPassage:'katha-1-1',custom:{keep:true}}));
+ const v=state.readReaderWithLegacyBookmark(path);
+ assert.equal(v.bookmark,true);assert.equal(v.read,true);assert.equal(v.lastPassage,'katha-1-1');assert.equal(v.custom.keep,true);
+ assert.equal(f.data.get('dhc-preview-saved-verse'),'bhagavad-gita-2.47');
+ state.createReader().write({...v,bookmark:false});
+ assert.equal(state.readReaderWithLegacyBookmark(path).bookmark,false,'the explicit Reader removal must win');
+});
+test('invalid future Reader bookmarks cannot be replaced by the homepage marker',()=>{
+ const f=fixture(),state=f.context.hdcLocalState;
+ f.data.set('dhc-preview-saved-verse','bhagavad-gita-2.47');
+ for(const value of ['{broken','{"schema":2,"bookmark":false}']){
+  f.data.set('hdc-reader-v1',value);
+  unsupported(()=>state.readReaderWithLegacyBookmark('/devotional/reader/bhagavad-gita/chapter-2/'));
+  assert.equal(f.data.get('hdc-reader-v1'),value);
+ }
+});
 console.log(`Local-state regression checks passed: ${cases}/${cases}.`);

@@ -4,8 +4,7 @@
   let cleanup = () => {};
   const optional=(value,key,test)=>!Object.hasOwn(value,key)||test(value[key]);
   const sanctuary=globalThis.hdcLocalState?.create({key:'hdc-sanctuary-v1',defaults:{effects:false},validate:value=>!Object.hasOwn(value,'schema')&&optional(value,'effects',v=>typeof v==='boolean')});
-  const passageState=value=>value&&typeof value==='object'&&!Array.isArray(value)&&!Object.hasOwn(value,'schema')&&optional(value,'bookmark',v=>typeof v==='boolean')&&optional(value,'read',v=>typeof v==='boolean');
-  const reader=globalThis.hdcLocalState?.create({key:'hdc-reader-v1',defaults:{bookmark:false,read:false,size:1,spacing:1.8},validate:value=>!Object.hasOwn(value,'schema')&&optional(value,'bookmark',v=>typeof v==='boolean')&&optional(value,'read',v=>typeof v==='boolean')&&optional(value,'size',v=>[1,1.25,1.5].includes(v))&&optional(value,'spacing',v=>[1.8,2.2].includes(v))&&optional(value,'lastPassage',v=>typeof v==='string'&&/^[-a-z0-9]{1,80}$/.test(v))&&optional(value,'history',v=>Array.isArray(v)&&v.length<=50&&v.every(row=>row&&typeof row.id==='string'&&/^[-a-z0-9]{1,80}$/.test(row.id)&&typeof row.at==='string'&&Number.isFinite(Date.parse(row.at))&&new Date(row.at).toISOString()===row.at))&&optional(value,'passages',v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,entry])=>/^[-a-z0-9]{1,80}$/.test(id)&&passageState(entry)))});
+  const reader=globalThis.hdcLocalState?.createReader();
   const siteRoot = new URL('../', document.currentScript.src);
   const readerTitles = {
     'bhagavad-gita': 'Bhagavad Gita', 'ramcharitmanas': 'Ramcharitmanas',
@@ -64,6 +63,9 @@
   function init() {
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
+    if(root?.hasAttribute('data-reader')||document.querySelector('[data-reader-hub-resume]')){
+      try { globalThis.hdcLocalState?.readReaderWithLegacyBookmark(siteRoot.pathname+'reader/bhagavad-gita/chapter-2/'); } catch (_) { /* normal Reader validation reports unavailable data */ }
+    }
     if (!root) { cleanup = initReaderHub(); return; }
     const controller = new AbortController(), q = selector => root.querySelector(selector);
     const on = (selector, event, listener) => q(selector)?.addEventListener(event, listener, {signal:controller.signal});

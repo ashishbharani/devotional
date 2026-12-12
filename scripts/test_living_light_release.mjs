@@ -114,7 +114,7 @@ try {
   assert.equal(await p.locator("[data-book-contents] a").count(),18);
   await p.goto(base+"panchang/");
   assert(await p.locator("#abp-panchang-location-full").count());
-  const calendarJump=p.locator('.sc-room-gateway a[aria-current="page"]').first();
+  const calendarJump=p.locator('.sc-room-gateway .sc-room-rail a[aria-current="page"]');
   assert.equal(await calendarJump.evaluate(el=>new URL(el.href).hash),'#sc-main-tools');
   const full=await p.goto(base+"full-site-tools.html");
   assert(full.ok());

@@ -2,6 +2,7 @@ const tabs=document.querySelector('.tabs'), home=document.querySelector('.taskba
 function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');tabs.style.setProperty('--w',a.offsetWidth+'px');tabs.dataset.motionReady='yes';}
 function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
 let currentRoom;
+document.querySelectorAll('[data-room-link]').forEach(link=>{link.href='#'+link.dataset.roomLink;});
 function select(focus=false){
  const selected=anchors.find(a=>a.hash===location.hash)||
    (location.hash==='#main'&&anchors.find(a=>a.hash==='#'+currentRoom))||home;
@@ -12,8 +13,15 @@ function select(focus=false){
  if(focus&&currentRoom!==view){window.scrollTo(0,0);next?.querySelector('h1')?.focus({preventScroll:true});}
  currentRoom=view;if(selected!==home)move(selected);
 }
+document.querySelector('.skip')?.addEventListener('click',event=>{
+ const main=document.getElementById('main');
+ if(!main)return;
+ event.preventDefault();
+ main.focus({preventScroll:true});
+ main.scrollIntoView({block:'start'});
+});
 anchors.forEach(a=>{a.addEventListener('pointerenter',()=>move(a));a.addEventListener('focus',()=>move(a));});tabs.addEventListener('pointerleave',()=>move(current()));tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))move(current());});window.addEventListener('hashchange',()=>select(true));window.addEventListener('resize',()=>move(current()));select();
-function pause(on){root.toggleAttribute('data-still',on);motion.setAttribute('aria-pressed',String(on));motion.textContent=on?'Resume motion':'Pause motion';}
+function pause(on){root.toggleAttribute('data-still',on);motion.setAttribute('aria-pressed',String(on));}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const storedMotion=()=>{try{
  const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');
@@ -26,7 +34,7 @@ motion.onclick=()=>{const off=!root.hasAttribute('data-still');try{const saved=J
 const soundButton=document.getElementById('sound');
 let sound=true;
 try {sound=localStorage.getItem('dhc-ritual-audio')!=='muted';} catch {}
-function updateSound(){soundButton.setAttribute('aria-pressed',String(sound));soundButton.textContent=sound?'Sound on':'Sound off';}
+function updateSound(){soundButton.setAttribute('aria-pressed',String(sound));}
 soundButton.hidden=false;updateSound();
 soundButton.onclick=()=>{sound=!sound;try{localStorage.setItem('dhc-ritual-audio',sound?'enabled':'muted');}catch{}updateSound();if(!sound)stopBellAudio();};
 const shrine=document.querySelector('#darshan');
@@ -56,7 +64,6 @@ lamp.hidden=false;
 lamp.onclick=()=>{
  const on=lamp.getAttribute('aria-pressed')==='false';
  lamp.setAttribute('aria-pressed',String(on));
- lamp.textContent=on?'Extinguish the diyas':'Light the diyas';
  lightWicks(on);
  if(on)revealShrine();
 };
@@ -317,11 +324,11 @@ window.addEventListener('hashchange',()=>{
  if(location.hash&&location.hash!=='#darshan'){stopOriginalBell();stopBellAudio();}
 });
 
-const bigger=document.querySelector('#large-reading');bigger.onclick=()=>{const on=bigger.getAttribute('aria-pressed')==='false';bigger.setAttribute('aria-pressed',String(on));document.querySelector('.folio').classList.toggle('big',on);bigger.textContent=on?'Standard text':'Larger text';};
+const bigger=document.querySelector('#large-reading');bigger.onclick=()=>{const on=bigger.getAttribute('aria-pressed')==='false';bigger.setAttribute('aria-pressed',String(on));document.querySelector('.folio').classList.toggle('big',on);};
 
 root.dataset.tone='midnight';
 const light=document.querySelector('#light-mode');
-function chooseLight(on){root.toggleAttribute('data-light',on);document.querySelector('#living-chrome-colour').content=on?'#aebed1':'#102642';light.setAttribute('aria-pressed',String(on));light.textContent=on?'Switch to Dark':'Switch to Soft';document.querySelector('#mode-desc').textContent=on?'Soft':'Dark';}
+function chooseLight(on){root.toggleAttribute('data-light',on);document.querySelector('#living-chrome-colour').content=on?'#aebed1':'#102642';light.setAttribute('aria-pressed',String(on));document.querySelector('#mode-desc').textContent=on?'Soft':'Dark';}
 let savedMode='';try{savedMode=localStorage.getItem('dhc-blend-display');}catch{}
 chooseLight(savedMode!=='dark');
 light.addEventListener('click',()=>{const on=!root.hasAttribute('data-light');chooseLight(on);try{localStorage.setItem('dhc-blend-display',on?'light':'dark');}catch{}});
@@ -368,25 +375,32 @@ sizeInputs.forEach(input=>input.addEventListener('change',()=>{
 }));
 if(typeof comfortSheet.showModal==='function'){comfort.hidden=false;comfort.onclick=()=>comfortSheet.showModal();}
 
-document.querySelectorAll('[data-room-link]').forEach(link=>{link.href='#'+link.dataset.roomLink;});
-const savedVerseKey='dhc-preview-saved-verse', savedVerse='bhagavad-gita-2.47';
+const readerState=globalThis.hdcLocalState?.createReader();
 const verseButton=document.getElementById('save-preview-verse');
 const verseStatus=document.getElementById('verse-saved-status');
 const verseTarget=document.getElementById('preview-verse');
+const versePath=new URL('reader/bhagavad-gita/chapter-2/',document.baseURI).pathname;
 function updateVerse(saved){
  verseButton.setAttribute('aria-pressed',String(saved));
- verseButton.textContent=saved?'Remove saved verse':'Save this verse';
  document.getElementById('resume-verse').hidden=!saved;
  document.getElementById('resume-from-library').hidden=!saved;
 }
-verseButton.hidden=false;
-updateVerse(localRead(savedVerseKey)===savedVerse);
+function refreshVerse(){
+ try{updateVerse(globalThis.hdcLocalState?.readReaderWithLegacyBookmark(versePath).bookmark===true);}
+ catch{updateVerse(readerState?.snapshot().bookmark===true);}
+}
+verseButton.hidden=!readerState;
+refreshVerse();
 verseButton.onclick=()=>{
- const want=verseButton.getAttribute('aria-pressed')!=='true';
- try{if(want)localStorage.setItem(savedVerseKey,savedVerse);else localStorage.removeItem(savedVerseKey);}
- catch{verseStatus.textContent='This browser does not allow saving the verse.';return;}
- updateVerse(want);verseStatus.textContent=want?'Verse saved on this device.':'Saved verse removed.';
+ try{
+  const current=readerState.get(),want=current.bookmark!==true;
+  const result=readerState.write({...current,bookmark:want,...(want?{lastPassage:'gita-2-47',lastReadingPath:versePath}:{})});
+  updateVerse(result.value.bookmark);
+  verseStatus.textContent=!result.persisted?'Storage is unavailable. This change works for this visit only.':want?'Verse bookmarked in Sacred Reader on this device.':'Sacred Reader bookmark removed.';
+ }catch{verseStatus.textContent='The saved Reader record could not be updated. It was not overwritten.';}
 };
+addEventListener('storage',event=>{if(event.key==='hdc-reader-v1'||event.key===null)refreshVerse();});
+addEventListener('pageshow',refreshVerse);
 document.querySelectorAll('[data-resume-verse]').forEach(link=>link.addEventListener('click',e=>{
  e.preventDefault();
  if(location.hash!=='#reader')location.hash='reader';
@@ -398,12 +412,10 @@ const contrastButton=document.getElementById('contrast-toggle'), quietButton=doc
 function clearContrast(on){
  root.toggleAttribute('data-clear',on);
  contrastButton.setAttribute('aria-pressed',String(on));
- contrastButton.textContent=on?'Use standard contrast':'Stronger contrast';
 }
 function quietReader(on){
  root.toggleAttribute('data-reading-focus',on);
  quietButton.setAttribute('aria-pressed',String(on));
- quietButton.textContent=on?'Exit quiet reading':'Quiet reading';
 }
 restoreSharedDisplay();
 addEventListener('storage',event=>{if(event.key===liveComfortKey)restoreSharedDisplay();});

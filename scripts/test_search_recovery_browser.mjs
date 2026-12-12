@@ -78,4 +78,31 @@ try {
   console.log('PASS search recovery',width,'offline, retry, single-filter removal and Back');
  }
 
+ const exactContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ let failShard=true;
+ await exactContext.route('**/*',route=>{
+  const url=route.request().url();
+  if(!url.startsWith(base))return route.abort();
+  if(failShard&&url.includes('/assets/exact-find/'))return route.abort();
+  return route.continue();
+ });
+ const exact=await exactContext.newPage();
+ await exact.goto(base+'find/?w=Hanuman+Chalisa');
+ const retryExact=exact.getByRole('button',{name:'Retry exact-title lookup',exact:true});
+ await retryExact.waitFor();
+ assert.match(await exact.locator('#abp-status').innerText(),/Exact-title lookup is unavailable/);
+ assert.equal(new URL(exact.url()).searchParams.get('w'),'Hanuman Chalisa');
+ assert.equal(await exact.locator('#abp-exact-source').isVisible(),true);
+ assert.equal(await exact.getByRole('button',{name:'Search full catalogue',exact:true}).isVisible(),true);
+ failShard=false;
+ await retryExact.click();
+ await exact.locator('#abp-results tr').first().waitFor({timeout:20000});
+ assert.equal(await retryExact.isVisible(),false);
+ await exact.goto(base+'find/?w=Hanuman+Chalisa&language=awadhi&country=in');
+ await exact.locator('#abp-results tr').first().waitFor({timeout:55000});
+ assert.equal(await exact.locator('#abp-lang option:checked').textContent(),'Awadhi');
+ assert.match(await exact.locator('#abp-results tr').first().innerText(),/Awadhi/);
+ assert.equal(new URL(exact.url()).searchParams.get('language'),'awadhi','opening a shared link does not rewrite it');
+ await exactContext.close();
+ console.log('PASS exact-title failure/retry and canonical case-insensitive Awadhi links');
 }finally{await browser.close();}
