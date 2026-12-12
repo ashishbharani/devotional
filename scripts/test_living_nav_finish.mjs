@@ -72,7 +72,40 @@ try{
     await p.screenshot({path:process.env.HDC_NAV_EVIDENCE+"/"+route.slice(0,-1)+".jpg",type:"jpeg",quality:89});
    }
   }
+  if(width<=390){
+   const followups=[["find/?w=Hanuman+Chalisa","#abp-q"],["panchang/",".hdc-panchang-glance"]];
+   for(const [route,selector] of followups){
+    await p.goto(base+route);
+    const work=p.locator(selector);
+    const box=await work.boundingBox();
+    assert(box&&box.y<760,route+" tool is buried on mobile: "+JSON.stringify(box));
+    assert(await work.evaluate(element=>Boolean(element.compareDocumentPosition(document.querySelector(".sc-room-rail"))&Node.DOCUMENT_POSITION_FOLLOWING)),route+" artwork appears before the tool");
+   }
+   await p.goto(base+"#reader");
+   const read=p.getByRole("link",{name:"Open this passage in the Sacred Reader",exact:true});
+   const entry=await read.boundingBox();
+   assert(entry&&entry.y+entry.height<800,"Reading action is below the phone fold");
+   await p.evaluate(()=>{localStorage.setItem("hdc-reader-v1",JSON.stringify({read:true,other:{keep:1}}));});
+   await p.locator("#save-preview-verse").click();
+   assert.equal(await p.locator("#save-preview-verse").getAttribute("aria-pressed"),"true");
+   await read.click();
+   await p.waitForURL(base+"reader/bhagavad-gita/chapter-2/#gita-2-47");
+   const mark=p.locator("[data-bookmark]");
+   await p.waitForFunction(()=>document.querySelector("[data-bookmark]")?.getAttribute("aria-pressed")==="true");
+   await mark.click();
+   await p.goto(base+"#reader");
+   assert.equal(await p.locator("#save-preview-verse").getAttribute("aria-pressed"),"false");
+   assert.deepEqual(await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem("hdc-reader-v1"));return {read:s.read,other:s.other}}),{read:true,other:{keep:1}});
+  }
   if(width===390){
+   for(const room of ["library","reader","panchang"]){
+    await p.goto(base+"#"+room);
+    const skip=p.getByRole("link",{name:"Skip to devotional content",exact:true});
+    await skip.focus();await p.keyboard.press("Enter");
+    assert.equal(new URL(p.url()).hash,"#"+room,"Skip must not replace room hash");
+    assert.equal(await p.evaluate(()=>document.activeElement.id),"main");
+    await p.reload();await p.locator("#"+room).waitFor({state:"visible"});
+   }
    await p.goto(base);
    await p.waitForFunction(()=>getComputedStyle(document.querySelector(".atlas-tile")).borderTopColor==="rgba(0, 0, 0, 0)");
    assert.equal(await p.locator(".atlas-tile").first().evaluate(x=>getComputedStyle(x).borderTopColor),"rgba(0, 0, 0, 0)");
@@ -111,5 +144,18 @@ try{
   }
   await p.close();
  }
+ const noScript=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false,serviceWorkers:"block"});
+ const p=await noScript.newPage();
+ await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ for(const [label,route,selector] of [["Find","find/","#abp-q"],["Library","library/","#hdc-library-query"],["Reader","reader/","[data-reader-edition]"],["Panchang","panchang/",".hdc-panchang-glance"]]){
+  await p.goto(base);
+  const link=p.locator(".taskbar .tabs").getByRole("link",{name:label,exact:true});
+  await link.click();await p.waitForURL(base+route);
+  assert(await p.locator(selector).count(),label+" native no-JavaScript destination missing");
+ }
+ await p.goto(base);
+ await p.locator(".taskbar .tabs").getByRole("link",{name:"Darshan",exact:true}).click();
+ assert(await p.locator("#darshan").isVisible(),"Darshan CSS fallback should still be visible");
+ await noScript.close();
  console.log("PASS all 7 route families, shared emblem, browser icon and blue Tools/menu controls at 320/390/1440, both modes");
 }finally{await browser.close();server.close();}
