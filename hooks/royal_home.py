@@ -45,7 +45,7 @@ def daily_darshan(panchang, practice_preview=False):
         '<a href="library/">Read Sacred Texts <span>Open the existing Books Library</span></a>'
         '<a href="hindu-calendar/">Discover Festivals <span>Local calendar; traditions may vary</span></a>'
         '<a href="find/">Find a Devotional Work <span>Search verified catalogue identities</span></a>'
-        '<a href="journeys/">My Devotional Journey <span>Resume reading or practice</span></a>'
+        + ('<a href="journeys/">My Devotional Journey <span>Resume reading or practice</span></a>' if practice_preview else '')
         + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
         + '</nav>'
         + (gita_picker() if practice_preview else '')

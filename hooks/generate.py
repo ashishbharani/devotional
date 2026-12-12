@@ -1637,6 +1637,26 @@ def on_page_markdown(markdown, page, config, **kw):
             if name in {"title", "description"}:
                 page.meta[name] = value.strip()
         page.title = page.meta["title"]
+    if not PRACTICE_PREVIEW:
+        # Keep the informational guides usable in builds where Reader is withheld.
+        reader_fallbacks = {
+            "guides/deities.md": (
+                ("For native hosted text, use the [Sacred Reader](../reader/index.md).",
+                 "For sourced reading links, browse the [Scriptures & Books Library](../library.md)."),
+            ),
+            "guides/scriptures-and-editions.md": (
+                ("[Open the Bhagavad Gita in Sacred Reader](../reader/bhagavad-gita/index.md) and choose a chapter. This opens the hosted original-language edition rather than sending you to a recording search.",
+                 "[Find the Bhagavad Gita in the Scriptures & Books Library](../library.md) and check the edition and reading link."),
+                ("[Open the complete list of hosted Sacred Reader editions](../reader/index.md)",
+                 "[Browse the Scriptures & Books Library](../library.md)"),
+            ),
+            "tools/recitation-studio/index.md": (
+                ("[Return to the Sacred Reader](../../reader/index.md)",
+                 "[Browse the Scriptures & Books Library](../../library.md)"),
+            ),
+        }
+        for reader_link, library_link in reader_fallbacks.get(page.file.src_uri, ()):
+            markdown = markdown.replace(reader_link, library_link)
     if page.file.src_uri == "tools/index.md":
         from hooks.royal_home import gita_picker
         markdown = markdown.replace("<!-- HDC_TOOLS_GITA_PICKER -->", gita_picker("../") if PRACTICE_PREVIEW else "")
@@ -1672,7 +1692,7 @@ def on_files(files, config, **kw):
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
-        withheld.update({"sanctuary.md", "reader/index.md", "journeys.md", "explore.md", "tools/index.md"})
+        withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):
