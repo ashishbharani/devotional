@@ -598,12 +598,29 @@ def hosted_library_books():
     return {**HOSTED_LIBRARY_BOOKS, **{b["title"]: b["id"] for b in load_books() if b.get("edition")}}
 
 
-def library_content(d, reader_base=None, show_hosted_filter=False):
+# Reversible presentation-only migration. Each slug was independently verified
+# complete and publicly available before this batch (#115 and #118).
+# Do not automatically retire a title simply because it has a Reader handoff.
+READER_MOVED_LIBRARY_SLUGS = frozenset({
+    "bhagavad-gita", "valmiki-ramayana", "ramcharitmanas", "mahabharata",
+    "hanuman-chalisa", "ashtavakra-gita", "patanjali-yoga-sutras", "katha-upanishad",
+    "isha-upanishad", "kena-upanishad", "mundaka-upanishad", "aitareya-upanishad",
+    "prashna-upanishad", "taittiriya-upanishad", "tiruppavai", "manache-shlok",
+    "gunamala", "hatha-yoga-pradipika", "devi-mahatmya",
+})
+
+
+def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozenset()):
+
     hosted = hosted_library_books() if reader_base else {}
-    shelves = (*d["library"], *LIBRARY_V15)
+    shelves = [
+        (i, shelf, [book for book in shelf["books"] if hosted.get(book["title"]) not in moved])
+        for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
+    ]
+    shelves = [(i, shelf, books) for i, shelf, books in shelves if books]
     shelf_links = "".join(
         f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
-        for i, shelf in enumerate(shelves, 1)
+        for i, shelf, books in shelves
     )
     out = [
         '<div class="hdc-library-guide" markdown="0" data-hdc-library>',
@@ -615,10 +632,10 @@ def library_content(d, reader_base=None, show_hosted_filter=False):
         + '<p role="status" aria-live="polite" data-library-count></p></div>',
         f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
     ]
-    for i, shelf in enumerate(shelves, 1):
+    for i, shelf, books in shelves:
         out.append(f'<h2 class="abp-shelf" id="library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</h2>\n')
         cards = []
-        for b in shelf["books"]:
+        for b in books:
             reader = LIBRARY_READERS.get(b["title"], {})
             links = {**b["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
             btns = "".join(library_link(k, links[k], b["title"]) for k in LIBRARY_BUTTONS if k in links)
@@ -640,8 +657,18 @@ def library_content(d, reader_base=None, show_hosted_filter=False):
 
 def page_library(d):
     reader_base = "../reader/" if PRACTICE_PREVIEW else None
+    from hooks.reader_books import additions_enabled
+    moved = READER_MOVED_LIBRARY_SLUGS if reader_base and additions_enabled() else frozenset()
     originals = ""
-    if reader_base:
+    if moved:
+        originals = (
+            '<section class="hdc-early-content" aria-labelledby="hdc-library-reader-title" data-library-reader-migration>'
+            '<h2 id="hdc-library-reader-title">Looking for a complete text?</h2>'
+            '<p>Complete editions that are available to read here now live in the Sacred Reader. '
+            'Use this Library for the other titles and external editions.</p>'
+            '<p><a class="abp-reading-link" href="../reader/">Open Sacred Reader</a></p></section>'
+        )
+    elif reader_base:
         originals = (
             '<section class="hdc-early-content" aria-labelledby="hdc-originals-title">'
             '<h2 id="hdc-originals-title">Read original texts here</h2><ul>'
@@ -653,7 +680,7 @@ def page_library(d):
         titlebar("Hindu Scriptures & Books Library", "Find a title or browse the shelves", "abp-titlebar--slate")
         + originals
         + '<p class="abp-library-help">External editions may be partial; recording links open a YouTube search.</p>'
-        + library_content(d, reader_base, show_hosted_filter=bool(reader_base))
+        + library_content(d, reader_base, show_hosted_filter=bool(reader_base and not moved), moved=moved)
     )
 
 
@@ -1646,7 +1673,7 @@ def on_page_markdown(markdown, page, config, **kw):
             ),
             "guides/scriptures-and-editions.md": (
                 ("[Open the Bhagavad Gita in Sacred Reader](../reader/bhagavad-gita/index.md) and choose a chapter. This opens the hosted original-language edition rather than sending you to a recording search.",
-                 "[Find the Bhagavad Gita in the Scriptures & Books Library](../library.md) and check the edition and reading link."),
+                 "[Find the Bhagavad Gita in Sacred Reader](../reader/index.md) and check the edition and reading link."),
                 ("[Open the complete list of hosted Sacred Reader editions](../reader/index.md)",
                  "[Browse the Scriptures & Books Library](../library.md)"),
             ),
