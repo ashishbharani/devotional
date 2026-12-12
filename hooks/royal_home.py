@@ -33,7 +33,7 @@ def daily_darshan(panchang, practice_preview=False):
     Observance-linked discovery remains the existing Panchang responsibility.
     """
     return (
-        '<section class="udhc-section hdc-daily" aria-labelledby="hdc-daily-title">'
+        '<section id="darshan" class="udhc-section hdc-daily" aria-labelledby="hdc-daily-title">'
         '<p class="udhc-kicker">Your daily devotional companion</p>'
         '<h2 id="hdc-daily-title">Daily Darshan</h2>'
         + panchang
