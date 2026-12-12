@@ -36,7 +36,8 @@ try {
   assert.equal(await phone.locator("html.ll-satin-arrival").count(),0);
   const tools=phone.getByRole("navigation",{name:"Site tools",exact:true});
   assert.equal(await tools.getByRole("heading").count(),5);
-  assert.equal(await tools.getByRole("link").count(),17);
+  assert.equal(await tools.getByRole("link").count(),18);
+  assert.equal(await tools.getByRole("link",{name:"Festival appearance",exact:true}).getAttribute("href"),"#festival-appearance");
   assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
   await phone.goto(base,{waitUntil:"domcontentloaded"});
   assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
