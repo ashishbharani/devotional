@@ -40,7 +40,10 @@ try{
       return {menu,tools:getComputedStyle(tools).color,scroll:document.documentElement.scrollWidth};
     });
     assert.equal(colour.menu,"rgb(230, 240, 251)",route+" old burgundy");
-    assert(["rgb(35, 79, 121)","rgb(191, 215, 243)","rgb(240, 246, 255)"].includes(colour.tools),JSON.stringify(colour));
+    // The refined Soft dock uses its exact approved brass accent on indigo,
+    // alongside the existing blue/ice variants. Do not allow legacy red.
+    const approvedToolColours=["rgb(35, 79, 121)","rgb(191, 215, 243)","rgb(240, 246, 255)","rgb(231, 196, 138)","rgb(16, 38, 74)"];
+    assert(approvedToolColours.includes(colour.tools),JSON.stringify(colour));
     assert(colour.scroll<=width+1,route+" overflow "+width);
    }
    if(width===390&&route==="tools/"){
