@@ -1,0 +1,28 @@
+---
+title: Temples and sacred shrines
+description: How to read the shrine catalogue and distinguish worship, sacred sites and architecture.
+hide:
+  - toc
+---
+
+# Temples and sacred shrines
+
+Start here if you know the name of a temple or shrine. The catalogue groups devotional works by place. A work connected to a shrine might be a hymn, a pilgrimage song, or a prayer associated with the deity. A recording search is not a listing from the temple.
+
+## What to look for
+
+- **Place and name.** The same deity can be worshipped at many sites. Use the shrine name and region to distinguish similarly named entries.
+- **Living worship and architecture.** A shrine can be a place of practice as well as a building with an artistic history. A guide to sculpture is not a guide to the temple’s current rituals or opening hours.
+- **Tradition and documentation.** Descriptions of Shakti Peethas and sacred associations can differ by source or tradition. Keep those accounts attributed rather than treating this catalogue as a definitive list.
+
+## One example: the Hoysala temples
+
+UNESCO’s [Sacred Ensembles of the Hoysalas](https://whc.unesco.org/en/list/1670/) describe three temple complexes in Karnataka as examples of a distinctive Hoysala architectural style. UNESCO emphasizes their carving and sculptural treatment. That is a useful way to look closely at one group of temples; it is not a template for interpreting every shrine in India.
+
+## Continue exploring
+
+- [Browse Temples, Shakti Peethas & Sacred Shrines](../categories/04-temples-shakti-peethas-and-sacred-shrines/index.md)
+- [Find devotional works by temple name](../find.md?w=temple)
+- [Read about sacred places and pilgrimage](sacred-geography.md)
+
+For any visit, check the current information from the shrine or its administering authority. This guide does not establish access, arrangements, or etiquette for a particular temple.

@@ -1,0 +1,97 @@
+"""Prove the eight opt-in editions without changing the inherited Reader baseline."""
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from hooks.reader_books import ADDITIONS, addition_metadata, additions_enabled, generated_pages, load_books, pages, hub
+
+LEGACY = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana"]
+ADDED = {
+ "hanuman-chalisa":[2,40,1],
+ "ashtavakra-gita":[20,25,14,6,4,4,5,4,8,8,8,8,7,4,20,11,20,100,8,14],
+ "patanjali-yoga-sutras":[51,55,55,34],
+ "katha-upanishad":[29,25,17,15,15,18],
+ "isha-upanishad":[18],
+ "kena-upanishad":[9,5,12,9],
+ "mundaka-upanishad":[9,13,10,11,10,11],
+ "aitareya-upanishad":[4,5,14,6,4],
+ "prashna-upanishad":[16,13,12,11,7,8],
+ "taittiriya-upanishad":[23,13,15],
+ "tiruppavai":[10,10,10],
+ "manache-shlok":[25,25,25,25,25,25,25,25,5],
+ "gunamala":[5,7,7,8,7,9],
+}
+site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
+mode = sys.argv[1] if len(sys.argv)>1 else "source"
+enabled = additions_enabled()
+assert mode in {"disabled","source","enabled"}
+if mode=="disabled":
+    assert not enabled and [b["id"] for b in load_books()]==LEGACY
+    assert not any(slug in hub() for slug in ADDED)
+    print("PASS add-on flags off: legacy Reader intact; no addition links")
+    raise SystemExit()
+assert enabled
+books = load_books()
+assert [b["id"] for b in books] == LEGACY+list(ADDED)
+meta=addition_metadata()
+native_docs = json.loads((site/"search/search_index.json").read_text())["docs"] if mode=="enabled" else []
+assert not any(any(doc["location"].startswith("reader/"+slug+"/chapter-") for slug in ADDED) for doc in native_docs)
+all_pages = list(generated_pages())
+assert len([body for path,_,body in all_pages if not any(path.startswith("reader/"+slug+"/") for slug in ADDED)])==2709
+anchors=set()
+for book in books[4:]:
+    slug=book["id"]; edition=meta[slug]
+    assert [len(ch["passages"]) for ch in book["chapters"]] == ADDED[slug]
+    assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
+    if mode == "enabled":
+        for name in [slug+".json","edition-sources.json","HANUMAN-MIT.txt"]:
+            assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
+    for path,_,body in all_pages:
+        if not path.startswith("reader/"+slug+"/"):
+            continue
+        assert edition["sourceUrl"] in body and edition["license"] in body and "Edition and reuse" in body
+        if mode=="enabled":
+            rendered=(site/path.replace("index.md","index.html")).read_text()
+            assert edition["sourceUrl"] in rendered and "Edition and reuse" in rendered
+    if slug in {"isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad"}:
+        assert book["language"]=="sa" and edition["license"]=="CC BY-SA 4.0"
+        assert any(ch.get("openingNote") for ch in book["chapters"])
+        from hooks.reader_books import render
+        book_pages=pages(book)
+        for page in book_pages:
+            body=render(book,page,book_pages)
+            assert ("data-reader-opening" in body)==bool(page["part"]==1 and page["chapter"].get("openingNote"))
+    for page in pages(book):
+        path=page["path"]
+        if mode=="enabled":
+            rendered=(site/path/"index.html").read_text()
+        for verse in page["passages"]:
+            anchor=path+"#"+verse["id"]
+            assert anchor not in anchors
+            anchors.add(anchor)
+            if mode=="enabled":
+                assert ('id="'+verse["id"]+'"') in rendered
+                assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
+assert len(anchors)==1201
+extra={b["id"]:b for b in books[4:]}
+for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
+    assert chapter["openingNote"].endswith(("śāntiḥ /","śāntiḥ //"))
+    assert len(chapter["openingNote"])<500 and "ākāśādikāryam" not in chapter["openingNote"]
+assert all("ঘোষা" in ch["openingNote"] for ch in extra["gunamala"]["chapters"])
+assert all(len(p["text"])>100 for ch in extra["gunamala"]["chapters"] for p in ch["passages"])
+assert extra["manache-shlok"]["chapters"][3]["passages"][0]["text"].endswith("॥७६।")
+short=books[4];hanuman=pages(short)
+assert len(hanuman)==1 and len(hanuman[0]["passages"])==43
+assert [x["id"] for x in hanuman[0]["passages"][2:42]]==[f"chalisa-chaupai-{i}" for i in range(1,41)]
+assert {t for t in hanuman[0]["sections"].values()}=={"Opening Dohas","Forty Chaupais","Closing Doha"}
+katha=next(b for b in books if b["id"]=="katha-upanishad")
+assert all(c.get("closingNote") for c in katha["chapters"])
+assert "om ity etat" in katha["chapters"][1]["passages"][14]["text"]
+if mode=="enabled":
+    overview=(site/"works/hanuman-chalisa/index.html").read_text()
+    assert "../../reader/hanuman-chalisa/chapter-1/" in overview
+print(f"PASS {mode}: 1,201 edition-pinned anchors, 43 on one Chalisa page, twelve full books, all four inherited books intact")

@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {createReadStream, statSync} from "node:fs";
+import {resolve, sep, extname} from "node:path";
+import {createRequire} from "node:module";
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||"playwright");
+const build=resolve(process.env.HDC_SITE_DIR||"site");
+const mime={".html":"text/html;charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json",".woff2":"font/woff2",".webp":"image/webp",".png":"image/png"};
+const server=createServer((req,res)=>{
+  const u=new URL(req.url,"http://local");
+  if(!u.pathname.startsWith("/devotional/"))return res.writeHead(404).end();
+  const p=decodeURIComponent(u.pathname.slice("/devotional/".length));
+  const f=resolve(build,p.endsWith("/")||!p?p+"index.html":p);
+  if(!f.startsWith(build+sep))return res.writeHead(404).end();
+  try{if(!statSync(f).isFile())return res.writeHead(404).end();}
+  catch{return res.writeHead(404).end();}
+  res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"});
+  createReadStream(f).pipe(res);
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const base="http://127.0.0.1:"+server.address().port+"/devotional/";
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+
+try {
+ const tests=[
+  ['hanuman-chalisa','chalisa-chaupai-40','awa',43],
+  ['ashtavakra-gita','ashtavakra-1-1','sa-Latn',20],
+  ['patanjali-yoga-sutras','yoga-1-1','sa-Latn',25],
+  ['katha-upanishad','katha-1-1','sa-Latn',25],
+  ['isha-upanishad','isha-1-1','sa',18],
+  ['kena-upanishad','kena-1-1','sa',9],
+  ['mundaka-upanishad','mundaka-1-1-1','sa',9],
+  ['aitareya-upanishad','aitareya-1-1','sa',4],
+  ['prashna-upanishad','prashna-1-1','sa-Latn',16],
+  ['taittiriya-upanishad','taittiriya-1-1-1','sa-Latn',23],
+  ['tiruppavai','tiruppavai-1','ta',10],
+  ['manache-shlok','manache-1','mr',25],
+  ['gunamala','gunamala-1','as',5],
+ ];
+ const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ for (const width of [320,390,1440]) {
+  const p=await browser.newPage({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+  const errors=[]; p.on('pageerror',e=>errors.push(e.message)); await route(p);
+  for (const [slug,id,lang,count] of tests) {
+   assert((await p.goto(base+'reader/')).ok());
+   const hub=p.locator('[data-reader-edition="'+slug+'"]');
+   await hub.getByRole('link').last().click();
+   if(slug!=='hanuman-chalisa') await p.locator('[data-book-contents] a').first().click();
+   await p.waitForURL('**/reader/'+slug+'/chapter-1/');
+   await p.locator('[data-reader-passage]').first().waitFor();
+   assert.equal(await p.locator('[data-reader-passage]').count(),count);
+   assert.equal(await p.locator('#'+id+' .hdc-verse').getAttribute('lang'),lang);
+   if (lang!=='awa') {
+    await p.locator('[data-bookmark]').click();
+    assert.equal(await p.locator('[data-bookmark]').getAttribute('aria-pressed'),'true',slug+' original text controls did not activate');
+    await p.locator('[data-bookmark]').click();
+   }
+   if(width===390&&['ta','mr','as'].includes(lang)){
+    await p.locator('[data-reader-options] summary').click();
+    const field=p.locator('[data-reader-query]');
+    const verse=p.locator('#'+id);
+    const original=(await verse.locator('.hdc-verse').innerText()).trim().split(/\s+/).slice(0,1).join(' ');
+    await field.fill(original);
+    assert(await verse.isVisible());
+    await field.fill('000-No such passage 000');
+    await p.locator('[data-reader-empty]').waitFor();
+    await field.fill('');
+    assert(await verse.isVisible());
+   }
+   const credits=p.locator('details').filter({has:p.getByText('Edition and reuse',{exact:true})});
+   await credits.locator('summary').click();
+   assert(await credits.getByRole('link',{name:'Source manifest'}).isVisible());
+   assert.equal(await credits.getByRole('link',{name:'Edition data'}).count(),1);
+   for(const mode of ['abp-light','abp-dark']){
+    await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' overflows at '+width);
+   }
+   if(slug==='hanuman-chalisa'&&width===390){
+    await p.goto(base+'works/hanuman-chalisa/');
+    await p.getByRole('link',{name:'Read the complete original Awadhi text'}).click();
+    await p.waitForURL('**/reader/hanuman-chalisa/chapter-1/');
+    await p.locator('[data-reader-options] summary').click();
+    await p.locator('[data-reader-query]').fill('Chaupai 40');
+    await p.waitForFunction(()=>[...document.querySelectorAll('[data-reader-passage]')].filter(x=>!x.hidden).length===1);
+    await p.locator('[data-bookmark]').click();
+    await p.locator('[data-reader-cite]').click();
+    await p.waitForFunction(()=>/citation/i.test(document.querySelector('[data-reader-status]').textContent)||!document.querySelector('[data-reader-citation]').hidden);
+    await p.goto(base+'reader/');
+    const resume=p.locator('[data-reader-hub-continue]');
+    await resume.waitFor();
+    assert.match(await resume.getAttribute('href'),/chapter-1\/#chalisa-chaupai-40$/);
+    await resume.click(); await p.waitForURL('**/#chalisa-chaupai-40');
+    assert.equal(await p.locator('[data-bookmark]').getAttribute('aria-pressed'),'true');
+   }
+  }
+  assert.deepEqual(errors,[]);
+  await p.close();
+ }
+ const library=await browser.newPage({viewport:{width:390,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+ await route(library);
+ assert((await library.goto(base+'library/')).ok());
+ assert.equal(await library.locator('.abp-book').count(),80);
+ assert.equal(await library.locator('[data-book-reader]').count(),17);
+ const gunamala=library.getByRole('link',{name:'Read here: Gunamala',exact:true});
+ assert.match(await gunamala.getAttribute('href'),/reader\/gunamala\/$/);
+ const card=library.locator('.abp-book').filter({has:gunamala});
+ assert(await card.locator('[data-book-action]').count()>0,'Original external edition/search links must stay in the card');
+ await gunamala.click();
+ await library.waitForURL('**/reader/gunamala/');
+ assert.equal(await library.locator('[data-book-contents] a').count(),6);
+ await library.close();
+ console.log('PASS 80 Library cards and 17 on-site Reader handoffs; Gunamala keeps other source links');
+ const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
+ await route(nojs);
+ await nojs.goto(base+'reader/hanuman-chalisa/chapter-1/#chalisa-chaupai-40');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),43);
+ assert(await nojs.locator('#chalisa-chaupai-40').isVisible());
+ await nojs.close();
+ console.log('PASS thirteen private-preview native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
+} finally { await browser.close(); server.close(); }

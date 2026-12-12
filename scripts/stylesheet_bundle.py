@@ -72,6 +72,10 @@ def publish_bundle(site, site_path='/'):
         text = target.read_text(encoding='utf-8')
         directory = target.parent.relative_to(site).as_posix()
         links = local_styles(text, directory, site_path)
+        # The downloaded Recitation Studio is a standalone, offline HTML
+        # document. Avoid rewriting it or weakening the cascade gate elsewhere.
+        if target.relative_to(site).as_posix() == 'assets/scripture-companion/recitation-studio.html' and not links:
+            continue
         if [name for _, name in links] != names:
             raise ValueError('Unexpected stylesheet cascade: ' + target.relative_to(site).as_posix())
         first = links[0][0].start()

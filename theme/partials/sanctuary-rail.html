@@ -1,0 +1,32 @@
+{# The sidebar is a real navigation aid, not a copy of the page heading. #}
+{% set journeys = {
+ 'discovery': ('Search desk', 'Find the right work', 'Search by title first, or browse by deity and tradition.', [('Ask the Library','ask-library/'),('Browse by deity','explore/'),('All devotional categories','master-index/')]),
+ 'library': ('Scriptures and books', 'Open an original text', 'The Sacred Reader opens original-language text. Library links can lead to separate editions.', [('Bhagavad Gita','reader/bhagavad-gita/'),('Valmiki Ramayana','reader/valmiki-ramayana/'),('Ramcharitmanas','reader/ramcharitmanas/'),('Mahabharata','reader/mahabharata/')]),
+ 'reader': ('Original texts', 'Reading desk', 'Return to the book list or find another edition. Existing bookmarks and verse links stay where they are.', [('All Reader books','reader/'),('Scriptures and Books Library','library/')]),
+ 'calendar': ('Local calendar', 'Plan your observance', 'Choose your city in Panchang before relying on local times.', [('Today’s Panchang','panchang/'),('Monthly Hindu calendar','hindu-calendar/'),('Date converter','date-converter/')]),
+ 'catalogue': ('Devotional collection', 'Continue exploring', 'Open the catalogue or look for a particular title.', [('All categories','master-index/'),('Find a work','find/'),('Browse by deity','explore/')]),
+ 'practice': ('Tools and practice', 'Tools for daily use', 'Open another tool without losing sight of the Library and calendar.', [('Japa counter','japa-counter/'),('Local Panchang','panchang/'),('Visit the Sacred Reader','reader/')]),
+ 'editorial': ('About the collection', 'Continue your visit', 'Open a devotional work or learn more about this collection.', [('About Divine Hindu Cosmos','about/'),('Find a work','find/'),('Open the Library','library/')])
+} %}
+{% set room = journeys.get(living_scene, journeys.editorial) %}
+<aside class="sc-room-rail" aria-label="{{ room[0] | e }}">
+  <div class="sc-rail-art" aria-hidden="true"><span class="sc-etch"></span></div>
+  <div class="sc-rail-content">
+    <p class="sc-rail-kicker"><span class="sig-room-seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+    {% if living_scene == 'discovery' %}<circle cx="12" cy="12" r="8"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-11 2 2-6 2 4-4 2Z"/>
+    {% elif living_scene in ['library','reader'] %}<path d="M12 6C9 4 6 4 3 5v12c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v12M5 8l4 1m-4 2 4 1m6-3 4-1m-4 4 4-1"/>
+    {% elif living_scene == 'calendar' %}<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(50 12 12)"/><circle cx="17" cy="6" r="1.5"/><path d="M12 10v4m-2-2h4"/>
+    {% elif living_scene == 'practice' %}<path d="M4 14h16c-2 4-4 6-8 6s-6-2-8-6Zm8-11c-1 3-3 4-3 6a3 3 0 0 0 6 0c0-2-2-3-3-6Z"/>
+    {% elif living_scene == 'catalogue' %}<path d="M4 20V9l8-5 8 5v11m-13-1v-9l5-3 5 3v9m-8 0v-4l3-3 3 3v4H9Z"/>
+    {% else %}<path d="M12 19c-5-1-8-3-9-8 3 0 5 1 7 3-1-4 0-7 2-9 2 2 3 5 2 9 2-2 4-3 7-3-1 5-4 7-9 8Z"/>{% endif %}
+    </svg></span>{{ room[0] }}</p>
+    <h2>{{ room[1] }}</h2>
+    <p>{{ room[2] }}</p>
+    <nav aria-label="{{ room[1] | e }}">
+      {% if route == 'find/' %}<a class="sc-enter-tool" href="#abp-q"><span>Search the collection</span><b aria-hidden="true">›</b></a>{% endif %}
+      {% for title, target in room[3] %}
+      <a{% if route == target %} aria-current="page"{% endif %} href="{% if route == target %}#sc-main-tools{% else %}{{ target | url }}{% endif %}"><span>{{ title }}</span><b aria-hidden="true">›</b></a>
+      {% endfor %}
+    </nav>
+  </div>
+</aside>

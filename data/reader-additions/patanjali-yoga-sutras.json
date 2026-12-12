@@ -1,0 +1,1008 @@
+{
+  "schema": 1,
+  "id": "patanjali-yoga-sutras",
+  "title": "Patanjali Yoga Sutras",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Philipp A. Maas and GRETIL",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Chapter 1",
+      "passages": [
+        {
+          "id": "yoga-1-1",
+          "label": "Sanskrit sutra 1.1",
+          "text": "atha yogānuśāsanam"
+        },
+        {
+          "id": "yoga-1-2",
+          "label": "Sanskrit sutra 1.2",
+          "text": "yogaś cittavṛttinirodhaḥ"
+        },
+        {
+          "id": "yoga-1-3",
+          "label": "Sanskrit sutra 1.3",
+          "text": "tadā draṣṭuḥ svarūpe 'vasthānam"
+        },
+        {
+          "id": "yoga-1-4",
+          "label": "Sanskrit sutra 1.4",
+          "text": "vṛttisārūpyam itaratra"
+        },
+        {
+          "id": "yoga-1-5",
+          "label": "Sanskrit sutra 1.5",
+          "text": "vṛttayaḥ pañcatayyaḥ kliṣṭākliṣṭāḥ"
+        },
+        {
+          "id": "yoga-1-6",
+          "label": "Sanskrit sutra 1.6",
+          "text": "pramāṇaviparyayavikalpanidrāsmṛtayaḥ"
+        },
+        {
+          "id": "yoga-1-7",
+          "label": "Sanskrit sutra 1.7",
+          "text": "pratyakṣānumānāgamāḥ pramāṇāni"
+        },
+        {
+          "id": "yoga-1-8",
+          "label": "Sanskrit sutra 1.8",
+          "text": "viparyayo mithyājñānam atadrūpapratiṣṭham"
+        },
+        {
+          "id": "yoga-1-9",
+          "label": "Sanskrit sutra 1.9",
+          "text": "śabdajñānānupātī vastuśūnyo vikalpaḥ"
+        },
+        {
+          "id": "yoga-1-10",
+          "label": "Sanskrit sutra 1.10",
+          "text": "abhāvapratyayālambanā vṛttir nidrā"
+        },
+        {
+          "id": "yoga-1-11",
+          "label": "Sanskrit sutra 1.11",
+          "text": "anubhūtaviṣayāsaṃpramoṣaḥ smṛtiḥ"
+        },
+        {
+          "id": "yoga-1-12",
+          "label": "Sanskrit sutra 1.12",
+          "text": "abhyāsavairāgyābhyāṃ tannirodhaḥ"
+        },
+        {
+          "id": "yoga-1-13",
+          "label": "Sanskrit sutra 1.13",
+          "text": "tatra sthitau yatno 'bhyāsaḥ"
+        },
+        {
+          "id": "yoga-1-14",
+          "label": "Sanskrit sutra 1.14",
+          "text": "sa tu dīrghakālanairantaryasatkārāsevito dṛḍhabhūmiḥ"
+        },
+        {
+          "id": "yoga-1-15",
+          "label": "Sanskrit sutra 1.15",
+          "text": "dṛṣṭānuśravikaviṣayavitṛṣṇasya vaśīkārasaṃjñā vairāgyam"
+        },
+        {
+          "id": "yoga-1-16",
+          "label": "Sanskrit sutra 1.16",
+          "text": "tat paraṃ puruṣakhyāter guṇavaitṛṣṇyam"
+        },
+        {
+          "id": "yoga-1-17",
+          "label": "Sanskrit sutra 1.17",
+          "text": "vitarkavicārānandāsmitārūpānugamāt saṃprajñātaḥ"
+        },
+        {
+          "id": "yoga-1-18",
+          "label": "Sanskrit sutra 1.18",
+          "text": "virāmapratyayābhyāsapūrvaḥ saṃskāraśeṣo 'nyaḥ"
+        },
+        {
+          "id": "yoga-1-19",
+          "label": "Sanskrit sutra 1.19",
+          "text": "bhavapratyayo videhaprakṛtilayānām"
+        },
+        {
+          "id": "yoga-1-20",
+          "label": "Sanskrit sutra 1.20",
+          "text": "śraddhāvīryasmṛtisamādhiprajñāpūrvaka itareṣām"
+        },
+        {
+          "id": "yoga-1-21",
+          "label": "Sanskrit sutra 1.21",
+          "text": "tīvrasaṃvegānām āsannaḥ"
+        },
+        {
+          "id": "yoga-1-22",
+          "label": "Sanskrit sutra 1.22",
+          "text": "mṛdumadhyādhimātratvāt tato 'pi viśeṣaḥ"
+        },
+        {
+          "id": "yoga-1-23",
+          "label": "Sanskrit sutra 1.23",
+          "text": "īśvarapraṇidhānād vā"
+        },
+        {
+          "id": "yoga-1-24",
+          "label": "Sanskrit sutra 1.24",
+          "text": "kleśakarmavipākāśayair aparāmṛṣṭaḥ puruṣaviśeṣa īśvaraḥ"
+        },
+        {
+          "id": "yoga-1-25",
+          "label": "Sanskrit sutra 1.25",
+          "text": "tatra niratiśayaṃ sarvajñabījam"
+        },
+        {
+          "id": "yoga-1-26",
+          "label": "Sanskrit sutra 1.26",
+          "text": "pūrveṣām api guruḥ kālenānavacchedāt"
+        },
+        {
+          "id": "yoga-1-27",
+          "label": "Sanskrit sutra 1.27",
+          "text": "tasya vācakaḥ praṇavaḥ"
+        },
+        {
+          "id": "yoga-1-28",
+          "label": "Sanskrit sutra 1.28",
+          "text": "tajjapas tadarthabhāvanam"
+        },
+        {
+          "id": "yoga-1-29",
+          "label": "Sanskrit sutra 1.29",
+          "text": "tataḥ pratyakcetanādhigamo 'py antarāyābhāvaś ca"
+        },
+        {
+          "id": "yoga-1-30",
+          "label": "Sanskrit sutra 1.30",
+          "text": "vyādhistyānasaṃśayapramādālasyāviratibhrāntidarśanālabdhabhūmikatvānavasthitatvāni cittavikṣepās te 'ntarāyāḥ"
+        },
+        {
+          "id": "yoga-1-31",
+          "label": "Sanskrit sutra 1.31",
+          "text": "duḥkhadaurmanasyāṅgamejayatvaśvāsapraśvāsā vikṣepasahabhuvaḥ"
+        },
+        {
+          "id": "yoga-1-32",
+          "label": "Sanskrit sutra 1.32",
+          "text": "tatpratiṣedhārtham ekatattvābhyāsaḥ"
+        },
+        {
+          "id": "yoga-1-33",
+          "label": "Sanskrit sutra 1.33",
+          "text": "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+        },
+        {
+          "id": "yoga-1-34",
+          "label": "Sanskrit sutra 1.34",
+          "text": "pracchardanavidhāraṇābhyāṃ vā prāṇasya"
+        },
+        {
+          "id": "yoga-1-35",
+          "label": "Sanskrit sutra 1.35",
+          "text": "viṣayavatī vā pravṛttir utpannā manasaḥ sthitinibandhanī"
+        },
+        {
+          "id": "yoga-1-36",
+          "label": "Sanskrit sutra 1.36",
+          "text": "viśokā vā jyotiṣmatī"
+        },
+        {
+          "id": "yoga-1-37",
+          "label": "Sanskrit sutra 1.37",
+          "text": "vītarāgaviṣayaṃ vā cittam"
+        },
+        {
+          "id": "yoga-1-38",
+          "label": "Sanskrit sutra 1.38",
+          "text": "svapnanidrājñānālambanaṃ vā"
+        },
+        {
+          "id": "yoga-1-39",
+          "label": "Sanskrit sutra 1.39",
+          "text": "yathābhimatadhyānād vā"
+        },
+        {
+          "id": "yoga-1-40",
+          "label": "Sanskrit sutra 1.40",
+          "text": "paramāṇuparamamahattvānto 'sya vaśīkāraḥ"
+        },
+        {
+          "id": "yoga-1-41",
+          "label": "Sanskrit sutra 1.41",
+          "text": "kṣīṇavṛtter abhijātasyeva maṇer grahītṛgrahaṇagrāhyeṣu tatsthatadañjanatā samāpattiḥ"
+        },
+        {
+          "id": "yoga-1-42",
+          "label": "Sanskrit sutra 1.42",
+          "text": "tatra śabdārthajñānavikalpaiḥ saṃkīrṇā savitarkā samāpattiḥ"
+        },
+        {
+          "id": "yoga-1-43",
+          "label": "Sanskrit sutra 1.43",
+          "text": "smṛtipariśuddhau svarūpaśūnyevārthamātranirbhāsā nirvitarkā"
+        },
+        {
+          "id": "yoga-1-44",
+          "label": "Sanskrit sutra 1.44",
+          "text": "etayaiva savicārā nirvicārā ca sūkṣmaviṣayā vyākhyātā"
+        },
+        {
+          "id": "yoga-1-45",
+          "label": "Sanskrit sutra 1.45",
+          "text": "sūkṣmaviṣayatvaṃ cāliṅgaparyavasānam"
+        },
+        {
+          "id": "yoga-1-46",
+          "label": "Sanskrit sutra 1.46",
+          "text": "tā eva sabījaḥ samādhiḥ"
+        },
+        {
+          "id": "yoga-1-47",
+          "label": "Sanskrit sutra 1.47",
+          "text": "nirvicāravaiśāradye 'dhyātmaprasādaḥ"
+        },
+        {
+          "id": "yoga-1-48",
+          "label": "Sanskrit sutra 1.48",
+          "text": "ṛtaṃbharā tatra prajñā"
+        },
+        {
+          "id": "yoga-1-49",
+          "label": "Sanskrit sutra 1.49",
+          "text": "śrutānumānaprajñābhyām anyaviṣayā viśeṣārthatvāt"
+        },
+        {
+          "id": "yoga-1-50",
+          "label": "Sanskrit sutra 1.50",
+          "text": "tajjaḥ saṃskāro 'nyasaṃskārapratibandhī"
+        },
+        {
+          "id": "yoga-1-51",
+          "label": "Sanskrit sutra 1.51",
+          "text": "tasyāpi nirodhe sarvanirodhān nirbījaḥ samādhiḥ"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Chapter 2",
+      "passages": [
+        {
+          "id": "yoga-2-1",
+          "label": "Sanskrit sutra 2.1",
+          "text": "tapaḥsvādhyāyeśvarapraṇidhānāni kriyāyogaḥ"
+        },
+        {
+          "id": "yoga-2-2",
+          "label": "Sanskrit sutra 2.2",
+          "text": "samādhibhāvanārthaḥ kleśatanūkaraṇārthaś ca"
+        },
+        {
+          "id": "yoga-2-3",
+          "label": "Sanskrit sutra 2.3",
+          "text": "avidyāsmitārāgadveṣābhiniveśāḥ kleśāḥ"
+        },
+        {
+          "id": "yoga-2-4",
+          "label": "Sanskrit sutra 2.4",
+          "text": "avidyā kṣetram uttareṣāṃ prasuptatanuvicchinnodārāṇām"
+        },
+        {
+          "id": "yoga-2-5",
+          "label": "Sanskrit sutra 2.5",
+          "text": "anityāśuciduḥkhānātmasu nityaśucisukhātmakhyātir avidyā"
+        },
+        {
+          "id": "yoga-2-6",
+          "label": "Sanskrit sutra 2.6",
+          "text": "dṛgdarśanaśaktyor ekātmatevāsmitā"
+        },
+        {
+          "id": "yoga-2-7",
+          "label": "Sanskrit sutra 2.7",
+          "text": "sukhānuśayī rāgaḥ"
+        },
+        {
+          "id": "yoga-2-8",
+          "label": "Sanskrit sutra 2.8",
+          "text": "duḥkhānuśayī dveṣaḥ"
+        },
+        {
+          "id": "yoga-2-9",
+          "label": "Sanskrit sutra 2.9",
+          "text": "svarasavāhī viduṣo 'pi tathā rūḍho 'bhiniveśaḥ"
+        },
+        {
+          "id": "yoga-2-10",
+          "label": "Sanskrit sutra 2.10",
+          "text": "te pratiprasavaheyāḥ sūkṣmāḥ"
+        },
+        {
+          "id": "yoga-2-11",
+          "label": "Sanskrit sutra 2.11",
+          "text": "dhyānaheyās tadvṛttayaḥ"
+        },
+        {
+          "id": "yoga-2-12",
+          "label": "Sanskrit sutra 2.12",
+          "text": "kleśamūlaḥ karmāśayo dṛṣṭādṛṣṭajanmavedanīyaḥ"
+        },
+        {
+          "id": "yoga-2-13",
+          "label": "Sanskrit sutra 2.13",
+          "text": "sati mūle tadvipāko jātyāyurbhogāḥ"
+        },
+        {
+          "id": "yoga-2-14",
+          "label": "Sanskrit sutra 2.14",
+          "text": "te hlādaparitāpaphalāḥ puṇyāpuṇyahetutvāt"
+        },
+        {
+          "id": "yoga-2-15",
+          "label": "Sanskrit sutra 2.15",
+          "text": "pariṇāmatāpasaṃskāraduḥkhair guṇavṛttivirodhāc ca duḥkham eva sarvaṃ vivekinaḥ"
+        },
+        {
+          "id": "yoga-2-16",
+          "label": "Sanskrit sutra 2.16",
+          "text": "heyaṃ duḥkham anāgatam"
+        },
+        {
+          "id": "yoga-2-17",
+          "label": "Sanskrit sutra 2.17",
+          "text": "draṣṭṛdṛśyayoḥ saṃyogo heyahetuḥ"
+        },
+        {
+          "id": "yoga-2-18",
+          "label": "Sanskrit sutra 2.18",
+          "text": "prakāśakriyāsthitiśīlaṃ bhūtendriyātmakaṃ bhogāpavargārthaṃ dṛśyam"
+        },
+        {
+          "id": "yoga-2-19",
+          "label": "Sanskrit sutra 2.19",
+          "text": "viśeṣāviśeṣaliṅgamātrāliṅgāni guṇaparvāṇi"
+        },
+        {
+          "id": "yoga-2-20",
+          "label": "Sanskrit sutra 2.20",
+          "text": "draṣṭā dṛśimātraḥ śuddho 'pi pratyayānupaśyaḥ"
+        },
+        {
+          "id": "yoga-2-21",
+          "label": "Sanskrit sutra 2.21",
+          "text": "tadartha eva dṛśyasyātmā"
+        },
+        {
+          "id": "yoga-2-22",
+          "label": "Sanskrit sutra 2.22",
+          "text": "kṛtārthaṃ prati naṣṭam apy anaṣṭaṃ tadanyasādhāraṇatvāt"
+        },
+        {
+          "id": "yoga-2-23",
+          "label": "Sanskrit sutra 2.23",
+          "text": "svasvāmiśaktyoḥ svarūpopalabdhihetuḥ saṃyogaḥ"
+        },
+        {
+          "id": "yoga-2-24",
+          "label": "Sanskrit sutra 2.24",
+          "text": "tasya hetur avidyā"
+        },
+        {
+          "id": "yoga-2-25",
+          "label": "Sanskrit sutra 2.25",
+          "text": "tadabhāvāt saṃyogābhāvo hānaṃ taddṛśeḥ kaivalyam"
+        },
+        {
+          "id": "yoga-2-26",
+          "label": "Sanskrit sutra 2.26",
+          "text": "vivekakhyātir aviplavā hānopāyaḥ"
+        },
+        {
+          "id": "yoga-2-27",
+          "label": "Sanskrit sutra 2.27",
+          "text": "tasya saptadhā prāntabhūmiḥ prajñā"
+        },
+        {
+          "id": "yoga-2-28",
+          "label": "Sanskrit sutra 2.28",
+          "text": "yogāṅgānuṣṭhānād aśuddhikṣaye jñānadīptir ā vivekakhyāteḥ"
+        },
+        {
+          "id": "yoga-2-29",
+          "label": "Sanskrit sutra 2.29",
+          "text": "yamaniyamāsanaprāṇāyāmapratyāhāradhāraṇādhyānasamādhayo 'ṣṭāv aṅgāni"
+        },
+        {
+          "id": "yoga-2-30",
+          "label": "Sanskrit sutra 2.30",
+          "text": "ahiṃsāsatyāsteyabrahmacaryāparigrahā yamāḥ"
+        },
+        {
+          "id": "yoga-2-31",
+          "label": "Sanskrit sutra 2.31",
+          "text": "jātideśakālasamayānavacchinnāḥ sārvabhaumā mahāvratam"
+        },
+        {
+          "id": "yoga-2-32",
+          "label": "Sanskrit sutra 2.32",
+          "text": "śaucasaṃtoṣatapaḥsvādhyāyeśvarapraṇidhānāni niyamāḥ"
+        },
+        {
+          "id": "yoga-2-33",
+          "label": "Sanskrit sutra 2.33",
+          "text": "vitarkabādhane pratipakṣabhāvanam"
+        },
+        {
+          "id": "yoga-2-34",
+          "label": "Sanskrit sutra 2.34",
+          "text": "vitarkā hiṃsādayaḥ kṛtakāritānumoditā lobhakrodhamohapūrvakā mṛdumadhyādhimātrā duḥkhājñānānantaphalā iti pratipakṣabhāvanam"
+        },
+        {
+          "id": "yoga-2-35",
+          "label": "Sanskrit sutra 2.35",
+          "text": "ahiṃsāpratiṣṭhāyāṃ tatsaṃnidhau vairatyāgaḥ"
+        },
+        {
+          "id": "yoga-2-36",
+          "label": "Sanskrit sutra 2.36",
+          "text": "satyapratiṣṭhāyāṃ kriyāphalāśrayatvam"
+        },
+        {
+          "id": "yoga-2-37",
+          "label": "Sanskrit sutra 2.37",
+          "text": "asteyapratiṣṭhāyāṃ sarvaratnopasthānam"
+        },
+        {
+          "id": "yoga-2-38",
+          "label": "Sanskrit sutra 2.38",
+          "text": "brahmacaryapratiṣṭhāyāṃ vīryalābhaḥ"
+        },
+        {
+          "id": "yoga-2-39",
+          "label": "Sanskrit sutra 2.39",
+          "text": "aparigrahasthairye janmakathaṃtāsaṃbodhaḥ"
+        },
+        {
+          "id": "yoga-2-40",
+          "label": "Sanskrit sutra 2.40",
+          "text": "śaucāt svāṅgajugupsā parair asaṃsargaḥ"
+        },
+        {
+          "id": "yoga-2-41",
+          "label": "Sanskrit sutra 2.41",
+          "text": "sattvaśuddhisaumanasyaikāgryendriyajayātmadarśanayogyatvāni ca"
+        },
+        {
+          "id": "yoga-2-42",
+          "label": "Sanskrit sutra 2.42",
+          "text": "saṃtoṣād anuttamaḥ sukhalābhaḥ"
+        },
+        {
+          "id": "yoga-2-43",
+          "label": "Sanskrit sutra 2.43",
+          "text": "kāyendriyasiddhir aśuddhikṣayāt tapasaḥ"
+        },
+        {
+          "id": "yoga-2-44",
+          "label": "Sanskrit sutra 2.44",
+          "text": "svādhyāyād iṣṭadevatāsaṃprayogaḥ"
+        },
+        {
+          "id": "yoga-2-45",
+          "label": "Sanskrit sutra 2.45",
+          "text": "samādhisiddhir īśvarapraṇidhānāt"
+        },
+        {
+          "id": "yoga-2-46",
+          "label": "Sanskrit sutra 2.46",
+          "text": "sthirasukham āsanam"
+        },
+        {
+          "id": "yoga-2-47",
+          "label": "Sanskrit sutra 2.47",
+          "text": "prayatnaśaithilyānantasamāpattibhyām"
+        },
+        {
+          "id": "yoga-2-48",
+          "label": "Sanskrit sutra 2.48",
+          "text": "tato dvandvānabhighātaḥ"
+        },
+        {
+          "id": "yoga-2-49",
+          "label": "Sanskrit sutra 2.49",
+          "text": "tasmin sati śvāsapraśvāsayor gativicchedaḥ prāṇāyāmaḥ"
+        },
+        {
+          "id": "yoga-2-50",
+          "label": "Sanskrit sutra 2.50",
+          "text": "bāhyābhyantarastambhavṛttir deśakālasaṃkhyābhiḥ paridṛṣṭo dīrghasūkṣmaḥ"
+        },
+        {
+          "id": "yoga-2-51",
+          "label": "Sanskrit sutra 2.51",
+          "text": "bāhyābhyantaraviṣayākṣepī caturthaḥ"
+        },
+        {
+          "id": "yoga-2-52",
+          "label": "Sanskrit sutra 2.52",
+          "text": "tataḥ kṣīyate prakāśāvaraṇam"
+        },
+        {
+          "id": "yoga-2-53",
+          "label": "Sanskrit sutra 2.53",
+          "text": "dhāraṇāsu ca yogyatā manasaḥ"
+        },
+        {
+          "id": "yoga-2-54",
+          "label": "Sanskrit sutra 2.54",
+          "text": "svaviṣayāsaṃprayoge cittasvarūpānukāra ivendriyāṇāṃ pratyāhāraḥ"
+        },
+        {
+          "id": "yoga-2-55",
+          "label": "Sanskrit sutra 2.55",
+          "text": "tataḥ paramā vaśyatendriyāṇām"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Chapter 3",
+      "passages": [
+        {
+          "id": "yoga-3-1",
+          "label": "Sanskrit sutra 3.1",
+          "text": "deśabandhaś cittasya dhāraṇā"
+        },
+        {
+          "id": "yoga-3-2",
+          "label": "Sanskrit sutra 3.2",
+          "text": "tatra pratyayaikatānatā dhyānam"
+        },
+        {
+          "id": "yoga-3-3",
+          "label": "Sanskrit sutra 3.3",
+          "text": "tad evārthamātranirbhāsaṃ svarūpaśūnyam iva samādhiḥ"
+        },
+        {
+          "id": "yoga-3-4",
+          "label": "Sanskrit sutra 3.4",
+          "text": "trayam ekatra saṃyamaḥ"
+        },
+        {
+          "id": "yoga-3-5",
+          "label": "Sanskrit sutra 3.5",
+          "text": "tajjayāt prajñālokaḥ"
+        },
+        {
+          "id": "yoga-3-6",
+          "label": "Sanskrit sutra 3.6",
+          "text": "tasya bhūmiṣu viniyogaḥ"
+        },
+        {
+          "id": "yoga-3-7",
+          "label": "Sanskrit sutra 3.7",
+          "text": "trayam antaraṅgaṃ pūrvebhyaḥ"
+        },
+        {
+          "id": "yoga-3-8",
+          "label": "Sanskrit sutra 3.8",
+          "text": "tad api bahiraṅgaṃ nirbījasya"
+        },
+        {
+          "id": "yoga-3-9",
+          "label": "Sanskrit sutra 3.9",
+          "text": "vyutthānanirodhasaṃskārayor abhibhavaprādurbhāvau nirodhakṣaṇacittānvayo nirodhapariṇāmaḥ"
+        },
+        {
+          "id": "yoga-3-10",
+          "label": "Sanskrit sutra 3.10",
+          "text": "tasya praśāntavāhitā saṃskārāt"
+        },
+        {
+          "id": "yoga-3-11",
+          "label": "Sanskrit sutra 3.11",
+          "text": "sarvārthataikāgratayoḥ kṣayodayau cittasya samādhipariṇāmaḥ"
+        },
+        {
+          "id": "yoga-3-12",
+          "label": "Sanskrit sutra 3.12",
+          "text": "tataḥ punaḥ śāntoditau tulyapratyayau cittasyaikāgratāpariṇāmaḥ"
+        },
+        {
+          "id": "yoga-3-13",
+          "label": "Sanskrit sutra 3.13",
+          "text": "etena bhūtendriyeṣu dharmalakṣaṇāvasthāpariṇāmā vyākhyātāḥ"
+        },
+        {
+          "id": "yoga-3-14",
+          "label": "Sanskrit sutra 3.14",
+          "text": "śāntoditāvyapadeśyadharmānupātī dharmī"
+        },
+        {
+          "id": "yoga-3-15",
+          "label": "Sanskrit sutra 3.15",
+          "text": "kramānyatvaṃ pariṇāmānyatve hetuḥ"
+        },
+        {
+          "id": "yoga-3-16",
+          "label": "Sanskrit sutra 3.16",
+          "text": "pariṇāmatrayasaṃyamād atītānāgatajñānam"
+        },
+        {
+          "id": "yoga-3-17",
+          "label": "Sanskrit sutra 3.17",
+          "text": "śabdārthapratyayānām itaretarādhyāsāt saṃkaras tatpravibhāgasaṃyamāt sarvabhūtarutajñānam"
+        },
+        {
+          "id": "yoga-3-18",
+          "label": "Sanskrit sutra 3.18",
+          "text": "saṃskārasākṣātkaraṇāt pūrvajātijñānam"
+        },
+        {
+          "id": "yoga-3-19",
+          "label": "Sanskrit sutra 3.19",
+          "text": "pratyayasya paracittajñānam"
+        },
+        {
+          "id": "yoga-3-20",
+          "label": "Sanskrit sutra 3.20",
+          "text": "na ca tat sālambanaṃ tasyāviṣayībhūtatvāt"
+        },
+        {
+          "id": "yoga-3-21",
+          "label": "Sanskrit sutra 3.21",
+          "text": "kāyarūpasaṃyamāt tadgrāhyaśaktistambhe cakṣuḥprakāśāsaṃprayoge 'ntardhānam"
+        },
+        {
+          "id": "yoga-3-22",
+          "label": "Sanskrit sutra 3.22",
+          "text": "sopakramaṃ nirupakramaṃ ca karma tatsaṃyamād aparāntajñānam ariṣṭebhyo vā"
+        },
+        {
+          "id": "yoga-3-23",
+          "label": "Sanskrit sutra 3.23",
+          "text": "maitryādiṣu balāni"
+        },
+        {
+          "id": "yoga-3-24",
+          "label": "Sanskrit sutra 3.24",
+          "text": "baleṣu hastibalādīni"
+        },
+        {
+          "id": "yoga-3-25",
+          "label": "Sanskrit sutra 3.25",
+          "text": "pravṛttyālokanyāsāt sūkṣmavyavahitaviprakṛṣṭajñānam"
+        },
+        {
+          "id": "yoga-3-26",
+          "label": "Sanskrit sutra 3.26",
+          "text": "bhuvanajñānaṃ sūrye saṃyamāt"
+        },
+        {
+          "id": "yoga-3-27",
+          "label": "Sanskrit sutra 3.27",
+          "text": "candre tārāvyūhajñānam"
+        },
+        {
+          "id": "yoga-3-28",
+          "label": "Sanskrit sutra 3.28",
+          "text": "dhruve tadgatijñānam"
+        },
+        {
+          "id": "yoga-3-29",
+          "label": "Sanskrit sutra 3.29",
+          "text": "nābhicakre kāyavyūhajñānam"
+        },
+        {
+          "id": "yoga-3-30",
+          "label": "Sanskrit sutra 3.30",
+          "text": "kaṇṭhakūpe kṣutpipāsānivṛttiḥ"
+        },
+        {
+          "id": "yoga-3-31",
+          "label": "Sanskrit sutra 3.31",
+          "text": "kūrmanāḍyāṃ sthairyam"
+        },
+        {
+          "id": "yoga-3-32",
+          "label": "Sanskrit sutra 3.32",
+          "text": "mūrdhajyotiṣi siddhadarśanam"
+        },
+        {
+          "id": "yoga-3-33",
+          "label": "Sanskrit sutra 3.33",
+          "text": "prātibhād vā sarvam"
+        },
+        {
+          "id": "yoga-3-34",
+          "label": "Sanskrit sutra 3.34",
+          "text": "hṛdaye cittasaṃvit"
+        },
+        {
+          "id": "yoga-3-35",
+          "label": "Sanskrit sutra 3.35",
+          "text": "sattvapuruṣayor atyantāsaṃkīrṇayoḥ pratyayāviśeṣo bhogaḥ parārthāt svārthasaṃyamāt puruṣajñānam"
+        },
+        {
+          "id": "yoga-3-36",
+          "label": "Sanskrit sutra 3.36",
+          "text": "tataḥ prātibhaśrāvaṇavedanādarśāsvādavārtā jāyante"
+        },
+        {
+          "id": "yoga-3-37",
+          "label": "Sanskrit sutra 3.37",
+          "text": "te samādhāv upasargā vyutthāne siddhayaḥ"
+        },
+        {
+          "id": "yoga-3-38",
+          "label": "Sanskrit sutra 3.38",
+          "text": "bandhakāraṇaśaithilyāt pracārasaṃvedanāc ca cittasya paraśarīrāveśaḥ"
+        },
+        {
+          "id": "yoga-3-39",
+          "label": "Sanskrit sutra 3.39",
+          "text": "udānajayāj jalapaṅkakaṇṭakādiṣv asaṅga utkrāntiś ca"
+        },
+        {
+          "id": "yoga-3-40",
+          "label": "Sanskrit sutra 3.40",
+          "text": "samānajayāj jvalanam"
+        },
+        {
+          "id": "yoga-3-41",
+          "label": "Sanskrit sutra 3.41",
+          "text": "śrotrākāśayoḥ saṃbandhasaṃyamād divyaṃ śrotram"
+        },
+        {
+          "id": "yoga-3-42",
+          "label": "Sanskrit sutra 3.42",
+          "text": "kāyākāśayoḥ saṃbandhasaṃyamāl laghutūlasamāpatteś cākāśagamanam"
+        },
+        {
+          "id": "yoga-3-43",
+          "label": "Sanskrit sutra 3.43",
+          "text": "bahir akalpitā vṛttir mahāvidehā tataḥ prakāśāvaraṇakṣayaḥ"
+        },
+        {
+          "id": "yoga-3-44",
+          "label": "Sanskrit sutra 3.44",
+          "text": "sthūlasvarūpasūkṣmānvayārthavattvasaṃyamād bhūtajayaḥ"
+        },
+        {
+          "id": "yoga-3-45",
+          "label": "Sanskrit sutra 3.45",
+          "text": "tato 'ṇimādiprādurbhāvaḥ kāyasaṃpat taddharmānabhighātaś ca"
+        },
+        {
+          "id": "yoga-3-46",
+          "label": "Sanskrit sutra 3.46",
+          "text": "rūpalāvaṇyabalavajrasaṃhananatvāni kāyasaṃpat"
+        },
+        {
+          "id": "yoga-3-47",
+          "label": "Sanskrit sutra 3.47",
+          "text": "grahaṇasvarūpāsmitānvayārthavattvasaṃyamād indriyajayaḥ"
+        },
+        {
+          "id": "yoga-3-48",
+          "label": "Sanskrit sutra 3.48",
+          "text": "tato manojavitvaṃ vikaraṇabhāvaḥ pradhānajayaś ca"
+        },
+        {
+          "id": "yoga-3-49",
+          "label": "Sanskrit sutra 3.49",
+          "text": "sattvapuruṣānyatākhyātimātrasya sarvabhāvādhiṣṭhātṛtvaṃ sarvajñātṛtvaṃ ca"
+        },
+        {
+          "id": "yoga-3-50",
+          "label": "Sanskrit sutra 3.50",
+          "text": "tadvairāgyād api doṣabījakṣaye kaivalyam"
+        },
+        {
+          "id": "yoga-3-51",
+          "label": "Sanskrit sutra 3.51",
+          "text": "sthānyupanimantraṇe saṅgasmayākaraṇaṃ punar aniṣṭaprasaṅgāt"
+        },
+        {
+          "id": "yoga-3-52",
+          "label": "Sanskrit sutra 3.52",
+          "text": "kṣaṇatatkramayoḥ saṃyamād vivekajaṃ jñānam"
+        },
+        {
+          "id": "yoga-3-53",
+          "label": "Sanskrit sutra 3.53",
+          "text": "jātilakṣaṇadeśair anyatānavacchedāt tulyayos tataḥ pratipattiḥ"
+        },
+        {
+          "id": "yoga-3-54",
+          "label": "Sanskrit sutra 3.54",
+          "text": "tārakaṃ sarvaviṣayaṃ sarvathāviṣayam akramaṃ ceti vivekajaṃ jñānam"
+        },
+        {
+          "id": "yoga-3-55",
+          "label": "Sanskrit sutra 3.55",
+          "text": "sattvapuruṣayoḥ śuddhisāmye kaivalyam iti"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Chapter 4",
+      "passages": [
+        {
+          "id": "yoga-4-1",
+          "label": "Sanskrit sutra 4.1",
+          "text": "janmauṣadhimantratapaḥsamādhijāḥ siddhayaḥ"
+        },
+        {
+          "id": "yoga-4-2",
+          "label": "Sanskrit sutra 4.2",
+          "text": "jātyantarapariṇāmaḥ prakṛtyāpūrāt"
+        },
+        {
+          "id": "yoga-4-3",
+          "label": "Sanskrit sutra 4.3",
+          "text": "nimittam aprayojakaṃ prakṛtīnāṃ varaṇabhedas tu tataḥ kṣetrikavat"
+        },
+        {
+          "id": "yoga-4-4",
+          "label": "Sanskrit sutra 4.4",
+          "text": "nirmāṇacittāny asmitāmātrāt"
+        },
+        {
+          "id": "yoga-4-5",
+          "label": "Sanskrit sutra 4.5",
+          "text": "pravṛttibhede prayojakaṃ cittam ekam anekeṣām"
+        },
+        {
+          "id": "yoga-4-6",
+          "label": "Sanskrit sutra 4.6",
+          "text": "tatra dhyānajam anāśayam"
+        },
+        {
+          "id": "yoga-4-7",
+          "label": "Sanskrit sutra 4.7",
+          "text": "karmāśuklākṛṣṇaṃ yoginas trividham itareṣām"
+        },
+        {
+          "id": "yoga-4-8",
+          "label": "Sanskrit sutra 4.8",
+          "text": "tatas tadvipākānuguṇānām evābhivyaktir vāsanānām"
+        },
+        {
+          "id": "yoga-4-9",
+          "label": "Sanskrit sutra 4.9",
+          "text": "jātideśakālavyavahitānām apy ānantaryaṃ smṛtisaṃskārayor ekarūpatvāt"
+        },
+        {
+          "id": "yoga-4-10",
+          "label": "Sanskrit sutra 4.10",
+          "text": "tāsām anāditvaṃ cāśiṣo nityatvāt"
+        },
+        {
+          "id": "yoga-4-11",
+          "label": "Sanskrit sutra 4.11",
+          "text": "hetuphalāśrayālambanaiḥ saṃgṛhītatvād eṣām abhāve tadabhāvaḥ"
+        },
+        {
+          "id": "yoga-4-12",
+          "label": "Sanskrit sutra 4.12",
+          "text": "atītānāgataṃ svarūpato 'sty adhvabhedād dharmāṇām"
+        },
+        {
+          "id": "yoga-4-13",
+          "label": "Sanskrit sutra 4.13",
+          "text": "te vyaktasūkṣmā guṇātmānaḥ"
+        },
+        {
+          "id": "yoga-4-14",
+          "label": "Sanskrit sutra 4.14",
+          "text": "pariṇāmaikatvād vastutattvam"
+        },
+        {
+          "id": "yoga-4-15",
+          "label": "Sanskrit sutra 4.15",
+          "text": "vastusāmye cittabhedāt tayor vibhaktaḥ panthāḥ"
+        },
+        {
+          "id": "yoga-4-16",
+          "label": "Sanskrit sutra 4.16",
+          "text": "na caikacittatantraṃ vastu tadapramāṇakaṃ tadā kiṃ syāt"
+        },
+        {
+          "id": "yoga-4-17",
+          "label": "Sanskrit sutra 4.17",
+          "text": "taduparāgāpekṣitvāc cittasya vastu jñātājñātam"
+        },
+        {
+          "id": "yoga-4-18",
+          "label": "Sanskrit sutra 4.18",
+          "text": "sadā jñātāś cittavṛttayas tatprabhoḥ puruṣasyāpariṇāmitvāt"
+        },
+        {
+          "id": "yoga-4-19",
+          "label": "Sanskrit sutra 4.19",
+          "text": "na tat svābhāsaṃ dṛśyatvāt"
+        },
+        {
+          "id": "yoga-4-20",
+          "label": "Sanskrit sutra 4.20",
+          "text": "ekasamaye cobhayānavadhāraṇam"
+        },
+        {
+          "id": "yoga-4-21",
+          "label": "Sanskrit sutra 4.21",
+          "text": "cittāntaradṛśye buddhibuddher atiprasaṅgaḥ smṛtisaṃkaraś ca"
+        },
+        {
+          "id": "yoga-4-22",
+          "label": "Sanskrit sutra 4.22",
+          "text": "citer apratisaṃkramāyās tadākārāpattau svabuddhisaṃvedanam"
+        },
+        {
+          "id": "yoga-4-23",
+          "label": "Sanskrit sutra 4.23",
+          "text": "draṣṭṛdṛśyoparaktaṃ cittaṃ sarvārtham"
+        },
+        {
+          "id": "yoga-4-24",
+          "label": "Sanskrit sutra 4.24",
+          "text": "tad asaṃkhyeyavāsanābhiś citram api parārthaṃ saṃhatyakāritvāt"
+        },
+        {
+          "id": "yoga-4-25",
+          "label": "Sanskrit sutra 4.25",
+          "text": "viśeṣadarśina ātmabhāvabhāvanānivṛttiḥ"
+        },
+        {
+          "id": "yoga-4-26",
+          "label": "Sanskrit sutra 4.26",
+          "text": "tadā vivekanimnaṃ kaivalyaprāgbhāraṃ cittam"
+        },
+        {
+          "id": "yoga-4-27",
+          "label": "Sanskrit sutra 4.27",
+          "text": "tacchidreṣu pratyayāntarāṇi saṃskārebhyaḥ"
+        },
+        {
+          "id": "yoga-4-28",
+          "label": "Sanskrit sutra 4.28",
+          "text": "hānam eṣāṃ kleśavad uktam"
+        },
+        {
+          "id": "yoga-4-29",
+          "label": "Sanskrit sutra 4.29",
+          "text": "prasaṃkhyāne 'py akusīdasya sarvathā vivekakhyāter dharmameghaḥ samādhiḥ"
+        },
+        {
+          "id": "yoga-4-30",
+          "label": "Sanskrit sutra 4.30",
+          "text": "tataḥ kleśakarmanivṛttiḥ"
+        },
+        {
+          "id": "yoga-4-31",
+          "label": "Sanskrit sutra 4.31",
+          "text": "tadā sarvāvaraṇamalāpetasya jñānasyānantyāj jñeyam alpam"
+        },
+        {
+          "id": "yoga-4-32",
+          "label": "Sanskrit sutra 4.32",
+          "text": "tataḥ kṛtārthānāṃ pariṇāmakramasamāptir guṇānām"
+        },
+        {
+          "id": "yoga-4-33",
+          "label": "Sanskrit sutra 4.33",
+          "text": "kṣaṇapratiyogī pariṇāmāparāntanirgrāhyaḥ kramaḥ"
+        },
+        {
+          "id": "yoga-4-34",
+          "label": "Sanskrit sutra 4.34",
+          "text": "puruṣārthaśūnyānāṃ guṇānāṃ pratiprasavaḥ kaivalyaṃ svarūpapratiṣṭhā vā citiśaktir iti"
+        }
+      ]
+    }
+  ]
+}

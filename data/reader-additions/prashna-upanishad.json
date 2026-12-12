@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "id": "prashna-upanishad",
+  "title": "Prashna Upanishad",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Question 1",
+      "passages": [
+        {
+          "id": "prashna-1-1",
+          "label": "Passage 1.1",
+          "text": "sukeśā ca bhāradvājaḥ śaibyaś ca satyakāmaḥ sauryāyaṇī ca gārgyaḥ kausalyaś cāśvalāyano bhārgavo vaidarbhiḥ kabandhī kātyāyanas te haite brahmaparā brahmaniṣṭhā paraṃ brahmānveṣamāṇā eṣa ha vai tatsarvaṃ vakṣyatīti te ha samitpāṇayo bhagavantaṃ pippalādam upasannāḥ"
+        },
+        {
+          "id": "prashna-1-2",
+          "label": "Passage 1.2",
+          "text": "tān ha sa ṛṣir uvāca | bhūya eva tapasā brahmacaryeṇa śraddhayā saṃvatsaraṃ saṃvatsyatha | yathākāmaṃ praśnān pṛcchata | yadi vijñāsyāmaḥ sarvaṃ ha vo vakṣyāma iti"
+        },
+        {
+          "id": "prashna-1-3",
+          "label": "Passage 1.3",
+          "text": "atha kabandhī kātyāyana upetya papraccha | bhagavan kuto ha vā imāḥ prajāḥ prajāyanta iti"
+        },
+        {
+          "id": "prashna-1-4",
+          "label": "Passage 1.4",
+          "text": "tasmai sa hovāca | prajākāmo vai prajāpatiḥ | sa tapo 'tapyata | sa tapas taptvā sa mithunam utpādayate rayiṃ ca prāṇaṃ ceti | etau me bahudhāḥ prajāḥ kariṣyata iti"
+        },
+        {
+          "id": "prashna-1-5",
+          "label": "Passage 1.5",
+          "text": "ādityo ha vai prāṇo rayir eva candramāḥ | rayir vā etat sarvaṃ yanmūrtaṃ cāmūrtaṃ ca | tasmān mūrtir eva rayiḥ"
+        },
+        {
+          "id": "prashna-1-6",
+          "label": "Passage 1.6",
+          "text": "athāditya udayan yatprācīṃ diśaṃ praviśati tena prācyān prāṇān raśmiṣu saṃnidhatte | yad dakṣiṇaṃ yat pratīcīṃ yad udīcīṃ yad adho yad ūrdhvaṃ yad antarā diśo yat sarvaṃ prakāśayati tena sarvān prāṇān raśmiṣu saṃnidhatte"
+        },
+        {
+          "id": "prashna-1-7",
+          "label": "Passage 1.7",
+          "text": "sa eṣa vaiśvānaro viśvarūpaḥ prāṇo 'gnirudayate | tad etad dacābhyuktam"
+        },
+        {
+          "id": "prashna-1-8",
+          "label": "Passage 1.8",
+          "text": "viśvarūpaṃ hariṇaṃ jātavedasaṃ parāyaṇaṃ jyotir ekaṃ tapantam /\nsahasraraśmiḥ śatadhā vartamānaḥ prāṇaḥ prajānām udayaty eṣa sūryaḥ"
+        },
+        {
+          "id": "prashna-1-9",
+          "label": "Passage 1.9",
+          "text": "saṃvatsaro vai prajāpatiḥ | tasyāyane dakṣiṇaṃ cottaraṃ ca | tad ye ha vai tadiṣṭāpūrte kṛtim ity upāsate te cāndramasam eva lokam abhijayante | ta eva punar āvartante | tasmād eta ṛṣayaḥ prajākāmā dakṣiṇaṃ pratipadyante | eṣa ha vai rayir yaḥ pitṛyāṇaḥ"
+        },
+        {
+          "id": "prashna-1-10",
+          "label": "Passage 1.10",
+          "text": "athottareṇa tapasā brahmacaryeṇa śraddhayā vidyayātmānam anviṣyādityam abhijayante | etad vai prāṇānām āyatanam etad amṛtam ayam etat parāyaṇam | etasmān na punarāvartanta iti | eṣa nirodhaḥ | tad eṣa ślokaḥ"
+        },
+        {
+          "id": "prashna-1-11",
+          "label": "Passage 1.11",
+          "text": "pañcapādaṃ pitaraṃ dvādaśakṛtiṃ diva āhuḥ pare ardhe purīṣiṇam /\natheme anya u pare vicakṣaṇaṃ saptacakre ṣaḍara āhurarpitamiti"
+        },
+        {
+          "id": "prashna-1-12",
+          "label": "Passage 1.12",
+          "text": "yasminn idaṃ śritaṃ viśvaṃ sa eva prajāpatiḥ saṃvatsarākhyaḥ svāvayave māse kṛtsnaḥ parisamāpyate /\nmāso vai prajāpatiḥ | tasya kṛṣṇapakṣa eva rayiḥ śuklaḥ prāṇaḥ | tasmād eta ṛṣayaḥ śukla iṣṭaṃ kurvantītara itarasmin"
+        },
+        {
+          "id": "prashna-1-13",
+          "label": "Passage 1.13",
+          "text": "ahorātro vai prajāpatiḥ | tasyāhareva prāṇo rātrireva rayiḥ | prāṇaṃ vā ete praskandanti ye divā ratyā saṃyujyante | brahmacaryameva tadyadrātrau ratyā saṃyujyante"
+        },
+        {
+          "id": "prashna-1-14",
+          "label": "Passage 1.14",
+          "text": "annaṃ vai prajāpatis tato ha vai tadretaḥ | tasmād imāḥ prajāḥ prajāyanta iti"
+        },
+        {
+          "id": "prashna-1-15",
+          "label": "Passage 1.15",
+          "text": "tad ye ha vai tatprajāpativrataṃ caranti | te mithunam utpādayante | teṣāmevaiṣa brahmalokaḥ | yeṣāṃ tapo brahmacaryaṃ | yeṣu satyaṃ pratiṣṭhitam"
+        },
+        {
+          "id": "prashna-1-16",
+          "label": "Passage 1.16",
+          "text": "teṣām asau virajo brahmaloko na yeṣu jihvam anṛtaṃ na māyā ceti"
+        }
+      ],
+      "openingNote": "oṃ bhadraṃ karṇebhiḥ śṛṇuyāma devā bhadraṃ paśyemākṣibhiryajatrāḥ / sthirairaṅgaistuṣṭuvāṃ sastanūbhirvyaśema devahitaṃ yadāyuḥ //\noṃ śāntiḥ! śāntiḥ!! śāntiḥ!!!\nsvasti na indro vṛddhaśravāḥ svasti naḥ pūṣā viśvavedāḥ / svasti nastārkṣyo ariṣṭanemiḥ svasti no bṛhaspatirdadhātu //\noṃ śāntiḥ!śāntiḥ!!śāntiḥ!!!"
+    },
+    {
+      "number": 2,
+      "title": "Question 2",
+      "passages": [
+        {
+          "id": "prashna-2-1",
+          "label": "Passage 2.1",
+          "text": "ata hainaṃ bhārgavo vaidarbhiḥ papraccha | bhagavan katyeva devāḥ prajāṃ vidhārayante | katara etat prakāśayante | kaḥ punar eṣāṃ variṣṭha iti"
+        },
+        {
+          "id": "prashna-2-2",
+          "label": "Passage 2.2",
+          "text": "tasmai sa hovāca | ākāśo ha vā eṣa devo vāyur agnir āpaḥ pṛthivī vāṅmanaścakṣu śrotraṃ ca | te prakāśyābhivadanti | vayam etad bāṇam avaṣṭabhya vidhārayāmaḥ"
+        },
+        {
+          "id": "prashna-2-3",
+          "label": "Passage 2.3",
+          "text": "tān variṣṭaḥ prāṇa uvāca | mā mohamāpadyatha, aham evaitat pañcadhātmānaṃ pravibhajyaitad bāṇamavaṣṭabhya vidhārayāmīti | te 'śraddadhānā babhūvuḥ"
+        },
+        {
+          "id": "prashna-2-4",
+          "label": "Passage 2.4",
+          "text": "so 'bhimānādūrdhvamutkramata iva | tasminn utkrāmaty athetare sarva evotkrāmante | tasmiṃś ca pratiṣṭhamāne sarva eva prātiṣṭhante | tad yathā makṣikā madhukararājānam utkrāmantaṃ sarvā evotkrāmante | tasmiṃś ca pratiṣṭhamāne sarvā eva prātiṣṭhante | evaṃ vāṅmanaścakṣuḥśrotraṃ ca | te prītāḥ prāṇaṃ stunvanti"
+        },
+        {
+          "id": "prashna-2-5",
+          "label": "Passage 2.5",
+          "text": "eṣo 'gnis tapaty eṣa sūrya eṣa parjanyo maghavān eṣa vāyuḥ /\neṣa pṛthivī rayir devaḥ sadasac cāmṛtaṃ ca yat"
+        },
+        {
+          "id": "prashna-2-6",
+          "label": "Passage 2.6",
+          "text": "arā iva rathanābhau prāṇe sarvaṃ pratiṣṭhitam /\nṛco yajūṃṣi sāmāni yajñaḥ kṣatraṃ brahma ca"
+        },
+        {
+          "id": "prashna-2-7",
+          "label": "Passage 2.7",
+          "text": "prajāpatiś carasi garbhe tvam eva pratijāyase | tubhyaṃ prāṇa prajās tv imā baliṃ haranti yaḥ prāṇaiḥ pratiṣṭhasi"
+        },
+        {
+          "id": "prashna-2-8",
+          "label": "Passage 2.8",
+          "text": "devānām asi vahnitamaḥ pitṝṇāṃ prathamā svadhā / ṛṣīṇāṃ caritaṃ satyam atharvāṅgirasām asi"
+        },
+        {
+          "id": "prashna-2-9",
+          "label": "Passage 2.9",
+          "text": "indras tvaṃ prāṇa tejasā rudro 'si saṃharañ jagat | sthitau ca pari samantādrakṣitā pālayitā parirakṣitā | tvam eva jagataḥ saumyena rūpeṇa | tvam antarikṣe 'jasraṃ carasi udayāstamayābhyāṃ sūryas tvam eva ca sarveṣāṃ jyotiṣāṃ patiḥ"
+        },
+        {
+          "id": "prashna-2-10",
+          "label": "Passage 2.10",
+          "text": "yadā tvam abhivarṣasy athemāḥ prāṇa te prajāḥ / ānandarūpās tiṣṭhanti kāmāyānnaṃ bhaviṣyatīti"
+        },
+        {
+          "id": "prashna-2-11",
+          "label": "Passage 2.11",
+          "text": "vrātyas tvaṃ prāṇaikaṛṣirattā viśvasya satpatiḥ /\nvayam ādyasya dātāraḥ pitā tvaṃ mātariśva naḥ"
+        },
+        {
+          "id": "prashna-2-12",
+          "label": "Passage 2.12",
+          "text": "yā te tanūrvāci pratiṣṭhitā yā śrotraṃ yā ca cakṣuṣi /\nyā ca manasi saṃtatā śivāṃ tāṃ kuru motkramīḥ"
+        },
+        {
+          "id": "prashna-2-13",
+          "label": "Passage 2.13",
+          "text": "prāṇasyedaṃ vaśe sarvaṃ tridive yat pratiṣṭhitam /\nmāteva putrān rakṣasva śrīś ca prajñāṃ ca vidhehi na iti"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Question 3",
+      "passages": [
+        {
+          "id": "prashna-3-1",
+          "label": "Passage 3.1",
+          "text": "atha hainaṃ kausalyaś cāśvalāyanaḥ papraccha | bhagavan kuta eṣa prāṇo jāyate | katham āyāty asmin śarīre | ātmānaṃ vā pravibhajya kathaṃ prātiṣṭhate | kenotkramate | kathaṃ bāhyam abhidhatte | katham adhyātmam iti"
+        },
+        {
+          "id": "prashna-3-2",
+          "label": "Passage 3.2",
+          "text": "tasmai sa hovāca | atipraśnān pṛcchasi | brahmiṣṭho 'sīti | tasmāt te 'haṃ bravīmi"
+        },
+        {
+          "id": "prashna-3-3",
+          "label": "Passage 3.3",
+          "text": "ātmana eṣa prāṇo jāyate | yathaiṣā puruṣe chāyaitasminn etadātatam | manokṛtenāyāty asmiñ śarīre"
+        },
+        {
+          "id": "prashna-3-4",
+          "label": "Passage 3.4",
+          "text": "yathā samrāḍ evādhikṛtān viniyuṅkte | etān grāmān etān grāmān adhitiṣṭhasveti | evam evaiṣa prāṇa itarān prāṇān pṛthak pṛthag eva saṃnidhatte"
+        },
+        {
+          "id": "prashna-3-5",
+          "label": "Passage 3.5",
+          "text": "pāyūpasthe 'pānam | cakṣuḥśrotre mukhanāsikābhyāṃ prāṇaḥ svayaṃ pratiṣṭhate | madhye tu samānaḥ | eṣa hy etad dhutam annaṃ samaṃ nayati | tasmād etāḥ saptārciṣo bhavanti"
+        },
+        {
+          "id": "prashna-3-6",
+          "label": "Passage 3.6",
+          "text": "hṛdi hy eṣa ātmā | atraitad ekaśataṃ nāḍīnām | tāsāṃ śataṃ śatam ekaikasyāḥ | dvāsaptatir dvāsaptatiḥ pratiśākhānāḍīsahasrāṇi bhavanti | āsu vyānaścarati"
+        },
+        {
+          "id": "prashna-3-7",
+          "label": "Passage 3.7",
+          "text": "athaikayordhva udānaḥ puṇyena puṇyaṃ lokaṃ nayati | pāpena pāpam | ubhābhyām eva manuṣyalokam"
+        },
+        {
+          "id": "prashna-3-8",
+          "label": "Passage 3.8",
+          "text": "ādityo ha vai bāhyaḥ prāṇa udayati | eṣa hy enaṃ cākṣuṣaṃ prāṇam anugṛhṇānaḥ | pṛthivyāṃ yā devatā saiṣā puruṣasyāpānam avaṣṭabhya | antarā yadākāśaḥ sa samānaḥ | vāyur vyānaḥ"
+        },
+        {
+          "id": "prashna-3-9",
+          "label": "Passage 3.9",
+          "text": "tejo ha vā udānaḥ | tasmād upaśāntatejāḥ | punarbhavam indriyair manasi saṃpadyamānaiḥ"
+        },
+        {
+          "id": "prashna-3-10",
+          "label": "Passage 3.10",
+          "text": "yaccittas tenaiṣa prāṇam āyāti | prāṇas tejasā yuktaḥ sahātmanā yathā saṃkalpitaṃ lokaṃ nayati"
+        },
+        {
+          "id": "prashna-3-11",
+          "label": "Passage 3.11",
+          "text": "ya evaṃ vidvān prāṇaṃ veda | na hāsya prajā hīyate 'mṛto bhavati | tad eṣa ślokaḥ"
+        },
+        {
+          "id": "prashna-3-12",
+          "label": "Passage 3.12",
+          "text": "utpattim āyātiṃ sthānaṃ vibhutvaṃ caiva pañcadhā | adhyātmaṃ caiva prāṇasya vijñāyāmṛtam aśnute vijñāyāmṛtam aśnuta iti"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Question 4",
+      "passages": [
+        {
+          "id": "prashna-4-1",
+          "label": "Passage 4.1",
+          "text": "atha hainaṃ sauryāyaṇī gārgyaḥ papraccha | bhagavann etasmin puruṣe kāni svapanti | kāny asmiñ jāgrati | katara eṣa devaḥ svapnān paśyati | kasyaitat sukhaṃ bhavati | kasmin nu sarve saṃpratiṣṭhitā bhavantīti"
+        },
+        {
+          "id": "prashna-4-2",
+          "label": "Passage 4.2",
+          "text": "tasmai sa hovāca | yathā gārgya marīcayo'rkasyās taṃ gacchataḥ sarvā etasmiṃs tejomaṇḍala ekībhavanti | tāḥ punaḥ punar udayataḥ pracaranti | evaṃ ha vai tat sarvaṃ pare deve manasy ekībhavati | tena tarhy eṣa puruṣo na śṛṇoti | na paśyati | na jighrati | na rasayate | na spṛśate | nābhivadate | nādatte | nānandayate | na visṛjate | neyāyate | svapatīty ācakṣate"
+        },
+        {
+          "id": "prashna-4-3",
+          "label": "Passage 4.3",
+          "text": "prāṇāgnaya evaitasmin pure jāgrati | gārhapatyo ha vā eṣo 'pānaḥ | vyāno 'nvāhāryapacanaḥ | yad gārhapatyāt praṇīyate praṇayanāt | āhavanīyaḥ prāṇaḥ"
+        },
+        {
+          "id": "prashna-4-4",
+          "label": "Passage 4.4",
+          "text": "yad ucchvāsaniḥśvāsāvetāvāhutī samaṃ nayatīti sa samānaḥ | mano ha vāvana yajamānaḥ | iṣṭaphalam evodānaḥ | sa enaṃ yajamānam aharaharbrahma gamayati"
+        },
+        {
+          "id": "prashna-4-5",
+          "label": "Passage 4.5",
+          "text": "atraiṣa devaḥ svapne mahimānam anubhavati | yad dṛṣṭaṃ iṣṭam anupaśyati | śrutaṃ śrutam evārtham anuśṛṇoti | deśadigantaraiś ca pratyanubhūtaṃ punaḥ punaḥ pratyanubhavati | dṛṣṭaṃ cādṛṣṭaṃ ca śrutaṃ cāśrutaṃ cānubhūtaṃ cānanubhūtaṃ ca saccāsacca sarvaṃ paśyati | sarvaḥ paśyati"
+        },
+        {
+          "id": "prashna-4-6",
+          "label": "Passage 4.6",
+          "text": "sa yadā tejasābhibhūto bhavati | atraiṣa devaḥ svapnānna paśyati | atha tadaitasmiñ śarīra etat sukhaṃ bhavati"
+        },
+        {
+          "id": "prashna-4-7",
+          "label": "Passage 4.7",
+          "text": "sa yathā somya vayāṃsi vāsovṛkṣaṃ saṃpratiṣṭhante | evaṃ ha vai tat sarvaṃ para ātmani saṃpratiṣṭhate"
+        },
+        {
+          "id": "prashna-4-8",
+          "label": "Passage 4.8",
+          "text": "pṛthivī ca pṛthivīmātrā ca | āpaś cāpomātrā ca | tejaś ca tejomātrā ca | vāyuś ca vāyumātrā ca | ākāśaś cākāśamātrā ca | cakṣuś ca draṣṭavyaṃ ca | śrotraṃ ca śrotavyaṃ ca | ghrāṇaṃ ca ghrātavyaṃ ca | rasaś ca rasayitavyaṃ ca | tvak ca sparśayitavyaṃ ca | vāk ca vaktavyaṃ ca | hastau cādātavyaṃ ca | upasthaś cānandayitavyaṃ ca | pāyuś ca visarjayitavyaṃ ca | pādau ca gantavyaṃ ca | manaś ca mantavyaṃ ca | buddhiś ca boddhavyaṃ ca | ahaṅkāraś cāhaṅkartavyaṃ ca | cittaṃ ca cetayitavyaṃ ca | tejaś ca vidyotayitavyaṃ ca | prāṇaś ca vidhārayitavyaṃ ca"
+        },
+        {
+          "id": "prashna-4-9",
+          "label": "Passage 4.9",
+          "text": "eṣa hi draṣṭā spraṣṭā śrotā ghrātā rasayitā mantā boddhā kartā vijñānātmā puruṣaḥ | sa pare 'kṣara ātmani saṃpratiṣṭhate"
+        },
+        {
+          "id": "prashna-4-10",
+          "label": "Passage 4.10",
+          "text": "param evākṣaraṃ pratipadyate | sa yo ha vai tadacchāyam aśarīram alohitaṃ śubhram akṣaraṃ vedayate yas tu somya | sa sarvaḥ sarvo bhavati | tad eṣa ślokaḥ"
+        },
+        {
+          "id": "prashna-4-11",
+          "label": "Passage 4.11",
+          "text": "vijñānātmā saha devaiś ca sarvaiḥ prāṇā bhūtāni saṃpratiṣṭhanti yatra / tad akṣaraṃ vedayate yas tu somya sa sarvajñaḥ sarvam evāviveśeti"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Question 5",
+      "passages": [
+        {
+          "id": "prashna-5-1",
+          "label": "Passage 5.1",
+          "text": "atha hainaṃ śaibyaḥ satyakāmaḥ papraccha | sa yo ha vai tad bhagavan manuṣyeṣu prāyaṇāntam oṃkāram abhidhyāyīta | katamaṃ vāva sa tena lokaṃ jayatīti"
+        },
+        {
+          "id": "prashna-5-2",
+          "label": "Passage 5.2",
+          "text": "tasmai sa hovāca | etad vai satyakāma paraṃ cāparaṃ ca brahma yad oṃkāraḥ | tasmād vidvān etenaivāyatanenaikataram anveti"
+        },
+        {
+          "id": "prashna-5-3",
+          "label": "Passage 5.3",
+          "text": "sa yady ekamātram abhidhyāyīta | sa tenaiva saṃveditas tūrṇam eva jagatyām abhisampadyate | tam ṛco manuṣyalokam upanayante | sa tatra tapasā brahmacaryeṇa śraddhayā sampanno mahimānam anubhavati"
+        },
+        {
+          "id": "prashna-5-4",
+          "label": "Passage 5.4",
+          "text": "atha yadi dvimātreṇa manasi saṃpadyate | so 'ntarīkṣaṃ yajurbhir unnīyate somalokam | sa somaloke vibhūtim anubhūya punar āvartate"
+        },
+        {
+          "id": "prashna-5-5",
+          "label": "Passage 5.5",
+          "text": "yaḥ punar etaṃ trimātreṇomity etenaivākṣareṇa paraṃ puruṣam abhidhyāyīta | sa tejasi sūrye saṃpannaḥ | yathā pādodaras tvacā vinirmucyate | evaṃ ha vai sa pāpmanā vinirmuktaḥ sa sāmabhir unnīyate brahmalokam | sa etasmāj jīvadhanāt parāparaṃ puriśayaṃ puruṣam īkṣate tad etau ślokau bhavataḥ"
+        },
+        {
+          "id": "prashna-5-6",
+          "label": "Passage 5.6",
+          "text": "tisro mātrā mṛtyumatyaḥ prayuktā anyonyasaktā anaviprayuktāḥ /\nkriyāsu bāhyābhyantaramadhyamāsu samyakprayuktāsu na kampate jñaḥ"
+        },
+        {
+          "id": "prashna-5-7",
+          "label": "Passage 5.7",
+          "text": "ṛgbhir etaṃ yajurbhir antarikṣaṃ sāmabhir yat tat kavayo vedayante /\ntam oṃkāreṇaivāyatanenānveti vidvān yat tac chāntam ajaram amṛtam abhayaṃ paraṃ ceti"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Question 6",
+      "passages": [
+        {
+          "id": "prashna-6-1",
+          "label": "Passage 6.1",
+          "text": "atha hainaṃ sukeśā bhāradvājaḥ papraccha | bhagavan hiraṇyanābhaḥ kausalyo rājaputro māmupetyaitaṃ praśnamapṛcchata | ṣoḍaśakalaṃ bhāradvāja puruṣaṃ vettha | tam ahaṃ kumāram abruvaṃ nāham imaṃ veda | yady aham imam avediṣaṃ kathaṃ te nāvakṣyam iti | samūlo vā eṣa pariśuṣyati yo 'nṛtam abhivadati | tasmān nārhāmy anṛtaṃ vaktuṃ | sa tūṣṇīṃ ratham āruhya pravavrāja | taṃ tvā pṛcchāmi kāsau puruṣa iti"
+        },
+        {
+          "id": "prashna-6-2",
+          "label": "Passage 6.2",
+          "text": "tasmai sa hovāca | ihaivāntaḥ śarīre somya sa puruṣo yasminn etāḥ ṣoḍaśa kalāḥ prabhavantīti"
+        },
+        {
+          "id": "prashna-6-3",
+          "label": "Passage 6.3",
+          "text": "sa īkṣāṃ cakre | kasminn aham utkrānta utkrānto bhaviṣyāmi kasmin vā pratiṣṭhite pratiṣṭhāsyāmīti"
+        },
+        {
+          "id": "prashna-6-4",
+          "label": "Passage 6.4",
+          "text": "sa prāṇamasṛjata | prāṇāc chadvāṃ khaṃ vāyur jyotir āpaḥ pṛthivīndriyaṃ mano 'nnam annād vīryaṃ tapo mantrāḥ karma lokā lokeṣu nāma ca"
+        },
+        {
+          "id": "prashna-6-5",
+          "label": "Passage 6.5",
+          "text": "katham -\nsa yathemā nadyaḥ syandamānāḥ samudrāyaṇāḥ samudraṃ prāpyāstaṃ gacchanti | bhidyete tāsāṃ nāmarūpe | samudra ity evaṃ procyate | evam evāsya paridraṣṭur imāḥ ṣoḍaśa kalāḥ puruṣāyaṇāḥ puruṣaṃ prāpyāstaṃ gacchanti | bhidyete cāsāṃ nāmarūpe | puruṣa ity evaṃ procyate | sa eṣo 'kalo 'mṛto bhavati tadeṣa ślokaḥ"
+        },
+        {
+          "id": "prashna-6-6",
+          "label": "Passage 6.6",
+          "text": "arā iva rathanābhau kalā yasmin pratiṣṭhitāḥ /\ntaṃ vedyaṃ puruṣaṃ veda yathā mā vo mṛtyuḥ parivyathā iti"
+        },
+        {
+          "id": "prashna-6-7",
+          "label": "Passage 6.7",
+          "text": "tān hovāca | etāvad evāham etat paraṃ brahma veda | nātaḥ param astīti"
+        },
+        {
+          "id": "prashna-6-8",
+          "label": "Passage 6.8",
+          "text": "te tam arcayantas tvaṃ hi naḥ pitā yo 'smākam avidyāyāḥ paraṃ pāraṃ tārayasīti namaḥ | paramaṛṣibhyo namaḥ paramaṛṣibhyaḥ"
+        }
+      ]
+    }
+  ]
+}

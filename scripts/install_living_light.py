@@ -1,0 +1,134 @@
+"""Install the owner's HTML at the site entry point after MkDocs has built the working routes."""
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+SOURCE = Path(__file__).resolve().parents[1] / "templates" / "living-light"
+APPROVED = "d17e2eaa71a9949ea502640416cddd7d337b06c772c7773d468915e0985c586e"
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = set()
+        self.local = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        for key in ("href", "src", "action"):
+            link = attrs.get(key)
+            if not link:
+                continue
+            u = urlsplit(link)
+            if not u.scheme and not u.netloc:
+                self.local.append(u)
+
+
+def install(site):
+    site = Path(site).resolve()
+    root = site / "index.html"
+    fallback = site / "full-site-tools.html"
+    sw = site / "sw.js"
+    prior = root.read_text(encoding="utf-8")
+    before = sw.read_text(encoding="utf-8")
+    if fallback.exists() or 'id="living-light-home"' in prior:
+        raise ValueError("Living Light is already installed or the full-tools address is in use")
+    record = json.loads((SOURCE / "assets.json").read_text(encoding="utf-8"))
+    if record.get("approvedSha256") != APPROVED:
+        raise ValueError("Unrecognized original homepage approval fingerprint")
+    assets = record["assets"]
+    for url, digest in assets.items():
+        if not re.fullmatch(r"assets/living-light/[0-9a-f]{16}\.(?:webp|png)", url):
+            raise ValueError("Invalid homepage asset path")
+        if sha256((site / url).read_bytes()).hexdigest() != digest or not Path(url).stem == digest[:16]:
+            raise ValueError("Approved homepage image bytes changed: " + url)
+    new = (SOURCE / "index.html").read_text(encoding="utf-8")
+    p = Page(new)
+    need = {"living-light-home", "ghat-home-title", "welcome", "udhc-title", "udhc-query", "diya", "temple-bell", "find", "reader", "library", "panchang"}
+    if not need.issubset(p.ids) or "Private design preview" in new or "Design preview only." in new:
+        raise ValueError(f"Unready homepage. Missing: {sorted(need - p.ids)}")
+    if len(new.encode()) > 190_000:
+        raise ValueError("Homepage must not embed the entire image payload")
+    root_links = set()
+    for u in p.local:
+        if not u.path:
+            if u.fragment and u.fragment not in p.ids:
+                raise ValueError(f"Homepage fragment not found: #{u.fragment}")
+            continue
+        path = unquote(u.path).removeprefix("./")
+        root_links.add(path)
+        target = (site / path).resolve()
+        if not target.is_relative_to(site):
+            raise ValueError(f"Homepage link escapes the public site: {u.path}")
+        if path.endswith("/") or path == "":
+            target = target / "index.html"
+        if not target.is_file():
+            raise ValueError(f"Homepage target not found: {u.path}")
+    required = {"find/", "library/", "reader/", "panchang/", "hindu-calendar/", "tools/"}
+    if not required.issubset(root_links):
+        raise ValueError("Missing route handoff: " + repr(required - root_links))
+    archived_reader = "assets/living-light/df0cf599e9ac2213.webp"
+    reader_asset = "assets/images/dhc-reader-lamp-room.webp"
+    if reader_asset not in root_links or not all(path in new for path in assets if path != archived_reader):
+        raise ValueError("Missing the Reader replacement or another approved artwork")
+
+    # Retain the compatibility URL, not the legacy homepage or its prose.
+    alias = """<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=./tools/">
+<title>Site tools · Divine Hindu Cosmos</title>
+<p><a href="./tools/">Open the new site tools</a></p></html>
+"""
+    # Bump the service worker's cache key because index.html changed after
+    # MkDocs assembled its version. Keep live navigation network-first.
+    match = re.search(r"const SHELL = (\[[^\n]*\]);", before)
+    release_key = re.search(r'const VERSION = "([0-9a-f]{12})";', before)
+    if not match or not release_key:
+        raise ValueError("Could not verify existing service-worker version contract")
+    shell = json.loads(match[1])
+    ritual_script = "javascripts/living-light-ritual.js"
+    if ritual_script not in root_links:
+        raise ValueError("Missing Living Light interaction script")
+    if ritual_script not in shell:
+        shell.append(ritual_script)
+    welcome_asset = "assets/images/dhc-ghat-welcome.webp"
+    if welcome_asset not in root_links:
+        raise ValueError("Missing the Welcome homepage artwork")
+    if welcome_asset not in shell:
+        shell.append(welcome_asset)
+    if reader_asset not in shell:
+        shell.append(reader_asset)
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + before.encode() + json.dumps(assets, sort_keys=True).encode()).hexdigest()[:12]
+    for url in re.findall(r'<figure class="temple-shot"><img src="([^"]+)"', new):
+        if url in assets and url not in shell:
+            shell.append(url)
+    before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
+    before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
+    # Retire archived editorial PDFs from the release artifact only. The
+    # historically published documents remain intact in version control.
+    for retired in ("assets/pdfs/about-me.pdf", "assets/pdfs/foreword.pdf", "assets/images/signature.png"):
+        (site / retired).unlink(missing_ok=True)
+    # MkDocs indexed the generated homepage before this installer replaced
+    # it. Keep the Find catalogue intact and drop only stale homepage entries
+    # from Material's separate navigation search index.
+    navigation_index = site / "search" / "search_index.json"
+    if navigation_index.exists():
+        navigation = json.loads(navigation_index.read_text(encoding="utf-8"))
+        navigation["docs"] = [entry for entry in navigation["docs"]
+                              if urlsplit(entry["location"]).path not in {"", ".", "./", "index.html"}]
+        navigation_index.write_text(json.dumps(navigation, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    fallback.write_text(alias, encoding="utf-8")
+    root.write_text(new, encoding="utf-8")
+    sw.write_text(before, encoding="utf-8")
+    print(f"Installed the approved literal HTML homepage; {len(assets)} exact artworks, {len(root_links)} checked local targets, new tools directory, legacy homepage excluded")
+
+
+if __name__ == "__main__":
+    install(sys.argv[1] if len(sys.argv) > 1 else "site")

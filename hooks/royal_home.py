@@ -7,31 +7,11 @@ HOME_TITLE = "DIVINE HINDU COSMOS"
 ART = "assets/images/royal-home/"
 
 
-def daily_darshan(panchang, practice_preview=False):
-    """Neutral entry points around the ONE existing, location-aware summary.
-
-    No weekday/deity assignment or unreviewed work recommendation is invented.
-    Observance-linked discovery remains the existing Panchang responsibility.
-    """
-    return (
-        '<section class="udhc-section hdc-daily" aria-labelledby="hdc-daily-title">'
-        '<p class="udhc-kicker">Your daily devotional companion</p>'
-        '<h2 id="hdc-daily-title">Daily Darshan</h2>'
-        + panchang
-        + '<p class="udhc-section-intro">Begin with your local Panchang, choose a prayer or reading, '
-        'or return to your private practice. Your path is yours to choose.</p>'
-        '<nav class="hdc-daily-paths" aria-label="Daily devotional paths">'
-        '<a href="japa-counter/">Begin Daily Prayer <span>Open the private Japa counter</span></a>'
-        '<a href="categories/01-deities-sub-deities-and-divine-forms/">Explore Deities <span>Browse existing divine forms and traditions</span></a>'
-        '<a href="library/">Read Sacred Texts <span>Open the existing Books Library</span></a>'
-        '<a href="hindu-calendar/">Discover Festivals <span>Local calendar; traditions may vary</span></a>'
-        '<a href="find/">Find a Devotional Work <span>Search verified catalogue identities</span></a>'
-        '<a href="journeys/">My Devotional Journey <span>Resume reading or practice</span></a>'
-        + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
-        + '</nav>'
-        + ('''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
+def gita_picker(prefix=""):
+    """Reusable verse chooser, without the legacy homepage shell."""
+    return f'''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
 <h3 id="hdc-gita-title">Bhagavad Gita</h3>
-<p><a data-gita-link href="reader/bhagavad-gita/">Read the Bhagavad Gita</a></p>
+<p><a data-gita-link href="{prefix}reader/bhagavad-gita/">Read the Bhagavad Gita</a></p>
 <button type="button" data-gita-open>Choose a verse</button>
 <div data-gita-controls hidden>
 <label>Chapter <select data-gita-chapter></select></label>
@@ -43,7 +23,32 @@ def daily_darshan(panchang, practice_preview=False):
 <button type="button" data-gita-stop disabled>Stop</button>
 </div>
 <p data-gita-status role="status"></p>
-</section>''' if practice_preview else '')
+</section>'''
+
+
+def daily_darshan(panchang, practice_preview=False):
+    """Neutral entry points around the ONE existing, location-aware summary.
+
+    No weekday/deity assignment or unreviewed work recommendation is invented.
+    Observance-linked discovery remains the existing Panchang responsibility.
+    """
+    return (
+        '<section id="darshan" class="udhc-section hdc-daily" aria-labelledby="hdc-daily-title">'
+        '<p class="udhc-kicker">Your daily devotional companion</p>'
+        '<h2 id="hdc-daily-title">Daily Darshan</h2>'
+        + panchang
+        + '<p class="udhc-section-intro">Begin with your local Panchang, choose a prayer or reading, '
+        'or return to your private practice. Your path is yours to choose.</p>'
+        '<nav class="hdc-daily-paths" aria-label="Daily devotional paths">'
+        '<a href="japa-counter/">Begin Daily Prayer <span>Open the private Japa counter</span></a>'
+        '<a href="categories/01-deities-sub-deities-and-divine-forms/">Explore Deities <span>Browse existing divine forms and traditions</span></a>'
+        '<a href="library/">Read Sacred Texts <span>Open the existing Books Library</span></a>'
+        '<a href="hindu-calendar/">Discover Festivals <span>Local calendar; traditions may vary</span></a>'
+        '<a href="find/">Find a Devotional Work <span>Search verified catalogue identities</span></a>'
+        + ('<a href="journeys/">My Devotional Journey <span>Resume reading or practice</span></a>' if practice_preview else '')
+        + ('<a class="hdc-daily-reader-tab" href="reader/">Sacred Reader <span>Read sacred texts with private reading controls</span></a>' if practice_preview else '')
+        + '</nav>'
+        + (gita_picker() if practice_preview else '')
         + '<p class="hdc-daily-resume" data-daily-resume hidden>'
         '<a href="japa-counter/">Continue Japa: <span data-daily-count></span> repetitions</a>'
         '</p><p class="hdc-daily-note">No daily deity or prayer is prescribed here. '

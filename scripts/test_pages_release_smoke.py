@@ -7,7 +7,7 @@ from pages_release_smoke import ASSET, EXPECTED, HANUMAN, HTML_WITNESSES, Reject
 COMMIT = "a" * 40
 CHAPTER = "reader/bhagavad-gita/chapter-2/"
 SOURCES = {"ask-library/": '<a href="../find/#catalogue-assist">Find</a>',
-           "works/hanuman-chalisa/": '<a href="../../' + HANUMAN + '#work-HDL2-CWID-25F980F2BD34A2107382">Source</a>'}
+           "works/hanuman-chalisa/": '<a href="../../' + HANUMAN + '#work-HDL2-CWID-25F980F2BD34A2107382">Source</a><a href="../../reader/hanuman-chalisa/chapter-1/">Read</a>'}
 
 
 class ReleaseWitnessTest(unittest.TestCase):

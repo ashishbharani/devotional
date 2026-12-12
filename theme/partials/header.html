@@ -3,9 +3,13 @@
 <header class="md-header md-header--shadow hdc-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ nav.homepage.url | url }}" title="{{ config.site_name }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% if config.extra.hdc_cinematic_review | string == '1' %}
+      <img class="hdc-emblem-living-light" src="{{ 'assets/living-light/31adb186ec68cff4.png' | url }}" width="256" height="256" alt="">
+      {% else %}
       <img class="hdc-emblem-desktop" src="{{ 'assets/images/hdc-brand/header-emblem.webp' | url }}" width="100" height="75" alt="">
       <img class="hdc-emblem-light" src="{{ 'assets/images/hdc-brand/mobile-emblem-light.webp' | url }}" width="67" height="59" alt="">
       <img class="hdc-emblem-dark" src="{{ 'assets/images/hdc-brand/mobile-emblem-dark.webp' | url }}" width="67" height="61" alt="">
+      {% endif %}
     </a>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -13,12 +17,34 @@
           <span class="hdc-brand-long">{{ config.site_name }}</span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic"><span class="md-ellipsis">{{ page.title }}</span></div>
-        <p class="hdc-brand-motto">BHAKTI <span aria-hidden="true">|</span> JNANA <span aria-hidden="true">|</span> SANSKRUTI <span aria-hidden="true">|</span> SEVA</p>
+        <p class="hdc-brand-motto">{% if config.extra.hdc_cinematic_review | string == '1' %}Devotional sanctuary{% else %}BHAKTI <span aria-hidden="true">|</span> JNANA <span aria-hidden="true">|</span> SANSKRUTI <span aria-hidden="true">|</span> SEVA{% endif %}</p>
       </div>
     </div>
     {% if config.theme.palette and config.theme.palette is not mapping %}
       {% include 'partials/palette.html' %}
       {% include 'partials/javascripts/palette.html' %}
+      {% if config.extra.hdc_cinematic_review | string == '1' %}
+      <script>(()=>{try{
+        const key='dhc-blend-display', radios=[...document.querySelectorAll('input[name="__palette"]')];
+        const preferred=localStorage.getItem(key);
+        const current=preferred==='dark'?'abp-dark':'abp-light';
+        const set=(radio,persist)=>{
+          const scheme=radio.dataset.mdColorScheme,dark=scheme==='abp-dark';
+          for(const name of ['media','scheme','primary','accent']){
+            const attr='data-md-color-'+name,value=radio.getAttribute(attr);
+            if(value!==null)document.body.setAttribute(attr,value);
+          }
+          const color=Object.fromEntries(['media','scheme','primary','accent'].map(k=>[k,radio.getAttribute('data-md-color-'+k)]));
+          if(typeof __md_set==='function')__md_set('__palette',{index:radios.indexOf(radio),color});
+          document.querySelector('#living-chrome-colour')?.setAttribute('content',dark?'#102642':'#aebed1');
+          if(persist)localStorage.setItem(key,dark?'dark':'light');
+        };
+        const matched=radios.find(x=>x.dataset.mdColorScheme===current);
+        if(matched){matched.checked=true;set(matched,false);}
+        for(const radio of radios)radio.addEventListener('change',()=>{if(radio.checked)set(radio,true);});
+      }catch{}})();</script>
+      {% endif %}
+
     {% endif %}
     {% if config.extra.alternate %}{% include 'partials/alternate.html' %}{% endif %}
     {{ install('header') }}

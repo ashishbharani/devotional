@@ -1,0 +1,24 @@
+{# Optional category context; not a gate, a documentary claim, or a catalogue row. #}
+{% set features = {
+ 'categories/04-temples-shakti-peethas-and-sacred-shrines/': ('dhc-temple-threshold.webp','An imagined stone temple threshold with carved pillars and lamplight.','Temples and sacred shrines','guides/sacred-shrines/','Read about how shrine entries relate to worship, place and architecture.'),
+ 'categories/05-scriptures-textual-corpora-and-canonical-sources/': ('dhc-scriptures-desk.webp','An imagined manuscript and bound volume on a woven indigo cloth.','Scriptures and textual traditions','guides/scriptures-and-editions/','See how to tell a work, its edition, and a recording apart.'),
+ 'categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/': ('dhc-bhakti-listening.webp','A wooden string instrument and a closed folio in a quiet alcove.','Saints, teachers and bhakti poets','guides/saints-and-bhakti-poets/','Distinguish a devotional life story, a textual attribution and a living performance.'),
+ 'categories/07-festivals-vratas-jayantis-and-observances/': ('dhc-festival-lamps.webp','Clay oil lamps cast warm light across stone steps in an imagined courtyard at dusk.','Festivals, vratas and observances','guides/festivals-and-observances/','Learn how observances differ, and which date or timing to check before making plans.'),
+ 'categories/08-rituals-worship-samskaras-and-liturgical-procedures/': ('dhc-ritual-brass.webp','A brass tray, an unlit lamp and a copper vessel on dark stone.','Rituals, worship and life-cycle rites','guides/rituals-and-worship/','Know whether you are looking at home worship, temple service or a family ceremony.'),
+ 'categories/09-sacred-geography-tirthas-and-pilgrimage/': ('dhc-tirtha-river.webp','An imagined Himalayan river landscape with stone steps at the shore.','Sacred geography and pilgrimage','guides/sacred-geography/','Read about the difference between a sacred place and a pilgrimage circuit.'),
+ 'categories/10-devotional-literary-forms-and-genres/': ('dhc-devotional-forms.webp','Brass hand cymbals and an unmarked page resting on a wooden platform.','Devotional literary forms and genres','guides/devotional-forms/','Tell a song, a hymn and a recitation apart, then choose how you want to explore.')
+} %}
+{% set subject = features.get(route) %}
+{% if subject %}
+<aside class="dhc-category-guide" aria-label="Optional category guide" data-category-guide>
+  <figure>
+    <img src="{{ ('assets/images/' ~ subject[0]) | url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ subject[1] }}">
+    <figcaption>Interpretive illustration, not a photograph of a named site.</figcaption>
+  </figure>
+  <div class="dhc-category-guide-copy">
+    <h2>{{ subject[2] }}</h2>
+    <p>{{ subject[4] }}</p>
+    <a href="{{ subject[3] | url }}">Read the full guide</a>
+  </div>
+</aside>
+{% endif %}

@@ -14,7 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 PUBLIC = "https://ashishbharani.github.io/devotional/"
 HANUMAN = "categories/01-deities-sub-deities-and-divine-forms/hanuman/"
 HTML_WITNESSES = {
-    "": ("udhc-title", "udhc-query"),
+    "": ("ghat-home-title", "udhc-title", "udhc-query", "welcome", "reader"),
     "find/": ("abp-q", "catalogue-assist"),
     "explore/": ("featured-devotion", "documented-pathways"),
     "ask-library/": ("ask-library-request",),
@@ -22,10 +22,15 @@ HTML_WITNESSES = {
     "panchang/": ("abp-panchang-location-full",),
     "reader/bhagavad-gita/chapter-2/": ("gita-2-47",),
     "works/hanuman-chalisa/": (),
+    "reader/hanuman-chalisa/chapter-1/": ("chalisa-chaupai-1", "chalisa-chaupai-40"),
+    "tools/puja-companion/": (),
+    "tools/recitation-studio/": (),
+    "reader/companion/": (),
     HANUMAN: ("work-HDL2-CWID-25F980F2BD34A2107382",),
 }
 REQUIRED_LINKS = (
     ("ask-library/", "find/#catalogue-assist"),
+    ("works/hanuman-chalisa/", "reader/hanuman-chalisa/chapter-1/"),
     ("works/hanuman-chalisa/", HANUMAN + "#work-HDL2-CWID-25F980F2BD34A2107382"),
 )
 ASSET = "javascripts/universal-search.js"

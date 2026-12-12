@@ -1,0 +1,28 @@
+{# Extend site structure without duplicating book text, forms, inputs or table rows. #}
+{% set gateway = route in ['find/', 'library/', 'panchang/', 'hindu-calendar/', 'date-converter/'] %}
+<div class="sc-room-layout sc-room-{{ living_scene }}{% if gateway %} sc-room-gateway{% endif %}">
+  {% if gateway %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+  <div class="sc-room-main" id="sc-main-tools">
+    {% if not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}
+    {% if m.abp_category %}{% include "partials/abp-breadcrumb.html" %}{% endif %}
+    {% if config.extra.hdc_living_festival_preview and page.url == "panchang/" %}{% include "partials/festival-puja.html" %}{% endif %}
+    {% if '/rajasthani-marwari-maheshwari-community/' in route or route in ['categories/02-communities-sub-communities-and-hereditary-devotional-traditions/', 'categories/12-regional-folk-and-lok-devotional-traditions/'] %}
+      <aside class="hdc-early-content" aria-label="Learn about the Maheshwari community">
+        <a href="{{ 'guides/maheshwari/' | url }}">Read the guide to Maheshwari devotional traditions</a>
+      </aside>
+    {% elif route == 'categories/01-deities-sub-deities-and-divine-forms/' %}
+      <aside class="hdc-early-content" aria-label="Learn about deity entries">
+        <a href="{{ 'guides/deities/' | url }}">Read the guide to deities and divine forms</a>
+      </aside>
+    {% endif %}
+    {% include "partials/subject-guide-feature.html" %}
+    {{ page.content }}
+    {% if not m.quiet_work_room %}
+      {% include "partials/section-shortcut.html" %}
+      {% include "partials/festival-experience.html" %}
+      {% include "partials/page-sharing.html" %}
+      {% include "partials/abp-pager.html" %}
+    {% endif %}
+  </div>
+  {% if not gateway %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+</div>

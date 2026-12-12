@@ -39,6 +39,7 @@ theme:
     - toc.follow
 
 extra:
+  hdc_cinematic_review: !ENV [HDC_CINEMATIC_REVIEW, "0"]  # Private review only.
   contributions_enabled: false  # Owner approval is required before public release.
   generator: false
 

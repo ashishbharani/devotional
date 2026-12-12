@@ -4,11 +4,59 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
+import re
 import posixpath
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
+ADDITIONS = ROOT / "data" / "reader-additions"
+
+
+def additions_enabled():
+    return os.getenv("HDC_READER_ADDITIONS") == "1" and os.getenv("HDC_CINEMATIC_REVIEW") == "1"
+
+
+def addition_metadata():
+    if not additions_enabled():
+        return {}
+    doc = json.loads((ADDITIONS / "edition-sources.json").read_text(encoding="utf-8"))
+    if doc["schema"] != 1:
+        raise ValueError("Unsupported Reader addition manifest")
+    return doc["editions"]
+
+
+def addition_assets():
+    metadata = addition_metadata()
+    if metadata:
+        yield ADDITIONS / "edition-sources.json"
+        yield ADDITIONS / "HANUMAN-MIT.txt"
+        for entry in metadata.values():
+            yield ADDITIONS / entry["download"]
+
+
+def source_credit(book, relative):
+    entry = book.get("edition")
+    if not entry:
+        return ""
+    esc = html.escape
+    asset = relative("assets/reader-books").rstrip("/") + "/"
+    license_url = entry["licenseUrl"]
+    if not license_url.startswith("https://"):
+        license_url = asset + license_url
+    return (f'<details class="hdc-practice-details hdc-reader-credit"><summary>Edition and reuse</summary>'
+            f'<p>{esc(entry["languageLabel"])}. {esc(entry["note"])}</p>'
+            f'<p><a href="{esc(entry["sourceUrl"])}">{esc(entry["credit"])}</a> · '
+            f'<a href="{esc(license_url)}">{esc(entry["license"])}</a> · '
+            f'<a href="{esc(asset + entry["download"])}">Edition data</a> · '
+            f'<a href="{esc(asset + "edition-sources.json")}">Source manifest</a></p></details>')
+
+
+def language_label(book):
+    if book.get("edition"):
+        return book["edition"]["languageLabel"]
+    return "Original Awadhi and Sanskrit" if book["language"] == "awa" else "Original Sanskrit"
 
 
 def load_books():
@@ -23,10 +71,40 @@ def load_books():
         if not ids or len(ids) != len(set(ids)):
             raise ValueError("Missing or duplicate Reader passage IDs")
         books.append(book)
+    for slug, edition in addition_metadata().items():
+        if (not re.fullmatch(r"[a-z0-9-]+", slug) or edition["download"] != slug + ".json"
+                or not edition["sourceUrl"].startswith("https://")
+                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}.get(edition["license"]) != edition["licenseUrl"]
+                or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
+            raise ValueError("Unexpected Reader addition source metadata: " + slug)
+        raw = (ADDITIONS / edition["download"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
+            raise ValueError("Reader addition text hash changed: " + slug)
+        book = json.loads(raw)
+        if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as"}
+                or not book["chapters"]):
+            raise ValueError("Unexpected Reader addition schema: " + slug)
+        ids = []
+        for number, chapter in enumerate(book["chapters"], 1):
+            if chapter["number"] != number or not chapter["passages"]:
+                raise ValueError("Missing or unexpected Reader addition chapter: " + slug)
+            for passage in chapter["passages"]:
+                if not re.fullmatch(r"[-a-z0-9]{1,80}", passage["id"]) or not passage["text"].strip():
+                    raise ValueError("Invalid Reader passage: " + slug)
+                ids.append(passage["id"])
+        if len(set(ids)) != len(ids):
+            raise ValueError("Duplicate Reader addition passage IDs: " + slug)
+        book["edition"] = edition
+        books.append(book)
     return books
 
 
 def pages(book):
+    if book["id"] == "hanuman-chalisa":
+        sections = {chapter["passages"][0]["id"]: chapter["title"] for chapter in book["chapters"]}
+        return [{"path": "reader/hanuman-chalisa/chapter-1/", "title": book["title"] + " — Complete Awadhi text",
+                 "chapter": book["chapters"][0], "part": 1, "sections": sections,
+                 "passages": [verse for chapter in book["chapters"] for verse in chapter["passages"]]}]
     result = []
     for chapter in book["chapters"]:
         size = 80 if book["id"] == "bhagavad-gita" else 25
@@ -54,7 +132,13 @@ def hub():
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
     for book in books:
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
-        out.append(f'<article><h3><a href="{book["id"]}/">{html.escape(book["title"])}</a></h3><p>{len(book["chapters"])} reading chapters · Original {"Awadhi and Sanskrit" if book["language"]=="awa" else "Sanskrit"}</p><a href="{book["id"]}/">Choose a chapter →</a>{legacy}</article>')
+        title = html.escape(book["title"])
+        slug = html.escape(book["id"])
+        short = book["id"] == "hanuman-chalisa"
+        desc = ("43 passages" if short else f'{len(book["chapters"])} reading chapters') + " · " + language_label(book)
+        action = "Read complete text" if short else "Choose a chapter →"
+        href = slug + ("/chapter-1/" if short else "/")
+        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p><a href="{href}">{action}</a>{legacy}</article>')
     out.append(
         '</div><details id="translation-coverage" class="hdc-practice-details">'
         '<summary>What can I read in another language?</summary>'
@@ -72,6 +156,11 @@ def hub():
 
 
 def contents(book):
+    credit = source_credit(book, lambda path: "../../" + path + "/")
+    if book["id"] == "hanuman-chalisa":
+        return (f'# {book["title"]}\n\n<p><a href="../">All books</a></p>'
+                '<p>Read the two opening dohas, all 40 chaupais and the closing doha together in the original Awadhi.</p>'
+                '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + credit)
     out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>', '<h2>Choose a chapter</h2><div data-book-contents>']
     groups={}
     for chapter in book['chapters']:
@@ -83,6 +172,7 @@ def contents(book):
         out.append('</ol>')
         if len(groups)>1:out.append('</details>')
     out.append('</div>')
+    if credit:out.append(credit)
     return '\n'.join(out)
 
 
@@ -111,11 +201,21 @@ def render(book, page, all_pages):
     esc = html.escape
     from hooks.reader_translations import digest
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
-    out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">Choose another chapter</a></p>',
+    original_script = ' data-reader-roman-original' if book["language"] == "sa-Latn" and book.get("edition") else ""
+    back_label = "Edition overview" if book["id"] == "hanuman-chalisa" else "Choose another chapter"
+    out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}" aria-label="Original-language book reader">', controls(),
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', controls(),
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+    if page.get("sections"):
+        out.append('<nav aria-label="Chalisa sections"><ul>' +
+                   ''.join(f'<li><a href="#{esc(pid)}">{esc(label)}</a></li>' for pid,label in page["sections"].items()) + '</ul></nav>')
+    if page["part"] == 1 and page["chapter"].get("openingNote"):
+        opening = "<br>".join(esc(line) for line in page["chapter"]["openingNote"].splitlines())
+        out.append(f'<p class="hdc-reader-credit notranslate" data-reader-opening lang="{esc(book["language"])}" translate="no">{opening}</p>')
     for passage in page["passages"]:
+        if passage["id"] in page.get("sections", {}):
+            out.append(f'<h2 class="hdc-reader-section-title">{esc(page["sections"][passage["id"]])}</h2>')
         lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
         out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p></details><p><a href="#{passage["id"]}">Permanent passage link</a></p></article>')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
@@ -130,6 +230,12 @@ def render(book, page, all_pages):
     out.append('</ul></nav>')
     asset = relative('assets/reader-books').rstrip('/') + '/'
     chapter=page['chapter']
+    if chapter.get("closingNote") and page["passages"][-1] is chapter["passages"][-1]:
+        colophon = "<br>".join(esc(line) for line in chapter["closingNote"].splitlines())
+        out.append(f'<p class="hdc-reader-credit notranslate" lang="{esc(book["language"])}" translate="no">{colophon}</p>')
+    credit = source_credit(book, relative)
+    if credit:
+        out.append(credit)
     if book['id']=='ramcharitmanas':
         out.append(f'<p class="hdc-reader-credit">Database credit: <a href="https://github.com/bhavykhatri/DharmicData">DharmicData contributors</a> · <a href="{asset}MANAS-ODBL.txt">ODbL 1.0</a> · <a href="{asset}ramcharitmanas.json">Database copy</a></p>')
     elif book['id']=='mahabharata':

@@ -10,6 +10,12 @@
   const readerTitles = {
     'bhagavad-gita': 'Bhagavad Gita', 'ramcharitmanas': 'Ramcharitmanas',
     'mahabharata': 'Mahabharata', 'valmiki-ramayana': 'Valmiki Ramayana',
+    'hanuman-chalisa': 'Hanuman Chalisa', 'ashtavakra-gita': 'Ashtavakra Gita',
+    'patanjali-yoga-sutras': 'Patanjali Yoga Sutras', 'katha-upanishad': 'Katha Upanishad',
+    'isha-upanishad': 'Isha Upanishad', 'kena-upanishad': 'Kena Upanishad',
+    'mundaka-upanishad': 'Mundaka Upanishad', 'aitareya-upanishad': 'Aitareya Upanishad',
+    'prashna-upanishad': 'Prashna Upanishad', 'taittiriya-upanishad': 'Taittiriya Upanishad',
+    'tiruppavai': 'Tiruppavai', 'manache-shlok': 'Manache Shlok', 'gunamala': 'Gunamala',
   };
   function readingLink(path,id) {
     if (typeof path !== 'string' || !/^[-a-z0-9]{1,80}$/.test(id || '')) return null;
@@ -33,7 +39,8 @@
         const value = reader?.get();
         const href = readingLink(value?.lastReadingPath, value?.lastPassage);
         const slug = href?.slice((siteRoot.pathname+'reader/').length).split('/')[0];
-        if (!href || !Object.hasOwn(readerTitles,slug)) return;
+        const available = [...document.querySelectorAll('[data-reader-edition]')].some(el=>el.dataset.readerEdition===slug);
+        if (!href || !available || !Object.hasOwn(readerTitles,slug)) return;
         const verse = value.lastPassage.match(/^gita-(\d+)-(\d+)$/);
         link.textContent = 'Continue reading: ' + readerTitles[slug] + (verse ? ` ${verse[1]}.${verse[2]}` : '');
         link.href = href;
@@ -132,7 +139,9 @@
       on('[data-stop]', 'click', () => finish('Session ended.'));
     } else {
       const key='hdc-reader-v1',status=q('[data-reader-status]'),previous=load(reader,status),passages=[...root.querySelectorAll('[data-reader-passage]')];
-      if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector('.hdc-verse[lang]:not([lang$="-Latn"])')?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Pilot text unavailable. Use the Books Library links.';return;}
+      const verseSelector=root.hasAttribute('data-reader-roman-original')
+        ? ':scope > .hdc-verse[lang="sa-Latn"]' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
+      if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector(verseSelector)?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Reading tools are unavailable for this edition. Use the original text below.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
       // Legacy scalar flags remain authoritative for the original permanent passage.
@@ -183,7 +192,9 @@
             if(query&&text?.textContent.normalize('NFC').toLocaleLowerCase().includes(query))translation.open=true;
           }
         }
-        q('[data-reader-empty]').hidden=passages.some(p=>!p.hidden);
+        const visible=passages.filter(p=>!p.hidden);
+        q('[data-reader-empty]').hidden=visible.length>0;
+        if(active.hidden&&visible.length===1){active=visible[0];render();}
       };
       const revealPassage=id=>{const passage=byId.get(id);if(!passage)return;active=passage;q('[data-reader-query]').value='';filterPassage();render();passage.focus({preventScroll:true});passage.scrollIntoView({block:'center',behavior:'auto'});};
       on('[data-reader-query]','input',filterPassage);

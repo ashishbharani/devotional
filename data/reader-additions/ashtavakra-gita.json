@@ -1,0 +1,1619 @@
+{
+  "schema": 1,
+  "id": "ashtavakra-gita",
+  "title": "Ashtavakra Gita",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; John Richards and GRETIL",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Chapter 1",
+      "passages": [
+        {
+          "id": "ashtavakra-1-1",
+          "label": "Sanskrit verse 1.1",
+          "text": "janaka uvāca\nkathaṃ jñānam avāpto 'ti kathaṃ muktir bhaviṣyati\nvairāgyaṃ ca kathaṃ prāptam etad brūhi mama prabho //"
+        },
+        {
+          "id": "ashtavakra-1-2",
+          "label": "Sanskrit verse 1.2",
+          "text": "aṣṭāvakra uvāca\nmuktim icchasi cet tāta viṣayān viṣavat tyaja\nkṣamārjavadayātoṣasatyaṃ pīyūṣavad bhaja //"
+        },
+        {
+          "id": "ashtavakra-1-3",
+          "label": "Sanskrit verse 1.3",
+          "text": "na pṛthvī na jalaṃ nāgnir na vāyur dyaur na vā bhavān\neṣāṃ sākṣiṇam ātmānaṃ cidrūpaṃ viddhi muktaye //"
+        },
+        {
+          "id": "ashtavakra-1-4",
+          "label": "Sanskrit verse 1.4",
+          "text": "yadi dehaṃ pṛthak kṛtya citi viśrāmya tiṣṭhasi\nadhunaiva sukhī śānto bandhamukto bhaviṣyasi //"
+        },
+        {
+          "id": "ashtavakra-1-5",
+          "label": "Sanskrit verse 1.5",
+          "text": "na tvaṃ viprādiko varṇo nāśramī nākṣagocaraḥ\nasaṅgo 'si nirākāro viśvasākṣī sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-1-6",
+          "label": "Sanskrit verse 1.6",
+          "text": "dharmādharmau sukhaṃ duḥkhaṃ mānasāni na te vibho\nna kartāsi na bhoktāsi mukta evāsi sarvadā //"
+        },
+        {
+          "id": "ashtavakra-1-7",
+          "label": "Sanskrit verse 1.7",
+          "text": "eko draṣṭāsi sarvasya muktaprāyo 'si sarvadā\nayam eva hi te bandho draṣṭāraṃ paśyasītaram //"
+        },
+        {
+          "id": "ashtavakra-1-8",
+          "label": "Sanskrit verse 1.8",
+          "text": "ahaṃ kartety ahaṃmānamahākṛṣṇāhidaṃśitaḥ\nnāhaṃ karteti viśvāsāmṛtaṃ pītvā sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-1-9",
+          "label": "Sanskrit verse 1.9",
+          "text": "eko viśuddhabodho 'ham iti niścayavahninā\nprajvālyājñānagahanaṃ vītasokaḥ sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-1-10",
+          "label": "Sanskrit verse 1.10",
+          "text": "yatra viśvam idaṃ bhāti kalpitaṃ rajjusarpavat\nānandaparamānandaḥ sa bodhas tvaṃ sukhaṃ cara //"
+        },
+        {
+          "id": "ashtavakra-1-11",
+          "label": "Sanskrit verse 1.11",
+          "text": "muktābhimānī mukto hi baddho baddhābhimāny api\nkiṃ vadantīha satye 'yaṃ yā matiḥ sā gatir bhavet //"
+        },
+        {
+          "id": "ashtavakra-1-12",
+          "label": "Sanskrit verse 1.12",
+          "text": "ātmā sākṣī vibhuḥ pūrṇa eko muktaś cid akriyaḥ\nasaṅgo nispṛhaḥ śānto bhramāt saṃsāravān iva //"
+        },
+        {
+          "id": "ashtavakra-1-13",
+          "label": "Sanskrit verse 1.13",
+          "text": "kūṭasthaṃ bodham advaitam ātmānaṃ paribhāvaya\nābhāso 'haṃ bhramaṃ muktvā bhāvaṃ bāhyam athāntaraṃ //"
+        },
+        {
+          "id": "ashtavakra-1-14",
+          "label": "Sanskrit verse 1.14",
+          "text": "dehābhimānapāśena ciraṃ baddho 'si putraka\nbodho 'haṃ jñānakhaḍgena tan niṣkṛtya sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-1-15",
+          "label": "Sanskrit verse 1.15",
+          "text": "niḥsaṅgo niṣkriyo 'si tvaṃ svaprakāśo nirañjanaḥ\nayam eva hi te bandhaḥ samādhim anutiṣṭhasi //"
+        },
+        {
+          "id": "ashtavakra-1-16",
+          "label": "Sanskrit verse 1.16",
+          "text": "tvayā vyāptam idaṃ viśvaṃ tvayi protaṃ yathārthataḥ\nśudddhabuddhasvarūpas tvaṃ, mā gamaḥ kṣudracittatām //"
+        },
+        {
+          "id": "ashtavakra-1-17",
+          "label": "Sanskrit verse 1.17",
+          "text": "nirapekṣo nirvikāro nirbharaḥ śītalāśayaḥ\nagādhabuddhir akṣubdho bhava cinmātravāsanaḥ //"
+        },
+        {
+          "id": "ashtavakra-1-18",
+          "label": "Sanskrit verse 1.18",
+          "text": "sākāram anṛtaṃ viddhi nirākāraṃ tu niścalam\netattattvopadeśena na punarbhavasambhavaḥ //"
+        },
+        {
+          "id": "ashtavakra-1-19",
+          "label": "Sanskrit verse 1.19",
+          "text": "yathaivādarśam adhyasthe rūpe 'ntaḥ paritas tu saḥ\ntathaivāsmin śarīre 'ntaḥ paritaḥ parameśvaraḥ //"
+        },
+        {
+          "id": "ashtavakra-1-20",
+          "label": "Sanskrit verse 1.20",
+          "text": "ekaṃ sarvagataṃ vyoma bahir antar yathā ghaṭe\nnityaṃ nirantaraṃ brahma sarvabhūtagaṇe tathā //"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Chapter 2",
+      "passages": [
+        {
+          "id": "ashtavakra-2-1",
+          "label": "Sanskrit verse 2.1",
+          "text": "janaka uvāca\naho nirañjanaḥ śānto bodho 'haṃ prakṛteḥ paraḥ\netāvantam ahaṃ kālaṃ mohenaiva viḍambitaḥ //"
+        },
+        {
+          "id": "ashtavakra-2-2",
+          "label": "Sanskrit verse 2.2",
+          "text": "yathā prakāśayāmy eko deham enaṃ tathā jagat\nato mama jagat sarvam athavā na ca kiṃcana //"
+        },
+        {
+          "id": "ashtavakra-2-3",
+          "label": "Sanskrit verse 2.3",
+          "text": "saśarīram aho viśvaṃ parityajya mayādhunā\nkutaścit kauśalād eva paramātmā vilokyate //"
+        },
+        {
+          "id": "ashtavakra-2-4",
+          "label": "Sanskrit verse 2.4",
+          "text": "yathā na toyato bhinnās taraṅgāḥ phenabudbudāḥ\nātmano na tathā bhinnaṃ viśvam ātmavinirgatam //"
+        },
+        {
+          "id": "ashtavakra-2-5",
+          "label": "Sanskrit verse 2.5",
+          "text": "tantumātro bhaved eva paṭo yadvad vicāritaḥ\nātmatanmatram evedaṃ tadvad viśvaṃ vicāritam //"
+        },
+        {
+          "id": "ashtavakra-2-6",
+          "label": "Sanskrit verse 2.6",
+          "text": "yathaivekṣurase kḷptā tena vyāptaiva śarkarā\ntathā viśvaṃ mayi kḷptaṃ mayā vyāptaṃ nirantaram //"
+        },
+        {
+          "id": "ashtavakra-2-7",
+          "label": "Sanskrit verse 2.7",
+          "text": "ātmājñānāj jagad bhāti ātmajñānān na bhāsate\nrajjvajñānād ahir bhāti tajjñānād bhāsate na hi //"
+        },
+        {
+          "id": "ashtavakra-2-8",
+          "label": "Sanskrit verse 2.8",
+          "text": "prakāśo me nijaṃ rūpaṃ nātirikto 'smy ahaṃ tataḥ\nyadā prakāśate viśvaṃ tadāham bhāsa eva hi //"
+        },
+        {
+          "id": "ashtavakra-2-9",
+          "label": "Sanskrit verse 2.9",
+          "text": "aho vikalpitaṃ viśvam ajñānān mayi bhāsate\nrūpyaṃ śuktau phaṇī rajjau vāri sūryakare yathā //"
+        },
+        {
+          "id": "ashtavakra-2-10",
+          "label": "Sanskrit verse 2.10",
+          "text": "matto vinirgataṃ viśvaṃ mayy eva layam eṣyati\nmṛdi kumbho jale vīciḥ kanake kaṭakaṃ yathā //"
+        },
+        {
+          "id": "ashtavakra-2-11",
+          "label": "Sanskrit verse 2.11",
+          "text": "aho ahaṃ namo mahyaṃ, vināśo yasya nāsti me\nbrahmādistambaparyantaṃ jagannāśe 'pi tiṣṭhataḥ //"
+        },
+        {
+          "id": "ashtavakra-2-12",
+          "label": "Sanskrit verse 2.12",
+          "text": "aho ahaṃ namo mahyaṃ eko 'haṃ dehavān api\nkvacin na gantā nāgantā vyāpya viśvam avasthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-2-13",
+          "label": "Sanskrit verse 2.13",
+          "text": "aho ahaṃ namo mahyaṃ dakṣo nāstīha matsamaḥ\nasaṃspṛśya śarīreṇa yena viśvaṃ ciraṃ dhṛtam //"
+        },
+        {
+          "id": "ashtavakra-2-14",
+          "label": "Sanskrit verse 2.14",
+          "text": "aho ahaṃ namo mahyaṃ yasya me nāsti kiṃcana\nathavā yasya me sarvaṃ yad vāṅmanasagocaram //"
+        },
+        {
+          "id": "ashtavakra-2-15",
+          "label": "Sanskrit verse 2.15",
+          "text": "jñānaṃ jñeyaṃ tathā jñātā tritayaṃ nāsti vāstavam\najñānād bhāti yatredaṃ so 'ham asmi nirañjanaḥ //"
+        },
+        {
+          "id": "ashtavakra-2-16",
+          "label": "Sanskrit verse 2.16",
+          "text": "dvaitamūlam aho duḥkhaṃ nānyat tasyāsti bheṣajam\ndṛśyam etan mṛṣā sarvaṃ eko 'haṃ cidraso 'malaḥ //"
+        },
+        {
+          "id": "ashtavakra-2-17",
+          "label": "Sanskrit verse 2.17",
+          "text": "bodhamātro 'ham ajñānād upadhiḥ kalpito mayā\nevaṃ vimṛśato nityaṃ nirvikalpe sthitir mama //"
+        },
+        {
+          "id": "ashtavakra-2-18",
+          "label": "Sanskrit verse 2.18",
+          "text": "na me bandho 'sti mokṣo vā bhrāntiḥ śāntā nirāśrayā\naho mayi sthitaṃ viśvaṃ vastuto na mayi sthitam //"
+        },
+        {
+          "id": "ashtavakra-2-19",
+          "label": "Sanskrit verse 2.19",
+          "text": "saśarīram idaṃ viśvaṃ na kiṃcid iti niścitam\nśuddhacinmātra ātmā ca tat kasmin kalpanādhunā //"
+        },
+        {
+          "id": "ashtavakra-2-20",
+          "label": "Sanskrit verse 2.20",
+          "text": "śarīraṃ svarganarakau bandhamokṣau bhayaṃ tathā\nkalpanāmātram evaitat kiṃ me kāryaṃ cidātmanaḥ //"
+        },
+        {
+          "id": "ashtavakra-2-21",
+          "label": "Sanskrit verse 2.21",
+          "text": "aho janasamūhe 'pi na dvaitaṃ paśyato mama\naraṇyam iva saṃvṛttaṃ kva ratiṃ karavāṇy aham //"
+        },
+        {
+          "id": "ashtavakra-2-22",
+          "label": "Sanskrit verse 2.22",
+          "text": "nāham deho na me deho jīvo nāham, ahaṃ hi cit\nayam eva hi me bandha āsīt yā jīvite spṛhā //"
+        },
+        {
+          "id": "ashtavakra-2-23",
+          "label": "Sanskrit verse 2.23",
+          "text": "aho bhuvanakallolair vicitrair drāk samutthitam\nmayy anantamahāmbhodhau cittavāte samudyate //"
+        },
+        {
+          "id": "ashtavakra-2-24",
+          "label": "Sanskrit verse 2.24",
+          "text": "mayy anantamahāmbhodhau cittavāte praśāmyati\nabhāgyāj jīvavaṇijo jagat poto vinaśvaraḥ //"
+        },
+        {
+          "id": "ashtavakra-2-25",
+          "label": "Sanskrit verse 2.25",
+          "text": "mayy anantamahāmbhodhav āścaryaṃ jīvavīcayaḥ\nudyanti ghnanti khelanti praviśanti svabhāvataḥ //"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Chapter 3",
+      "passages": [
+        {
+          "id": "ashtavakra-3-1",
+          "label": "Sanskrit verse 3.1",
+          "text": "aṣṭāvakra uvāca\navināśinam ātmānam ekaṃ vijñāya tattvataḥ\ntavātmajñasya dhīrasya katham arthārjane ratiḥ //"
+        },
+        {
+          "id": "ashtavakra-3-2",
+          "label": "Sanskrit verse 3.2",
+          "text": "ātmājñānād aho prītir viṣayabhramagocare\nśukter ajñānato lobho yathā rajatavibhrame //"
+        },
+        {
+          "id": "ashtavakra-3-3",
+          "label": "Sanskrit verse 3.3",
+          "text": "viśvaṃ sphurati yatredaṃ taraṅgā iva sāgare\nso 'ham asmīti vijñāya, kiṃ dīna iva dhāvasi //"
+        },
+        {
+          "id": "ashtavakra-3-4",
+          "label": "Sanskrit verse 3.4",
+          "text": "śrutvāpi śuddhacaitanyam ātmānam atisundaram\nupasthetyantasaṃsakto mālinyam adhigacchati //"
+        },
+        {
+          "id": "ashtavakra-3-5",
+          "label": "Sanskrit verse 3.5",
+          "text": "sarvabhūteṣu cātmānaṃ sarvabhūtāni cātmani\nmuner jānata āścaryaṃ mamatvam anuvartate //"
+        },
+        {
+          "id": "ashtavakra-3-6",
+          "label": "Sanskrit verse 3.6",
+          "text": "āsthitaḥ paramādvaitaṃ mokṣārthe 'pi vyavasthitaḥ\nāścaryaṃ kāmavaśago vikalaḥ keliśikṣayā //"
+        },
+        {
+          "id": "ashtavakra-3-7",
+          "label": "Sanskrit verse 3.7",
+          "text": "udbhūtaṃ jñānadurmitram avadhāryātidurbalaḥ\nāścaryaṃ kāmam ākāṅkṣet kālam antam anuśritaḥ //"
+        },
+        {
+          "id": "ashtavakra-3-8",
+          "label": "Sanskrit verse 3.8",
+          "text": "ihāmutra viraktasya nityānityavivekinaḥ\nāścaryaṃ mokṣakāmasya mokṣād eva vibhīṣikā //"
+        },
+        {
+          "id": "ashtavakra-3-9",
+          "label": "Sanskrit verse 3.9",
+          "text": "dhīras tu bhojyamāno 'pi pīḍyamāno 'pi sarvadā\nātmānaṃ kevalaṃ paśyan na tuṣyati na kupyati //"
+        },
+        {
+          "id": "ashtavakra-3-10",
+          "label": "Sanskrit verse 3.10",
+          "text": "ceṣṭamānaṃ śarīraṃ svaṃ paśyaty anyaśarīravat\nsaṃstave cāpi nindāyāṃ kathaṃ kṣubhyet mahāśayaḥ //"
+        },
+        {
+          "id": "ashtavakra-3-11",
+          "label": "Sanskrit verse 3.11",
+          "text": "māyāmātram idaṃ viśvaṃ paśyan vigatakautukaḥ\napi sannihite mṛtyau kathaṃ trasyati dhīradhīḥ //"
+        },
+        {
+          "id": "ashtavakra-3-12",
+          "label": "Sanskrit verse 3.12",
+          "text": "niḥspṛhaṃ mānasaṃ yasya nairāśye 'pi mahātmanaḥ\ntasyātmajñānatṛptasya tulanā kena jāyate //"
+        },
+        {
+          "id": "ashtavakra-3-13",
+          "label": "Sanskrit verse 3.13",
+          "text": "svabhāvād eva jānāno dṛśyam etan na kiṃcana\nidaṃ grāhyam idaṃ tyājyaṃ sa kiṃ paśyati dhīradhīḥ //"
+        },
+        {
+          "id": "ashtavakra-3-14",
+          "label": "Sanskrit verse 3.14",
+          "text": "antastyaktakaṣāyasya nirdvandvasya nirāśiṣaḥ\nyadṛcchayāgato bhogo na duḥkhāya na tuṣṭaye //"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Chapter 4",
+      "passages": [
+        {
+          "id": "ashtavakra-4-1",
+          "label": "Sanskrit verse 4.1",
+          "text": "aṣṭāvakra uvāca\nhantātmajñasya dhīrasya khelato bhogalīlayā\nna hi saṃsāravāhīkair mūḍaiḥ saha samānatā //"
+        },
+        {
+          "id": "ashtavakra-4-2",
+          "label": "Sanskrit verse 4.2",
+          "text": "yat padaṃ prepsavo dīnāḥ śakrādyāḥ sarvadevatāḥ\naho tatra sthito yogī na harṣam upagacchati //"
+        },
+        {
+          "id": "ashtavakra-4-3",
+          "label": "Sanskrit verse 4.3",
+          "text": "tajjñasya puṇyapāpābhyāṃ sparśo hy antar na jāyate\nna hy ākāśasya dhūmena dṛśyamānāpi saṅgati //"
+        },
+        {
+          "id": "ashtavakra-4-4",
+          "label": "Sanskrit verse 4.4",
+          "text": "ātmaivedaṃ jagat sarvaṃ jñātaṃ yena mahātmanā\nyadṛcchayā varttamānaṃ taṃ niṣeddhuṃ kṣameta kaḥ //"
+        },
+        {
+          "id": "ashtavakra-4-5",
+          "label": "Sanskrit verse 4.5",
+          "text": "ābrahmastambaparyante bhūtagrāme caturvidhe\nvijñasyaiva hi sāmarthyam icchānicchāvivarjane //"
+        },
+        {
+          "id": "ashtavakra-4-6",
+          "label": "Sanskrit verse 4.6",
+          "text": "ātmānam advayaṃ kaścij jānāti jagad īśvaraṃ\nyad vetti tat sa kurute na bhayaṃ tasya kutracit //"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Chapter 5",
+      "passages": [
+        {
+          "id": "ashtavakra-5-1",
+          "label": "Sanskrit verse 5.1",
+          "text": "aṣṭāvakra uvāca\nna te saṅgo 'sti kenāpi kiṃ śuddhas tyaktum icchasi\nsaṅghātavilayaṃ kurvann evam eva layaṃ vraja //"
+        },
+        {
+          "id": "ashtavakra-5-2",
+          "label": "Sanskrit verse 5.2",
+          "text": "udeti bhavato viśvaṃ vāridher iva budbudaḥ\niti jñatvaikam ātmānam evam eva layaṃ vraja //"
+        },
+        {
+          "id": "ashtavakra-5-3",
+          "label": "Sanskrit verse 5.3",
+          "text": "pratyakṣam apy avastutvād viśvaṃ nāsty amale tvayi\nrajjusarpa iva vyaktam evam eva layaṃ vraja //"
+        },
+        {
+          "id": "ashtavakra-5-4",
+          "label": "Sanskrit verse 5.4",
+          "text": "samaduḥkhasukhaḥ pūrṇa āśānairāśyayoḥ samaḥ\nsamajīvitamṛtyuḥ sann evam eva layaṃ vraja //"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Chapter 6",
+      "passages": [
+        {
+          "id": "ashtavakra-6-1",
+          "label": "Sanskrit verse 6.1",
+          "text": "aṣṭāvakra uvāca\nākāśavad ananto 'haṃ ghaṭavat prakṛtaṃ jagat\niti jñānaṃ tathaitasya na tyāgo na graho layaḥ //"
+        },
+        {
+          "id": "ashtavakra-6-2",
+          "label": "Sanskrit verse 6.2",
+          "text": "mahodadhir ivāhaṃ sa prapañco vīcisaṃnibhaḥ\niti jñānaṃ tathaitasya na tyāgo na graho layaḥ //"
+        },
+        {
+          "id": "ashtavakra-6-3",
+          "label": "Sanskrit verse 6.3",
+          "text": "ahaṃ sa śuktisaṅkāśo rūpyavad viśvakalpanā\niti jñānaṃ tathaitasya na tyāgo na graho layaḥ //"
+        },
+        {
+          "id": "ashtavakra-6-4",
+          "label": "Sanskrit verse 6.4",
+          "text": "ahaṃ vā sarvabhūteṣu sarvabhūtāny atho mayi\niti jñānaṃ tathaitasya na tyāgo na graho layaḥ //"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Chapter 7",
+      "passages": [
+        {
+          "id": "ashtavakra-7-1",
+          "label": "Sanskrit verse 7.1",
+          "text": "janaka uvāca\nmayy anantamahāmbhodhau viśvapota itastataḥ\nbhramati svāntavātena na mamāsty asahiṣṇutā //"
+        },
+        {
+          "id": "ashtavakra-7-2",
+          "label": "Sanskrit verse 7.2",
+          "text": "mayy anantamahāmbhodhau jagadvīciḥ svabhāvataḥ\nudetu vastam āyātu na me vṛddhir na ca kṣatiḥ //"
+        },
+        {
+          "id": "ashtavakra-7-3",
+          "label": "Sanskrit verse 7.3",
+          "text": "mayy anantamahāmbhodhau viśvaṃ nāma vikalpanā\natiśānto nirākāra etad evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-7-4",
+          "label": "Sanskrit verse 7.4",
+          "text": "nātmā bhāveṣu no bhāvas tatrānante niranjane\nity asakto 'spṛhaḥ śānta etad evāham āstitaḥ //"
+        },
+        {
+          "id": "ashtavakra-7-5",
+          "label": "Sanskrit verse 7.5",
+          "text": "aho cinmātram evāham indrajālopamaṃ jagat\nato mama kathaṃ kutra heyopādeyakalpanā //"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Chapter 8",
+      "passages": [
+        {
+          "id": "ashtavakra-8-1",
+          "label": "Sanskrit verse 8.1",
+          "text": "aṣṭāvakra uvāca\ntadā bandho yadā cittaṃ kiṃcid vāñchati ṣocati\nkiṃcin muñcati gṛhṇāti kiṃcid dhṛṣyati kupyati //"
+        },
+        {
+          "id": "ashtavakra-8-2",
+          "label": "Sanskrit verse 8.2",
+          "text": "tadā muktir yadā cittaṃ na vāñchati na śocati\nna muñcati na gṛhṇāti na hṛṣyati na kupyati //"
+        },
+        {
+          "id": "ashtavakra-8-3",
+          "label": "Sanskrit verse 8.3",
+          "text": "tadā bandho yadā cittaṃ saktaṃ kāsv api dṛṣṭiṣu\ntadā mokṣo yadā cittam asaktaṃ sarvadṛṣṭiṣu //"
+        },
+        {
+          "id": "ashtavakra-8-4",
+          "label": "Sanskrit verse 8.4",
+          "text": "yadā nāhaṃ tadā mokṣo yadāhaṃ bandhanaṃ tadā\nmatveti helayā kiṃcit mā gṛhāṇa vimuñca mā //"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Chapter 9",
+      "passages": [
+        {
+          "id": "ashtavakra-9-1",
+          "label": "Sanskrit verse 9.1",
+          "text": "aṣṭāvakra uvāca\nkṛtākṛte ca dvandvāni kadā śāntāni kasya vā\nevaṃ jñātveha nirvedād bhava tyāgaparo 'vratī //"
+        },
+        {
+          "id": "ashtavakra-9-2",
+          "label": "Sanskrit verse 9.2",
+          "text": "kasyāpi tāta dhanyasya lokaceṣṭāvalokanāt\njīvitecchā bubhukṣā ca bubhutsopaśamaḥ gatāḥ //"
+        },
+        {
+          "id": "ashtavakra-9-3",
+          "label": "Sanskrit verse 9.3",
+          "text": "anityaṃ sarvam evedaṃ tāpatritayadūṣitam\nasāraṃ ninditaṃ heyam iti niścitya śāmyati //"
+        },
+        {
+          "id": "ashtavakra-9-4",
+          "label": "Sanskrit verse 9.4",
+          "text": "ko 'sau kālo vayaḥ kiṃ vā yatra dvandvāni no nṛṇām\ntāny upekṣya yathāprāptavartī siddhim avāpnuyāt //"
+        },
+        {
+          "id": "ashtavakra-9-5",
+          "label": "Sanskrit verse 9.5",
+          "text": "nānā mataṃ maharṣīṣāṃ sādhūnāṃ yogināṃ tathā\ndṛṣṭvā nirvedam āpannaḥ ko na śāmyati mānavaḥ //"
+        },
+        {
+          "id": "ashtavakra-9-6",
+          "label": "Sanskrit verse 9.6",
+          "text": "kṛtvā mūrtiparijñānaṃ caitanyasya na kiṃ guruḥ\nnirvedasamatāyuktyā yas tārayati saṃsṛteḥ //"
+        },
+        {
+          "id": "ashtavakra-9-7",
+          "label": "Sanskrit verse 9.7",
+          "text": "paśya bhūtavikārāṃs tvaṃ bhūtamātrān yathārthataḥ\ntatkṣaṇād bandhanirmuktaḥ svarūpastho bhaviṣyasi //"
+        },
+        {
+          "id": "ashtavakra-9-8",
+          "label": "Sanskrit verse 9.8",
+          "text": "vāsanā eva saṃsāra iti sarvā vimuñca tāḥ\ntattyāgo vāsanātyāgāt sthitir adya yathā tathā //"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Chapter 10",
+      "passages": [
+        {
+          "id": "ashtavakra-10-1",
+          "label": "Sanskrit verse 10.1",
+          "text": "aṣṭāvakra uvāca\nvihāya vairiṇaṃ kāmam arthaṃ cānarthasaṅkulam\ndharmam apy etayor hetuṃ sarvatrānādaraṃ kuru //"
+        },
+        {
+          "id": "ashtavakra-10-2",
+          "label": "Sanskrit verse 10.2",
+          "text": "svapnendrajālavat paśya dināni trīṇi pañca vā\nmitrakṣetradhanāgāradāradāyādisampadaḥ //"
+        },
+        {
+          "id": "ashtavakra-10-3",
+          "label": "Sanskrit verse 10.3",
+          "text": "yatra yatra bhavet tṛṣṇā, saṃsāraṃ viddhi tatra vai\nprauḍhavairāgyam āśritya vītatṛṣṇaḥ sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-10-4",
+          "label": "Sanskrit verse 10.4",
+          "text": "tṛṣṇāmātrātmako bandhas, tannāśo mokṣa ucyate\nbhavāsaṃsaktimātreṇa prāptituṣṭir muhurmuhuḥ //"
+        },
+        {
+          "id": "ashtavakra-10-5",
+          "label": "Sanskrit verse 10.5",
+          "text": "tvam ekaś cetanaḥ śuddho jaḍaṃ viśvam asat tathā\navidyāpi na kiṃcit sā kā bubhutsā tathāpi te //"
+        },
+        {
+          "id": "ashtavakra-10-6",
+          "label": "Sanskrit verse 10.6",
+          "text": "rājyaṃ sutāḥ kalatrāṇi śarīrāṇi sukhāni ca\nsaṃsaktasyāpi naṣṭāni tava janmani janmani //"
+        },
+        {
+          "id": "ashtavakra-10-7",
+          "label": "Sanskrit verse 10.7",
+          "text": "alam arthena kāmena sukṛtenāpi karmaṇā\nebhyaḥ saṃsārakāntāre na viśrāntam abhūn manaḥ //"
+        },
+        {
+          "id": "ashtavakra-10-8",
+          "label": "Sanskrit verse 10.8",
+          "text": "kṛtaṃ na kati janmāni kāyena manasā girā\nduḥkham āyāsadaṃ karma tad adyāpy uparamyatām //"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Chapter 11",
+      "passages": [
+        {
+          "id": "ashtavakra-11-1",
+          "label": "Sanskrit verse 11.1",
+          "text": "aṣṭāvakra uvāca\nbhāvābhāvavikāraś ca svabhāvād iti niścayī\nnirvikāro gatakleśaḥ sukhenaivopaśāmyati //"
+        },
+        {
+          "id": "ashtavakra-11-2",
+          "label": "Sanskrit verse 11.2",
+          "text": "īśvaraḥ sarvanirmātā nehānya iti niścayī\nantargalitasarvāśaḥ śāntaḥ kvāpi na sajjate //"
+        },
+        {
+          "id": "ashtavakra-11-3",
+          "label": "Sanskrit verse 11.3",
+          "text": "āpadaḥ sampadaḥ kāle daivād eveti niścayī\ntṛptaḥ svasthendriyo nityaṃ na vāñchati na śocati //"
+        },
+        {
+          "id": "ashtavakra-11-4",
+          "label": "Sanskrit verse 11.4",
+          "text": "sukhaduḥkhe janmamṛtyū daivād eveti niścayī\nsādhyādarśī nirāyāsaḥ kurvann api na lipyate //"
+        },
+        {
+          "id": "ashtavakra-11-5",
+          "label": "Sanskrit verse 11.5",
+          "text": "cintayā jāyate duḥkhaṃ nānyatheheti niścayī\ntayā hīnaḥ sukhī śāntaḥ sarvatra galitaspṛhaḥ //"
+        },
+        {
+          "id": "ashtavakra-11-6",
+          "label": "Sanskrit verse 11.6",
+          "text": "nāhaṃ deho na me deho bodho 'ham iti niścayī\nkaivalyam iva saṃprāpto na smaraty akṛtaṃ kṛtam //"
+        },
+        {
+          "id": "ashtavakra-11-7",
+          "label": "Sanskrit verse 11.7",
+          "text": "ābrahmastambaparyantam aham eveti niścayī\nnirvikalpaḥ śuciḥ śāntaḥ prāptāprāptavinirvṛtaḥ //"
+        },
+        {
+          "id": "ashtavakra-11-8",
+          "label": "Sanskrit verse 11.8",
+          "text": "nānāścaryam idaṃ viśvaṃ na kiṃcid iti niścayī\nnirvāsanaḥ sphūrtimātro na kiṃcid iva śāmyati //"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Chapter 12",
+      "passages": [
+        {
+          "id": "ashtavakra-12-1",
+          "label": "Sanskrit verse 12.1",
+          "text": "janaka uvāca\nkāyakṛtyāsahaḥ pūrvaṃ tato vāgvistarāsahaḥ\natha cintāsahas tasmād evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-2",
+          "label": "Sanskrit verse 12.2",
+          "text": "prītyabhāvena śabdāder adṛśyatvena cātmanaḥ\nvikṣepaikāgrahṛdaya evam evāhaṃ āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-3",
+          "label": "Sanskrit verse 12.3",
+          "text": "samādhyāsādivikṣiptau vyavahāraḥ samādhaye\nevaṃ vilokya niyamam evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-4",
+          "label": "Sanskrit verse 12.4",
+          "text": "heyopādeyavirahād evaṃ harṣaviṣādayoḥ\nabhāvād adya he brahmann evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-5",
+          "label": "Sanskrit verse 12.5",
+          "text": "āśramānāśramaṃ dhyānaṃ cittasvīkṛtavarjanam\nvikalpaṃ mama vīkṣyaitair evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-6",
+          "label": "Sanskrit verse 12.6",
+          "text": "karmānuṣṭhānam ajñānād yathaivoparamas tathā\nbuddhvā saṃyag idaṃ tattvam evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-7",
+          "label": "Sanskrit verse 12.7",
+          "text": "acintyaṃ cintyamāno 'pi cintārūpaṃ bhajaty asau\ntyaktvā tadbhāvanaṃ tasmād evam evāham āsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-12-8",
+          "label": "Sanskrit verse 12.8",
+          "text": "evam eva kṛtaṃ yena sa kṛtārtho bhaved asau\nevam eva svabhāvo yaḥ sa kṛtārtho bhaved asau //"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Chapter 13",
+      "passages": [
+        {
+          "id": "ashtavakra-13-1",
+          "label": "Sanskrit verse 13.1",
+          "text": "janaka uvāca\nakiṃcanabhavaṃ svāsthyaṃ kaupīnatve 'pi durlabham\ntyāgādāne vihāyāsmād aham āse yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-13-2",
+          "label": "Sanskrit verse 13.2",
+          "text": "kutrāpi khedaḥ kāyasya, jihvā kutrāpi khidyate\nmanaḥ kutrāpi tat tyaktvā puruṣārthe sthitaḥ sukham //"
+        },
+        {
+          "id": "ashtavakra-13-3",
+          "label": "Sanskrit verse 13.3",
+          "text": "kṛtaṃ kim api naiva syād iti sañcintya tattvataḥ\nyadā yat kartum āyāti tat kṛtvāse yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-13-4",
+          "label": "Sanskrit verse 13.4",
+          "text": "karmanaiṣkarmyanirbandhabhāvā dehasthayoginaḥ\nsaṃyogāyogavirahād aham āse yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-13-5",
+          "label": "Sanskrit verse 13.5",
+          "text": "arthānarthau na me sthityā gatyā na śayanena vā\ntiṣṭhan gacchan svapan tasmād aham āse yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-13-6",
+          "label": "Sanskrit verse 13.6",
+          "text": "svapato nāsti me hāniḥ siddhir yatnavato na vā\nnāśollāsau vihāyāsmād aham āse yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-13-7",
+          "label": "Sanskrit verse 13.7",
+          "text": "sukhādirūpā niyamaṃ bhāveṣv ālokya bhūriśaḥ\nśubhāśubhe vihāyāsmād aham āse yathāsukham //"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Chapter 14",
+      "passages": [
+        {
+          "id": "ashtavakra-14-1",
+          "label": "Sanskrit verse 14.1",
+          "text": "janaka uvāca\nprakṛtyā śūnyacitto yaḥ pramādād bhāvabhāvanaḥ\nnidrito bodhita iva kṣīṇasaṃsmaraṇo hi saḥ //"
+        },
+        {
+          "id": "ashtavakra-14-2",
+          "label": "Sanskrit verse 14.2",
+          "text": "kva dhanāni kva mitrāṇi kva me viṣayadasyavaḥ\nkva śāstraṃ kva ca vijñānaṃ yadā me galitā spṛhā //"
+        },
+        {
+          "id": "ashtavakra-14-3",
+          "label": "Sanskrit verse 14.3",
+          "text": "vijñāte sākṣipuruṣe paramātmani ceśvare\nnairāśye bandhamokṣe ca na cintā muktaye mama //"
+        },
+        {
+          "id": "ashtavakra-14-4",
+          "label": "Sanskrit verse 14.4",
+          "text": "antarvikalpaśūnyasya bahiḥ svacchandacāriṇaḥ\nbhrāntasyeva daśās tās tās tādṛśā eva jānate //"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Chapter 15",
+      "passages": [
+        {
+          "id": "ashtavakra-15-1",
+          "label": "Sanskrit verse 15.1",
+          "text": "aṣṭāvakra uvāca\nyathātathopadeśena kṛtārthaḥ sattvabuddhimān\nājīvam api jijñāsuḥ paras tatra vimuhyati //"
+        },
+        {
+          "id": "ashtavakra-15-2",
+          "label": "Sanskrit verse 15.2",
+          "text": "mokṣo viṣayavairasyaṃ bandho vaiṣayiko rasaḥ\netāvad eva vijñānaṃ yathecchasi tathā kuru //"
+        },
+        {
+          "id": "ashtavakra-15-3",
+          "label": "Sanskrit verse 15.3",
+          "text": "vāgmiprājñamahodyogaṃ janaṃ mūkajaḍālasam\nkaroti tattvabodho 'yam atas tyakto bubhukṣubhiḥ //"
+        },
+        {
+          "id": "ashtavakra-15-4",
+          "label": "Sanskrit verse 15.4",
+          "text": "na tvaṃ deho na te deho bhoktā kartā na vā bhavān\ncidrūpo 'si sadā sākṣī nirapekṣaḥ sukhaṃ cara //"
+        },
+        {
+          "id": "ashtavakra-15-5",
+          "label": "Sanskrit verse 15.5",
+          "text": "rāgadveṣau manodharmau na manas te kadācana\nnirvikalpo 'si bodhātmā nirvikāraḥ sukhaṃ cara //"
+        },
+        {
+          "id": "ashtavakra-15-6",
+          "label": "Sanskrit verse 15.6",
+          "text": "sarvabhūteṣu cātmānaṃ sarvabhūtāni cātmani\nvijñāya nirahaṃkāro nirmamas tvaṃ sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-15-7",
+          "label": "Sanskrit verse 15.7",
+          "text": "viṣvaṃ sphurati yatredaṃ taraṅgā iva sāgare\ntat tvam eva na sandehaś cinmūrte vijvaro bhava //"
+        },
+        {
+          "id": "ashtavakra-15-8",
+          "label": "Sanskrit verse 15.8",
+          "text": "śraddhatsva tāta śraddhatsva nātra mohaṃ kuruṣva bhoḥ\njñānasvarūpo bhagavān ātmā tvaṃ prakṛteḥ paraḥ //"
+        },
+        {
+          "id": "ashtavakra-15-9",
+          "label": "Sanskrit verse 15.9",
+          "text": "guṇaiḥ saṃveṣṭito dehas tiṣṭhaty āyāti yāti ca\nātmā na gantā nāgantā kim enam anuśocasi //"
+        },
+        {
+          "id": "ashtavakra-15-10",
+          "label": "Sanskrit verse 15.10",
+          "text": "dehas tiṣṭhatu kalpāntaṃ gacchatv adyaiva vā punaḥ\nkva vṛddhiḥ kva ca vā hānis tava cinmātrarūpiṇaḥ //"
+        },
+        {
+          "id": "ashtavakra-15-11",
+          "label": "Sanskrit verse 15.11",
+          "text": "tvayy anantamahāmbhodhau viśvavīciḥ svabhāvataḥ\nudetu vāstam āyātu na te vṛddhir na vā kṣatiḥ //"
+        },
+        {
+          "id": "ashtavakra-15-12",
+          "label": "Sanskrit verse 15.12",
+          "text": "tāta cinmātrarūpo 'si na te bhinnam idaṃ jagat\nataḥ kasya kathaṃ kutra heyopādeyakalpanā //"
+        },
+        {
+          "id": "ashtavakra-15-13",
+          "label": "Sanskrit verse 15.13",
+          "text": "ekasminn avyaye śānte cidākāśe 'male tvayi\nkuto janma kutaḥ karma kuto 'haṃkāra eva ca //"
+        },
+        {
+          "id": "ashtavakra-15-14",
+          "label": "Sanskrit verse 15.14",
+          "text": "yat tvaṃ paśyasi tatraikas tvam eva pratibhāsase\nkiṃ pṛthak bhāsate svarṇāt kaṭakāṅgadanūpuram //"
+        },
+        {
+          "id": "ashtavakra-15-15",
+          "label": "Sanskrit verse 15.15",
+          "text": "ayaṃ so 'ham ayam nāhaṃ vibhāgam iti santyaja\nsarvam ātmeti niścitya niḥsaṅkalpaḥ sukhī bhava //"
+        },
+        {
+          "id": "ashtavakra-15-16",
+          "label": "Sanskrit verse 15.16",
+          "text": "tavaivājñānato viśvaṃ tvam ekaḥ paramārthataḥ\ntvatto 'nyo nāsti saṃsārī nāsaṃsārī ca kaścana //"
+        },
+        {
+          "id": "ashtavakra-15-17",
+          "label": "Sanskrit verse 15.17",
+          "text": "bhrāntimātram idaṃ viśvaṃ na kiṃcid iti niścayī\nnirvāsanaḥ sphūrtimātro na kiṃcid iva śāmyati //"
+        },
+        {
+          "id": "ashtavakra-15-18",
+          "label": "Sanskrit verse 15.18",
+          "text": "eka eva bhavāmbhodhāv āsīd asti bhaviṣyati\nna te bandho 'sti mokṣo vā kṛtakṛtyaḥ sukhaṃ cara //"
+        },
+        {
+          "id": "ashtavakra-15-19",
+          "label": "Sanskrit verse 15.19",
+          "text": "mā saṅkalpavikalpābhyāṃ cittaṃ kṣobhaya cinmaya\nupaśāmya sukhaṃ tiṣṭha svātmany ānandavigrahe //"
+        },
+        {
+          "id": "ashtavakra-15-20",
+          "label": "Sanskrit verse 15.20",
+          "text": "tyajaiva dhyānaṃ sarvatra mā kiṃcid dhṛdi dhāraya\nātmā tvaṃ mukta evāsi kiṃ vimṛśya kariṣyasi //"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Chapter 16",
+      "passages": [
+        {
+          "id": "ashtavakra-16-1",
+          "label": "Sanskrit verse 16.1",
+          "text": "aṣṭāvakra uvāca\nācakṣva śṛṇu vā tāta nānāśāstrāṇyanekaśaḥ\ntathāpi na tava svāsthyaṃ sarvavismaraṇād ṛte //"
+        },
+        {
+          "id": "ashtavakra-16-2",
+          "label": "Sanskrit verse 16.2",
+          "text": "bhogaṃ karma samādhiṃ vā kuru vijña tathāpi te\ncittaṃ nirastasarvāśam atyarthaṃ rocayiṣyati //"
+        },
+        {
+          "id": "ashtavakra-16-3",
+          "label": "Sanskrit verse 16.3",
+          "text": "āyāsāt sakalo duḥkhī nainaṃ jānāti kaścana\nanenaivopadeśena dhanyaḥ prāpnoti nirvṛtim //"
+        },
+        {
+          "id": "ashtavakra-16-4",
+          "label": "Sanskrit verse 16.4",
+          "text": "vyāpāre khidyate yas tu nimeṣonmeṣayor api\ntasyālasyadhurīṇasya sukhaṃ nānyasya kasyacit //"
+        },
+        {
+          "id": "ashtavakra-16-5",
+          "label": "Sanskrit verse 16.5",
+          "text": "idaṃ kṛtam idaṃ neti dvandvair muktaṃ yadā manaḥ\ndharmārthakāmamokṣeṣu nirapekṣaṃ tadā bhavet //"
+        },
+        {
+          "id": "ashtavakra-16-6",
+          "label": "Sanskrit verse 16.6",
+          "text": "virakto viṣayadveṣṭā rāgī viṣayalolupaḥ\ngrahamokṣavihīnas tu na virakto na rāgavān //"
+        },
+        {
+          "id": "ashtavakra-16-7",
+          "label": "Sanskrit verse 16.7",
+          "text": "heyopādeyatā tāvat saṃsāraviṭapāṅkuraḥ\nspṛhā jīvati yāvad vai nirvicāradaśāspadam //"
+        },
+        {
+          "id": "ashtavakra-16-8",
+          "label": "Sanskrit verse 16.8",
+          "text": "pravṛttau jāyate rāgo nirvṛttau dveṣa eva hi\nnirdvandvo bālavad dhīmān evam eva vyavasthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-16-9",
+          "label": "Sanskrit verse 16.9",
+          "text": "hātum icchati saṃsāraṃ rāgī duḥkhajihāsayā\nvītarāgo hi nirduḥkhas tasminn api na khidyati //"
+        },
+        {
+          "id": "ashtavakra-16-10",
+          "label": "Sanskrit verse 16.10",
+          "text": "yasyābhimāno mokṣe 'pi dehe 'pi mamatā tathā\nna ca jñānī na vā yogī kevalaṃ duḥkhabhāg asau //"
+        },
+        {
+          "id": "ashtavakra-16-11",
+          "label": "Sanskrit verse 16.11",
+          "text": "haro yady upadeṣṭā te hariḥ kamalajo 'pi vā\ntathāpi na tava svāsthyaṃ sarvavismaraṇād ṛte //"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Chapter 17",
+      "passages": [
+        {
+          "id": "ashtavakra-17-1",
+          "label": "Sanskrit verse 17.1",
+          "text": "aṣṭāvakra uvāca\ntena jñānaphalaṃ prāptaṃ yogābhyāsaphalaṃ tathā\ntṛptaḥ svacchendriyo nityam ekākī ramate tu yaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-2",
+          "label": "Sanskrit verse 17.2",
+          "text": "na kadācij jagaty asmiṃs tattvajño hanta khidyati\nyata ekena tenedaṃ pūrṇaṃ brahmāṇḍamaṇḍalam //"
+        },
+        {
+          "id": "ashtavakra-17-3",
+          "label": "Sanskrit verse 17.3",
+          "text": "na jātu viṣayāḥ ke 'pi svārāmaṃ harṣayanty amī\nsallakīpallavaprītam ivebhaṃ nimbapallavāḥ //"
+        },
+        {
+          "id": "ashtavakra-17-4",
+          "label": "Sanskrit verse 17.4",
+          "text": "yas tu bhogeṣu bhukteṣu na bhavaty adhivāsitaḥ\nabhukteṣu nirākāṅkṣī tādṛśo bhavadurlabhaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-5",
+          "label": "Sanskrit verse 17.5",
+          "text": "bubhukṣur iha saṃsāre mumukṣur api dṛśyate\nbhogamokṣanirākāṅkṣī viralo hi mahāśāyaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-6",
+          "label": "Sanskrit verse 17.6",
+          "text": "dharmārthakāmamokṣeṣu jīvite maraṇe tathā\nkasyāpy udāracittasya heyopādeyatā na hi //"
+        },
+        {
+          "id": "ashtavakra-17-7",
+          "label": "Sanskrit verse 17.7",
+          "text": "vāñchā na viśvavilaye na dveṣas tasya ca sthitau\nyathā jīvikayā tasmād dhanya āste yathā sukhaṃ //"
+        },
+        {
+          "id": "ashtavakra-17-8",
+          "label": "Sanskrit verse 17.8",
+          "text": "kṛtārtho 'nena jñānenety evaṃ galitadhīḥ kṛtī\npaśyan śṛṇvan spṛśan jighrann aśnann aste yathā sukhaṃ //"
+        },
+        {
+          "id": "ashtavakra-17-9",
+          "label": "Sanskrit verse 17.9",
+          "text": "śūnyā dṛṣṭir vṛthā ceṣṭā vikalānīndriyāṇi ca\nna spṛhā na viraktir vā kṣīṇasaṃsārasāgare //"
+        },
+        {
+          "id": "ashtavakra-17-10",
+          "label": "Sanskrit verse 17.10",
+          "text": "na jagarti na nidrāti nonmīlati na mīlati\naho paradaśā kvāpi vartate muktacetasaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-11",
+          "label": "Sanskrit verse 17.11",
+          "text": "sarvatra dṛśyate svasthaḥ sarvatra vimalāśayaḥ\nsamastavāsanā mukto muktaḥ sarvatra rājate //"
+        },
+        {
+          "id": "ashtavakra-17-12",
+          "label": "Sanskrit verse 17.12",
+          "text": "paśyan śṛṇvan spṛśan jighrann aśnan gṛhṇan vadanvrajan\nīhitānīhitair mukto mukta eva mahāśayaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-13",
+          "label": "Sanskrit verse 17.13",
+          "text": "na nindati na ca stauti na hṛṣyati na kupyati\nna dadāti na gṛhṇāti muktaḥ sarvatra nīrasaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-14",
+          "label": "Sanskrit verse 17.14",
+          "text": "sānurāgāṃ striyaṃ dṛṣṭvā mṛtyuṃ vā samupasthitam\navihvalamanāḥ svastho mukta eva mahāśayaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-15",
+          "label": "Sanskrit verse 17.15",
+          "text": "sukhe duḥkhe nare nāryāṃ saṃpatsu ca vipatsu ca\nviśeṣo naiva dhīrasya sarvatra samadarśinaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-16",
+          "label": "Sanskrit verse 17.16",
+          "text": "na hiṃsā naiva kāruṇyaṃ nauddhatyaṃ na ca dīnatā\nnāścaryaṃ naiva ca kṣobhaḥ kṣīṇasaṃsaraṇe nare //"
+        },
+        {
+          "id": "ashtavakra-17-17",
+          "label": "Sanskrit verse 17.17",
+          "text": "na mukto viṣayadveṣṭā na vā viṣayalolupaḥ\nasaṃsaktamanā nityaṃ prāptāprāptam upāśnute //"
+        },
+        {
+          "id": "ashtavakra-17-18",
+          "label": "Sanskrit verse 17.18",
+          "text": "samādhānāsamādhānahitāhitavikalpanāḥ\nśūnyacitto na jānāti kaivalyam iva saṃsthitaḥ //"
+        },
+        {
+          "id": "ashtavakra-17-19",
+          "label": "Sanskrit verse 17.19",
+          "text": "nirmamo nirahaṃkāro na kiṃcid iti niścitaḥ\nantargalitasarvāśaḥ kurvann api karoti na //"
+        },
+        {
+          "id": "ashtavakra-17-20",
+          "label": "Sanskrit verse 17.20",
+          "text": "manaḥprakāśasammohasvapnajāḍyavivarjitaḥ\ndaśāṃ kām api saṃprāpto bhaved galitamānasaḥ //"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Chapter 18",
+      "passages": [
+        {
+          "id": "ashtavakra-18-1",
+          "label": "Sanskrit verse 18.1",
+          "text": "aṣṭāvakra uvāca\nyasya bodhodaye tāvat svapnavad bhavati bhramaḥ\ntasmai sukhaikarūpāya namaḥ śāntāya tejase //"
+        },
+        {
+          "id": "ashtavakra-18-2",
+          "label": "Sanskrit verse 18.2",
+          "text": "arjayitvākhilān arthān bhogān āpnoti puṣkalān\nna hi sarvaparityāgam antareṇa sukhī bhavet //"
+        },
+        {
+          "id": "ashtavakra-18-3",
+          "label": "Sanskrit verse 18.3",
+          "text": "kartavyaduḥkhamārtaṇḍajvālād agdhāntarātmanaḥ\nkutaḥ praśamapīyūṣadhārāsāram ṛte sukham //"
+        },
+        {
+          "id": "ashtavakra-18-4",
+          "label": "Sanskrit verse 18.4",
+          "text": "bhavo 'yaṃ bhāvanāmātro na kiṃcit paramarthataḥ\nnāsty abhāvaḥ svabhāvanāṃ bhāvābhāvavibhāvinām //"
+        },
+        {
+          "id": "ashtavakra-18-5",
+          "label": "Sanskrit verse 18.5",
+          "text": "na dūraṃ na ca saṅkocāl labdham evātmanaḥ padam\nnirvikalpaṃ nirāyāsaṃ nirvikāraṃ nirañjanam //"
+        },
+        {
+          "id": "ashtavakra-18-6",
+          "label": "Sanskrit verse 18.6",
+          "text": "vyāmohamātraviratau svarūpādānamātrataḥ\nvītaśokā virājante nirāvaraṇadṛṣṭayaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-7",
+          "label": "Sanskrit verse 18.7",
+          "text": "samastaṃ kalpanāmātram ātmā muktaḥ sanātanaḥ\niti vijñāya dhīro hi kim abhyasyati bālavat //"
+        },
+        {
+          "id": "ashtavakra-18-8",
+          "label": "Sanskrit verse 18.8",
+          "text": "ātmā brahmeti niścitya bhāvābhāvau ca kalpitau\nniṣkāmaḥ kiṃ vijānāti kiṃ brūte ca karoti kiṃ //"
+        },
+        {
+          "id": "ashtavakra-18-9",
+          "label": "Sanskrit verse 18.9",
+          "text": "ayaṃ so 'ham ayaṃ nāham iti kṣīṇā vikalpanāḥ\nsarvam ātmeti niścitya tūṣṇībhūtasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-10",
+          "label": "Sanskrit verse 18.10",
+          "text": "na vikṣepo na caikāgryaṃ nātibodho na mūḍhatā\nna sukhaṃ na ca vā duḥkham upaśāntasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-11",
+          "label": "Sanskrit verse 18.11",
+          "text": "svārājye bhaikṣavṛttau ca lābhālābhe jane vane\nnirvikalpasvabhāvasya na viṣeso 'sti yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-12",
+          "label": "Sanskrit verse 18.12",
+          "text": "kva dharmaḥ kva ca vā kāmaḥ kva cārthaḥ kva vivekitā\nidaṃ kṛtam idaṃ neti dvandvair muktasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-13",
+          "label": "Sanskrit verse 18.13",
+          "text": "kṛtyaṃ kim api naivāsti na kāpi hṛdi rañjanā\nyathājīvanam eveha jīvanmuktasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-14",
+          "label": "Sanskrit verse 18.14",
+          "text": "kva mohaḥ kva ca vā viśvaṃ kva tad dhyānaṃ kva muktatā\nsarvasaṅkalpasīmāyāṃ viśrāntasya mahātmanaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-15",
+          "label": "Sanskrit verse 18.15",
+          "text": "yena viśvam idaṃ dṛṣṭaṃ sa nāstīti karotu vai\nnirvāsanaḥ kiṃ kurute paśyann api na paśyati //"
+        },
+        {
+          "id": "ashtavakra-18-16",
+          "label": "Sanskrit verse 18.16",
+          "text": "yena dṛṣṭaṃ paraṃ brahma so 'haṃ brahmeti cintayet\nkiṃ cintayati niścinto dvitīyaṃ yo na paśyati //"
+        },
+        {
+          "id": "ashtavakra-18-17",
+          "label": "Sanskrit verse 18.17",
+          "text": "dṛṣṭo yenātmavikṣepo nirodhaṃ kurute tv asau\nudāras tu na vikṣiptaḥ sādhyābhāvāt karoti kim //"
+        },
+        {
+          "id": "ashtavakra-18-18",
+          "label": "Sanskrit verse 18.18",
+          "text": "dhīro lokaviparyasto varttamāno 'pi lokavat\nna samādhiṃ na vikṣepaṃ na lepaṃ svasya paśyati //"
+        },
+        {
+          "id": "ashtavakra-18-19",
+          "label": "Sanskrit verse 18.19",
+          "text": "bhāvābhāvavihīno yas tṛpto nirvāsano budhaḥ\nnaiva kiṃcit kṛtaṃ tena lokadṛṣṭyā vikurvatā //"
+        },
+        {
+          "id": "ashtavakra-18-20",
+          "label": "Sanskrit verse 18.20",
+          "text": "pravṛttau vā nirvṛttau vā naiva dhīrasya durgrahaḥ\nyadā yat kartum āyāti tatkṛtvā tiṣṭhataḥ sukham //"
+        },
+        {
+          "id": "ashtavakra-18-21",
+          "label": "Sanskrit verse 18.21",
+          "text": "nirvāsano nirālambaḥ svacchando muktabandhanaḥ\nkṣiptaḥ saṃskāravātena ceṣṭate śuṣkaparṇavat //"
+        },
+        {
+          "id": "ashtavakra-18-22",
+          "label": "Sanskrit verse 18.22",
+          "text": "asaṃsārasya tu kvāpi na harṣo na viṣāditā\nsa śītalamanā nityaṃ videha iva rājate //"
+        },
+        {
+          "id": "ashtavakra-18-23",
+          "label": "Sanskrit verse 18.23",
+          "text": "kutrāpi na jihāsāsti nāśo vāpi na kutracit\nātmārāmasya dhīrasya śītalācchatarātmanaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-24",
+          "label": "Sanskrit verse 18.24",
+          "text": "prakṛtyā śūnyacittasya kurvato 'sya yadṛcchayā\nprākṛtasyeva dhīrasya na māno nāvamānatā //"
+        },
+        {
+          "id": "ashtavakra-18-25",
+          "label": "Sanskrit verse 18.25",
+          "text": "kṛtaṃ dehena karmedaṃ na mayā śuddharūpiṇā\niti cintānurodhī yaḥ kurvann api karoti na //"
+        },
+        {
+          "id": "ashtavakra-18-26",
+          "label": "Sanskrit verse 18.26",
+          "text": "atadvādīva kurute na bhaved api bāliśaḥ\njīvanmuktaḥ sukhī śrīmān saṃsarann api śobhate //"
+        },
+        {
+          "id": "ashtavakra-18-27",
+          "label": "Sanskrit verse 18.27",
+          "text": "nānāvicārasuśrānto dhīro viśrāntim āgataḥ\nna kalpate na jānāti na śṛṇoti na paśyati //"
+        },
+        {
+          "id": "ashtavakra-18-28",
+          "label": "Sanskrit verse 18.28",
+          "text": "asamādher avikṣepān na mumukṣur na cetaraḥ\nniścitya kalpitaṃ paśyan brahmaivāste mahāśayaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-29",
+          "label": "Sanskrit verse 18.29",
+          "text": "yasyāntaḥ syād ahaṅkāro na karoti karoti saḥ\nnirahaṅkāradhīreṇa na kiṃcid akṛtaṃ kṛtam //"
+        },
+        {
+          "id": "ashtavakra-18-30",
+          "label": "Sanskrit verse 18.30",
+          "text": "nodvignaṃ na ca santuṣṭam akartṛ spandavarjitam\nnirāśaṃ gatasandehaṃ cittaṃ muktasya rājate //"
+        },
+        {
+          "id": "ashtavakra-18-31",
+          "label": "Sanskrit verse 18.31",
+          "text": "nirdhyātuṃ ceṣṭituṃ vāpi yac cittaṃ na pravarttate\nnirnimittam idaṃ kin tu nirdhyāyati viceṣṭate //"
+        },
+        {
+          "id": "ashtavakra-18-32",
+          "label": "Sanskrit verse 18.32",
+          "text": "tattvaṃ yathārtham ākarṇya mandaḥ prāpnoti mūḍhatām\natha vāyāti saṅkocam amūḍhaḥ ko 'pi mūḍhavat //"
+        },
+        {
+          "id": "ashtavakra-18-33",
+          "label": "Sanskrit verse 18.33",
+          "text": "ekāgratā nirodho vā mūḍhair abhyasyate bhṛśam\ndhīrāḥ kṛtyaṃ na paśyanti suptavat svapade sthitāḥ //"
+        },
+        {
+          "id": "ashtavakra-18-34",
+          "label": "Sanskrit verse 18.34",
+          "text": "aprayatnāt prayatnād vā mūḍho nāpnoti nirvṛtim\ntattvaniścayamātreṇa prājño bhavati nirvṛtaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-35",
+          "label": "Sanskrit verse 18.35",
+          "text": "śuddhaṃ buddhaṃ priyaṃ pūrṇaṃ niṣprapañcaṃ nirāmayam\nātmānaṃ taṃ na jānanti tatrābhyāsaparā janāḥ //"
+        },
+        {
+          "id": "ashtavakra-18-36",
+          "label": "Sanskrit verse 18.36",
+          "text": "nāpnoti karmaṇā mokṣaṃ vimūḍho 'bhyāsarūpiṇā\ndhanyo vijñānamātreṇa muktas tiṣṭhaty avikriyaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-37",
+          "label": "Sanskrit verse 18.37",
+          "text": "mūḍho nāpnoti tad brahma yato bhavitum icchati\nanicchann api dhīro hi parabrahmasvarūpabhāk //"
+        },
+        {
+          "id": "ashtavakra-18-38",
+          "label": "Sanskrit verse 18.38",
+          "text": "nirādhārā grahavyagrā mūḍhāḥ saṃsārapoṣakāḥ\netasyānarthamūlasya mūlacchedaḥ kṛto budhaiḥ //"
+        },
+        {
+          "id": "ashtavakra-18-39",
+          "label": "Sanskrit verse 18.39",
+          "text": "na śāntiṃ labhate mūḍho yataḥ śamitum icchati\ndhīras tattvaṃ viniścitya sarvadā śāntamānasaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-40",
+          "label": "Sanskrit verse 18.40",
+          "text": "kvātmano darśanaṃ tasya yad dṛṣṭam avalambate\ndhīrās taṃ taṃ na paśyanti paśyanty ātmānam avyayam //"
+        },
+        {
+          "id": "ashtavakra-18-41",
+          "label": "Sanskrit verse 18.41",
+          "text": "kva nirodho vimūḍhasya yo nirbandhaṃ karoti vai\nsvārāmasyaiva dhīrasya sarvadāsāv akṛtrimaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-42",
+          "label": "Sanskrit verse 18.42",
+          "text": "bhāvasya bhāvakaḥ kaścin na kiṃcid bhāvako 'paraḥ\nubhayābhāvakaḥ kaścid evam eva nirākulaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-43",
+          "label": "Sanskrit verse 18.43",
+          "text": "śuddham advayam ātmānaṃ bhāvayanti kubuddhayaḥ\nna tu jānanti saṃmohād yāvajjīvam anirvṛtāḥ //"
+        },
+        {
+          "id": "ashtavakra-18-44",
+          "label": "Sanskrit verse 18.44",
+          "text": "mumukṣor buddhir ālambam antareṇa na vidyate\nnirālambaiva niṣkāmā buddhir muktasya sarvadā //"
+        },
+        {
+          "id": "ashtavakra-18-45",
+          "label": "Sanskrit verse 18.45",
+          "text": "viṣayadvīpino vīkṣya cakitāḥ śaraṇārthinaḥ\nviśanti jhaṭiti kroḍaṃ nirodhaikāgryasiddhaye //"
+        },
+        {
+          "id": "ashtavakra-18-46",
+          "label": "Sanskrit verse 18.46",
+          "text": "nirvāsanaṃ hariṃ dṛṣṭvā tūṣṇīṃ viṣayadantinaḥ\npalāyante na śaktās te sevante kṛtacāṭavaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-47",
+          "label": "Sanskrit verse 18.47",
+          "text": "na muktikārikāṃ dhatte niḥśaṅko yuktamānasaḥ\npaśyañ chṛṇvan spṛśañ jighrann aśnann āste yathāsukham //"
+        },
+        {
+          "id": "ashtavakra-18-48",
+          "label": "Sanskrit verse 18.48",
+          "text": "vastuśravaṇamātreṇa śuddhabuddhir nirākulaḥ\nnaivācāramanācāram audāsyaṃ vā prapaśyati //"
+        },
+        {
+          "id": "ashtavakra-18-49",
+          "label": "Sanskrit verse 18.49",
+          "text": "yadā yat kartum āyāti tadā tatkurute ṛjuḥ\nśubhaṃ vāpy aśubhaṃ vāpi tasya ceṣṭā hi bālavat //"
+        },
+        {
+          "id": "ashtavakra-18-50",
+          "label": "Sanskrit verse 18.50",
+          "text": "svātantryāt sukham āpnoti svātantryāl labhate param\nsvātantryān nirvṛtiṃ gacchet svātantryāt paramaṃ padam //"
+        },
+        {
+          "id": "ashtavakra-18-51",
+          "label": "Sanskrit verse 18.51",
+          "text": "akartṛtvam abhoktṛtvaṃ svātmano manyate yadā\ntadā kṣīṇā bhavanty eva samastāś cittavṛttayaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-52",
+          "label": "Sanskrit verse 18.52",
+          "text": "ucchṛṅkhalāpy akṛtikā sthitir dhīrasya rājate\nna tu saspṛhacittasya śāntir mūḍhasya kṛtrimā //"
+        },
+        {
+          "id": "ashtavakra-18-53",
+          "label": "Sanskrit verse 18.53",
+          "text": "vilasanti mahābhogair viśanti girigahvarān\nnirastakalpanā dhīrā abaddhā muktabuddhayaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-54",
+          "label": "Sanskrit verse 18.54",
+          "text": "śrotriyaṃ devatāṃ tīrtham aṅganāṃ bhūpatiṃ priyam\ndṛṣṭvā sampūjya dhīrasya na kāpi hṛdi vāsanā //"
+        },
+        {
+          "id": "ashtavakra-18-55",
+          "label": "Sanskrit verse 18.55",
+          "text": "bhṛtyaiḥ putraiḥ kalatraiś ca dauhitraiś cāpi gotrajaiḥ\nvihasya dhikkṛto yogī na yāti vikṛtiṃ manāk //"
+        },
+        {
+          "id": "ashtavakra-18-56",
+          "label": "Sanskrit verse 18.56",
+          "text": "santuṣṭo 'pi na santuṣṭaḥ khinno 'pi na ca khidyate\ntasyāścaryadaśāṃ tāṃ tāṃ tādṛśā eva jānate //"
+        },
+        {
+          "id": "ashtavakra-18-57",
+          "label": "Sanskrit verse 18.57",
+          "text": "kartavyataiva saṃsāro na tāṃ paśyanti sūrayaḥ\nśūnyākārā nirākārā nirvikārā nirāmayāḥ //"
+        },
+        {
+          "id": "ashtavakra-18-58",
+          "label": "Sanskrit verse 18.58",
+          "text": "akurvann api saṃkṣobhād vyagraḥ sarvatra mūḍhadhīḥ\nkurvann api tu kṛtyāni kuśalo hi nirākulaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-59",
+          "label": "Sanskrit verse 18.59",
+          "text": "sukham āste sukhaṃ śete sukham āyāti yāti ca\nsukhaṃ vakti sukhaṃ bhuṅkte vyavahāre 'pi śāntadhīḥ //"
+        },
+        {
+          "id": "ashtavakra-18-60",
+          "label": "Sanskrit verse 18.60",
+          "text": "svabhāvād yasya naivārtir lokavad vyavahāriṇaḥ\nmahāhrada ivākṣobhyo gatakleśaḥ suśobhate //"
+        },
+        {
+          "id": "ashtavakra-18-61",
+          "label": "Sanskrit verse 18.61",
+          "text": "nivṛttir api mūḍhasya pravṛttir upajāyate\npravṛttir api dhīrasya nivṛttiphalabhāginī //"
+        },
+        {
+          "id": "ashtavakra-18-62",
+          "label": "Sanskrit verse 18.62",
+          "text": "parigraheṣu vairāgyaṃ prāyo mūḍhasya dṛśyate\ndehe vigalitāśasya kva rāgaḥ kva virāgatā //"
+        },
+        {
+          "id": "ashtavakra-18-63",
+          "label": "Sanskrit verse 18.63",
+          "text": "bhāvanābhāvanāsaktā dṛṣṭir mūḍhasya sarvadā\nbhāvyabhāvanayā sā tu svasthasyādṛṣṭirūpiṇī //"
+        },
+        {
+          "id": "ashtavakra-18-64",
+          "label": "Sanskrit verse 18.64",
+          "text": "sarvārambheṣu niṣkāmo yaś cared bālavan muniḥ\nna lepas tasya śuddhasya kriyamāṇe 'pi karmaṇi //"
+        },
+        {
+          "id": "ashtavakra-18-65",
+          "label": "Sanskrit verse 18.65",
+          "text": "sa eva dhanya ātmajñaḥ sarvabhāveṣu yaḥ samaḥ\npaśyan śṛṇvan spṛśan jighrann aśnan nistarṣamānasaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-66",
+          "label": "Sanskrit verse 18.66",
+          "text": "kva saṃsāraḥ kva cābhāsaḥ kva sādhyaṃ kva ca sādhanam\nākāśasyeva dhīrasya nirvikalpasya sarvadā //"
+        },
+        {
+          "id": "ashtavakra-18-67",
+          "label": "Sanskrit verse 18.67",
+          "text": "sa jayaty arthasaṃnyāsī pūrṇasvarasavigrahaḥ\nakṛtrimo 'navacchinne samādhir yasya vartate //"
+        },
+        {
+          "id": "ashtavakra-18-68",
+          "label": "Sanskrit verse 18.68",
+          "text": "bahunātra kim uktena jñātatattvo mahāśayaḥ\nbhogamokṣanirākāṅkṣī sadā sarvatra nīrasaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-69",
+          "label": "Sanskrit verse 18.69",
+          "text": "mahadādi jagaddvaitaṃ nāmamātravijṛmbhitam\nvihāya śuddhabodhasya kiṃ kṛtyam avaśiṣyate //"
+        },
+        {
+          "id": "ashtavakra-18-70",
+          "label": "Sanskrit verse 18.70",
+          "text": "bhramabhūtam idaṃ sarvaṃ kiṃcin nāstīti niścayī\nalakṣyasphuraṇaḥ śuddhaḥ svabhāvenaiva śāmyati //"
+        },
+        {
+          "id": "ashtavakra-18-71",
+          "label": "Sanskrit verse 18.71",
+          "text": "śuddhasphuraṇarūpasya dṛśyabhāvam apaśyataḥ\nkva vidhiḥ kva ca vairāgyaṃ kva tyāgaḥ kva śamo 'pi vā //"
+        },
+        {
+          "id": "ashtavakra-18-72",
+          "label": "Sanskrit verse 18.72",
+          "text": "sphurato 'nantarūpeṇa prakṛtiṃ ca na paśyataḥ\nkva bandhaḥ kva ca vā mokṣaḥ kva harṣaḥ kva viṣāditā //"
+        },
+        {
+          "id": "ashtavakra-18-73",
+          "label": "Sanskrit verse 18.73",
+          "text": "buddhiparyantasaṃsāre māyāmātraṃ vivartate\nnirmamo nirahaṅkāro niṣkāmaḥ śobhate budhaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-74",
+          "label": "Sanskrit verse 18.74",
+          "text": "akṣayaṃ gatasantāpam ātmānaṃ paśyato muneḥ\nkva vidyā ca kva vā viśvaṃ kva deho 'haṃ mameti vā //"
+        },
+        {
+          "id": "ashtavakra-18-75",
+          "label": "Sanskrit verse 18.75",
+          "text": "nirodhādīni karmāṇi jahāti jaḍadhīr yadi\nmanorathān pralāpāṃś ca kartum āpnoty atatkṣaṇāt //"
+        },
+        {
+          "id": "ashtavakra-18-76",
+          "label": "Sanskrit verse 18.76",
+          "text": "mandaḥ śrutvāpi tadvastu na jahāti vimūḍhatām\nnirvikalpo bahiryatnād antarviṣayalālasaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-77",
+          "label": "Sanskrit verse 18.77",
+          "text": "jñānād galitakarmā yo lokadṛṣṭyāpi karmakṛt\nnāpnoty avasaraṃ kartuṃ vaktum eva na kiṃcana //"
+        },
+        {
+          "id": "ashtavakra-18-78",
+          "label": "Sanskrit verse 18.78",
+          "text": "kva tamaḥ kva prakāśo vā hānaṃ kva ca na kiṃcana\nnirvikārasya dhīrasya nirātaṅkasya sarvadā //"
+        },
+        {
+          "id": "ashtavakra-18-79",
+          "label": "Sanskrit verse 18.79",
+          "text": "kva dhairyaṃ kva vivekitvaṃ kva nirātaṅkatāpi vā\nanirvācyasvabhāvasya niḥsvabhāvasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-80",
+          "label": "Sanskrit verse 18.80",
+          "text": "na svargo naiva narako jīvanmuktir na caiva hi\nbahunātra kim uktena yogadṛṣṭyā na kiṃcana //"
+        },
+        {
+          "id": "ashtavakra-18-81",
+          "label": "Sanskrit verse 18.81",
+          "text": "naiva prārthayate lābhaṃ nālābhenānuśocati\ndhīrasya śītalaṃ cittam amṛtenaiva pūritam //"
+        },
+        {
+          "id": "ashtavakra-18-82",
+          "label": "Sanskrit verse 18.82",
+          "text": "na śāntaṃ stauti niṣkāmo na duṣṭam api nindati\nsamaduḥkhasukhas tṛptaḥ kiṃcit kṛtyaṃ na paśyati //"
+        },
+        {
+          "id": "ashtavakra-18-83",
+          "label": "Sanskrit verse 18.83",
+          "text": "dhīro na dveṣṭi saṃsāram ātmānaṃ na didṛkṣati\nharṣāmarṣavinirmukto na mṛto na ca jīvati //"
+        },
+        {
+          "id": "ashtavakra-18-84",
+          "label": "Sanskrit verse 18.84",
+          "text": "niḥsnehaḥ putradārādau niṣkāmo viṣayeṣu ca\nniścintaḥ svaśarīre 'pi nirāśaḥ śobhate budhaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-85",
+          "label": "Sanskrit verse 18.85",
+          "text": "tuṣṭiḥ sarvatra dhīrasya yathāpatitavartinaḥ\nsvacchandaṃ carato deśān yatrāstamitaśāyinaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-86",
+          "label": "Sanskrit verse 18.86",
+          "text": "patatūdetu vā deho nāsya cintā mahātmanaḥ\nsvabhāvabhūmiviśrāntivismṛtāśeṣasaṃsṛteḥ //"
+        },
+        {
+          "id": "ashtavakra-18-87",
+          "label": "Sanskrit verse 18.87",
+          "text": "akiṃcanaḥ kāmacāro nirdvandvaś chinnasaṃśayaḥ\nasaktaḥ sarvabhāveṣu kevalo ramate budhaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-88",
+          "label": "Sanskrit verse 18.88",
+          "text": "nirmamaḥ śobhate dhīraḥ samaloṣṭāśmakāñcanaḥ\nsubhinnahṛdayagranthir vinirdhūtarajastamaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-89",
+          "label": "Sanskrit verse 18.89",
+          "text": "sarvatrānavadhānasya na kiṃcid vāsanā hṛdi\nmuktātmano vitṛptasya tulanā kena jāyate //"
+        },
+        {
+          "id": "ashtavakra-18-90",
+          "label": "Sanskrit verse 18.90",
+          "text": "jānann api na jānāti paśyann api na paśyati\nbruvann api na ca brūte ko 'nyo nirvāsanād ṛte //"
+        },
+        {
+          "id": "ashtavakra-18-91",
+          "label": "Sanskrit verse 18.91",
+          "text": "bhikṣur vā bhūpatir vāpi yo niṣkāmaḥ sa śobhate\nbhāveṣu galitā yasya śobhanāśobhanā matiḥ //"
+        },
+        {
+          "id": "ashtavakra-18-92",
+          "label": "Sanskrit verse 18.92",
+          "text": "kva svācchandyaṃ kva saṅkocaḥ kva vā tattvaviniścayaḥ\nnirvyājārjavabhūtasya caritārthasya yoginaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-93",
+          "label": "Sanskrit verse 18.93",
+          "text": "ātmaviśrāntitṛptena nirāśena gatārtinā\nantar yad anubhūyeta tat kathaṃ kasya kathyate //"
+        },
+        {
+          "id": "ashtavakra-18-94",
+          "label": "Sanskrit verse 18.94",
+          "text": "supto 'pi na suṣuptau ca svapne 'pi śayito na ca\njāgare 'pi na jāgarti dhīras tṛptaḥ pade pade //"
+        },
+        {
+          "id": "ashtavakra-18-95",
+          "label": "Sanskrit verse 18.95",
+          "text": "jñaḥ sacinto 'pi niścintaḥ sendriyo 'pi nirindriyaḥ\nsabuddhir api nirbuddhiḥ sāhaṅkāro 'nahaṃkṛtiḥ //"
+        },
+        {
+          "id": "ashtavakra-18-96",
+          "label": "Sanskrit verse 18.96",
+          "text": "na sukhī na ca vā duḥkhī na virakto na saṅgavān\nna mumukṣur na vā mukto na kiṃcin na ca kiṃcana //"
+        },
+        {
+          "id": "ashtavakra-18-97",
+          "label": "Sanskrit verse 18.97",
+          "text": "vikṣepe 'pi na vikṣiptaḥ samādhau na samādhimān\njāḍye 'pi na jaḍo dhanyaḥ pāṇḍitye 'pi na paṇḍitaḥ //"
+        },
+        {
+          "id": "ashtavakra-18-98",
+          "label": "Sanskrit verse 18.98",
+          "text": "mukto yathāsthitisvasthaḥ kṛtakartavyanirvṛtaḥ\nsamaḥ sarvatra vaitṛṣṇyān na smaraty akṛtaṃ kṛtam //"
+        },
+        {
+          "id": "ashtavakra-18-99",
+          "label": "Sanskrit verse 18.99",
+          "text": "na prīyate vandyamāno nindyamāno na kupyati\nnaivodvijati maraṇe jīvane nābhinandati //"
+        },
+        {
+          "id": "ashtavakra-18-100",
+          "label": "Sanskrit verse 18.100",
+          "text": "na dhāvati janākīrṇaṃ nāraṇyam upaśāntadhīḥ\nyathātathā yatratatra sama evāvatiṣṭhate //"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Chapter 19",
+      "passages": [
+        {
+          "id": "ashtavakra-19-1",
+          "label": "Sanskrit verse 19.1",
+          "text": "janaka uvāca\ntattvavijñānasandaṃśam ādāya hṛdayodarāt\nnānāvidhaparāmarśaśalyoddhāraḥ kṛto mayā //"
+        },
+        {
+          "id": "ashtavakra-19-2",
+          "label": "Sanskrit verse 19.2",
+          "text": "kva dharmaḥ kva ca vā kāmaḥ kva cārthaḥ kva vivekitā\nkva dvaitaṃ kva ca vādvaitaṃ svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-3",
+          "label": "Sanskrit verse 19.3",
+          "text": "kva bhūtaṃ kva bhaviṣyad vā vartamānam api kva vā\nkva deśaḥ kva ca vā nityaṃ svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-4",
+          "label": "Sanskrit verse 19.4",
+          "text": "kva cātmā kva ca vānātmā kva śubhaṃ kvāsubhaṃ yathā\nkva cintā kva ca vācintā svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-5",
+          "label": "Sanskrit verse 19.5",
+          "text": "kva svapnaḥ kva suṣuptir vā kva ca jāgaraṇaṃ tathā\nkva turiyaṃ bhayaṃ vāpi svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-6",
+          "label": "Sanskrit verse 19.6",
+          "text": "kva dūraṃ kva samīpaṃ vā bahyaṃ kvābhyantaraṃ kva vā\nkva sthūlaṃ kva ca vā sūkṣmaṃ svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-7",
+          "label": "Sanskrit verse 19.7",
+          "text": "kva mṛtyurjīvitaṃ vā kva lokāḥ kvāsya kva laukikam\nkva layaḥ kva samādhir vā svamahimni sthitasya me //"
+        },
+        {
+          "id": "ashtavakra-19-8",
+          "label": "Sanskrit verse 19.8",
+          "text": "alaṃ trivargakathayā yogasya kathayāpy alam\nalaṃ vijñānakathayā viśrāntasya mamātmani //"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Chapter 20",
+      "passages": [
+        {
+          "id": "ashtavakra-20-1",
+          "label": "Sanskrit verse 20.1",
+          "text": "janaka uvāca\nkva bhūtāni kva deho vā kvendriyāṇi kva vā manaḥ\nkva śūnyaṃ kva ca nairāśyaṃ matsvarūpe nirañjane //"
+        },
+        {
+          "id": "ashtavakra-20-2",
+          "label": "Sanskrit verse 20.2",
+          "text": "kva śāstraṃ kvātmavijñānaṃ kva vā nirviṣayaṃ manaḥ\nkva tṛptiḥ kva vitṛṣṇatvaṃ gatadvandvasya me sadā //"
+        },
+        {
+          "id": "ashtavakra-20-3",
+          "label": "Sanskrit verse 20.3",
+          "text": "kva vidyā kva ca vāvidyā kvāhaṃ kvedaṃ mama kva vā\nkva bandhaḥ kva ca vā mokṣaḥ svarūpasya kva rūpitā //"
+        },
+        {
+          "id": "ashtavakra-20-4",
+          "label": "Sanskrit verse 20.4",
+          "text": "kva prārabdhāni karmāṇi jīvanmuktir api kva vā\nkva tad videhakaivalyaṃ nirviśeṣasya sarvadā //"
+        },
+        {
+          "id": "ashtavakra-20-5",
+          "label": "Sanskrit verse 20.5",
+          "text": "kva kartā kva ca vā bhoktā niṣkriyaṃ sphuraṇaṃ kva vā\nkvāparokṣaṃ phalaṃ vā kva niḥsvabhāvasya me sadā //"
+        },
+        {
+          "id": "ashtavakra-20-6",
+          "label": "Sanskrit verse 20.6",
+          "text": "kva lokaḥ kva mumukṣur vā kva yogī jñānavān kva vā\nkva baddhaḥ kva ca vā muktaḥ svasvarūpe 'ham advaye //"
+        },
+        {
+          "id": "ashtavakra-20-7",
+          "label": "Sanskrit verse 20.7",
+          "text": "kva sṛṣṭiḥ kva ca saṃhāraḥ kva sādhyaṃ kva ca sādhanam\nkva sādhakaḥ kva siddhir vā svasvarūpe 'ham advaye //"
+        },
+        {
+          "id": "ashtavakra-20-8",
+          "label": "Sanskrit verse 20.8",
+          "text": "kva pramātā pramāṇaṃ vā kva prameyaṃ kva ca pramā\nkva kiṃcit kva na kiṃcid vā sarvadā vimalasya me //"
+        },
+        {
+          "id": "ashtavakra-20-9",
+          "label": "Sanskrit verse 20.9",
+          "text": "kva vikṣepaḥ kva caikagryaṃ kva nirbodhaḥ kva mūḍhatā\nkva harṣaḥ kva viṣādo vā sarvadā niṣkriyasya me //"
+        },
+        {
+          "id": "ashtavakra-20-10",
+          "label": "Sanskrit verse 20.10",
+          "text": "kva caiṣa vyavahāro vā kva ca sā paramārthatā\nkva sukhaṃ kva ca vā dukhaṃ nirvimarśasya me sadā //"
+        },
+        {
+          "id": "ashtavakra-20-11",
+          "label": "Sanskrit verse 20.11",
+          "text": "kva māyā kva ca saṃsāraḥ kva prītir viratiḥ kva vā\nkva jīvaḥ kva ca tadbrahma sarvadā vimalasya me //"
+        },
+        {
+          "id": "ashtavakra-20-12",
+          "label": "Sanskrit verse 20.12",
+          "text": "kva pravṛttir nirvṛttir vā kva muktiḥ kva ca bandhanam\nkūṭasthanirvibhāgasya svasthasya mama sarvadā //"
+        },
+        {
+          "id": "ashtavakra-20-13",
+          "label": "Sanskrit verse 20.13",
+          "text": "kvopadeśaḥ kva vā śāstraṃ kva śiṣyaḥ kva ca vā guruḥ\nkva cāsti puruṣārtho vā nirupādheḥ śivasya me //"
+        },
+        {
+          "id": "ashtavakra-20-14",
+          "label": "Sanskrit verse 20.14",
+          "text": "kva cāsti kva ca vā nāsti kvāsti caikaṃ kva ca dvayam\nbahunātra kim uktena kiṃcin nottiṣṭhate mama //"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+/* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { createReadStream, statSync } from "node:fs";
+import { resolve, extname, sep } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
+const build = resolve(process.env.HDC_SITE_DIR || "site");
+const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
+  ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
+const prefix = "/devotional/";
+const server = createServer((req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  if (!url.pathname.startsWith(prefix)) return res.writeHead(404).end();
+  const local = decodeURIComponent(url.pathname.slice(prefix.length));
+  const filename = resolve(build, !local || local.endsWith("/") ? local + "index.html" : local);
+  if (!filename.startsWith(build + sep)) return res.writeHead(404).end();
+  try {
+    if (!statSync(filename).isFile()) return res.writeHead(404).end();
+  } catch { return res.writeHead(404).end(); }
+  res.writeHead(200, {"Content-Type":mime[extname(filename)] || "application/octet-stream"});
+  createReadStream(filename).pipe(res);
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const base = "http://127.0.0.1:" + server.address().port + prefix;
+const browser = await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+const {mkdirSync}=await import('node:fs');
+const catalogue=(await import('node:fs')).readdirSync(resolve(build,'categories'),{withFileTypes:true}).filter(d=>d.isDirectory()&&/^[0-9]/.test(d.name)).map(d=>'categories/'+d.name+'/');
+const routes=[
+ ['',null],['find/','discovery'],['ask-library/','discovery'],['explore/','discovery'],
+ ['master-index/','discovery'],['library/','library'],['reader/','reader'],
+ ['reader/bhagavad-gita/chapter-2/','reader'],['reader/companion/','reader'],
+ ['panchang/','calendar'],['hindu-calendar/','calendar'],['date-converter/','calendar'],['tools/indian-ephemeris/','calendar'],
+ ['tools/','practice'],['tools/puja-companion/','practice'],['tools/recitation-studio/','practice'],['tools/feedback/','practice'],
+ ['works/hanuman-chalisa/','reader'],[catalogue[0],'catalogue'],
+ ['about/','editorial'],['foreword/','editorial'],['legal/','editorial'],['legal/privacy/','editorial'],['disclaimer/','editorial'],
+];
+const shots=process.env.HDC_SHOTS;
+if(shots)mkdirSync(shots,{recursive:true});
+try{
+ let visits=0;
+ for(const [width,mode] of [[320,'soft'],[390,'dark'],[390,'soft'],[1440,'dark']]){
+   const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});
+   await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+   await p.addInitScript(value=>{try{localStorage.setItem('dhc-blend-display',value)}catch{}},mode);
+   const failures=[];
+   p.on('pageerror',e=>failures.push(e.stack||e.message));
+   for(const [route,scene] of routes){
+     failures.length=0;
+     const r=await p.goto(base+route,{waitUntil:'load'});
+     assert.equal(r.status(),200,route);
+     await p.locator('h1:visible').first().waitFor();
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${mode} ${width} ${route} overflow`);
+     if(scene){
+       const actual=await p.locator('[data-hdc-living-scene]').getAttribute('data-hdc-living-scene');
+       assert.equal(actual,scene,route);
+       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),/24, 54, 91/,route);
+       if(width<500){
+         const dock=p.locator('.hdc-bottom-navigation');
+         await dock.waitFor();
+         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),/20, 45, 73/,route);
+         for(const a of await dock.locator('a,button').all()){
+           const b=await a.boundingBox();
+           assert(b?.width>=44&&b?.height>=44,`${route} dock ${JSON.stringify(b)}`);
+         }
+       }
+     }
+     if(['find/','library/','panchang/'].includes(route)){
+       const hero=p.locator('.sc-room-gateway .sc-room-rail');
+       assert.match(await hero.evaluate(e=>getComputedStyle(e).backgroundImage),/24, 54, 91/);
+       assert.notEqual(await hero.locator('.sc-rail-art').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
+       assert(await hero.locator('.sig-room-seal svg').count());
+       assert.equal(await hero.locator('.sig-room-seal').evaluate(e=>getComputedStyle(e).animationName),'none');
+     }
+     if(route.startsWith('legal/'))assert(await p.locator('[data-legal-policy-body] h1').count());
+     if(route==='reader/bhagavad-gita/chapter-2/')assert(await p.locator('#gita-2-47').count());
+     assert.deepEqual(failures,[],route);
+     visits++;
+     if(shots&&width===390&&mode==='soft'&&['','find/','library/','reader/','panchang/','tools/','legal/'].includes(route)){
+       await p.screenshot({path:resolve(shots,(route.replaceAll('/','')||'darshan')+'.png'),animations:'disabled'});
+     }
+   }
+   await p.close();
+ }
+ const forced=await browser.newPage({viewport:{width:390,height:920},forcedColors:'active',reducedMotion:'reduce',serviceWorkers:'block'});
+ await forced.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ for(const route of ['find/','library/','panchang/']){
+   await forced.goto(base+route,{waitUntil:'domcontentloaded'});
+   const seal=forced.locator('.sc-room-gateway .sig-room-seal');
+   await seal.waitFor({state:'hidden'});
+   assert(await forced.locator('.hdc-bottom-navigation').evaluate(e=>{const c=getComputedStyle(e).backgroundColor;return /^rgb\(/.test(c)&&!/rgba/.test(c)}));
+   assert(await forced.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }
+ await forced.close();
+ console.log('PASS',visits,'page visits; common header and touch-size dock, individual gateway art, policy body and original verse anchor, no overflow or page errors; forced colors passed on three gateways');
+}finally{await browser.close();server.close();}

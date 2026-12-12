@@ -387,6 +387,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
 
 function converterOutput(root, rows) {
   const output = root.querySelector("[data-converter-output]");
+  output.querySelector("[data-converter-matches]").replaceChildren();
   output.hidden = false;
   renderRows(output.querySelector("dl"), rows);
 }
@@ -512,11 +513,15 @@ function setupConverter(root, state) {
   scopeContext(root, state, date.value);
   date.addEventListener("change", () => scopeContext(root, state, date.value));
   const modeButtons = root.querySelectorAll("[name=abp-converter-mode]");
-  const updateMode = () => {
+  const updateMode = (event) => {
     const mode = root.querySelector("[name=abp-converter-mode]:checked").value;
     root.querySelector("[data-converter-gregorian-form]").hidden = mode !== "gregorian";
     root.querySelector("[data-converter-hindu-form]").hidden = mode !== "hindu";
     root.querySelector("[data-converter-output]").hidden = true;
+    if (event) {
+      root._converterGeneration = (root._converterGeneration || 0) + 1;
+      setStatus(root, "Choose a date to convert.");
+    }
   };
   modeButtons.forEach((button) => button.addEventListener("change", updateMode));
   const convert = (operation) => {
