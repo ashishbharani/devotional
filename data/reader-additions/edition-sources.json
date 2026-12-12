@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-13",
   "editions": {
     "hanuman-chalisa": {
       "languageLabel": "Traditional Awadhi in Devanagari",
@@ -144,6 +144,28 @@
       "note": "Complete poem as transcribed in this facsimile-based witness, from invocation through colophon. Source block grouping and reading format adapted; publisher’s preface omitted. No translation.",
       "download": "gunamala.json",
       "sha256": "d206f36b26e40eb4cbfdb830f91fecf52610cf3ad313876c0001b9ad2bae8da2"
+    },
+    "yamuna-catuhshloki": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Sadanori Ishitobi (data entry and contribution), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_yAmuna-catuHzlokI.xml",
+      "sourceSha256": "bdb8ee2b300de0cab4248da40284bf2f58fd1fa3508259ede7aad6beb16464a7",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Complete 4-verse original Sanskrit text of the GRETIL witness. Duplicate analytical notes are excluded. Reading labels and format adapted; no translation or audio.",
+      "download": "yamuna-catuhshloki.json",
+      "sha256": "00fe20324faac34f731f5fb840d0d5c42a22cf24051a51f7ff042bbb8aa67a9c"
+    },
+    "yamuna-stotraratna": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Sadanori Ishitobi (data entry and contribution), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_yAmuna-stotraratna.xml",
+      "sourceSha256": "3f8c95fe4e077bc6c7f900b1ae2efdfa1de9c0cfd57bc7d05a1561b03a461fc0",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Complete 64-verse original Sanskrit text of the GRETIL witness. Duplicate analytical notes are excluded. Reading labels and format adapted; no translation or audio.",
+      "download": "yamuna-stotraratna.json",
+      "sha256": "a38a94c8d54cabe10b0261957b883e0029507696b6c2ec3bdc85eb26234102b2"
     }
   }
 }

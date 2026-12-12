@@ -36,6 +36,8 @@ try {
   ['tiruppavai','tiruppavai-1','ta',10],
   ['manache-shlok','manache-1','mr',25],
   ['gunamala','gunamala-1','as',5],
+  ['yamuna-catuhshloki','yamuna-catuhshloki-1','sa-Latn',4],
+  ['yamuna-stotraratna','yamuna-stotraratna-1','sa-Latn',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -116,5 +118,5 @@ try {
  assert.equal(await nojs.locator('[data-reader-passage]').count(),43);
  assert(await nojs.locator('#chalisa-chaupai-40').isVisible());
  await nojs.close();
- console.log('PASS thirteen private-preview native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
+ console.log('PASS fifteen native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
 } finally { await browser.close(); server.close(); }

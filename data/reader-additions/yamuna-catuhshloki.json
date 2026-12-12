@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "yamuna-catuhshloki",
+  "title": "Yāmuna’s Catuḥślokī",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Sadanori Ishitobi and GRETIL",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Four verses in praise of Śrī",
+      "passages": [
+        {
+          "id": "yamuna-catuhshloki-1",
+          "label": "Sanskrit verse 1",
+          "text": "kāntas te puruṣottamaḥ phaṇipatiḥ śayyāsanaṃ vāhanaṃ vedātmā vihageśvaro yavanikā māyā jaganmohinī |\nbrahmādisuravrajaḥ sadayitas tvaddāsadāsīgaṇaḥ śrīr ity eva ca nāma te bhagavati ! brūmaḥ kathaṃ tvāṃ vayam ||"
+        },
+        {
+          "id": "yamuna-catuhshloki-2",
+          "label": "Sanskrit verse 2",
+          "text": "yasyās te mahimānam ātmana iva tvadvallabho 'pi prabhur nālaṃ mātum iyattayā niravadhiṃ nityānukūlaṃ svataḥ |\ntām tvāṃ dāsa iti, prapanna iti ca stoṣyāmy ahaṃ nirbhayo lokaikeśvari lokanāthadayite dānte dayāṃ te vidan ||"
+        },
+        {
+          "id": "yamuna-catuhshloki-3",
+          "label": "Sanskrit verse 3",
+          "text": "śreyo tvatkaruṇānirīkṣaṇasudhāsandhukṣaṇād rakṣyate naṣṭaṃ prāk tadalābhas tribhuvanaṃ saṃpraty anantodayam |\nśreyo na hy aravindalocanamanaḥkāntāprasādād ṛte saṃsṛtyakṣaravaiṣṇavādhvasu nṛṇāṃ saṃbhāvyate karhicit ||"
+        },
+        {
+          "id": "yamuna-catuhshloki-4",
+          "label": "Sanskrit verse 4",
+          "text": "śāntānantamahāvibhūti paraṃ yad brahma rūpaṃ harer mūrtaṃ brahma tato 'pi tat priyataraṃ rūpaṃ yad atyadbhutam |\nyāny anyāni yathāsukhaṃ viharato rūpāṇi sarvāṇi tāny āhuḥ svair anurūparūpavibhavair gāḍhopagūḍhāni te ||"
+        }
+      ]
+    }
+  ]
+}
