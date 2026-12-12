@@ -34,3 +34,10 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
 .hdc-gita-picker button, .hdc-gita-picker select { min-height: 44px; max-width: 100%; padding: .25rem .6rem; margin-block: .2rem; border: 1px solid currentColor; border-radius: .35rem; color: inherit; background: transparent; font: inherit; }
 .hdc-gita-picker button:disabled { opacity: .6; }
 .hdc-gita-picker [data-gita-text] { white-space: pre-line; overflow-wrap: anywhere; }
+
+.hdc-reader-listen :is(button, select) { min-inline-size: 44px; }
+.hdc-reader-listen audio { display: block; inline-size: min(100%, 32rem); min-block-size: 54px; }
+.hdc-reader-listen details { margin-block: 1rem; }
+.hdc-reader-listen [data-listen-progress] { font-weight: 650; }
+.hdc-reader-listen [data-listen-status]:empty { display: none; }
+@media print { .hdc-reader .hdc-reader-listen { display: none; } }

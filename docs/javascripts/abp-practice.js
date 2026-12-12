@@ -60,6 +60,216 @@
     try{if(!record)throw new Error('Unavailable local records');const result=record.write(edit(record.get()));if(!result.persisted)status.textContent='Storage is unavailable. Changes work for this visit only.';return result.value;}
     catch(_){unavailable(status);return null;}
   }
+  function initListen(root, passages, verseSelector, active, signal) {
+    const panel = root.querySelector('[data-reader-listen]');
+    if (!panel) return () => {};
+    const q = s => panel.querySelector(s), device = q('[data-listen-device]'), human = q('[data-listen-human]'), audio = q('[data-listen-audio]');
+    const play = q('[data-listen-play]'), prev = q('[data-listen-prev]'), next = q('[data-listen-next]');
+    const start = q('[data-listen-start]'), speed = q('[data-listen-speed]'), kind = q('[data-listen-text]');
+    const progress = q('[data-listen-progress]'), status = q('[data-listen-status]');
+    let engine;
+    try { engine = window.speechSynthesis; } catch (_) { /* browser policy */ }
+    const listenKey = 'hdc-listen-v1';
+    const route = location.pathname;
+    let saved = null;
+    const own = v => v && typeof v === 'object' && !Array.isArray(v) && v.version === 1;
+    try {
+      const stored = JSON.parse(localStorage.getItem(listenKey));
+      if (own(stored)) {
+        if ([0.75,1,1.25].includes(stored.rate)) speed.value = String(stored.rate);
+        if (stored.places && Object.hasOwn(stored.places, route) && passages.some(p=>p.id===stored.places[route]))
+          saved = stored.places[route];
+      }
+    } catch (_) { /* memory-only fallback */ }
+    let cursor = Math.max(0, passages.indexOf(active())), positioned = false, speaking = false, speech = null, generation = 0;
+    const savePlace = () => {
+      saved = passages[cursor].id;
+      start.querySelector('[value="saved"]').disabled = false;
+      try {
+        const raw = localStorage.getItem(listenKey);
+        const old = raw ? JSON.parse(raw) : {version:1};
+        if (!own(old)) return;  // never clobber a newer/unrecognized record
+        const places = Object.fromEntries(Object.entries(old.places || {}).filter(([p,id]) =>
+          /^\/.+\/reader\/(?:bhagavad-gita|hanuman-chalisa)\/chapter-[1-9]\d*\/$/.test(p) &&
+          /^(?:gita|chalisa)-[a-z0-9-]+$/.test(id) && p !== route).slice(-29));
+        places[route] = saved;
+        localStorage.setItem(listenKey, JSON.stringify({version:1,rate:Number(speed.value),places}));
+      } catch (_) { /* controls remain usable for this visit */ }
+    };
+    const describe = () => {
+      play.textContent = speaking ? 'Pause' : 'Play';
+      const current = positioned ? cursor : Math.max(0, passages.indexOf(active()));
+      const passage = passages[current];
+      progress.textContent = `Passage ${current+1} of ${passages.length}: ${passage.querySelector('h2').textContent.trim()}`;
+      prev.disabled = current === 0;
+      next.disabled = current === passages.length - 1;
+    };
+    const stopSpeech = () => {
+      ++generation;
+      const started = !!speech;
+      speech = null; speaking = false;
+      if (started) try { engine.cancel(); } catch (_) { /* unsupported */ }
+      describe();
+    };
+    let rememberRecording = () => {};
+    const stop = () => { stopSpeech(); rememberRecording(); if (audio && !audio.paused) audio.pause(); };
+    const on = (el, type, fn) => el?.addEventListener(type, fn, {signal});
+    on(panel,'toggle',()=>{ if(!panel.open) stop(); });
+    on(human,'toggle',()=>{ if(!human.open&&!audio.paused) audio.pause(); });
+    on(audio,'play',()=>{ if(speaking) { stopSpeech(); status.textContent='Device read-aloud paused.'; } });
+    if (audio) {
+      const recordingKey = 'hdc-listen-recording-gita-1-v1', resume = q('[data-listen-human-resume]');
+      const humanSpeed = q('[data-listen-human-speed]'), humanStatus = q('[data-listen-human-status]');
+      let time = 0, rate = 1, pendingSeek = null;
+      try {
+        const value = JSON.parse(localStorage.getItem(recordingKey));
+        if (value?.version === 1) {
+          if (Number.isFinite(value.time) && value.time >= 0 && value.time < 3600) time=value.time;
+          if ([0.75,1,1.25].includes(value.rate)) rate=value.rate;
+        }
+      } catch (_) { /* use in-page state */ }
+      const stamp = n => `${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
+      const showResume = () => {resume.hidden=time<2;resume.textContent='Resume recording at '+stamp(time);};
+      const save = () => {
+        try {
+          const raw = localStorage.getItem(recordingKey);
+          if (!raw || JSON.parse(raw)?.version === 1) localStorage.setItem(recordingKey,JSON.stringify({version:1,time,rate}));
+        } catch (_) { /* use in-page state */ }
+        showResume();
+      };
+      const seek = () => {
+        if (pendingSeek === null || !Number.isFinite(audio.duration)) return;
+        if (pendingSeek < audio.duration - 1) audio.currentTime = pendingSeek;
+        pendingSeek = null;
+      };
+      on(audio,'loadedmetadata',seek);
+      rememberRecording = () => {if (!audio.ended && audio.currentTime>=2) {time=audio.currentTime;save();}};
+      on(audio,'pause',rememberRecording);
+      on(audio,'ended',()=>{time=0;save();});
+      on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.playbackRate=rate;save();});
+      on(resume,'click',()=>{
+        pendingSeek=time;
+        seek();
+        audio.play().catch(()=>{pendingSeek=null;humanStatus.textContent='The recording could not play. Check the connection and try again.';});
+      });
+      on(audio,'error',()=>{humanStatus.textContent='The recording could not load. Check the connection and try again.';});
+      on(audio,'playing',()=>{humanStatus.textContent='';});
+      humanSpeed.value=String(rate);audio.defaultPlaybackRate=rate;audio.playbackRate=rate;showResume();
+      q('[data-listen-human-options]').hidden=false;
+    }
+    if (!engine || typeof window.SpeechSynthesisUtterance !== 'function') {
+      device.hidden = false; panel.hidden = false;
+      for (const el of device.querySelectorAll('select,button')) el.disabled = true;
+      status.textContent = 'Device read-aloud is unavailable in this browser. The written text is available below.';
+      return stop;
+    }
+    function suitableVoice(lang) {
+      const requested = lang.toLowerCase().split('-');
+      const language = requested[0], script = requested.find(t=>/^[a-z]{4}$/.test(t));
+      // Do not treat Hindi as a fallback for Awadhi or Sanskrit, or transmit text to remote voices.
+      const voices = engine.getVoices().filter(v => {
+        if (v.localService !== true || typeof v.lang !== 'string') return false;
+        const tag = v.lang.toLowerCase().split('-');
+        const voiceScript = tag.find(t=>/^[a-z]{4}$/.test(t));
+        return tag[0]===language && (!script || voiceScript===script) && (!voiceScript || !['sa','awa'].includes(language) || voiceScript===(script||'deva'));
+      });
+      return voices.find(v=>v.lang?.toLowerCase()===lang.toLowerCase()) || voices.find(v=>v.default) || voices[0];
+    }
+    function spokenText() {
+      const passage = passages[cursor];
+      if (kind.value === 'original') return passage.querySelector(verseSelector);
+      const details = passage.querySelector('[data-reader-translation]');
+      return details && !details.hidden ? details.querySelector('[data-reader-translation-text][lang]') : null;
+    }
+    function speak() {
+      const item = spokenText();
+      // Preserve a pause between verse lines without CSS/browser-dependent innerText.
+      const words = item ? [...item.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim() : '';
+      const lang = item?.getAttribute('lang') || '';
+      let voice;
+      try { voice = lang && suitableVoice(lang); } catch (_) { /* blocked */ }
+      if (!words) { status.textContent = 'No reviewed translation is available for this passage and the selected site language. Choose Original text or change the site language.'; return; }
+      if (!voice) { status.textContent = `No installed voice matches this text (${lang}). No fallback voice will be used.`; return; }
+      const token = ++generation, utterance = new SpeechSynthesisUtterance(words);
+      utterance.voice = voice; utterance.lang = voice.lang; utterance.rate = Number(speed.value);
+      speech = utterance; speaking = true;
+      describe();
+      status.textContent = 'Playing device read-aloud.';
+      utterance.onstart = () => { if (generation === token && !signal.aborted) savePlace(); };
+      utterance.onend = () => {
+        if (generation !== token || signal.aborted) return;
+        speech = null; speaking = false;
+        if (cursor === passages.length-1) { describe(); status.textContent = 'End of this reading page.'; return; }
+        cursor++; describe(); speak();
+      };
+      utterance.onerror = () => {
+        if (generation !== token || signal.aborted) return;
+        speech = null; speaking = false; describe();
+        status.textContent = 'This voice could not play. The written text remains available.';
+      };
+      try { engine.speak(utterance); }
+      catch (_) { utterance.onerror(); }
+    }
+    function position() {
+      positioned = true;
+      cursor = start.value === 'first' ? 0 : Math.max(0, passages.findIndex(p=>p.id===(start.value==='saved'?saved:active().id)));
+      describe();
+    }
+    function shift(offset) {
+      if (!positioned) position();
+      const wasPlaying = speaking;
+      stopSpeech();
+      cursor = Math.max(0, Math.min(passages.length-1,cursor+offset));
+      status.textContent = ''; describe();
+      if(wasPlaying) speak();
+    }
+    on(play,'click',()=>{
+      if (speaking) { stopSpeech(); status.textContent = 'Paused at this passage.'; return; }
+      if (audio && !audio.paused) audio.pause();
+      if (!positioned) position();
+      speak();
+    });
+    on(prev,'click',()=>shift(-1)); on(next,'click',()=>shift(1));
+    on(start,'change',()=>{stopSpeech(); position(); status.textContent = '';});
+    for (const setting of [kind,speed]) on(setting,'change',()=>{
+      stopSpeech(); status.textContent = 'Option changed. Press Play to continue.';
+    });
+    const followSelection = () => {
+      if (!speaking && start.value==='selected') {
+        positioned = false;
+        describe();
+      }
+    };
+    on(root.querySelector('[data-reader-select]'),'change',followSelection);
+    on(window,'hashchange',followSelection);
+    on(root,'focusin',event=>{ if(event.target.closest('[data-reader-passage]')) followSelection(); });
+    const reviewedOption=kind.querySelector('[value="reviewed"]');
+    const syncReviewed = () => {
+      reviewedOption.disabled = ![...root.querySelectorAll('[data-reader-translation]:not([hidden]) [data-reader-translation-text][lang]')]
+        .some(el=>el.textContent.trim());
+      if (reviewedOption.disabled && kind.value==='reviewed') {
+        stopSpeech();kind.value='original';
+        status.textContent='No reviewed translation is currently shown. Original text is selected.';
+      }
+    };
+    on(document,'abp-languagechange',()=>{
+      if(kind.value==='reviewed'){stopSpeech();status.textContent='Site language changed. Check the text choice before playing.';}
+    });
+    const observer = new MutationObserver(syncReviewed);
+    on(device,'toggle',()=>{
+      if(device.open){syncReviewed();observer.observe(root,{subtree:true,attributeFilter:['hidden','lang'],childList:true});}
+      else {observer.disconnect();stopSpeech();}
+    });
+    signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+    syncReviewed();
+    if (saved) {
+      start.querySelector('[value="saved"]').disabled = false;
+      if (!location.hash) start.value='saved';
+      position();
+    }
+    device.hidden = false; panel.hidden = false; describe();
+    return stop;
+  }
   function init() {
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
@@ -244,6 +454,7 @@
       render();
       q('[data-reader-query]').value=new URLSearchParams(location.search).get('readerQuery')||'';filterPassage();
       if(byId.has(location.hash.slice(1)))revealPassage(location.hash.slice(1));
+      stop = initListen(root,passages,verseSelector,()=>active,controller.signal);
     }
   }
   window.addEventListener('pagehide',()=>cleanup());
