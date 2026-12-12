@@ -105,6 +105,7 @@ jobs:
           node scripts/test_living_nav_finish.mjs
           uv run python scripts/test_reader_additions.py enabled
           node scripts/test_reader_additions_browser.mjs
+          node scripts/test_reader_listen_browser.mjs
           node scripts/test_dhc_practice_companions.mjs
       - name: Capture exact release witnesses
         run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"

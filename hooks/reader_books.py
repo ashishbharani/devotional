@@ -8,6 +8,8 @@ import os
 import re
 import posixpath
 from pathlib import Path
+from functools import cache
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
@@ -197,6 +199,77 @@ def controls():
 <p data-reader-empty hidden>No matching passage on this reading page.</p>'''
 
 
+
+@cache
+def gita_recording():
+    manifest = ROOT / "data" / "reader-audio" / "gita-chapter-1.json"
+    if not manifest.exists():
+        return None
+    entry = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(entry, dict) or set(entry) != {"file", "title", "credit", "sourceUrl", "license", "licenseUrl", "sha256", "changes"}:
+        raise ValueError("Gita Chapter 1 audio manifest is incomplete")
+    if any(not isinstance(value, str) or not value.strip() for value in entry.values()):
+        raise ValueError("Gita Chapter 1 audio metadata must be non-empty")
+    source, license_url = urlsplit(entry["sourceUrl"]), urlsplit(entry["licenseUrl"])
+    if (not re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.(ogg|opus|mp3|m4a|flac)", entry["file"])
+            or source.scheme != "https" or source.netloc != "commons.wikimedia.org"
+            or license_url.scheme != "https" or license_url.netloc != "creativecommons.org"
+            or (entry["license"], license_url.path) != ("CC BY-SA 4.0", "/licenses/by-sa/4.0/")
+            or (license_url.query or license_url.fragment)
+            or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])):
+        raise ValueError("Gita Chapter 1 audio metadata is invalid")
+    media = ROOT / "docs" / "assets" / "reader-audio" / entry["file"]
+    with media.open("rb") as recording:
+        if hashlib.file_digest(recording, "sha256").hexdigest() != entry["sha256"]:
+            raise ValueError("Gita Chapter 1 audio checksum mismatch")
+    return entry
+
+
+def listen_panel(book, page, relative):
+    if book["id"] not in {"bhagavad-gita", "hanuman-chalisa"}:
+        return ""
+    device = """<details class="hdc-practice-details" data-listen-device hidden><summary>Device read-aloud</summary>
+<p>Spoken by an installed voice, not a traditional chant. Only a voice matching the text language is used.</p>
+<div class="hdc-practice-controls">
+<label>Start from <select data-listen-start><option value="selected">Selected passage</option><option value="saved" disabled>Last listened passage</option><option value="first">Start of this reading page</option></select></label>
+<label>Text <select data-listen-text><option value="original">Original text</option><option value="reviewed" disabled>Reviewed translation, when shown</option></select></label>
+<label>Speed <select data-listen-speed><option value="0.75">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></label>
+</div>
+<div class="hdc-practice-controls">
+<button type="button" data-listen-prev>Previous passage</button>
+<button type="button" data-listen-play>Play</button>
+<button type="button" data-listen-next>Next passage</button>
+</div>
+<p data-listen-progress></p><p data-listen-status role="status" aria-live="polite"></p>
+<p>Pausing keeps your passage. Play starts that passage again.</p>
+</details>"""
+    esc = html.escape
+    audio = ""
+    recording = gita_recording() if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 1 and page["part"] == 1 else None
+    if recording:
+        media = relative("assets/reader-audio") + recording["file"]
+        audio = f"""<details class="hdc-practice-details" data-listen-human><summary>Human recitation</summary>
+<p>A separate human recording of Chapter 1. Playback is not synchronized to this edition’s individual passages.</p>
+<audio controls preload="none" data-listen-audio aria-label="Chapter 1 human recitation" src="{esc(media)}">
+Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file</a>.</audio>
+<div class="hdc-practice-controls" data-listen-human-options hidden>
+<label>Recording speed <select data-listen-human-speed><option value="0.75">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></label>
+<button type="button" data-listen-human-resume hidden>Resume recording</button>
+</div>
+<p data-listen-human-status role="status" aria-live="polite"></p>
+<p><a href="{esc(recording["sourceUrl"])}">{esc(recording["title"])}</a> · {esc(recording["credit"])}
+· <a href="{esc(recording["licenseUrl"])}" rel="license">{esc(recording["license"])}</a>. {esc(recording["changes"])}</p>
+</details>"""
+    hidden = "" if audio else " hidden"
+    return f"""<details class="hdc-practice-details hdc-reader-listen" data-reader-listen{hidden}>
+<summary>Listen</summary>
+<p>Choose how to listen. Audio begins only when you press Play.</p>
+{audio}
+{device}
+<noscript>Device read-aloud requires JavaScript. You can continue with the written text.</noscript>
+</details>"""
+
+
 def render(book, page, all_pages):
     esc = html.escape
     from hooks.reader_translations import digest
@@ -205,7 +278,7 @@ def render(book, page, all_pages):
     back_label = "Edition overview" if book["id"] == "hanuman-chalisa" else "Choose another chapter"
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', controls(),
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', listen_panel(book, page, relative), controls(),
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if page.get("sections"):
         out.append('<nav aria-label="Chalisa sections"><ul>' +
