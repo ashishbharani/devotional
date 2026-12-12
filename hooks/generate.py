@@ -1659,6 +1659,9 @@ def on_page_markdown(markdown, page, config, **kw):
             markdown = markdown.replace(reader_link, library_link)
     if page.file.src_uri == "tools/index.md":
         from hooks.royal_home import gita_picker
+        appearance = str(config.get("extra", {}).get("hdc_cinematic_review")) == "1" and config["extra"].get("hdc_living_festival_release")
+        markdown = markdown.replace("<!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->",
+                                    "- [Festival appearance](#festival-appearance)" if appearance else "")
         markdown = markdown.replace("<!-- HDC_TOOLS_GITA_PICKER -->", gita_picker("../") if PRACTICE_PREVIEW else "")
     if page.file.src_uri == "works/hanuman-chalisa/index.md":
         markdown = markdown.replace("<!-- HDC_HANUMAN_CHALISA -->", page_hanuman_chalisa(load()))

@@ -1,4 +1,6 @@
 {# Explicit V2 release or isolated development preview, never both engines. #}
+{% set tools_only = config.extra.hdc_cinematic_review | string == '1' %}
+{% set appearance_here = not tools_only or (page and page.url == 'tools/') %}
 <aside class="hdc-living" data-living-festival lang="en" aria-label="Festivals and appearance">
  <section class="hdc-season-strip" data-living-season aria-labelledby="hdc-season-title" hidden>
   <div><span class="hdc-season-strip__kicker" data-living-season-kicker>Festival season</span>
@@ -15,10 +17,14 @@
    <p>These are reference-calendar dates, not puja timings. Dates may differ by tradition or location.</p>
    <ul data-living-season-source-list></ul>
   </details>
+  {% if appearance_here %}
   <button type="button" data-living-open-settings>Festival settings</button>
+  {% else %}
+  <a href="{{ config.extra.navigation_base }}tools/#festival-appearance" target="_self">Festival settings in Tools</a>
+  {% endif %}
  </section>
  {% if page and page.is_homepage %}{% include "partials/festival-puja.html" %}{% endif %}
- <details data-living-settings>
+ <details id="festival-appearance" data-living-settings{% if not appearance_here %} hidden inert{% endif %}>
   <summary>Festival appearance{% if not config.extra.hdc_living_festival_release %} — development preview{% endif %}</summary>
   <p>These source-checked calendars identify their city and tradition; they are not universal religious rulings or ritual timetables. Region choices here do not change Panchang settings.{% if not config.extra.hdc_living_festival_release %} English fallback is used for these development controls.{% endif %}</p>
   <label>Appearance <select data-living-mode><option value="auto">Automatic verified festivals</option><option value="original">Original Divine Hindu Cosmos appearance</option></select></label>

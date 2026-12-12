@@ -13,9 +13,12 @@
         {% set child_icon = {'master-index/':'CATEGORIES','find/':'FIND','a-z/':'AZ','favourites/':'FAVOURITES'}.get(child.url) %}
         <li><a href="{{ config.extra.navigation_base }}{{ child.url }}"{% if child == page %} aria-current="page"{% endif %}>{% if child_icon %}{{ icon(child_icon) }}{% endif %}<span>{{ child.title }}</span><span class="hdc-menu-chevron" aria-hidden="true"></span></a></li>
       {% endfor %}
+      {% if item.title == 'TOOLS' and config.extra.hdc_cinematic_review | string == '1' and config.extra.hdc_living_festival_release %}
+        <li><a href="{{ config.extra.navigation_base }}tools/#festival-appearance" target="_self" data-nav-fragment><span>Festival appearance</span><span class="hdc-menu-chevron" aria-hidden="true"></span></a></li>
+      {% endif %}
       </ul>
     {% else %}
-      <a href="{{ config.extra.navigation_base }}{{ item.url }}"{% if item == page %} aria-current="page"{% endif %}>{{ icon(item.title) }}<span>{{ item.title }}</span></a>
+      <a href="{{ config.extra.navigation_base }}{{ item.url }}"{% if item.title == 'HOME' and config.extra.hdc_cinematic_review | string == '1' %} target="_self"{% endif %}{% if item == page %} aria-current="page"{% endif %}>{{ icon(item.title) }}<span>{{ item.title }}</span></a>
     {% endif %}
     </li>
   {% endfor %}

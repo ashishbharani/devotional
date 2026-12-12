@@ -27,6 +27,8 @@ try{
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   for(const route of ["about/","legal/","tools/","find/","library/","panchang/","reader/bhagavad-gita/"]){
    assert((await p.goto(base+route)).ok());
+   assert.equal(await p.locator("[data-share-page]").count(),0,route+" retains public page sharing");
+   assert.equal(await p.locator("#festival-appearance").isVisible(),route==="tools/",route+" Festival Appearance placement");
    const newIcon=p.locator(".hdc-emblem-living-light");
    assert.equal(await newIcon.count(),1); if(width>380)assert(await newIcon.isVisible(),route+" emblem not visible");
    assert.equal(await newIcon.evaluate(async x=>{await x.decode();return x.naturalWidth}),256);
@@ -88,6 +90,24 @@ try{
    await p.locator('.hdc-bottom-navigation button[aria-label="Open Tools menu"]').click();
    const menu=p.getByRole("navigation",{name:"Main navigation",exact:true});
    assert(await menu.getByRole("link",{name:"Site tools",exact:true}).isVisible());
+   await menu.getByRole("link",{name:"Festival appearance",exact:true}).click();
+   await p.waitForURL(base+"tools/#festival-appearance");
+   const appearance=p.locator("#festival-appearance");
+   assert(await appearance.isVisible());
+   await p.waitForFunction(()=>document.getElementById("festival-appearance").open);
+   await p.goto(base+"master-index/");
+   assert.equal(await p.locator("[data-share-page]").count(),0);
+   assert.equal(await p.getByText("Festival appearance",{exact:true}).filter({visible:true}).count(),0);
+   assert.equal(await p.locator("#festival-appearance").isVisible(),false);
+   const home=p.locator(".hdc-bottom-navigation").getByRole("link",{name:"Home",exact:true});
+   assert.equal(await home.getAttribute("target"),"_self");
+   await p.evaluate(()=>window.beforeDhcHomeReturn=true);
+   await home.click();
+   await p.waitForURL(base);
+   await p.locator("#ghat-home-title").waitFor({state:"visible"});
+   assert.equal(await p.evaluate(()=>window.beforeDhcHomeReturn),undefined);
+   assert.equal(await p.locator("#welcome").isVisible(),true);
+   assert.equal(await p.locator("#darshan").isVisible(),false);
   }
   await p.close();
  }

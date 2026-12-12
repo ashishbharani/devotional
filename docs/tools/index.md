@@ -41,6 +41,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 - [Hindu Calendar](../hindu-calendar.md)
 - [Date Converter](../date-converter.md)
 - [Indian Ephemeris](indian-ephemeris/index.md)
+<!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->
 
 ## Practise and save
 
