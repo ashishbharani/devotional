@@ -15,6 +15,8 @@ description: Ashish Bharani introduces the personal purpose behind this free dev
 
 > A seeker, a learner, and a humble compiler of our rich devotional heritage.
 
+Looking for directions rather than the project’s story? [Find out how to use the site](help.md).
+
 ## How It All Began
 
 This project began in the simplest possible way. I was only making a list for my own personal use – something that would keep devotional works organised and make them easier for me to find whenever I needed them. Then I thought of my mother. She is deeply religious, so I felt that a well-organised collection of prayers, mantras, hymns and other devotional works could be useful to her as well.

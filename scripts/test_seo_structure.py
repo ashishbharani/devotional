@@ -92,6 +92,16 @@ assert not collisions, collisions[:5]
 assert maintenance >= 20
 material = json.loads((site / 'search/search_index.json').read_text(encoding='utf-8'))
 assert not any(doc['location'].startswith('development/') for doc in material['docs'])
+help_page = site / 'help/index.html'
+technical_page = site / 'development/index.html'
+help_html = help_page.read_text(encoding='utf-8')
+technical_html = technical_page.read_text(encoding='utf-8')
+assert Head(help_html).canonical in locs
+assert Head(technical_html).canonical not in locs
+assert Head(technical_html).meta['robots'] == 'noindex,follow'
+assert 'Help using Divine Hindu Cosmos' in help_html and 'Suggestion / Report Issue' in help_html
+assert 'Archived preview and integration checks' in technical_html
+
 error = (site / '404.html').read_text(encoding='utf-8')
 assert Head(error).meta['robots'] == 'noindex,follow'
 for route in ('find/', 'master-index/', 'library/', 'tools/feedback/'):
