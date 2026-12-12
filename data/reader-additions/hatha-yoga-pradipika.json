@@ -1,0 +1,2001 @@
+{
+  "schema": 1,
+  "id": "hatha-yoga-pradipika",
+  "title": "Hatha Yoga Pradipika",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen; data entry not named",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Upadeśa 1",
+      "openingNote": "haṭha-yoga-pradīpikā (1) prathamopadeśaḥ",
+      "passages": [
+        {
+          "id": "hatha-yoga-1-1",
+          "label": "Sanskrit verse 1.1",
+          "text": "śrī-ādi-nāthāya namo'stu tasmai\nyenopadiṣṭā haṭha-yoga-vidyā /\nvibhrājate pronnata-rāja-yogam\nāroḍhum icchor adhirohiṇīva //"
+        },
+        {
+          "id": "hatha-yoga-1-2",
+          "label": "Sanskrit verse 1.2",
+          "text": "praṇamya śrī-guruṃ nāthaṃ svātmārāmeṇa yoginā /\nkevalaṃ rāja-yogāya haṭha-vidyopadiśyate //"
+        },
+        {
+          "id": "hatha-yoga-1-3",
+          "label": "Sanskrit verse 1.3",
+          "text": "bhrāntyā bahumata-dhvānte rāja-yogam ajānatām /\nhaṭha-pradīpikāṃ dhatte svātmārāmaḥ kṛpākaraḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-4",
+          "label": "Sanskrit verse 1.4",
+          "text": "haṭha-vidyāṃ hi matsyendra-gorakṣādyā vijānate /\nsvātmārāmo'thavā yogī jānīte tat-prasādataḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-5",
+          "label": "Sanskrit verse 1.5",
+          "text": "śrī-ādinātha-matsyendra-śāvarānanda-bhairavāḥ /\ncauraṅgī-mīna-gorakṣa-virūpākṣa-bileśayāḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-6",
+          "label": "Sanskrit verse 1.6",
+          "text": "manthāno bhairavo yogī siddhir buddhaś ca kanthaḍiḥ /\nkoraṃṭakaḥ surānandaḥ siddhapādaś ca carpaṭiḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-7",
+          "label": "Sanskrit verse 1.7",
+          "text": "kānerī pūjyapādaś ca nitya-nātho nirañjanaḥ /\nkapālī bindunāthaś ca kākacaṇḍīśvarāhvayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-8",
+          "label": "Sanskrit verse 1.8",
+          "text": "allāmaḥ prabhudevaś ca ghoḍā colī ca ṭiṃṭiṇiḥ /\nbhānukī nāradevaś ca khaṇḍaḥ kāpālikas tathā //"
+        },
+        {
+          "id": "hatha-yoga-1-9",
+          "label": "Sanskrit verse 1.9",
+          "text": "ity ādayo mahāsiddhā haṭha-yoga-prabhāvataḥ /\nkhaṇḍayitvā kāla-daṇḍaṃ brahmāṇḍe vicaranti te //"
+        },
+        {
+          "id": "hatha-yoga-1-10",
+          "label": "Sanskrit verse 1.10",
+          "text": "aśeṣa-tāpa-taptānāṃ samāśraya-maṭho haṭhaḥ /\naśeṣa-yoga-yuktānām ādhāra-kamaṭho haṭhaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-11",
+          "label": "Sanskrit verse 1.11",
+          "text": "haṭha-vidyā paraṃ gopyā yoginā siddhim icchatā /\nbhaved vīryavatī guptā nirvīryā tu prakāśitā //"
+        },
+        {
+          "id": "hatha-yoga-1-12",
+          "label": "Sanskrit verse 1.12",
+          "text": "surājye dhārmike deśe subhikṣe nirupadrave /\ndhanuḥ pramāṇa-paryantaṃ śilāgni-jala-varjite /\nekānte maṭhikā-madhye sthātavyaṃ haṭha-yoginā //"
+        },
+        {
+          "id": "hatha-yoga-1-13",
+          "label": "Sanskrit verse 1.13",
+          "text": "alpa-dvāram arandhra-garta-vivaraṃ nātyucca-nīcāyataṃ\nsamyag-gomaya-sāndra-liptam amalaṃ niḥśesa-jantūjjhitam /\nbāhye maṇḍapa-vedi-kūpa-ruciraṃ prākāra-saṃveṣṭitaṃ\nproktaṃ yoga-maṭhasya lakṣaṇam idaṃ siddhair haṭhābhyāsibhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-14",
+          "label": "Sanskrit verse 1.14",
+          "text": "evaṃ vidhe maṭhe sthitvā sarva-cintā-vivarjitaḥ /\ngurūpadiṣṭa-mārgeṇa yogam eva samabhyaset //"
+        },
+        {
+          "id": "hatha-yoga-1-15",
+          "label": "Sanskrit verse 1.15",
+          "text": "atyāhāraḥ prayāsaś ca prajalpo niyamāgrahaḥ /\njana-saṅgaś ca laulyaṃ ca ṣaḍbhir yogo vinaśyati //"
+        },
+        {
+          "id": "hatha-yoga-1-16",
+          "label": "Sanskrit verse 1.16",
+          "text": "utsāhāt sāhasād dhairyāt tattva-jñānāś ca niścayāt /\njana-saṅga-parityāgāt ṣaḍbhir yogaḥ prasiddhyati //"
+        },
+        {
+          "id": "hatha-yoga-1-17",
+          "label": "Sanskrit verse 1.17",
+          "text": "atha yama-niyamāḥ\nahiṃsā satyam asteyaṃ brahmacaryaṃ kṣamā dhṛtiḥ /\ndayārjavaṃ mitāhāraḥ śaucaṃ caiva yamā daśa //"
+        },
+        {
+          "id": "hatha-yoga-1-18",
+          "label": "Sanskrit verse 1.18",
+          "text": "tapaḥ santoṣa āstikyaṃ dānam īśvara-pūjanam /\nsiddhānta-vākya-śravaṇaṃ hrīmatī ca tapo hutam /\nniyamā daśa samproktā yoga-śāstra-viśāradaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-19",
+          "label": "Sanskrit verse 1.19",
+          "text": "atha āsanam\nhaṭhasya prathamāṅgatvād āsanaṃ pūrvam ucyate /\nkuryāt tad āsanaṃ sthairyam ārogyaṃ cāṅga-lāghavam //"
+        },
+        {
+          "id": "hatha-yoga-1-20",
+          "label": "Sanskrit verse 1.20",
+          "text": "vaśiṣṭhādyaiś ca munibhir matsyendrādyaiś ca yogibhiḥ /\naṅgīkṛtāny āsanāni kathyante kānicin mayā //"
+        },
+        {
+          "id": "hatha-yoga-1-21",
+          "label": "Sanskrit verse 1.21",
+          "text": "jānūrvor antare samyak kṛtvā pāda-tale ubhe /\nṛju-kāyaḥ samāsīnaḥ svastikaṃ tat pracakṣate //"
+        },
+        {
+          "id": "hatha-yoga-1-22",
+          "label": "Sanskrit verse 1.22",
+          "text": "savye dakṣiṇa-gulphaṃ tu pṛṣṭha-pārśve niyojayet /\ndakṣiṇe'pi tathā savyaṃ gomukhaṃ gomukhākṛtiḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-23",
+          "label": "Sanskrit verse 1.23",
+          "text": "ekaṃ pādaṃ tathaikasmin vinyased uruṇi sthiram /\nitarasmiṃs tathā coruṃ vīrāsanam itīritam //"
+        },
+        {
+          "id": "hatha-yoga-1-24",
+          "label": "Sanskrit verse 1.24",
+          "text": "gudaṃ nirudhya gulphābhyāṃ vyutkrameṇa samāhitaḥ /\nkūrmāsanaṃ bhaved etad iti yoga-vido viduḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-25",
+          "label": "Sanskrit verse 1.25",
+          "text": "padmāsanaṃ tu saṃsthāpya jānūrvor antare karau /\nniveśya bhūmau saṃsthāpya vyomasthaṃ kukkuṭāsanam //"
+        },
+        {
+          "id": "hatha-yoga-1-26",
+          "label": "Sanskrit verse 1.26",
+          "text": "kukkuṭāsana-bandha-stho dorbhyāṃ sambadya kandharām /\nbhaved kūrmavad uttāna etad uttāna-kūrmakam //"
+        },
+        {
+          "id": "hatha-yoga-1-27",
+          "label": "Sanskrit verse 1.27",
+          "text": "pādāṅguṣṭhau tu pāṇibhyāṃ gṛhītvā śravaṇāvadhi /\ndhanur ākarṣaṇaṃ kuryād dhanur-āsanam ucyate //"
+        },
+        {
+          "id": "hatha-yoga-1-28",
+          "label": "Sanskrit verse 1.28",
+          "text": "vāmoru-mūlārpita-dakṣa-pādaṃ\njānor bahir veṣṭita-vāma-pādam /\npragṛhya tiṣṭhet parivartitāṅgaḥ\nśrī-matysanāthoditam āsanaṃ syāt //"
+        },
+        {
+          "id": "hatha-yoga-1-29",
+          "label": "Sanskrit verse 1.29",
+          "text": "matsyendra-pīṭhaṃ jaṭhara-pradīptiṃ\npracaṇḍa-rug maṇḍala-khaṇḍanāstram /\nabhyāsataḥ kuṇḍalinī-prabodhaṃ\ncandra-sthiratvaṃ ca dadāti puṃsām //"
+        },
+        {
+          "id": "hatha-yoga-1-30",
+          "label": "Sanskrit verse 1.30",
+          "text": "prasārya pādau bhuvi daṇḍa-rūpau\ndorbhyāṃ padāgra-dvitayaṃ gṛhītvā /\njānūparinyasta-lalāṭa-deśo\nvased idaṃ paścimatānam āhuḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-31",
+          "label": "Sanskrit verse 1.31",
+          "text": "iti paścimatānam āsanāgryaṃ\npavanaṃ paścima-vāhinaṃ karoti /\nudayaṃ jaṭharānalasya kuryād\nudare kārśyam arogatāṃ ca puṃsām //"
+        },
+        {
+          "id": "hatha-yoga-1-32",
+          "label": "Sanskrit verse 1.32",
+          "text": "dharām avaṣṭabhya kara-dvayena\ntat-kūrpara-sthāpita-nābhi-pārśvaḥ /\nuccāsano daṇḍavad utthitaḥ khe\nmāyūram etat pravadanti pīṭham //"
+        },
+        {
+          "id": "hatha-yoga-1-33",
+          "label": "Sanskrit verse 1.33",
+          "text": "harati sakala-rogān āśu gulmodarādīn\nabhibhavati ca doṣān āsanaṃ śrī-mayūram /\nbahu kadaśana-bhuktaṃ bhasma kuryād aśeṣaṃ\njanayati jaṭharāgniṃ jārayet kāla-kūṭam //"
+        },
+        {
+          "id": "hatha-yoga-1-34",
+          "label": "Sanskrit verse 1.34",
+          "text": "uttānaṃ śabavad bhūmau śayanaṃ tac chavāsanam /\nśavāsanaṃ śrānti-haraṃ citta-viśrānti-kārakam //"
+        },
+        {
+          "id": "hatha-yoga-1-35",
+          "label": "Sanskrit verse 1.35",
+          "text": "caturaśīty āsanāni śivena kathitāni ca /\ntebhyaś catuṣkam ādāya sārabhūtaṃ bravīmy aham //"
+        },
+        {
+          "id": "hatha-yoga-1-36",
+          "label": "Sanskrit verse 1.36",
+          "text": "siddhaṃ padmaṃ tathā siṃhaṃ bhadraṃ veti catuṣṭayam /\nśreṣṭhaṃ tatrāpi ca sukhe tiṣṭhet siddhāsane sadā //"
+        },
+        {
+          "id": "hatha-yoga-1-37",
+          "label": "Sanskrit verse 1.37",
+          "text": "atha siddhāsanam-\nyoni-sthānakam aṅghri-mūla-ghaṭitaṃ kṛtvā dṛḍhaṃ vinyaset\nmeṇḍhre pādam athaikam eva hṛdaye kṛtvā hanuṃ susthiram /\nsthāṇuḥ saṃyamitendriyo'cala-dṛśā paśyed bhruvor antaraṃ\nhy etan mokṣa-kapāṭa-bheda-janakaṃ siddhāsanaṃ procyate //"
+        },
+        {
+          "id": "hatha-yoga-1-38",
+          "label": "Sanskrit verse 1.38",
+          "text": "meṇḍhrād upari vinyasya savyaṃ gulphaṃ tathopari /\ngulphāntaraṃ ca nikṣipya siddhāsanam idaṃ bhavet //"
+        },
+        {
+          "id": "hatha-yoga-1-39",
+          "label": "Sanskrit verse 1.39",
+          "text": "etat siddhāsanaṃ prāhur anye vajrāsanaṃ viduḥ /\nmuktāsanaṃ vadanty eke prāhur guptāsanaṃ pare //"
+        },
+        {
+          "id": "hatha-yoga-1-40",
+          "label": "Sanskrit verse 1.40",
+          "text": "yameṣv iva mitāhāram ahiṃsā niyameṣv iva /\nmukhyaṃ sarvāsaneṣv ekaṃ siddhāḥ siddhāsanaṃ viduḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-41",
+          "label": "Sanskrit verse 1.41",
+          "text": "caturaśīti-pīṭheṣu siddham eva sadābhyaset /\ndvāsaptati-sahasrāṇāṃ nāḍīnāṃ mala-śodhanam //"
+        },
+        {
+          "id": "hatha-yoga-1-42",
+          "label": "Sanskrit verse 1.42",
+          "text": "ātma-dhyāyī mitāhārī yāvad dvādaśa-vatsaram /\nsadā siddhāsanābhyāsād yogī niṣpattim āpnuyāt //"
+        },
+        {
+          "id": "hatha-yoga-1-43",
+          "label": "Sanskrit verse 1.43",
+          "text": "kim anyair bahubhiḥ pīṭhaiḥ siddhe siddhāsane sati /\nprāṇānile sāvadhāne baddhe kevala-kumbhake /\nutpadyate nirāyāsāt svayam evonmanī kalā //"
+        },
+        {
+          "id": "hatha-yoga-1-44",
+          "label": "Sanskrit verse 1.44",
+          "text": "tathaikāsminn eva dṛḍhe siddhe siddhāsane sati /\nbandha-trayam anāyāsāt svayam evopajāyate //"
+        },
+        {
+          "id": "hatha-yoga-1-45",
+          "label": "Sanskrit verse 1.45",
+          "text": "nāsanaṃ siddha-sadṛśaṃ na kumbhaḥ kevalopamaḥ /\nna khecarī-samā mudrā na nāda-sadṛśo layaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-46",
+          "label": "Sanskrit verse 1.46",
+          "text": "atha padmāsanam-\nvāmorūpari dakṣiṇaṃ ca caraṇaṃ saṃsthāpya vāmaṃ tathā\ndakṣorūpari paścimena vidhinā dhṛtvā karābhyāṃ dṛḍham /\naṅguṣṭhau hṛdaye nidhāya cibukaṃ nāsāgram ālokayet\netad vyādhi-vināśa-kāri yamināṃ padmāsanaṃ procyate //"
+        },
+        {
+          "id": "hatha-yoga-1-47",
+          "label": "Sanskrit verse 1.47",
+          "text": "uttānau caraṇau kṛtvā ūru-saṃsthau prayatnataḥ /\nūru-madhye tathottānau pāṇī kṛtvā tato dṛśau //"
+        },
+        {
+          "id": "hatha-yoga-1-48",
+          "label": "Sanskrit verse 1.48",
+          "text": "nāsāgre vinyased rājad-anta-mūle tu jihvayā /\nuttambhya cibukaṃ vakṣasy utthāpy pavanaṃ śanaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-49",
+          "label": "Sanskrit verse 1.49",
+          "text": "idaṃ padmāsanaṃ proktaṃ sarva-vyādhi-vināśanam /\ndurlabhaṃ yena kenāpi dhīmatā labhyate bhuvi //"
+        },
+        {
+          "id": "hatha-yoga-1-50",
+          "label": "Sanskrit verse 1.50",
+          "text": "kṛtvā sampuṭitau karau dṛḍhataraṃ baddhvā tu padmāsanaṃ\ngāḍhaṃ vakṣasi sannidhāya cibukaṃ dhyāyaṃś ca tac cetasi /\nvāraṃ vāram apānam ūrdhvam anilaṃ protsārayan pūritaṃ\nnyañcan prāṇam upaiti bodham atulaṃ śakti-prabhāvān naraḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-51",
+          "label": "Sanskrit verse 1.51",
+          "text": "padmāsane sthito yogī nāḍī-dvāreṇa pūritam /\nmārutaṃ dhārayed yas tu sa mukto nātra saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-52",
+          "label": "Sanskrit verse 1.52",
+          "text": "atha siṃhāsanam-\ngulphau ca vṛṣaṇasyādhaḥ sīvanyāḥ pārśvayoḥ kṣipet /\ndakṣiṇe savya-gulphaṃ tu dakṣa-gulphaṃ tu savyake //"
+        },
+        {
+          "id": "hatha-yoga-1-53",
+          "label": "Sanskrit verse 1.53",
+          "text": "hastau tu jānvoḥ saṃsthāpya svāṅgulīḥ samprasārya ca /\nvyātta-vaktro nirīkṣeta nāsāgraṃ susamāhitaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-54",
+          "label": "Sanskrit verse 1.54",
+          "text": "siṃhāsanaṃ bhaved etat pūjitaṃ yogi-puṅgavaiḥ /\nbandha-tritaya-sandhānaṃ kurute cāsanottamam //"
+        },
+        {
+          "id": "hatha-yoga-1-55",
+          "label": "Sanskrit verse 1.55",
+          "text": "atha bhadrāsanam-\ngulphau ca vṛṣaṇasyādhaḥ sīvanyāḥ pārśvayoḥ kṣipte /\nsavya-gulphaṃ tathā savye dakṣa-gulphaṃ tu dakṣiṇe //"
+        },
+        {
+          "id": "hatha-yoga-1-56",
+          "label": "Sanskrit verse 1.56",
+          "text": "pārśva-pādau ca pāṇibhyāṃ dṛḍhaṃ baddhvā suniścalam /\nbhadrāsanaṃ bhaved etat sarva-vyādhi-vināśanam /\ngorakṣāsanam ity āhur idaṃ vai siddha-yoginaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-57",
+          "label": "Sanskrit verse 1.57",
+          "text": "evam āsana-bandheṣu yogīndro vigata-śramaḥ /\nabhyasen nāḍikā-śuddhiṃ mudrādi-pavanī-kriyām //"
+        },
+        {
+          "id": "hatha-yoga-1-58",
+          "label": "Sanskrit verse 1.58",
+          "text": "āsanaṃ kumbhakaṃ citraṃ mudrākhyaṃ karaṇaṃ tathā /\natha nādānusandhānam abhyāsānukramo haṭhe //"
+        },
+        {
+          "id": "hatha-yoga-1-59",
+          "label": "Sanskrit verse 1.59",
+          "text": "brahmacārī mitāhārī tyāgī yoga-parāyaṇaḥ /\nabdād ūrdhvaṃ bhavet siddho nātra kāryā vicāraṇā //"
+        },
+        {
+          "id": "hatha-yoga-1-60",
+          "label": "Sanskrit verse 1.60",
+          "text": "susnigdha-madhurāhāraś caturthāṃśa-vivarjitaḥ /\nbhujyate śiva-samprītyai mitāhāraḥ sa ucyate //"
+        },
+        {
+          "id": "hatha-yoga-1-61",
+          "label": "Sanskrit verse 1.61",
+          "text": "kaṭvāmla-tīkṣṇa-lavaṇoṣṇa-harīta-śāka-\nsauvīra-taila-tila-sarṣapa-madya-matsyān /\nājādi-māṃsa-dadhi-takra-kulatthakola-\npiṇyāka-hiṅgu-laśunādyam apathyam āhuḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-62",
+          "label": "Sanskrit verse 1.62",
+          "text": "bhojanam ahitaṃ vidyāt punar asyoṣṇī-kṛtaṃ rūkṣam /\natilavaṇam amla-yuktaṃ kadaśana-śākotkaṃ varjyam //"
+        },
+        {
+          "id": "hatha-yoga-1-63",
+          "label": "Sanskrit verse 1.63",
+          "text": "vahni-strī-pathi-sevānām ādau varjanam ācaret //"
+        },
+        {
+          "id": "hatha-yoga-1-64",
+          "label": "Sanskrit verse 1.64",
+          "text": "tathā hi gorakṣa-vacanam-\nvarjayed durjana-prāntaṃ vahni-strī-pathi-sevanam /\nprātaḥ-snānopavāsādi kāya-kleśa-vidhiṃ tathā //"
+        },
+        {
+          "id": "hatha-yoga-1-65",
+          "label": "Sanskrit verse 1.65",
+          "text": "godhūma-śāli-yava-ṣāṣṭika-śobhanānnaṃ\nkṣīrājya-khaṇḍa-navanīta-siddhā-madhūni /\nśuṇṭhī-paṭola-kaphalādika-pañca-śākaṃ\nmudgādi-divyam udakaṃ ca yamīndra-pathyam //"
+        },
+        {
+          "id": "hatha-yoga-1-66",
+          "label": "Sanskrit verse 1.66",
+          "text": "puṣṭaṃ sumadhuraṃ snigdhaṃ gavyaṃ dhātu-prapoṣaṇam /\nmanobhilaṣitaṃ yogyaṃ yogī bhojanam ācaret //"
+        },
+        {
+          "id": "hatha-yoga-1-67",
+          "label": "Sanskrit verse 1.67",
+          "text": "yuvo vṛddho'tivṛddho vā vyādhito durbalo'pi vā /\nabhyāsāt siddhim āpnoti sarva-yogeṣv atandritaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-68",
+          "label": "Sanskrit verse 1.68",
+          "text": "kriyā-yuktasya siddhiḥ syād akriyasya kathaṃ bhavet /\nna śāstra-pāṭha-mātreṇa yoga-siddhiḥ prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-1-69",
+          "label": "Sanskrit verse 1.69",
+          "text": "na veṣa-dhāraṇaṃ siddheḥ kāraṇaṃ na ca tat-kathā /\nkriyaiva kāraṇaṃ siddheḥ satyam etan na saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-1-70",
+          "label": "Sanskrit verse 1.70",
+          "text": "pīṭhāni kumbhakāś citrā divyāni karaṇāni ca /\nsarvāṇy api haṭhābhyāse rāja-yoga-phalāvadhi //"
+        }
+      ],
+      "closingNote": "iti haṭha-pradīpikāyāṃ prathamopadeśaḥ /"
+    },
+    {
+      "number": 2,
+      "title": "Upadeśa 2",
+      "openingNote": "(2) dvitīyopadeśaḥ",
+      "passages": [
+        {
+          "id": "hatha-yoga-2-1",
+          "label": "Sanskrit verse 2.1",
+          "text": "athāsane dṛdhe yogī vaśī hita-mitāśanaḥ /\ngurūpadiṣṭa-mārgeṇa prāṇāyāmān samabhyaset //"
+        },
+        {
+          "id": "hatha-yoga-2-2",
+          "label": "Sanskrit verse 2.2",
+          "text": "cale vāte calaṃ cittaṃ niścale niścalaṃ bhavet //\nyogī sthāṇutvam āpnoti tato vāyuṃ nirodhayet //"
+        },
+        {
+          "id": "hatha-yoga-2-3",
+          "label": "Sanskrit verse 2.3",
+          "text": "yāvad vāyuḥ sthito dehe tāvaj jīvanam ucyate /\nmaraṇaṃ tasya niṣkrāntis tato vāyuṃ nirodhayet //"
+        },
+        {
+          "id": "hatha-yoga-2-4",
+          "label": "Sanskrit verse 2.4",
+          "text": "malākalāsu nāḍīṣu māruto naiva madhyagaḥ /\nkathaṃ syād unmanībhāvaḥ kārya-siddhiḥ kathaṃ bhavet //"
+        },
+        {
+          "id": "hatha-yoga-2-5",
+          "label": "Sanskrit verse 2.5",
+          "text": "śuddham eti yadā sarvaṃ nāḍī-cakraṃ malākulam /\ntadaiva jāyate yogī prāṇa-saṃgrahaṇe kṣamaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-6",
+          "label": "Sanskrit verse 2.6",
+          "text": "prāṇāyāmaṃ tataḥ kuryān nityaṃ sāttvikayā dhiyā /\nyathā suṣumṇā-nāḍīsthā malāḥ śuddhiṃ prayānti ca //"
+        },
+        {
+          "id": "hatha-yoga-2-7",
+          "label": "Sanskrit verse 2.7",
+          "text": "baddha-padmāsano yogī prāṇaṃ candreṇa pūrayet /\ndhārayitvā yathā-śakti bhūyaḥ sūryeṇa recayet //"
+        },
+        {
+          "id": "hatha-yoga-2-8",
+          "label": "Sanskrit verse 2.8",
+          "text": "prāṇaṃ sūryeṇa cākṛṣya pūrayed udaraṃ śanaiḥ /\nvidhivat kumbhakaṃ kṛtvā punaś candreṇa recayet //"
+        },
+        {
+          "id": "hatha-yoga-2-9",
+          "label": "Sanskrit verse 2.9",
+          "text": "yena tyajet tena pītvā dhārayed atirodhataḥ /\nrecayec ca tato'nyena śanair eva na vegataḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-10",
+          "label": "Sanskrit verse 2.10",
+          "text": "prāṇaṃ ced iḍayā piben niyamitaṃ bhūyo'nyathā recayet\npītvā piṅgalayā samīraṇam atho baddhvā tyajed vāmayā /\nsūrya-candramasor anena vidhinābhyāsaṃ sadā tanvatāṃ\nśuddhā nāḍi-gaṇā bhavanti yamināṃ māsa-trayād ūrdhvataḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-11",
+          "label": "Sanskrit verse 2.11",
+          "text": "prātar madhyandine sāyam ardha-rātre ca kumbhakān /\nśanair aśīti-paryantaṃ catur vāraṃ samabhyaset //"
+        },
+        {
+          "id": "hatha-yoga-2-12",
+          "label": "Sanskrit verse 2.12",
+          "text": "kanīyasi bhaved sveda kampo bhavati madhyame /\nuttame sthānam āpnoti tato vāyuṃ nibandhayet //"
+        },
+        {
+          "id": "hatha-yoga-2-13",
+          "label": "Sanskrit verse 2.13",
+          "text": "jalena śrama-jātena gātra-mardanam ācaret /\ndṛḍhatā laghutā caiva tena gātrasya jāyate //"
+        },
+        {
+          "id": "hatha-yoga-2-14",
+          "label": "Sanskrit verse 2.14",
+          "text": "abhyāsa-kāle prathame śastaṃ kṣīrājya-bhojanam /\ntato'bhyāse dṛḍhībhūte na tādṛṅ-niyama-grahaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-15",
+          "label": "Sanskrit verse 2.15",
+          "text": "yathā siṃho gajo vyāghro bhaved vaśyaḥ śanaiḥ śanaiḥ /\ntathaiva sevito vāyur anyathā hanti sādhakam //"
+        },
+        {
+          "id": "hatha-yoga-2-16",
+          "label": "Sanskrit verse 2.16",
+          "text": "prāṇāyāmena yuktena sarva-roga-kṣayo bhavet /\nayuktābhyāsa-yogena sarva-roga-samudgamaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-17",
+          "label": "Sanskrit verse 2.17",
+          "text": "hikkā śvāsaś ca kāsaś ca śiraḥ-karṇākṣi-vedanāḥ /\nbhavanti vividhāḥ rogāḥ pavanasya prakopataḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-18",
+          "label": "Sanskrit verse 2.18",
+          "text": "yuktaṃ yuktaṃ tyajed vāyuṃ yuktaṃ yuktaṃ ca pūrayet /\nyuktaṃ yuktaṃ ca badhnīyād evaṃ siddhim avāpnuyāt //"
+        },
+        {
+          "id": "hatha-yoga-2-19",
+          "label": "Sanskrit verse 2.19",
+          "text": "yadā tu nāḍī-śuddhiḥ syāt tathā cihnāni bāhyataḥ /\nkāyasya kṛśatā kāntis tadā jāyate niścitam //"
+        },
+        {
+          "id": "hatha-yoga-2-20",
+          "label": "Sanskrit verse 2.20",
+          "text": "yatheṣṭaṃ dhāraṇaṃ vāyor analasya pradīpanam /\nnādābhivyaktir ārogyaṃ jāyate nāḍi-śodhanāt //"
+        },
+        {
+          "id": "hatha-yoga-2-21",
+          "label": "Sanskrit verse 2.21",
+          "text": "meda-śleṣmādhikaḥ pūrvaṃ ṣaṭ-karmāṇi samācaret /\nanyas tu nācaret tāni doṣāṇāṃ samabhāvataḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-22",
+          "label": "Sanskrit verse 2.22",
+          "text": "dhautir bastis tathā netis trāṭakaṃ naulikaṃ tathā /\nkapāla-bhātiś caitāni ṣaṭ-karmāṇi pracakṣate //"
+        },
+        {
+          "id": "hatha-yoga-2-23",
+          "label": "Sanskrit verse 2.23",
+          "text": "karma ṣaṭkam idaṃ gopyaṃ ghaṭa-śodhana-kārakam /\nvicitra-guṇa-sandhāya pūjyate yogi-puṅgavaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-24",
+          "label": "Sanskrit verse 2.24",
+          "text": "tatra dhautiḥ-\ncatur-aṅgula-vistāraṃ hasta-pañca-daśāyatam /\ngurūpadiṣṭa-mārgeṇa siktaṃ vastraṃ śanair graset /\npunaḥ pratyāharec caitad uditaṃ dhauti-karma tat //"
+        },
+        {
+          "id": "hatha-yoga-2-25",
+          "label": "Sanskrit verse 2.25",
+          "text": "kāsa-śvāsa-plīha-kuṣṭhaṃ kapharogāś ca viṃśatiḥ /\ndhauti-karma-prabhāveṇa prayānty eva na saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-26",
+          "label": "Sanskrit verse 2.26",
+          "text": "atha bastiḥ-\nnābhi-daghna-jale pāyau nyasta-nālotkaṭāsanaḥ /\nādhārākuñcanaṃ kuryāt kṣālanaṃ basti-karma tat //"
+        },
+        {
+          "id": "hatha-yoga-2-27",
+          "label": "Sanskrit verse 2.27",
+          "text": "gulma-plīhodaraṃ cāpi vāta-pitta-kaphodbhavāḥ /\nbasti-karma-prabhāveṇa kṣīyante sakalāmayāḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-28",
+          "label": "Sanskrit verse 2.28",
+          "text": "dhāntvadriyāntaḥ-karaṇa-prasādaṃ\ndadhāc ca kāntiṃ dahana-pradīptam /\naśeṣa-doṣopacayaṃ nihanyād\nabhyasyamānaṃ jala-basti-karma //"
+        },
+        {
+          "id": "hatha-yoga-2-29",
+          "label": "Sanskrit verse 2.29",
+          "text": "atha netiḥ-\nsūtraṃ vitasti-susnigdhaṃ nāsānāle praveśayet /\nmukhān nirgamayec caiṣā netiḥ siddhair nigadyate //"
+        },
+        {
+          "id": "hatha-yoga-2-30",
+          "label": "Sanskrit verse 2.30",
+          "text": "kapāla-śodhinī caiva divya-dṛṣṭi-pradāyinī /\njatrūrdhva-jāta-rogaughaṃ netir āśu nihanti ca //"
+        },
+        {
+          "id": "hatha-yoga-2-31",
+          "label": "Sanskrit verse 2.31",
+          "text": "atha trāṭakam-\nnirīkṣen niścala-dṛśā sūkṣma-lakṣyaṃ samāhitaḥ /\naśru-sampāta-paryantam ācāryais trāṭakaṃ smṛtam //"
+        },
+        {
+          "id": "hatha-yoga-2-32",
+          "label": "Sanskrit verse 2.32",
+          "text": "mocanaṃ netra-rogāṇāṃ tandādrīṇāṃ kapāṭakam /\nyatnatas trāṭakaṃ gopyaṃ yathā hāṭaka-peṭakam //"
+        },
+        {
+          "id": "hatha-yoga-2-33",
+          "label": "Sanskrit verse 2.33",
+          "text": "atha nauliḥ-\namandāvarta-vegena tundaṃ savyāpasavyataḥ /\nnatāṃso bhrāmayed eṣā nauliḥ siddhaiḥ praśasyate //"
+        },
+        {
+          "id": "hatha-yoga-2-34",
+          "label": "Sanskrit verse 2.34",
+          "text": "mandāgni-sandīpana-pācanādi-sandhāpikānanda-karī sadaiva /\naśeṣa-doṣa-maya-śoṣaṇī ca haṭha-kriyā maulir iyaṃ ca nauliḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-35",
+          "label": "Sanskrit verse 2.35",
+          "text": "atha kapālabhātiḥ-\nbhastrāval loha-kārasya reca-pūrau sasambhramau /\nkapālabhātir vikhyātā kapha-doṣa-viśoṣaṇī //"
+        },
+        {
+          "id": "hatha-yoga-2-36",
+          "label": "Sanskrit verse 2.36",
+          "text": "ṣaṭ-karma-nirgata-sthaulya-kapha-doṣa-malādikaḥ /\nprāṇāyāmaṃ tataḥ kuryād anāyāsena siddhyati //"
+        },
+        {
+          "id": "hatha-yoga-2-37",
+          "label": "Sanskrit verse 2.37",
+          "text": "prāṇāyāmair eva sarve praśuṣyanti malā iti /\nācāryāṇāṃ tu keṣāṃcid anyat karma na saṃmatam //"
+        },
+        {
+          "id": "hatha-yoga-2-38",
+          "label": "Sanskrit verse 2.38",
+          "text": "atha gaja-karaṇī-\nudara-gata-padārtham udvamanti\npavanam apānam udīrya kaṇṭha-nāle /\nkrama-paricaya-vaśya-nāḍi-cakrā\ngaja-karaṇīti nigadyate haṭhajñaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-39",
+          "label": "Sanskrit verse 2.39",
+          "text": "brahmādayo'pi tridaśāḥ pavanābhyāsa-tatparāḥ /\nabhūvann antaka-bhyāt tasmāt pavanam abhyaset //"
+        },
+        {
+          "id": "hatha-yoga-2-40",
+          "label": "Sanskrit verse 2.40",
+          "text": "yāvad baddho marud dehe yāvac cittaṃ nirākulam /\nyāvad dṛṣṭir bhruvor madhye tāvat kāla-bhayaṃ kutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-41",
+          "label": "Sanskrit verse 2.41",
+          "text": "vidhivat prāṇa-saṃyāmair nāḍī-cakre viśodhite /\nsuṣumṇā-vadanaṃ bhittvā sukhād viśati mārutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-42",
+          "label": "Sanskrit verse 2.42",
+          "text": "atha manonmanī-\nmārute madhya-saṃcāre manaḥ-sthairyaṃ prajāyate /\nyo manaḥ-susthirī-bhāvaḥ saivāvasthā manonmanī //"
+        },
+        {
+          "id": "hatha-yoga-2-43",
+          "label": "Sanskrit verse 2.43",
+          "text": "tat-siddhaye vidhānajñāś citrān kurvanti kumbhakān /\nvicitra kumbhakābhyāsād vicitrāṃ siddhim āpnuyāt //"
+        },
+        {
+          "id": "hatha-yoga-2-44",
+          "label": "Sanskrit verse 2.44",
+          "text": "atha kumbhaka-bhedāḥ--\nsūrya-bhedanam ujjāyī sītkārī śītalī tathā /\nbhastrikā bhrāmarī mūrcchā plāvinīty aṣṭa-kumbhakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-45",
+          "label": "Sanskrit verse 2.45",
+          "text": "pūrakānte tu kartavyo bandho jālandharābhidhaḥ /\nkumbhakānte recakādau kartavyas tūḍḍiyānakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-46",
+          "label": "Sanskrit verse 2.46",
+          "text": "adhastāt kuñcanenāśu kaṇṭha-saṅkocane kṛte /\nmadhye paścima-tānena syāt prāṇo brahma-nāḍigaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-47",
+          "label": "Sanskrit verse 2.47",
+          "text": "āpānam ūrdhvam utthāpya prāṇaṃ kaṇṭhād adho nayet /\nyogī jarā-vimuktaḥ san ṣoḍaśābda-vayā bhavet //"
+        },
+        {
+          "id": "hatha-yoga-2-48",
+          "label": "Sanskrit verse 2.48",
+          "text": "atha sūrya-bhedanam-\nāsane sukhade yogī baddhvā caivāsanaṃ tataḥ /\ndakṣa-nāḍyā samākṛṣya bahiḥsthaṃ pavanaṃ śanaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-49",
+          "label": "Sanskrit verse 2.49",
+          "text": "ākeśād ānakhāgrāc ca nirodhāvadhi kumbhayet /\ntataḥ śanaiḥ savya-nāḍyā recayet pavanaṃ śanaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-50",
+          "label": "Sanskrit verse 2.50",
+          "text": "kapāla-śodhanaṃ vāta-doṣa-ghnaṃ kṛmi-doṣa-hṛt /\npunaḥ punar idaṃ kāryaṃ sūrya-bhedanam uttamam //"
+        },
+        {
+          "id": "hatha-yoga-2-51",
+          "label": "Sanskrit verse 2.51",
+          "text": "atha ujjāyī-\nmukhaṃ saṃyamya nāḍībhyām ākṛṣya pavanaṃ śanaiḥ /\nyathā lagati kaṇṭhāt tu hṛdayāvadhi sa-svanam //"
+        },
+        {
+          "id": "hatha-yoga-2-52",
+          "label": "Sanskrit verse 2.52",
+          "text": "pūrvavat kumbhayet prāṇaṃ recayed iḍayā tathā /\nśleṣma-doṣa-haraṃ kaṇṭhe dehānala-vivardhanam //"
+        },
+        {
+          "id": "hatha-yoga-2-53",
+          "label": "Sanskrit verse 2.53",
+          "text": "nāḍī-jalodarādhātu-gata-doṣa-vināśanam /\ngacchatā tiṣṭhatā kāryam ujjāyy ākhyaṃ tu kumbhakam //"
+        },
+        {
+          "id": "hatha-yoga-2-54",
+          "label": "Sanskrit verse 2.54",
+          "text": "atha sītkārī-\nsītkāṃ kuryāt tathā vaktre ghrāṇenaiva vijṛmbhikām /\nevam abhyāsa-yogena kāma-devo dvitīyakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-55",
+          "label": "Sanskrit verse 2.55",
+          "text": "yoginī cakra-saṃmānyaḥ sṛṣṭi-saṃhāra-kārakaḥ /\nna kṣudhā na tṛṣā nidrā naivālasyaṃ prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-2-56",
+          "label": "Sanskrit verse 2.56",
+          "text": "bhavet sattvaṃ ca dehasya sarvopadrava-varjitaḥ /\nanena vidhinā satyaṃ yogīndro bhūmi-maṇḍale //"
+        },
+        {
+          "id": "hatha-yoga-2-57",
+          "label": "Sanskrit verse 2.57",
+          "text": "atha śītalī-\njihvayā vāyum ākṛṣya pūrvavat kumbha-sādhanam /\nśanakair ghrāṇa-randhrābhyāṃ recayet pavanaṃ sudhīḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-58",
+          "label": "Sanskrit verse 2.58",
+          "text": "gulma-plīhādikān rogān jvaraṃ pittaṃ kṣudhāṃ tṛṣām /\nviṣāṇi śītalī nāma kumbhikeyaṃ nihanti hi //"
+        },
+        {
+          "id": "hatha-yoga-2-59",
+          "label": "Sanskrit verse 2.59",
+          "text": "atha bhastrikā-\nūrvor upari saṃsthāpya śubhe pāda-tale ubhe /\npadmāsanaṃ bhaved etat sarva-pāpa-praṇāśanam //"
+        },
+        {
+          "id": "hatha-yoga-2-60",
+          "label": "Sanskrit verse 2.60",
+          "text": "samyak padmāsanaṃ baddhvā sama-grīvodaraḥ sudhīḥ /\nmukhaṃ saṃyamya yatnena prāṇaṃ ghrāṇena recayet //"
+        },
+        {
+          "id": "hatha-yoga-2-61",
+          "label": "Sanskrit verse 2.61",
+          "text": "yathā lagati hṛt-kaṇṭhe kapālāvadhi sa-svanam /\nvegena pūrayec cāpi hṛt-padmāvadhi mārutam //"
+        },
+        {
+          "id": "hatha-yoga-2-62",
+          "label": "Sanskrit verse 2.62",
+          "text": "punar virecayet tadvat pūrayec ca punaḥ punaḥ /\nyathaiva lohakāreṇa bhastrā vegena cālyate //"
+        },
+        {
+          "id": "hatha-yoga-2-63",
+          "label": "Sanskrit verse 2.63",
+          "text": "tathaiva sva-śarīra-sthaṃ cālayet pavanaṃ dhiyā /\nyadā śramo bhaved dehe tadā sūryeṇa pūrayet //"
+        },
+        {
+          "id": "hatha-yoga-2-64",
+          "label": "Sanskrit verse 2.64",
+          "text": "yathodaraṃ bhavet pūrṇam anilena tathā laghu /\ndhārayen nāsikāṃ madhyā-tarjanībhyāṃ vinā dṛḍham //"
+        },
+        {
+          "id": "hatha-yoga-2-65",
+          "label": "Sanskrit verse 2.65",
+          "text": "vidhivat kumbhakaṃ kṛtvā recayed iḍayānilam /\nvāta-pitta-śleṣma-haraṃ śarīrāgni-vivardhanam //"
+        },
+        {
+          "id": "hatha-yoga-2-66",
+          "label": "Sanskrit verse 2.66",
+          "text": "kuṇḍalī bodhakaṃ kṣipraṃ pavanaṃ sukhadaṃ hitam /\nbrahma-nāḍī-mukhe saṃstha-kaphādy-argala-nāśanam //"
+        },
+        {
+          "id": "hatha-yoga-2-67",
+          "label": "Sanskrit verse 2.67",
+          "text": "samyag gātra-samudbhūta-granthi-traya-vibhedakam /\nviśeṣeṇaiva kartavyaṃ bhastrākhyaṃ kumbhakaṃ tv idam //"
+        },
+        {
+          "id": "hatha-yoga-2-68",
+          "label": "Sanskrit verse 2.68",
+          "text": "atha bhrāmarī-\nvegād ghoṣaṃ pūrakaṃ bhṛṅga-nādaṃ\nbhṛṅgī-nādaṃ recakaṃ manda-mandam /\nyogīndrāṇī̀am evam abhyāsa-yogāc\ncitte jātā kācid ānanda-līlā //"
+        },
+        {
+          "id": "hatha-yoga-2-69",
+          "label": "Sanskrit verse 2.69",
+          "text": "atha mūrcchā-\npūrakānte gāḍhataraṃ baddhvā jālandharaṃ śanaiḥ /\nrecayen mūrcchākhyeyaṃ mano-mūrcchā sukha-pradā //"
+        },
+        {
+          "id": "hatha-yoga-2-70",
+          "label": "Sanskrit verse 2.70",
+          "text": "atha plāvinī-\nantaḥ pravartitodāra-mārutāpūritodaraḥ /\npayasy agādhe'pi sukhāt plavate padma-patravat //"
+        },
+        {
+          "id": "hatha-yoga-2-71",
+          "label": "Sanskrit verse 2.71",
+          "text": "prāṇāyāmas tridhā prokto reca-pūraka-kumbhakaiḥ /\nsahitaḥ kevalaś ceti kumbhako dvividho mataḥ //"
+        },
+        {
+          "id": "hatha-yoga-2-72",
+          "label": "Sanskrit verse 2.72",
+          "text": "yāvat kevala-siddhiḥ syāt sahitaṃ tāvad abhyaset /\nrecakaṃ pūrakaṃ muktvā sukhaṃ yad vāyu-dhāraṇam //"
+        },
+        {
+          "id": "hatha-yoga-2-73",
+          "label": "Sanskrit verse 2.73",
+          "text": "prāṇāyāmo'yam ity uktaḥ sa vai kevala-kumbhakaḥ /\nkumbhake kevale siddhe reca-pūraka-varjite //"
+        },
+        {
+          "id": "hatha-yoga-2-74",
+          "label": "Sanskrit verse 2.74",
+          "text": "na tasya durlabhaṃ kiṃcit triṣu lokeṣu vidyate /\nśaktaḥ kevala-kumbhena yatheṣṭaṃ vāyu-dhāraṇāt //"
+        },
+        {
+          "id": "hatha-yoga-2-75",
+          "label": "Sanskrit verse 2.75",
+          "text": "rāja-yoga-padaṃ cāpi labhate nātra saṃśayaḥ /\nkumbhakāt kuṇḍalī-bodhaḥ kuṇḍalī-bodhato bhavet /\nanargalā suṣumṇā ca haṭha-siddhiś ca jāyate //"
+        },
+        {
+          "id": "hatha-yoga-2-76",
+          "label": "Sanskrit verse 2.76",
+          "text": "haṭhaṃ vinā rājayogo rāja-yogaṃ vinā haṭhaḥ /\nna sidhyati tato yugmam āniṣpatteḥ samabhyaset //"
+        },
+        {
+          "id": "hatha-yoga-2-77",
+          "label": "Sanskrit verse 2.77",
+          "text": "kumbhaka-prāṇa-rodhānte kuryāc cittaṃ nirāśrayam /\nevam abhyāsa-yogena rāja-yoga-padaṃ vrajet //"
+        },
+        {
+          "id": "hatha-yoga-2-78",
+          "label": "Sanskrit verse 2.78",
+          "text": "vapuḥ kṛśatvaṃ vadane prasannatā\nnāda-sphuṭatvaṃ nayane sunirmale /\narogatā bindu-jayo'gni-dīpanaṃ\nnāḍī-viśuddhir haṭha-siddhi-lakṣaṇam //"
+        }
+      ],
+      "closingNote": "iti haṭha-pradīpikāyāṃ dvitīyopadeśaḥ /"
+    },
+    {
+      "number": 3,
+      "title": "Upadeśa 3",
+      "openingNote": "tṛtīyopadeśaḥ",
+      "passages": [
+        {
+          "id": "hatha-yoga-3-1",
+          "label": "Sanskrit verse 3.1",
+          "text": "sa-śaila-vana-dhātrīṇāṃ yathādhāro'hi-nāyakaḥ /\nsarveṣāṃ yoga-tantrāṇāṃ tathādhāro hi kuṇḍalī //"
+        },
+        {
+          "id": "hatha-yoga-3-2",
+          "label": "Sanskrit verse 3.2",
+          "text": "suptā guru-prasādena yadā jāgarti kuṇḍalī /\ntadā sarvāṇi padmāni bhidyante granthayo'pi ca //"
+        },
+        {
+          "id": "hatha-yoga-3-3",
+          "label": "Sanskrit verse 3.3",
+          "text": "prāṇasya śūnya-padavī tadā rājapathāyate /\ntadā cittaṃ nirālambaṃ tadā kālasya vañcanam //"
+        },
+        {
+          "id": "hatha-yoga-3-4",
+          "label": "Sanskrit verse 3.4",
+          "text": "suṣumṇā śūnya-padavī brahma-randhraḥ mahāpathaḥ /\nśmaśānaṃ śāmbhavī madhya-mārgaś cety eka-vācakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-5",
+          "label": "Sanskrit verse 3.5",
+          "text": "tasmāt sarva-prayatnena prabodhayitum īśvarīm /\nbrahma-dvāra-mukhe suptāṃ mudrābhyāsaṃ samācaret //"
+        },
+        {
+          "id": "hatha-yoga-3-6",
+          "label": "Sanskrit verse 3.6",
+          "text": "mahāmudrā mahābandho mahāvedhaś ca khecarī /\nuḍḍīyānaṃ mūlabandhaś ca bandho jālandharābhidhaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-7",
+          "label": "Sanskrit verse 3.7",
+          "text": "karaṇī viparītākhyā vajrolī śakti-cālanam /\nidaṃ hi mudrā-daśakaṃ jarā-maraṇa-nāśanam //"
+        },
+        {
+          "id": "hatha-yoga-3-8",
+          "label": "Sanskrit verse 3.8",
+          "text": "ādināthoditaṃ divyam aṣṭaiśvarya-pradāyakam /\nvallabhaṃ sarva-siddhānāṃ durlabhaṃ marutām api //"
+        },
+        {
+          "id": "hatha-yoga-3-9",
+          "label": "Sanskrit verse 3.9",
+          "text": "gopanīyaṃ prayatnena yathā ratna-karaṇḍakam /\nkasyacin naiva vaktavyaṃ kula-strī-surataṃ yathā //"
+        },
+        {
+          "id": "hatha-yoga-3-10",
+          "label": "Sanskrit verse 3.10",
+          "text": "atha mahā-mudrā-\npāda-mūlena vāmena yoniṃ sampīḍya dakṣiṇām /\nprasāritaṃ padaṃ kṛtvā karābhyāṃ dhārayed dṛḍham //"
+        },
+        {
+          "id": "hatha-yoga-3-11",
+          "label": "Sanskrit verse 3.11",
+          "text": "kaṇṭhe bandhaṃ samāropya dhārayed vāyum ūrdhvataḥ /\nyathā daṇḍa-hataḥ sarpo daṇḍākāraḥ prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-3-12",
+          "label": "Sanskrit verse 3.12",
+          "text": "ṛjvībhūtā tathā śaktiḥ kuṇḍalī sahasā bhavet /\ntadā sā maraṇāvasthā jāyate dvipuṭāśrayā //"
+        },
+        {
+          "id": "hatha-yoga-3-13",
+          "label": "Sanskrit verse 3.13",
+          "text": "tataḥ śanaiḥ śanair eva recayen naiva vegataḥ /\nmahā-mudrāṃ ca tenaiva vadanti vibudhottamāḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-14",
+          "label": "Sanskrit verse 3.14",
+          "text": "iyaṃ khalu mahāmudrā mahā-siddhaiḥ pradarśitā /\nmahā-kleśādayo doṣāḥ kṣīyante maraṇādayaḥ /\nmahā-mudrāṃ ca tenaiva vadanti vibudhottamāḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-15",
+          "label": "Sanskrit verse 3.15",
+          "text": "candrāṅge tu samabhyasya sūryāṅge punar abhyaset /\nyāvat-tulyā bhavet saṅkhyā tato mudrāṃ visarjayet //"
+        },
+        {
+          "id": "hatha-yoga-3-16",
+          "label": "Sanskrit verse 3.16",
+          "text": "na hi pathyam apathyaṃ vā rasāḥ sarve'pi nīrasāḥ /\napi bhuktaṃ viṣaṃ ghoraṃ pīyūṣam api jīryati //"
+        },
+        {
+          "id": "hatha-yoga-3-17",
+          "label": "Sanskrit verse 3.17",
+          "text": "kṣaya-kuṣṭha-gudāvarta-gulmājīrṇa-purogamāḥ /\ntasya doṣāḥ kṣayaṃ yānti mahāmudrāṃ tu yo'bhyaset //"
+        },
+        {
+          "id": "hatha-yoga-3-18",
+          "label": "Sanskrit verse 3.18",
+          "text": "kathiteyaṃ mahāmudrā mahā-siddhi-karā nṝṇām /\ngopanīyā prayatnena na deyā yasya kasyacit //"
+        },
+        {
+          "id": "hatha-yoga-3-19",
+          "label": "Sanskrit verse 3.19",
+          "text": "atha mahā-bandhaḥ-\npārṣṇiṃ vāmasya pādasya yoni-sthāne niyojayet /\nvāmorūpari saṃsthāpya dakṣiṇaṃ caraṇaṃ tathā //"
+        },
+        {
+          "id": "hatha-yoga-3-20",
+          "label": "Sanskrit verse 3.20",
+          "text": "pūrayitvā tato vāyuṃ hṛdaye cubukaṃ dṛḍham /\nniṣpīḍyaṃ vāyum ākuñcya mano-madhye niyojayet //"
+        },
+        {
+          "id": "hatha-yoga-3-21",
+          "label": "Sanskrit verse 3.21",
+          "text": "dhārayitvā yathā-śakti recayed anilaṃ śanaiḥ /\nsavyāṅge tu samabhyasya dakṣāṅge punar abhyaset //"
+        },
+        {
+          "id": "hatha-yoga-3-22",
+          "label": "Sanskrit verse 3.22",
+          "text": "matam atra tu keṣāṃcit kaṇṭha-bandhaṃ vivarjayet /\nrāja-danta-stha-jihvāyā bandhaḥ śasto bhaved iti //"
+        },
+        {
+          "id": "hatha-yoga-3-23",
+          "label": "Sanskrit verse 3.23",
+          "text": "ayaṃ tu sarva-nāḍīnām ūrdhvaṃ gati-nirodhakaḥ /\nayaṃ khalu mahā-bandho mahā-siddhi-pradāyakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-24",
+          "label": "Sanskrit verse 3.24",
+          "text": "kāla-pāśa-mahā-bandha-vimocana-vicakṣaṇaḥ /\ntriveṇī-saṅgamaṃ dhatte kedāraṃ prāpayen manaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-25",
+          "label": "Sanskrit verse 3.25",
+          "text": "rūpa-lāvaṇya-sampannā yathā strī puruṣaṃ vinā /\nmahā-mudrā-mahā-bandhau niṣphalau vedha-varjitau //"
+        },
+        {
+          "id": "hatha-yoga-3-26",
+          "label": "Sanskrit verse 3.26",
+          "text": "atha mahā-vedhaḥ-\nmahā-bandha-sthito yogī kṛtvā pūrakam eka-dhīḥ /\nvāyūnāṃ gatim āvṛtya nibhṛtaṃ kaṇṭha-mudrayā //"
+        },
+        {
+          "id": "hatha-yoga-3-27",
+          "label": "Sanskrit verse 3.27",
+          "text": "sama-hasta-yugo bhūmau sphicau sanāḍayec chanaiḥ /\npuṭa-dvayam atikramya vāyuḥ sphurati madhyagaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-28",
+          "label": "Sanskrit verse 3.28",
+          "text": "soma-sūryāgni-sambandho jāyate cāmṛtāya vai /\nmṛtāvasthā samutpannā tato vāyuṃ virecayet //"
+        },
+        {
+          "id": "hatha-yoga-3-29",
+          "label": "Sanskrit verse 3.29",
+          "text": "mahā-vedho'yam abhyāsān mahā-siddhi-pradāyakaḥ /\nvalī-palita-vepa-ghnaḥ sevyate sādhakottamaiḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-30",
+          "label": "Sanskrit verse 3.30",
+          "text": "etat trayaṃ mahā-guhyaṃ jarā-mṛtyu-vināśanam /\nvahni-vṛddhi-karaṃ caiva hy aṇimādi-guṇa-pradam //"
+        },
+        {
+          "id": "hatha-yoga-3-31",
+          "label": "Sanskrit verse 3.31",
+          "text": "aṣṭadhā kriyate caiva yāme yāme dine dine /\npuṇya-saṃbhāra-sandhāya pāpaugha-bhiduraṃ sadā /\nsamyak-śikṣāvatām evaṃ svalpaṃ prathama-sādhanam //"
+        },
+        {
+          "id": "hatha-yoga-3-32",
+          "label": "Sanskrit verse 3.32",
+          "text": "atha khecarī-\nkapāla-kuhare jihvā praviṣṭā viparītagā /\nbhruvor antargatā dṛṣṭir mudrā bhavati khecarī //"
+        },
+        {
+          "id": "hatha-yoga-3-33",
+          "label": "Sanskrit verse 3.33",
+          "text": "chedana-cālana-dohaiḥ kalāṃ krameṇātha vardhayet tāvat /\nsā yāvad bhrū-madhyaṃ spṛśati tadā khecarī-siddhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-34",
+          "label": "Sanskrit verse 3.34",
+          "text": "snuhī-patra-nibhaṃ śastraṃ sutīkṣṇaṃ snigdha-nirmalam /\nsamādāya tatas tena roma-mātraṃ samucchinet //"
+        },
+        {
+          "id": "hatha-yoga-3-35",
+          "label": "Sanskrit verse 3.35",
+          "text": "tataḥ saindhava-pathyābhyāṃ cūrṇitābhyāṃ pragharṣayet /\npunaḥ sapta-dine prāpte roma-mātraṃ samucchinet //"
+        },
+        {
+          "id": "hatha-yoga-3-36",
+          "label": "Sanskrit verse 3.36",
+          "text": "evaṃ krameṇa ṣaṇ-māsaṃ nityaṃ yuktaḥ samācaret /\nṣaṇmāsād rasanā-mūla-śirā-bandhaḥ praṇaśyati //"
+        },
+        {
+          "id": "hatha-yoga-3-37",
+          "label": "Sanskrit verse 3.37",
+          "text": "kalāṃ parāṅmukhīṃ kṛtvā tripathe pariyojayet /\nsā bhavet khecarī mudrā vyoma-cakraṃ tad ucyate //"
+        },
+        {
+          "id": "hatha-yoga-3-38",
+          "label": "Sanskrit verse 3.38",
+          "text": "rasanām ūrdhvagāṃ kṛtvā kṣaṇārdham api tiṣṭhati /\nviṣair vimucyate yogī vyādhi-mṛtyu-jarādibhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-39",
+          "label": "Sanskrit verse 3.39",
+          "text": "na rogo maraṇaṃ tandrā na nidrā na kṣudhā tṛṣā /\nna ca mūrcchā bhavet tasya yo mudrāṃ vetti khecarīm //"
+        },
+        {
+          "id": "hatha-yoga-3-40",
+          "label": "Sanskrit verse 3.40",
+          "text": "pīḍyate na sa rogeṇa lipyate na ca karmaṇā /\nbādhyate na sa kālena yo mudrāṃ vetti khecarīm //"
+        },
+        {
+          "id": "hatha-yoga-3-41",
+          "label": "Sanskrit verse 3.41",
+          "text": "cittaṃ carati khe yasmāj jihvā carati khe gatā /\ntenaiṣā khecarī nāma mudrā siddhair nirūpitā //"
+        },
+        {
+          "id": "hatha-yoga-3-42",
+          "label": "Sanskrit verse 3.42",
+          "text": "khecaryā mudritaṃ yena vivaraṃ lambikordhvataḥ /\nna tasya kṣarate binduḥ kāminyāḥ śleṣitasya ca //"
+        },
+        {
+          "id": "hatha-yoga-3-43",
+          "label": "Sanskrit verse 3.43",
+          "text": "calito'pi yadā binduḥ samprāpto yoni-maṇḍalam /\nvrajaty ūrdhvaṃ hṛtaḥ śaktyā nibaddho yoni-mudrayā //"
+        },
+        {
+          "id": "hatha-yoga-3-44",
+          "label": "Sanskrit verse 3.44",
+          "text": "ūrdhva-jihvaḥ sthiro bhūtvā somapānaṃ karoti yaḥ /\nmāsārdhena na sandeho mṛtyuṃ jayati yogavit //"
+        },
+        {
+          "id": "hatha-yoga-3-45",
+          "label": "Sanskrit verse 3.45",
+          "text": "nityaṃ soma-kalā-pūrṇaṃ śarīraṃ yasya yoginaḥ /\ntakṣakeṇāpi daṣṭasya viṣaṃ tasya na sarpati //"
+        },
+        {
+          "id": "hatha-yoga-3-46",
+          "label": "Sanskrit verse 3.46",
+          "text": "indhanāni yathā vahnis taila-varti ca dīpakaḥ /\ntathā soma-kalā-pūrṇaṃ dehī dehaṃ na muñcati //"
+        },
+        {
+          "id": "hatha-yoga-3-47",
+          "label": "Sanskrit verse 3.47",
+          "text": "gomāṃsaṃ bhakṣayen nityaṃ pibed amara-vāruṇīm /\nkulīnaṃ tam ahaṃ manye cetare kula-ghātakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-48",
+          "label": "Sanskrit verse 3.48",
+          "text": "go-śabdenoditā jihvā tat praveśo hi tāluni /\ngo-māṃsa-bhakṣaṇaṃ tat tu mahā-pātaka-nāśanam //"
+        },
+        {
+          "id": "hatha-yoga-3-49",
+          "label": "Sanskrit verse 3.49",
+          "text": "jihvā-praveśa-sambhūta-vahninotpāditaḥ khalu /\ncandrāt sravati yaḥ sāraḥ sā syād amara-vāruṇī //"
+        },
+        {
+          "id": "hatha-yoga-3-50",
+          "label": "Sanskrit verse 3.50",
+          "text": "cumbantī yadi lambikāgram aniśaṃ jihvā-rasa-syandinī\nsa-kṣārā kaṭukāmla-dugdha-sadṛśī madhvājya-tulyā tathā /\nvyādhīnāṃ haraṇaṃ jarānta-karaṇaṃ śastrāgamodīraṇaṃ\ntasya syād amaratvam aṣṭa-guṇitaṃ siddhāṅganākarṣaṇam //"
+        },
+        {
+          "id": "hatha-yoga-3-51",
+          "label": "Sanskrit verse 3.51",
+          "text": "mūrdhnaḥ ṣoḍaśa-patra-padma-galitaṃ prāṇād avāptaṃ haṭhād\nūrdvhāsyo rasanāṃ niyamya vivare śaktiṃ parāṃ cintayan /\nutkallola-kalā-jalaṃ ca vimalaṃ dhārāmayaṃ yaḥ piben\nnirvyādhiḥ sa mṛṇāla-komala-vapur yogī ciraṃ jīvati //"
+        },
+        {
+          "id": "hatha-yoga-3-52",
+          "label": "Sanskrit verse 3.52",
+          "text": "yat prāleyaṃ prahita-suṣiraṃ meru-mūrdhāntara-sthaṃ\ntasmiṃs tattvaṃ pravadati sudhīs tan-mukhaṃ nimnagānām /\ncandrāt sāraḥ sravati vapuṣas tena mṛtyur narāṇāṃ\ntad badhnīyāt sukaraṇam adho nānyathā kāya-siddhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-53",
+          "label": "Sanskrit verse 3.53",
+          "text": "suṣiraṃ jñāna-janakaṃ pañca-srotaḥ-samanvitam /\ntiṣṭhate khecarī mudrā tasmin śūnye nirañjane //"
+        },
+        {
+          "id": "hatha-yoga-3-54",
+          "label": "Sanskrit verse 3.54",
+          "text": "ekaṃ sṛṣṭimayaṃ bījam ekā mudrā ca khecarī /\neko devo nirālamba ekāvasthā manonmanī //"
+        },
+        {
+          "id": "hatha-yoga-3-55",
+          "label": "Sanskrit verse 3.55",
+          "text": "atha uḍḍīyāna-bandhaḥ-\nbaddho yena suṣumṇāyāṃ prāṇas tūḍḍīyate yataḥ /\ntasmād uḍḍīyanākhyo'yaṃ yogibhiḥ samudāhṛtaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-56",
+          "label": "Sanskrit verse 3.56",
+          "text": "uḍḍīnaṃ kurute yasmād aviśrāntaṃ mahā-khagaḥ /\nuḍḍīyānaṃ tad eva syāt tava bandho'bhidhīyate //"
+        },
+        {
+          "id": "hatha-yoga-3-57",
+          "label": "Sanskrit verse 3.57",
+          "text": "udare paścimaṃ tānaṃ nābher ūrdhvaṃ ca kārayet /\nuḍḍīyāno hy asau bandho mṛtyu-mātaṅga-kesarī //"
+        },
+        {
+          "id": "hatha-yoga-3-58",
+          "label": "Sanskrit verse 3.58",
+          "text": "uḍḍīyānaṃ tu sahajaṃ guruṇā kathitaṃ sadā /\nabhyaset satataṃ yas tu vṛddho'pi taruṇāyate //"
+        },
+        {
+          "id": "hatha-yoga-3-59",
+          "label": "Sanskrit verse 3.59",
+          "text": "nābher ūrdhvam adhaś cāpi tānaṃ kuryāt prayatnataḥ /\nṣaṇmāsam abhyasen mṛtyuṃ jayaty eva na saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-60",
+          "label": "Sanskrit verse 3.60",
+          "text": "sarveṣām eva bandhānāṃ uttamo hy uḍḍīyānakaḥ /\nuḍḍiyāne dṛḍhe bandhe muktiḥ svābhāvikī bhavet //"
+        },
+        {
+          "id": "hatha-yoga-3-61",
+          "label": "Sanskrit verse 3.61",
+          "text": "atha mūla-bandhaḥ-\npārṣṇi-bhāgena sampīḍya yonim ākuñcayed gudam /\napānam ūrdhvam ākṛṣya mūla-bandho'bhidhīyate //"
+        },
+        {
+          "id": "hatha-yoga-3-62",
+          "label": "Sanskrit verse 3.62",
+          "text": "adho-gatim apānaṃ vā ūrdhvagaṃ kurute balāt /\nākuñcanena taṃ prāhur mūla-bandhaṃ hi yoginaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-63",
+          "label": "Sanskrit verse 3.63",
+          "text": "gudaṃ pārṣṇyā tu sampīḍya vāyum ākuñcayed balāt /\nvāraṃ vāraṃ yathā cordhvaṃ samāyāti samīraṇaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-64",
+          "label": "Sanskrit verse 3.64",
+          "text": "prāṇāpānau nāda-bindū mūla-bandhena caikatām /\ngatvā yogasya saṃsiddhiṃ yacchato nātra saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-65",
+          "label": "Sanskrit verse 3.65",
+          "text": "apāna-prāṇayor aikyaṃ kṣayo mūtra-purīṣayoḥ /\nyuvā bhavati vṛddho'pi satataṃ mūla-bandhanāt //"
+        },
+        {
+          "id": "hatha-yoga-3-66",
+          "label": "Sanskrit verse 3.66",
+          "text": "apāna ūrdhvage jāte prayāte vahni-maṇḍalam /\ntadānala-śikhā dīrghā jāyate vāyunāhatā //"
+        },
+        {
+          "id": "hatha-yoga-3-67",
+          "label": "Sanskrit verse 3.67",
+          "text": "tato yāto vahny-apānau prāṇam uṣṇa-svarūpakam /\ntenātyanta-pradīptas tu jvalano dehajas tathā //"
+        },
+        {
+          "id": "hatha-yoga-3-68",
+          "label": "Sanskrit verse 3.68",
+          "text": "tena kuṇḍalinī suptā santaptā samprabudhyate /\ndaṇḍāhatā bhujaṅgīva niśvasya ṛjutāṃ vrajet //"
+        },
+        {
+          "id": "hatha-yoga-3-69",
+          "label": "Sanskrit verse 3.69",
+          "text": "bilaṃ praviṣṭeva tato brahma-nāḍyaṃ taraṃ vrajet /\ntasmān nityaṃ mūla-bandhaḥ kartavyo yogibhiḥ sadā //"
+        },
+        {
+          "id": "hatha-yoga-3-70",
+          "label": "Sanskrit verse 3.70",
+          "text": "atha jalandhara-bandhaḥ-\nkaṇṭham ākuñcya hṛdaye sthāpayec cibukaṃ dṛḍham /\nbandho jālandharākhyo'yaṃ jarā-mṛtyu-vināśakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-71",
+          "label": "Sanskrit verse 3.71",
+          "text": "badhnāti hi sirājālam adho-gāmi nabho-jalam /\ntato jālandharo bandhaḥ kaṇṭha-duḥkhaugha-nāśanaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-72",
+          "label": "Sanskrit verse 3.72",
+          "text": "jālandhare kṛte bandhe kaṇṭha-saṃkoca-lakṣaṇe /\nna pīyūṣaṃ pataty agnau na ca vāyuḥ prakupyati //"
+        },
+        {
+          "id": "hatha-yoga-3-73",
+          "label": "Sanskrit verse 3.73",
+          "text": "kaṇṭha-saṃkocanenaiva dve nāḍyau stambhayed dṛḍham /\nmadhya-cakram idaṃ jñeyaṃ ṣoḍaśādhāra-bandhanam //"
+        },
+        {
+          "id": "hatha-yoga-3-74",
+          "label": "Sanskrit verse 3.74",
+          "text": "mūla-sthānaṃ samākuñcya uḍḍiyānaṃ tu kārayet /\niḍāṃ ca piṅgalāṃ baddhvā vāhayet paścime pathi //"
+        },
+        {
+          "id": "hatha-yoga-3-75",
+          "label": "Sanskrit verse 3.75",
+          "text": "anenaiva vidhānena prayāti pavano layam /\ntato na jāyate mṛtyur jarā-rogādikaṃ tathā //"
+        },
+        {
+          "id": "hatha-yoga-3-76",
+          "label": "Sanskrit verse 3.76",
+          "text": "bandha-trayam idaṃ śreṣṭhaṃ mahā-siddhaiś ca sevitam /\nsarveṣāṃ haṭha-tantrāṇāṃ sādhanaṃ yogino viduḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-77",
+          "label": "Sanskrit verse 3.77",
+          "text": "yat kiṃcit sravate candrād amṛtaṃ divya-rūpiṇaḥ /\ntat sarvaṃ grasate sūryas tena piṇḍo jarāyutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-78",
+          "label": "Sanskrit verse 3.78",
+          "text": "atha viparīta-karaṇī mudrā-\ntatrāsti karaṇaṃ divyaṃ sūryasya mukha-vañcanam /\ngurūpadeśato jñeyaṃ na tu śāstrārtha-koṭibhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-79",
+          "label": "Sanskrit verse 3.79",
+          "text": "ūrdhva-nābher adhas tālor ūrdhvaṃ bhānur adhaḥ śaśī /\nkaraṇī viparītākhā guru-vākyena labhyate //"
+        },
+        {
+          "id": "hatha-yoga-3-80",
+          "label": "Sanskrit verse 3.80",
+          "text": "nityam abhyāsa-yuktasya jaṭharāgni-vivardhanī /\nāhāro bahulas tasya sampādyaḥ sādhakasya ca //"
+        },
+        {
+          "id": "hatha-yoga-3-81",
+          "label": "Sanskrit verse 3.81",
+          "text": "alpāhāro yadi bhaved agnir dahati tat-kṣaṇāt /\nadhaḥ-śirāś cordhva-pādaḥ kṣaṇaṃ syāt prathame dine //"
+        },
+        {
+          "id": "hatha-yoga-3-82",
+          "label": "Sanskrit verse 3.82",
+          "text": "kṣaṇāc ca kiṃcid adhikam abhyasec ca dine dine /\nvalitaṃ palitaṃ caiva ṣaṇmāsordhvaṃ na dṛśyate /\nyāma-mātraṃ tu yo nityam abhyaset sa tu kālajit //"
+        },
+        {
+          "id": "hatha-yoga-3-83",
+          "label": "Sanskrit verse 3.83",
+          "text": "atha vajrolī-\nsvecchayā vartamāno'pi yogoktair niyamair vinā /\nvajrolīṃ yo vijānāti sa yogī siddhi-bhājanam //"
+        },
+        {
+          "id": "hatha-yoga-3-84",
+          "label": "Sanskrit verse 3.84",
+          "text": "tatra vastu-dvayaṃ vakṣye durlabhaṃ yasya kasyacit /\nkṣīraṃ caikaṃ dvitīyaṃ tu nārī ca vaśa-vartinī //"
+        },
+        {
+          "id": "hatha-yoga-3-85",
+          "label": "Sanskrit verse 3.85",
+          "text": "mehanena śanaiḥ samyag ūrdhvākuñcanam abhyaset /\npuruṣo'py athavā nārī vajrolī-siddhim āpnuyāt //"
+        },
+        {
+          "id": "hatha-yoga-3-86",
+          "label": "Sanskrit verse 3.86",
+          "text": "yatnataḥ śasta-nālena phūtkāraṃ vajra-kandare /\nśanaiḥ śanaiḥ prakurvīta vāyu-saṃcāra-kāraṇāt //"
+        },
+        {
+          "id": "hatha-yoga-3-87",
+          "label": "Sanskrit verse 3.87",
+          "text": "nārī-bhage padad-bindum abhyāsenordhvam āharet /\ncalitaṃ ca nijaṃ bindum ūrdhvam ākṛṣya rakṣayet //"
+        },
+        {
+          "id": "hatha-yoga-3-88",
+          "label": "Sanskrit verse 3.88",
+          "text": "evaṃ saṃrakṣayed binduṃ jayati yogavit /\nmaraṇaṃ bindu-pātena jīvanaṃ bindu-dhāraṇāt //"
+        },
+        {
+          "id": "hatha-yoga-3-89",
+          "label": "Sanskrit verse 3.89",
+          "text": "sugandho yogino dehe jāyate bindu-dhāraṇāt /\nyāvad binduḥ sthiro dehe tāvat kāla-bhayaṃ kutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-90",
+          "label": "Sanskrit verse 3.90",
+          "text": "cittāyattaṃ nṝṇāṃ śukraṃ śukrāyattaṃ ca jīvitam /\ntasmāc chukraṃ manaś caiva rakṣaṇīyaṃ prayatnataḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-91",
+          "label": "Sanskrit verse 3.91",
+          "text": "ṛtumatyā rajo'py evaṃ nijaṃ binduṃ ca rakṣayet /\nmeḍhreṇākarṣayed ūrdhvaṃ samyag abhyāsa-yoga-vit //"
+        },
+        {
+          "id": "hatha-yoga-3-92",
+          "label": "Sanskrit verse 3.92",
+          "text": "atha sahajoliḥ-\nsahajoliś cāmarolir vajrolyā bheda ekataḥ /\njale subhasma nikṣipya dagdha-gomaya-sambhavam //"
+        },
+        {
+          "id": "hatha-yoga-3-93",
+          "label": "Sanskrit verse 3.93",
+          "text": "vajrolī-maithunād ūrdhvaṃ strī-puṃsoḥ svāṅga-lepanam /\nāsīnayoḥ sukhenaiva mukta-vyāpārayoḥ kṣaṇāt //"
+        },
+        {
+          "id": "hatha-yoga-3-94",
+          "label": "Sanskrit verse 3.94",
+          "text": "sahajolir iyaṃ proktā śraddheyā yogibhiḥ sadā /\nayaṃ śubha-karo yogo bhoga-yukto'pi muktidaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-95",
+          "label": "Sanskrit verse 3.95",
+          "text": "ayaṃ yogaḥ puṇyavatāṃ dhīrāṇāṃ tattva-darśinām /\nnirmatsarāṇāṃ vai sidhyen na tu matsara-śālinām //"
+        },
+        {
+          "id": "hatha-yoga-3-96",
+          "label": "Sanskrit verse 3.96",
+          "text": "atha amarolī-\npittolbaṇatvāt prathamāmbu-dhārāṃ\nvihāya niḥsāratayānty adhārām /\nniṣevyate śītala-madhya-dhārā\nkāpālike khaṇḍamate'marolī //"
+        },
+        {
+          "id": "hatha-yoga-3-97",
+          "label": "Sanskrit verse 3.97",
+          "text": "amarīṃ yaḥ piben nityaṃ nasyaṃ kurvan dine dine /\nvajrolīm abhyaset samyak sāmarolīti kathyate //"
+        },
+        {
+          "id": "hatha-yoga-3-98",
+          "label": "Sanskrit verse 3.98",
+          "text": "abhyāsān niḥsṛtāṃ cāndrīṃ vibhūtyā saha miśrayet /\ndhārayed uttamāṅgeṣu divya-dṛṣṭiḥ prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-3-99",
+          "label": "Sanskrit verse 3.99",
+          "text": "puṃso binduṃ samākuñcya samyag abhyāsa-pāṭavāt /\nyadi nārī rajo rakṣed vajrolyā sāpi yoginī //"
+        },
+        {
+          "id": "hatha-yoga-3-100",
+          "label": "Sanskrit verse 3.100",
+          "text": "tasyāḥ kiṃcid rajo nāśaṃ na gacchati na saṃśayaḥ /\ntasyāḥ śarīre nādaś ca bindutām eva gacchati //"
+        },
+        {
+          "id": "hatha-yoga-3-101",
+          "label": "Sanskrit verse 3.101",
+          "text": "sa bindus tad rajaś caiva ekībhūya svadehagau /\nvajroly-abhyāsa-yogena sarva-siddhiṃ prayacchataḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-102",
+          "label": "Sanskrit verse 3.102",
+          "text": "rakṣed ākuñcanād ūrdhvaṃ yā rajaḥ sā hi yoginī /\natītānāgataṃ vetti khecarī ca bhaved dhruvam //"
+        },
+        {
+          "id": "hatha-yoga-3-103",
+          "label": "Sanskrit verse 3.103",
+          "text": "deha-siddhiṃ ca labhate vajroly-abhyāsa-yogataḥ /\nayaṃ puṇya-karo yogo bhoge bhukte'pi muktidaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-104",
+          "label": "Sanskrit verse 3.104",
+          "text": "atha śakti-cālanam-\nkuṭilāṅgī kuṇḍalinī bhujaṅgī śaktir īśvarī /\nkuṇḍaly arundhatī caite śabdāḥ paryāya-vācakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-105",
+          "label": "Sanskrit verse 3.105",
+          "text": "udghāṭayet kapāṭaṃ tu yathā kuṃcikayā haṭhāt /\nkuṇḍalinyā tathā yogī mokṣadvāraṃ vibhedayet //"
+        },
+        {
+          "id": "hatha-yoga-3-106",
+          "label": "Sanskrit verse 3.106",
+          "text": "yena mārgeṇa gantavyaṃ brahma-sthānaṃ nirāmayam /\nmukhenācchādya tad vāraṃ prasuptā parameśvarī //"
+        },
+        {
+          "id": "hatha-yoga-3-107",
+          "label": "Sanskrit verse 3.107",
+          "text": "kandordhve kuṇḍalī śaktiḥ suptā mokṣāya yoginām /\nbandhanāya ca mūḍhānāṃ yas tāṃ vetti sa yogavit //"
+        },
+        {
+          "id": "hatha-yoga-3-108",
+          "label": "Sanskrit verse 3.108",
+          "text": "kuṇḍalī kuṭilākārā sarpavat parikīrtitā /\nsā śaktiś cālitā yena sa mukto nātra saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-109",
+          "label": "Sanskrit verse 3.109",
+          "text": "gaṅgā-yamunayor madhye bāla-raṇḍāṃ tapasvinīm /\nbalātkāreṇa gṛhṇīyāt tad viṣṇoḥ paramaṃ padam //"
+        },
+        {
+          "id": "hatha-yoga-3-110",
+          "label": "Sanskrit verse 3.110",
+          "text": "iḍā bhagavatī gaṅgā piṅgalā yamunā nadī /\niḍā-piṅgalayor madhye bālaraṇḍā ca kuṇḍalī //"
+        },
+        {
+          "id": "hatha-yoga-3-111",
+          "label": "Sanskrit verse 3.111",
+          "text": "pucche pragṛhya bhujaṅgīṃ suptām udbodhayec ca tām /\nnidrāṃ vihāya sā śaktir ūrdhvam uttiṣṭhate haṭhāt //"
+        },
+        {
+          "id": "hatha-yoga-3-112",
+          "label": "Sanskrit verse 3.112",
+          "text": "avasthitā caiva phaṇāvatī sā\nprātaś ca sāyaṃ praharārdha-mātram /\nprapūrya sūryāt paridhāna-yuktyā\npragṛhya nityaṃ paricālanīyā //"
+        },
+        {
+          "id": "hatha-yoga-3-113",
+          "label": "Sanskrit verse 3.113",
+          "text": "ūrdhvaṃ vitasti-mātraṃ tu vistāraṃ caturaṅgulam /\nmṛdulaṃ dhavalaṃ proktaṃ veṣṭitāmbara-lakṣaṇam //"
+        },
+        {
+          "id": "hatha-yoga-3-114",
+          "label": "Sanskrit verse 3.114",
+          "text": "sati vajrāsane pādau karābhyāṃ dhārayed dṛḍham /\ngulpha-deśa-samīpe ca kandaṃ tatra prapīḍayet //"
+        },
+        {
+          "id": "hatha-yoga-3-115",
+          "label": "Sanskrit verse 3.115",
+          "text": "vajrāsane sthito yogī cālayitvā ca kuṇḍalīm /\nkuryād anantaraṃ bhastrāṃ kuṇḍalīm āśu bodhayet //"
+        },
+        {
+          "id": "hatha-yoga-3-116",
+          "label": "Sanskrit verse 3.116",
+          "text": "bhānor ākuñcanaṃ kuryāt kuṇḍalīṃ cālayet tataḥ /\nmṛtyu-vaktra-gatasyāpi tasya mṛtyu-bhayaṃ kutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-117",
+          "label": "Sanskrit verse 3.117",
+          "text": "muhūrta-dvaya-paryantaṃ nirbhayaṃ cālanād asau /\nūrdhvam ākṛṣyate kiṃcit suṣumṇāyāṃ samudgatā //"
+        },
+        {
+          "id": "hatha-yoga-3-118",
+          "label": "Sanskrit verse 3.118",
+          "text": "tena kuṇḍalinī tasyāḥ suṣumṇāyā mukhaṃ dhruvam /\njahāti tasmāt prāṇo'yaṃ suṣumṇāṃ vrajati svataḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-119",
+          "label": "Sanskrit verse 3.119",
+          "text": "tasmāt saṃcālayen nityaṃ sukha-suptām arundhatīm /\ntasyāḥ saṃcālanenaiva yogī rogaiḥ pramucyate //"
+        },
+        {
+          "id": "hatha-yoga-3-120",
+          "label": "Sanskrit verse 3.120",
+          "text": "yena saṃcālitā śaktiḥ sa yogī siddhi-bhājanam /\nkim atra bahunoktena kālaṃ jayati līlayā //"
+        },
+        {
+          "id": "hatha-yoga-3-121",
+          "label": "Sanskrit verse 3.121",
+          "text": "brahmacarya-ratasyaiva nityaṃ hita-mitāśinaḥ /\nmaṇḍalād dṛśyate siddhiḥ kuṇḍaly-abhyāsa-yoginaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-122",
+          "label": "Sanskrit verse 3.122",
+          "text": "kuṇḍalīṃ cālayitvā tu bhastrāṃ kuryād viśeṣataḥ /\nevam abhyasyato nityaṃ yamino yama-bhīḥ kutaḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-123",
+          "label": "Sanskrit verse 3.123",
+          "text": "dvā-saptati-sahasrāṇāṃ nāḍīnāṃ mala-śodhane /\nkutaḥ prakṣālanopāyaḥ kuṇḍaly-abhyasanād ṛte //"
+        },
+        {
+          "id": "hatha-yoga-3-124",
+          "label": "Sanskrit verse 3.124",
+          "text": "iyaṃ tu madhyamā nāḍī dṛḍhābhyāsena yoginām /\nāsana-prāṇa-saṃyāma-mudrābhiḥ saralā bhavet //"
+        },
+        {
+          "id": "hatha-yoga-3-125",
+          "label": "Sanskrit verse 3.125",
+          "text": "abhyāse tu vinidrāṇāṃ mano dhṛtvā samādhinā /\nrudrāṇī vā parā mudrā bhadrāṃ siddhiṃ prayacchati //"
+        },
+        {
+          "id": "hatha-yoga-3-126",
+          "label": "Sanskrit verse 3.126",
+          "text": "rāja-yogaṃ vinā pṛthvī rāja-yogaṃ vinā niśā /\nrāja-yogaṃ vinā mudrā vicitrāpi na śobhate //"
+        },
+        {
+          "id": "hatha-yoga-3-127",
+          "label": "Sanskrit verse 3.127",
+          "text": "mārutasya vidhiṃ sarvaṃ mano-yuktaṃ samabhyaset /\nitaratra na kartavyā mano-vṛttir manīṣiṇā //"
+        },
+        {
+          "id": "hatha-yoga-3-128",
+          "label": "Sanskrit verse 3.128",
+          "text": "iti mudrā daśa proktā ādināthena śambhunā /\nekaikā tāsu yamināṃ mahā-siddhi-pradāyinī //"
+        },
+        {
+          "id": "hatha-yoga-3-129",
+          "label": "Sanskrit verse 3.129",
+          "text": "upadeśaṃ hi mudrāṇāṃ yo datte sāmpradāyikam /\nsa eva śrī-guruḥ svāmī sākṣād īśvara eva saḥ //"
+        },
+        {
+          "id": "hatha-yoga-3-130",
+          "label": "Sanskrit verse 3.130",
+          "text": "tasya vākya-paro bhūtvā mudrābhyāse samāhitaḥ /\naṇimādi-guṇaiḥ sārdhaṃ labhate kāla-vañcanam //"
+        }
+      ],
+      "closingNote": "iti haṭha-pradīpikāyāṃ tṛtīyopadeśaḥ /"
+    },
+    {
+      "number": 4,
+      "title": "Upadeśa 4",
+      "openingNote": "(4) caturthopadeśaḥ",
+      "passages": [
+        {
+          "id": "hatha-yoga-4-1",
+          "label": "Sanskrit verse 4.1",
+          "text": "namaḥ śivāya gurave nāda-bindu-kalātmane /\nnirañjana-padaṃ yāti nityaṃ tatra parāyaṇaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-2",
+          "label": "Sanskrit verse 4.2",
+          "text": "athedānīṃ pravakṣyāmi samādhikramam uttamam /\nmṛtyughnaṃ ca sukhopāyaṃ brahmānanda-karaṃ param //"
+        },
+        {
+          "id": "hatha-yoga-4-3",
+          "label": "Sanskrit verse 4.3",
+          "text": "rāja-yogaḥ samādhiś ca unmanī ca manonmanī /\namaratvaṃ layas tattvaṃ śūnyāśūnyaṃ paraṃ padam //"
+        },
+        {
+          "id": "hatha-yoga-4-4",
+          "label": "Sanskrit verse 4.4",
+          "text": "amanaskaṃ tathādvaitaṃ nirālambaṃ nirañjanam /\njīvanmuktiś ca sahajā turyā cety eka-vācakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-5",
+          "label": "Sanskrit verse 4.5",
+          "text": "salile saindhavaṃ yadvat sāmyaṃ bhajati yogataḥ /\ntathātma-manasor aikyaṃ samādhir abhidhīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-6",
+          "label": "Sanskrit verse 4.6",
+          "text": "yadā saṃkṣīyate prāṇo mānasaṃ ca pralīyate /\ntadā samarasatvaṃ ca samādhir abhidhīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-7",
+          "label": "Sanskrit verse 4.7",
+          "text": "tat-samaṃ ca dvayor aikyaṃ jīvātma-paramātmanoḥ /\npranaṣṭa-sarva-saṅkalpaḥ samādhiḥ so'bhidhīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-8",
+          "label": "Sanskrit verse 4.8",
+          "text": "rāja-yogasya māhātmyaṃ ko vā jānāti tattvataḥ /\njñānaṃ muktiḥ sthitiḥ siddhir guru-vākyena labhyate //"
+        },
+        {
+          "id": "hatha-yoga-4-9",
+          "label": "Sanskrit verse 4.9",
+          "text": "durlabho viṣaya-tyāgo durlabhaṃ tattva-darśanam /\ndurlabhā sahajāvasthā sad-guroḥ karuṇāṃ vinā //"
+        },
+        {
+          "id": "hatha-yoga-4-10",
+          "label": "Sanskrit verse 4.10",
+          "text": "vividhair āsanaiḥ kubhair vicitraiḥ karaṇair api /\nprabuddhāyāṃ mahā-śaktau prāṇaḥ śūnye pralīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-11",
+          "label": "Sanskrit verse 4.11",
+          "text": "utpanna-śakti-bodhasya tyakta-niḥśeṣa-karmaṇaḥ /\nyoginaḥ sahajāvasthā svayam eva prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-4-12",
+          "label": "Sanskrit verse 4.12",
+          "text": "suṣumṇā-vāhini prāṇe śūnye viśati mānase /\ntadā sarvāṇi karmāṇi nirmūlayati yogavit //"
+        },
+        {
+          "id": "hatha-yoga-4-13",
+          "label": "Sanskrit verse 4.13",
+          "text": "amarāya namas tubhyaṃ so'pi kālas tvayā jitaḥ /\npatitaṃ vadane yasya jagad etac carācaram //"
+        },
+        {
+          "id": "hatha-yoga-4-14",
+          "label": "Sanskrit verse 4.14",
+          "text": "citte samatvam āpanne vāyau vrajati madhyame /\ntadāmarolī vajrolī sahajolī prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-4-15",
+          "label": "Sanskrit verse 4.15",
+          "text": "jñānaṃ kuto manasi sambhavatīha tāvat\nprāṇo'pi jīvati mano mriyate na yāvat /\nprāṇo mano dvayam idaṃ vilayaṃ nayed yo\nmokṣaṃ sa gacchati naro na kathaṃcid anyaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-16",
+          "label": "Sanskrit verse 4.16",
+          "text": "jñātvā suṣumṇāsad-bhedaṃ kṛtvā vāyuṃ ca madhyagam /\nsthitvā sadaiva susthāne brahma-randhre nirodhayet //"
+        },
+        {
+          "id": "hatha-yoga-4-17",
+          "label": "Sanskrit verse 4.17",
+          "text": "sūrya-candramasau dhattaḥ kālaṃ rātrindivātmakam /\nbhoktrī suṣumnā kālasya guhyam etad udāhṛtam //"
+        },
+        {
+          "id": "hatha-yoga-4-18",
+          "label": "Sanskrit verse 4.18",
+          "text": "dvā-saptati-sahasrāṇi nāḍī-dvārāṇi pañjare /\nsuṣumṇā śāmbhavī śaktiḥ śeṣās tv eva nirarthakāḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-19",
+          "label": "Sanskrit verse 4.19",
+          "text": "vāyuḥ paricito yasmād agninā saha kuṇḍalīm /\nbodhayitvā suṣumṇāyāṃ praviśed anirodhataḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-20",
+          "label": "Sanskrit verse 4.20",
+          "text": "suṣumṇā-vāhini prāṇe siddhyaty eva manonmanī /\nanyathā tv itarābhyāsāḥ prayāsāyaiva yoginām //"
+        },
+        {
+          "id": "hatha-yoga-4-21",
+          "label": "Sanskrit verse 4.21",
+          "text": "pavano badhyate yena manas tenaiva badhyate /\nmanaś ca badhyate yena pavanas tena badhyate //"
+        },
+        {
+          "id": "hatha-yoga-4-22",
+          "label": "Sanskrit verse 4.22",
+          "text": "hetu-dvayaṃ tu cittasya vāsanā ca samīraṇaḥ /\ntayor vinaṣṭa ekasmin tau dvāv api vinaśyataḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-23",
+          "label": "Sanskrit verse 4.23",
+          "text": "mano yatra vilīyeta pavanas tatra līyate /\npavano līyate yatra manas tatra vilīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-24",
+          "label": "Sanskrit verse 4.24",
+          "text": "dugdhāmbuvat saṃmilitāv ubhau tau\ntulya-kriyau mānasa-mārutau hi /\nyato marut tatra manaḥ-pravṛttir\nyato manas tatra marut-pravṛttiḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-25",
+          "label": "Sanskrit verse 4.25",
+          "text": "tatraika-nāśād aparasya nāśa\neka-pravṛtter apara-pravṛttiḥ /\nadhvas tayoś cendriya-varga-vṛttiḥ\npradhvas tayor mokṣa-padasya siddhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-26",
+          "label": "Sanskrit verse 4.26",
+          "text": "rasasya manasaś caiva cañcalatvaṃ svabhāvataḥ /\nraso baddho mano baddhaṃ kiṃ na siddhyati bhūtale //"
+        },
+        {
+          "id": "hatha-yoga-4-27",
+          "label": "Sanskrit verse 4.27",
+          "text": "mūrcchito harate vyādhīn mṛto jīvayati svayam /\nbaddhaḥ khecaratāṃ dhatte raso vāyuś ca pārvati //"
+        },
+        {
+          "id": "hatha-yoga-4-28",
+          "label": "Sanskrit verse 4.28",
+          "text": "manaḥ sthairyaṃ sthiro vāyus tato binduḥ sthiro bhavet /\nbindu-sthairyāt sadā sattvaṃ piṇḍa-sthairyaṃ prajāyate //"
+        },
+        {
+          "id": "hatha-yoga-4-29",
+          "label": "Sanskrit verse 4.29",
+          "text": "indriyāṇāṃ mano nātho manonāthas tu mārutaḥ /\nmārutasya layo nāthaḥ sa layo nādam āśritaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-30",
+          "label": "Sanskrit verse 4.30",
+          "text": "so'yam evāstu mokṣākhyo māstu vāpi matāntare /\nmanaḥ-prāṇa-laye kaścid ānandaḥ sampravartate //"
+        },
+        {
+          "id": "hatha-yoga-4-31",
+          "label": "Sanskrit verse 4.31",
+          "text": "pranaṣṭa-śvāsa-niśvāsaḥ pradhvasta-viṣaya-grahaḥ /\nniśceṣṭo nirvikāraś ca layo jayati yoginām //"
+        },
+        {
+          "id": "hatha-yoga-4-32",
+          "label": "Sanskrit verse 4.32",
+          "text": "ucchinna-sarva-saṅkalpo niḥśeṣāśeṣa-ceṣṭitaḥ /\nsvāvagamyo layaḥ ko'pi jāyate vāg-agocaraḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-33",
+          "label": "Sanskrit verse 4.33",
+          "text": "yatra dṛṣṭir layas tatra bhūtendriya-sanātanī /\nsā śaktir jīva-bhūtānāṃ dve alakṣye layaṃ gate //"
+        },
+        {
+          "id": "hatha-yoga-4-34",
+          "label": "Sanskrit verse 4.34",
+          "text": "layo laya iti prāhuḥ kīdṛśaṃ laya-lakṣaṇam /\napunar-vāsanotthānāl layo viṣaya-vismṛtiḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-35",
+          "label": "Sanskrit verse 4.35",
+          "text": "veda-śāstra-purāṇāni sāmānya-gaṇikā iva /\nekaiva śāmbhavī mudrā guptā kula-vadhūr iva //"
+        },
+        {
+          "id": "hatha-yoga-4-36",
+          "label": "Sanskrit verse 4.36",
+          "text": "atha śāmbhavī-\nantar lakṣyaṃ bahir dṛṣṭir nimeṣonmeṣa-varjitā /\neṣā sā śāmbhavī mudrā veda-śāstreṣu gopitā //"
+        },
+        {
+          "id": "hatha-yoga-4-37",
+          "label": "Sanskrit verse 4.37",
+          "text": "antar lakṣya-vilīna-citta-pavano yogī yadā vartate\ndṛṣṭyā niścala-tārayā bahir adhaḥ paśyann apaśyann api /\nmudreyaṃ khalu śāmbhavī bhavati sā labdhā prasādād guroḥ\nśūnyāśūnya-vilakṣaṇaṃ sphurati tat tattvaṃ padaṃ śāmbhavam //"
+        },
+        {
+          "id": "hatha-yoga-4-38",
+          "label": "Sanskrit verse 4.38",
+          "text": "śrī-śāmbhavyāś ca khecaryā avasthā-dhāma-bhedataḥ /\nbhavec citta-layānandaḥ śūnye cit-sukha-rūpiṇi //"
+        },
+        {
+          "id": "hatha-yoga-4-39",
+          "label": "Sanskrit verse 4.39",
+          "text": "tāre jyotiṣi saṃyojya kiṃcid unnamayed bhruvau /\npūrva-yogaṃ mano yuñjann unmanī-kārakaḥ kṣaṇāt //"
+        },
+        {
+          "id": "hatha-yoga-4-40",
+          "label": "Sanskrit verse 4.40",
+          "text": "kecid āgama-jālena kecin nigama-saṅkulaiḥ /\nkecit tarkeṇa muhyanti naiva jānanti tārakam //"
+        },
+        {
+          "id": "hatha-yoga-4-41",
+          "label": "Sanskrit verse 4.41",
+          "text": "ardhonmīlita-locanaḥ sthira-manā nāsāgra-dattekṣaṇaś\ncandrārkāv api līnatām upanayan nispanda-bhāvena yaḥ /\njyotī-rūpam aśeṣa-bījam akhilaṃ dedīpyamānaṃ paraṃ\ntattvaṃ tat-padam eti vastu paramaṃ vācyaṃ kim atrādhikam //"
+        },
+        {
+          "id": "hatha-yoga-4-42",
+          "label": "Sanskrit verse 4.42",
+          "text": "divā na pūjayel liṅgaṃ rātrau caiva na pūjayet /\nsarvadā pūjayel liṅgaṃ divārātri-nirodhataḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-43",
+          "label": "Sanskrit verse 4.43",
+          "text": "atha khecarī-\nsavya-dakṣiṇa-nāḍī-stho madhye carati mārutaḥ /\ntiṣṭhate khecarī mudrā tasmin sthāne na saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-44",
+          "label": "Sanskrit verse 4.44",
+          "text": "iḍā-piṅgalayor madhye śūnyaṃ caivānilaṃ graset /\ntiṣṭhate khecarī mudrā tatra satyaṃ punaḥ punaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-45",
+          "label": "Sanskrit verse 4.45",
+          "text": "sūrcyācandramasor madhye nirālambāntare punaḥ /\nsaṃsthitā vyoma-cakre yā sā mudrā nāma khecarī //"
+        },
+        {
+          "id": "hatha-yoga-4-46",
+          "label": "Sanskrit verse 4.46",
+          "text": "somād yatroditā dhārā sākṣāt sā śiva-vallabhā /\npūrayed atulāṃ divyāṃ suṣumṇāṃ paścime mukhe //"
+        },
+        {
+          "id": "hatha-yoga-4-47",
+          "label": "Sanskrit verse 4.47",
+          "text": "purastāc caiva pūryeta niścitā khecarī bhavet /\nabhyastā khecarī mudrāpy unmanī samprajāyate //"
+        },
+        {
+          "id": "hatha-yoga-4-48",
+          "label": "Sanskrit verse 4.48",
+          "text": "bhruvor madhye śiva-sthānaṃ manas tatra vilīyate /\njñātavyaṃ tat-padaṃ turyaṃ tatra kālo na vidyate //"
+        },
+        {
+          "id": "hatha-yoga-4-49",
+          "label": "Sanskrit verse 4.49",
+          "text": "abhyaset khecarīṃ tāvad yāvat syād yoga-nidritaḥ /\nsamprāpta-yoga-nidrasya kālo nāsti kadācana //"
+        },
+        {
+          "id": "hatha-yoga-4-50",
+          "label": "Sanskrit verse 4.50",
+          "text": "nirālambaṃ manaḥ kṛtvā na kiṃcid api cintayet /\nsa-bāhyābhyantaraṃ vyomni ghaṭavat tiṣṭhati dhruvam //"
+        },
+        {
+          "id": "hatha-yoga-4-51",
+          "label": "Sanskrit verse 4.51",
+          "text": "bāhya-vāyur yathā līnas tathā madhyo na saṃśayaḥ /\nsva-sthāne sthiratām eti pavano manasā saha //"
+        },
+        {
+          "id": "hatha-yoga-4-52",
+          "label": "Sanskrit verse 4.52",
+          "text": "evam abhyasyatas tasya vāyu-mārge divāniśam /\nabhyāsāj jīryate vāyur manas tatraiva līyate //"
+        },
+        {
+          "id": "hatha-yoga-4-53",
+          "label": "Sanskrit verse 4.53",
+          "text": "amṛtaiḥ plāvayed deham āpāda-tala-mastakam /\nsiddhyaty eva mahā-kāyo mahā-bala-parākramaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-54",
+          "label": "Sanskrit verse 4.54",
+          "text": "śakti-madhye manaḥ kṛtvā śaktiṃ mānasa-madhyagām /\nmanasā mana ālokya dhārayet paramaṃ padam //"
+        },
+        {
+          "id": "hatha-yoga-4-55",
+          "label": "Sanskrit verse 4.55",
+          "text": "kha-madhye kuru cātmānam ātma-madhye ca khaṃ kuru /\nsarvaṃ ca kha-mayaṃ kṛtvā na kiṃcid api cintayet //"
+        },
+        {
+          "id": "hatha-yoga-4-56",
+          "label": "Sanskrit verse 4.56",
+          "text": "antaḥ śūnyo bahiḥ śūnyaḥ śūnyaḥ kumbha ivāmbare /\nantaḥ pūrṇo bahiḥ pūrṇaḥ pūrṇaḥ kumbha ivārṇave //"
+        },
+        {
+          "id": "hatha-yoga-4-57",
+          "label": "Sanskrit verse 4.57",
+          "text": "bāhya-cintā na kartavyā tathaivāntara-cintanam /\nsarva-cintāṃ parityajya na kiṃcid api cintayet //"
+        },
+        {
+          "id": "hatha-yoga-4-58",
+          "label": "Sanskrit verse 4.58",
+          "text": "saṅkalpa-mātra-kalanaiva jagat samagraṃ\nsaṅkalpa-mātra-kalanaiva mano-vilāsaḥ /\nsaṅkalpa-mātra-matim utsṛja nirvikalpam\nāśritya niścayam avāpnuhi rāma śāntim //"
+        },
+        {
+          "id": "hatha-yoga-4-59",
+          "label": "Sanskrit verse 4.59",
+          "text": "karpūram anale yadvat saindhavaṃ salile yathā /\ntathā sandhīyamānaṃ ca manas tattve vilīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-60",
+          "label": "Sanskrit verse 4.60",
+          "text": "jñeyaṃ sarvaṃ pratītaṃ ca jñānaṃ ca mana ucyate /\njñānaṃ jñeyaṃ samaṃ naṣṭaṃ nānyaḥ panthā dvitīyakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-61",
+          "label": "Sanskrit verse 4.61",
+          "text": "mano-dṛśyam idaṃ sarvaṃ yat kiṃcit sa-carācaram /\nmanaso hy unmanī-bhāvād dvaitaṃ naivolabhyate //"
+        },
+        {
+          "id": "hatha-yoga-4-62",
+          "label": "Sanskrit verse 4.62",
+          "text": "jñeya-vastu-parityāgād vilayaṃ yāti mānasam /\nmanaso vilaye jāte kaivalyam avaśiṣyate //"
+        },
+        {
+          "id": "hatha-yoga-4-63",
+          "label": "Sanskrit verse 4.63",
+          "text": "evaṃ nānā-vidhopāyāḥ samyak svānubhavānvitāḥ /\nsamādhi-mārgāḥ kathitāḥ pūrvācāryair mahātmabhiḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-64",
+          "label": "Sanskrit verse 4.64",
+          "text": "suṣumṇāyai kuṇḍalinyai sudhāyai candra-janmane /\nmanonmanyai namas tubhyaṃ mahā-śaktyai cid-ātmane //"
+        },
+        {
+          "id": "hatha-yoga-4-65",
+          "label": "Sanskrit verse 4.65",
+          "text": "aśakya-tattva-bodhānāṃ mūḍhānām api saṃmatam /\nproktaṃ gorakṣa-nāthena nādopāsanam ucyate //"
+        },
+        {
+          "id": "hatha-yoga-4-66",
+          "label": "Sanskrit verse 4.66",
+          "text": "śrī-ādināthena sa-pāda-koṭi-\nlaya-prakārāḥ kathitā jayanti /\nnādānusandhānakam ekam eva\nmanyāmahe mukhyatamaṃ layānām //"
+        },
+        {
+          "id": "hatha-yoga-4-67",
+          "label": "Sanskrit verse 4.67",
+          "text": "muktāsane sthito yogī mudrāṃ sandhāya śāmbhavīm /\nśṛṇuyād dakṣiṇe karṇe nādam antāstham ekadhīḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-68",
+          "label": "Sanskrit verse 4.68",
+          "text": "śravaṇa-puṭa-nayana-yugala-\nghrāṇa-mukhānāṃ nirodhanaṃ kāryam /\nśuddha-suṣumṇā-saraṇau\nsphuṭam amalaḥ śrūyate nādaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-69",
+          "label": "Sanskrit verse 4.69",
+          "text": "ārambhaś ca ghaṭaś caiva tathā paricayo'pi ca /\nniṣpattiḥ sarva-yogeṣu syād avasthā-catuṣṭayam //"
+        },
+        {
+          "id": "hatha-yoga-4-70",
+          "label": "Sanskrit verse 4.70",
+          "text": "atha ārambhāvasthā-\nbrahma-granther bhaved bhedo hy ānandaḥ śūnya-sambhavaḥ /\nvicitraḥ kvaṇako dehe'nāhataḥ śrūyate dhvaniḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-71",
+          "label": "Sanskrit verse 4.71",
+          "text": "divya-dehaś ca tejasvī divya-gandhas tvarogavān /\nsampūrṇa-hṛdayaḥ śūnya ārambhe yogavān bhavet //"
+        },
+        {
+          "id": "hatha-yoga-4-72",
+          "label": "Sanskrit verse 4.72",
+          "text": "atha ghaṭāvasthā-\ndvitīyāyāṃ ghaṭīkṛtya vāyur bhavati madhyagaḥ /\ndṛḍhāsano bhaved yogī jñānī deva-samas tadā //"
+        },
+        {
+          "id": "hatha-yoga-4-73",
+          "label": "Sanskrit verse 4.73",
+          "text": "viṣṇu-granthes tato bhedāt paramānanda-sūcakaḥ /\natiśūnye vimardaś ca bherī-śabdas tadā bhavet //"
+        },
+        {
+          "id": "hatha-yoga-4-74",
+          "label": "Sanskrit verse 4.74",
+          "text": "atha paricayāvasthā-\ntṛtīyāyāṃ tu vijñeyo vihāyo mardala-dhvaniḥ /\nmahā-śūnyaṃ tadā yāti sarva-siddhi-samāśrayam //"
+        },
+        {
+          "id": "hatha-yoga-4-75",
+          "label": "Sanskrit verse 4.75",
+          "text": "cittānandaṃ tadā jitvā sahajānanda-sambhavaḥ /\ndoṣa-duḥkha-jarā-vyādhi-kṣudhā-nidrā-vivarjitaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-76",
+          "label": "Sanskrit verse 4.76",
+          "text": "atha niṣpatty-avasthā-\nrudra-granthiṃ yadā bhittvā śarva-pīṭha-gato'nilaḥ /\nniṣpattau vaiṇavaḥ śabdaḥ kvaṇad-vīṇā-kvaṇo bhavet //"
+        },
+        {
+          "id": "hatha-yoga-4-77",
+          "label": "Sanskrit verse 4.77",
+          "text": "ekībhūtaṃ tadā cittaṃ rāja-yogābhidhānakam /\nsṛṣṭi-saṃhāra-kartāsau yogīśvara-samo bhavet //"
+        },
+        {
+          "id": "hatha-yoga-4-78",
+          "label": "Sanskrit verse 4.78",
+          "text": "astu vā māstu vā muktir atraivākhaṇḍitaṃ sukham /\nlayodbhavam idaṃ saukhyaṃ rāja-yogād avāpyate //"
+        },
+        {
+          "id": "hatha-yoga-4-79",
+          "label": "Sanskrit verse 4.79",
+          "text": "rāja-yogam ajānantaḥ kevalaṃ haṭha-karmiṇaḥ /\netān abhyāsino manye prayāsa-phala-varjitān //"
+        },
+        {
+          "id": "hatha-yoga-4-80",
+          "label": "Sanskrit verse 4.80",
+          "text": "unmany-avāptaye śīghraṃ bhrū-dhyānaṃ mama saṃmatam /\nrāja-yoga-padaṃ prāptuṃ sukhopāyo'lpa-cetasām /\nsadyaḥ pratyaya-sandhāyī jāyate nādajo layaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-81",
+          "label": "Sanskrit verse 4.81",
+          "text": "nādānusandhāna-samādhi-bhājāṃ\nyogīśvarāṇāṃ hṛdi vardhamānam /\nānandam ekaṃ vacasām agamyaṃ\njānāti taṃ śrī-gurunātha ekaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-82",
+          "label": "Sanskrit verse 4.82",
+          "text": "karṇau pidhāya hastābhyāṃ yaḥ śṛṇoti dhvaniṃ muniḥ /\ntatra cittaṃ sthirīkuryād yāvat sthira-padaṃ vrajet //"
+        },
+        {
+          "id": "hatha-yoga-4-83",
+          "label": "Sanskrit verse 4.83",
+          "text": "abhyasyamāno nādo'yaṃ bāhyam āvṛṇute dhvanim /\npakṣād vikṣepam akhilaṃ jitvā yogī sukhī bhavet //"
+        },
+        {
+          "id": "hatha-yoga-4-84",
+          "label": "Sanskrit verse 4.84",
+          "text": "śrūyate prathamābhyāse nādo nānā-vidho mahān /\ntato'bhyāse vardhamāne śrūyate sūkṣma-sūkṣmakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-85",
+          "label": "Sanskrit verse 4.85",
+          "text": "ādau jaladhi-jīmūta-bherī-jharjhara-sambhavāḥ /\nmadhye mardala-śaṅkhotthā ghaṇṭā-kāhalajās tathā //"
+        },
+        {
+          "id": "hatha-yoga-4-86",
+          "label": "Sanskrit verse 4.86",
+          "text": "ante tu kiṅkiṇī-vaṃśa-vīṇā-bhramara-niḥsvanāḥ /\niti nānāvidhā nādāḥ śrūyante deha-madhyagāḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-87",
+          "label": "Sanskrit verse 4.87",
+          "text": "mahati śrūyamāṇe'pi megha-bhery-ādike dhvanau /\ntatra sūkṣmāt sūkṣmataraṃ nādam eva parāmṛśet //"
+        },
+        {
+          "id": "hatha-yoga-4-88",
+          "label": "Sanskrit verse 4.88",
+          "text": "ghanam utsṛjya vā sūkṣme sūkṣmam utsṛjya vā ghane /\nramamāṇam api kṣiptaṃ mano nānyatra cālayet //"
+        },
+        {
+          "id": "hatha-yoga-4-89",
+          "label": "Sanskrit verse 4.89",
+          "text": "yatra kutrāpi vā nāde lagati prathamaṃ manaḥ /\ntatraiva susthirībhūya tena sārdhaṃ vilīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-90",
+          "label": "Sanskrit verse 4.90",
+          "text": "makarandaṃ piban bhṛṅgī gandhaṃ nāpekṣate yathā /\nnādāsaktaṃ tathā cittaṃ viṣayān nahi kāṅkṣate //"
+        },
+        {
+          "id": "hatha-yoga-4-91",
+          "label": "Sanskrit verse 4.91",
+          "text": "mano-matta-gajendrasya viṣayodyāna-cāriṇaḥ /\nsamartho'yaṃ niyamane nināda-niśitāṅkuśaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-92",
+          "label": "Sanskrit verse 4.92",
+          "text": "baddhaṃ tu nāda-bandhena manaḥ santyakta-cāpalam /\nprayāti sutarāṃ sthairyaṃ chinna-pakṣaḥ khago yathā //"
+        },
+        {
+          "id": "hatha-yoga-4-93",
+          "label": "Sanskrit verse 4.93",
+          "text": "sarva-cintāṃ parityajya sāvadhānena cetasā /\nnāda evānusandheyo yoga-sāmrājyam icchatā //"
+        },
+        {
+          "id": "hatha-yoga-4-94",
+          "label": "Sanskrit verse 4.94",
+          "text": "nādo'ntaraṅga-sāraṅga-bandhane vāgurāyate /\nantaraṅga-kuraṅgasya vadhe vyādhāyate'pi ca //"
+        },
+        {
+          "id": "hatha-yoga-4-95",
+          "label": "Sanskrit verse 4.95",
+          "text": "antaraṅgasya yamino vājinaḥ parighāyate /\nnādopāsti-rato nityam avadhāryā hi yoginā //"
+        },
+        {
+          "id": "hatha-yoga-4-96",
+          "label": "Sanskrit verse 4.96",
+          "text": "baddhaṃ vimukta-cāñcalyaṃ nāda-gandhaka-jāraṇāt /\nmanaḥ-pāradam āpnoti nirālambākhya-khe'ṭanam //"
+        },
+        {
+          "id": "hatha-yoga-4-97",
+          "label": "Sanskrit verse 4.97",
+          "text": "nāda-śravaṇataḥ kṣipram antaraṅga-bhujaṅgamam /\nvismṛtaya sarvam ekāgraḥ kutracin nahi dhāvati //"
+        },
+        {
+          "id": "hatha-yoga-4-98",
+          "label": "Sanskrit verse 4.98",
+          "text": "kāṣṭhe pravartito vahniḥ kāṣṭhena saha śāmyati /\nnāde pravartitaṃ cittaṃ nādena saha līyate //"
+        },
+        {
+          "id": "hatha-yoga-4-99",
+          "label": "Sanskrit verse 4.99",
+          "text": "ghaṇṭādināda-sakta-stabdhāntaḥ-karaṇa-hariṇasya /\npraharaṇam api sukaraṃ syāc chara-sandhāna-pravīṇaś cet //"
+        },
+        {
+          "id": "hatha-yoga-4-100",
+          "label": "Sanskrit verse 4.100",
+          "text": "anāhatasya śabdasya dhvanir ya upalabhyate /\ndhvaner antargataṃ jñeyaṃ jñeyasyāntargataṃ manaḥ /\nmanas tatra layaṃ yāti tad viṣṇoḥ paramaṃ padam //"
+        },
+        {
+          "id": "hatha-yoga-4-101",
+          "label": "Sanskrit verse 4.101",
+          "text": "tāvad ākāśa-saṅkalpo yāvac chabdaḥ pravartate /\nniḥśabdaṃ tat-paraṃ brahma paramāteti gīyate //"
+        },
+        {
+          "id": "hatha-yoga-4-102",
+          "label": "Sanskrit verse 4.102",
+          "text": "yat kiṃcin nāda-rūpeṇa śrūyate śaktir eva sā /\nyas tattvānto nirākāraḥ sa eva parameśvaraḥ //\niti nādānusandhānam"
+        },
+        {
+          "id": "hatha-yoga-4-103",
+          "label": "Sanskrit verse 4.103",
+          "text": "sarve haṭha-layopāyā rājayogasya siddhaye /\nrāja-yoga-samārūḍhaḥ puruṣaḥ kāla-vañcakaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-104",
+          "label": "Sanskrit verse 4.104",
+          "text": "tattvaṃ bījaṃ haṭhaḥ kṣetram audāsīnyaṃ jalaṃ tribhiḥ /\nunmanī kalpa-latikā sadya eva pravartate //"
+        },
+        {
+          "id": "hatha-yoga-4-105",
+          "label": "Sanskrit verse 4.105",
+          "text": "sadā nādānusandhānāt kṣīyante pāpa-saṃcayāḥ /\nnirañjane vilīyete niścitaṃ citta-mārutau //"
+        },
+        {
+          "id": "hatha-yoga-4-106",
+          "label": "Sanskrit verse 4.106",
+          "text": "śaṅkha-dundhubhi-nādaṃ ca na śṛṇoti kadācana /\nkāṣṭhavaj jāyate deha unmanyāvasthayā dhruvam //"
+        },
+        {
+          "id": "hatha-yoga-4-107",
+          "label": "Sanskrit verse 4.107",
+          "text": "sarvāvasthā-vinirmuktaḥ sarva-cintā-vivarjitaḥ /\nmṛtavat tiṣṭhate yogī sa mukto nātra saṃśayaḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-108",
+          "label": "Sanskrit verse 4.108",
+          "text": "khādyate na ca kālena bādhyate na ca karmaṇā /\nsādhyate na sa kenāpi yogī yuktaḥ samādhinā //"
+        },
+        {
+          "id": "hatha-yoga-4-109",
+          "label": "Sanskrit verse 4.109",
+          "text": "na gandhaṃ na rasaṃ rūpaṃ na ca sparśaṃ na niḥsvanam /\nnātmānaṃ na paraṃ vetti yogī yuktaḥ samādhinā //"
+        },
+        {
+          "id": "hatha-yoga-4-110",
+          "label": "Sanskrit verse 4.110",
+          "text": "cittaṃ na suptaṃ nojāgrat smṛti-vismṛti-varjitam /\nna cāstam eti nodeti yasyāsau mukta eva saḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-111",
+          "label": "Sanskrit verse 4.111",
+          "text": "na vijānāti śītoṣṇaṃ na duḥkhaṃ na sukhaṃ tathā /\nna mānaṃ nopamānaṃ ca yogī yuktaḥ samādhinā //"
+        },
+        {
+          "id": "hatha-yoga-4-112",
+          "label": "Sanskrit verse 4.112",
+          "text": "svastho jāgrad avasthāyāṃ suptavad yo'vatiṣṭhate /\nniḥśvāsocchvāsa-hīnaś ca niścitaṃ mukta eva saḥ //"
+        },
+        {
+          "id": "hatha-yoga-4-113",
+          "label": "Sanskrit verse 4.113",
+          "text": "avadhyaḥ sarva-śastrāṇām aśakyaḥ sarva-dehinām /\nagrāhyo mantra-yantrāṇāṃ yogī yuktaḥ samādhinā //"
+        },
+        {
+          "id": "hatha-yoga-4-114",
+          "label": "Sanskrit verse 4.114",
+          "text": "yāvan naiva praviśati caran māruto madhya-mārge\nyāvad vidur na bhavati dṛḍhaḥ prāṇa-vāta-prabandhāt /\nyāvad dhyāne sahaja-sadṛśaṃ jāyate naiva tattvaṃ\ntāvaj jñānaṃ vadati tad idaṃ dambha-mithyā-pralāpaḥ //"
+        }
+      ],
+      "closingNote": "iti haṭha-yoga-pradīpikāyāṃ samādhi-lakṣaṇaṃ nāma caturthopadeśaḥ /"
+    }
+  ]
+}

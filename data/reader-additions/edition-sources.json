@@ -166,6 +166,28 @@
       "note": "Complete 64-verse original Sanskrit text of the GRETIL witness. Duplicate analytical notes are excluded. Reading labels and format adapted; no translation or audio.",
       "download": "yamuna-stotraratna.json",
       "sha256": "a38a94c8d54cabe10b0261957b883e0029507696b6c2ec3bdc85eb26234102b2"
+    },
+    "hatha-yoga-pradipika": {
+      "languageLabel": "Original Sanskrit in Roman script (IAST)",
+      "credit": "Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen; data entry not named",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_svAtmArAma-haThayogapradIpikA.xml",
+      "sourceSha256": "5f5b9701d980c2c105918c1c4249b466421cd5e923176faad5e38aa02323324d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Original Sanskrit from the 31 July 2020 GRETIL TEI witness: 392 numbered verses in four upadeśas. Source headings and closing colophons retained; reading labels and format adapted. No modern translation or commentary included. Historical text, not medical guidance or exercise instruction.",
+      "download": "hatha-yoga-pradipika.json",
+      "sha256": "17b9e750ad11cbe47d842eaa99ee950f977fcfe12ebb5d7544c11b56a9093637"
+    },
+    "devi-mahatmya": {
+      "languageLabel": "Original Sanskrit in Roman script (IAST)",
+      "credit": "Sansknet Project (contribution), Reinhold Grünendahl and Maximilian Mehner (normalization and encoding), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mArkaNDeyapurANa1-93.xml",
+      "sourceSha256": "7f2db461e724c675317130c653258a4b277e647e938b946b40687decd535111e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "All thirteen chapters of the Devīmāhātmya in this Mārkaṇḍeyapurāṇa witness (source chapters 81–93). This witness has 588 numbered units; its divisions are not a count of the traditional 700 recitation units. Source speakers, unnumbered text and colophons retained. Reading labels and presentation adapted. No ancillary ritual texts, translation or commentary.",
+      "download": "devi-mahatmya.json",
+      "sha256": "702a8ee3640ff9b1324443ea07b0543e4f34b7549e1f7dcb005e23f2cd965fb5"
     }
   }
 }

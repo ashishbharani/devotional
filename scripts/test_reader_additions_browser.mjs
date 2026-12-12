@@ -38,6 +38,8 @@ try {
   ['gunamala','gunamala-1','as',5],
   ['yamuna-catuhshloki','yamuna-catuhshloki-1','sa-Latn',4],
   ['yamuna-stotraratna','yamuna-stotraratna-1','sa-Latn',25],
+  ['hatha-yoga-pradipika','hatha-yoga-1-1','sa-Latn',25],
+  ['devi-mahatmya','devi-mahatmya-1-1','sa-Latn',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -102,7 +104,7 @@ try {
  await route(library);
  assert((await library.goto(base+'library/')).ok());
  assert.equal(await library.locator('.abp-book').count(),80);
- assert.equal(await library.locator('[data-book-reader]').count(),17);
+ assert.equal(await library.locator('[data-book-reader]').count(),19);
  const gunamala=library.getByRole('link',{name:'Read here: Gunamala',exact:true});
  assert.match(await gunamala.getAttribute('href'),/reader\/gunamala\/$/);
  const card=library.locator('.abp-book').filter({has:gunamala});
@@ -111,12 +113,18 @@ try {
  await library.waitForURL('**/reader/gunamala/');
  assert.equal(await library.locator('[data-book-contents] a').count(),6);
  await library.close();
- console.log('PASS 80 Library cards and 17 on-site Reader handoffs; Gunamala keeps other source links');
+ console.log('PASS 80 Library cards and 19 on-site Reader handoffs; Gunamala keeps other source links');
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
  await route(nojs);
  await nojs.goto(base+'reader/hanuman-chalisa/chapter-1/#chalisa-chaupai-40');
  assert.equal(await nojs.locator('[data-reader-passage]').count(),43);
  assert(await nojs.locator('#chalisa-chaupai-40').isVisible());
+ await nojs.goto(base+'reader/hatha-yoga-pradipika/chapter-4/part-5/#hatha-yoga-4-114');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),14);
+ assert(await nojs.locator('#hatha-yoga-4-114').isVisible());
+ await nojs.goto(base+'reader/devi-mahatmya/chapter-13/#devi-mahatmya-13-17');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),17);
+ assert(await nojs.locator('#devi-mahatmya-13-17').isVisible());
  await nojs.close();
- console.log('PASS fifteen native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
+ console.log('PASS seventeen native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
 } finally { await browser.close(); server.close(); }

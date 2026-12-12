@@ -1,0 +1,3053 @@
+{
+  "schema": 1,
+  "id": "devi-mahatmya",
+  "title": "Devi Mahatmya",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Sansknet Project (contribution), Reinhold Grünendahl and Maximilian Mehner (normalization and encoding), GRETIL / University of Göttingen",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Chapter 1 (source 81)",
+      "openingNote": "ekāśītitamo 'dhyāyaḥ- 81/",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye madhukaiṭabhavadho nāma ekāśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-1-1",
+          "label": "Sanskrit passage 1.1",
+          "text": "mārkaṇḍeya uvāca\nsāvarṇiḥ sūryatanayo yo manuḥ kathyate 'ṣṭamaḥ /\nniśāmaya tadutpattiṃ vistarād gadato mama //"
+        },
+        {
+          "id": "devi-mahatmya-1-2",
+          "label": "Sanskrit passage 1.2",
+          "text": "mahāmāyānubhāvena yathā manvantarādhipaḥ /\nsa babhūva mahābhāgaḥ sāvarṇistanayo raveḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-3",
+          "label": "Sanskrit passage 1.3",
+          "text": "svārociṣe 'ntare pūrvaṃ caitravaṃśasamudbhavaḥ /\nsuratho nāma rājābhūt samaste kṣitimaṇḍale //"
+        },
+        {
+          "id": "devi-mahatmya-1-4",
+          "label": "Sanskrit passage 1.4",
+          "text": "tasya pālayataḥ samyak prajāḥ putrānivaurasān /\nbabhūvuḥ śatravo bhūpāḥ kolāvidhvaṃsinastathā //"
+        },
+        {
+          "id": "devi-mahatmya-1-5",
+          "label": "Sanskrit passage 1.5",
+          "text": "tasya tairabhavad yuddhamatiprabaladaṇḍinaḥ /\nnyūnairapi sa tairyuddhe kolāvidhvaṃsibhirjitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-6",
+          "label": "Sanskrit passage 1.6",
+          "text": "tataḥ svapuramāyāto nijadeśādhipo 'bhavat /\nākrāntaḥ sa mahābhāgastaistadā prabalāribhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-7",
+          "label": "Sanskrit passage 1.7",
+          "text": "amātyairbalibhirduṣṭairdurbalasya durātmabhiḥ /\nkoṣo balañcāpahṛtaṃ tatrāpi svapure tataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-8",
+          "label": "Sanskrit passage 1.8",
+          "text": "tato mṛgayāvyājena hṛtasvāmyaḥ sa bhupatiḥ /\nekākī hayamāruhya jagāma gahanaṃ vanam //"
+        },
+        {
+          "id": "devi-mahatmya-1-9",
+          "label": "Sanskrit passage 1.9",
+          "text": "sa tatrāśramamadrākṣīd dvijavaryasya medhasaḥ /\npraśāntaśvāpadākīrṇaṃ muniśṣyopaśobhitam //"
+        },
+        {
+          "id": "devi-mahatmya-1-10",
+          "label": "Sanskrit passage 1.10",
+          "text": "tasthau kañcit sa kālañca muninā tena satkṛtaḥ /\nitaścaitaśca vicaraṃstasmin munivarāśrame //"
+        },
+        {
+          "id": "devi-mahatmya-1-11",
+          "label": "Sanskrit passage 1.11",
+          "text": "so 'cintayat tadā tatra mamatvākṛṣṭacetanaḥ /\nmatpūrvaiḥ pālitaṃ pūrvaṃ mayā hīnaṃ puraṃ hi tat /\nmadbhṛtyaistairasadvṛttairdharmataḥ pālyate na vā //"
+        },
+        {
+          "id": "devi-mahatmya-1-12",
+          "label": "Sanskrit passage 1.12",
+          "text": "na jāne sa pradhāno me śūrahastī sadāmadaḥ /\nmama vairivaśaṃ yātaḥ kān bhogānupalapsyate //"
+        },
+        {
+          "id": "devi-mahatmya-1-13",
+          "label": "Sanskrit passage 1.13",
+          "text": "ye mamānugatā nityaṃ prasādadhanabhojanaiḥ /\nanuvṛttiṃ dhruvaṃ te 'dya kurvantyanyamahībhṛtām //"
+        },
+        {
+          "id": "devi-mahatmya-1-14",
+          "label": "Sanskrit passage 1.14",
+          "text": "asamyagvyayaśīlaistaiḥ kurvadbhiḥ satataṃ vyayam /\nsaṃcitaḥ so 'tiduḥ khena kṣayaṃ kośo gamiṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-1-15",
+          "label": "Sanskrit passage 1.15",
+          "text": "etaccānyacca satataṃ cintayāmāsa pārthivaḥ /\ntatra viprāśramābhyāse vaiśyamekaṃ dadarśa saḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-16",
+          "label": "Sanskrit passage 1.16",
+          "text": "sa pṛṣṭastena kastvaṃ bhoḥ hetuścāgamane 'tra kaḥ /\nsaśoka iva kasmāttvaṃ durmanā iva lakṣyase //"
+        },
+        {
+          "id": "devi-mahatmya-1-17",
+          "label": "Sanskrit passage 1.17",
+          "text": "ityākarṇya vacastasya bhūpateḥ praṇayoditam /\npratyuvāca sa taṃ vaiśyaḥ praśrayāvanato nṛpam //"
+        },
+        {
+          "id": "devi-mahatmya-1-18",
+          "label": "Sanskrit passage 1.18",
+          "text": "vaiśya uvāca\nsamādhirnāma vaiśyo 'hamutpanno dhanināṃ kule /\nputradārairnirastaśca dhanalobhādasādhubhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-19",
+          "label": "Sanskrit passage 1.19",
+          "text": "vihīnaśca dhanairdāraiḥ putrairādāya me dhanam /\nvanamabhyāgato duḥ khī nirastaścāptabandhubhaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-20",
+          "label": "Sanskrit passage 1.20",
+          "text": "so 'haṃ na vedmi putrāṇāṃ kuśalākuśalātmikām /\npravṛttiṃ svajanānāñca dārāṇāñcātra saṃsthitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-21",
+          "label": "Sanskrit passage 1.21",
+          "text": "kiṃ nu teṣāṃ gṛhe kṣemamakṣemaṃ kiṃ nu sāmpratam /\nkathaṃ te kiṃ nu sadvṛttāḥ durvṛttāḥ kiṃ nu me sutāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-22",
+          "label": "Sanskrit passage 1.22",
+          "text": "rājovāca\nyairnirasto bhavāṃllubdhaiḥ putradārādibhirdhanaiḥ /\nteṣu kiṃ bhavataḥ snehamanubadhnāti mānasam //"
+        },
+        {
+          "id": "devi-mahatmya-1-23",
+          "label": "Sanskrit passage 1.23",
+          "text": "vaiśca uvāca\nevametadyathā prāha bhavānasmadgataṃ vacaḥ /\nkiṃ karomi na badhnāti mama niṣṭhuratāṃ manaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-24",
+          "label": "Sanskrit passage 1.24",
+          "text": "yaiḥ santyajya pitṛsnehaṃ dhanalubdhairnirākṛtaḥ /\npatisvajanahārdaṃ ca hārdi teṣveva me manaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-25",
+          "label": "Sanskrit passage 1.25",
+          "text": "kimetannābhijānāmi jānannapi mahāmate /\nyatpremapravaṇaṃ cittaṃ viguṇeṣvapi bandhuṣu //"
+        },
+        {
+          "id": "devi-mahatmya-1-26",
+          "label": "Sanskrit passage 1.26",
+          "text": "teṣāṃ kṛte me niḥ śvāso daurmanasyaṃ ca jāyate /\nkaromi kiṃ yanna manasteṣvaprītiṣu niṣṭhuram //"
+        },
+        {
+          "id": "devi-mahatmya-1-27",
+          "label": "Sanskrit passage 1.27",
+          "text": "mārkaṇḍeya uvāca\ntatastau sahitau vipra taṃ muniṃ samupasthitau /\nsamādhirnāma vaiśyo 'sau sa ca pārthivasattamaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-28",
+          "label": "Sanskrit passage 1.28",
+          "text": "kṛtvā tu tau yathānyāyaṃ yathārhaṃ tena saṃvidam /\nupaviṣṭau kathāḥ kāściccakraturvaiśya-pārthivau //"
+        },
+        {
+          "id": "devi-mahatmya-1-29",
+          "label": "Sanskrit passage 1.29",
+          "text": "rājauvāca\nbhagavaṃstvāmahaṃ praṣṭumiccāmyekaṃ vadasva tat /\nduḥ khāya yanme manasaḥ svacittāyattatāṃ vinā //"
+        },
+        {
+          "id": "devi-mahatmya-1-30",
+          "label": "Sanskrit passage 1.30",
+          "text": "mamatvaṃ gatarājyasya rājyāṅgeṣvakhileṣvapi /\njānato 'pi yathājñasya kimetanmunisattama //"
+        },
+        {
+          "id": "devi-mahatmya-1-31",
+          "label": "Sanskrit passage 1.31",
+          "text": "ayaṃ ca nikṛtaḥ putrairdārairbhṛtyaistathojjhitaḥ /\nsvajanena ca santyaktasteṣu hārde tathāpyati //"
+        },
+        {
+          "id": "devi-mahatmya-1-32",
+          "label": "Sanskrit passage 1.32",
+          "text": "evameṣa tathāhaṃ ca dvāvapyatyantaduḥ khitau /\ndṛṣṭadoṣe 'pi viṣaye mamatvākṛṣṭamānasau //"
+        },
+        {
+          "id": "devi-mahatmya-1-33",
+          "label": "Sanskrit passage 1.33",
+          "text": "tatkimetanmahābhāga yanmoho jñāninorapi /\nmamāsya ca bhavatyeṣā vivekāndhasya mūḍhatā //"
+        },
+        {
+          "id": "devi-mahatmya-1-34",
+          "label": "Sanskrit passage 1.34",
+          "text": "ṛṣiruvāca\njñānamasti samastasya jantorviṣayagocare /\nviṣayaśca mahābhāga yāti caivaṃ pṛthak pṛthak //"
+        },
+        {
+          "id": "devi-mahatmya-1-35",
+          "label": "Sanskrit passage 1.35",
+          "text": "divāndhāḥ prāṇinaḥ kecidrātrāvandhāstathāpare /\nkecid divā tathā rātrau prāṇinastulyadṛṣṭayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-36",
+          "label": "Sanskrit passage 1.36",
+          "text": "jñānino manujāḥ satyaṃ kintu te na hi kevalam /\nyato hi jñāninaḥ sarve paśu-pakṣi-mṛgādayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-37",
+          "label": "Sanskrit passage 1.37",
+          "text": "jñānaṃ ca tanmanuṣyāṇāṃ yatteṣāṃ mṛgṛpakṣiṇām /\nmanuṣyāṇāṃ ca yatteṣāṃ tulyamanyattathobhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-38",
+          "label": "Sanskrit passage 1.38",
+          "text": "jñāne 'pi sati paśyaitān pataṅgāñchāvacañcuṣu /\nkaṇamokṣādṛtān mohātpīḍyamānānapi kṣudhā //"
+        },
+        {
+          "id": "devi-mahatmya-1-39",
+          "label": "Sanskrit passage 1.39",
+          "text": "mānuṣā manujavyāghra sābhilāṣāḥ sutān prati /\nlobhātpratyupakārāya nanvetān kiṃ na paśyasi //"
+        },
+        {
+          "id": "devi-mahatmya-1-40",
+          "label": "Sanskrit passage 1.40",
+          "text": "tathāpi mamatāvarte mohagarte nipātitāḥ /\nmahāmāyāprabhāveṇa saṃsārasthitikāriṇā //"
+        },
+        {
+          "id": "devi-mahatmya-1-41",
+          "label": "Sanskrit passage 1.41",
+          "text": "tannātra vismayaḥ kāryo yoganidrā jagatpateḥ /\nmahāmāyā hareścaitattathā saṃmohyate jagat //"
+        },
+        {
+          "id": "devi-mahatmya-1-42",
+          "label": "Sanskrit passage 1.42",
+          "text": "jñānināmapi cetāṃsi devī bhagavatī hi sā /\nbalādākṛṣya mohāya mahāmāyā prayacchati //"
+        },
+        {
+          "id": "devi-mahatmya-1-43",
+          "label": "Sanskrit passage 1.43",
+          "text": "tayā visṛjyate viśvaṃ jagadetaccarācaram /\nsaiṣā prasannā varadā nṛṇāṃ bhavati muktaye //"
+        },
+        {
+          "id": "devi-mahatmya-1-44",
+          "label": "Sanskrit passage 1.44",
+          "text": "sā vidyā paramā mukterhetubhūtā sanātanī /\nsaṃsārabandhahetuśca saiva sarveśvareśvarī //"
+        },
+        {
+          "id": "devi-mahatmya-1-45",
+          "label": "Sanskrit passage 1.45",
+          "text": "rojovāca\nbhagavan ! kā hi sā devī mahāmāyeti yāṃ bhavān /\nbravīti kathamutpannā sā karmāsyāśca kiṃ dvija //"
+        },
+        {
+          "id": "devi-mahatmya-1-46",
+          "label": "Sanskrit passage 1.46",
+          "text": "yatsvabhāvā ca sā devī yatsvarūpā yadudbhavā /\ntat sarvaṃ śrotumicchāmi tvatto brahmavidāṃ vara //"
+        },
+        {
+          "id": "devi-mahatmya-1-47",
+          "label": "Sanskrit passage 1.47",
+          "text": "ṛṣiruvāca\nnityaiva sā jaganmūrtistayā sarvamidaṃ tatam /\ntathāpi tatsamutpattirbahudhā śruyatāṃ mama //"
+        },
+        {
+          "id": "devi-mahatmya-1-48",
+          "label": "Sanskrit passage 1.48",
+          "text": "devānāṃ kāryasiddhyarthamāvirbhavati sā yadā /\nutpanneti tadā loke sā nityāpyabhidhīyate //"
+        },
+        {
+          "id": "devi-mahatmya-1-49",
+          "label": "Sanskrit passage 1.49",
+          "text": "yoganidrāṃ yadā viṣṇurjagatyekārṇavīkṛte /\nāstīrya śeṣamabhajat kalpānte bhagavān prabhuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-50",
+          "label": "Sanskrit passage 1.50",
+          "text": "tadā dvāvasurau ghorau vikhyātau madhukaiṭabhau /\nviṣṇukarṇamalodbhūtau hantuṃ brahmāṇamudyatau //"
+        },
+        {
+          "id": "devi-mahatmya-1-51",
+          "label": "Sanskrit passage 1.51",
+          "text": "sa nābhikamale viṣṇoḥ sthito brahmā prajāpatiḥ /\ndṛṣṭvā tāvasurau cograu prasuptaṃ ca janārdanam //"
+        },
+        {
+          "id": "devi-mahatmya-1-52",
+          "label": "Sanskrit passage 1.52",
+          "text": "tuṣṭāva yoganidrāṃ tāmekāgrahṛdayasthitaḥ /\nvibodhanārthāya harerharinetrakṛtālayām //"
+        },
+        {
+          "id": "devi-mahatmya-1-53",
+          "label": "Sanskrit passage 1.53",
+          "text": "brahmovāca\nviśveśvarīṃ jagaddhātrīṃ sthiti-saṃhārakāriṇīm /\nnidrāṃ bhagavatīṃ viṣṇoratulāṃ tejasaḥ prabhuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-54",
+          "label": "Sanskrit passage 1.54",
+          "text": "tvaṃ svāhā tvaṃ svadhā tvaṃ hi vaṣaṭkāraḥ svarātmikā /\nsudhā tvamakṣare nitye tridhā mātrātmikā sthitā //"
+        },
+        {
+          "id": "devi-mahatmya-1-55",
+          "label": "Sanskrit passage 1.55",
+          "text": "ardhamātrā sthitā nityā yānuccāryā viśeṣataḥ /\ntvameva sandhyā sāvitrī tvaṃ devi jananī parā //"
+        },
+        {
+          "id": "devi-mahatmya-1-56",
+          "label": "Sanskrit passage 1.56",
+          "text": "tvayaiva dhāryate sarvaṃ tvayaitatsṛjyate jagat /\ntvayaitatpālyate devi tvamatsyante ca sarvadā //"
+        },
+        {
+          "id": "devi-mahatmya-1-57",
+          "label": "Sanskrit passage 1.57",
+          "text": "visṛṣṭau sṛṣṭirūpā tvaṃ sthitirūpā ca pālane /\ntathā saṃhṛtirūpānte jagato 'sya jaganmaye //"
+        },
+        {
+          "id": "devi-mahatmya-1-58",
+          "label": "Sanskrit passage 1.58",
+          "text": "mahāvidyā mahāmāyā mahāmedhā mahāsmṛtiḥ /\nmahāmohā ca bhavatī mahādevī maheśvarī //"
+        },
+        {
+          "id": "devi-mahatmya-1-59",
+          "label": "Sanskrit passage 1.59",
+          "text": "prakṛtistvañca sarvasya guṇatrayavibhāvinī /\nkālarātrirmahārātrirmoharātriśca dāruṇā //"
+        },
+        {
+          "id": "devi-mahatmya-1-60",
+          "label": "Sanskrit passage 1.60",
+          "text": "tvaṃ śrīstvamīśvarī tvaṃ hrīstvaṃ buddhirbodhalakṣaṇā /\nlajjā puṣṭistathā tuṣṭistvaṃ śāntiḥ kṣāntireva ca //"
+        },
+        {
+          "id": "devi-mahatmya-1-61",
+          "label": "Sanskrit passage 1.61",
+          "text": "khaḍiganī śūlinī ghorā gadinī cakriṇī tathā /\nśaṅkhinī cāpinī bāṇa-bhuśuṇḍī parighāyudhā //"
+        },
+        {
+          "id": "devi-mahatmya-1-62",
+          "label": "Sanskrit passage 1.62",
+          "text": "saumyā saumyatarāśeṣa-saumyebhyastvatisundarī /\nparāparāṇāṃ paramā tvameva parameśvarī //"
+        },
+        {
+          "id": "devi-mahatmya-1-63",
+          "label": "Sanskrit passage 1.63",
+          "text": "yacca kiñcit kvacidvastu sadasadvākhilātmike /\ntasya sarvasya yā śiktiḥ sā tvaṃ kiṃ stūyate tadā //"
+        },
+        {
+          "id": "devi-mahatmya-1-64",
+          "label": "Sanskrit passage 1.64",
+          "text": "yayā tvayā jagatstraṣṭā jagatpātyatti yo jagat /\nso 'pi nidrāvaśaṃ nītaḥ kastvāṃ stotumiheśvaraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-65",
+          "label": "Sanskrit passage 1.65",
+          "text": "viṣṇuḥ śarīragrahaṇamahāmīśāna eva ca /\nkāritāste yato 'tastvāṃ kaḥ stotuṃ śaktimān bhavet //"
+        },
+        {
+          "id": "devi-mahatmya-1-66",
+          "label": "Sanskrit passage 1.66",
+          "text": "sā tvamitthaṃ prabhāvaiḥ svairudārairdevi saṃstutā /\nmohayaitau durādharṣāvasuro madhukaiṭabhau //"
+        },
+        {
+          "id": "devi-mahatmya-1-67",
+          "label": "Sanskrit passage 1.67",
+          "text": "prabodhañca jagatsvāmī nīyatāmacyuto laghu /\nbodhaśca kriyatāmasya hantumetau mahāsurau //"
+        },
+        {
+          "id": "devi-mahatmya-1-68",
+          "label": "Sanskrit passage 1.68",
+          "text": "ṛṣiruvāca\nevaṃ stutā tadā devī tāmasī tatra vedhasā /\nviṣṇoḥ prabodhanārthāya nihantuṃ madhukaiṭabhau //"
+        },
+        {
+          "id": "devi-mahatmya-1-69",
+          "label": "Sanskrit passage 1.69",
+          "text": "netrāsyanāsikā-bāhu-hṛdayebhyastathorasaḥ /\nnirgamya darśane tasthau brahmaṇo 'vyaktajanmanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-70",
+          "label": "Sanskrit passage 1.70",
+          "text": "uttasthau ca jagannāthastayā mukto janārdanaḥ /\nekārṇave 'hiśayanāttataḥ sa dadṛśe ca tau //"
+        },
+        {
+          "id": "devi-mahatmya-1-71",
+          "label": "Sanskrit passage 1.71",
+          "text": "madhukaiṭabhau durātmānāvativīryaparākramau /\nkrodharaktekṣaṇāvattuṃ brahmāṇaṃ janitodyamau //"
+        },
+        {
+          "id": "devi-mahatmya-1-72",
+          "label": "Sanskrit passage 1.72",
+          "text": "samutthāya tatastābhyāṃ yuyudhe bhagavān hariḥ /\npañcavarṣasahasrāṇi bāhupraharaṇo vibhuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-73",
+          "label": "Sanskrit passage 1.73",
+          "text": "tāvapyatibalonmattau mahāmāyāvimohitau /\nuktavantau varo 'smatto vriyatāmiti keśavam //"
+        },
+        {
+          "id": "devi-mahatmya-1-74",
+          "label": "Sanskrit passage 1.74",
+          "text": "bhagavānuvāca\nbhavanetāmadya me tuṣṭau mama vadhyāvubhāvapi /\nkimanyena vareṇātra etāvaddhi vṛtaṃ mama //"
+        },
+        {
+          "id": "devi-mahatmya-1-75",
+          "label": "Sanskrit passage 1.75",
+          "text": "ṛṣiruvāca\nvañcitābhyāmiti tadā sarvamāpomayaṃ jagat /\nvilokya tābhyāṃ gadito bhagavān kamalekṣaṇaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-76",
+          "label": "Sanskrit passage 1.76",
+          "text": "āvāṃ jahi na yatrorvo salilena pariplutā /\nprītau svastava yuddhena ślāghyastvaṃ mṛtyurāvayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-77",
+          "label": "Sanskrit passage 1.77",
+          "text": "ṛṣiruvāca\ntathetyuktvā bhagavatā śaṅkha-cakra-gadābhṛtā /\nkṛtvā cakreṇa vai cchinne jaghane śirasī tayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-1-78",
+          "label": "Sanskrit passage 1.78",
+          "text": "evameṣā samutpannā brahmaṇā saṃstutā svayam /\nprabhāvamasyā devyāstu bhūyaḥ śṛṇu vadāmi te //"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Chapter 2 (source 82)",
+      "openingNote": "dvyaśītitamo 'dhyāyaḥ- 82",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhātmye mahiṣāsurasainyavadho nāma dvyaśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-2-1",
+          "label": "Sanskrit passage 2.1",
+          "text": "ṛṣiruvāca\ndevāsuramabhūd yuddhaṃ pūrṇamabdaśataṃ purā /\nmahiṣe 'surāṇāmadhipe devānāṃ ca purandare //"
+        },
+        {
+          "id": "devi-mahatmya-2-2",
+          "label": "Sanskrit passage 2.2",
+          "text": "tatrāsurairmahāvīryairdevasainyaṃ parājitam /\njitvā ca sakalān devānindro 'būnmahiṣāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-3",
+          "label": "Sanskrit passage 2.3",
+          "text": "tataḥ parājitā devāḥ padmayoniṃ prajāpatim /\npuraskṛtya gatāstatra yatreśa-garuḍadhvajau //"
+        },
+        {
+          "id": "devi-mahatmya-2-4",
+          "label": "Sanskrit passage 2.4",
+          "text": "yathāvṛttaṃ tayostadvanmahiṣāsuraceṣṭitam /\ntridaśāḥ kathayāmāsurdevābhibhavavistaram //"
+        },
+        {
+          "id": "devi-mahatmya-2-5",
+          "label": "Sanskrit passage 2.5",
+          "text": "sūryendragnyanilendūnāṃ yamasya varuṇasya ca /\nanyeṣāṃ cādhikārān sa svayamevādhitiṣṭhiti //"
+        },
+        {
+          "id": "devi-mahatmya-2-6",
+          "label": "Sanskrit passage 2.6",
+          "text": "svargānnirākṛtāḥ sarve tena devagaṇā bhuvi /\nvicaranti yathā martyā mahiṣeṇa durātmanā //"
+        },
+        {
+          "id": "devi-mahatmya-2-7",
+          "label": "Sanskrit passage 2.7",
+          "text": "etadvaḥ kathitaṃ sarvamamarāriviceṣṭitam /\nśaraṇaṃ vaḥ prapannāḥ smo vadhastasya vicintyatām //"
+        },
+        {
+          "id": "devi-mahatmya-2-8",
+          "label": "Sanskrit passage 2.8",
+          "text": "ṛṣiruvāca\nitthaṃ niśamya devānāṃ vacāṃsi madhusūdanaḥ /\ncakāra kopaṃ śambhuśca bhrukuṭīkuṭilānanau //"
+        },
+        {
+          "id": "devi-mahatmya-2-9",
+          "label": "Sanskrit passage 2.9",
+          "text": "tato 'tikopapūrṇasya cakriṇo vadanāttataḥ /\nniścakrāma mahattejo brahmaṇaḥ śaṅkarasya ca //"
+        },
+        {
+          "id": "devi-mahatmya-2-10",
+          "label": "Sanskrit passage 2.10",
+          "text": "anyeṣāñcaiva devānāṃ śakrādīnāṃ śarīrataḥ /\nnirgataṃ sumahattejastaccaikyaṃ samagacchata //"
+        },
+        {
+          "id": "devi-mahatmya-2-11",
+          "label": "Sanskrit passage 2.11",
+          "text": "atīva tejasaḥ kūṭaṃ jvalantamiva parvatam /\ndadṛśuste surāstatra jvālāvyāptadigantaram //"
+        },
+        {
+          "id": "devi-mahatmya-2-12",
+          "label": "Sanskrit passage 2.12",
+          "text": "atulaṃ tatra tattejaḥ sarvadevaśarīrajam /\nekasthaṃ tadabhūnnārī vyāptalokatrayaṃ tviṣā //"
+        },
+        {
+          "id": "devi-mahatmya-2-13",
+          "label": "Sanskrit passage 2.13",
+          "text": "yadabhūcchāmbhavaṃ tejastenājāyata tanmukham /\nyāmyena cābhavan keśā bahavo viṣṇutejasā //"
+        },
+        {
+          "id": "devi-mahatmya-2-14",
+          "label": "Sanskrit passage 2.14",
+          "text": "saumyena stanayoryugmaṃ madhyaṃ caindreṇa cābhavat /\nvāruṇena ca jaṅghorū nitambastejasā bhuvaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-15",
+          "label": "Sanskrit passage 2.15",
+          "text": "brahmaṇastejasā pādau tadaṅgulyor'katejasā /\nvasūnāñca karāṅgulyaḥ kaubereṇa ca nāsikā //"
+        },
+        {
+          "id": "devi-mahatmya-2-16",
+          "label": "Sanskrit passage 2.16",
+          "text": "tasyāstu dantāḥ sambhūtāḥ prājāpatyena tejasā /\nnayanatritayaṃ jajñe tathā pāvakatejasā //"
+        },
+        {
+          "id": "devi-mahatmya-2-17",
+          "label": "Sanskrit passage 2.17",
+          "text": "bhruvau ca sandhyayostejaḥ śravaṇāvanilasya ca /\nanyeṣāṃ caiva devānāṃ sambhavastejasāṃ śivā //"
+        },
+        {
+          "id": "devi-mahatmya-2-18",
+          "label": "Sanskrit passage 2.18",
+          "text": "tataḥ samastadevānāṃ tejorāśisamudbhavām /\ntāṃ vilokya mudaṃ prāpuramarā mahiṣārditāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-19",
+          "label": "Sanskrit passage 2.19",
+          "text": "tato devā dadustasyai svāni svānyāyudhāni ca /\nūcurjayajayetyuccairjayantīṃ te jayaiṣiṇaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-20",
+          "label": "Sanskrit passage 2.20",
+          "text": "śūlaṃ śūlādviniṣkṛṣya dadau tasyai pinākadhṛk /\ncakraṃ ca dattavān kṛṣṇaḥ samutpādya svacakrataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-21",
+          "label": "Sanskrit passage 2.21",
+          "text": "śaṅkhañca varuṇaḥ śaktiṃ dadau tasyai hutāśanaḥ /\nmāruto dattavāṃścāpaṃ bāṇapūrṇe tatheṣudhī //"
+        },
+        {
+          "id": "devi-mahatmya-2-22",
+          "label": "Sanskrit passage 2.22",
+          "text": "vajramindraḥ samutpādya kuliśādamarādhipaḥ /\ndadau tasyai sahasrākṣo ghaṇṭāmairāvatād gajāt //"
+        },
+        {
+          "id": "devi-mahatmya-2-23",
+          "label": "Sanskrit passage 2.23",
+          "text": "kāladaṇḍādyamo daṇḍaṃ māśaṃ cāmbupatirdadau /\nprajāpatiścākṣamālāṃ dadau brahmā kamaṇḍalum //"
+        },
+        {
+          "id": "devi-mahatmya-2-24",
+          "label": "Sanskrit passage 2.24",
+          "text": "samastaromakūpeṣu nijaraśmīn divākaraḥ /\nkālakhca dattavān khaḍgaṃ tasyāścarma ca nirmalam //"
+        },
+        {
+          "id": "devi-mahatmya-2-25",
+          "label": "Sanskrit passage 2.25",
+          "text": "kṣīrodaścāmalaṃ hāramajare ca tathāmbare /\ncūḍāmaṇiṃ tathā divyaṃ kuṇḍale kaṭakāni ca //"
+        },
+        {
+          "id": "devi-mahatmya-2-26",
+          "label": "Sanskrit passage 2.26",
+          "text": "ardhacandraṃ tathā śubhraṃ keyūrān sarvabāhuṣu /\nnūpurau vimalau tadvad graiveyakamanuttamam /\naṅgulīyakaratnāni samastāsvaṅgulīṣu ca //"
+        },
+        {
+          "id": "devi-mahatmya-2-27",
+          "label": "Sanskrit passage 2.27",
+          "text": "viśvakarmā dadau tasyai paraśuñcātinirmalam /\nastrāṇyanekarūpāṇi tathābhedyaṃ ca daṃśanam //"
+        },
+        {
+          "id": "devi-mahatmya-2-28",
+          "label": "Sanskrit passage 2.28",
+          "text": "amlānapaṅkajāṃ mālāṃ śirasyurasi cāparām /\nadadajjaladhistasyai paṅkajaṃ cātiśobhanam //"
+        },
+        {
+          "id": "devi-mahatmya-2-29",
+          "label": "Sanskrit passage 2.29",
+          "text": "himavān vāhanaṃ siṃhaṃ ratnāni vividhāni ca /\ndadāvaśūnyaṃ surayā pānapātraṃ dhanādhipaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-30",
+          "label": "Sanskrit passage 2.30",
+          "text": "śeṣaśca sarvanāgeśo mahāmaṇivibhūṣitam /\nnāgahāraṃ dadau tasyai dhatte yaḥ pṛthivīmimām //"
+        },
+        {
+          "id": "devi-mahatmya-2-31",
+          "label": "Sanskrit passage 2.31",
+          "text": "anyairapi surairdevī bhūṣaṇairāyudhaistathā /\nsaṃmānitā nanādoccaiḥ sāṭṭahāsaṃ muhurmuhuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-32",
+          "label": "Sanskrit passage 2.32",
+          "text": "tasyā nādena ghoreṇa kṛtstramāpūritaṃ nabhaḥ /\namāyatātimahatā pratiśabdo mahānabhūt //"
+        },
+        {
+          "id": "devi-mahatmya-2-33",
+          "label": "Sanskrit passage 2.33",
+          "text": "cukṣubhuḥ sakalā lokāḥ samudrāśca cakampire /\ncacāla vasudhā celuḥ sakalāśca mahīdharāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-34",
+          "label": "Sanskrit passage 2.34",
+          "text": "jayeti devāśca mudā tāmūcuḥ siṃhavāhinīm /\ntuṣṭuvurmunayaścaināṃ bhaktinamrātmamūrtayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-35",
+          "label": "Sanskrit passage 2.35",
+          "text": "dṛṣṭvā samastaṃ saṃkṣubdhaṃ trailokyamamarārayaḥ /\nsannaddhākhilasainyāste samuttasthurudāyudhāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-36",
+          "label": "Sanskrit passage 2.36",
+          "text": "āḥ kimetaditi krodhādābhāṣya mahiṣāsuraḥ /\nabhyadhāvata taṃ śabdamaśeṣairasurairvṛtaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-37",
+          "label": "Sanskrit passage 2.37",
+          "text": "sa dadarśa tato devīṃ vyāptalokatrayāṃ tviṣā /\npādākrāntyā natabhuvaṃ kirīṭollikhitāmbarām //"
+        },
+        {
+          "id": "devi-mahatmya-2-38",
+          "label": "Sanskrit passage 2.38",
+          "text": "kṣobhitāśeṣapātālāṃ dhanurjyāniḥ svanena tām /\ndiśo bhujasahasreṇa samantād vyāpya saṃsthitām //"
+        },
+        {
+          "id": "devi-mahatmya-2-39",
+          "label": "Sanskrit passage 2.39",
+          "text": "tataḥ pravavṛte yuddhaṃ tayā devyā suradviṣām /\nśastrāstrairbahudhā muktairādīpitadigantaram //"
+        },
+        {
+          "id": "devi-mahatmya-2-40",
+          "label": "Sanskrit passage 2.40",
+          "text": "mahiṣāsurasenānīścikṣurākhyo mahāsuraḥ /\nyuyudhe cāmaraścānyaiścaturaṅgabalānvitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-41",
+          "label": "Sanskrit passage 2.41",
+          "text": "rathānāmayutaiḥ ṣaḍbhirudagrākhyo mahāsuraḥ /\nayudhyatāyutānāñca sahasreṇa mahāhanuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-42",
+          "label": "Sanskrit passage 2.42",
+          "text": "pañcāśadbhiśca niyutairasilomā mahāsuraḥ /\nayutānāṃ śataiḥ ṣaḍbhirvāṣkalo yuyudhe raṇe //"
+        },
+        {
+          "id": "devi-mahatmya-2-43",
+          "label": "Sanskrit passage 2.43",
+          "text": "gajavājisahasraughairanekairugradarśanaḥ /\nvṛto rathānāṃ koṭyā ca yuddhe tasminnayudhyata //"
+        },
+        {
+          "id": "devi-mahatmya-2-44",
+          "label": "Sanskrit passage 2.44",
+          "text": "biḍālākṣo 'yutānāñca pañcāśadbhirathāyutaiḥ /\nyuyudhe saṃyuge tatra rathānāṃ parivāritaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-45",
+          "label": "Sanskrit passage 2.45",
+          "text": "vṛtaḥ kālo rathānāñca raṇe pañcāśatāyutaiḥ /\nyuyudhe saṃyuge tatra tāvadbhiḥ parivāritaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-46",
+          "label": "Sanskrit passage 2.46",
+          "text": "anye ca tatrāyutaśo rathanāgahayairvṛtāḥ /\nyuyudhuḥ saṃyuge devyā saha tatra mahāsurāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-47",
+          "label": "Sanskrit passage 2.47",
+          "text": "koṭikoṭisahasraistu rathānāṃ dantināṃ tathā /\nhayānāñca vṛto yuddhe tatrābhūnmahiṣāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-48",
+          "label": "Sanskrit passage 2.48",
+          "text": "tomarairbhindipālaiśca śaktibhirmusalaistathā /\nyuyudhuḥ saṃyuge devyā khaḍgaiḥ paraśupaṭṭiśaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-49",
+          "label": "Sanskrit passage 2.49",
+          "text": "kecicca cikṣipuḥ śaktīḥ kecit pāśāṃstathāpare /\ndevīṃ khaḍgaprahāraistu te tāṃ hantuṃ pracakramuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-50",
+          "label": "Sanskrit passage 2.50",
+          "text": "sāpi devī tatastāni śastrāṇyastrāṇi caṇḍikā /\nlīlayaiva praciccheda nijaśastrāstravarṣiṇī //"
+        },
+        {
+          "id": "devi-mahatmya-2-51",
+          "label": "Sanskrit passage 2.51",
+          "text": "anāyastānanā devī stūyamānā surarṣibhiḥ /\nmumocāsuradeheṣu śastrāṇyastrāṇi ceśvarī //"
+        },
+        {
+          "id": "devi-mahatmya-2-52",
+          "label": "Sanskrit passage 2.52",
+          "text": "so 'pi kruddho dhutasaṭo devyā vāhanakeśarī /\ncacārāsurasainyeṣu vaneṣviva hutāśanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-53",
+          "label": "Sanskrit passage 2.53",
+          "text": "niśvasānmumuce yāṃśca yudhyamānā raṇe 'mbikā /\nta eva sadyaḥ sambhūtā gaṇāḥ śatasahasraśaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-54",
+          "label": "Sanskrit passage 2.54",
+          "text": "yuyudhuste paraśubhirbhindipālāsipaṭṭiśaiḥ /\nnāśayanto 'suragaṇān devīśaktyupabṛṃhitāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-55",
+          "label": "Sanskrit passage 2.55",
+          "text": "avādayanta paṭahān gaṇāḥ śaṅkhāṃstathāpare /\nmṛdaṅgāṃśca tathaivānye tasmin yuddhamahotsave //"
+        },
+        {
+          "id": "devi-mahatmya-2-56",
+          "label": "Sanskrit passage 2.56",
+          "text": "tato devī triśūlena gadayā śaktivṛṣṭibhiḥ /\nśaḍgādibhiśca śataśo nijaghāna mahāsurān //"
+        },
+        {
+          "id": "devi-mahatmya-2-57",
+          "label": "Sanskrit passage 2.57",
+          "text": "pātayāmāsa caivānyān ghaṇṭāsvanavimohitān /\nasurān bhuvi pāśena baddhvā cānyānakarṣayat //"
+        },
+        {
+          "id": "devi-mahatmya-2-58",
+          "label": "Sanskrit passage 2.58",
+          "text": "kecid dvidhā kṛtāstīkṣṇaiḥ khaḍgapātaistathāpare /\nvipothitā nipātena gadayā bhuvi śerate //"
+        },
+        {
+          "id": "devi-mahatmya-2-59",
+          "label": "Sanskrit passage 2.59",
+          "text": "vemuśca kecidrudhiraṃ musale bhṛśaṃ hatāḥ /\nkecinnapātitā bhūmau bhinnāḥ śūlena vakṣasi //"
+        },
+        {
+          "id": "devi-mahatmya-2-60",
+          "label": "Sanskrit passage 2.60",
+          "text": "nirantarāḥ śaraugheṇa kṛtāḥ kecidraṇājire /\nśailānukāriṇaḥ prāṇān mumucustridaśārdanāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-61",
+          "label": "Sanskrit passage 2.61",
+          "text": "keṣāñcidvāhavaśchinnāśchinnagrīvāstathāpare /\nśirāṃsi peturanyeṣāmanye madhye vidāritāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-62",
+          "label": "Sanskrit passage 2.62",
+          "text": "vicchinnajaṅghāstvapare petururvyāṃ mahāsurāḥ /\nekabāhvakṣicaraṇāḥ keciddevyā dvidhā kṛtāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-63",
+          "label": "Sanskrit passage 2.63",
+          "text": "chinne 'pi cānye śirasi patitāḥ punarutthitāḥ /\nkabandhā yuyudhurdevyā gṛhītaparamāyudhāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-64",
+          "label": "Sanskrit passage 2.64",
+          "text": "nanṛtuścāpare tatra yuddhe tūryalayāśritāḥ /\nkabandhāśchinnakhirasaḥ khaḍga-śaktyṛṣṭipāṇayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-65",
+          "label": "Sanskrit passage 2.65",
+          "text": "tiṣṭha tiṣṭheti bhāṣanto devīmanye mahāsurāḥ/\nrudhiraughaviluptāṅgāḥ saṃgrāme lomaharṣaṇe //"
+        },
+        {
+          "id": "devi-mahatmya-2-66",
+          "label": "Sanskrit passage 2.66",
+          "text": "pātitai rathanāgāśvairasuraiśca vasundharā /\nagamyā sābhavat tatra yatrābhūt sa mahāraṇaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-2-67",
+          "label": "Sanskrit passage 2.67",
+          "text": "śoṇitaughā mahānadyaḥ sadyastatra visustruvuḥ /\nmadhye cāsurasainyasya vāraṇāsuravājinām //"
+        },
+        {
+          "id": "devi-mahatmya-2-68",
+          "label": "Sanskrit passage 2.68",
+          "text": "kṣaṇena tanmahāsainyamasurāṇāṃ tathāmbikā /\nninye kṣayaṃ yathā vahnistṛṇadārumahācayam //"
+        },
+        {
+          "id": "devi-mahatmya-2-69",
+          "label": "Sanskrit passage 2.69",
+          "text": "sa ca siṃho mahānādamutsṛjan dhutakesaraḥ /\nśarīrebhyo 'marārīṇāmasūniva vicinvati //"
+        },
+        {
+          "id": "devi-mahatmya-2-70",
+          "label": "Sanskrit passage 2.70",
+          "text": "devyā gaṇaiśca taistatra kṛtaṃ yuddhaṃ tathāsuraiḥ /\nyathaiṣāṃ tutuṣurdevāḥ puṣpavṛṣṭimuco divi //"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Chapter 3 (source 83)",
+      "openingNote": "tryaśītitamo 'dhyāyaḥ- 83",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye mahiṣāsuravadho nāma tryaśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-3-1",
+          "label": "Sanskrit passage 3.1",
+          "text": "ṛṣiruvāca\nnihanyamānaṃ tatsainyamavalākya mahāsuraḥ /\nsenānīścikṣuraḥ kopādyayau yoddhumathāmbikām //"
+        },
+        {
+          "id": "devi-mahatmya-3-2",
+          "label": "Sanskrit passage 3.2",
+          "text": "sa devīṃ śaravarṣeṇa vavarṣa samare 'suraḥ /\nyathā merugireḥ śṛṅgaṃ toyavarṣeṇa toyadaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-3",
+          "label": "Sanskrit passage 3.3",
+          "text": "tasya cchittvā tato devī līlayaiva śarotkarān /\njaghāna turagān bāṇairyantāraṃ caiva vājinām //"
+        },
+        {
+          "id": "devi-mahatmya-3-4",
+          "label": "Sanskrit passage 3.4",
+          "text": "ciccheda ca dhanuḥ sadyo dhvajaṃ cātisamucchritam /\nvivyādha caiva gātreṣu cchinnadhanvānamāśugaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-5",
+          "label": "Sanskrit passage 3.5",
+          "text": "sa cchinnadhanvā viratho hatāśvo hatasārathiḥ /\nabhyadhāvata tāṃ devīṃ khaḍga-carmadharo 'suraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-6",
+          "label": "Sanskrit passage 3.6",
+          "text": "siṃhamāhatya khaḍgena tīkṣṇadhāreṇa mūrdhani /\nājaghāna bhuje savye devīmapyativegavān //"
+        },
+        {
+          "id": "devi-mahatmya-3-7",
+          "label": "Sanskrit passage 3.7",
+          "text": "tasyāḥ khaḍgo bhujaṃ prāpya paphāla nṛpanandana /\ntato jagrāha śūlaṃ sa kopādaruṇalocanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-8",
+          "label": "Sanskrit passage 3.8",
+          "text": "cikṣepa ca tatastattu bhadrakālyāṃ mahāsuraḥ /\njājvalyamānaṃ tejobhī ravibimbamivāmbarāt //"
+        },
+        {
+          "id": "devi-mahatmya-3-9",
+          "label": "Sanskrit passage 3.9",
+          "text": "dṛṣṭvā tadāpatacchūlaṃ devī śūlamamuñcata /\ntacchūlaṃ śatadhā tena nītaṃ sa ca mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-10",
+          "label": "Sanskrit passage 3.10",
+          "text": "hate tasmin mahāvīrye mahiṣasya camūpatau /\nājagāma gajārūḍhaścāmarastridaśārdanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-11",
+          "label": "Sanskrit passage 3.11",
+          "text": "so 'pi śaktiṃ mumocātha devyāstāmambikā drutam /\nhuṅkārābhihatāṃ bhūmau pātayāmāsa niṣprabhām //"
+        },
+        {
+          "id": "devi-mahatmya-3-12",
+          "label": "Sanskrit passage 3.12",
+          "text": "bhagnāṃ śaktiṃ nipatitāṃ dṛṣṭvā krodhasamanvitaḥ /\ncikṣepa cāmaraḥ śūlaṃ bāṇaistadapi sācchinat //"
+        },
+        {
+          "id": "devi-mahatmya-3-13",
+          "label": "Sanskrit passage 3.13",
+          "text": "tataḥ siṃhaḥ samutpatya gajakumbhāntare sthitaḥ /\nbāhuyuddhena yuyudhe tenoccaistridaśāriṇā //"
+        },
+        {
+          "id": "devi-mahatmya-3-14",
+          "label": "Sanskrit passage 3.14",
+          "text": "yudhāyamāno tatastau tu tasmānnāgānmahīṃ gatau /\nyuyudhāte 'tisaṃrabdhau prahārairatidāruṇaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-15",
+          "label": "Sanskrit passage 3.15",
+          "text": "tato vegātkhamutpatya nipatya ca mṛgāriṇā /\nkaraprahāreṇa śiraścāmarasya pṛthakkṛtam //"
+        },
+        {
+          "id": "devi-mahatmya-3-16",
+          "label": "Sanskrit passage 3.16",
+          "text": "udagraśca raṇe devyā śilāvṛkṣādibhirhataḥ /\ndantamuṣṭitalaiścaiva karālaśca nipātitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-17",
+          "label": "Sanskrit passage 3.17",
+          "text": "devī kruddhā gadāpātaiścūrṇayāmāsa coddhatam /\nvāṣkalaṃ bhindipālena bāṇaistāmraṃ tathāndhakam //"
+        },
+        {
+          "id": "devi-mahatmya-3-18",
+          "label": "Sanskrit passage 3.18",
+          "text": "ugrāsyamugravīryañca tathaiva ca mahāhanum /\ntrinetrā ca triśūlena jaghāna parameśvarī //"
+        },
+        {
+          "id": "devi-mahatmya-3-19",
+          "label": "Sanskrit passage 3.19",
+          "text": "biḍālasyāsinā kāyāt pātayāmāsa vai śiraḥ /\ndurdharaṃ durmukhaṃ cobhau śarairninye yamakṣayam /\nkālaṃ ca kāladaṇḍena kālarātrirapātayat //"
+        },
+        {
+          "id": "devi-mahatmya-3-20",
+          "label": "Sanskrit passage 3.20",
+          "text": "agradarśanamatyugraiḥ khaḍgapātairatāḍayat /\nasinaivāsilomānamacchidat sā raṇotsave /\ngaṇaiḥ siṃhena devyā ca jayakṣveḍākṛtotsavaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-21",
+          "label": "Sanskrit passage 3.21",
+          "text": "evaṃ saṃkṣīyamāṇe tu svasainye mahiṣāsuraḥ /\nmāhiṣeṇa svarūpeṇa trāsayāmāsa tān gaṇān //"
+        },
+        {
+          "id": "devi-mahatmya-3-22",
+          "label": "Sanskrit passage 3.22",
+          "text": "kāṃścittuṇḍaprihāreṇa khurakṣepaistathāparān /\nlāṅgūlatāḍitāṃścānyān śṛṅgābhyāñca vidāritān //"
+        },
+        {
+          "id": "devi-mahatmya-3-23",
+          "label": "Sanskrit passage 3.23",
+          "text": "vegena kāṃścidaparān nādena bhramaṇena ca /\nniśvāsapavanenānyān pātayāmāsa bhūtale //"
+        },
+        {
+          "id": "devi-mahatmya-3-24",
+          "label": "Sanskrit passage 3.24",
+          "text": "nipātya pramathānīkamabhyadhāvata so 'suraḥ /\nsiṃhaṃ hantuṃ mahādevyāḥ kopaṃ cakre tato 'mbikā //"
+        },
+        {
+          "id": "devi-mahatmya-3-25",
+          "label": "Sanskrit passage 3.25",
+          "text": "so 'pi kopānmahāvīryaḥ khurakṣuṇṇamahītalaḥ /\nśṛṅgābhyāṃ parvatānuccaiścikṣepa ca nanāda ca //"
+        },
+        {
+          "id": "devi-mahatmya-3-26",
+          "label": "Sanskrit passage 3.26",
+          "text": "vegabhramaṇavikṣuṇṇā mahī tasya vyaśīryata /\nlāṅgūlenāhataścābdhiḥ plāvayāmāsa sarvataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-27",
+          "label": "Sanskrit passage 3.27",
+          "text": "dhutaśṛṅgavibhinnāśca khaṇḍaṃ khaṇḍaṃ yayurghanā /\nśvāsānilāstāḥ śataśo nipeturnabhaso 'calāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-28",
+          "label": "Sanskrit passage 3.28",
+          "text": "iti krodhasamādhmātamāpatāntaṃ mahāsuram /\ndṛṣṭvā sā caṇḍikā kopaṃ tadvadhāya tadākarot //"
+        },
+        {
+          "id": "devi-mahatmya-3-29",
+          "label": "Sanskrit passage 3.29",
+          "text": "sā kṣiptvā tasya vai pāśaṃ taṃ babandha mahāsuram /\ntatyāja māhiṣaṃ rūpaṃ so 'pi baddho mahāmṛdhe //"
+        },
+        {
+          "id": "devi-mahatmya-3-30",
+          "label": "Sanskrit passage 3.30",
+          "text": "tataḥ siṃho 'bhavat sadyo yāvattasyāmbikā śiraḥ /\nchinatti tāvatpuruṣaḥ khaḍgapāṇiradṛśyata //"
+        },
+        {
+          "id": "devi-mahatmya-3-31",
+          "label": "Sanskrit passage 3.31",
+          "text": "tata evāśu puruṣaṃ devī ciccheda sāyakaiḥ /\ntaṃ khaḍgacarmaṇā sārdhaṃ tataḥ so 'bhūnmahāgajaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-32",
+          "label": "Sanskrit passage 3.32",
+          "text": "kareṇa ca mahāsiṃhaṃ taṃ cakarṣa jagarja ca /\nkarṣatastu karaṃ devī khaḍgena nirakṛntata //"
+        },
+        {
+          "id": "devi-mahatmya-3-33",
+          "label": "Sanskrit passage 3.33",
+          "text": "tato mahāsuro bhūyo māhiṣaṃ vapurāsthitaḥ /\ntathaiva kṣobhayāmāsa trailokyaṃ sacarācaram //"
+        },
+        {
+          "id": "devi-mahatmya-3-34",
+          "label": "Sanskrit passage 3.34",
+          "text": "tataḥ kruddhā jaganmātā caṇḍikā pānamuttamam /\npapau punaḥ punaścaiva jahāsāruṇalocanā //"
+        },
+        {
+          "id": "devi-mahatmya-3-35",
+          "label": "Sanskrit passage 3.35",
+          "text": "nanarda cāsuraḥ so 'pi balavīryamadoddhataḥ /\nviṣāṇābyāñca cikṣepa caṇḍikāṃ prati bhūdharān //"
+        },
+        {
+          "id": "devi-mahatmya-3-36",
+          "label": "Sanskrit passage 3.36",
+          "text": "sā ca tān prahitāṃstena cūrṇayantī śarotkaraiḥ /\nuvāca taṃ madoddhūtamukharāgākulākṣaram //"
+        },
+        {
+          "id": "devi-mahatmya-3-37",
+          "label": "Sanskrit passage 3.37",
+          "text": "devyuvāca\ngarja garja kṣaṇaṃ mūḍha madhu yāvatpibāmyaham /\nmayā tvayi hate 'traiva garjiṣyantyāśu devatāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-38",
+          "label": "Sanskrit passage 3.38",
+          "text": "ṛṣiruvāca\nevamuktvā samutpatya sārūḍhā taṃ mahāsuram /\npādenākramya kaṇṭhe ca śūlenainamatāḍayat //"
+        },
+        {
+          "id": "devi-mahatmya-3-39",
+          "label": "Sanskrit passage 3.39",
+          "text": "tataḥ so 'pi padākrāntastayā nijamukhāttataḥ /\nardhaniṣkrānta evāsīd devyā vīryeṇa saṃvṛtaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-40",
+          "label": "Sanskrit passage 3.40",
+          "text": "ardhaniṣkrānta evāsau yudhyamāno mahāsuraḥ /\ntayā mahāsinā devyā śiraśchittvā nipātitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-41",
+          "label": "Sanskrit passage 3.41",
+          "text": "evaṃ sa mahiṣo nāma sasainyaḥ sasuhṛdgaṇaḥ /\ntrailokyaṃ mohayitvā tu tayā devyā vināśitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-42",
+          "label": "Sanskrit passage 3.42",
+          "text": "trailokyasthaistadā bhūtairmahiṣe vinipātite /\njayetyuktaṃ tataḥ sarvaiḥ sadevāsuramānavaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-43",
+          "label": "Sanskrit passage 3.43",
+          "text": "tato hāhākṛtaṃ sarvaṃ daityasainyaṃ nanāśa tat /\npraharṣañca paraṃ jagmuḥ sakalā devatāgaṇāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-3-44",
+          "label": "Sanskrit passage 3.44",
+          "text": "tuṣṭuvustāṃ surā devīṃ saha divyairmaharṣibhiḥ /\njagurgandharvapatayo nanṛtuścāpsarogaṇāḥ //"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Chapter 4 (source 84)",
+      "openingNote": "caturaśītitamo 'dhyāyaḥ- 84",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhatmye caturaśītitamo 'dyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-4-1",
+          "label": "Sanskrit passage 4.1",
+          "text": "ṛṣiruvāca\ntataḥ suragaṇāḥ sarve devyā handrapurogamāḥ /\nstutimārebhire kartuṃ nihate mahiṣāsure //"
+        },
+        {
+          "id": "devi-mahatmya-4-2",
+          "label": "Sanskrit passage 4.2",
+          "text": "śakrādayaḥ suragaṇā nihate 'tivīrye\ntasmin durātmani surāribale ca devyā /\ntāṃ tuṣṭubuḥ praṇatinamraśirodharāṃsā\nvāgbhiḥ praharṣapulakodgamacārudehāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-3",
+          "label": "Sanskrit passage 4.3",
+          "text": "devā ūcuḥ\ndevyā yayā tatamidaṃ jagadātmaśaktyā\nniḥ śeṣadevagaṇaśaktisamūhamūrtyā /\ntāmambikāmakhiladevamarṣipūjyāṃ\nbhaktyā natāḥ sma vidadhātu śubhāni sā naḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-4",
+          "label": "Sanskrit passage 4.4",
+          "text": "yasyāḥ prabhāvamatulaṃ bhagavānananto\nbrahmā haraśca nahi vaktumalaṃ balaṃ ca /\nsā caṇḍikākhilajagatparipālanāya\nnāśāya cāśubhayasya matiṃ karotu //"
+        },
+        {
+          "id": "devi-mahatmya-4-5",
+          "label": "Sanskrit passage 4.5",
+          "text": "yā śrīḥ svayaṃ sukṛtināṃ bhavaneṣvalakṣmīḥ\npāpātmanāṃ kṛtadhiyāṃ hṛdayeṣu buddhiḥ /\nśraddhāṃ satāṃ kulajanaprabhavasya lajjā\ntāṃ tvāṃ natāḥ sma paripālaya devi viśvam //"
+        },
+        {
+          "id": "devi-mahatmya-4-6",
+          "label": "Sanskrit passage 4.6",
+          "text": "kiṃ varṇayāma tava rūpamacintyametat\nkiṃ cātivīryamasurakṣayakāri bhūri /\nkiṃ cāhaveṣu caritāni tavādbhutāni\nsarveṣu devyasuradevagaṇādikeṣu //"
+        },
+        {
+          "id": "devi-mahatmya-4-7",
+          "label": "Sanskrit passage 4.7",
+          "text": "hetuḥ samastajagatāṃ triguṇāpi doṣair\nna jñāyase hariharādibhirapyapārā /\nsarvāśrayākhilamidaṃ jagadaṃśabhūtam\navyākṛtā hi paramā prakṛtistvamādyā //"
+        },
+        {
+          "id": "devi-mahatmya-4-8",
+          "label": "Sanskrit passage 4.8",
+          "text": "yasyāḥ samastasuratā samudīraṇena\ntṛptiṃ priyāti sakaleṣu makheṣu devi /\nsvāhāsi vai pitṛgaṇasya ca tṛptihetur\nuccāryase tvamata eva janaiḥ svadhā ca //"
+        },
+        {
+          "id": "devi-mahatmya-4-9",
+          "label": "Sanskrit passage 4.9",
+          "text": "yā muktiheturavicintyamahāvratā tvam\nabhyasyase suniyatendriyatattvasāraiḥ /\nmokṣārthibhirmunibhirastasamastadoṣair\nvidyāsi sā bhagavatī paramā hi devi //"
+        },
+        {
+          "id": "devi-mahatmya-4-10",
+          "label": "Sanskrit passage 4.10",
+          "text": "śabdātmikā suvimalargyajuṣāṃ nidhānam\nudgītharamyapadapāṭhavatāṃ ca sāmnām /\ndevī trayī bhagavatī bhavabhāvanāya\nvārtā ca sarvajagatāṃ paramārtihantrī //"
+        },
+        {
+          "id": "devi-mahatmya-4-11",
+          "label": "Sanskrit passage 4.11",
+          "text": "medhāsi devi viditākhilaśāstrasārā\ndurgāsi durgabhavasāgaranaurasaṅgā /\nśrīḥ kaiṭabhārihṛdayaikakṛtādhivāsā\ngaurī tvameva śaśimaulikṛtapratiṣṭhā //"
+        },
+        {
+          "id": "devi-mahatmya-4-12",
+          "label": "Sanskrit passage 4.12",
+          "text": "īṣatsahāsamamalaṃ paripūrṇacandra-\nbimbānukāri kanakottamakāntikāntam /\natyadbhutaṃ prahṛtamāttaruṣā tathāpi\nvaktraṃ vilokya sahasā mahiṣāsureṇa //"
+        },
+        {
+          "id": "devi-mahatmya-4-13",
+          "label": "Sanskrit passage 4.13",
+          "text": "dṛṣṭvā tu devi kupitaṃ bhrukuṭīkarālam\nudyacchaśāṅkasadṛśacchavi yanna sadyaḥ /\nprāṇānmumoca mahīṣastadatīva citraṃ\nkairjovyate hi kupitāntakadarśanena //"
+        },
+        {
+          "id": "devi-mahatmya-4-14",
+          "label": "Sanskrit passage 4.14",
+          "text": "devi prasīda paramā bhavatī bhavāya\nsadyo vināśayasi kopavatī kulāni /\nvijñātametadadhunaiva yadastametan\nnītaṃ balaṃ suvipulaṃ mahiṣāsurasya //"
+        },
+        {
+          "id": "devi-mahatmya-4-15",
+          "label": "Sanskrit passage 4.15",
+          "text": "te saṃmatā janapadeṣu dhanāni teṣāṃ\nteṣāṃ yaśāṃsi na ca sīdati dharmavargaḥ /\ndhanyāsta eva nibhṛtātmajabhṛtyadārā\nyeṣāṃ sadābhyudayadā bhavatī prasannā //"
+        },
+        {
+          "id": "devi-mahatmya-4-16",
+          "label": "Sanskrit passage 4.16",
+          "text": "dharmyāṇi devi sakalāni sadaiva karmāṇy\natyādṛtaḥ pratidinaṃ sukṛtī karoti /\nsvargaṃ prayāti ca tato bhavatīprasādāl\nlokatraye 'pi phaladā nanu devi tena //"
+        },
+        {
+          "id": "devi-mahatmya-4-17",
+          "label": "Sanskrit passage 4.17",
+          "text": "durge smṛtā harasi bhītimaśeṣajantoḥ\nsvasthaiḥ smṛtā matimatīva śubhāṃ dadāsi /\ndāridrayaduḥ khabhayahāriṇi kā tvadanyā\nsarvopakārakaraṇāya sadār''dracittā //"
+        },
+        {
+          "id": "devi-mahatmya-4-18",
+          "label": "Sanskrit passage 4.18",
+          "text": "ebhirhatairjagadupaiti sukhaṃ tathaite\nkurvantu nāma narakāya cirāya pāpam /\nsaṃgrāmamṛtyumadhigamya divaṃ prayāntu\nmatveti nūnamahitān vinihaṃsi devi //"
+        },
+        {
+          "id": "devi-mahatmya-4-19",
+          "label": "Sanskrit passage 4.19",
+          "text": "dṛṣṭvaiva kiṃ na bhavatī prakaroti bhasma\nsarvāsurānariṣu yatprahiṇoṣi śastram /\nlokān prayāntu ripavo 'pi hi śastrapūtā\nitthaṃ matirbhavati teṣvapi te 'tisādhvī //"
+        },
+        {
+          "id": "devi-mahatmya-4-20",
+          "label": "Sanskrit passage 4.20",
+          "text": "khaḍgaprabhānikaravisphuraṇaistathograiḥ\nśūlāgrakāntinivahena dṛśo 'surāṇām /\nyannāgatā vilayamaṃśumadindukhaṇḍa-\nyogyānanaṃ tava vilokayatāṃ tadetat //"
+        },
+        {
+          "id": "devi-mahatmya-4-21",
+          "label": "Sanskrit passage 4.21",
+          "text": "durvṛttavṛttaśamanaṃ tava devi śīlaṃ\nrūpaṃ tathaitadavicintyamatulyamanyaiḥ /\nvīryaṃ ca hantṛ hṛtadevaparākramāṇāṃ\nvairiṣvapi prakaṭitaiva dayā tvayettham //"
+        },
+        {
+          "id": "devi-mahatmya-4-22",
+          "label": "Sanskrit passage 4.22",
+          "text": "kenopamā bhavatu te 'sya parākramasya\nrūpaṃ ca śatrubhayakāryatihāri kutra /\ncitte kṛpā samaraniṣṭhuratā ca dṛṣṭā\ntvayyeva devi varade bhuvanatraye 'pi //"
+        },
+        {
+          "id": "devi-mahatmya-4-23",
+          "label": "Sanskrit passage 4.23",
+          "text": "trailokyametadakhilaṃ ripunāśanena\ntrātaṃ tvayā samaramūrdhani te 'pi hatvā /\nnītā divaṃ ripugaṇā bhayamapyapāstam\nasmākamunmadasurāribhavaṃ namaste //"
+        },
+        {
+          "id": "devi-mahatmya-4-24",
+          "label": "Sanskrit passage 4.24",
+          "text": "śūlena pāhi no devi pāhi khaḍgena cāmbike /\nghaṇṭāsvanena naḥ pāhi cāpajyāniḥ svanena ca //"
+        },
+        {
+          "id": "devi-mahatmya-4-25",
+          "label": "Sanskrit passage 4.25",
+          "text": "prācyāṃ rakṣa pratīcyāṃ ca caṇḍike rakṣa dakṣiṇe /\nbhrāmaṇenātmaśūlasya uttarasyāṃ tatheśvari //"
+        },
+        {
+          "id": "devi-mahatmya-4-26",
+          "label": "Sanskrit passage 4.26",
+          "text": "saumyāni yāni rūpāṇi trailokye vicaranti te /\nyāni cātyarthaghorāṇi tai rakṣāsmāṃstathā bhuvam //"
+        },
+        {
+          "id": "devi-mahatmya-4-27",
+          "label": "Sanskrit passage 4.27",
+          "text": "khaḍgaśūlagadādīni yāni cāstrāṇi te 'mbike /\nkarapallavasaṅgīni tairasmān rakṣa sarvataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-28",
+          "label": "Sanskrit passage 4.28",
+          "text": "ṛṣīruvāca\nevaṃ stutā surairdivyaiḥ kusumairnandanodbhavaiḥ /\narcitā jagatāṃ dhātrī tathā gandhānulepanaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-29",
+          "label": "Sanskrit passage 4.29",
+          "text": "bhaktyā samastaistridaśārdivyairdhūpaistu dhūpitā /\nprāha prasādasumukhī samastān praṇatān surān //"
+        },
+        {
+          "id": "devi-mahatmya-4-30",
+          "label": "Sanskrit passage 4.30",
+          "text": "devyuvāca\nvriyatāṃ tridaśāḥ sarve yadasmatto 'bhivāñchitam /\ndadāmyahamatiprītyā stavairebhiḥ supūjitā //"
+        },
+        {
+          "id": "devi-mahatmya-4-31",
+          "label": "Sanskrit passage 4.31",
+          "text": "kartavyamaparaṃ yacca duṣkaraṃ tanna vidmahe /\nityākarṇye vaco devyāḥ pratyūcuste divaukasaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-32",
+          "label": "Sanskrit passage 4.32",
+          "text": "devā ūcuḥ\nbhagavatyā kṛtaṃ sarvaṃ na kiñcidavaśiṣyate /\nyadayaṃ nihataḥ śatrurasmākaṃ mahiṣāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-33",
+          "label": "Sanskrit passage 4.33",
+          "text": "yadi cāpi varo deyastvayāsmākaṃ maheśvari /\nsaṃsmṛtā saṃsmṛtā tvaṃ no hiṃsethāḥ paramāpadaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-34",
+          "label": "Sanskrit passage 4.34",
+          "text": "yaśca martyaḥ stavairebhistvāṃ stoṣyatyamalānane /\ntasya vittardhivibhavairdhanadārādisampadām /\nvṛddhaye 'smātprasannā tvaṃ bhavethāḥ sarvadāmbike //"
+        },
+        {
+          "id": "devi-mahatmya-4-35",
+          "label": "Sanskrit passage 4.35",
+          "text": "ṛṣiruvāca\niti prasāditā devairjagator'the tathā'tmanaḥ /\ntathetyuktvā bhadrakālī babhūvāntarhitā nṛpa //"
+        },
+        {
+          "id": "devi-mahatmya-4-36",
+          "label": "Sanskrit passage 4.36",
+          "text": "ityetatkathitaṃ bhūpa sambhūtā sā yathā purā /\ndevī devaśarīrebhyo jagattrayahitaiṣiṇī //"
+        },
+        {
+          "id": "devi-mahatmya-4-37",
+          "label": "Sanskrit passage 4.37",
+          "text": "punaśca gaurīdehāt sā samudbhūtā yathābhavat /\nvadhāya duṣṭadaityānāṃ tathā śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-4-38",
+          "label": "Sanskrit passage 4.38",
+          "text": "rakṣaṇāya ca lokānāṃ devānāmupakāriṇī /\ntacchṛṇuṣva mayā'khyātaṃ yathāvatkathayāmi te //"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Chapter 5 (source 85)",
+      "openingNote": "pañcāśītitamo 'dhyāyaḥ- 85",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇeṭhasāvarṇike manvantare' devīmāhātmye pañcāśotitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-5-1",
+          "label": "Sanskrit passage 5.1",
+          "text": "ṛṣiruvāca\npurā śumbhaniśumbhābhyāmasurābhyāṃ śacīpateḥ /\ntrailokyaṃ yajñabhāgāśca hṛtā madabalāśrayāt //"
+        },
+        {
+          "id": "devi-mahatmya-5-2",
+          "label": "Sanskrit passage 5.2",
+          "text": "tāveva sūryatāṃ tadvadadhikāraṃ tathaindavam /\nkauberamatha yāmyaṃ ca cakrāte varuṇasya ca //"
+        },
+        {
+          "id": "devi-mahatmya-5-3",
+          "label": "Sanskrit passage 5.3",
+          "text": "tāveva pavanardhi ca cakraturvahnikarma ca /\nanyeṣāñcādhikārān sa svayamevādhitiṣṭhati /\ntato devā vinirdhūtā bhraṣṭarājyāḥ parājitāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-4",
+          "label": "Sanskrit passage 5.4",
+          "text": "hṛtādhikārāstridaśāstābhyāṃ sarve nirākṛtāḥ /\nmahāsurābhyāṃ tāṃ devīṃ saṃsmarantyaparājitām //"
+        },
+        {
+          "id": "devi-mahatmya-5-5",
+          "label": "Sanskrit passage 5.5",
+          "text": "tayāsmākaṃ varo datto yathā'patsu smṛtākhilāḥ /\nbhavatāṃ nāśayiṣyāmi tatkṣaṇāt paramāpadaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-6",
+          "label": "Sanskrit passage 5.6",
+          "text": "iti kṛtvā matiṃ devā himavantaṃ nageśvaram /\njagmustatra tato devīṃ viṣṇumāyāṃ pratuṣṭuvuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-7",
+          "label": "Sanskrit passage 5.7",
+          "text": "devā ūcuḥ\nnamo devyai mahādevyai śivāyai satataṃ namaḥ /\nnamaḥ prakṛtyai bhadrāyai niyatāḥ praṇatāḥ sma tām //"
+        },
+        {
+          "id": "devi-mahatmya-5-8",
+          "label": "Sanskrit passage 5.8",
+          "text": "raudrāyai namo nityāyau gauryai dhātryai namo namaḥ /\nnamo jagatpratiṣṭhāyai devyai kṛtyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-9",
+          "label": "Sanskrit passage 5.9",
+          "text": "dyotstrāyai cendurūpiṇyai sukhāyai satataṃ namaḥ /\nkalyāṇyai praṇatāṃ vṛddhyai siddhyai kurmo namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-10",
+          "label": "Sanskrit passage 5.10",
+          "text": "nairṛtyai bhūbhṛtāṃ lakṣmyai śarvāṇyai te namo namaḥ /\ndurgāyai durgapārāyai sārāyai sarvakāriṇyai /\nkhyātyai tathaiva kṛṣṇāyai dhūmrāyai satataṃ namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-11",
+          "label": "Sanskrit passage 5.11",
+          "text": "atisaumyātiraudrāyai natāstasyai namo namaḥ /\nmano jagatpratiṣṭhāyai devyai kṛtyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-12",
+          "label": "Sanskrit passage 5.12",
+          "text": "yā devī sarvabhūteṣu viṣṇumāyeti śabditā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-13",
+          "label": "Sanskrit passage 5.13",
+          "text": "yā devī sarvabhūteṣu cetanetyabhidhīyate /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-14",
+          "label": "Sanskrit passage 5.14",
+          "text": "yā devī sarvabhūteṣu buddhirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-15",
+          "label": "Sanskrit passage 5.15",
+          "text": "yā devī sarvabhūteṣu nidrārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai mano namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-16",
+          "label": "Sanskrit passage 5.16",
+          "text": "yā devī sarvabhūteṣu kṣudhārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-17",
+          "label": "Sanskrit passage 5.17",
+          "text": "yā devī sarvabhūteṣu cchāyārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-18",
+          "label": "Sanskrit passage 5.18",
+          "text": "yā devī sarvabhūteṣu śaktirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-19",
+          "label": "Sanskrit passage 5.19",
+          "text": "yā devī sarvabhūteṣu tṛṣṇārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-20",
+          "label": "Sanskrit passage 5.20",
+          "text": "yā devī sarvabhūteṣu kṣāntirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-21",
+          "label": "Sanskrit passage 5.21",
+          "text": "yā devī sarvabhūteṣu jātirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-22",
+          "label": "Sanskrit passage 5.22",
+          "text": "yā devī sarvabhūteṣu lajjārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-23",
+          "label": "Sanskrit passage 5.23",
+          "text": "yā devī sarvabhūteṣu śāntirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-24",
+          "label": "Sanskrit passage 5.24",
+          "text": "yā devī sarvabhūteṣu śraddhārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-25",
+          "label": "Sanskrit passage 5.25",
+          "text": "yā devī sarvabhūteṣu kāntirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-26",
+          "label": "Sanskrit passage 5.26",
+          "text": "yā devī sarvabhūteṣu lakṣmīrūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-27",
+          "label": "Sanskrit passage 5.27",
+          "text": "yā devī sarvabhūteṣu dhṛtirūpeṇa saṃsthitā /\ntamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-28",
+          "label": "Sanskrit passage 5.28",
+          "text": "yā devī sarvabhūteṣu vṛttirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-29",
+          "label": "Sanskrit passage 5.29",
+          "text": "yā devī sarvabhūteṣu smṛtirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-30",
+          "label": "Sanskrit passage 5.30",
+          "text": "yā devī sarvabhūteṣu dayārūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-31",
+          "label": "Sanskrit passage 5.31",
+          "text": "yā devī sarvabhūteṣu nītirūpeṇaṃ saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-32",
+          "label": "Sanskrit passage 5.32",
+          "text": "yā devī sarvabhūteṣu tuṣṭirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-33",
+          "label": "Sanskrit passage 5.33",
+          "text": "yā devī sarvabhūteṣu puṣṭirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-34",
+          "label": "Sanskrit passage 5.34",
+          "text": "yā devī sarvabhūteṣu mātṛrūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-35",
+          "label": "Sanskrit passage 5.35",
+          "text": "yā devī sarvabhūteṣu bhrāntirūpeṇa saṃsthitā /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-36",
+          "label": "Sanskrit passage 5.36",
+          "text": "indriyāṇāmadhiṣṭhātrī bhūtānāṃ cākhileṣu yā /\nbhūteṣu satataṃ tasyai vyāptidevyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-37",
+          "label": "Sanskrit passage 5.37",
+          "text": "citirūpeṇa yā kṛtstrametad vyāpya sthitā jagat /\nnamastasyai namastasyai namastasyai namo namaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-38",
+          "label": "Sanskrit passage 5.38",
+          "text": "stu tā suraiḥ pūrvamabhīṣṭasaṃśrayāt\ntathāsurendreṇa dineṣu sevitā /\nkarotu sā naḥ śubhaheturīśvarī\nśubhāni bhadrāṇyabhihantu cāpadaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-39",
+          "label": "Sanskrit passage 5.39",
+          "text": "yā sāmprataṃ coddhatadaityatāpitair\nasmābhirīśā ca surairnamasyate /\nyā ca smṛtā tatkṣaṇameva hanti naḥ\nsarvāpado bhaktivinamkamūrtibhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-40",
+          "label": "Sanskrit passage 5.40",
+          "text": "ṛṣirūvāca\nevaṃ stavādiyuktānāṃ devānāṃ tatra pārvatī /\nstrātumabhyāyayau toye jāhnavyā nṛpanandana //"
+        },
+        {
+          "id": "devi-mahatmya-5-41",
+          "label": "Sanskrit passage 5.41",
+          "text": "sābravīttān surān subhrūrbhavadbhiḥ stūyate 'tra kā /\nśarīrakośataścāsyāḥ samudbhūtābravīcchivā //"
+        },
+        {
+          "id": "devi-mahatmya-5-42",
+          "label": "Sanskrit passage 5.42",
+          "text": "stotraṃ mamaitat kriyate śumbhadaityanirākṛtaiḥ /\ndevaiḥ sametaiḥ samare niśumbhena parājitaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-43",
+          "label": "Sanskrit passage 5.43",
+          "text": "śarīrakośādyattasyāḥ pārvatyā niḥ sṛtāmbikā /\nkauśikīti samasteṣu tato lokeṣu gīyate //"
+        },
+        {
+          "id": "devi-mahatmya-5-44",
+          "label": "Sanskrit passage 5.44",
+          "text": "tasyāṃ vinirgatāyāṃ tu kṛṣṇābhūt sāpi pārvatī /\nkāliketi samākhyātā himācalakṛtāśrayā //"
+        },
+        {
+          "id": "devi-mahatmya-5-45",
+          "label": "Sanskrit passage 5.45",
+          "text": "tato 'mbikāṃ paraṃ rūpaṃ bibhrāṇāṃ sumanoharam /\ndadarśa caṇḍo muṇḍaśca bhṛtyau śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-46",
+          "label": "Sanskrit passage 5.46",
+          "text": "tābhyāṃ śumbhāya cākhyātā atīva sumanoharā /\nkāpyāste strī mahārāja bhāsayantī himācalam //"
+        },
+        {
+          "id": "devi-mahatmya-5-47",
+          "label": "Sanskrit passage 5.47",
+          "text": "naiva tādṛk kvacidrūpaṃ dṛṣṭaṃ kenaciduttamam /\njñāyatāṃ kāpyasau devī gṛhyatāṃ cāsureśvara //"
+        },
+        {
+          "id": "devi-mahatmya-5-48",
+          "label": "Sanskrit passage 5.48",
+          "text": "strīratnamaticārvaṅgī dyotayantī diśastviṣā /\nsā tu tiṣṭhati daityendra tāṃ bhavān draṣṭumarhati //"
+        },
+        {
+          "id": "devi-mahatmya-5-49",
+          "label": "Sanskrit passage 5.49",
+          "text": "yāni ratnāni maṇayo gajāśvādīni vai prabho /\ntrailokye tu samastāni sāmprataṃ bhānti te gṛhe //"
+        },
+        {
+          "id": "devi-mahatmya-5-50",
+          "label": "Sanskrit passage 5.50",
+          "text": "airāvataḥ samānīto gajaratnaṃ purandarāt /\npārijātataruścāyaṃ tathaivoccaiḥ śravā hayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-51",
+          "label": "Sanskrit passage 5.51",
+          "text": "vimānaṃ haṃsasaṃyuktametattiṣṭhati te 'ṅgaṇe /\nratnabhūtamihānītaṃ yadāsīdvedhaso 'dbhutam //"
+        },
+        {
+          "id": "devi-mahatmya-5-52",
+          "label": "Sanskrit passage 5.52",
+          "text": "nidhireṣa mahāpadmaḥ samānīto dhaneśvarāt /\nkiñjalkinīṃ dadau cābdhirmālāmamlānapaṅkajām //"
+        },
+        {
+          "id": "devi-mahatmya-5-53",
+          "label": "Sanskrit passage 5.53",
+          "text": "chatraṃ te vāruṇaṃ gehe kāñcanastrāvi tiṣṭhati /\ntathāyaṃ syantanavaro yaḥ purāsīt prajāpateḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-54",
+          "label": "Sanskrit passage 5.54",
+          "text": "mṛtyorutkrāntidā nāma śaktirīśa tvayā hṛtā /\npāśaḥ salilarājasya bhrātustava parigrahe //"
+        },
+        {
+          "id": "devi-mahatmya-5-55",
+          "label": "Sanskrit passage 5.55",
+          "text": "niśumbhasyābdhijātāśca samastā ratnajātayaḥ /\nvahnirapi dadau tubhyamagniśauce ca vāsasī //"
+        },
+        {
+          "id": "devi-mahatmya-5-56",
+          "label": "Sanskrit passage 5.56",
+          "text": "evaṃ daityendra ratnāni samastānyāhṛtāni te /\nstrīratnameṣā kalyāṇī tvayā kasmānna gṛhyate //"
+        },
+        {
+          "id": "devi-mahatmya-5-57",
+          "label": "Sanskrit passage 5.57",
+          "text": "ṛṣiruvāca\nniśamyeti vacaḥ śumbhaḥ sa tadā caṇḍamuṇḍayoḥ /\npreṣayāmāsa sugrīvaṃ dūtaṃ devyā mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-58",
+          "label": "Sanskrit passage 5.58",
+          "text": "śumbha uvāca\niti ceti ca vaktavyā sā gatvā vacanānmama /\nyathā cābhyeti saṃprītyā tathā kāryaṃ tvayā laghu //"
+        },
+        {
+          "id": "devi-mahatmya-5-59",
+          "label": "Sanskrit passage 5.59",
+          "text": "sa tatra gatvā yatrāste śailoddeśe 'tiśobhane /\ntāṃ ca devīṃ tataḥ prāha ślakṣṇaṃ madhurayā girā //"
+        },
+        {
+          "id": "devi-mahatmya-5-60",
+          "label": "Sanskrit passage 5.60",
+          "text": "dūta uvāca\ndevi daityeśvaraḥ śumbhastrailokye parameśvaraḥ /\ndūto 'haṃ preṣitastena tvatsakāśamihāgataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-61",
+          "label": "Sanskrit passage 5.61",
+          "text": "avyāhatājñaḥ sarvāsu yaḥ sadā devayoniṣu /\nnirjitākhiladaityāriḥ sa yadāha śṛṇuṣva tat //"
+        },
+        {
+          "id": "devi-mahatmya-5-62",
+          "label": "Sanskrit passage 5.62",
+          "text": "mama trailokyamakhilaṃ mama devā vaśānugāḥ /\nyajñabhāgānahaṃ sarvānupāśnāmi pṛthak pṛthak //"
+        },
+        {
+          "id": "devi-mahatmya-5-63",
+          "label": "Sanskrit passage 5.63",
+          "text": "trailokye vararatnāni mama vaśyānyaśeṣataḥ /\ntathaiva gajaratnaṃ ca hṛtvā devendravāhanam //"
+        },
+        {
+          "id": "devi-mahatmya-5-64",
+          "label": "Sanskrit passage 5.64",
+          "text": "kṣīrodamathanodbhūtamaśvaratnaṃ mamāmaraiḥ /\nuccaiḥ śravasasaṃjñaṃ tatpraṇipatya samarpitam //"
+        },
+        {
+          "id": "devi-mahatmya-5-65",
+          "label": "Sanskrit passage 5.65",
+          "text": "yāni cānyāni deveṣu gandharveṣūrageṣu ca /\nratnabhūtāni bhūtāni tāni mayyeva śobhane //"
+        },
+        {
+          "id": "devi-mahatmya-5-66",
+          "label": "Sanskrit passage 5.66",
+          "text": "strīratnabhūtāṃ tvāṃ devi loke manyāmahe vayam /\nsā tvamasmānupāgaccha yato ratnabhujo vayam //"
+        },
+        {
+          "id": "devi-mahatmya-5-67",
+          "label": "Sanskrit passage 5.67",
+          "text": "māṃ vā mamānujaṃ vāpi niśumbhamuruvikramam /\nbhaja tvaṃ cañcalāpāṅgi ratnabhūtāsi vai yataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-68",
+          "label": "Sanskrit passage 5.68",
+          "text": "paramaiśvaryamatulaṃ prāpsyase matparigrahāt /\netad buddhyā samālocya matparigrahatāṃ vraja //"
+        },
+        {
+          "id": "devi-mahatmya-5-69",
+          "label": "Sanskrit passage 5.69",
+          "text": "ṛṣiruvāca\nityuktā sā tadā devī gambhīrāntaḥ smitā jagau /\ndurgā bhagavatī bhadrā yayedaṃ dhāryate jagat //"
+        },
+        {
+          "id": "devi-mahatmya-5-70",
+          "label": "Sanskrit passage 5.70",
+          "text": "devyuvāca\nsatyamuktatvayā nātra mithyā kiñcittvayoditam /\ntrailokyādhipatiḥ sumbho niśumbhaścāpi tādṛśaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-71",
+          "label": "Sanskrit passage 5.71",
+          "text": "kiṃ tvatra yatpratijñātaṃ mithyā tatkriyate katham /\nśrūyatāmalpabuddhitvāt pratijñā yā kṛtā purā //"
+        },
+        {
+          "id": "devi-mahatmya-5-72",
+          "label": "Sanskrit passage 5.72",
+          "text": "yo māṃ jayati saṃgrāme yo me darpaṃ vyapohati /\nyo me pratibalo loke sa me bhartā bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-5-73",
+          "label": "Sanskrit passage 5.73",
+          "text": "tadāgacchatu śumbho 'tra niśumbho vā mahāsuraḥ /\nmāṃ jitvā kiṃ cireṇātra pāṇi gṛhṇātu me laghu //"
+        },
+        {
+          "id": "devi-mahatmya-5-74",
+          "label": "Sanskrit passage 5.74",
+          "text": "dūta uvāca\navaliptāsi maivaṃ tvaṃ devi brūhi mamāgrataḥ /\ntrailokye kaḥ pumāṃstiṣṭhedagre śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-5-75",
+          "label": "Sanskrit passage 5.75",
+          "text": "anyeṣāmapi daityānāṃ sarve devā na vai yudhi /\ntiṣṭhanti saṃmukhe devi kiṃ punaḥ strī tvamekikā //"
+        },
+        {
+          "id": "devi-mahatmya-5-76",
+          "label": "Sanskrit passage 5.76",
+          "text": "indrādyāḥ sakalā devāstasthuryeṣāṃ na saṃyuge /\nśumbhādīnāṃ kathaṃ teṣāṃ strī prayāsyasi saṃmukham //"
+        },
+        {
+          "id": "devi-mahatmya-5-77",
+          "label": "Sanskrit passage 5.77",
+          "text": "sā tvaṃ gaccha mayaivoktā pārśvaṃ śumbhaniśumbhayoḥ /\nkeśākarṣaṇanirdhūtagauravā mā gamiṣyasi //"
+        },
+        {
+          "id": "devi-mahatmya-5-78",
+          "label": "Sanskrit passage 5.78",
+          "text": "devyuvāca\nevametad balī śumbho niśumbhaścātivīryavān /\nkiṃ karomi pratijñā me yadanālocitā purā //"
+        },
+        {
+          "id": "devi-mahatmya-5-79",
+          "label": "Sanskrit passage 5.79",
+          "text": "sa tvaṃ gaccha mayoktaṃ te yadetatsarvamādṛtaḥ /\ntadācakṣvāsurendrāya sa ca yuktaṃ karotu tat //"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Chapter 6 (source 86)",
+      "openingNote": "ṣaḍaśītitamo 'dhyāyaḥ- 86",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhātmye dhūmralocanavadho nāma ṣaḍaśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-6-1",
+          "label": "Sanskrit passage 6.1",
+          "text": "ṛṣiruvāca\nityākarṇya vaco devyāḥ sa dūto 'marṣapūritaḥ /\nsamācaṣṭa samāgamya daityarājāya vistarāt //"
+        },
+        {
+          "id": "devi-mahatmya-6-2",
+          "label": "Sanskrit passage 6.2",
+          "text": "tasya dūtasya tadvākyamākarṇyāsurarāṭ tataḥ /\nsakrodhaḥ prāha daityānāmadhipaṃ dhūmralocanam //"
+        },
+        {
+          "id": "devi-mahatmya-6-3",
+          "label": "Sanskrit passage 6.3",
+          "text": "he dhūmralocanāśu tvaṃ svasainyaparivāritaḥ /\ntāmānaya balād duṣṭāṃ keśākarṣaṇavihvalām //"
+        },
+        {
+          "id": "devi-mahatmya-6-4",
+          "label": "Sanskrit passage 6.4",
+          "text": "tatparitrāṇadaḥ kaścidyadi vottiṣṭhate 'paraḥ /\nsa hantavyo 'maro vāpi yakṣo gandharva eva vā //"
+        },
+        {
+          "id": "devi-mahatmya-6-5",
+          "label": "Sanskrit passage 6.5",
+          "text": "ṛṣiruvāca\ntenājñaptastataḥ śīghraṃ sa daityo dhūmralocanaḥ /\nvṛtaḥ paṣṭyā sahasrāṇāmasurāṇāṃ drutaṃ yayo //"
+        },
+        {
+          "id": "devi-mahatmya-6-6",
+          "label": "Sanskrit passage 6.6",
+          "text": "sa dṛṣṭvā tāṃ tato devīṃ tuhinācalasaṃsthitām /\njagādoccaiḥ prayāhīti mūlaṃ śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-7",
+          "label": "Sanskrit passage 6.7",
+          "text": "na cetprītyādya bhavatī madbhartāramupaiṣyati /\ntato balānnayāmyeṣa keśākarṣaṇavihvalām //"
+        },
+        {
+          "id": "devi-mahatmya-6-8",
+          "label": "Sanskrit passage 6.8",
+          "text": "śrīdevyuvāca\ndaityeśvareṇa prahito balavān balasaṃvṛtaḥ /\nbalānnayasi māmevaṃ tataḥ kiṃ te karomyaham //"
+        },
+        {
+          "id": "devi-mahatmya-6-9",
+          "label": "Sanskrit passage 6.9",
+          "text": "ṛṣiruvāca\nityuktaḥ so 'bhyadhāvattāmasuro dhūmralocanaḥ /\nhuṅkāreṇaiva taṃ bhasma sā cakārāmbikā tataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-10",
+          "label": "Sanskrit passage 6.10",
+          "text": "atha kruddhaṃ mahāsainyamasurāṇāṃ tathāmbikā /\nvavarṣa sāyakaistīkṣṇaistathā śaktiparaśvadhaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-11",
+          "label": "Sanskrit passage 6.11",
+          "text": "tato dhutasaṭaḥ kopāt kṛtvā nādaṃ subhairavam /\npapātāsurasenāyāṃ siṃho devyāḥ svavāhanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-12",
+          "label": "Sanskrit passage 6.12",
+          "text": "kāṃścit karaprahāreṇa daityānāsyena cāparān /\nākramya cādhareṇānyān sa jaghāna mahāsurān //"
+        },
+        {
+          "id": "devi-mahatmya-6-13",
+          "label": "Sanskrit passage 6.13",
+          "text": "keṣāñcit pāṭayāmāsa nakhaiḥ koṣṭhāni kesarī /\ntathā talaprihāreṇa śirāṃsi kṛtavān pṛthak //"
+        },
+        {
+          "id": "devi-mahatmya-6-14",
+          "label": "Sanskrit passage 6.14",
+          "text": "vicchinnabāhuśirasaḥ sṛtāstena tathāpare /\npapau ca rudhiraṃ koṣṭhādanyeṣāṃ dhutakesaraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-15",
+          "label": "Sanskrit passage 6.15",
+          "text": "kṣaṇena tadbalaṃ sarvaṃ kṣayaṃ nītaṃ mahātmanā /\ntena kesariṇā devyā vāhanenātikopinā //"
+        },
+        {
+          "id": "devi-mahatmya-6-16",
+          "label": "Sanskrit passage 6.16",
+          "text": "śrutvā tamasuraṃ devyā nihataṃ dhūmralocanam /\nbalaṃ ca kṣayitaṃ kṛtstraṃ devīkesariṇā tataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-6-17",
+          "label": "Sanskrit passage 6.17",
+          "text": "cukopa daityādhipatiḥ śumbhaḥ prasphuritādharaḥ /\nājñāpayāmāsa ca tau caṇḍamuṇḍau mahāsurau //"
+        },
+        {
+          "id": "devi-mahatmya-6-18",
+          "label": "Sanskrit passage 6.18",
+          "text": "he caṇḍa he muṇḍa balairbahubhiḥ parivāritau /\ntatra gacchata gatvā ca sā samānīyatāṃ laghu //"
+        },
+        {
+          "id": "devi-mahatmya-6-19",
+          "label": "Sanskrit passage 6.19",
+          "text": "keśeṣvākṛṣya baddhvā vā yadi vaḥ saṃśayo yudhi /\ntadāśeṣāyudhaiḥ sarvairasurairvinihanyatām //"
+        },
+        {
+          "id": "devi-mahatmya-6-20",
+          "label": "Sanskrit passage 6.20",
+          "text": "tasyāṃ hatāyāṃ duṣṭāyāṃ siṃhe ca vinipātite /\nśīghramāgamyatāṃ baddhvā gṛhītvā tāmathāmbikām //"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Chapter 7 (source 87)",
+      "openingNote": "saptaśītitamādhyāyaḥ- 87",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye caṇḍamuṇḍavadhonāma saptāśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-7-1",
+          "label": "Sanskrit passage 7.1",
+          "text": "ṛṣiruvāca\nājñaptāste tato daityāścaṇḍamuṇḍapurogamāḥ /\ncaturaṅgabalopetā yayurabhyudyatāyudhāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-7-2",
+          "label": "Sanskrit passage 7.2",
+          "text": "dadṛśuste tato devīmīṣaddhāsāṃ vyavasthitām /\nsiṃhasyopari śailendraśṛṅge mahati kāñcane //"
+        },
+        {
+          "id": "devi-mahatmya-7-3",
+          "label": "Sanskrit passage 7.3",
+          "text": "te dṛṣṭvā tāṃ samādātumudyamaṃ cakrurudyatāḥ /\nākṛṣṭacāpāsidharāstathānye satsamīpagāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-7-4",
+          "label": "Sanskrit passage 7.4",
+          "text": "tataḥ kopaṃ cakāroccairambikā tānarīn prati /\nkopena cāsyā vadanaṃ maṣīvarṇamabhūttadā //"
+        },
+        {
+          "id": "devi-mahatmya-7-5",
+          "label": "Sanskrit passage 7.5",
+          "text": "bhrukuṭīkuṭilāttasyā lalāṭaphalakād drutam /\nkālī karālavadanā viniṣkrāntāsipāśinī //"
+        },
+        {
+          "id": "devi-mahatmya-7-6",
+          "label": "Sanskrit passage 7.6",
+          "text": "vicitrakhaṭvāṅgadharā naramālāvibhūṣaṇā /\ndvīpicarmaparīdhānā śuṣkamāṃsātibhairavā //"
+        },
+        {
+          "id": "devi-mahatmya-7-7",
+          "label": "Sanskrit passage 7.7",
+          "text": "ativistāravadanā jihvālalanabhīṣaṇā /\nnimagnāraktanayanā nādāpūritadiṅmukhā //"
+        },
+        {
+          "id": "devi-mahatmya-7-8",
+          "label": "Sanskrit passage 7.8",
+          "text": "sā vegenābhipatitā ghatayantī mahāsurān /\nsainye tatra surārīṇāmabhakṣayata tadvalam //"
+        },
+        {
+          "id": "devi-mahatmya-7-9",
+          "label": "Sanskrit passage 7.9",
+          "text": "pārṣṇigrāhāṅkuśagrāhiyodhaghaṇṭāsamanvitān /\nsamādāyaikahastena mukhe cikṣepa vāraṇān //"
+        },
+        {
+          "id": "devi-mahatmya-7-10",
+          "label": "Sanskrit passage 7.10",
+          "text": "tathaiva yodhaṃ turagai rathaṃ sārathinā saha /\nnikṣipya vaktre daśanaiścarvayantyatibhairavam //"
+        },
+        {
+          "id": "devi-mahatmya-7-11",
+          "label": "Sanskrit passage 7.11",
+          "text": "ekaṃ jagrāha keśeṣu grīvāyāmatha cāparam /\npādenākramya caivānyamurasānyamapothayat //"
+        },
+        {
+          "id": "devi-mahatmya-7-12",
+          "label": "Sanskrit passage 7.12",
+          "text": "tairmuktāni ca śastraṇi mahāstrāṇi tathāsuraiḥ /\nmukhena jagrāha ruṣā daśanairmathitānyapi //"
+        },
+        {
+          "id": "devi-mahatmya-7-13",
+          "label": "Sanskrit passage 7.13",
+          "text": "balināṃ tadbalaṃ sarvamasurāṇāṃ durātmanām /\nmamardābhakṣayaccānyānanyāṃścātāḍayattathā //"
+        },
+        {
+          "id": "devi-mahatmya-7-14",
+          "label": "Sanskrit passage 7.14",
+          "text": "asinā nihatāḥ kecitkecitkhaṭvāṅgatāḍitāḥ /\njagmurvināśamasurā dantāgrābhihatā raṇe //"
+        },
+        {
+          "id": "devi-mahatmya-7-15",
+          "label": "Sanskrit passage 7.15",
+          "text": "kṣaṇena tanmahāsainyamasurāṇāṃ nipātitam /\ndṛṣṭvā caṇḍo 'bhimairbhomākṣīṃ tāṃ mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-7-16",
+          "label": "Sanskrit passage 7.16",
+          "text": "śaravarṣairmahābhīmairbhomākṣīṃ tāṃ mahāsuraḥ /\nchādayāmāsa cakraiśca muṇḍaḥ kṣiptaiḥ sahasraśaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-7-17",
+          "label": "Sanskrit passage 7.17",
+          "text": "tāni cakrāṇyanekāni viśamānāni tanmukham /\nbabhuryathārkabimbāni subahūni ghanodaram //"
+        },
+        {
+          "id": "devi-mahatmya-7-18",
+          "label": "Sanskrit passage 7.18",
+          "text": "tato jahāsātiruṣā bhīmaṃ bhairavanādinī /\nkālī karālavaktrāntardurdarśadaśanojjvalā //"
+        },
+        {
+          "id": "devi-mahatmya-7-19",
+          "label": "Sanskrit passage 7.19",
+          "text": "utthāya ca mahāsiṃhaṃ devī caṇḍamadhāvata /\ngṛhītvā cāsya keśeṣu śirastenāsinācchinat //"
+        },
+        {
+          "id": "devi-mahatmya-7-20",
+          "label": "Sanskrit passage 7.20",
+          "text": "chinne śirasi daityendraścakre nādaṃ subhairavam /\ntena nādena mahatā trāsitaṃ bhuvanatrayam //"
+        },
+        {
+          "id": "devi-mahatmya-7-21",
+          "label": "Sanskrit passage 7.21",
+          "text": "atha muṇḍo 'bhyadhāvattāṃ dṛṣṭvā caṇḍaṃ nipātitam /\ntamapyapātayad bhūmau sā khaḍgābhihataṃ ruṣā //"
+        },
+        {
+          "id": "devi-mahatmya-7-22",
+          "label": "Sanskrit passage 7.22",
+          "text": "hataśeṣaṃ tataḥ sainyaṃ dṛṣṭvā caṇḍaṃ nipātitam /\nmuṇḍaṃ ca sumahāvīryaṃ diśo bheje bhayāturam //"
+        },
+        {
+          "id": "devi-mahatmya-7-23",
+          "label": "Sanskrit passage 7.23",
+          "text": "śirañcaṇḍasya kālī ca gṛhītvā muṇḍameva ca /\nprāha pracaṇḍāṭṭahāsamiśramabhyetya caṇḍikām //"
+        },
+        {
+          "id": "devi-mahatmya-7-24",
+          "label": "Sanskrit passage 7.24",
+          "text": "mayā tavātropahṛtau caṇḍamuṇḍau mahāpaśū /\nyuddhayajñe svayaṃ śumbhaṃ niśumbhaṃ ca haniṣyasi //"
+        },
+        {
+          "id": "devi-mahatmya-7-25",
+          "label": "Sanskrit passage 7.25",
+          "text": "ṛṣiruvāca\ntāvānītau tato dṛṣṭvā caṇāḍamuṇḍau mahāsurau /\nuvāca kālīṃ kalyāṇī lalitaṃ caṇḍikā vacaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-7-26",
+          "label": "Sanskrit passage 7.26",
+          "text": "śrīdevyuvāca\nyasmāccaṇḍaṃ ca muṇḍaṃ ca gṛhītvā tvamupāgatā /\ncāmuṇḍeti tato loke khyātā devi bhaviṣyasi //"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Chapter 8 (source 88)",
+      "openingNote": "aṣṭāśītitamo 'dhyāyaḥ- 88",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye raktabījavadhonāmāṣṭāśītitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-8-1",
+          "label": "Sanskrit passage 8.1",
+          "text": "ṛṣiruvāca\ncaṇḍe ca nihate daitye muṇḍe ca vinipātite /\nbahuleṣu ca sainyeṣu kṣayiteṣvasureśvaraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-2",
+          "label": "Sanskrit passage 8.2",
+          "text": "tataḥ kopaparādhīnacetāḥ śumbhaḥ pratāpavān /\nudyogaṃ sarvasainyānāṃ daityānāmādideśa ha //"
+        },
+        {
+          "id": "devi-mahatmya-8-3",
+          "label": "Sanskrit passage 8.3",
+          "text": "adya sarvabalairdaityāḥ ṣaḍaśītirudāyudhāḥ /\nkambūnāṃ caturaśītirniryāntu svabalairvṛtāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-4",
+          "label": "Sanskrit passage 8.4",
+          "text": "koṭivīryāṇi pañcāśadasurāṇāṃ kulāni vai /\nśataṃ kulāni dhaumrāṇāṃ nirgacchantu mamājñayā //"
+        },
+        {
+          "id": "devi-mahatmya-8-5",
+          "label": "Sanskrit passage 8.5",
+          "text": "kālakā daurhṛdā mauryāḥ kālakeyāstathāsurāḥ /\nyuddhāya sajjā niryāntu ājñayā tvaritā mama //"
+        },
+        {
+          "id": "devi-mahatmya-8-6",
+          "label": "Sanskrit passage 8.6",
+          "text": "ityājñāpyāsurapatiḥ śumbho bhairavaśāsanaḥ /\nnirjagāma mahāsainyasahasrairbahubhirvṛtaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-7",
+          "label": "Sanskrit passage 8.7",
+          "text": "āyāntaṃ caṇḍikā dṛṣṭvā tatsainyamatibhiṣaṇam /\njyāsvanaiḥ pūrayāmāsa dharaṇīgaganāntaram //"
+        },
+        {
+          "id": "devi-mahatmya-8-8",
+          "label": "Sanskrit passage 8.8",
+          "text": "sa ca siṃho mahānādamatīva kṛtavān nṛpa /\nghaṇṭāsvanena tannādamambikā cāpyabṛṃhayat //"
+        },
+        {
+          "id": "devi-mahatmya-8-9",
+          "label": "Sanskrit passage 8.9",
+          "text": "dhanurjyāsiṃhaghaṇṭānāṃ nādāpūritadiṅmukhā /\nninādairbhoṣaṇaiḥ kālī jigye vistāritānanā //"
+        },
+        {
+          "id": "devi-mahatmya-8-10",
+          "label": "Sanskrit passage 8.10",
+          "text": "taṃ ninādamupaśrutya daityasainyaiścaturdiśam /\ndevī siṃhastathā kālī saroṣaiḥ parivāritāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-11",
+          "label": "Sanskrit passage 8.11",
+          "text": "etasminnantare bhūpa vināśāya suradviṣām /\nbhavāyāmarasiṃhānāmativīryabalānvitāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-12",
+          "label": "Sanskrit passage 8.12",
+          "text": "brahmeśaguhaviṣṇūnāṃ tathendrasya ca śaktayaḥ /\nśarīrebhyo viniṣkramya tadrūpaiścaṇḍikāṃ yayuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-13",
+          "label": "Sanskrit passage 8.13",
+          "text": "yasya devasya yadrūpaṃ yathābhūṣaṇavāhanam /\ntadvadeva hi tacchaktirasurān yoddhumāyayau //"
+        },
+        {
+          "id": "devi-mahatmya-8-14",
+          "label": "Sanskrit passage 8.14",
+          "text": "haṃsayuktavimānāgre sākṣasūtrakamaṇḍaluḥ /\nāyātā brahmaṇaḥ śaktirbrahmāṇī sābhidhīyate //"
+        },
+        {
+          "id": "devi-mahatmya-8-15",
+          "label": "Sanskrit passage 8.15",
+          "text": "māheśvarī vṛṣārūḍhā triśūlavaradhīriṇī /\nmahāhivalayā prāptā candralekhāvibhūṣaṇā //"
+        },
+        {
+          "id": "devi-mahatmya-8-16",
+          "label": "Sanskrit passage 8.16",
+          "text": "kaumārī śaktihastā ca mayūravaravāhanā /\nyoddhumabhyāyayau daityānambikā guharūpiṇī //"
+        },
+        {
+          "id": "devi-mahatmya-8-17",
+          "label": "Sanskrit passage 8.17",
+          "text": "tathaiva vaiṣṇāvī śaktirgaruḍopari saṃsthitā /\nśaṅkhacakragadāśārṅgakhaḍgahastābhyupāyayau //"
+        },
+        {
+          "id": "devi-mahatmya-8-18",
+          "label": "Sanskrit passage 8.18",
+          "text": "jajñe vārāhamatulaṃ rūpaṃ yā bibhratī hareḥ /\nśaktiḥ sāpyāyau tatra vārāhīṃ bibhratī tanum //"
+        },
+        {
+          "id": "devi-mahatmya-8-19",
+          "label": "Sanskrit passage 8.19",
+          "text": "nārasiṃhī nṛsiṃhasya bibhratī sadṛśaṃ vapuḥ /\nprāptā tatra saṭākṣepakṣiptanakṣatrasaṃhatiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-20",
+          "label": "Sanskrit passage 8.20",
+          "text": "vajrahastā tathaivaindrī gajarājopari sthitā /\nprāptā sahasranayanā yathā śakrastathaiva sā //"
+        },
+        {
+          "id": "devi-mahatmya-8-21",
+          "label": "Sanskrit passage 8.21",
+          "text": "tataḥ parivṛtastābhirīśāno devaśaktibhiḥ /\nhanyantāmasurāḥ śīghraṃ mama prītyā'ha caṇḍikām //"
+        },
+        {
+          "id": "devi-mahatmya-8-22",
+          "label": "Sanskrit passage 8.22",
+          "text": "tato devośarīrāttu viniṣkrāntātibhīṣaṇā /\ncaṇḍikāśaktiratyugrā śivāśataninādinī //"
+        },
+        {
+          "id": "devi-mahatmya-8-23",
+          "label": "Sanskrit passage 8.23",
+          "text": "sā cāha dhūmrajaṭilamīśānamaparājitā /\ndūta tvaṃ gaccha bhagavan pārśvaṃ śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-24",
+          "label": "Sanskrit passage 8.24",
+          "text": "brūhi śumbhaṃ niśumbhaṃ ca dānavāvatigarvitau /\nye cānye dānavāstatra yuddhāya samupasthitāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-25",
+          "label": "Sanskrit passage 8.25",
+          "text": "trailokyamindro labhatāṃ devāḥ santu havirbhujaḥ /\nyūyaṃ prayāta pātālaṃ yadi jīvitumicchatha //"
+        },
+        {
+          "id": "devi-mahatmya-8-26",
+          "label": "Sanskrit passage 8.26",
+          "text": "balāvalepādatha cedbhavanto yuddhakāṅkṣiṇaḥ /\ntadāgacchata tṛpyantu macchivāḥ piśitena vaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-27",
+          "label": "Sanskrit passage 8.27",
+          "text": "yato niyukto dautyena tayā devyā śivaḥ svayam /\nśivadūtīti loke 'smiṃmastataḥ sā khyātimāgatā //"
+        },
+        {
+          "id": "devi-mahatmya-8-28",
+          "label": "Sanskrit passage 8.28",
+          "text": "te 'pi śrutvā vaco devyāḥ śarvākhyātaṃ mahāsurāḥ /\namarṣāpūritā jagmuryatra kātyāyanī sthitā //"
+        },
+        {
+          "id": "devi-mahatmya-8-29",
+          "label": "Sanskrit passage 8.29",
+          "text": "tataḥ prathamamevāgre śaraśaktyṛṣṭivṛṣṭibhiḥ /\nvavarṣuruddhatāmarṣāstāṃ devīmamarārayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-30",
+          "label": "Sanskrit passage 8.30",
+          "text": "sā ca tān prahitān bāṇāñchūlaśaktiparaśvadhān /\nciccheda līlayā'dhmātadhanurmuktairmaheṣubhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-31",
+          "label": "Sanskrit passage 8.31",
+          "text": "tasyāgratastathā kālī śūlapātavidāritān /\nkhaṭvāṅgapothitāṃścārīn kurvatī vyacarattadā //"
+        },
+        {
+          "id": "devi-mahatmya-8-32",
+          "label": "Sanskrit passage 8.32",
+          "text": "kamaṇḍalujalākṣepahatavīryān hataujasaḥ /\nbrahmāṇī cākarocchatrūn yena yena sma dhāvati //"
+        },
+        {
+          "id": "devi-mahatmya-8-33",
+          "label": "Sanskrit passage 8.33",
+          "text": "māheśvarī triśūlena tathā cakreṇa vaiṣṇavī /\ndaityāñjaghāna kaumārī tathā śaktyātikopanā //"
+        },
+        {
+          "id": "devi-mahatmya-8-34",
+          "label": "Sanskrit passage 8.34",
+          "text": "aindrīkuliśapātena śataśo daityadānavāḥ /\npeturvidāritāḥ pṛthvyāṃ rudhiraughapravarṣiṇaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-35",
+          "label": "Sanskrit passage 8.35",
+          "text": "tuṇḍaprahāravidhvastā daṃṣṭrāgrakṣatavakṣasaḥ /\nvārāhamūrtyā nyapataṃścakreṇa ca vidāritāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-36",
+          "label": "Sanskrit passage 8.36",
+          "text": "nakhairvidāritāṃścānyān bhakṣayantī mahāsurān /\nnārasiṃhī cacārājau nādāpūrṇadigantarā //"
+        },
+        {
+          "id": "devi-mahatmya-8-37",
+          "label": "Sanskrit passage 8.37",
+          "text": "caṇḍāṭṭahāsairasurāḥ śivadūtyabhidūṣitāḥ /\npetuḥ pṛthivyāṃ patitāṃstāṃścakhādātha sā tadā //"
+        },
+        {
+          "id": "devi-mahatmya-8-38",
+          "label": "Sanskrit passage 8.38",
+          "text": "iti mātṛgaṇaṃ kruddhaṃ mardayantaṃ mahāsurān /\ndṛṣṭvābhyupāyairvividhairneśurdevārisainikāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-39",
+          "label": "Sanskrit passage 8.39",
+          "text": "palāyanaparān dṛṣṭvā daityān mātṛgaṇārditān /\nyoddhumabhyāyayau kruddho raktabījo mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-40",
+          "label": "Sanskrit passage 8.40",
+          "text": "raktabinduryadā bhūmau patatyasya śarīrataḥ /\nsamutpatati medinyāṃ tatpramāṇo mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-41",
+          "label": "Sanskrit passage 8.41",
+          "text": "yuyudhe sa gadāpāṇiparindraśaktyā mahāsuraḥ /\ntataścaindrī svavajreṇa raktabījamatāḍayat //"
+        },
+        {
+          "id": "devi-mahatmya-8-42",
+          "label": "Sanskrit passage 8.42",
+          "text": "kuliśenāhatasyāśu bahu sustrāva śoṇitam /\nsamuttasthustato yodhāstadrūpāstatparākramāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-43",
+          "label": "Sanskrit passage 8.43",
+          "text": "yāvantaḥ patitāstasya śarīrādraktabindavaḥ /\ntāvantaḥ puruṣā jātāstadvīryabalavikramāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-44",
+          "label": "Sanskrit passage 8.44",
+          "text": "te cāpi yuyudhustatra puruṣā raktasambhavāḥ /\nsamaṃ mātṛbiratyugraśastrapātātibhīṣaṇam //"
+        },
+        {
+          "id": "devi-mahatmya-8-45",
+          "label": "Sanskrit passage 8.45",
+          "text": "punaśca vajrapātena kṣatamasya śiro yadā /\nvavāha raktaṃ puruṣāstato jātāḥ sahasraśaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-46",
+          "label": "Sanskrit passage 8.46",
+          "text": "vaiṣṇavī samare cainaṃ cakreṇābhijaghāna ha /\ngadayā dāḍayāmāsa aindrī tamasureśvaram //"
+        },
+        {
+          "id": "devi-mahatmya-8-47",
+          "label": "Sanskrit passage 8.47",
+          "text": "veṣṇāvīcakrabhinnasya rudhirastrāvasambhavaiḥ /\nsahasraśau jagadvyāptaṃ tatpramāṇairmahāsuraiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-48",
+          "label": "Sanskrit passage 8.48",
+          "text": "śaktyā jaghāna kaumāro vārāhī ca tathāsinā /\nmāheśvarī triśūlena raktabījaṃ mahāsuram //"
+        },
+        {
+          "id": "devi-mahatmya-8-49",
+          "label": "Sanskrit passage 8.49",
+          "text": "sa cāpi gadayā daityaḥ sarvā evāhanat pṛthak /\nmātaḥ kopasamāviṣṭo raktabījo mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-50",
+          "label": "Sanskrit passage 8.50",
+          "text": "tasyāhatasya bahudhā śaktiśūlādibhirbuvi /\npapāta yo vai raktaughastenāsañchataśo 'surāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-51",
+          "label": "Sanskrit passage 8.51",
+          "text": "taiścāsurāsṛksambhūtairasuraiḥ sakalaṃ jagat /\nvyāptamāsīttato devā bhayamājagmuruttamam //"
+        },
+        {
+          "id": "devi-mahatmya-8-52",
+          "label": "Sanskrit passage 8.52",
+          "text": "tān viṣaṇṇān surān dṛṣṭvā caṇḍikā prāha satvarā /\nuvāca kālīṃ cāmuṇḍe vistīrṇaṃ vadanaṃ kuru //"
+        },
+        {
+          "id": "devi-mahatmya-8-53",
+          "label": "Sanskrit passage 8.53",
+          "text": "macchastrapātasambhūtān raktabindūn mahāsurān /\nraktabindoḥ pratīccha tvaṃ vaktreṇānena veginā //"
+        },
+        {
+          "id": "devi-mahatmya-8-54",
+          "label": "Sanskrit passage 8.54",
+          "text": "bhakṣayantī cara raṇe tadutpannān mahāsurān /\nevameṣa kṣayaṃ daityaḥ kṣīṇarakto gamiṣyati /\nbhakṣyamāṇāstvayā cogrā na cotpatsyanti cāpare //"
+        },
+        {
+          "id": "devi-mahatmya-8-55",
+          "label": "Sanskrit passage 8.55",
+          "text": "ṛṣiruvāca\nityuktvā tāṃ tato devī śūlenābhijaghāna tam /\nmukhena kālī jagṛhe raktabījasya soṇitam //"
+        },
+        {
+          "id": "devi-mahatmya-8-56",
+          "label": "Sanskrit passage 8.56",
+          "text": "tato 'sāvājaghānātha gadayā tatra caṇḍikām /\nna cāsyā vedanāṃ cakre gadāpāto 'lpikāmapi //"
+        },
+        {
+          "id": "devi-mahatmya-8-57",
+          "label": "Sanskrit passage 8.57",
+          "text": "tasyāhatasya dehāttu bahu sustrāva śoṇitam /\nyatastataḥ svavaktreṇa vāmuṇḍā sampratīcchati //"
+        },
+        {
+          "id": "devi-mahatmya-8-58",
+          "label": "Sanskrit passage 8.58",
+          "text": "mukhe samudgatā ye 'syā raktapātānmahāsurāḥ /\ntāṃścakhādātha cāmuṇḍā papau tasya ca śoṇitam //"
+        },
+        {
+          "id": "devi-mahatmya-8-59",
+          "label": "Sanskrit passage 8.59",
+          "text": "devī śūlena cakreṇa bāṇairasibhirṛṣṭibhiḥ /\njaghāna raktabījaṃ taṃ cāmuṇḍāpītaśoṇitam //"
+        },
+        {
+          "id": "devi-mahatmya-8-60",
+          "label": "Sanskrit passage 8.60",
+          "text": "sa papāta mahīpṛṣṭhe śastrasaṃhatito hataḥ /\nnīraktaśca mahīpāla raktabījo mahāsuraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-8-61",
+          "label": "Sanskrit passage 8.61",
+          "text": "tataste harṣamatulamavāpustridaśā nṛpa /\nteṣāṃ mātṛgaṇo jāto nanartāsṛṅmadoddhataḥ //"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Chapter 9 (source 89)",
+      "openingNote": "ekonanavatitamo 'dhyāyaḥ- 89",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhatmye niśumbhavadhonāma ekonanavatitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-9-1",
+          "label": "Sanskrit passage 9.1",
+          "text": "rājovāca\nvicitramidamākhyātaṃ bhagavan bhavatā mama /\ndevyāścaritamāhātmyaṃ raktabījavadhāśritam //"
+        },
+        {
+          "id": "devi-mahatmya-9-2",
+          "label": "Sanskrit passage 9.2",
+          "text": "bhūyaścecchāmyahaṃ śrotuṃ raktabīje nipātite /\ncakā śumbho yatkarma niśumbhaścātikopanaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-3",
+          "label": "Sanskrit passage 9.3",
+          "text": "ṛṣiruvāca\ncakāra kopamatulaṃ raktabīje nipātite /\nśumbhāsuro niśumbhaśca hateṣvanyeṣu cāhave //"
+        },
+        {
+          "id": "devi-mahatmya-9-4",
+          "label": "Sanskrit passage 9.4",
+          "text": "hanyamānaṃ mahāsainyaṃ vilokyāmarṣamudvahan /\nabhyadhāvanniśumbho 'tha mukhyayāsurasenayā //"
+        },
+        {
+          "id": "devi-mahatmya-9-5",
+          "label": "Sanskrit passage 9.5",
+          "text": "tasyāgratastathā pṛṣṭhe pārśvayośca mahāsurāḥ /\nsaṃdaṣṭauṣṭhapuṭāḥ kruddhā hantuṃ devīmupāyayuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-6",
+          "label": "Sanskrit passage 9.6",
+          "text": "ājagāma mahāvīryaḥ śumbho 'pi svabalairvṛtaḥ /\nnihantuṃ caṇḍikāṃ kopātkṛtāva yuddhaṃ tu mātṛbhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-7",
+          "label": "Sanskrit passage 9.7",
+          "text": "tato yuddhamatīvāsīddevyā śumbhaniśumbhayoḥ /\nśaravarṣamatīvograṃ meghayoriva varṣatoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-8",
+          "label": "Sanskrit passage 9.8",
+          "text": "cicchedāstāñcharāṃstābhyāṃ caṇḍikā svaśarotkaraiḥ /\ntāḍayāmāsa cāṅgeṣu śastraughairasureśvarau //"
+        },
+        {
+          "id": "devi-mahatmya-9-9",
+          "label": "Sanskrit passage 9.9",
+          "text": "niśumbho niśitaṃ khaḍgaṃ carma cādāya suprabham /\natāḍayanmūrdhni siṃhaṃ devyā vāhanamuttamam //"
+        },
+        {
+          "id": "devi-mahatmya-9-10",
+          "label": "Sanskrit passage 9.10",
+          "text": "niśumbho niśitaṃ khaḍgaṃ carma cādāya suprabham /\natāḍayanmūrdhni siṃhaṃ devyā vāhanamuttamam //"
+        },
+        {
+          "id": "devi-mahatmya-9-11",
+          "label": "Sanskrit passage 9.11",
+          "text": "chinne carmaṇi khaḍge ca śaktiṃ cikṣepa so 'suraḥ /\ntāmapyasya dvidhā cakre cakreṇābhimukhāgatām //"
+        },
+        {
+          "id": "devi-mahatmya-9-12",
+          "label": "Sanskrit passage 9.12",
+          "text": "kopādhmāto niśumbho 'tha śūlaṃ jagrāha dānavaḥ /\nāyātaṃ muṣṭipātena devī taccāpyacūrṇayat //"
+        },
+        {
+          "id": "devi-mahatmya-9-13",
+          "label": "Sanskrit passage 9.13",
+          "text": "athādāya gadāṃ so 'pi cikṣepa caṇḍikāṃ prati /\nsāpi devyā triśūlena bhinnā bhasmatvamāgatā //"
+        },
+        {
+          "id": "devi-mahatmya-9-14",
+          "label": "Sanskrit passage 9.14",
+          "text": "tataḥ paraśuhastaṃ tamāyānta daityapuṅgavam /\nāhatya devī bāṇaughairapātayata bhūtale //"
+        },
+        {
+          "id": "devi-mahatmya-9-15",
+          "label": "Sanskrit passage 9.15",
+          "text": "tasminnipatite bhūmau niśumbhe bhīmavikrame /\nbhrātaryatīva saṃkruddhaḥ prayayau hantumambikām //"
+        },
+        {
+          "id": "devi-mahatmya-9-16",
+          "label": "Sanskrit passage 9.16",
+          "text": "sa rathasthastathātyuccairgṛhītaparamāyudhaiḥ /\nbhujairaṣṭābhiratulairvyāpyāśeṣaṃ babhau nabhaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-17",
+          "label": "Sanskrit passage 9.17",
+          "text": "tamāyāntaṃ samālokya devī śaṅghamavādayat /\njyāśabdaṃ cāpi dhanuṣaścakārātīva duḥ saham //"
+        },
+        {
+          "id": "devi-mahatmya-9-18",
+          "label": "Sanskrit passage 9.18",
+          "text": "pūrayāmāsa kakubho nijaghaṇṭāsvanena ca /\nsamastadaityasainyānāṃ tejovadhavidhāyinā //"
+        },
+        {
+          "id": "devi-mahatmya-9-19",
+          "label": "Sanskrit passage 9.19",
+          "text": "tataḥ siṃho mahānādaistyājitebhamahāmadaiḥ /\npūrayāmāsa gaganaṃ gāṃ tathaiva diśo daśa //"
+        },
+        {
+          "id": "devi-mahatmya-9-20",
+          "label": "Sanskrit passage 9.20",
+          "text": "tataḥ kālī samutpatya gaganaṃ kṣmāmatāḍayat /\nkarābhyāṃ tanninādena prāksvanāste tirohitāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-21",
+          "label": "Sanskrit passage 9.21",
+          "text": "aṭṭāṭṭahāsamaśivaṃ śivadūtī cakāra ha /\ntaiḥ śabdairasurāstresuḥ śumbhaḥ kopaṃ paraṃ yayau //"
+        },
+        {
+          "id": "devi-mahatmya-9-22",
+          "label": "Sanskrit passage 9.22",
+          "text": "durātmaṃstiṣṭha tiṣṭheti vyājahārāmbikā yadā /\ntadā jayetyabhihitaṃ devairākāśasaṃsthitaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-23",
+          "label": "Sanskrit passage 9.23",
+          "text": "śumbhenāgatya yā śaktirmuktā jvālātibhīṣaṇā /\nāyāntī vahnikūṭābhā sā nirastā maholkayā //"
+        },
+        {
+          "id": "devi-mahatmya-9-24",
+          "label": "Sanskrit passage 9.24",
+          "text": "siṃhanādena śumbhasya vyāptaṃ lokatrayāntaram /\nnirghātaniḥ svano ghoro jitavānavanīpate //"
+        },
+        {
+          "id": "devi-mahatmya-9-25",
+          "label": "Sanskrit passage 9.25",
+          "text": "śumbhamuktāñcharāndevī śumbhastatprahitāñcharān /\nciccheda svaśarairugraiḥ śataśo 'tha sahasraśaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-26",
+          "label": "Sanskrit passage 9.26",
+          "text": "tataḥ sā caṇḍikā kruddhā śūlenābhijaghāna tam /\nsa tadābhihato bhūmau mūrcchito nipapāta ha //"
+        },
+        {
+          "id": "devi-mahatmya-9-27",
+          "label": "Sanskrit passage 9.27",
+          "text": "tato niśumbhaḥ samprāpya cetanāmāttakārmukaḥ /\nājaghāna śarairdevīṃ kālīṃ kesariṇaṃ tathā //"
+        },
+        {
+          "id": "devi-mahatmya-9-28",
+          "label": "Sanskrit passage 9.28",
+          "text": "punaśca kṛtvā bāhūnāmayutaṃ danujeśvaraḥ /\ncakrāyudhena ditijaśchādayāmāsa caṇḍikām //"
+        },
+        {
+          "id": "devi-mahatmya-9-29",
+          "label": "Sanskrit passage 9.29",
+          "text": "tato bhagavatī kruddhā durgā durgārtināśinī /\nciccheda tāni cakrāṇi svaśaraiḥ sāyakāṃśca tān //"
+        },
+        {
+          "id": "devi-mahatmya-9-30",
+          "label": "Sanskrit passage 9.30",
+          "text": "tato niśumbho vegena gadāmādāya caṇḍikām /\nabhyadhāvata vai hantuṃ daityasenāsamāvṛtaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-31",
+          "label": "Sanskrit passage 9.31",
+          "text": "tasyāpatata evāśu gadāṃ ciccheda caṇḍikā /\nkhaḍgena śitadhāreṇa sa ca śūlaṃ samādade //"
+        },
+        {
+          "id": "devi-mahatmya-9-32",
+          "label": "Sanskrit passage 9.32",
+          "text": "śūlahastaṃ samāyāntaṃ niśumbhamamarārdanam /\nhṛdi vivyādha śūlena vegāviddhena caṇḍikā //"
+        },
+        {
+          "id": "devi-mahatmya-9-33",
+          "label": "Sanskrit passage 9.33",
+          "text": "bhinnasya tasya śūlena hṛdayānniḥ sṛto 'paraḥ /\nmahābalo mahāvīryastiṣṭheti puruṣo vadan //"
+        },
+        {
+          "id": "devi-mahatmya-9-34",
+          "label": "Sanskrit passage 9.34",
+          "text": "tasya niṣkrāmato devī prahasya svanavattataḥ /\nśiraściccheda khaḍgena tato 'sāvapatad bhuvi //"
+        },
+        {
+          "id": "devi-mahatmya-9-35",
+          "label": "Sanskrit passage 9.35",
+          "text": "tataḥ siṃhaścakhādograṃ daṃṣṭrākṣuṇṇaśirodharān /\nasurāṃstāṃstathā kālī śivadūtī tathāparān //"
+        },
+        {
+          "id": "devi-mahatmya-9-36",
+          "label": "Sanskrit passage 9.36",
+          "text": "kaumārīśaktinirbhinnāḥ kecinneśurmahāsurāḥ /\nbrahmāṇīmantrapūtena toyenānye nirākṛtāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-9-37",
+          "label": "Sanskrit passage 9.37",
+          "text": "māheśvarītriśūlena bhinnāḥ petustathāpare /\nvārāhītuṇḍaghātena keciccūrṇokṛtā bhuvi //"
+        },
+        {
+          "id": "devi-mahatmya-9-38",
+          "label": "Sanskrit passage 9.38",
+          "text": "khaṇḍaṃ khaṇḍaṃ ca cakreṇa vaiṣṇavyā dānavāḥ kṛtāḥ /\nvajreṇa caindrīhastāgravimuktena tathāpare //"
+        },
+        {
+          "id": "devi-mahatmya-9-39",
+          "label": "Sanskrit passage 9.39",
+          "text": "kecidvineśurasurāḥ kecinnaṣṭā mahāhavāt /\nbhakṣitāścāpare kālīśivadūtīmṛgādhipaiḥ //"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Chapter 10 (source 90)",
+      "openingNote": "navatitamo 'dhyāyaḥ- 90",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye śumbhavadhonāma navatitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-10-1",
+          "label": "Sanskrit passage 10.1",
+          "text": "ṛṣiruvāca\nniśumbhaṃ nihataṃ dṛṣṭvā bhrātaraṃ prāṇasaṃmitam /\nhanyamānaṃ balaṃ caiva śumbhaḥ kruddho 'bravīdvacaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-2",
+          "label": "Sanskrit passage 10.2",
+          "text": "balāvalepād duṣṭe tvaṃ mā durge garvamāvaha /\nanyāsāṃ balamāśritya yudhyase yātimāninī //"
+        },
+        {
+          "id": "devi-mahatmya-10-3",
+          "label": "Sanskrit passage 10.3",
+          "text": "śrīdevyuvāca\nekaivāhaṃ jagatyatra dvitīyā kā mamāparā /\npaśyaitā duṣṭa mayyeva viśantyo madvibhūtayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-4",
+          "label": "Sanskrit passage 10.4",
+          "text": "ṛṣiruvāca\ntataḥ samastāstā devyo brahmāṇīpramukhā layam /\ntasyā devyāstanau jagmurekāvāsīttadāmbikā //"
+        },
+        {
+          "id": "devi-mahatmya-10-5",
+          "label": "Sanskrit passage 10.5",
+          "text": "śrīdevyuvāca\nahaṃ vibhūtyā bahubhiriha rūpairyadāsthitā /\nsatsaṃhṛtaṃ mayaikaiva tiṣṭhāmyājau sthiro bhava //"
+        },
+        {
+          "id": "devi-mahatmya-10-6",
+          "label": "Sanskrit passage 10.6",
+          "text": "ṛṣiruvāca\ntataḥ pravavṛte yuddhaṃ devyāḥ śumbhasya cobhayoḥ /\npaśyatāṃ sarvadevānāmasurāṇāṃ ca dāruṇam //"
+        },
+        {
+          "id": "devi-mahatmya-10-7",
+          "label": "Sanskrit passage 10.7",
+          "text": "śaravarṣaiḥ śitaiḥ śastraistathā cāstraiḥ sudāruṇaiḥ /\ntayoryuddhamabhūd bhūyaḥ sarvalokabhayaṅkaram //"
+        },
+        {
+          "id": "devi-mahatmya-10-8",
+          "label": "Sanskrit passage 10.8",
+          "text": "divyānyastrāṇi śataśo mumuce yānyathāmbikā /\nbabhañja tāni daityendrastatpratīghātakartṛbhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-9",
+          "label": "Sanskrit passage 10.9",
+          "text": "muktāni tena cāstrāṇi divyāni parameśvarī /\nbabhañja līlayaivograhuṅkāroccāraṇādibhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-10",
+          "label": "Sanskrit passage 10.10",
+          "text": "tataḥ śaraśatairdevīmācchādayata so 'suraḥ /\nsā ca tatkupitā devī dhanuściccheda ceṣubhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-11",
+          "label": "Sanskrit passage 10.11",
+          "text": "chinne dhanuṣi daityendrastathā śaktimathādade /\nciccheda devī cakreṇa tāmapyasya kare sthitām //"
+        },
+        {
+          "id": "devi-mahatmya-10-12",
+          "label": "Sanskrit passage 10.12",
+          "text": "tataḥ khaḍgamupādāya śatacandraṃ ca bhānumat /\nabhyadhāvattadā devīṃ daityānāmadhipeśvaraḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-13",
+          "label": "Sanskrit passage 10.13",
+          "text": "tasyāpatata evāśu khaḍgaṃ ciccheda caṇḍikā /\ndhanurmuktaiḥ śitairbāṇaiścarma cārkakarāmalam //"
+        },
+        {
+          "id": "devi-mahatmya-10-14",
+          "label": "Sanskrit passage 10.14",
+          "text": "aśvāṃśca pātayāmāsa rathaṃ sārathinā saha /\nhatāśvaḥ sa tadā daityaśchinnadhānvā visārathiḥ /\njagrāha mudgaraṃ ghoramambikānidhanodyataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-15",
+          "label": "Sanskrit passage 10.15",
+          "text": "cicchedāpatatastasya mudgaraṃ niśitaiḥ śaraiḥ /\ntathāpi so 'bhyadhāvattāṃ muṣṭimudyamya vegavān //"
+        },
+        {
+          "id": "devi-mahatmya-10-16",
+          "label": "Sanskrit passage 10.16",
+          "text": "sa muṣṭiṃ pātayāmāsa hṛdaye daityapuṅgavaḥ /\ndevyāstaṃ cāpi sā devī talenorasyatāḍayat //"
+        },
+        {
+          "id": "devi-mahatmya-10-17",
+          "label": "Sanskrit passage 10.17",
+          "text": "talaprahārābhihato nipapāta mahītale /\nsa daityarājaḥ sahasā punareva tathotthitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-18",
+          "label": "Sanskrit passage 10.18",
+          "text": "utpatya ca pragṛhyoccairdevīṃ gaganamāsthitaḥ /\ntatrāpi sā nirādhārā yuyudhe tena caṇḍikā //"
+        },
+        {
+          "id": "devi-mahatmya-10-19",
+          "label": "Sanskrit passage 10.19",
+          "text": "niyuddhaṃ khe tadā daityaścaṇḍikā ca parasparam /\ncakratuḥ prathamaṃ siddhamunivismayakārakam //"
+        },
+        {
+          "id": "devi-mahatmya-10-20",
+          "label": "Sanskrit passage 10.20",
+          "text": "tato niyuddhaṃ suciraṃ kṛtvā tenāmbikā saha /\nutpātya bhrāmayāmāsa cikṣepa dharaṇītale //"
+        },
+        {
+          "id": "devi-mahatmya-10-21",
+          "label": "Sanskrit passage 10.21",
+          "text": "sa kṣipto dharaṇīṃ prāpya muṣṭimudyamya vegitaḥ /\nabhyadhāvata duṣṭātmā caṇḍikānidhanecchayā //"
+        },
+        {
+          "id": "devi-mahatmya-10-22",
+          "label": "Sanskrit passage 10.22",
+          "text": "tamāyāntaṃ tato devī sarvadaityajaneśvaram /\njagatyāṃ pātayāmāsa bhittvā śūlena vakṣasi //"
+        },
+        {
+          "id": "devi-mahatmya-10-23",
+          "label": "Sanskrit passage 10.23",
+          "text": "sa gatāsuḥ papātorvyāṃ devīśūlāgravikṣataḥ /\ncālayan sakalāṃ pṛthvīṃ sābdhidvīpāṃ saparvatām //"
+        },
+        {
+          "id": "devi-mahatmya-10-24",
+          "label": "Sanskrit passage 10.24",
+          "text": "tataḥ prasannamakhilaṃ hate tasmin durātmani /\njagatsvāsthyamatīvāpa nirmalaṃ cābhavannabhaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-25",
+          "label": "Sanskrit passage 10.25",
+          "text": "utpātameghāḥ solkā ye prāgāsaṃste śamaṃ yayuḥ /\nsarito mārgavāhinyastathāsaṃstatra pātite //"
+        },
+        {
+          "id": "devi-mahatmya-10-26",
+          "label": "Sanskrit passage 10.26",
+          "text": "tato devagaṇāḥ sarve harṣanirbhamānasāḥ /\nbabhūvurnihate tasmin gandharvā lalitaṃ jaguḥ //"
+        },
+        {
+          "id": "devi-mahatmya-10-27",
+          "label": "Sanskrit passage 10.27",
+          "text": "avādayaṃstathaivānye nanṛtuścāpsarogaṇāḥ /\nvavuḥ puṇyāstathā vātāḥ suprabho 'bhūddivākaraḥ //\njajvaluścāgnayaḥ śāntāḥ śāntā digjanitasvanāḥ /"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Chapter 11 (source 91)",
+      "openingNote": "ekanavatitamo 'dhyāyaḥ- 91",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhatmye devaiḥ kṛtā nārāyaṇo stutirnāmaikanavatitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-11-1",
+          "label": "Sanskrit passage 11.1",
+          "text": "ṛṣiruvāca\ndevyā hate tatra mahāsurendre\nsendrāḥ surā vahnipurogamāstām /\nkātyāyanīṃ tuṣṭuvuriṣṭalābhād\nvikāśivaktrābjavikāśitāśāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-2",
+          "label": "Sanskrit passage 11.2",
+          "text": "devā ūcuḥ\ndevi prapannārtihare prasīda\nprasīda mātarjagato 'khilasya /\nprasīda viśveśvari pāhi viśvaṃ\ntvamīśvarī devi carācarasya //"
+        },
+        {
+          "id": "devi-mahatmya-11-3",
+          "label": "Sanskrit passage 11.3",
+          "text": "ādhārabhūtā jagatastvamekā\nmahīsvarūpeṇa yataḥ sthitāsi /\napāṃ svarūpasthitayā tvayaitad\nāpyāyyate kṛtstramalaṅghyavīrye //"
+        },
+        {
+          "id": "devi-mahatmya-11-4",
+          "label": "Sanskrit passage 11.4",
+          "text": "tvaṃ vaiṣṇavī śaktiranantavīryā\nviśvasya bījaṃ paramāsi māyā /\nsaṃmohitaṃ devi samastametat\ntevaṃ vai prasannā bhuvi muktihetuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-5",
+          "label": "Sanskrit passage 11.5",
+          "text": "vidyāḥ samastāstava devi bhedāḥ\nstriyaḥ samastāḥ sakalā jagatsu /\ntvayaikayā pūritamambayaitat\nkā te stutiḥ stavyaparā paroktiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-6",
+          "label": "Sanskrit passage 11.6",
+          "text": "sarvabhūtā yadā devī svargamuktipradāyinī /\ntvaṃ stutā stutaye kā vā bhavantu paramoktayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-7",
+          "label": "Sanskrit passage 11.7",
+          "text": "sarvasya buddhirūpeṇa janasya hṛdi saṃsthite /\nsvargāpavargade devi nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-8",
+          "label": "Sanskrit passage 11.8",
+          "text": "kalākāṣṭhādirūpeṇa pariṇāmapradāyinī /\nviśvasyoparatau śakte nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-9",
+          "label": "Sanskrit passage 11.9",
+          "text": "sarvamaṅgalamāṅgalye śive sarvārthasādhike /\nśaraṇye tryambake gauri nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-10",
+          "label": "Sanskrit passage 11.10",
+          "text": "sṛṣṭisthitivināśānāṃ śaktibhūte sanātani /\nguṇāśraye guṇamaye nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-11",
+          "label": "Sanskrit passage 11.11",
+          "text": "śaraṇāgatadīnārtaparitrāṇaparāyaṇe /\nsarvasyārtihare devi nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-12",
+          "label": "Sanskrit passage 11.12",
+          "text": "haṃsayuktavimānasthe brahmāṇīrūpadhāriṇi /\nkauśāmbhaḥ kṣarike devi nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-13",
+          "label": "Sanskrit passage 11.13",
+          "text": "triśūlacandrāhidhare mahāvṛṣabhavāhini /\nmāheśvarīsvarūpeṇa nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-14",
+          "label": "Sanskrit passage 11.14",
+          "text": "mayūrakukkuṭavṛte mahāśaktidhare 'maghe /\nkaumārīrūpasaṃsthāne nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-15",
+          "label": "Sanskrit passage 11.15",
+          "text": "śaṅkhacakragadāśārṅgagṛhītaparamāyudhe /\nprasīda vaiṣṇavīrūpe nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-16",
+          "label": "Sanskrit passage 11.16",
+          "text": "gṛhītogramahācakre daṃṣṭroddhṛtavasundhare /\nvarāharūpiṇi śive nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-17",
+          "label": "Sanskrit passage 11.17",
+          "text": "nṛsiṃharūpeṇogreṇa hantuṃ daityān kṛtodyame /\ntrailokyatrāṇasahite nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-18",
+          "label": "Sanskrit passage 11.18",
+          "text": "kirīṭini mahāvajre sahasranayanojjvale /\nvṛtraprāṇahare caindri nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-19",
+          "label": "Sanskrit passage 11.19",
+          "text": "śivadūtīsvarūpeṇa hatadaityamahābale /\nghorarūpe mahārāve nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-20",
+          "label": "Sanskrit passage 11.20",
+          "text": "daṃṣṭrākarālavadane śiromālāvibhūṣaṇe /\ncāmuṇḍe muṇḍamathane nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-21",
+          "label": "Sanskrit passage 11.21",
+          "text": "lakṣmi lajje mahāvidye śraddhe puṣṭe svadhe dhruve /\nmahārātre mahāmāye nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-22",
+          "label": "Sanskrit passage 11.22",
+          "text": "medhe sarasvati vare bhūti bābhravi tāmasi /\nniyate tvaṃ prasīdeśe nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-23",
+          "label": "Sanskrit passage 11.23",
+          "text": "sarvataḥ pāṇipādānte sarvato 'kṣiśiromukhe /\nsarvataḥ śravaṇaghrāṇe nārāyaṇi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-24",
+          "label": "Sanskrit passage 11.24",
+          "text": "sarvasvarūpe sarveśe sarvaśaktisamanvite /\nbhayebhyastrāhi no devi durge devi namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-25",
+          "label": "Sanskrit passage 11.25",
+          "text": "etatte vadanaṃ saumyaṃ locanatrayabhūṣitam /\npātu naḥ sarvabhītibhyaḥ kātyāyani namo 'stu te //"
+        },
+        {
+          "id": "devi-mahatmya-11-26",
+          "label": "Sanskrit passage 11.26",
+          "text": "jvālākarālamatyugramaśeṣāsuraśūdanam /\ntriśūlaṃ pātu no bhīterbhadrakāli namo 'stute //"
+        },
+        {
+          "id": "devi-mahatmya-11-27",
+          "label": "Sanskrit passage 11.27",
+          "text": "hinasti daityatejāṃsi svanenāpūrya yā jagat /\nsā ghaṇṭā pātu no devi pāpebhyo naḥ sutāniva //"
+        },
+        {
+          "id": "devi-mahatmya-11-28",
+          "label": "Sanskrit passage 11.28",
+          "text": "asurāsṛgvasāpaṅkacarcitaste karojjvalaḥ /\nśubhāya khaḍgo bhavatu caṇḍike tvāṃ natā vayam //"
+        },
+        {
+          "id": "devi-mahatmya-11-29",
+          "label": "Sanskrit passage 11.29",
+          "text": "rogānaśeṣānapahaṃsi tuṣṭā\nruṣṭā tu kāmān sakalānabhīṣṭān /\ntvāmāśritānāṃ na vipannarāṇāṃ\ntvāmāśritā hyāśrayatāṃ prayānti //"
+        },
+        {
+          "id": "devi-mahatmya-11-30",
+          "label": "Sanskrit passage 11.30",
+          "text": "etatkṛtaṃ yatkadanaṃ tvayādya\ndharmadviṣāṃ devi mahāsurāṇām /\nrūpairanekairbahudhā'tmamūrti\nkṛtvāmbike tatprakaroti kānyā //"
+        },
+        {
+          "id": "devi-mahatmya-11-31",
+          "label": "Sanskrit passage 11.31",
+          "text": "vidyāsu śāstreṣu vivekadīpeṣv\nādyeṣu vākyeṣu ca kā tvadanyā /\nmamatvagarte 'timahāndhakāre\nvibhrāmayatyetadatīva viśvam //"
+        },
+        {
+          "id": "devi-mahatmya-11-32",
+          "label": "Sanskrit passage 11.32",
+          "text": "rakṣāṃsi yatrograviṣāśca nāgā\nyatrārayo dasyubalāni yatra /\ndāvānalo yatra tathābdhimadhye\ntatra sthitā tvaṃ paripāsi viśvam //"
+        },
+        {
+          "id": "devi-mahatmya-11-33",
+          "label": "Sanskrit passage 11.33",
+          "text": "viśveśvari tvaṃ paripāsi viśvaṃ\nviśvātmikā dhārayasīti viśvam /\nviśveśavandyā bhavatī bhavanti\nviśvāśrayā ye tvayi bhaktinamrāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-34",
+          "label": "Sanskrit passage 11.34",
+          "text": "devi prasīda paripālaya no 'paribhīter\nnityaṃ yathāsuravadhādadhunaiva sadyaḥ /\npāpāni sarvajagatāṃ praśamaṃ nayāśu\nutpātapākajanitāṃśca mahopasargān //"
+        },
+        {
+          "id": "devi-mahatmya-11-35",
+          "label": "Sanskrit passage 11.35",
+          "text": "praṇatānāṃ prasīda tvaṃ devi viśvārtihāriṇī /\ntrailokyavāsināmīḍye lokānāṃ varadā bhava //"
+        },
+        {
+          "id": "devi-mahatmya-11-36",
+          "label": "Sanskrit passage 11.36",
+          "text": "śrīdevyuvāca\nvaradāhaṃ suragaṇa varaṃ yanmanasecchatha /\ntaṃ vṛṇudhvaṃ prayacchāmi jagatāmupakārakam //"
+        },
+        {
+          "id": "devi-mahatmya-11-37",
+          "label": "Sanskrit passage 11.37",
+          "text": "devā ūcuḥ\nsarvabādhāpraśamanaṃ trailokyasyākhileśvari /\nevameva tvayā kāryamasmadvairivināśanam //"
+        },
+        {
+          "id": "devi-mahatmya-11-38",
+          "label": "Sanskrit passage 11.38",
+          "text": "śrīdevyuvāca\nvaivasvate 'ntare prāpte aṣṭāviṃśatime yuge /\nśumbho niśumbhaścaivānyāvutpatsyete mahāsurau //"
+        },
+        {
+          "id": "devi-mahatmya-11-39",
+          "label": "Sanskrit passage 11.39",
+          "text": "nandagopagṛhe jātā yaśodāgarbhasambhavā /\ntatastau nāśayiṣyāmi vindhyācalanivāsinī //"
+        },
+        {
+          "id": "devi-mahatmya-11-40",
+          "label": "Sanskrit passage 11.40",
+          "text": "punarapyatiraudreṇa rūpeṇa pṛthivītale /\navatīrya haniṣyāmi vaipracittāṃstu dānavān //"
+        },
+        {
+          "id": "devi-mahatmya-11-41",
+          "label": "Sanskrit passage 11.41",
+          "text": "bhakṣayantyāśca tānugrān vaipracittān sudānavān /\nraktā dantā bhaviṣyanti dāḍimīkusumopamāḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-42",
+          "label": "Sanskrit passage 11.42",
+          "text": "tato māṃ devatāḥ svarge martyaloke ca mānavāḥ /\nstuvanto vyāhariṣyanti satataṃ raktadantikām //"
+        },
+        {
+          "id": "devi-mahatmya-11-43",
+          "label": "Sanskrit passage 11.43",
+          "text": "bhuyaśca śatavārṣikyāmanāvṛṣṭyāmanambhasi /\nmunibhiḥ saṃstutā bhūmau saṃbhaviṣyāmyayonijā //"
+        },
+        {
+          "id": "devi-mahatmya-11-44",
+          "label": "Sanskrit passage 11.44",
+          "text": "tataḥ śatena netrāṇāṃ nirīkṣiṣyāmi yanmunīn /\nkīrtayiṣyanti manujāḥ śatākṣīmiti māṃ tataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-45",
+          "label": "Sanskrit passage 11.45",
+          "text": "tato 'hamakhilaṃ lokamātmadehasamudbhavaiḥ /\nbhariṣyāmi surāḥ śākairāvṛṣṭeḥ prāṇadhārakaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-46",
+          "label": "Sanskrit passage 11.46",
+          "text": "śākambharīti vikhyātiṃ tadā yāsyāmyahaṃ bhuvi /\ntatraiva ca vadhiṣyāmi durgamākhyaṃ mahāsuram /\ndurgā devīti vikhyātaṃ tanme nāma bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-11-47",
+          "label": "Sanskrit passage 11.47",
+          "text": "punaścāhaṃ yadā bhīmaṃ rūpa kṛtvā himācale /\nrakṣāṃsi bhakṣayiṣyāmi punīnāṃ trāṇakāraṇāt //"
+        },
+        {
+          "id": "devi-mahatmya-11-48",
+          "label": "Sanskrit passage 11.48",
+          "text": "tadā māṃ munayaḥ sarve stoṣyantyānamramūrtayaḥ /\nbhīmā devīti vikhyātaṃ tanme nāma bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-11-49",
+          "label": "Sanskrit passage 11.49",
+          "text": "yadāruṇākhyastrailokye mahābādhāṃ kariṣyati /\ntadāhaṃ bhrāmaraṃ rūpaṃ kṛtvāsaṃkhyeyaṣaṭpadam //"
+        },
+        {
+          "id": "devi-mahatmya-11-50",
+          "label": "Sanskrit passage 11.50",
+          "text": "trailokyasya hitārthāya vadhiṣyāmi mahāsuram /\nbhrāmarīti ca māṃ cokāstadā stoṣyanti sarvataḥ //"
+        },
+        {
+          "id": "devi-mahatmya-11-51",
+          "label": "Sanskrit passage 11.51",
+          "text": "itthaṃ yadā yadā bādhā dānavotthā bhaviṣyati /\ntadā tadāvatīryāhaṃ kariṣyāmyarisaṃkṣayam //"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Chapter 12 (source 92)",
+      "openingNote": "dvinavatitamo 'dhyāyaḥ- 92",
+      "closingNote": "iti śrīmārkaṇḍeyapurāṇe sāvarṇike manvantare devīmāhātmye devīvākyaṃ nāma dvinavatitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-12-1",
+          "label": "Sanskrit passage 12.1",
+          "text": "devyuvāca\nebhiḥ stavaiśca māṃ nityaṃ stoṣyate yaḥ samāhitaḥ /\ntasyāhaṃ sakalāṃ bādhāṃ nāśayiṣyāmyasaṃśayam //"
+        },
+        {
+          "id": "devi-mahatmya-12-2",
+          "label": "Sanskrit passage 12.2",
+          "text": "madhukaiṭabhānāśaṃ ca mahiṣāsuraghātanam /\nkīrtayiṣyinti ye tadvad vadhaṃ śumbhaniśumbhayoḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-3",
+          "label": "Sanskrit passage 12.3",
+          "text": "aṣṭamyāṃ ca caturdaśyāṃ navamyāṃ caikacetasaḥ /\nstoṣyanti caiva ye bhaktyā mama māhātmyamuttamam //"
+        },
+        {
+          "id": "devi-mahatmya-12-4",
+          "label": "Sanskrit passage 12.4",
+          "text": "na teṣāṃ duṣkṛtaṃ kiñcid duṣkṛtotthā na cāpadaḥ /\nbhaviṣyati na dāridrayaṃ na caiveṣṭaviyojanam //"
+        },
+        {
+          "id": "devi-mahatmya-12-5",
+          "label": "Sanskrit passage 12.5",
+          "text": "śatruto na bhayaṃ tasya dasyuto vā na rājataḥ /\nna śastrānalatoyaughāt kadācit sambhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-12-6",
+          "label": "Sanskrit passage 12.6",
+          "text": "tasmānmamaitanmāhātmyaṃ paṭhitavyaṃ sahāhitaiḥ /\nśrotavyaṃ ca sadā bhaktyā paraṃ svastyayanaṃ mahat //"
+        },
+        {
+          "id": "devi-mahatmya-12-7",
+          "label": "Sanskrit passage 12.7",
+          "text": "upasargānaśeṣāṃstu mahāmārīsamudbhavān /\ntathā trividhamutpātaṃ māhātmyaṃ śamayenmama //"
+        },
+        {
+          "id": "devi-mahatmya-12-8",
+          "label": "Sanskrit passage 12.8",
+          "text": "yatraitat paṭhyate samyaṅnityamāyatane mama /\nsadā na tadvimokṣyāmi sāṃnidhyaṃ tatra me sthitam //"
+        },
+        {
+          "id": "devi-mahatmya-12-9",
+          "label": "Sanskrit passage 12.9",
+          "text": "balipradāne pūjāyāmagnikārye mahotsave /\nsarvaṃ mamaitaccaritamuccāryaṃ śrāvyameva ca //"
+        },
+        {
+          "id": "devi-mahatmya-12-10",
+          "label": "Sanskrit passage 12.10",
+          "text": "jānatājānatā vāpi balipūjāṃ tathā kṛtām /\npratīcchiṣyāmyahaṃ prītyā vahnihomaṃ tathā kṛtam //"
+        },
+        {
+          "id": "devi-mahatmya-12-11",
+          "label": "Sanskrit passage 12.11",
+          "text": "śaratkāle mahāpūjā kriyate yā ca vārṣikī /\ntasyāṃ mamaitanmāhātmyaṃ śrutvā bhaktisamanvitaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-12",
+          "label": "Sanskrit passage 12.12",
+          "text": "sarvabādhāvinirmṛkto dhanadhānyasamanvitaḥ /\nmanuṣyo matprasādena bhaviṣyati na saṃśayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-13",
+          "label": "Sanskrit passage 12.13",
+          "text": "śrutvā mamaitanmāhātmyaṃ tathotpattīḥ pṛthak śubhāḥ /\nparākramaṃ ca yuddheṣu jāyate nirbhayaḥ pumān //"
+        },
+        {
+          "id": "devi-mahatmya-12-14",
+          "label": "Sanskrit passage 12.14",
+          "text": "ripavaḥ saṃkṣayaṃ yānti kalyāṇaṃ copapadyate /\nnandate ca kulaṃ puṃsāṃ māhātmyaṃ mama śṛṇvatām //"
+        },
+        {
+          "id": "devi-mahatmya-12-15",
+          "label": "Sanskrit passage 12.15",
+          "text": "śāntikarmaṇi sarvatra tathā duḥ svapnadarśane /\ngrahapīḍāsu cogrāsu māhātmyaṃ śṛṇuyānmama //"
+        },
+        {
+          "id": "devi-mahatmya-12-16",
+          "label": "Sanskrit passage 12.16",
+          "text": "upasargāḥ śamaṃ yānti grahapīḍāśca dāruṇāḥ /\nduḥ svapnaṃ ca nṛbhirdṛṣṭaṃ susvapnamupajāyate //"
+        },
+        {
+          "id": "devi-mahatmya-12-17",
+          "label": "Sanskrit passage 12.17",
+          "text": "bālagrahābhibhūtānāṃ bālānāṃ śāntikārakam /\nsaṃghātabhede ca nṛṇāṃ maitrīkaraṇamuttamam //"
+        },
+        {
+          "id": "devi-mahatmya-12-18",
+          "label": "Sanskrit passage 12.18",
+          "text": "durvṛttānāmaśeṣāṇāṃ balahānikaraṃ param /\nrakṣobhūtapiśācānāṃ paṭhanādeva nāśanam //"
+        },
+        {
+          "id": "devi-mahatmya-12-19",
+          "label": "Sanskrit passage 12.19",
+          "text": "sarvaṃ mamaitanmāhātmyaṃ mama sannidhikārakam //"
+        },
+        {
+          "id": "devi-mahatmya-12-20",
+          "label": "Sanskrit passage 12.20",
+          "text": "paśupuṣpārghyadhūpaiśca gandhadīpaistathottamaiḥ /\nviprāṇāṃ bhojanairhemaiḥ prokṣaṇīyairaharniśam //"
+        },
+        {
+          "id": "devi-mahatmya-12-21",
+          "label": "Sanskrit passage 12.21",
+          "text": "anyaiśca vividhairbhogaiḥ pradānairvatsareṇa yā /\nprītirme kriyate sāsmin sakṛtsucarite śrute //"
+        },
+        {
+          "id": "devi-mahatmya-12-22",
+          "label": "Sanskrit passage 12.22",
+          "text": "śrutaṃ harati pāpāni tathā'rogyaṃ prayacchati /\nrakṣāṃ karoti bhūtebhyo janmanāṃ kīrtanaṃ mama //"
+        },
+        {
+          "id": "devi-mahatmya-12-23",
+          "label": "Sanskrit passage 12.23",
+          "text": "yuddheṣu caritaṃ yanme duṣṭadaityanibarhaṇam /\ntasmin śrute vairikṛtaṃ bhayaṃ puṃsāṃ na jāyate //"
+        },
+        {
+          "id": "devi-mahatmya-12-24",
+          "label": "Sanskrit passage 12.24",
+          "text": "yuṣmābhiḥ stutayo yāśca yāśca brahmarṣibhiḥ kṛtāḥ /\nbrahmaṇā ca kṛtāstāstu prayacchanti śubhāṃ gatim //"
+        },
+        {
+          "id": "devi-mahatmya-12-25",
+          "label": "Sanskrit passage 12.25",
+          "text": "araṇye prāntare vāpi dāvāgniparivāritaḥ /\ndasyubhirvā vṛtaḥ śūnye gṛhīto vāpi śatrubhiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-26",
+          "label": "Sanskrit passage 12.26",
+          "text": "siṃhavyāghrānuyāto vā vane vā vanahastibhiḥ /\nrājñā kruddhena cājñapto vadhyo bandhagato 'pi vā //"
+        },
+        {
+          "id": "devi-mahatmya-12-27",
+          "label": "Sanskrit passage 12.27",
+          "text": "āghūrṇito vā vātena sthitaḥ pote mahārṇave /\npatatsu cāpi śastreṣu saṃgrāme bhṛśadāruṇe //"
+        },
+        {
+          "id": "devi-mahatmya-12-28",
+          "label": "Sanskrit passage 12.28",
+          "text": "sarvābādhāsu ghorāsu vedanābhyardito 'pi vā /\nsmaranmamaitaccharitaṃ naro mucyeta saṅkaṭāt //"
+        },
+        {
+          "id": "devi-mahatmya-12-29",
+          "label": "Sanskrit passage 12.29",
+          "text": "mama prabhāvātsiṃhādyā dasyavo vairiṇastathā /\ndūrādeva palāyante smarataścaritaṃ mama //"
+        },
+        {
+          "id": "devi-mahatmya-12-30",
+          "label": "Sanskrit passage 12.30",
+          "text": "ṛṣiruvāca\nityuktvā sā bhagavatī caṇḍikā caṇḍavikramā /\npaśyatāmeva devānāṃ tatraivāntaradhīyata //"
+        },
+        {
+          "id": "devi-mahatmya-12-31",
+          "label": "Sanskrit passage 12.31",
+          "text": "te 'pi devyā nirātaṅkā svādhikārān yathā purā /\nyajñabhāgabhujaḥ sarve cakrurvinihatārayaḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-32",
+          "label": "Sanskrit passage 12.32",
+          "text": "daityāśca devyā nihate śumbhe devaripau yudhi /\njagadvidhvaṃsake tasmin mahogre 'tulavikrame /\nniśumbhe ca mahāvīrye śeṣāḥ pātālamāyayuḥ //"
+        },
+        {
+          "id": "devi-mahatmya-12-33",
+          "label": "Sanskrit passage 12.33",
+          "text": "evaṃ bhagavatī devī sā nityāpi punaḥ punaḥ /\nsambhūya kurute bhūpa jagataḥ paripālanam //"
+        },
+        {
+          "id": "devi-mahatmya-12-34",
+          "label": "Sanskrit passage 12.34",
+          "text": "tayaitanmohyate viśvaṃ saiva viśvaṃ prasūyate /\nsā yācitā ca vijñānaṃ tuṣṭā ṛddhiṃ prayacchati //"
+        },
+        {
+          "id": "devi-mahatmya-12-35",
+          "label": "Sanskrit passage 12.35",
+          "text": "vyāptaṃ tayaitatsakalaṃ brahmāṇḍaṃ manujeśvara /\nmahākālyā mahākāle mahākārīsvarūpayā //"
+        },
+        {
+          "id": "devi-mahatmya-12-36",
+          "label": "Sanskrit passage 12.36",
+          "text": "saiva kāle mahāmārī saiva sṛṣṭirbhavatyajā /\nsthitiṃ karoti bhūtānāṃ saiva kāle sanātanī //"
+        },
+        {
+          "id": "devi-mahatmya-12-37",
+          "label": "Sanskrit passage 12.37",
+          "text": "bhavakāle nṛṇāṃ saiva lakṣmīrvṛddhipradā gṛhe /\nsaivābhāve tathālakṣmīrvināśāyopajāyate //"
+        },
+        {
+          "id": "devi-mahatmya-12-38",
+          "label": "Sanskrit passage 12.38",
+          "text": "stutā sampūjitā puṣpairdhūpagandhādibistathā /\ndadāti vittaṃ putrāṃśca matiṃ dharme gatiṃ śubhām //"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Chapter 13 (source 93)",
+      "openingNote": "trinavatitamo 'dhyāyaḥ- 93",
+      "closingNote": "iti śrīmārkaṇḍeyamahāpurāṇe sāvarṇike manvantare devīmāhātmye varapradānaṃ nāma trinavatitamo 'dhyāyaḥ",
+      "passages": [
+        {
+          "id": "devi-mahatmya-13-1",
+          "label": "Sanskrit passage 13.1",
+          "text": "ṛṣiruvāca\netatte kathitaṃ bhūpa devīmāhātmyamuttamam /\nevaṃprabhāvā sā devī yayedaṃ dhāryate jagat //"
+        },
+        {
+          "id": "devi-mahatmya-13-2",
+          "label": "Sanskrit passage 13.2",
+          "text": "vidyā tathaiva kriyate bhagavadviṣṇumāyayā /\ntathā tvameṣa vaiśyaśca tathaivānye vivekinaḥ /\nmohyante mohitāścaiva mohameṣyanti cāpare //"
+        },
+        {
+          "id": "devi-mahatmya-13-3",
+          "label": "Sanskrit passage 13.3",
+          "text": "tāmupaihi mahārāja śaraṇaṃ parameśvarīm /\nārādhitā saiva nṛṇāṃ bhogasvargāpavargadā //"
+        },
+        {
+          "id": "devi-mahatmya-13-4",
+          "label": "Sanskrit passage 13.4",
+          "text": "mārkaṇḍeya uvāca\niti tasya vacaḥ śrutvā surathaḥ sa narādhipaḥ /\npraṇipatya mahābhāgaṃ tamṛṣiṃ śaṃsitavratam //"
+        },
+        {
+          "id": "devi-mahatmya-13-5",
+          "label": "Sanskrit passage 13.5",
+          "text": "nirviṇṇo 'timamatvena rājyāpaharaṇena ca /\njagama sadyastapase sa ca vaiśyo mahāmune //"
+        },
+        {
+          "id": "devi-mahatmya-13-6",
+          "label": "Sanskrit passage 13.6",
+          "text": "saṃdarśanārthamambāyā nadīpulinasaṃsthitaḥ /\nsa ca vaiśyastapastepe devīsūktaṃ paraṃ japan //"
+        },
+        {
+          "id": "devi-mahatmya-13-7",
+          "label": "Sanskrit passage 13.7",
+          "text": "tau tasmin piline devyāḥ kṛtvā mūrti mahīmayīm /\narhaṇāṃ cakratustasyāḥ puṣpadhūpāgnitarpaṇaiḥ //"
+        },
+        {
+          "id": "devi-mahatmya-13-8",
+          "label": "Sanskrit passage 13.8",
+          "text": "nirāhārau yatātmānau tanmanaskau samāhitau /\ndadatustau baliṃ caiva nijagātrāsṛgukṣitam //"
+        },
+        {
+          "id": "devi-mahatmya-13-9",
+          "label": "Sanskrit passage 13.9",
+          "text": "evaṃ samārādhayatostribhirvarṣairyatātmanoḥ /\nparituṣṭā jagaddhātrī pratyakṣaṃ prāha caṇḍikā //"
+        },
+        {
+          "id": "devi-mahatmya-13-10",
+          "label": "Sanskrit passage 13.10",
+          "text": "śrīdevyuvāca\nyatprārthyate tvayā bhūpa tvayā ca kulanandana /\nmattastatprāpyatāṃ sarvaṃ parituṣṭā dadāmi tat //"
+        },
+        {
+          "id": "devi-mahatmya-13-11",
+          "label": "Sanskrit passage 13.11",
+          "text": "mārkaṇḍeya uvāca\ntato vavre nṛpo rājyamavibhraṃśyanyajanmani /\natraiva ca nijaṃ rājyaṃ hataśatrubalaṃ balāt //"
+        },
+        {
+          "id": "devi-mahatmya-13-12",
+          "label": "Sanskrit passage 13.12",
+          "text": "so 'pi vaiśyastato jñānaṃ vavre nirviṇṇamānasaḥ /\nmametyahamiti prājñaḥ saṅgavicyutikārakam //"
+        },
+        {
+          "id": "devi-mahatmya-13-13",
+          "label": "Sanskrit passage 13.13",
+          "text": "śrīdevyuvāca\nsvalpairahobhirnṛpate svaṃ rājyaṃ prāpsyate bhavān /\nhatvā ripūnaskhalitaṃ tava tatra bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-13-14",
+          "label": "Sanskrit passage 13.14",
+          "text": "mṛtaśca bhūyaḥ samprāpya janma devādvivasvataḥ /\nsāvarṇiko nāma manurbhavān bhuvi bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-13-15",
+          "label": "Sanskrit passage 13.15",
+          "text": "vaiśyavarya tvayā yaśca varo 'smatto 'bhivāñchataḥ /\ntaṃ prayacchāmi saṃsiddhyai tava jñānaṃ bhaviṣyati //"
+        },
+        {
+          "id": "devi-mahatmya-13-16",
+          "label": "Sanskrit passage 13.16",
+          "text": "mārkaṇḍeya uvāca\niti dattvā tayordevī yathābhilaṣitaṃ varam /\nbabhūvāntarhitā sadyo bhaktyā tābhyāmabhiṣṭutā //"
+        },
+        {
+          "id": "devi-mahatmya-13-17",
+          "label": "Sanskrit passage 13.17",
+          "text": "evaṃ devyā varaṃ labdhvā surathaḥ kṣatriyarṣabhaḥ /\nsūryājjanma samāsādya sāvarṇirbhavitā manuḥ //"
+        }
+      ]
+    }
+  ]
+}
