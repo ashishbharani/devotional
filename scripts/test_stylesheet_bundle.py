@@ -63,6 +63,12 @@ if manifest_file.exists():
     for item in manifest['sources']:
         assert hashlib.sha256((site / item['path']).read_bytes()).hexdigest() == item['sha256']
     for target in site.rglob('*.html'):
-        styles = local_styles(target.read_text(encoding='utf-8'), target.parent.relative_to(site).as_posix(), manifest['sitePath'])
+        text = target.read_text(encoding='utf-8')
+        styles = local_styles(text, target.parent.relative_to(site).as_posix(), manifest['sitePath'])
+        if target.relative_to(site).as_posix() == 'assets/scripture-companion/recitation-studio.html':
+            # The downloadable tool must render on its own, including offline.
+            assert not styles and '<style>' in text, target
+            assert '<link rel="stylesheet"' not in text and '@import' not in text, target
+            continue
         assert [name for _, name in styles] == [manifest['bundle']], target
 print('PASS stylesheet delivery: original bytes/order, rebased paths, nested links, external fonts, cascade guards and generated audit')
