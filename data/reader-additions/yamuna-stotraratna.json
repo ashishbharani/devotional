@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "id": "yamuna-stotraratna",
+  "title": "Yāmuna’s Stotraratna",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Sadanori Ishitobi and GRETIL",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Devotional verses",
+      "passages": [
+        {
+          "id": "yamuna-stotraratna-1",
+          "label": "Sanskrit verse 1",
+          "text": "namo 'cintyādbhutākliṣṭajñānavairāgyarāśaye |\nnāthāya munaye 'gādhabhagavadbhaktisindhave ||"
+        },
+        {
+          "id": "yamuna-stotraratna-2",
+          "label": "Sanskrit verse 2",
+          "text": "tasmai namo madhujidaṅghrisarojatattvajñānānurāgamahimātiśayāntasīmne |\nnāthāya nāthamunaye 'tra paratra cāpi nityaṃ yadīyacaraṇau śaraṇaṃ madīyam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-3",
+          "label": "Sanskrit verse 3",
+          "text": "bhūyo namo 'parimitācyutabhaktitattvajñānāmṛtābdhiparivāhaśubhair vacobhiḥ |\nloke 'vatīrṇaparamārthasamagrabhaktiyogāya nāthamunaye yamināṃ varāya ||"
+        },
+        {
+          "id": "yamuna-stotraratna-4",
+          "label": "Sanskrit verse 4",
+          "text": "tattvena yaś cidacidīśvaratatsvabhāvabhogāpavargatadupāyagatīr udāraḥ |\nsaṃdarśayan niramimīta purāṇaratnaṃ tasmai namo munivirāya parāśarāya ||"
+        },
+        {
+          "id": "yamuna-stotraratna-5",
+          "label": "Sanskrit verse 5",
+          "text": "mātā pitā yuvatayas tanayā vibhūtiḥ sarvaṃ yad eva niyamena madanvayānām |\nādyasya naḥ kulapater vakulābhirāmaṃ śrīmat tadaṅghriyugalaṃ praṇamāmi mūrdhnā ||"
+        },
+        {
+          "id": "yamuna-stotraratna-6",
+          "label": "Sanskrit verse 6",
+          "text": "yan mūrdhni me śrutiśirassu ca bhāti yasminn asmanmanorathapathaḥ sakalaḥ sameti |\nstoṣyāmi naḥ kuladhanaṃ kuladaivataṃ tat pādāravindam aravindavilocanasya ||"
+        },
+        {
+          "id": "yamuna-stotraratna-7",
+          "label": "Sanskrit verse 7",
+          "text": "tattvena yasya mahimārṇavaśīkarāṇuḥ śakyo na mātum api śarvapitāmahādyaiḥ |\nkartuṃ tadīyamahimastutim udyatāya mahyaṃ namo 'stu kavaye nirapatrapāya ||"
+        },
+        {
+          "id": "yamuna-stotraratna-8",
+          "label": "Sanskrit verse 8",
+          "text": "yad vā śramāvadhi yathāmati vāpy aśaktaḥ staumy evam eva khalu te 'pi sadā stuvantaḥ |\nvedāś catur mukhamukhāś ca; mahārṇavāntaḥ ko majjator aṇukulācalayor viśeṣaḥ ? ||"
+        },
+        {
+          "id": "yamuna-stotraratna-9",
+          "label": "Sanskrit verse 9",
+          "text": "kiṃ caiṣa śaktyatiśayena na te 'nukampyaḥ stotāpi tu stutikṛtena pariśrameṇa |\ntatra śramas tu sulabho mama mandabuddher ity udyamo 'yam ucito mama cābjanetra ! ||"
+        },
+        {
+          "id": "yamuna-stotraratna-10",
+          "label": "Sanskrit verse 10",
+          "text": "nāvekṣase tyadi tato bhuvanāny amūni nālaṃ prabho bhavitum eva kutaḥ pravṛttiḥ ? |\nevaṃ nisargasuhṛdi tvayi sarvajantâüḥ svāmin ! citram idam āśritavatsalatvam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-11",
+          "label": "Sanskrit verse 11",
+          "text": "svābhāvikānavadhikātiśayeśitṛtvaṃ nārāyaṇa ! tvayi na mṛṣyati vaidikaḥ kaḥ ? |\nbrahmā śivaḥ śatamakhaḥ paramasvarāḍ ity ete 'pi yasya mahimārṇavavipraṣas te ||"
+        },
+        {
+          "id": "yamuna-stotraratna-12",
+          "label": "Sanskrit verse 12",
+          "text": "kaś śrīḥ śriyaḥ ? paramasattvasamāśrayaḥ kaḥ ? kaḥ puṇḍarīkanayanaḥ ? puruṣottamaḥ kaḥ ? |\nkasyāyutāyutaikakalāṃśakāṃśe viśvaṃ vicitracidacitpravibhāgavṛttam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-13",
+          "label": "Sanskrit verse 13",
+          "text": "vedāpahāragurupātakadaityapīḍāpadvimocanamahiṣṭhaphalapradānaiḥ |\nko 'nyaḥ prajāpaśupatī paripāti ? kasya pādodakena sa śivaḥ svaśirodhṛtena ? ||"
+        },
+        {
+          "id": "yamuna-stotraratna-14",
+          "label": "Sanskrit verse 14",
+          "text": "kasyodare haraviriñcamukhaḥ prapañcaḥ ? ko rakṣatīmam ? ajaniṣṭa ca kasya nābheḥ ? |\nkrāntvā nigīrya punar udgirati tvadanyaḥ kaḥ ? kena vaiṣa paravān iti śakyaśaṅkaḥ ? ||"
+        },
+        {
+          "id": "yamuna-stotraratna-15",
+          "label": "Sanskrit verse 15",
+          "text": "tvāṃ śīlarūpacaritaiḥ paramaprakṛṣṭasattvena sāttvikatayā prabalaiś ca śāstraiḥ |\nprakhyātadaivaparamārthavidāṃ mataiś ca naivāsuraprakṛtayaḥ prabhavanti boddhum ||"
+        },
+        {
+          "id": "yamuna-stotraratna-16",
+          "label": "Sanskrit verse 16",
+          "text": "ullaṅghitatrividhasīmasamātiśāyisaṃbhāvanaṃ tava paribraḍhimasvabhāvam |\nmāyābalena bhavatāpi niguhyamānaṃ paśyanti kecid aniśaṃ tvadananyabhāvāḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-17",
+          "label": "Sanskrit verse 17",
+          "text": "yad aṇḍam aṇḍāntaragocaraṃ ca yaddaśottarāṇy āvaraṇāni yāni ca |\nguṇāḥ pradhānaṃ puruṣaḥ paraṃ padaṃ parāt paraṃ brahma ca te vibhūtayaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-18",
+          "label": "Sanskrit verse 18",
+          "text": "vaśī vadānyo guṇavān ṛjuḥ śucir mṛdur dayālur madhuraḥ sthiraḥ samaḥ |\nkṛtī kṛtajñas tvam api svabhāvataḥ samastakalyāṇaguṇāmṛtodadhiḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-19",
+          "label": "Sanskrit verse 19",
+          "text": "upary upary abjabhuvo 'pi pūruṣān prakalpya te ye śatam ity anukramāt |\ngiras tvad ekaikaguṇāvdhīpsayā sadā sthitā nodyamato 'tiśerate ||"
+        },
+        {
+          "id": "yamuna-stotraratna-20",
+          "label": "Sanskrit verse 20",
+          "text": "tvadāśritānāṃ jagadudbhavasthitapraṇāśasaṃsāravimocanādayaḥ |\nbhavanti līlāvidhayaś ca vaidikās tvadīyagambhīramano'nusāriṇaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-21",
+          "label": "Sanskrit verse 21",
+          "text": "namo namo vāṅmanasātibhūmaye namo namo vāṅmanasaikabhūmaye |\nnamo namo 'nantamahāvibhūtaye namo namo 'nantadayaikasandhive ||"
+        },
+        {
+          "id": "yamuna-stotraratna-22",
+          "label": "Sanskrit verse 22",
+          "text": "na dharmaniṣṭho 'smi, na cātmavedī, na bhaktimāṃs tvaccaraṇāravinde |\nakiñcano 'nanyagatiḥ śaraṇya ! tvatpādamūlaṃ śaraṇaṃ prapadye ||"
+        },
+        {
+          "id": "yamuna-stotraratna-23",
+          "label": "Sanskrit verse 23",
+          "text": "na ninditaṃ karma tad asti loke sahasraśo yan na mayā vyadhāyi |\nso 'haṃ vipākāvasare mukunda ! krandāmi sampraty agatis tavāgre ||"
+        },
+        {
+          "id": "yamuna-stotraratna-24",
+          "label": "Sanskrit verse 24",
+          "text": "nimajjato 'nanta ! bhavārṇavāntaś cirāya me kūlam ivāsi labdhaḥ |\ntvayāpi labdhaṃ bhagavann idānīm anuttamaṃ pātram idaṃ dayāyāḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-25",
+          "label": "Sanskrit verse 25",
+          "text": "abhūtapūrvaṃ mama bhāvi kiṃ vā sarvaṃ sahe me sahajaṃ hi duḥkham |\nkiṃ tu tvadagre śaraṇāgatānāṃ parābhavo nātha ! na te 'nurūpaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-26",
+          "label": "Sanskrit verse 26",
+          "text": "nirāsakasyāpi na tāvad utsahe maheśa ! hātuṃ tava pādapaṅkajam |\nruṣā nirasto 'pi śiśuḥ stanandhayo na jātu mātuś caraṇau jihāsati ||"
+        },
+        {
+          "id": "yamuna-stotraratna-27",
+          "label": "Sanskrit verse 27",
+          "text": "tavāmṛtasyandini pādakaṅkaje niveśitātmā katham anyad icchati |\nsthite 'ravinde makarandanirbhare madhuvrato nekṣurakaṃ hi vīkṣate ||"
+        },
+        {
+          "id": "yamuna-stotraratna-28",
+          "label": "Sanskrit verse 28",
+          "text": "tvadaṅghrim uddiśya kadāpi kenacid yathā tathā vāpi sakṛt kuto 'ñjaliḥ |\ntadaiva muṣṇāty aśubhāby aśeṣataḥ śubhāni puṣṇāti na jātu hīyate ||"
+        },
+        {
+          "id": "yamuna-stotraratna-29",
+          "label": "Sanskrit verse 29",
+          "text": "udīrṇasaṃsāradavāśuśukṣaṇiṃ kṣaṇena nirvāpya parāṃ ca nirvṛtim |\nprayacchati tvaccaraṇāruṇāmbujadvayānurāgāmṛtasindhuśīkaraḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-30",
+          "label": "Sanskrit verse 30",
+          "text": "vilāsavikrāntaparāvarālayaṃ namasyadārtikṣapaṇe kṛtakṣaṇam |\ndhanaṃ madīyaṃ tava pādapaṅkajaṃ kadā nu sākṣātkaravāṇi cakṣuṣā ? ||"
+        },
+        {
+          "id": "yamuna-stotraratna-31",
+          "label": "Sanskrit verse 31",
+          "text": "kadā punaḥ śaṅkharathāṅgakalpakadhvajāravindāṅkuśavajralāñchanam |\ntrivikrama ! tvaccaraṇāmbujadvayaṃ madīyamūrdhānam alaṅkariṣyati ||"
+        },
+        {
+          "id": "yamuna-stotraratna-32",
+          "label": "Sanskrit verse 32",
+          "text": "virājamānojjvalapītavāsasaṃ smitātasīsūnasamāmalacchavim |\nnimagnanābhiṃ tanumadhyamunnataṃ viśālavakṣassthalaśobhilakṣaṇam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-33",
+          "label": "Sanskrit verse 33",
+          "text": "cakāsataṃ jyākiṇakarkaśaiḥ śubhaiś caturbhir ājānuvilambhir bhuhaiḥ |\npriyāvataṃsotpalakarṇabhūṣaṇaślathālakābandhavimardaśaṃsibhiḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-34",
+          "label": "Sanskrit verse 34",
+          "text": "udagrapīnāṃsavilambikuṇḍalālakāvalībandhurakanbukandharam |\nmukhaśriyā nyakkṛtapūrṇanirmalāmṛtāṃśubimbāmburuhojjvalaśriyam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-35",
+          "label": "Sanskrit verse 35",
+          "text": "prabuddhamugdhāmbujacārulocanaṃ savibhramabhrūlatam ujjvalādharam |\nśucismitaṃ komalagaṇḍam unnasaṃ lalāṭaparyantavilambitālakam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-36",
+          "label": "Sanskrit verse 36",
+          "text": "sphuratkirīṭāṅgadahārakaṇḍhikāmaṇīndrakāñcīguṇanūpurādibhiḥ |\nrathāṅgaśaṅkhāsigadādhanurvarair lasattulasyā vanamālayojjvalam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-37",
+          "label": "Sanskrit verse 37",
+          "text": "cakartha yasyā bhavanaṃ bhujāntaraṃ tava priyaṃ dhāma yadīyajanmabhūḥ |\njagatsamastaṃ yadapāṅgasaṃśrayaṃ yadartham ambhodhir amanthy abandhi ca ||"
+        },
+        {
+          "id": "yamuna-stotraratna-38",
+          "label": "Sanskrit verse 38",
+          "text": "svavaiśvarūpyeṇa sadānubhūtayāpy apūrvavadvismayamādadhānayā |\nguṇena rūpeṇa vilāsaceṣṭitais sadā tavaivocitayā tava śriyā ||"
+        },
+        {
+          "id": "yamuna-stotraratna-39",
+          "label": "Sanskrit verse 39",
+          "text": "tayā sahāsīnam anantabhogini prakṛṣṭavijñānabalaikadhāmani |\nphaṇāmaṇivrātamayūkhamaṇḍalaprakāśamānodaradivyadhāmani ||"
+        },
+        {
+          "id": "yamuna-stotraratna-40",
+          "label": "Sanskrit verse 40",
+          "text": "nivāsaśayyāsanapādukāṃśukopadhānavarṣātapavāraṇādibhiḥ |\nśarīrabhedais tava śeṣatāṃ gatair yathocitaṃ śṣa itīrite janaiḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-41",
+          "label": "Sanskrit verse 41",
+          "text": "dāsas sakhā vāhanam āsanaṃ dhvajo yas te vitānaṃ vyajanaṃ trayīmayaḥ |\nupasthitaṃ tena puro garutmatā tvadaṅghrisammardakiṇāṅkaśobhanā ||"
+        },
+        {
+          "id": "yamuna-stotraratna-42",
+          "label": "Sanskrit verse 42",
+          "text": "tvadīyabhuktojjihitaśeṣabhojinā tvayā nisṛṣṭātmabhareṇa yadyathā |\npriyeṇa senāpatinā nyavedi tattathānujānantam udāravīkṣanaiḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-43",
+          "label": "Sanskrit verse 43",
+          "text": "hatākhilakleśamalaiḥ svabhāvatas tvadānukūlyaikarasais tavocitaiḥ |\ngṛhītatattatparicārasādhanair niṣevyamāṇaṃ sacivair yathocitaṃ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-44",
+          "label": "Sanskrit verse 44",
+          "text": "apūrvanānārasabhāvanirbhadraprabaddhayā mugdhavidaghalīlayā |\nkṣaṇāṇuvat kṣiptaparādikālayā praharṣayantaṃ mahiṣīṃ mahābhujanam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-45",
+          "label": "Sanskrit verse 45",
+          "text": "acintyadivyādbhutanityayauvanasvabhāvalāvaṇyamayāmṛtodadhim |\nśriyaḥ śriyaṃ bhaktajanaikajīvitaṃ samartham āpatsakham arthikalpakam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-46",
+          "label": "Sanskrit verse 46",
+          "text": "bhagavantam evānucaran nirantaraṃ praśāntaniśśeṣamanorathāntaraḥ |\nkadāham aikāntikanityakiṅkaraḥ praharṣayiṣyāmi sanāthajīvitaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-47",
+          "label": "Sanskrit verse 47",
+          "text": "dhig aśucim avinītaṃ nirbhayaṃ mām alajjaṃ paramapuruṣa yo 'ham yogivaryāgragaṇyaiḥ |\nvidhśivasanakādyair dhyātum atyantadūraṃ tava parijanabhāvaṃ kāmaye kāmavṛttaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-48",
+          "label": "Sanskrit verse 48",
+          "text": "aparādhasahasrabhājanaṃ patitaṃ bhīmabhavārṇavodare |\natagiṃ śaraṇāgataṃ hare kṛpayā kevalam ātmasātkuru ||"
+        },
+        {
+          "id": "yamuna-stotraratna-49",
+          "label": "Sanskrit verse 49",
+          "text": "avivekaghanāndhadiṅmukhe bahudhā santataduḥkhavarṣiṇi |\nbhagavan bhavadurdine pathaḥ skhalitaṃ mām avalokayāciyuta ||"
+        },
+        {
+          "id": "yamuna-stotraratna-50",
+          "label": "Sanskrit verse 50",
+          "text": "na mṛṣā paramārtham eva me śṛnu vijñāpanam ekam agrataḥ |\nyadi me na dayiṣyase tato dayanīyas tava nātha durlabhaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-51",
+          "label": "Sanskrit verse 51",
+          "text": "tad ahaṃ tvad ṛte na nāthavān mad ṛte tvaṃ dayanīyavān na ca |\nvidhinirmitam etam anvayaṃ bhagavān palaya mā sma jīhapaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-52",
+          "label": "Sanskrit verse 52",
+          "text": "vapurādiṣu yo 'pi ko 'pi vā guṇato 'sāni yathātathāvidhaḥ |\ntad ayaṃ tava pādapadmayor aham adyaiva mayā samarpitaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-53",
+          "label": "Sanskrit verse 53",
+          "text": "mama nātha yad asti yo 'smy ahaṃ sakalaṃ tad dhi tavaiva mādhava |\nniyatasvam iti prabuddhadhīr atha vā kiṃ nu samarpayāmi te ||"
+        },
+        {
+          "id": "yamuna-stotraratna-54",
+          "label": "Sanskrit verse 54",
+          "text": "avabodhitavān imāṃ yathā mayi nityāṃ bhavadīyatāṃ svayam |\nkṛpayaivam ananyabhogyatāṃ bhagavan bhaktim api prayaccha me ||"
+        },
+        {
+          "id": "yamuna-stotraratna-55",
+          "label": "Sanskrit verse 55",
+          "text": "tava dāsyasukhaikasaṅghināṃ bhavaneṣu astv api kīṭajanma me |\nitarāvasatheṣu mā sma bhūd api me janma caturmukhātmanā ||"
+        },
+        {
+          "id": "yamuna-stotraratna-56",
+          "label": "Sanskrit verse 56",
+          "text": "sakṛt tvadākāravilokanāśayā tṛṇīkṛtānuttamabhuktimuktibhiḥ |\nmahātmabhir mām avalokyatāṃ naya kṣaṇe 'pi te yad viraho 'tidussahaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-57",
+          "label": "Sanskrit verse 57",
+          "text": "na dehaṃ na prāṇān na ca sukham aśeṣābhilaṣitaṃ na cātmānaṃ nānyat ki api tava śeṣatvavibhavāt\nbahirbhūtaṃ nātha kṣaṇam api sahe yātu śatadhā vināśaṃ tat satyaṃ madhumathana vijñāpanam idam ||"
+        },
+        {
+          "id": "yamuna-stotraratna-58",
+          "label": "Sanskrit verse 58",
+          "text": "durantasyānāder apariharaṇīyasya mahato nihīnācāro 'haṃ nṛpaśur aśubhasyāspadam api\ndayāsindho bandho niravadhikavātsalyajaladhe tava smāraṃ smāraṃ guṇagaṇam itīcchāmi gatabhīḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-59",
+          "label": "Sanskrit verse 59",
+          "text": "anicchann apy evaṃ yadi punar itīcchann iva rajastamaśchannac chadmastutivacanabhaṅgīṃ aracayam |\ntathāpītthaṃrūpaṃ vacanam avalambyāpi kṛpayā tvam evaivambhūtaṃ dharaṇidhara me śikṣaya manaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-60",
+          "label": "Sanskrit verse 60",
+          "text": "pitā tvaṃ mātā tvaṃ dayitatanayas tvaṃ priyasuhṛt tvam eva tvaṃ mitram gurur asi gatiś cāsi jagatām |\ntvadīyas tvadhbṛtyas tava parijanas tvadgatir ahaṃ prapannaś caivaṃ saty aham api tavaivāsmi hi bharaḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-61",
+          "label": "Sanskrit verse 61",
+          "text": "janitvāhaṃ vaṃśe mahati jagati khyaatayaśasāṃ śucīnāṃ yuktānāṃ guṇapuruṣatattvasthitividām\nnisargād eva tvaccaraṇakamalāikāntamanasām adho 'dhaḥ pāpātmā śaraṇada nimajjāmi tamasi ||"
+        },
+        {
+          "id": "yamuna-stotraratna-62",
+          "label": "Sanskrit verse 62",
+          "text": "amaryādaḥ kṣudraś calamatir asūyaprasavabhūḥ kṛtaghno durmānī smaraparavaśo vañcanaparaḥ |\nnṛśaṃsaḥ pāpiṣṭhaḥ katham aham ito duḥkhajaladher apārād uttīrṇas tava paricareyaṃ caraṇayoḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-63",
+          "label": "Sanskrit verse 63",
+          "text": "raghuvara yad abhūs tvaṃ tādṛśo vāyasasya praṇata iti dayālur yac ca caidyasya kṛṣṇa |\npratibhavam aparāddhur mugdha sāyujyado 'bhūr vada kim apadam āgas tasya te 'si kṣamāyāḥ ||"
+        },
+        {
+          "id": "yamuna-stotraratna-64",
+          "label": "Sanskrit verse 64",
+          "text": "nanu prapannas sakṛd eva nātha tavāhaṃ asmīti ca yācamānaḥ |\ntavānukampyas smartaḥ pratijñānāṃ madekavarjaṃ kim idaṃ vrataṃ te ||"
+        }
+      ]
+    }
+  ]
+}

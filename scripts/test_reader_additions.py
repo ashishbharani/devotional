@@ -1,4 +1,4 @@
-"""Prove the eight opt-in editions without changing the inherited Reader baseline."""
+"""Prove the opt-in editions without changing the inherited Reader baseline."""
 import hashlib
 import json
 import os
@@ -24,6 +24,8 @@ ADDED = {
  "tiruppavai":[10,10,10],
  "manache-shlok":[25,25,25,25,25,25,25,25,5],
  "gunamala":[5,7,7,8,7,9],
+ "yamuna-catuhshloki":[4],
+ "yamuna-stotraratna":[64],
 }
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
@@ -76,7 +78,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors)==1201
+assert len(anchors)==1269
 extra={b["id"]:b for b in books[4:]}
 for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
     assert chapter["openingNote"].endswith(("śāntiḥ /","śāntiḥ //"))
@@ -84,6 +86,13 @@ for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
 assert all("ঘোষা" in ch["openingNote"] for ch in extra["gunamala"]["chapters"])
 assert all(len(p["text"])>100 for ch in extra["gunamala"]["chapters"] for p in ch["passages"])
 assert extra["manache-shlok"]["chapters"][3]["passages"][0]["text"].endswith("॥७६।")
+for slug, offsets in {"yamuna-catuhshloki":[4], "yamuna-stotraratna":[25,25,14]}.items():
+    work=extra[slug]
+    assert [len(page["passages"]) for page in pages(work)]==offsets
+    assert meta[slug]["license"]=="CC BY-NC-SA 4.0"
+    assert work["language"]=="sa-Latn"
+    for no, passage in enumerate(work["chapters"][0]["passages"],1):
+        assert passage["id"]==f"{slug}-{no}" and len(passage["text"].splitlines())==2
 short=books[4];hanuman=pages(short)
 assert len(hanuman)==1 and len(hanuman[0]["passages"])==43
 assert [x["id"] for x in hanuman[0]["passages"][2:42]]==[f"chalisa-chaupai-{i}" for i in range(1,41)]
@@ -94,4 +103,4 @@ assert "om ity etat" in katha["chapters"][1]["passages"][14]["text"]
 if mode=="enabled":
     overview=(site/"works/hanuman-chalisa/index.html").read_text()
     assert "../../reader/hanuman-chalisa/chapter-1/" in overview
-print(f"PASS {mode}: 1,201 edition-pinned anchors, 43 on one Chalisa page, twelve full books, all four inherited books intact")
+print(f"PASS {mode}: 1,269 edition-pinned anchors, 43 on one Chalisa page, fourteen full additions, all four inherited books intact")
