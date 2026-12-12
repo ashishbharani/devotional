@@ -77,7 +77,7 @@
     if (header && searchToggle && searchToggle.parentElement !== header.parentElement) header.before(searchToggle);
     const items = [...nav.querySelectorAll('.abp-navigation__item')];
     const homePath = new URL(items[0].querySelector('a').href).pathname;
-    const links = [...nav.querySelectorAll('.abp-navigation__item a[href]')];
+    const links = [...nav.querySelectorAll('.abp-navigation__item a[href]:not([data-nav-fragment])')];
     const exact = links.filter(link => routeMatch(location.pathname, new URL(link.href).pathname) === 'page');
     const ancestors = links.filter(link => {
       const url = new URL(link.href);

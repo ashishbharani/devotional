@@ -9,7 +9,7 @@
       <button type="button" data-nav-section="{{ loop.index }}" data-open-section="abp-menu-{{ loop.index }}" aria-controls="abp-navigation" aria-expanded="false" aria-label="Open Tools menu"{% if active %} class="is-active"{% endif %}>{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></button>
     {% else %}
       {% set destination = item.children[0].url if item.children else item.url %}
-      <a href="{{ config.extra.navigation_base }}{{ destination }}"{% if active %} class="is-active" aria-current="{{ 'page' if item == page else 'location' }}"{% endif %} data-nav-section="{{ loop.index }}">{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></a>
+      <a href="{{ config.extra.navigation_base }}{{ destination }}"{% if item.title == 'HOME' and config.extra.hdc_cinematic_review | string == '1' %} target="_self"{% endif %}{% if active %} class="is-active" aria-current="{{ 'page' if item == page else 'location' }}"{% endif %} data-nav-section="{{ loop.index }}">{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></a>
     {% endif %}
     {% if config.extra.hdc_practice_preview and item.title == 'TODAY PANCHANG' %}
       {% for route, label, glyph in [('find/','Find','FIND'), ('reader/','Reader','READER')] %}

@@ -84,10 +84,15 @@
   const controller=new AbortController(),{signal}=controller,q=s=>root.querySelector(s);let timer,preview=null,storageNote='',ready=false;
   release=()=>{controller.abort();clearTimeout(timer);};
   const status=q('[data-living-status]');
-  q('[data-living-open-settings]').addEventListener('click',()=>{
-   const settings=q('[data-living-settings]');
+  const settings=q('[data-living-settings]');
+  const revealSettings=()=>{
+   if(settings.hidden)return;
    settings.open=true;settings.querySelector('summary').focus();
-  },{signal});
+  };
+  q('[data-living-open-settings]')?.addEventListener('click',revealSettings,{signal});
+  const revealSettingsLink=()=>{if(location.hash==='#festival-appearance')revealSettings();};
+  revealSettingsLink();
+  window.addEventListener('hashchange',revealSettingsLink,{signal});
   q('[data-living-original]').addEventListener('click',()=>{
    restore();
    if(!ready){

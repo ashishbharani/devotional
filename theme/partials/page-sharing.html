@@ -1,4 +1,4 @@
-{% if config.extra.hdc_practice_preview and page.url.split('/')[0] not in ['journeys', 'favourites', 'reader', 'sanctuary'] %}
+{% if config.extra.hdc_practice_preview and config.extra.hdc_cinematic_review | string != '1' and page.url.split('/')[0] not in ['journeys', 'favourites', 'reader', 'sanctuary'] %}
 <details class="hdc-practice hdc-page-share" data-share-page><summary>Share this public page</summary>
 <p>Shares supported public search filters and existing page anchors only. Review your search terms before sharing. Unrecognised query parameters are omitted.</p>
 <button type="button" data-page-share>Share or copy page link</button>
