@@ -14,8 +14,8 @@ Search the catalogue, look up a date, or continue your reading and practice.
 </div>
 
 <form action="../find/" method="get" role="search" class="abp-search-form">
-<label for="udhc-query">Search devotional works</label>
-<input id="udhc-query" type="search" name="w" placeholder="Try Hanuman Chalisa" required>
+<label for="dhc-tools-query">Search devotional works</label>
+<input id="dhc-tools-query" type="search" name="w" placeholder="Try Hanuman Chalisa" required>
 <button class="abp-btn abp-btn--big" type="submit">Search</button>
 </form>
 
