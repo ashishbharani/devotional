@@ -1326,3 +1326,33 @@ html.abp-hc .md-typeset .dhc-category-guide a{color:var(--abp-link);outline-colo
   border-color:#748ba4;box-shadow:inset 0 1px #e7eef4ad,0 3px 0 #8094a9,0 9px 19px #1b3b5437;
  }
 }
+
+/* The entrance's six destinations on every generated page, without replacing
+   the full category menu or the task-specific reader and tool interfaces. */
+.ll-primary-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;
+ width:min(calc(100% - 1rem),42rem);margin:.75rem auto 0;padding:.22rem;
+ border:1px solid #8baad0;border-radius:.72rem;background:#112744;color:#f2f7fd;
+ box-shadow:inset 0 1px 4px #081a31,0 .2rem .5rem #132f5450}
+.ll-primary-rail a{min-width:0;min-height:44px;padding:.25rem .1rem;display:flex;align-items:center;
+ justify-content:center;gap:.25rem;border-radius:.51rem;color:inherit;font:650 clamp(11px,2.8vw,15px)/1.15 system-ui;
+ overflow-wrap:anywhere;text-align:center}
+.ll-primary-rail .hdc-icon{width:.9em;height:.9em;flex:none;color:inherit}
+.ll-primary-rail a:is([aria-current],:hover){background:linear-gradient(#3b6da0,#24466d);color:#fff;box-shadow:inset 0 -2px #d4b47c}
+.ll-primary-rail a:focus-visible,.hdc-header .ll-header-sign-in:focus-visible{outline:3px solid #ffda8a;outline-offset:-3px}
+.ll-header-sign-in{display:none}
+.ll-room-back{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.65rem 0;padding:.45rem .7rem;
+ border:1px solid var(--ll-edge);border-radius:.65rem;background:var(--ll-paper);color:var(--ll-paper-ink)}
+.ll-room-back a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:700;text-decoration:underline}
+.ll-room-back span{overflow-wrap:anywhere}
+.ll-room-back span:before{content:"›";margin-inline-end:.65rem;color:var(--ll-paper-ink)}
+#account{scroll-margin-block-start:8rem}
+@media(max-width:1199px),(max-height:599px) and (any-pointer:coarse){
+ .hdc-header .ll-header-sign-in{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ font:700 13px/1.15 system-ui;color:#fff;white-space:nowrap;text-decoration:underline}
+}
+@media(max-width:630px){.ll-primary-rail .hdc-icon{display:none}}
+@media(max-width:360px){.ll-primary-rail{gap:.08rem}}
+html.abp-hc .ll-primary-rail,html.abp-hc .ll-room-back{background:Canvas;color:CanvasText;border:2px solid CanvasText;box-shadow:none}
+html.abp-hc .ll-primary-rail a{color:LinkText;background:Canvas;box-shadow:none}
+html.abp-hc .ll-primary-rail a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+@media(forced-colors:active){.ll-primary-rail a[aria-current]{outline:2px solid Highlight;outline-offset:-3px}}

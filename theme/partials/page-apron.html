@@ -6,6 +6,9 @@
   <div class="sc-room-main" id="sc-main-tools">
     {% if not tool_first and not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}
     {% if m.abp_category %}{% include "partials/abp-breadcrumb.html" %}{% endif %}
+    {% if (route.startswith('tools/') and route != 'tools/') or route in ['japa-counter/', 'date-converter/', 'feedback/'] %}
+      <nav class="ll-room-back" aria-label="Tool navigation"><a href="{{ config.extra.navigation_base }}tools/">All tools</a><span aria-current="page">{{ page.title }}</span></nav>
+    {% endif %}
     {% if '/rajasthani-marwari-maheshwari-community/' in route or route in ['categories/02-communities-sub-communities-and-hereditary-devotional-traditions/', 'categories/12-regional-folk-and-lok-devotional-traditions/'] %}
       <aside class="hdc-early-content" aria-label="Learn about the Maheshwari community">
         <a href="{{ 'guides/maheshwari/' | url }}">Read the guide to Maheshwari devotional traditions</a>

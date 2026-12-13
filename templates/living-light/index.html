@@ -1565,13 +1565,19 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
 @media(max-width:899px){
  #reader .reader-threshold .reader-threshold-copy{grid-area:2/1;width:auto;margin:0;background:linear-gradient(168deg,#172e4b,#101f33)}
 }
+.ll-home-utilities{display:flex;align-items:center;gap:.4rem;margin-inline-start:auto;min-width:0}
+.ll-account-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.ll-home-utilities #screen-comfort{margin-inline-start:0}
+@media(max-width:840px){.ll-home-utilities{margin-inline-start:0;flex-wrap:wrap}}
+@media(max-width:620px){.taskbar .ll-home-utilities{grid-column:2;grid-row:1;flex-wrap:nowrap;justify-self:end;gap:.26rem}}
+@media(max-width:360px){.taskbar .brand small{display:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to devotional content</a>
 <header class="taskbar"><div class="shell nav-inner">
 <a class="brand" href="#welcome" aria-label="Divine Hindu Cosmos, home" aria-current="location"><img src="assets/living-light/31adb186ec68cff4.png" alt=""><span>Divine Hindu Cosmos<small>Devotional sanctuary</small></span></a>
 <nav class="tabs" aria-label="Main navigation"><span class="track" aria-hidden="true"></span><a href="#darshan"><span class="tabmark" aria-hidden="true">◈</span>Darshan</a><a href="./find/" data-room-link="find"><span class="tabmark" aria-hidden="true">⌕</span>Find</a><a href="./library/" data-room-link="library"><span class="tabmark" aria-hidden="true">▤</span>Library</a><a href="./reader/" data-room-link="reader"><span class="tabmark" aria-hidden="true">✧</span>Reader</a><a href="./panchang/" data-room-link="panchang"><span class="tabmark" aria-hidden="true">☾</span>Panchang</a><a href="./tools/" data-home-tools><span class="tabmark" aria-hidden="true">▦</span>Tools</a></nav>
-<button type="button" class="motion" id="screen-comfort" aria-haspopup="dialog" hidden>Screen comfort</button></div></header>
+<div class="ll-home-utilities"><a class="motion ll-account-link" href="./favourites/#account">Sign in</a><button type="button" class="motion" id="screen-comfort" aria-haspopup="dialog" hidden>Screen comfort</button></div></div></header>
 <main class="shell" id="main" tabindex="-1"><p class="preview-note">Divine Hindu Cosmos · The Living Light</p>
 <section id="welcome" data-room="welcome" aria-labelledby="ghat-home-title">
  <div class="ghat-home-frame">

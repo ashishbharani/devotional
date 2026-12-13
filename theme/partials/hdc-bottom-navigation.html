@@ -5,6 +5,9 @@
     {% set active = item.active or (item.title == 'DEVOTIONAL WORKS' and page and page.meta and page.meta.abp_category) %}
     {% if config.extra.hdc_practice_preview and item.title in ['DEVOTIONAL WORKS','ABOUT'] %}
       {# Both remain in the full menu. The compact dock favors the everyday journeys. #}
+    {% elif item.title == 'TOOLS' and config.extra.hdc_cinematic_review | string == '1' %}
+      {% set in_tools = page and (page.url.startswith('tools/') or page.url in ['japa-counter/', 'date-converter/', 'feedback/']) %}
+      <a href="{{ config.extra.navigation_base }}tools/" data-dock-tools{% if in_tools %} class="is-active" aria-current="{{ 'page' if page.url == 'tools/' else 'location' }}"{% endif %}>{{ icon('TOOLS') }}<span>Tools</span></a>
     {% elif item.title == 'TOOLS' %}
       <button type="button" data-nav-section="{{ loop.index }}" data-open-section="abp-menu-{{ loop.index }}" aria-controls="abp-navigation" aria-expanded="false" aria-label="Open Tools menu"{% if active %} class="is-active"{% endif %}>{{ icon(item.title) }}<span>{{ labels[item.title] }}</span></button>
     {% else %}

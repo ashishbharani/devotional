@@ -132,7 +132,7 @@
       document.documentElement.classList.remove('abp-navigation-open');
       toggle.setAttribute('aria-expanded', 'false');
       shade.hidden = true;
-      document.querySelectorAll('.md-container, .md-header, .hdc-bottom-navigation').forEach(el => { el.inert = false; });
+      document.querySelectorAll('.md-container, .md-header, .hdc-bottom-navigation, .ll-primary-rail').forEach(el => { el.inert = false; });
       document.querySelectorAll('[data-open-section]').forEach(button => button.setAttribute('aria-expanded','false'));
       if (restore) {
         const fallback = [opener, toggle, ...sections, ...nav.querySelectorAll('a')].find(canFocus);
@@ -146,7 +146,7 @@
       document.documentElement.classList.add('abp-navigation-open');
       toggle.setAttribute('aria-expanded', 'true');
       shade.hidden = false;
-      document.querySelectorAll('.md-container, .md-header, .hdc-bottom-navigation').forEach(el => { el.inert = true; });
+      document.querySelectorAll('.md-container, .md-header, .hdc-bottom-navigation, .ll-primary-rail').forEach(el => { el.inert = true; });
       const section = sections.find(button => button.getAttribute('aria-controls') === sectionId);
       if (section) { collapse(); section.setAttribute('aria-expanded','true'); panel(section).hidden = false; section.focus(); }
       else nav.querySelector('.abp-menu-close').focus();

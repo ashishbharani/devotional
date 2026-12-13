@@ -57,7 +57,34 @@
     }
   }
 
+  function renderAccountPanel() {
+    const entry = document.querySelector("[data-account-panel-sign-in]");
+    if (!entry) return;
+    const status = document.querySelector("[data-account-panel-status]");
+    entry.disabled = !authState.ready || entry.dataset.busy === "true";
+    entry.hidden = Boolean(authState.user) || !authState.configured;
+    if (!authState.configured) status.textContent = "Google sign-in is unavailable. You can still browse and save favourites on this device.";
+    if (!entry.dataset.bound) {
+      entry.dataset.bound = "true";
+      entry.addEventListener("click", async () => {
+        if (!authState.ready || authState.user || entry.dataset.busy || !authState.configured) return;
+        entry.dataset.busy = "true";
+        entry.disabled = true;
+        status.textContent = "";
+        try { await window.abpFirebase.signIn(); }
+        catch (error) {
+          const key = window.abpFirebase.friendlyError(error);
+          if (key !== "signInCancelled") status.textContent = window.abpI18n ? t(key) : "Sign-in could not be completed.";
+        } finally {
+          delete entry.dataset.busy;
+          renderAccountPanel();
+        }
+      });
+    }
+  }
+
   function render() {
+    renderAccountPanel();
     const button = document.querySelector(".abp-account-btn");
     const menu = document.querySelector(".abp-account-menu");
     if (!button || !menu) return;
@@ -84,7 +111,7 @@
 
   function init() {
     const header = document.querySelector(".md-header__inner");
-    if (!header || document.querySelector(".abp-account")) return;
+    if (!header || document.querySelector(".abp-account")) { render(); return; }
     const root = document.createElement("div");
     root.className = "abp-account";
     root.innerHTML =
