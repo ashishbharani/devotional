@@ -240,8 +240,8 @@ def main() -> int:
         require(sha256(tab_source.read_bytes()).hexdigest() == "31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c",
                 "browser-tab artwork changed, review launcher artwork", errors)
     expected_icons = [
-        ("pwa-tab-192-31adb186-v1.png", 192, "f54ecb1c35b0bd4a89234a5a9a99d359603a23b22110bded6f452074a6a0a978"),
-        ("pwa-tab-512-31adb186-v1.png", 512, "f3f53797044176717ae598699fc5be4d574e07b682fe93c19d8cdc08228dbd6c"),
+        ("pwa-sapphire-192-31adb186-v1.png", 192, "359337f74493aafa455f79e48e9ab2c0e54a76f38183174942903e29a388e804"),
+        ("pwa-sapphire-512-31adb186-v1.png", 512, "214794dc2b6f2abeb2af0107a9d01901da0ef56ff9b4f426541c1fd7bc96a9cd"),
     ]
     require(all(manifest.get(key) == "/devotional/" for key in ("id", "start_url", "scope")),
             "PWA install identity changed", errors)
@@ -250,7 +250,7 @@ def main() -> int:
               for icon in manifest.get("icons", [])]
     require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", "any")
                        for name, size, _ in expected_icons],
-            "PWA manifest must point to only the reviewed browser-tab icon variants", errors)
+            "PWA manifest must point to only the approved tab emblem on sapphire", errors)
     for name, size, digest in expected_icons:
         file = brand / name
         require(file.is_file(), f"new PWA icon missing: {name}", errors)
@@ -263,8 +263,19 @@ def main() -> int:
         data = file.read_bytes()
         width, height, pixels = decode_rgba_png(data)
         require((width, height) == (size, size), f"bad PWA icon dimensions: {name}", errors)
-        require(sha256(data).hexdigest() == digest and 0 in pixels[3::4] and 255 in pixels[3::4],
-                f"launcher rendition differs from the reviewed transparent browser-tab artwork: {name}", errors)
+        require(sha256(data).hexdigest() == digest and all(a == 255 for a in pixels[3::4]),
+                f"launcher image must match the reviewed opaque sapphire rendition: {name}", errors)
+        foreground = brand / f"pwa-tab-{size}-31adb186-v1.png"
+        require(foreground.is_file(), f"original transparent launcher must remain available: {size}", errors)
+        if foreground.is_file():
+            fw, fh, source = decode_rgba_png(foreground.read_bytes())
+            require((fw, fh) == (size, size) and 0 in source[3::4] and 255 in source[3::4],
+                    f"unexpected original launcher dimensions or alpha: {size}", errors)
+            require((fw, fh) == (width, height) and all(
+                        pixels[i:i+3] == source[i:i+3] for i in range(0,len(source),4) if source[i+3] == 255),
+                    f"opaque emblem pixels changed rather than just the background: {size}", errors)
+        require(pixels[2] > pixels[1] > pixels[0] and pixels[2] < 100,
+                f"launcher backing is not dark sapphire at the corner: {size}", errors)
     require("assets/images/hdc-brand/pwa-shrine-maskable-512-v1.png" not in worker,
             "retired burgundy-backed shrine must not be in the offline install shell", errors)
     require(MASKABLE_FILL >= .7, "maskable artwork is still too small", errors)
