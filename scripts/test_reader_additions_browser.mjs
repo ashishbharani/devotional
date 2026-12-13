@@ -134,5 +134,34 @@ try {
  assert.equal(await nojs.locator('[data-reader-passage]').count(),17);
  assert(await nojs.locator('#devi-mahatmya-13-17').isVisible());
  await nojs.close();
+ const offlineContext=await browser.newContext({serviceWorkers:'allow'});
+ const offlinePage=await offlineContext.newPage();
+ try {
+  await offlinePage.goto(base+'reader/');
+  await offlinePage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  const seen=base+'reader/hanuman-chalisa/chapter-1/';
+  const second=base+'reader/gunamala/chapter-1/';
+  const latest=base+'reader/devi-mahatmya/chapter-13/';
+  const unseen=base+'reader/katha-upanishad/chapter-2/';
+  for(const url of [seen,second,latest,unseen])
+   assert.equal(await offlinePage.evaluate(async u=>Boolean(await caches.match(u)),url),false,'No Reader chapter is precached');
+  // Material's instant navigation reads HTML through a same-origin fetch,
+  // which is not a document navigation from the service worker's perspective.
+  for(const url of [seen,second,latest]) {
+   assert(await offlinePage.evaluate(async u=>(await fetch(u)).ok,url));
+   assert(await offlinePage.evaluate(async u=>Boolean(await caches.match(u)),url),url+' was not retained after an instant HTML fetch');
+  }
+  assert.equal(await offlinePage.evaluate(async u=>Boolean(await caches.match(u)),unseen),false);
+  await offlineContext.setOffline(true);
+  await offlinePage.goto(seen+'#chalisa-chaupai-40');
+  assert.equal(await offlinePage.locator('[data-reader-passage]').count(),43);
+  await offlinePage.goto(second);
+  assert.equal(await offlinePage.locator('[data-reader-passage]').count(),5);
+  await offlinePage.goto(latest+'#devi-mahatmya-13-17');
+  assert.equal(await offlinePage.locator('[data-reader-passage]').count(),17);
+  assert(await offlinePage.locator('#devi-mahatmya-13-17').isVisible());
+  console.log('PASS real installed worker: newly added Reader editions retained after instant HTML fetch without precaching unvisited chapters');
+ } finally {await offlineContext.close();}
+
  console.log('PASS seventeen native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
 } finally { await browser.close(); server.close(); }

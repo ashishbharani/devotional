@@ -1919,7 +1919,14 @@ def on_post_build(config, **kw):
         "assets/javascripts/bundle.*.min.js",
     ) for path in sorted(site.glob(pattern)))
     shell = [path for path in dict.fromkeys(shell) if path == "" or (site / path).exists()]
+    reader_book_ids = []
+    if PRACTICE_PREVIEW:
+        from hooks.reader_books import load_books
+        reader_book_ids = sorted(book["id"] for book in load_books())
+    reader_cache_routes = json.dumps(reader_book_ids, separators=(",", ":"))
     signature = hashlib.sha256()
+    signature.update(tpl.encode())
+    signature.update(reader_cache_routes.encode())
     # Optional language packs and section metadata are versioned, not globally precached.
     for target in sorted((site / "assets" / "translations").glob("*.json")):
         signature.update(target.relative_to(site).as_posix().encode())
@@ -1958,4 +1965,5 @@ def on_post_build(config, **kw):
             signature.update(target.read_bytes())
     worker = tpl.replace("__UDHC_VERSION__", signature.hexdigest()[:12])
     worker = worker.replace("__UDHC_SHELL__", json.dumps(shell, separators=(",", ":")))
+    worker = worker.replace("__UDHC_READER_BOOKS__", reader_cache_routes)
     (site / "sw.js").write_text(worker, encoding="utf-8")
