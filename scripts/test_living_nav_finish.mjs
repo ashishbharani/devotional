@@ -38,7 +38,7 @@ try{
     await p.evaluate(m=>document.body.setAttribute("data-md-color-scheme",m),mode);
     const colour=await p.evaluate(()=>{
       const menu=getComputedStyle(document.querySelector(".abp-menu-toggle")).color;
-      const tools=document.querySelector('.hdc-bottom-navigation button[aria-label="Open Tools menu"] .hdc-icon');
+      const tools=document.querySelector('.hdc-bottom-navigation a[data-dock-tools] .hdc-icon');
       return {menu,tools:getComputedStyle(tools).color,scroll:document.documentElement.scrollWidth};
     });
     assert.equal(colour.menu,"rgb(230, 240, 251)",route+" old burgundy");
@@ -120,8 +120,13 @@ try{
    await p.goto(base);
    assert(await p.locator('html[data-light]').count(),'Inner palette must carry back to the homepage');
    await p.goto(base+"about/");
-   await p.locator('.hdc-bottom-navigation button[aria-label="Open Tools menu"]').click();
+   await p.locator('.hdc-bottom-navigation a[data-dock-tools]').click();
+   await p.waitForURL(base+"tools/");
+   assert(await p.locator('.ll-tools-grid').isVisible());
+   await p.goto(base+"about/");
+   await p.locator('.abp-menu-toggle').click();
    const menu=p.getByRole("navigation",{name:"Main navigation",exact:true});
+   await menu.getByRole("button",{name:/^tools$/i}).click();
    assert(await menu.getByRole("link",{name:"Site tools",exact:true}).isVisible());
    await menu.getByRole("link",{name:"Festival appearance",exact:true}).click();
    await p.waitForURL(base+"tools/#festival-appearance");

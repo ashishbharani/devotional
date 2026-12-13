@@ -106,6 +106,8 @@ jobs:
           node scripts/test_round1_parallel_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs
+          node scripts/test_living_shell_continuity.mjs
+          python scripts/check_living_shell_coverage.py site
           uv run python scripts/test_reader_additions.py enabled
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_listen_browser.mjs

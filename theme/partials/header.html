@@ -47,6 +47,9 @@
 
     {% endif %}
     {% if config.extra.alternate %}{% include 'partials/alternate.html' %}{% endif %}
+    {% if config.extra.hdc_cinematic_review | string == '1' %}
+    <a class="ll-header-sign-in md-header__button" href="{{ config.extra.navigation_base }}favourites/#account" target="_self">Sign in</a>
+    {% endif %}
     {{ install('header') }}
     {% if 'material/search' in config.plugins %}
       {% set search = config.plugins['material/search'] | attr('config') %}

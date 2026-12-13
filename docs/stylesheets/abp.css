@@ -1265,3 +1265,6 @@ html.abp-cards .md-typeset .abp-catalogue-card-note { display: block; }
 [data-local-desk] form :is(textarea, select, button):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 [data-local-desk] button { min-height:44px; }
 .dhc-local-note-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+/* The optional account action must stay unavailable before auth enhancement. */
+#account [data-account-panel-sign-in][hidden]{display:none}

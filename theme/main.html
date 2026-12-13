@@ -127,6 +127,9 @@
   <button class="abp-menu-shade" type="button" aria-label="Close navigation" hidden tabindex="-1"></button>
   {% include "partials/abp-navigation.html" %}
 </div>
+{% if living_brand and page and not page.is_homepage %}
+{% include "partials/living-primary-navigation.html" %}
+{% endif %}
 {% include 'partials/hdc-bottom-navigation.html' %}
 <p class="abp-sr" id="hdc-install-announcement" role="status" aria-live="polite"></p>
 {% endblock %}

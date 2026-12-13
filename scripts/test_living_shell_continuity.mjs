@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
+const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4318'},stdio:['ignore','pipe','inherit']});
+await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no);});
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+const root='http://127.0.0.1:4318/devotional/';
+const labels=['Darshan','Find','Library','Reader','Panchang','Tools'];
+try{
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+  let externalAuth=0;
+  await ctx.route('https://www.gstatic.com/firebasejs/**',r=>{externalAuth++;return r.abort();});
+  await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+  const p=await ctx.newPage();
+  await p.goto(root);
+  const top=p.locator('.taskbar');
+  assert.deepEqual(await top.locator('.tabs a').evaluateAll(xs=>xs.map(x=>x.textContent.replace(/^[^A-Za-z]+/,'').trim())),labels);
+  const headerSignIn=top.getByRole('link',{name:'Sign in',exact:true});
+  assert.ok(await headerSignIn.isVisible());
+  assert.ok((await headerSignIn.boundingBox()).height>=44);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home overflow');
+  await top.getByRole('link',{name:'Tools',exact:true}).click();
+  await p.waitForURL(root+'tools/');
+  assert.ok(await p.locator('.ll-tools-grid').isVisible());
+  if(width<1200){
+   await p.goto(root+'library/');
+   await p.locator('.hdc-bottom-navigation').getByRole('link',{name:'Tools',exact:true}).click();
+   await p.waitForURL(root+'tools/');
+  }
+  for(const [route,active] of [['find/','Find'],['library/','Library'],['reader/','Reader'],['panchang/','Panchang'],['tools/','Tools'],['tools/puja-companion/','Tools'],['japa-counter/','Tools'],['reader/bhagavad-gita/chapter-2/','Reader']]){
+   await p.goto(root+route);
+   const nav=p.getByRole('navigation',{name:'Sanctuary navigation'});
+   assert.deepEqual(await nav.locator('a').allTextContents().then(xs=>xs.map(x=>x.trim())),labels,route);
+   assert.equal((await nav.locator('[aria-current]').innerText()).trim(),active,route);
+   const measured=await nav.locator('a').evaluateAll(xs=>xs.map(x=>x.getBoundingClientRect().height));
+   assert.ok(measured.every(h=>h>=44),route);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow');
+  }
+  await p.goto(root+'tools/puja-companion/');
+  await p.getByRole('navigation',{name:'Tool navigation'}).getByRole('link',{name:'All tools'}).click();
+  await p.waitForURL(root+'tools/');
+  if(width<1200){
+   await p.locator('.ll-header-sign-in').click();
+   await p.waitForURL(root+'favourites/#account');
+  }else{
+   await p.locator('.md-header__inner .abp-account-btn').waitFor();
+   await p.goto(root+'favourites/#account');
+  }
+  assert.equal(externalAuth,0,'No provider activity during guest navigation');
+  await p.waitForFunction(()=>window.abpFirebase && !document.querySelector('[data-account-panel-sign-in]').disabled);
+  await p.evaluate(()=>{window.signInInvocations=0;window.abpFirebase.signIn=async()=>{window.signInInvocations++;throw Object.assign(new Error('synthetic blocked popup'),{code:'auth/popup-blocked'});};});
+  await p.locator('#account').getByRole('button',{name:'Sign in with Google',exact:true}).click();
+  await p.waitForFunction(()=>document.querySelector('[data-account-panel-status]').textContent.includes('popup'));
+  assert.equal(await p.evaluate(()=>window.signInInvocations),1);
+  assert.equal(externalAuth,0,'Fixture never signs into a real account');
+  await ctx.close();
+  console.log(`PASS ${width}px shared rail, active destinations, direct Tools, return and optional sign-in`);
+ }
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
+ const p=await ctx.newPage();
+ await p.goto(root+'reader/bhagavad-gita/chapter-2/');
+ await p.getByRole('navigation',{name:'Sanctuary navigation'}).getByRole('link',{name:'Tools',exact:true}).click();
+ await p.waitForURL(root+'tools/');
+ await p.locator('.ll-header-sign-in').click();
+ await p.waitForURL(root+'favourites/#account');
+ await p.locator('#account').getByText('Optional sign-in needs JavaScript.',{exact:false}).waitFor();
+ assert.equal(await p.locator('[data-account-panel-sign-in]').isVisible(),false);
+ await ctx.close();
+ console.log('PASS no-JS navigation and honest optional account fallback');
+}finally{await browser.close();server.kill();}
