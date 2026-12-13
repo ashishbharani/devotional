@@ -96,6 +96,7 @@ jobs:
           HDC_CINEMATIC_REVIEW: '1'
           HDC_READER_ADDITIONS: '1'
           HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
@@ -104,6 +105,14 @@ jobs:
           node scripts/test_living_light_release.mjs
           node scripts/test_round1_practice_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
+          node scripts/test_reader_listen_only.mjs
+          node scripts/test_recording_shelf_browser.mjs
+          node scripts/test_reader_repeat_passage.mjs
+          node scripts/test_reader_recite_along.mjs
+          node scripts/test_reader_sleep_timer.mjs
+          node scripts/test_reader_first_line_browser.mjs
+          node scripts/test_recent_finds.mjs
+          node scripts/test_recent_finds_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs
           node scripts/test_living_shell_continuity.mjs

@@ -15,7 +15,9 @@ PUBLIC = "https://ashishbharani.github.io/devotional/"
 HANUMAN = "categories/01-deities-sub-deities-and-divine-forms/hanuman/"
 HTML_WITNESSES = {
     "": ("ghat-home-title", "udhc-title", "udhc-query", "welcome", "reader"),
-    "find/": ("abp-q", "catalogue-assist"),
+    "find/": ("abp-q", "catalogue-assist", "reader-first-line"),
+    "tools/recording-shelf/": ("recording-shelf-start",),
+    "reader/bhagavad-gita/chapter-1/": ("gita-1-1",),
     "explore/": ("featured-devotion", "documented-pathways"),
     "ask-library/": ("ask-library-request",),
     "library/": ("hdc-library-query",),
@@ -42,7 +44,12 @@ ROUND1_ASSETS = (
     "assets/reader-translations/bhagavad-gita/en.json",
     "javascripts/reader-translations.js",
 )
-EXPECTED = (*HTML_WITNESSES, ASSET, *ROUND1_ASSETS)
+ROUND2_ASSETS = (
+    "assets/reader-first-lines.json",
+    "javascripts/reader-first-line.mjs",
+    "javascripts/dhc-recent-finds.mjs",
+)
+EXPECTED = (*HTML_WITNESSES, ASSET, *ROUND1_ASSETS, *ROUND2_ASSETS)
 COMMIT = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 MAX_BYTES = 8 * 1024 * 1024
