@@ -36,6 +36,7 @@ try {
     assert(await p.locator("html[data-living-light-home]").isVisible());
     assert(await p.locator("#ghat-home-title").isVisible());
     await p.getByRole("link",{name:"Enter Darshan",exact:true}).click();
+    await p.locator("#darshan").waitFor({state:"visible"});
     assert.match(await p.locator(".temple-copy>p").nth(1).innerText(),/Take a quiet moment with Shri Ganesha/);
     for (const [id,name] of [["diya","Light the diyas"],["temple-bell","Ring the bells"],["offer-flowers","Offer flowers"]])
       assert.equal((await p.locator("#"+id).innerText()).trim(),name);
