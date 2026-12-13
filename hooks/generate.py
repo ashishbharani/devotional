@@ -1673,7 +1673,7 @@ def on_page_markdown(markdown, page, config, **kw):
             ),
             "guides/scriptures-and-editions.md": (
                 ("[Open the Bhagavad Gita in Sacred Reader](../reader/bhagavad-gita/index.md) and choose a chapter. This opens the hosted original-language edition rather than sending you to a recording search.",
-                 "[Find the Bhagavad Gita in Sacred Reader](../reader/index.md) and check the edition and reading link."),
+                 "[Look for the Bhagavad Gita in the Scriptures & Books Library](../library.md) and check the edition and reading link."),
                 ("[Open the complete list of hosted Sacred Reader editions](../reader/index.md)",
                  "[Browse the Scriptures & Books Library](../library.md)"),
             ),
