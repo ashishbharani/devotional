@@ -36,7 +36,24 @@ try {
   assert.equal(await phone.locator("html.ll-satin-arrival").count(),0);
   const tools=phone.getByRole("navigation",{name:"Site tools",exact:true});
   assert.equal(await tools.getByRole("heading").count(),5);
-  assert.equal(await tools.getByRole("link").count(),18);
+  const roundOneLinks = [
+    ["Today’s Practice", "todays-practice/"],
+    ["My Devotional Routine", "my-devotional-routine/"],
+    ["Family Practice Cards", "family-practice-cards/"],
+    ["Printable Puja Guides", "printable-puja-guides/"],
+    ["Weekly Devotion", "weekly-devotion/"],
+    ["Private Prayer Journal", "prayer-journal/"],
+    ["First Visit", "first-visit/"],
+  ];
+  const roundOne = process.env.HDC_ROUND1_PREVIEW === "1";
+  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0));
+  for (const [label, slug] of roundOneLinks) {
+    const link = tools.getByRole("link", {name:label, exact:true});
+    assert.equal(await link.count(), roundOne ? 1 : 0, label);
+    if (roundOne) {
+      assert.equal(await link.evaluate(el => el.href), new URL("tools/" + slug, base).href, label);
+    }
+  }
   assert.equal(await tools.getByRole("link",{name:"Festival appearance",exact:true}).evaluate(link=>new URL(link.href).hash),"#festival-appearance");
   assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
   await phone.goto(base,{waitUntil:"domcontentloaded"});
