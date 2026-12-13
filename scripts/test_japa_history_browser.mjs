@@ -132,6 +132,52 @@ try{
   assert.equal(value.sessions.length,50);assert.equal(value.sessions[0].count,2);assert.equal(value.sessions.at(-1).count,1);assert.equal(value.futureField,'keep','bounded append preserves known-schema future fields');
   assert.deepEqual(errors,[]);await context.close();console.log(`PASS Japa history ${width}px ${theme}: corrected deltas, continuity, persistence, privacy, cross-tab and cleanup`);
  }
+ for(const width of [320,1440]){
+  const context=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block'});
+  await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+  await context.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
+  const page=await context.newPage();
+  await seed(context);
+  await page.goto(base+'japa-counter/');
+  const setSaved=async (n,target)=>page.evaluate(({k,n,target})=>{
+   const old=JSON.parse(localStorage.getItem(k));
+   localStorage.setItem(k,JSON.stringify({...old,count:n,today:12,target,canUndo:true}));
+  },{k:COUNTER,n,target});
+  await setSaved(100007,108);await page.reload();
+  const tapper=page.locator('#abp-japa-tap'),custom=page.locator('#abp-japa-custom');
+  await tapper.waitFor();
+  assert.equal(await custom.getAttribute('max'),'100008');
+  assert.equal(await custom.inputValue(),'108','existing smaller target stays in place');
+  await custom.fill('100009');
+  await custom.press('Enter');
+  assert.equal(await custom.inputValue(),'100008','clamp an oversized custom target');
+  await tapper.click();
+  const reached=await legacy(page);
+  assert.equal(JSON.parse(reached).count,100008);
+  assert.equal(JSON.parse(reached).today,13);
+  assert.equal(await tapper.getAttribute('aria-disabled'),'true');
+  assert.equal(await page.locator('#abp-japa-limit-reached').isVisible(),true);
+  assert.equal(await tapper.evaluate(el=>document.activeElement===el),true,'limit does not steal keyboard focus');
+  await tapper.press('Enter');
+  await tapper.evaluate(el=>el.click());
+  assert.equal(await legacy(page),reached,'click and keyboard cannot increment or persist past the cap');
+  await page.getByRole('button',{name:'Undo last tap',exact:true}).click();
+  assert.equal(JSON.parse(await legacy(page)).count,100007);
+  assert.equal(await tapper.getAttribute('aria-disabled'),'false');
+  await tapper.click();assert.equal(JSON.parse(await legacy(page)).count,100008);
+  await setSaved(100012,500000);const old=await legacy(page);await page.reload();
+  assert.equal(await custom.inputValue(),'100008','show valid target without rewriting historic storage');
+  assert.equal((await page.locator('#abp-japa-count').innerText()).replace(/[^0-9]/g,''),'100012','keep a historic over-limit count');
+  await tapper.press('Enter');assert.equal(await legacy(page),old);
+  await page.getByRole('button',{name:'Fresh session',exact:true}).click();
+  await page.locator('#abp-japa-dialog [data-confirm]').click();
+  assert.equal(JSON.parse(await legacy(page)).count,0);
+  assert.equal(JSON.parse(await legacy(page)).today,12,'fresh session leaves the prior daily total');
+  await tapper.click();assert.equal(JSON.parse(await legacy(page)).count,1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await context.close();
+  console.log(`PASS 100,008 Japa cap, target, Undo, history preservation and fresh session at ${width}px`);
+ }
  if(enabled){
   const offline=await browser.newContext({serviceWorkers:'allow'});await seed(offline);const page=await offline.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await offline.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));

@@ -4,7 +4,7 @@
 
   const KEY = "abp-japa-state-v1";
   const MALA_SIZE = 108;
-  const MAX_TARGET = 1_000_000_000;
+  const MAX_COUNT = 100_008;
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
 
   function localDay() {
@@ -21,7 +21,7 @@
     let state = freshState();
     try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (error) { /* private browsing */ }
     state.count = Math.max(0, Math.floor(Number(state.count) || 0));
-    state.target = Math.min(MAX_TARGET, Math.max(1, Math.floor(Number(state.target) || 108)));
+    state.target = Math.min(MAX_COUNT, Math.max(1, Math.floor(Number(state.target) || 108)));
     state.today = Math.max(0, Math.floor(Number(state.today) || 0));
     if (state.day !== localDay()) {
       state.day = localDay();
@@ -43,6 +43,7 @@
     const remainder = byId("abp-japa-remainder");
     const today = byId("abp-japa-today");
     const tap = byId("abp-japa-tap");
+    const limitNotice = byId("abp-japa-limit-reached");
     const progress = byId("abp-japa-progress");
     const progressText = byId("abp-japa-progress-text");
     const custom = byId("abp-japa-custom");
@@ -74,6 +75,7 @@
       progress.value = Math.min(state.count, state.target);
       progressText.textContent = `${state.count.toLocaleString()} / ${state.target.toLocaleString()}`;
       name.value = state.name;
+      custom.max = MAX_COUNT;
       custom.value = state.target;
       haptic.checked = !!state.haptic;
       sound.checked = !!state.sound;
@@ -81,6 +83,11 @@
       root.querySelectorAll("[data-target]").forEach((button) => {
         button.setAttribute("aria-pressed", String(Number(button.dataset.target) === state.target));
       });
+      // Do not rewrite older saved totals above the new limit. Hold them
+      // in place until the visitor chooses a fresh session, reset or undo.
+      const limitReached = state.count >= MAX_COUNT;
+      if (limitNotice) limitNotice.hidden = !limitReached;
+      tap.setAttribute("aria-disabled", String(limitReached));
       tap.classList.toggle("is-complete", state.count >= state.target);
       tap.setAttribute("aria-label", `${t("tapToCount")}. ${t("currentCount")}: ${state.count.toLocaleString()}`);
     }
@@ -102,6 +109,7 @@
     }
 
     function addOne() {
+      if (state.count >= MAX_COUNT) return;
       if (state.day !== localDay()) {
         state.day = localDay();
         state.today = 0;
@@ -119,7 +127,7 @@
     function setTarget(value) {
       const parsed = Math.floor(Number(value));
       if (!Number.isFinite(parsed) || parsed < 1) return;
-      state.target = Math.min(MAX_TARGET, parsed);
+      state.target = Math.min(MAX_COUNT, parsed);
       save();
       render();
     }
