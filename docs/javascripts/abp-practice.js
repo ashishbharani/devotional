@@ -26,11 +26,55 @@
       return url.pathname + url.hash;
     } catch (_) { return null; }
   }
+  function initVerseIndex(signal) {
+    const form = document.querySelector('[data-reader-verse-index]');
+    if (!form) return;
+    const group = form.querySelector('[data-reader-index-group]');
+    const passage = form.querySelector('[data-reader-index-passage]');
+    const status = form.querySelector('[data-reader-index-status]');
+    const button = form.querySelector('button[type="submit"]');
+    const range = () => {
+      const d = group.selectedOptions[0]?.dataset;
+      if (!d) return null;
+      const {path, prefix, label} = d, start = Number(d.start), count = Number(d.count);
+      if (!Number.isInteger(start) || !Number.isInteger(count) || start < 1 || count < 1 || start + count > 81) return null;
+      const gita = /^reader\/bhagavad-gita\/chapter-([1-9]|1[0-8])\/$/.exec(path);
+      const chalisa = path === 'reader/hanuman-chalisa/chapter-1/';
+      if (!(gita && prefix === 'gita-' + gita[1] + '-' && label === 'Verse' && start === 1) &&
+          !(chalisa && ((prefix === 'chalisa-doha-' && label === 'Doha' &&
+            ((start === 1 && count === 2) || (start === 3 && count === 1))) ||
+            (prefix === 'chalisa-chaupai-' && label === 'Chaupai' && start === 1 && count === 40)))) return null;
+      return {path, prefix, label, start, count};
+    };
+    const sync = () => {
+      const r = range();
+      passage.replaceChildren(...(r ? Array.from({length:r.count}, (_, i) => {
+        const n = r.start + i;
+        return new Option(r.label + ' ' + n, String(n));
+      }) : []));
+      button.disabled = passage.disabled = !r;
+      status.textContent = r ? '' : 'This section is unavailable. Use Browse all verse links below.';
+    };
+    group.addEventListener('change', sync, {signal});
+    form.addEventListener('submit', event => {
+      const r = range(), n = Number(passage.value);
+      if (!r || !Number.isInteger(n) || n < r.start || n >= r.start + r.count) {
+        event.preventDefault();
+        status.textContent = 'Choose an available verse or use Browse all verse links below.';
+        return;
+      }
+      event.preventDefault();
+      location.assign(new URL(r.path + '#' + r.prefix + n, siteRoot).href);
+    }, {signal});
+    sync();
+    form.hidden = false;
+  }
   function initReaderHub() {
     const panel = document.querySelector('[data-reader-hub-resume]');
     const link = panel?.querySelector('[data-reader-hub-continue]');
     if (!link) return () => {};
     const controller = new AbortController();
+    initVerseIndex(controller.signal);
     const render = () => {
       panel.hidden = true;
       link.removeAttribute('href');
@@ -419,7 +463,55 @@
       },{signal:controller.signal});
       window.addEventListener('hashchange',()=>revealPassage(location.hash.slice(1)),{signal:controller.signal});
       on('[data-reader-clear]','click',()=>persist(value=>({...value,...(byId.has(primary)?{bookmark:false,read:false}:{}),history:[],passages:{...value.passages,...Object.fromEntries(passages.map(p=>[p.id,{...value.passages?.[p.id],bookmark:false,read:false}]))}})));
-      on('[data-reader-print]','click',()=>window.print());
+      function selectedExport() {
+        const meta=q('[data-reader-edition-export]');
+        const original=active?.querySelector(':scope > .hdc-verse');
+        if(!meta || !original)return null;
+        const url=new URL(location.pathname,location.origin);url.hash=active.id;
+        const words=[...original.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
+        const heading=active.querySelector('h2')?.textContent.trim()||active.id;
+        const title=meta.dataset.exportBookTitle||readerTitles[root.dataset.readerBook]||root.dataset.readerBook;
+        const label=heading.startsWith(title)?heading:title+' · '+heading;
+        const credits=[meta.querySelector('[data-export-name]').textContent.trim(),
+          meta.querySelector('[data-export-license]').textContent.trim(),
+          ...[...meta.querySelectorAll('a[href]')].map(a=>a.textContent.trim()+': '+a.href)];
+        if(!words||!credits[0]||!credits[1])return null;
+        return {label, words, language:original.getAttribute('lang'), credits, url:url.href};
+      }
+      on('[data-reader-copy-full]','click',async()=>{
+        const x=selectedExport();if(!x)return;
+        const copy=[x.label,x.words,x.credits.join('\n'),x.url].join('\n\n');
+        try{
+          if(!navigator.clipboard?.writeText)throw new Error('manual');
+          await navigator.clipboard.writeText(copy);
+          if(root.isConnected)status.textContent='Original passage and edition credits copied.';
+        }catch(_){
+          if(!root.isConnected)return;
+          const field=q('[data-reader-full-fallback]');
+          if(!field)return;
+          field.hidden=false;const box=field.querySelector('textarea');
+          box.value=copy;box.focus();box.select();
+          status.textContent='Copy the passage and edition credits from the box below.';
+        }
+      });
+      on('[data-reader-print]','click',()=>{
+        const x=selectedExport();
+        if(!x){window.print();return;}
+        document.querySelector('#dhc-passage-print')?.remove();
+        const panel=document.createElement('section');panel.id='dhc-passage-print';
+        const add=(tag,content)=>{const node=document.createElement(tag);node.textContent=content;panel.append(node);return node;};
+        add('h1',x.label);
+        const original=add('p',x.words);
+        if(x.language)original.setAttribute('lang',x.language);
+        original.className='dhc-print-original';
+        for(const entry of x.credits)add('p',entry);
+        add('p',x.url);
+        document.body.append(panel);document.body.classList.add('dhc-passage-printing');
+        const clean=()=>{panel.remove();if(!document.querySelector('#dhc-passage-print'))document.body.classList.remove('dhc-passage-printing');};
+        window.addEventListener('afterprint',clean,{once:true});
+        window.addEventListener('pagehide',clean,{once:true});
+        try{window.print();}catch(_){clean();status.textContent='Print is unavailable in this browser.';}
+      });
       on('[data-reader-cite]','click',async()=>{
         const href=readingLink(location.pathname,active.id);
         const title=readerTitles[root.dataset.readerBook];

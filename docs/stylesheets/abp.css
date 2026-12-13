@@ -1247,3 +1247,21 @@ html.abp-cards .md-typeset .abp-catalogue-card-note { display: block; }
 .md-typeset .hdc-work-room__id { display: block; overflow-wrap: anywhere; font-size: .73rem; color: var(--abp-ink-3); }
 .md-typeset .hdc-work-room a { text-decoration: underline; text-underline-offset: .12em; }
 .md-typeset .hdc-work-room a:focus-visible { outline: 2px solid var(--abp-focus); outline-offset: 2px; }
+
+/* Availability is gated by the Round 1 route; normal Reader motion is unchanged. */
+.hdc-routine { max-inline-size: 38rem; }
+.hdc-routine [hidden] { display: none !important; }
+.hdc-routine fieldset { min-inline-size: 0; margin-block: .95rem; padding: .72rem 1rem; border: 1px solid currentColor; border-radius: .65rem; }
+.hdc-routine legend { font-weight: 650; padding-inline: .36rem; }
+.hdc-routine label { display: flex; align-items: center; gap: .65rem; min-block-size: 44px; cursor: pointer; }
+.hdc-routine input { inline-size: 1.125rem; block-size: 1.125rem; flex-shrink: 0; }
+.hdc-routine .abp-btn { min-block-size: 44px; margin-block: .25rem; }
+.hdc-routine :is(input,button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Optional Round 1 note controls are scoped and preserve the reading surface. */
+[data-local-desk] [hidden] { display:none !important; }
+[data-local-desk] form label { display:block; margin-block:.6rem; }
+[data-local-desk] form :is(textarea, select) { display:block; width:min(100%,40rem); min-height:44px; margin-block:.3rem; padding:.4em .6em; border:1px solid currentColor; border-radius:.4rem; background:var(--md-default-bg-color); color:var(--md-default-fg-color); }
+[data-local-desk] form :is(textarea, select, button):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+[data-local-desk] button { min-height:44px; }
+.dhc-local-note-text { white-space:pre-wrap; overflow-wrap:anywhere; }

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Independent reviewer (name withheld at their request)",
+    "reviewedOn": "2026-12-13",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/review/gita-2-47/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition (G. A. Natesan & Co., Madras, October 1922), printed p. 35. Public-domain original English printed translation; punctuation unchanged, printed verse number omitted because the Reader labels the passage. Facsimile and source credits appear in the linked review record."
+  },
+  "translations": {
+    "gita-2-47": {
+      "sourceSha256": "689fb735373e60bc395c8f469ce7c57f9711419e353fbae5b1d23d176af6e362",
+      "text": "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached."
+    }
+  }
+}

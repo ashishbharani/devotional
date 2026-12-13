@@ -20,8 +20,10 @@ class ReleaseWitnessTest(unittest.TestCase):
             file = self.get(path)
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_text("".join(f'<span id="{i}"></span>' for i in ids) + SOURCES.get(path, ""), encoding="utf-8")
-        self.get(ASSET).parent.mkdir()
-        self.get(ASSET).write_bytes(b"// exact candidate")
+        for path in EXPECTED:
+            if path not in HTML_WITNESSES:
+                self.get(path).parent.mkdir(parents=True, exist_ok=True)
+                self.get(path).write_bytes(b"// exact candidate")
         self.witness = capture(self.site, COMMIT)
 
     def verify(self, reader=None, attempts=1):

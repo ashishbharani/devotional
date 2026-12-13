@@ -21,6 +21,10 @@ HTML_WITNESSES = {
     "library/": ("hdc-library-query",),
     "panchang/": ("abp-panchang-location-full",),
     "reader/bhagavad-gita/chapter-2/": ("gita-2-47",),
+    "reader/review/gita-2-47/": (),
+    "reader/reading-plans/": (),
+    "reader/compare-gita-editions/": (),
+    "tools/todays-practice/": (),
     "works/hanuman-chalisa/": (),
     "reader/hanuman-chalisa/chapter-1/": ("chalisa-chaupai-1", "chalisa-chaupai-40"),
     "tools/puja-companion/": (),
@@ -34,7 +38,11 @@ REQUIRED_LINKS = (
     ("works/hanuman-chalisa/", HANUMAN + "#work-HDL2-CWID-25F980F2BD34A2107382"),
 )
 ASSET = "javascripts/universal-search.js"
-EXPECTED = (*HTML_WITNESSES, ASSET)
+ROUND1_ASSETS = (
+    "assets/reader-translations/bhagavad-gita/en.json",
+    "javascripts/reader-translations.js",
+)
+EXPECTED = (*HTML_WITNESSES, ASSET, *ROUND1_ASSETS)
 COMMIT = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 MAX_BYTES = 8 * 1024 * 1024

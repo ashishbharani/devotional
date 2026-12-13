@@ -436,3 +436,22 @@ document.querySelectorAll('.gallery').forEach(scene=>{
  const wash=document.createElement('span');wash.className='scene-wash';wash.setAttribute('aria-hidden','true');
  wash.style.setProperty('--echo','url("'+art.src+'")');scene.prepend(wash);
 });
+
+// The optional guide points to the real offering controls, never starts one.
+const darshanGuide = shrine.querySelector('[data-darshan-guide]');
+if (darshanGuide) {
+ const targets = new Set(['diya','temple-bell','offer-flowers']);
+ for (const button of darshanGuide.querySelectorAll('[data-guide-focus]')) {
+  if (!targets.has(button.dataset.guideFocus)) continue;
+  const target = shrine.querySelector('#'+button.dataset.guideFocus);
+  if (!target) continue;
+  button.hidden = false;
+  button.addEventListener('click', () => target.focus());
+ }
+ const close = darshanGuide.querySelector('[data-guide-close]');
+ close.hidden = false;
+ close.addEventListener('click', () => {
+  darshanGuide.open = false;
+  darshanGuide.querySelector('summary').focus();
+ });
+}

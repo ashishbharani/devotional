@@ -20,19 +20,31 @@ def additions_enabled():
     return os.getenv("HDC_READER_ADDITIONS") == "1" and os.getenv("HDC_CINEMATIC_REVIEW") == "1"
 
 
+def verse_index_enabled():
+    return additions_enabled() and os.getenv("HDC_ROUND1_PREVIEW") == "1"
+
+
 def addition_metadata():
     if not additions_enabled():
         return {}
     doc = json.loads((ADDITIONS / "edition-sources.json").read_text(encoding="utf-8"))
     if doc["schema"] != 1:
         raise ValueError("Unsupported Reader addition manifest")
-    return doc["editions"]
+    editions = doc["editions"]
+    if verse_index_enabled():
+        extra = json.loads((ADDITIONS / "edition-sources-round1.json").read_text(encoding="utf-8"))
+        if extra["schema"] != 1 or editions.keys() & extra["editions"].keys():
+            raise ValueError("Unsupported or duplicate Round 1 edition manifest entries")
+        editions = {**editions, **extra["editions"]}
+    return editions
 
 
 def addition_assets():
     metadata = addition_metadata()
     if metadata:
         yield ADDITIONS / "edition-sources.json"
+        if verse_index_enabled():
+            yield ADDITIONS / "edition-sources-round1.json"
         yield ADDITIONS / "HANUMAN-MIT.txt"
         for entry in metadata.values():
             yield ADDITIONS / entry["download"]
@@ -44,6 +56,7 @@ def source_credit(book, relative):
         return ""
     esc = html.escape
     asset = relative("assets/reader-books").rstrip("/") + "/"
+    manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
         license_url = asset + license_url
@@ -52,7 +65,7 @@ def source_credit(book, relative):
             f'<p><a href="{esc(entry["sourceUrl"])}">{esc(entry["credit"])}</a> · '
             f'<a href="{esc(license_url)}">{esc(entry["license"])}</a> · '
             f'<a href="{esc(asset + entry["download"])}">Edition data</a> · '
-            f'<a href="{esc(asset + "edition-sources.json")}">Source manifest</a></p></details>')
+            f'<a href="{esc(asset + manifest)}">Source manifest</a></p></details>')
 
 
 def language_label(book):
@@ -119,6 +132,86 @@ def pages(book):
     return result
 
 
+def verse_index_groups(books):
+    """Compact chapter/section ranges derived from the emitted passage IDs."""
+    indexed = []
+    for book in books:
+        slug = book["id"]
+        if slug == "bhagavad-gita":
+            groups = []
+            for page in pages(book):
+                chapter = page["chapter"]["number"]
+                groups.append((f"Chapter {chapter}", page["path"], f"gita-{chapter}-", "Verse", 1, page["passages"]))
+        elif slug == "hanuman-chalisa":
+            page, = pages(book)
+            passages = page["passages"]
+            groups = [
+                ("Opening dohas", page["path"], "chalisa-doha-", "Doha", 1, passages[:2]),
+                ("Chaupais", page["path"], "chalisa-chaupai-", "Chaupai", 1, passages[2:-1]),
+                ("Closing doha", page["path"], "chalisa-doha-", "Doha", 3, passages[-1:]),
+            ]
+        else:
+            continue
+        for _, path, prefix, _, start, entries in groups:
+            expected = [f"{prefix}{i}" for i in range(start, start + len(entries))]
+            if not entries or [p["id"] for p in entries] != expected:
+                raise ValueError(f"Reader verse index does not match {path} {prefix}")
+        indexed.append((book["title"], groups))
+    return indexed
+
+
+def verse_index_form(books):
+    """The compact selector has one option per chapter, never per text body."""
+    esc = html.escape
+    out = [
+        '<section aria-labelledby="reader-verse-index-title"><h2 id="reader-verse-index-title">Verse index</h2>',
+        '<p>Go straight to a numbered verse or passage in the hosted edition.</p>',
+        '<form data-reader-verse-index action="verse-index/" hidden>',
+        '<p><label for="reader-index-group">Scripture and chapter</label> ',
+        '<select id="reader-index-group" data-reader-index-group>',
+    ]
+    for title, groups in verse_index_groups(books):
+        out.append(f'<optgroup label="{esc(title)}">')
+        for name, path, prefix, label, start, entries in groups:
+            out.append(
+                f'<option value="{esc(prefix + str(start))}" data-path="{esc(path)}" '
+                f'data-prefix="{esc(prefix)}" data-label="{esc(label)}" data-start="{start}" '
+                f'data-count="{len(entries)}">{esc(name)}</option>'
+            )
+        out.append('</optgroup>')
+    out += [
+        '</select></p><p><label for="reader-index-passage">Verse or passage</label> ',
+        '<select id="reader-index-passage" data-reader-index-passage></select></p>',
+        '<p><button type="submit">Open verse</button></p>',
+        '<p role="status" data-reader-index-status></p></form>',
+        '<p><a href="verse-index/">Browse all verse links</a></p></section>',
+    ]
+    return "\n".join(out)
+
+
+def verse_index_page(books):
+    """Native links remain usable without JavaScript and load only on request."""
+    esc = html.escape
+    out = [
+        '# Verse index', '', '<div markdown="0">',
+        '<p><a href="../">Back to Sacred Reader</a></p>',
+        '<p>Choose a chapter or section, then open a verse. The numbering follows the hosted edition.</p>',
+    ]
+    for title, groups in verse_index_groups(books):
+        out.append(f'<h2>{esc(title)}</h2>')
+        for name, path, _, label, start, entries in groups:
+            relative = path.removeprefix("reader/")
+            out.append(f'<details class="hdc-practice-details"><summary>{esc(name)} · {len(entries)} passages</summary><ul>')
+            out.extend(
+                f'<li><a href="../{esc(relative)}#{esc(p["id"])}">{esc(label)} {i}</a></li>'
+                for i, p in enumerate(entries, start)
+            )
+            out.append('</ul></details>')
+    out.append('</div>')
+    return "\n".join(out)
+
+
+
 def hub():
     from hooks.reader_translations import review_inventory
     books = load_books()
@@ -130,6 +223,9 @@ def hub():
            '<section aria-label="Complete original-language books" markdown="0">',
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
+           *([verse_index_form(books)] if verse_index_enabled() else []),
+           *(['<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>'] if verse_index_enabled() else []),
+           *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
            '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
     for book in books:
@@ -178,8 +274,8 @@ def contents(book):
     return '\n'.join(out)
 
 
-def controls():
-    return '''<div class="hdc-practice-controls">
+def controls(export_enabled=False):
+    markup = '''<div class="hdc-practice-controls">
 <label hidden>Reading passage <select data-reader-select></select></label>
 <button type="button" data-bookmark aria-pressed="false">Bookmark passage</button>
 <button type="button" data-read aria-pressed="false">Mark passage read</button>
@@ -197,6 +293,10 @@ def controls():
 <p><a href="#" data-reader-global-continue hidden>Continue last saved reading page</a></p>
 <p><a href="#" data-reader-continue hidden>Continue saved passage on this page</a></p>
 <p data-reader-empty hidden>No matching passage on this reading page.</p>'''
+    if export_enabled:
+        marker = '<button type="button" data-reader-print>Print passage</button>'
+        markup = markup.replace(marker, '<button type="button" data-reader-copy-full>Copy passage with source</button>' + marker)
+    return markup
 
 
 
@@ -276,10 +376,35 @@ def render(book, page, all_pages):
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
     original_script = ' data-reader-roman-original' if book["language"] == "sa-Latn" and book.get("edition") else ""
     back_label = "Edition overview" if book["id"] == "hanuman-chalisa" else "Choose another chapter"
+    export_markup = ""
+    if verse_index_enabled():
+        from hooks.reader_passage_export import credits
+        from hooks.reader_glossary import panel as glossary
+        export_markup = credits(book, page, relative)
+    parallel_controls = (
+        '<div class="hdc-reader-language" data-reader-parallel-controls hidden>'
+        '<label>Reading language <select data-reader-parallel aria-describedby="reader-parallel-hint">'
+        '<option value="original" selected>Original text only</option><option value="interface">Match site language</option>'
+        '<option value="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="mr" lang="mr">मराठी</option>'
+        '<option value="gu" lang="gu">ગુજરાતી</option><option value="bn" lang="bn">বাংলা</option>'
+        '<option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="te" lang="te">తెలుగు</option>'
+        '<option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option>'
+        '<option value="ta" lang="ta">தமிழ்</option></select></label>'
+        '<p id="reader-parallel-hint">The original stays visible. Only reviewed translations appear, where available.</p>'
+        '</div>'
+    ) if verse_index_enabled() else ""
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', listen_panel(book, page, relative), controls(),
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', listen_panel(book, page, relative), controls(bool(export_markup)), parallel_controls, export_markup,
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+    if verse_index_enabled():
+        from hooks.reader_speaker_view import panel as speaker_view
+        out.append(speaker_view(book, page))
+        from hooks.reader_private_notes import annotations
+        out.append(annotations())
+        if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 13:
+            target = relative("reader/compare-gita-editions")
+            out.append(f'<p><a href="{esc(target)}">Compare chapter 13 edition numbering</a></p>')
     if page.get("sections"):
         out.append('<nav aria-label="Chalisa sections"><ul>' +
                    ''.join(f'<li><a href="#{esc(pid)}">{esc(label)}</a></li>' for pid,label in page["sections"].items()) + '</ul></nav>')
@@ -290,10 +415,17 @@ def render(book, page, all_pages):
         if passage["id"] in page.get("sections", {}):
             out.append(f'<h2 class="hdc-reader-section-title">{esc(page["sections"][passage["id"]])}</h2>')
         lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p></details><p><a href="#{passage["id"]}">Permanent passage link</a></p></article>')
+        terms = glossary(book, passage) if verse_index_enabled() else ""
+        translation_credit = ""
+        if verse_index_enabled() and passage["id"] == "gita-2-47":
+            review = relative("reader/review/gita-2-47")
+            translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a></p>{terms}</article>')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
+    if export_markup:
+        out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
     index = all_pages.index(page)
     out.append('<nav aria-label="Book reading order"><ul>')
     for label, neighbour in [('Previous reading page', index - 1), ('Next reading page', index + 1)]:
