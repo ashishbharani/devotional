@@ -4,7 +4,8 @@ function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
 let currentRoom;
 document.querySelectorAll('[data-room-link]').forEach(link=>{link.href='#'+link.dataset.roomLink;});
 function select(focus=false){
- const selected=anchors.find(a=>a.hash===location.hash)||
+ // Only fragment links select a room; page links such as Tools have no hash.
+ const selected=anchors.find(a=>a.hash&&a.hash===location.hash)||
    (location.hash==='#main'&&anchors.find(a=>a.hash==='#'+currentRoom))||home;
  [home,...anchors].forEach(a=>a===selected?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
  const view=selected.hash.slice(1);root.dataset.roomActive=view;

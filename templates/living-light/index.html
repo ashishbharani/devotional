@@ -1315,17 +1315,17 @@ html[data-tone]:not([data-clear]) [data-light-entry] :is(.atlas-directory,.dhc-d
  .taskbar .tabs a {min-height:44px}
  .preview-note{margin-block:.52rem .36rem}
 }
-@media (min-width: 340px) and (max-width: 620px) {
+@media (min-width: 380px) and (max-width: 620px) {
  html:not([data-comfort="largest"]) .taskbar .tabs,
  html:not([data-comfort="largest"]) .taskbar .tabs:has([aria-current]){
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
  }
  html:not([data-comfort="largest"]) .taskbar .tabs a{
   width:auto;padding:.2rem .08rem;font-size:clamp(.67rem,3.25vw,.78rem);
  }
  html:not([data-comfort="largest"]) .taskbar .tabs .track{display:none}
 }
-@media (max-width: 339px), (max-width: 620px) and (max-height:510px) {
+@media (max-width: 379px), (max-width: 620px) and (max-height:510px) {
  .taskbar .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:620px) {
@@ -1570,7 +1570,7 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
 <a class="skip" href="#main">Skip to devotional content</a>
 <header class="taskbar"><div class="shell nav-inner">
 <a class="brand" href="#welcome" aria-label="Divine Hindu Cosmos, home" aria-current="location"><img src="assets/living-light/31adb186ec68cff4.png" alt=""><span>Divine Hindu Cosmos<small>Devotional sanctuary</small></span></a>
-<nav class="tabs" aria-label="Main navigation"><span class="track" aria-hidden="true"></span><a href="#darshan"><span class="tabmark" aria-hidden="true">◈</span>Darshan</a><a href="./find/" data-room-link="find"><span class="tabmark" aria-hidden="true">⌕</span>Find</a><a href="./library/" data-room-link="library"><span class="tabmark" aria-hidden="true">▤</span>Library</a><a href="./reader/" data-room-link="reader"><span class="tabmark" aria-hidden="true">✧</span>Reader</a><a href="./panchang/" data-room-link="panchang"><span class="tabmark" aria-hidden="true">☾</span>Panchang</a></nav>
+<nav class="tabs" aria-label="Main navigation"><span class="track" aria-hidden="true"></span><a href="#darshan"><span class="tabmark" aria-hidden="true">◈</span>Darshan</a><a href="./find/" data-room-link="find"><span class="tabmark" aria-hidden="true">⌕</span>Find</a><a href="./library/" data-room-link="library"><span class="tabmark" aria-hidden="true">▤</span>Library</a><a href="./reader/" data-room-link="reader"><span class="tabmark" aria-hidden="true">✧</span>Reader</a><a href="./panchang/" data-room-link="panchang"><span class="tabmark" aria-hidden="true">☾</span>Panchang</a><a href="./tools/" data-home-tools><span class="tabmark" aria-hidden="true">▦</span>Tools</a></nav>
 <button type="button" class="motion" id="screen-comfort" aria-haspopup="dialog" hidden>Screen comfort</button></div></header>
 <main class="shell" id="main" tabindex="-1"><p class="preview-note">Divine Hindu Cosmos · The Living Light</p>
 <section id="welcome" data-room="welcome" aria-labelledby="ghat-home-title">
