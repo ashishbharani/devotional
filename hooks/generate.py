@@ -1940,7 +1940,7 @@ def on_post_build(config, **kw):
         "navigation-corner-light.webp", "navigation-corner-dark.webp", "navigation-lotus-clear.webp",
         "navigation-corner-light-right.webp", "navigation-corner-dark-right.webp",
         "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-512-v2.png", "apple-touch-icon.png",
-        "pwa-shrine-192-burgundy-v2.png", "pwa-shrine-512-burgundy-v2.png",
+        "pwa-tab-192-31adb186-v1.png", "pwa-tab-512-31adb186-v1.png",
     ))
     if PRACTICE_PREVIEW:
         shell.extend([bundle, "assets/stylesheet-bundle.json"])

@@ -230,39 +230,41 @@ def main() -> int:
         require(pixels[:4] == bytes((*BACKGROUND, 255)),
                 "maskable icon must retain the full-bleed burgundy background", errors)
     manifest = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8"))
-    # Install choices have the historic burgundy field; transparent originals remain available.
+    # Android install choices match the owner's approved browser-tab artwork.
+    # It uses the full motif; don't label it maskable and let Android clip it.
+    from hashlib import sha256
+    tab_asset = "assets/living-light/31adb186ec68cff4.png"
+    tab_source = site / tab_asset
+    require(tab_source.is_file(), "reviewed tab artwork is missing", errors)
+    if tab_source.is_file():
+        require(sha256(tab_source.read_bytes()).hexdigest() == "31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c",
+                "browser-tab artwork changed, review launcher artwork", errors)
     expected_icons = [
-        ("pwa-shrine-192-burgundy-v2.png", 192, "any"),
-        ("pwa-shrine-512-burgundy-v2.png", 512, "any"),
+        ("pwa-tab-192-31adb186-v1.png", 192, "f54ecb1c35b0bd4a89234a5a9a99d359603a23b22110bded6f452074a6a0a978"),
+        ("pwa-tab-512-31adb186-v1.png", 512, "f3f53797044176717ae598699fc5be4d574e07b682fe93c19d8cdc08228dbd6c"),
     ]
+    require(all(manifest.get(key) == "/devotional/" for key in ("id", "start_url", "scope")),
+            "PWA install identity changed", errors)
     worker = (site / "sw.js").read_text(encoding="utf-8")
     actual = [(icon.get("src"), icon.get("sizes"), icon.get("type"), icon.get("purpose", "any"))
               for icon in manifest.get("icons", [])]
-    require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", purpose)
-                       for name, size, purpose in expected_icons],
-            "PWA manifest must point to only the two burgundy-backed shrine icon variants", errors)
-    for name, size, purpose in expected_icons:
+    require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", "any")
+                       for name, size, _ in expected_icons],
+            "PWA manifest must point to only the reviewed browser-tab icon variants", errors)
+    for name, size, digest in expected_icons:
         file = brand / name
         require(file.is_file(), f"new PWA icon missing: {name}", errors)
         require(f"assets/images/hdc-brand/{name}" in worker,
                 f"new PWA icon missing from offline shell: {name}", errors)
+        require((brand / f"pwa-shrine-{size}-burgundy-v2.png").is_file(),
+                f"previous launcher artwork must remain available: {size}", errors)
         if not file.is_file():
             continue
         data = file.read_bytes()
         width, height, pixels = decode_rgba_png(data)
         require((width, height) == (size, size), f"bad PWA icon dimensions: {name}", errors)
-        require(pixels[:4] == bytes((*BACKGROUND, 255)) and all(a == 255 for a in pixels[3::4]),
-                f"shrine icon must have a full-bleed burgundy field: {name}", errors)
-        original = brand / f"pwa-shrine-{size}-v1.png"
-        require(original.is_file(), f"transparent source must remain available: {size}", errors)
-        if original.is_file():
-            ow, oh, rgba = decode_rgba_png(original.read_bytes())
-            require((ow, oh) == (width, height) and rgba[3] == 0 and 255 in rgba[3::4],
-                    f"transparent shrine geometry changed: {name}", errors)
-            require(all(pixels[i + k] == (rgba[i + k] * rgba[i + 3] +
-                        BACKGROUND[k] * (255 - rgba[i + 3]) + 127) // 255
-                        for i in range(0, len(rgba), 4) for k in range(3)),
-                    f"published shrine must change only by burgundy compositing: {name}", errors)
+        require(sha256(data).hexdigest() == digest and 0 in pixels[3::4] and 255 in pixels[3::4],
+                f"launcher rendition differs from the reviewed transparent browser-tab artwork: {name}", errors)
     require("assets/images/hdc-brand/pwa-shrine-maskable-512-v1.png" not in worker,
             "retired burgundy-backed shrine must not be in the offline install shell", errors)
     require(MASKABLE_FILL >= .7, "maskable artwork is still too small", errors)
