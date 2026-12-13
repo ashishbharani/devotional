@@ -55,10 +55,27 @@ try {
         assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),"#"+key);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" "+mode+" "+key);
       }
+      const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
+      assert.equal(await tools.getAttribute("href"),"./tools/");
+      assert.equal(await tools.getAttribute("aria-current"),null);
+      const box=await tools.boundingBox();
+      assert(box && box.width>=44 && box.height>=44 && box.y>=0 && box.y+box.height<=170,JSON.stringify({width,mode,box}));
+      await tools.focus();
+      await p.keyboard.press("Enter");
+      await p.waitForURL(base+"tools/");
+      assert(await p.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());
+      await p.goto(base,{waitUntil:"domcontentloaded"});
     }
     assert.deepEqual(errors,[]);
     await p.close();
   }
+  const noJs = await browser.newPage({viewport:{width:320,height:740},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
+  await noJs.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
+  await noJs.goto(base,{waitUntil:"domcontentloaded"});
+  await noJs.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true}).tap();
+  await noJs.waitForURL(base+"tools/");
+  assert(await noJs.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());
+  await noJs.close();
   const p = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
   await p.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
   await p.goto(base+"#darshan");
