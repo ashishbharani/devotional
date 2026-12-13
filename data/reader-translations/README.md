@@ -20,7 +20,9 @@ proxied or machine-translated by this site's local language selector. Obtain
 independent reuse rights and an authorized source corpus before importing an
 additional text.
 
-## Reviewed pack format (NO actual packs approved yet)
+## Reviewed pack format
+
+A single reviewed passage (Bhagavad Gita 2.47, Annie Besant’s English) is kept in the separately gated Round 1 directory. The reviewer’s identity and review correspondence are not included in public assets.
 
 Place a JSON file at `data/reader-translations/<book-id>/<language>.json`
 only after human review and source/rights clearance. The builder accepts

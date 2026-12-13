@@ -1,0 +1,2846 @@
+{
+  "schema": 1,
+  "id": "brahma-sutra",
+  "title": "Brahma Sutra",
+  "language": "sa-Latn",
+  "license": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Adhyāya 1 · Pāda 1",
+      "group": "Adhyāya 1",
+      "passages": [
+        {
+          "id": "brahma-sutra-1-1-1",
+          "label": "Brahma Sutra 1.1.1",
+          "text": "athāto brahmajijñāsā"
+        },
+        {
+          "id": "brahma-sutra-1-1-2",
+          "label": "Brahma Sutra 1.1.2",
+          "text": "janmādyasya yataḥ"
+        },
+        {
+          "id": "brahma-sutra-1-1-3",
+          "label": "Brahma Sutra 1.1.3",
+          "text": "śāstrayonitvāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-4",
+          "label": "Brahma Sutra 1.1.4",
+          "text": "tat tu samanvayāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-5",
+          "label": "Brahma Sutra 1.1.5",
+          "text": "īkṣater nāśabdam"
+        },
+        {
+          "id": "brahma-sutra-1-1-6",
+          "label": "Brahma Sutra 1.1.6",
+          "text": "gauṇaś cen nātmaśabdāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-7",
+          "label": "Brahma Sutra 1.1.7",
+          "text": "tanniṣṭhasya mokṣopadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-8",
+          "label": "Brahma Sutra 1.1.8",
+          "text": "heyatvāvacanāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-1-9",
+          "label": "Brahma Sutra 1.1.9",
+          "text": "pratijñāvirodhāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-10",
+          "label": "Brahma Sutra 1.1.10",
+          "text": "svāpyayāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-11",
+          "label": "Brahma Sutra 1.1.11",
+          "text": "gatisāmānyāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-12",
+          "label": "Brahma Sutra 1.1.12",
+          "text": "śrutatvāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-1-13",
+          "label": "Brahma Sutra 1.1.13",
+          "text": "ānandamayo 'bhyāsāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-14",
+          "label": "Brahma Sutra 1.1.14",
+          "text": "vikāraśabdān neti cen na prācuryāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-15",
+          "label": "Brahma Sutra 1.1.15",
+          "text": "taddhetuvyapadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-1-16",
+          "label": "Brahma Sutra 1.1.16",
+          "text": "māntravarṇikameva ca gīyate"
+        },
+        {
+          "id": "brahma-sutra-1-1-17",
+          "label": "Brahma Sutra 1.1.17",
+          "text": "netaro 'nupapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-1-18",
+          "label": "Brahma Sutra 1.1.18",
+          "text": "bhedavyapadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-1-19",
+          "label": "Brahma Sutra 1.1.19",
+          "text": "kāmāc ca nānumānāpekṣā"
+        },
+        {
+          "id": "brahma-sutra-1-1-20",
+          "label": "Brahma Sutra 1.1.20",
+          "text": "asminn asya ca tadyogaṃ śāsti"
+        },
+        {
+          "id": "brahma-sutra-1-1-21",
+          "label": "Brahma Sutra 1.1.21",
+          "text": "antas taddharmopadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-22",
+          "label": "Brahma Sutra 1.1.22",
+          "text": "bhedavyapadeśāc cānyaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-1-23",
+          "label": "Brahma Sutra 1.1.23",
+          "text": "ākāśas talliṅgāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-24",
+          "label": "Brahma Sutra 1.1.24",
+          "text": "ata eva prāṇaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-1-25",
+          "label": "Brahma Sutra 1.1.25",
+          "text": "jyotiś caraṇābhidhānāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-26",
+          "label": "Brahma Sutra 1.1.26",
+          "text": "chando 'bhidhānān neti cen na tathā ceto'rpaṇanigadāt tathā hi darśanam"
+        },
+        {
+          "id": "brahma-sutra-1-1-27",
+          "label": "Brahma Sutra 1.1.27",
+          "text": "bhūtādipādavyapadeśopapatteś caivam"
+        },
+        {
+          "id": "brahma-sutra-1-1-28",
+          "label": "Brahma Sutra 1.1.28",
+          "text": "upadeśabhedān neti cen nobhayasminn apy avirodhāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-29",
+          "label": "Brahma Sutra 1.1.29",
+          "text": "prāṇas tathānugamāt"
+        },
+        {
+          "id": "brahma-sutra-1-1-30",
+          "label": "Brahma Sutra 1.1.30",
+          "text": "na vaktur ātmopadeśād iti ced adhyātmasaṃbandhabhūmā hy asmin"
+        },
+        {
+          "id": "brahma-sutra-1-1-31",
+          "label": "Brahma Sutra 1.1.31",
+          "text": "śāstradṛṣṭyā tūpadeśo vāmadevavat"
+        },
+        {
+          "id": "brahma-sutra-1-1-32",
+          "label": "Brahma Sutra 1.1.32",
+          "text": "jīvamukhyaprāṇaliṅgān neti cen nopāsātraividhyādāśritatvād iha tadyogāt"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Adhyāya 1 · Pāda 2",
+      "group": "Adhyāya 1",
+      "passages": [
+        {
+          "id": "brahma-sutra-1-2-1",
+          "label": "Brahma Sutra 1.2.1",
+          "text": "sarvatra prasiddhopadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-2",
+          "label": "Brahma Sutra 1.2.2",
+          "text": "vivakṣitaguṇopapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-3",
+          "label": "Brahma Sutra 1.2.3",
+          "text": "anupapattes tu na śārīraḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-4",
+          "label": "Brahma Sutra 1.2.4",
+          "text": "karmakartṛvyapadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-5",
+          "label": "Brahma Sutra 1.2.5",
+          "text": "śabdaviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-6",
+          "label": "Brahma Sutra 1.2.6",
+          "text": "smṛteś ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-7",
+          "label": "Brahma Sutra 1.2.7",
+          "text": "arbhakaustvāt tadvyapadeśāc ca neti cen na nicāyyatvād evaṃ vyomavac ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-8",
+          "label": "Brahma Sutra 1.2.8",
+          "text": "saṃbhogaprāptir iti cen na vaiśeṣyāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-9",
+          "label": "Brahma Sutra 1.2.9",
+          "text": "attā carācaragrahaṇāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-10",
+          "label": "Brahma Sutra 1.2.10",
+          "text": "prakaraṇāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-11",
+          "label": "Brahma Sutra 1.2.11",
+          "text": "guhāṃ praviṣṭāv ātmānau hi taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-12",
+          "label": "Brahma Sutra 1.2.12",
+          "text": "viśeṣaṇāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-13",
+          "label": "Brahma Sutra 1.2.13",
+          "text": "antara upapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-14",
+          "label": "Brahma Sutra 1.2.14",
+          "text": "sthānādivyapadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-15",
+          "label": "Brahma Sutra 1.2.15",
+          "text": "sukhaviśiṣṭābhidhānād eva ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-16",
+          "label": "Brahma Sutra 1.2.16",
+          "text": "ata eva ca sa brahma"
+        },
+        {
+          "id": "brahma-sutra-1-2-17",
+          "label": "Brahma Sutra 1.2.17",
+          "text": "śrutopaniṣatkagatyabhidhānāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-18",
+          "label": "Brahma Sutra 1.2.18",
+          "text": "anavasthiter asaṃbhavāc ca netaraḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-19",
+          "label": "Brahma Sutra 1.2.19",
+          "text": "antaryāmyadhidaivādhilokādiṣu taddharmavyapadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-20",
+          "label": "Brahma Sutra 1.2.20",
+          "text": "na ca smārtam ataddharmābhilāpāc chārīraś ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-21",
+          "label": "Brahma Sutra 1.2.21",
+          "text": "ubhaye 'pi hi bhedenainam adhīyate"
+        },
+        {
+          "id": "brahma-sutra-1-2-22",
+          "label": "Brahma Sutra 1.2.22",
+          "text": "adṛśyatvādiguṇako dharmokteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-23",
+          "label": "Brahma Sutra 1.2.23",
+          "text": "viśeṣaṇabhedavyapadeśābhyāṃ ca netarau"
+        },
+        {
+          "id": "brahma-sutra-1-2-24",
+          "label": "Brahma Sutra 1.2.24",
+          "text": "rūpopanyāsāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-25",
+          "label": "Brahma Sutra 1.2.25",
+          "text": "vaiśvānaraḥ sādhāraṇaśabdaviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-1-2-26",
+          "label": "Brahma Sutra 1.2.26",
+          "text": "smaryamāṇam anumānaṃ syād iti"
+        },
+        {
+          "id": "brahma-sutra-1-2-27",
+          "label": "Brahma Sutra 1.2.27",
+          "text": "śabdādibhyo 'ntaḥpratiṣṭhānāc ca neti cen na tathā dṛṣṭyupadeśād asambhavāt puruṣamapi cainam adhīyate"
+        },
+        {
+          "id": "brahma-sutra-1-2-28",
+          "label": "Brahma Sutra 1.2.28",
+          "text": "ata eva na devatā bhūtaṃ ca"
+        },
+        {
+          "id": "brahma-sutra-1-2-29",
+          "label": "Brahma Sutra 1.2.29",
+          "text": "sākṣād apy avirodhaṃ jaiminiḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-30",
+          "label": "Brahma Sutra 1.2.30",
+          "text": "abhivyakter ity āśmarathyaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-31",
+          "label": "Brahma Sutra 1.2.31",
+          "text": "anusmṛter bādariḥ"
+        },
+        {
+          "id": "brahma-sutra-1-2-32",
+          "label": "Brahma Sutra 1.2.32",
+          "text": "saṃpatter iti jaiminis tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-1-2-33",
+          "label": "Brahma Sutra 1.2.33",
+          "text": "āmananti cainam asmin"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Adhyāya 1 · Pāda 3",
+      "group": "Adhyāya 1",
+      "passages": [
+        {
+          "id": "brahma-sutra-1-3-1",
+          "label": "Brahma Sutra 1.3.1",
+          "text": "dyubhvādyāyatanaṃ svaśabdāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-2",
+          "label": "Brahma Sutra 1.3.2",
+          "text": "muktopasṛpyavyapadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-3",
+          "label": "Brahma Sutra 1.3.3",
+          "text": "nānumānam atacchabdāt prāṇabhṛc ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-4",
+          "label": "Brahma Sutra 1.3.4",
+          "text": "bhedavyapadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-5",
+          "label": "Brahma Sutra 1.3.5",
+          "text": "prakaraṇāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-6",
+          "label": "Brahma Sutra 1.3.6",
+          "text": "sthityadanābhyāṃ ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-7",
+          "label": "Brahma Sutra 1.3.7",
+          "text": "bhūmā saṃprasādād adhyupadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-8",
+          "label": "Brahma Sutra 1.3.8",
+          "text": "dharmopapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-9",
+          "label": "Brahma Sutra 1.3.9",
+          "text": "akṣaram ambarāntadhṛteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-10",
+          "label": "Brahma Sutra 1.3.10",
+          "text": "sā ca praśāsanāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-11",
+          "label": "Brahma Sutra 1.3.11",
+          "text": "anyabhāvavyāvṛtteśca"
+        },
+        {
+          "id": "brahma-sutra-1-3-12",
+          "label": "Brahma Sutra 1.3.12",
+          "text": "īkṣatikarmavyapadeśāt saḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-13",
+          "label": "Brahma Sutra 1.3.13",
+          "text": "dahara uttarebhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-14",
+          "label": "Brahma Sutra 1.3.14",
+          "text": "gatiśabdābhyāṃ tathā hi dṛṣṭaṃ liṅgaṃ ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-15",
+          "label": "Brahma Sutra 1.3.15",
+          "text": "dhṛteś ca mahimno 'syāsminn upalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-16",
+          "label": "Brahma Sutra 1.3.16",
+          "text": "prasiddheś ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-17",
+          "label": "Brahma Sutra 1.3.17",
+          "text": "itaraparāmarśāt sa iti cen nāsaṃbhavāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-18",
+          "label": "Brahma Sutra 1.3.18",
+          "text": "uttarāc ced āvirbhūtasvarūpas tu"
+        },
+        {
+          "id": "brahma-sutra-1-3-19",
+          "label": "Brahma Sutra 1.3.19",
+          "text": "anyārthaś ca parāmarśaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-20",
+          "label": "Brahma Sutra 1.3.20",
+          "text": "alpaśruter iti cet tad uktam"
+        },
+        {
+          "id": "brahma-sutra-1-3-21",
+          "label": "Brahma Sutra 1.3.21",
+          "text": "anukṛtes tasya ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-22",
+          "label": "Brahma Sutra 1.3.22",
+          "text": "api ca smaryate"
+        },
+        {
+          "id": "brahma-sutra-1-3-23",
+          "label": "Brahma Sutra 1.3.23",
+          "text": "śabdād eva pramitaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-24",
+          "label": "Brahma Sutra 1.3.24",
+          "text": "hṛdyapekṣayā tu manuṣyādhikāratvāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-25",
+          "label": "Brahma Sutra 1.3.25",
+          "text": "tadupary api bādarāyaṇaḥ saṃbhavāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-26",
+          "label": "Brahma Sutra 1.3.26",
+          "text": "virodhaḥ karmaṇīti cen nānekapratipatter darśanāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-27",
+          "label": "Brahma Sutra 1.3.27",
+          "text": "śabda iti cen nātaḥ prabhavāt pratyakṣānumānābhyām"
+        },
+        {
+          "id": "brahma-sutra-1-3-28",
+          "label": "Brahma Sutra 1.3.28",
+          "text": "ata eva ca nityatvam"
+        },
+        {
+          "id": "brahma-sutra-1-3-29",
+          "label": "Brahma Sutra 1.3.29",
+          "text": "samānanāmarūpatvāccāvṛttāvapyavirodho darśanāt smṛteś ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-30",
+          "label": "Brahma Sutra 1.3.30",
+          "text": "madhvādiṣv asaṃbhavād anadhikāraṃ jaiminiḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-31",
+          "label": "Brahma Sutra 1.3.31",
+          "text": "jyotiṣi bhāvāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-32",
+          "label": "Brahma Sutra 1.3.32",
+          "text": "bhāvaṃ tu bādarāyaṇo 'sti hi"
+        },
+        {
+          "id": "brahma-sutra-1-3-33",
+          "label": "Brahma Sutra 1.3.33",
+          "text": "śugasya tadanādaraśravaṇāt tadādravaṇāt sūcyate hi"
+        },
+        {
+          "id": "brahma-sutra-1-3-34",
+          "label": "Brahma Sutra 1.3.34",
+          "text": "kṣatriyatvagateś ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-35",
+          "label": "Brahma Sutra 1.3.35",
+          "text": "uttaratra caitrarathena liṅgāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-36",
+          "label": "Brahma Sutra 1.3.36",
+          "text": "saṃskāraparāmarśāt tadabhāvābhilāpāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-37",
+          "label": "Brahma Sutra 1.3.37",
+          "text": "tadabhāvanirdhāraṇe ca pravṛtteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-3-38",
+          "label": "Brahma Sutra 1.3.38",
+          "text": "śravaṇādhyayanārthapratiṣedhāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-39",
+          "label": "Brahma Sutra 1.3.39",
+          "text": "smṛteś ca"
+        },
+        {
+          "id": "brahma-sutra-1-3-40",
+          "label": "Brahma Sutra 1.3.40",
+          "text": "kampanāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-41",
+          "label": "Brahma Sutra 1.3.41",
+          "text": "jyotir darśanāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-42",
+          "label": "Brahma Sutra 1.3.42",
+          "text": "ākāśo 'rthāntaratvādivyapadeśāt"
+        },
+        {
+          "id": "brahma-sutra-1-3-43",
+          "label": "Brahma Sutra 1.3.43",
+          "text": "suṣuptyutkrāntyor bhedena"
+        },
+        {
+          "id": "brahma-sutra-1-3-44",
+          "label": "Brahma Sutra 1.3.44",
+          "text": "patyādiśabdebhyaḥ"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Adhyāya 1 · Pāda 4",
+      "group": "Adhyāya 1",
+      "passages": [
+        {
+          "id": "brahma-sutra-1-4-1",
+          "label": "Brahma Sutra 1.4.1",
+          "text": "ānumānikam apy ekeṣām iti cen na śarīra-rūpaka-vinyasta-gṛhīter darśayati ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-2",
+          "label": "Brahma Sutra 1.4.2",
+          "text": "sūkṣmaṃ tu tadarhatvāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-3",
+          "label": "Brahma Sutra 1.4.3",
+          "text": "tadadhīnatvād arthavat"
+        },
+        {
+          "id": "brahma-sutra-1-4-4",
+          "label": "Brahma Sutra 1.4.4",
+          "text": "jñeyatvāvacanāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-5",
+          "label": "Brahma Sutra 1.4.5",
+          "text": "vadatīti cen na prājño hi prakaraṇāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-6",
+          "label": "Brahma Sutra 1.4.6",
+          "text": "trayāṇām eva caivam upanyāsaḥ praśnaś ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-7",
+          "label": "Brahma Sutra 1.4.7",
+          "text": "mahadvac ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-8",
+          "label": "Brahma Sutra 1.4.8",
+          "text": "camasavadaviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-9",
+          "label": "Brahma Sutra 1.4.9",
+          "text": "jyotirupakramā tu tathā hy adhīyata eke"
+        },
+        {
+          "id": "brahma-sutra-1-4-10",
+          "label": "Brahma Sutra 1.4.10",
+          "text": "kalpanopadeśāc ca madhvādivadavirodhaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-11",
+          "label": "Brahma Sutra 1.4.11",
+          "text": "na saṃkhyopasaṃgrahādapi jñānābhāvād atirekāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-12",
+          "label": "Brahma Sutra 1.4.12",
+          "text": "prāṇādayo vākyaśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-13",
+          "label": "Brahma Sutra 1.4.13",
+          "text": "jyotiṣaikeṣām asatyanne"
+        },
+        {
+          "id": "brahma-sutra-1-4-14",
+          "label": "Brahma Sutra 1.4.14",
+          "text": "kāraṇatvena cākāśādiṣu yathāvyapadiṣṭokteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-15",
+          "label": "Brahma Sutra 1.4.15",
+          "text": "samākarṣāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-16",
+          "label": "Brahma Sutra 1.4.16",
+          "text": "jagadvācitvāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-17",
+          "label": "Brahma Sutra 1.4.17",
+          "text": "jīvamukhyaprāṇaliṅgān neti cet tadvyākhyātam"
+        },
+        {
+          "id": "brahma-sutra-1-4-18",
+          "label": "Brahma Sutra 1.4.18",
+          "text": "anyārthaṃ tu jaiminiḥ praśnavyākhyānābhyām api caivam eke"
+        },
+        {
+          "id": "brahma-sutra-1-4-19",
+          "label": "Brahma Sutra 1.4.19",
+          "text": "vākyānvayāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-20",
+          "label": "Brahma Sutra 1.4.20",
+          "text": "pratijñāsiddher liṅgam āśmarathyaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-21",
+          "label": "Brahma Sutra 1.4.21",
+          "text": "utkramiṣyata evaṃ bhāvād ity auḍulomiḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-22",
+          "label": "Brahma Sutra 1.4.22",
+          "text": "avasthiter iti kāśakṛtsnaḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-23",
+          "label": "Brahma Sutra 1.4.23",
+          "text": "prakṛtiś ca pratijñādṛṣṭāntānuparodhāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-24",
+          "label": "Brahma Sutra 1.4.24",
+          "text": "abhidhyopadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-1-4-25",
+          "label": "Brahma Sutra 1.4.25",
+          "text": "sākṣāc cobhayāmnānāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-26",
+          "label": "Brahma Sutra 1.4.26",
+          "text": "ātmakṛteḥ"
+        },
+        {
+          "id": "brahma-sutra-1-4-27",
+          "label": "Brahma Sutra 1.4.27",
+          "text": "pariṇāmāt"
+        },
+        {
+          "id": "brahma-sutra-1-4-28",
+          "label": "Brahma Sutra 1.4.28",
+          "text": "yoniś ca hi gīyate"
+        },
+        {
+          "id": "brahma-sutra-1-4-29",
+          "label": "Brahma Sutra 1.4.29",
+          "text": "etena sarve vyākhyātā vyākhyātāḥ"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Adhyāya 2 · Pāda 1",
+      "group": "Adhyāya 2",
+      "passages": [
+        {
+          "id": "brahma-sutra-2-1-1",
+          "label": "Brahma Sutra 2.1.1",
+          "text": "smṛtyanavakāśadoṣaprasaṅga iti cen nānyasmṛtyanavakāśadoṣaprasaṅgāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-2",
+          "label": "Brahma Sutra 2.1.2",
+          "text": "itareṣāṃ cānupalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-3",
+          "label": "Brahma Sutra 2.1.3",
+          "text": "etena yogaḥ pratyuktaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-4",
+          "label": "Brahma Sutra 2.1.4",
+          "text": "na vilakṣaṇatvād asya tathātvaṃ ca śabdāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-5",
+          "label": "Brahma Sutra 2.1.5",
+          "text": "abhimānivyapadeśas tu viśeṣānugatibhyām"
+        },
+        {
+          "id": "brahma-sutra-2-1-6",
+          "label": "Brahma Sutra 2.1.6",
+          "text": "dṛśyate tu"
+        },
+        {
+          "id": "brahma-sutra-2-1-7",
+          "label": "Brahma Sutra 2.1.7",
+          "text": "asad iti cen na pratiṣedhamātratvāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-8",
+          "label": "Brahma Sutra 2.1.8",
+          "text": "apītau tadvatprasaṅgād asamañjasam"
+        },
+        {
+          "id": "brahma-sutra-2-1-9",
+          "label": "Brahma Sutra 2.1.9",
+          "text": "na tu dṛṣṭāntabhāvāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-10",
+          "label": "Brahma Sutra 2.1.10",
+          "text": "svapakṣadoṣāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-1-11",
+          "label": "Brahma Sutra 2.1.11",
+          "text": "tarkāpratiṣṭhānād api"
+        },
+        {
+          "id": "brahma-sutra-2-1-12",
+          "label": "Brahma Sutra 2.1.12",
+          "text": "anyathānumeyam iti ced evam apy anirmokṣaprasaṅgaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-13",
+          "label": "Brahma Sutra 2.1.13",
+          "text": "etena śiṣṭāparigrahā api vyākhyātāḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-14",
+          "label": "Brahma Sutra 2.1.14",
+          "text": "bhoktrāpatter avibhāgaś cet syāl lokavat"
+        },
+        {
+          "id": "brahma-sutra-2-1-15",
+          "label": "Brahma Sutra 2.1.15",
+          "text": "tadananyatvam ārambhaṇaśabdādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-16",
+          "label": "Brahma Sutra 2.1.16",
+          "text": "bhāve copalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-17",
+          "label": "Brahma Sutra 2.1.17",
+          "text": "satvāc cāparasya"
+        },
+        {
+          "id": "brahma-sutra-2-1-18",
+          "label": "Brahma Sutra 2.1.18",
+          "text": "asadvyapadeśān neti cen na dharmāntareṇa vākyaśeṣādyukteḥ śabdāntarāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-1-19",
+          "label": "Brahma Sutra 2.1.19",
+          "text": "paṭavac ca"
+        },
+        {
+          "id": "brahma-sutra-2-1-20",
+          "label": "Brahma Sutra 2.1.20",
+          "text": "yathā ca prāṇādiḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-21",
+          "label": "Brahma Sutra 2.1.21",
+          "text": "itaravyapadeśād dhitākaraṇādidoṣaprasaktiḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-22",
+          "label": "Brahma Sutra 2.1.22",
+          "text": "adhikaṃ tu bhedanirdeśāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-23",
+          "label": "Brahma Sutra 2.1.23",
+          "text": "aśmādivac ca tadanupapattiḥ"
+        },
+        {
+          "id": "brahma-sutra-2-1-24",
+          "label": "Brahma Sutra 2.1.24",
+          "text": "upasaṃhāradarśanān neti cen na kṣīravad dhi"
+        },
+        {
+          "id": "brahma-sutra-2-1-25",
+          "label": "Brahma Sutra 2.1.25",
+          "text": "devādivad api loke"
+        },
+        {
+          "id": "brahma-sutra-2-1-26",
+          "label": "Brahma Sutra 2.1.26",
+          "text": "kṛtsnaprasaktir niravayavatvaśabdakopo vā"
+        },
+        {
+          "id": "brahma-sutra-2-1-27",
+          "label": "Brahma Sutra 2.1.27",
+          "text": "śrutes tu śabdamūlatvāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-28",
+          "label": "Brahma Sutra 2.1.28",
+          "text": "ātmani caivaṃ vicitrāś ca hi"
+        },
+        {
+          "id": "brahma-sutra-2-1-29",
+          "label": "Brahma Sutra 2.1.29",
+          "text": "svapakṣadoṣāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-1-30",
+          "label": "Brahma Sutra 2.1.30",
+          "text": "sarvopetā ca taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-31",
+          "label": "Brahma Sutra 2.1.31",
+          "text": "vikaraṇatvān neti cet tad uktam"
+        },
+        {
+          "id": "brahma-sutra-2-1-32",
+          "label": "Brahma Sutra 2.1.32",
+          "text": "na prayojanavattvāt"
+        },
+        {
+          "id": "brahma-sutra-2-1-33",
+          "label": "Brahma Sutra 2.1.33",
+          "text": "lokavat tu līlākaivalyam"
+        },
+        {
+          "id": "brahma-sutra-2-1-34",
+          "label": "Brahma Sutra 2.1.34",
+          "text": "vaiṣamyanairghṛṇye na sāpekṣatvāt tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-2-1-35",
+          "label": "Brahma Sutra 2.1.35",
+          "text": "na karmāvibhāgād iti cen nānāditvād upapadyate cāpy upalabhyate ca"
+        },
+        {
+          "id": "brahma-sutra-2-1-36",
+          "label": "Brahma Sutra 2.1.36",
+          "text": "sarvadharmopapatteś ca"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Adhyāya 2 · Pāda 2",
+      "group": "Adhyāya 2",
+      "passages": [
+        {
+          "id": "brahma-sutra-2-2-1",
+          "label": "Brahma Sutra 2.2.1",
+          "text": "racanānupapatteś ca nānumānaṃ pravṛtteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-2-2",
+          "label": "Brahma Sutra 2.2.2",
+          "text": "payo 'mbuvac cet tatrāpi"
+        },
+        {
+          "id": "brahma-sutra-2-2-3",
+          "label": "Brahma Sutra 2.2.3",
+          "text": "vyatirekānavasthiteś cānapekṣatvāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-4",
+          "label": "Brahma Sutra 2.2.4",
+          "text": "anyatrābhāvāc ca na tṛṇādivat"
+        },
+        {
+          "id": "brahma-sutra-2-2-5",
+          "label": "Brahma Sutra 2.2.5",
+          "text": "puruṣāśmavad iti cet tathāpi"
+        },
+        {
+          "id": "brahma-sutra-2-2-6",
+          "label": "Brahma Sutra 2.2.6",
+          "text": "aṅgitvānupapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-2-7",
+          "label": "Brahma Sutra 2.2.7",
+          "text": "anyathānumitau ca jñaśaktiviyogāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-8",
+          "label": "Brahma Sutra 2.2.8",
+          "text": "abhyupagame 'py arthābhāvāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-9",
+          "label": "Brahma Sutra 2.2.9",
+          "text": "vipratiṣedhāc cāsamañjasam"
+        },
+        {
+          "id": "brahma-sutra-2-2-10",
+          "label": "Brahma Sutra 2.2.10",
+          "text": "mahaddīrghavad vā hrasvaparimaṇḍalābhyām"
+        },
+        {
+          "id": "brahma-sutra-2-2-11",
+          "label": "Brahma Sutra 2.2.11",
+          "text": "ubhayathāpi na karmātastadabhāvaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-12",
+          "label": "Brahma Sutra 2.2.12",
+          "text": "samavāyābhyupagamāc ca sāmyād anavasthiteḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-13",
+          "label": "Brahma Sutra 2.2.13",
+          "text": "nityam eva ca bhāvāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-14",
+          "label": "Brahma Sutra 2.2.14",
+          "text": "rūpādimattvāc ca viparyayo darśanāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-15",
+          "label": "Brahma Sutra 2.2.15",
+          "text": "ubhayathā ca doṣāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-16",
+          "label": "Brahma Sutra 2.2.16",
+          "text": "aparigrahāc cātyantam anapekṣā"
+        },
+        {
+          "id": "brahma-sutra-2-2-17",
+          "label": "Brahma Sutra 2.2.17",
+          "text": "samudāya ubhayahetuke 'pi tadaprāptiḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-18",
+          "label": "Brahma Sutra 2.2.18",
+          "text": "itaretarapratyayatvād upapannam iti cen na saṅghātabhāvānimittatvāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-19",
+          "label": "Brahma Sutra 2.2.19",
+          "text": "uttarotpāde ca pūrvanirodhāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-20",
+          "label": "Brahma Sutra 2.2.20",
+          "text": "asati pratijñoparodho yaugapadyamanyathā"
+        },
+        {
+          "id": "brahma-sutra-2-2-21",
+          "label": "Brahma Sutra 2.2.21",
+          "text": "pratisaṃkhyāpratisaṃkhyānirodhāprāptir avicchedāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-22",
+          "label": "Brahma Sutra 2.2.22",
+          "text": "ubhayathā ca doṣāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-23",
+          "label": "Brahma Sutra 2.2.23",
+          "text": "ākāśe cāviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-24",
+          "label": "Brahma Sutra 2.2.24",
+          "text": "anusmṛteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-2-25",
+          "label": "Brahma Sutra 2.2.25",
+          "text": "nāsato 'dṛṣṭatvāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-26",
+          "label": "Brahma Sutra 2.2.26",
+          "text": "udāsīnānām api caivaṃ siddhiḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-27",
+          "label": "Brahma Sutra 2.2.27",
+          "text": "nābhāva upalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-28",
+          "label": "Brahma Sutra 2.2.28",
+          "text": "vaidharmyāc ca na svapnādivat"
+        },
+        {
+          "id": "brahma-sutra-2-2-29",
+          "label": "Brahma Sutra 2.2.29",
+          "text": "na bhāvo 'nupalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-30",
+          "label": "Brahma Sutra 2.2.30",
+          "text": "sarvathānupapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-2-31",
+          "label": "Brahma Sutra 2.2.31",
+          "text": "naikasminn asambhavāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-32",
+          "label": "Brahma Sutra 2.2.32",
+          "text": "evaṃ cātmākārtsnyam"
+        },
+        {
+          "id": "brahma-sutra-2-2-33",
+          "label": "Brahma Sutra 2.2.33",
+          "text": "na ca paryāyād apy avirodho vikārādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-34",
+          "label": "Brahma Sutra 2.2.34",
+          "text": "antyāvasthiteś cobhayanityatvād aviśeṣaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-35",
+          "label": "Brahma Sutra 2.2.35",
+          "text": "patyur asāmañjasyāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-36",
+          "label": "Brahma Sutra 2.2.36",
+          "text": "adhiṣṭhānānupapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-2-37",
+          "label": "Brahma Sutra 2.2.37",
+          "text": "karaṇavac cen na bhogādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-38",
+          "label": "Brahma Sutra 2.2.38",
+          "text": "antavattvam asarvajñatā vā"
+        },
+        {
+          "id": "brahma-sutra-2-2-39",
+          "label": "Brahma Sutra 2.2.39",
+          "text": "utpattyasaṃbhavāt"
+        },
+        {
+          "id": "brahma-sutra-2-2-40",
+          "label": "Brahma Sutra 2.2.40",
+          "text": "na ca kartuḥ karaṇam"
+        },
+        {
+          "id": "brahma-sutra-2-2-41",
+          "label": "Brahma Sutra 2.2.41",
+          "text": "vijñānādibhāve vā tadapratiṣedhaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-2-42",
+          "label": "Brahma Sutra 2.2.42",
+          "text": "vipratiṣedhāc ca"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Adhyāya 2 · Pāda 3",
+      "group": "Adhyāya 2",
+      "passages": [
+        {
+          "id": "brahma-sutra-2-3-1",
+          "label": "Brahma Sutra 2.3.1",
+          "text": "na viyadaśruteḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-2",
+          "label": "Brahma Sutra 2.3.2",
+          "text": "asti tu"
+        },
+        {
+          "id": "brahma-sutra-2-3-3",
+          "label": "Brahma Sutra 2.3.3",
+          "text": "gauṇyasaṃbhavāc chabdāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-4",
+          "label": "Brahma Sutra 2.3.4",
+          "text": "syāc caikasya brahmaśabdavat"
+        },
+        {
+          "id": "brahma-sutra-2-3-5",
+          "label": "Brahma Sutra 2.3.5",
+          "text": "pratijñāhānir avyatirekāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-6",
+          "label": "Brahma Sutra 2.3.6",
+          "text": "śabdebhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-7",
+          "label": "Brahma Sutra 2.3.7",
+          "text": "yāvadvikāraṃ tu vibhāgo lokavat"
+        },
+        {
+          "id": "brahma-sutra-2-3-8",
+          "label": "Brahma Sutra 2.3.8",
+          "text": "etena mātariśvā vyākhyātaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-9",
+          "label": "Brahma Sutra 2.3.9",
+          "text": "asaṃbhavas tu sato 'nupapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-10",
+          "label": "Brahma Sutra 2.3.10",
+          "text": "tejo 'tas tathā hy āha"
+        },
+        {
+          "id": "brahma-sutra-2-3-11",
+          "label": "Brahma Sutra 2.3.11",
+          "text": "āpaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-12",
+          "label": "Brahma Sutra 2.3.12",
+          "text": "pṛthivī"
+        },
+        {
+          "id": "brahma-sutra-2-3-13",
+          "label": "Brahma Sutra 2.3.13",
+          "text": "adhikārarūpaśabdāntarebhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-14",
+          "label": "Brahma Sutra 2.3.14",
+          "text": "tadabhidhyānād eva tu talliṅgāt saḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-15",
+          "label": "Brahma Sutra 2.3.15",
+          "text": "viparyayeṇa tu kramo 'ta upapadyate ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-16",
+          "label": "Brahma Sutra 2.3.16",
+          "text": "antarā vijñānamanasī krameṇa talliṅgād iti cen nāviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-17",
+          "label": "Brahma Sutra 2.3.17",
+          "text": "carācaravyapāśrayas tu syāt tadvyapadeśo bhāktas tadbhāvabhāvitvāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-18",
+          "label": "Brahma Sutra 2.3.18",
+          "text": "nātmā śruter nityatvāc ca tābhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-19",
+          "label": "Brahma Sutra 2.3.19",
+          "text": "jño 'ta eva"
+        },
+        {
+          "id": "brahma-sutra-2-3-20",
+          "label": "Brahma Sutra 2.3.20",
+          "text": "utkrāntigatyāgatīnām"
+        },
+        {
+          "id": "brahma-sutra-2-3-21",
+          "label": "Brahma Sutra 2.3.21",
+          "text": "svātmanā cottarayoḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-22",
+          "label": "Brahma Sutra 2.3.22",
+          "text": "nāṇuratacchruter iti cen netarādhikārāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-23",
+          "label": "Brahma Sutra 2.3.23",
+          "text": "svaśabdonmānābhyāṃ ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-24",
+          "label": "Brahma Sutra 2.3.24",
+          "text": "avirodhaś candanavat"
+        },
+        {
+          "id": "brahma-sutra-2-3-25",
+          "label": "Brahma Sutra 2.3.25",
+          "text": "avasthitivaiśeṣyād iti cen nābhyupagamād dhṛdi hi"
+        },
+        {
+          "id": "brahma-sutra-2-3-26",
+          "label": "Brahma Sutra 2.3.26",
+          "text": "guṇādvā lokavat"
+        },
+        {
+          "id": "brahma-sutra-2-3-27",
+          "label": "Brahma Sutra 2.3.27",
+          "text": "vyatireko gandhavat tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-2-3-28",
+          "label": "Brahma Sutra 2.3.28",
+          "text": "pṛthagupadeśāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-29",
+          "label": "Brahma Sutra 2.3.29",
+          "text": "tadguṇasāratvāt tu tadvyapadeśaḥ prājñavat"
+        },
+        {
+          "id": "brahma-sutra-2-3-30",
+          "label": "Brahma Sutra 2.3.30",
+          "text": "yāvadātmabhāvitvāc ca na doṣas taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-31",
+          "label": "Brahma Sutra 2.3.31",
+          "text": "puṃstvādivat tv asya sato 'bhivyaktiyogāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-32",
+          "label": "Brahma Sutra 2.3.32",
+          "text": "nityopalabdhyanupalabdhiprasaṅgo 'nyataraniyamo vānyathā"
+        },
+        {
+          "id": "brahma-sutra-2-3-33",
+          "label": "Brahma Sutra 2.3.33",
+          "text": "kartā śāstrārthavattvāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-34",
+          "label": "Brahma Sutra 2.3.34",
+          "text": "upādānād vihāropadeśāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-35",
+          "label": "Brahma Sutra 2.3.35",
+          "text": "vyapadeśāc ca kriyāyāṃ na cen nirdeśaviparyayaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-36",
+          "label": "Brahma Sutra 2.3.36",
+          "text": "upalabdhivadaniyamaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-37",
+          "label": "Brahma Sutra 2.3.37",
+          "text": "śaktiviparyayāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-38",
+          "label": "Brahma Sutra 2.3.38",
+          "text": "samādhyabhāvāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-39",
+          "label": "Brahma Sutra 2.3.39",
+          "text": "yathā ca takṣobhayathā"
+        },
+        {
+          "id": "brahma-sutra-2-3-40",
+          "label": "Brahma Sutra 2.3.40",
+          "text": "parāt tu tacchruteḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-41",
+          "label": "Brahma Sutra 2.3.41",
+          "text": "kṛtaprayatnāpekṣas tu vihitapratiṣiddhāvaiyarthyādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-42",
+          "label": "Brahma Sutra 2.3.42",
+          "text": "aṃśo nānāvyapadeśād anyathā cāpi dāśakitavāditvam adhīyata eke"
+        },
+        {
+          "id": "brahma-sutra-2-3-43",
+          "label": "Brahma Sutra 2.3.43",
+          "text": "mantravarṇāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-44",
+          "label": "Brahma Sutra 2.3.44",
+          "text": "api smaryate"
+        },
+        {
+          "id": "brahma-sutra-2-3-45",
+          "label": "Brahma Sutra 2.3.45",
+          "text": "prakāśādivat tu naivaṃ paraḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-46",
+          "label": "Brahma Sutra 2.3.46",
+          "text": "smaranti ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-47",
+          "label": "Brahma Sutra 2.3.47",
+          "text": "anujñāparihārau dehasambandhāj jyotirādivat"
+        },
+        {
+          "id": "brahma-sutra-2-3-48",
+          "label": "Brahma Sutra 2.3.48",
+          "text": "asantateś cāvyatikaraḥ"
+        },
+        {
+          "id": "brahma-sutra-2-3-49",
+          "label": "Brahma Sutra 2.3.49",
+          "text": "ābhāsa eva ca"
+        },
+        {
+          "id": "brahma-sutra-2-3-50",
+          "label": "Brahma Sutra 2.3.50",
+          "text": "adṛṣṭāniyamāt"
+        },
+        {
+          "id": "brahma-sutra-2-3-51",
+          "label": "Brahma Sutra 2.3.51",
+          "text": "abhisandhyādiṣv api caivam"
+        },
+        {
+          "id": "brahma-sutra-2-3-52",
+          "label": "Brahma Sutra 2.3.52",
+          "text": "pradeśabhedād iti cen nāntarbhāvāt"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Adhyāya 2 · Pāda 4",
+      "group": "Adhyāya 2",
+      "passages": [
+        {
+          "id": "brahma-sutra-2-4-1",
+          "label": "Brahma Sutra 2.4.1",
+          "text": "tathā prāṇāḥ"
+        },
+        {
+          "id": "brahma-sutra-2-4-2",
+          "label": "Brahma Sutra 2.4.2",
+          "text": "gauṇyasaṃbhavāt tatprāk śruteś ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-3",
+          "label": "Brahma Sutra 2.4.3",
+          "text": "tatpūrvakatvād vācaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-4-4",
+          "label": "Brahma Sutra 2.4.4",
+          "text": "sapta gater viśeṣitatvāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-5",
+          "label": "Brahma Sutra 2.4.5",
+          "text": "hastādayas tu sthite 'to naivam"
+        },
+        {
+          "id": "brahma-sutra-2-4-6",
+          "label": "Brahma Sutra 2.4.6",
+          "text": "aṇavaś ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-7",
+          "label": "Brahma Sutra 2.4.7",
+          "text": "śreṣṭhaś ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-8",
+          "label": "Brahma Sutra 2.4.8",
+          "text": "na vāyukriye pṛthagupadeśāt"
+        },
+        {
+          "id": "brahma-sutra-2-4-9",
+          "label": "Brahma Sutra 2.4.9",
+          "text": "cakṣurādivat tu tatsahaśiṣṭyādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-2-4-10",
+          "label": "Brahma Sutra 2.4.10",
+          "text": "akaraṇatvāc ca na doṣas tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-2-4-11",
+          "label": "Brahma Sutra 2.4.11",
+          "text": "pañcavṛttir manovat vyapadiśyate"
+        },
+        {
+          "id": "brahma-sutra-2-4-12",
+          "label": "Brahma Sutra 2.4.12",
+          "text": "aṇuś ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-13",
+          "label": "Brahma Sutra 2.4.13",
+          "text": "jyotir ādyadhiṣṭhānaṃ tu tadāmananātprāṇavatā śabdāt"
+        },
+        {
+          "id": "brahma-sutra-2-4-14",
+          "label": "Brahma Sutra 2.4.14",
+          "text": "tasya ca nityatvāt"
+        },
+        {
+          "id": "brahma-sutra-2-4-15",
+          "label": "Brahma Sutra 2.4.15",
+          "text": "ta indriyāṇi tadvyapadeśād anyatra śreṣṭhāt"
+        },
+        {
+          "id": "brahma-sutra-2-4-16",
+          "label": "Brahma Sutra 2.4.16",
+          "text": "bhedaśruter vailakṣaṇyāc ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-17",
+          "label": "Brahma Sutra 2.4.17",
+          "text": "saṃjñāmūrtikḷptis tu trivṛtkurvata upadeśāt"
+        },
+        {
+          "id": "brahma-sutra-2-4-18",
+          "label": "Brahma Sutra 2.4.18",
+          "text": "māṃsādi bhaumaṃ yathāśabdamitarayoś ca"
+        },
+        {
+          "id": "brahma-sutra-2-4-19",
+          "label": "Brahma Sutra 2.4.19",
+          "text": "vaiśeṣyāt tu tadvādas tadvādaḥ"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Adhyāya 3 · Pāda 1",
+      "group": "Adhyāya 3",
+      "passages": [
+        {
+          "id": "brahma-sutra-3-1-1",
+          "label": "Brahma Sutra 3.1.1",
+          "text": "tadantarapratipattau raṃhati saṃpariṣvaktaḥ praśnanirūpaṇābhyām"
+        },
+        {
+          "id": "brahma-sutra-3-1-2",
+          "label": "Brahma Sutra 3.1.2",
+          "text": "tryātmakatvāt tu bhūyastvāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-3",
+          "label": "Brahma Sutra 3.1.3",
+          "text": "prāṇagateś ca"
+        },
+        {
+          "id": "brahma-sutra-3-1-4",
+          "label": "Brahma Sutra 3.1.4",
+          "text": "agnyādiśruter iti cen na bhāktatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-5",
+          "label": "Brahma Sutra 3.1.5",
+          "text": "prathame 'śravaṇād iti cen na tā eva hy upapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-6",
+          "label": "Brahma Sutra 3.1.6",
+          "text": "aśrutatvād iti cen neṣṭādikāriṇāṃ pratīteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-7",
+          "label": "Brahma Sutra 3.1.7",
+          "text": "bhāktaṃ vānātmavittvāt tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-3-1-8",
+          "label": "Brahma Sutra 3.1.8",
+          "text": "kṛtātyaye 'nuśayavān dṛṣṭasmṛtibhyāṃ yathetamanevaṃ ca"
+        },
+        {
+          "id": "brahma-sutra-3-1-9",
+          "label": "Brahma Sutra 3.1.9",
+          "text": "caraṇād iti cen na tadupalakṣaṇārtheti kārṣṇājiniḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-10",
+          "label": "Brahma Sutra 3.1.10",
+          "text": "ānarthakyam iti cen na tadapekṣatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-11",
+          "label": "Brahma Sutra 3.1.11",
+          "text": "sukṛtaduṣkṛte eveti tu bādariḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-12",
+          "label": "Brahma Sutra 3.1.12",
+          "text": "aniṣṭādikāriṇām api ca śrutam"
+        },
+        {
+          "id": "brahma-sutra-3-1-13",
+          "label": "Brahma Sutra 3.1.13",
+          "text": "saṃyamane tv anubhūyetareṣāmārohāv arohau tadgatidarśanāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-14",
+          "label": "Brahma Sutra 3.1.14",
+          "text": "smaranti ca"
+        },
+        {
+          "id": "brahma-sutra-3-1-15",
+          "label": "Brahma Sutra 3.1.15",
+          "text": "api sapta"
+        },
+        {
+          "id": "brahma-sutra-3-1-16",
+          "label": "Brahma Sutra 3.1.16",
+          "text": "tatrāpi tadvyāpārādavirodhaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-17",
+          "label": "Brahma Sutra 3.1.17",
+          "text": "vidyākarmaṇor iti tu prakṛtatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-18",
+          "label": "Brahma Sutra 3.1.18",
+          "text": "na tṛtīye tathopalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-19",
+          "label": "Brahma Sutra 3.1.19",
+          "text": "smaryate 'pi ca loke"
+        },
+        {
+          "id": "brahma-sutra-3-1-20",
+          "label": "Brahma Sutra 3.1.20",
+          "text": "darśanāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-1-21",
+          "label": "Brahma Sutra 3.1.21",
+          "text": "tṛtīyaśabdāvarodhaḥ saṃśokajasya"
+        },
+        {
+          "id": "brahma-sutra-3-1-22",
+          "label": "Brahma Sutra 3.1.22",
+          "text": "tatsvābhāvyāpattirupapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-1-23",
+          "label": "Brahma Sutra 3.1.23",
+          "text": "nāticireṇa viśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-24",
+          "label": "Brahma Sutra 3.1.24",
+          "text": "anyādhiṣṭhite pūrvavadabhilāpāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-25",
+          "label": "Brahma Sutra 3.1.25",
+          "text": "aśuddham iti cen na śabdāt"
+        },
+        {
+          "id": "brahma-sutra-3-1-26",
+          "label": "Brahma Sutra 3.1.26",
+          "text": "retaḥsigyogo 'tha"
+        },
+        {
+          "id": "brahma-sutra-3-1-27",
+          "label": "Brahma Sutra 3.1.27",
+          "text": "yoneḥśarīram"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Adhyāya 3 · Pāda 2",
+      "group": "Adhyāya 3",
+      "passages": [
+        {
+          "id": "brahma-sutra-3-2-1",
+          "label": "Brahma Sutra 3.2.1",
+          "text": "sandhye sṛṣṭirāha hi"
+        },
+        {
+          "id": "brahma-sutra-3-2-2",
+          "label": "Brahma Sutra 3.2.2",
+          "text": "nirmātāraṃ caike putrādayaś ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-3",
+          "label": "Brahma Sutra 3.2.3",
+          "text": "māyāmātraṃ tu kārtsnyenānabhivyaktasvarūpatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-4",
+          "label": "Brahma Sutra 3.2.4",
+          "text": "parābhidhyānāt tu tirohitaṃ tato hyasya bandhaviparyayau"
+        },
+        {
+          "id": "brahma-sutra-3-2-5",
+          "label": "Brahma Sutra 3.2.5",
+          "text": "dehayogādvā so 'pi"
+        },
+        {
+          "id": "brahma-sutra-3-2-6",
+          "label": "Brahma Sutra 3.2.6",
+          "text": "sūcakaś ca hi śruterācakṣate ca tadvidaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-7",
+          "label": "Brahma Sutra 3.2.7",
+          "text": "tadabhāvo nāḍīṣu tacchruterātmani ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-8",
+          "label": "Brahma Sutra 3.2.8",
+          "text": "ataḥ prabodho 'smāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-9",
+          "label": "Brahma Sutra 3.2.9",
+          "text": "sa eva tu karmānusmṛtiśabdavidhibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-10",
+          "label": "Brahma Sutra 3.2.10",
+          "text": "mugdher'dhasaṃpattiḥ pariśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-11",
+          "label": "Brahma Sutra 3.2.11",
+          "text": "na sthānato 'pi parasyobhayaliṅgaṃ sarvatra hi"
+        },
+        {
+          "id": "brahma-sutra-3-2-12",
+          "label": "Brahma Sutra 3.2.12",
+          "text": "bhedād iti cen na pratyekamatadvacanāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-13",
+          "label": "Brahma Sutra 3.2.13",
+          "text": "api caivam eke"
+        },
+        {
+          "id": "brahma-sutra-3-2-14",
+          "label": "Brahma Sutra 3.2.14",
+          "text": "arūpavadeva hi tatpradhānatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-15",
+          "label": "Brahma Sutra 3.2.15",
+          "text": "prakāśavaccāvaiyarthyāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-16",
+          "label": "Brahma Sutra 3.2.16",
+          "text": "āha ca tanmātram"
+        },
+        {
+          "id": "brahma-sutra-3-2-17",
+          "label": "Brahma Sutra 3.2.17",
+          "text": "darśayati cātho api smaryate"
+        },
+        {
+          "id": "brahma-sutra-3-2-18",
+          "label": "Brahma Sutra 3.2.18",
+          "text": "ata eva copamā sūryakādivat"
+        },
+        {
+          "id": "brahma-sutra-3-2-19",
+          "label": "Brahma Sutra 3.2.19",
+          "text": "ambuvadagrahaṇāt tu na tathātvam"
+        },
+        {
+          "id": "brahma-sutra-3-2-20",
+          "label": "Brahma Sutra 3.2.20",
+          "text": "vṛddhihrāsabhāktvamantarbhāvādubhayasāmañjasyādevaṃ darśanāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-21",
+          "label": "Brahma Sutra 3.2.21",
+          "text": "prakṛtaitāvattvaṃ hi pratiṣedhati tato bravīti ca bhūyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-22",
+          "label": "Brahma Sutra 3.2.22",
+          "text": "tadavyaktamāha hi"
+        },
+        {
+          "id": "brahma-sutra-3-2-23",
+          "label": "Brahma Sutra 3.2.23",
+          "text": "api saṃrādhane pratyakṣānumānābhyām"
+        },
+        {
+          "id": "brahma-sutra-3-2-24",
+          "label": "Brahma Sutra 3.2.24",
+          "text": "prakāśādivaccāvaiśeṣyaṃ prakāśaś ca karmaṇyabhyāsāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-25",
+          "label": "Brahma Sutra 3.2.25",
+          "text": "ato 'nantena tathā hi liṅgam"
+        },
+        {
+          "id": "brahma-sutra-3-2-26",
+          "label": "Brahma Sutra 3.2.26",
+          "text": "ubhayavyapadeśāttvahikuṇḍalavat"
+        },
+        {
+          "id": "brahma-sutra-3-2-27",
+          "label": "Brahma Sutra 3.2.27",
+          "text": "prakāśāśrayavadvā tejastvāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-28",
+          "label": "Brahma Sutra 3.2.28",
+          "text": "pūrvavadvā"
+        },
+        {
+          "id": "brahma-sutra-3-2-29",
+          "label": "Brahma Sutra 3.2.29",
+          "text": "pratiṣedhāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-30",
+          "label": "Brahma Sutra 3.2.30",
+          "text": "paramatassetūnmānasaṃbandhabhedavyapadeśebhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-31",
+          "label": "Brahma Sutra 3.2.31",
+          "text": "sāmānyāt tu"
+        },
+        {
+          "id": "brahma-sutra-3-2-32",
+          "label": "Brahma Sutra 3.2.32",
+          "text": "buddhyarthaḥ pādavat"
+        },
+        {
+          "id": "brahma-sutra-3-2-33",
+          "label": "Brahma Sutra 3.2.33",
+          "text": "sthānaviśeṣātprakāśādivat"
+        },
+        {
+          "id": "brahma-sutra-3-2-34",
+          "label": "Brahma Sutra 3.2.34",
+          "text": "upapatteś ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-35",
+          "label": "Brahma Sutra 3.2.35",
+          "text": "tathānyapratiṣedhāt"
+        },
+        {
+          "id": "brahma-sutra-3-2-36",
+          "label": "Brahma Sutra 3.2.36",
+          "text": "anena sarvagatatvamāyāmaśabdādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-37",
+          "label": "Brahma Sutra 3.2.37",
+          "text": "phalamata upapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-2-38",
+          "label": "Brahma Sutra 3.2.38",
+          "text": "śrutatvāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-2-39",
+          "label": "Brahma Sutra 3.2.39",
+          "text": "dharmaṃ jaiminirata eva"
+        },
+        {
+          "id": "brahma-sutra-3-2-40",
+          "label": "Brahma Sutra 3.2.40",
+          "text": "pūrvaṃ tu bādarāyaṇo hetuvyapadeśāt"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Adhyāya 3 · Pāda 3",
+      "group": "Adhyāya 3",
+      "passages": [
+        {
+          "id": "brahma-sutra-3-3-1",
+          "label": "Brahma Sutra 3.3.1",
+          "text": "sarvavedāntapratyayaṃ codanādyaviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-2",
+          "label": "Brahma Sutra 3.3.2",
+          "text": "bhedān neti ced ekasyām api"
+        },
+        {
+          "id": "brahma-sutra-3-3-3",
+          "label": "Brahma Sutra 3.3.3",
+          "text": "svādhyāyasya tathātve hi samācāre 'dhikārāc ca savavac ca tanniyamaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-4",
+          "label": "Brahma Sutra 3.3.4",
+          "text": "darśayati ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-5",
+          "label": "Brahma Sutra 3.3.5",
+          "text": "upasaṃhāror'thābhedādvidhiśeṣavatsamāne ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-6",
+          "label": "Brahma Sutra 3.3.6",
+          "text": "anyathātvaṃ śabdād iti cen nāviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-7",
+          "label": "Brahma Sutra 3.3.7",
+          "text": "na vā prakaraṇabhedāt parovarīyastvādivat"
+        },
+        {
+          "id": "brahma-sutra-3-3-8",
+          "label": "Brahma Sutra 3.3.8",
+          "text": "saṃjñātaś cet tad uktam asti tu tad api"
+        },
+        {
+          "id": "brahma-sutra-3-3-9",
+          "label": "Brahma Sutra 3.3.9",
+          "text": "vyāpteś ca samañjasam"
+        },
+        {
+          "id": "brahma-sutra-3-3-10",
+          "label": "Brahma Sutra 3.3.10",
+          "text": "sarvābhedādanyatreme"
+        },
+        {
+          "id": "brahma-sutra-3-3-11",
+          "label": "Brahma Sutra 3.3.11",
+          "text": "ānandādayaḥ pradhānasya"
+        },
+        {
+          "id": "brahma-sutra-3-3-12",
+          "label": "Brahma Sutra 3.3.12",
+          "text": "priyaśirastvādyaprāptirupacayāpacayau hi bhede"
+        },
+        {
+          "id": "brahma-sutra-3-3-13",
+          "label": "Brahma Sutra 3.3.13",
+          "text": "itare tvarthasāmānyāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-14",
+          "label": "Brahma Sutra 3.3.14",
+          "text": "ādhyānāya prayojanābhāvāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-15",
+          "label": "Brahma Sutra 3.3.15",
+          "text": "ātmaśabdāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-16",
+          "label": "Brahma Sutra 3.3.16",
+          "text": "ātmagṛhītir itaravad uttarāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-17",
+          "label": "Brahma Sutra 3.3.17",
+          "text": "anvayād iti cet syād avadhāraṇāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-18",
+          "label": "Brahma Sutra 3.3.18",
+          "text": "kāryākhyānādapūrvam"
+        },
+        {
+          "id": "brahma-sutra-3-3-19",
+          "label": "Brahma Sutra 3.3.19",
+          "text": "samāna evaṃ cābhedāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-20",
+          "label": "Brahma Sutra 3.3.20",
+          "text": "sambandhādevamanyatrāpi"
+        },
+        {
+          "id": "brahma-sutra-3-3-21",
+          "label": "Brahma Sutra 3.3.21",
+          "text": "na vā viśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-22",
+          "label": "Brahma Sutra 3.3.22",
+          "text": "darśayati ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-23",
+          "label": "Brahma Sutra 3.3.23",
+          "text": "saṃbhṛtidyuvyāptyapi cātaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-24",
+          "label": "Brahma Sutra 3.3.24",
+          "text": "puruṣavidyāyāmapi cetareṣāmanāmnānāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-25",
+          "label": "Brahma Sutra 3.3.25",
+          "text": "vedhādyarthabhedāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-26",
+          "label": "Brahma Sutra 3.3.26",
+          "text": "hānau tūpāyanaśabdaśeṣatvāt kuśācchandasstutyupagānavattaduktam"
+        },
+        {
+          "id": "brahma-sutra-3-3-27",
+          "label": "Brahma Sutra 3.3.27",
+          "text": "sāṃparāye tartavyābhāvāt tathā hy anye"
+        },
+        {
+          "id": "brahma-sutra-3-3-28",
+          "label": "Brahma Sutra 3.3.28",
+          "text": "chandata ubhayāvirodhāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-29",
+          "label": "Brahma Sutra 3.3.29",
+          "text": "gater arthavattvam ubhayathānyathā hi virodhaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-30",
+          "label": "Brahma Sutra 3.3.30",
+          "text": "upapannas tallakṣaṇārthopalabdher lokavat"
+        },
+        {
+          "id": "brahma-sutra-3-3-31",
+          "label": "Brahma Sutra 3.3.31",
+          "text": "yāvadadhikāram avasthitir ādhikārikāṇām"
+        },
+        {
+          "id": "brahma-sutra-3-3-32",
+          "label": "Brahma Sutra 3.3.32",
+          "text": "aniyamassarveṣāmavirodhaśśabdānumānābhyām"
+        },
+        {
+          "id": "brahma-sutra-3-3-33",
+          "label": "Brahma Sutra 3.3.33",
+          "text": "akṣaradhiyāṃ tvavarodhassāmānyatadbhāvābhyāmaupasadavattaduktam"
+        },
+        {
+          "id": "brahma-sutra-3-3-34",
+          "label": "Brahma Sutra 3.3.34",
+          "text": "iyadāmananāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-35",
+          "label": "Brahma Sutra 3.3.35",
+          "text": "antarā bhūtagrāmavatsvātmano 'nyathā bhedānupapattir iti cen nopadeśavat"
+        },
+        {
+          "id": "brahma-sutra-3-3-36",
+          "label": "Brahma Sutra 3.3.36",
+          "text": "vyatihāro viśiṃṣanti hītaravat"
+        },
+        {
+          "id": "brahma-sutra-3-3-37",
+          "label": "Brahma Sutra 3.3.37",
+          "text": "saiva hi satyādayaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-38",
+          "label": "Brahma Sutra 3.3.38",
+          "text": "kāmādītaratra tatra cā'yatanādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-39",
+          "label": "Brahma Sutra 3.3.39",
+          "text": "ādarādalopaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-40",
+          "label": "Brahma Sutra 3.3.40",
+          "text": "upasthite 'tastadvacanāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-41",
+          "label": "Brahma Sutra 3.3.41",
+          "text": "tannirdhāraṇāniyamastaddṛṣṭeḥ pṛthagghyapratibandhaḥ phalam"
+        },
+        {
+          "id": "brahma-sutra-3-3-42",
+          "label": "Brahma Sutra 3.3.42",
+          "text": "pradānavadeva taduktam"
+        },
+        {
+          "id": "brahma-sutra-3-3-43",
+          "label": "Brahma Sutra 3.3.43",
+          "text": "liṅgabhūyastvāttaddhi balīyastadapi"
+        },
+        {
+          "id": "brahma-sutra-3-3-44",
+          "label": "Brahma Sutra 3.3.44",
+          "text": "pūrvavikalpaḥ prakaraṇātsyāt kriyāmānasavat"
+        },
+        {
+          "id": "brahma-sutra-3-3-45",
+          "label": "Brahma Sutra 3.3.45",
+          "text": "atideśāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-46",
+          "label": "Brahma Sutra 3.3.46",
+          "text": "vidyaiva tu nirdhāraṇāddarśanāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-47",
+          "label": "Brahma Sutra 3.3.47",
+          "text": "śrutyādibalīyastvāc ca na bādhaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-48",
+          "label": "Brahma Sutra 3.3.48",
+          "text": "anubandhādibhyaḥ prajñāntarapṛthaktvavaddṛṣṭaś ca taduktam"
+        },
+        {
+          "id": "brahma-sutra-3-3-49",
+          "label": "Brahma Sutra 3.3.49",
+          "text": "na sāmānyādapyupalabdhermṛtyuvanna hi lokāpattiḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-50",
+          "label": "Brahma Sutra 3.3.50",
+          "text": "pareṇa ca śabdasya tādvidhyaṃ bhūyastvāt tv anubandhaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-51",
+          "label": "Brahma Sutra 3.3.51",
+          "text": "eka ātmanaḥ śarīre bhāvāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-52",
+          "label": "Brahma Sutra 3.3.52",
+          "text": "vyatirekastadbhāvabhāvitvānna tūpalabdhivat"
+        },
+        {
+          "id": "brahma-sutra-3-3-53",
+          "label": "Brahma Sutra 3.3.53",
+          "text": "aṅgāvabaddhāstu na śākhāsu hi prativedam"
+        },
+        {
+          "id": "brahma-sutra-3-3-54",
+          "label": "Brahma Sutra 3.3.54",
+          "text": "mantrādivadvāvirodhaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-55",
+          "label": "Brahma Sutra 3.3.55",
+          "text": "bhūmnaḥ kratuvajjyāyasvaṃ tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-3-3-56",
+          "label": "Brahma Sutra 3.3.56",
+          "text": "nānā śabdādibhedāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-57",
+          "label": "Brahma Sutra 3.3.57",
+          "text": "vikalpo 'viśiṣṭaphalatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-58",
+          "label": "Brahma Sutra 3.3.58",
+          "text": "kāmyāstu yathākāmaṃ samuccīyeranna vā pūrvahetvabhāvāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-59",
+          "label": "Brahma Sutra 3.3.59",
+          "text": "aṅgeṣu yathāśrayabhāvaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-60",
+          "label": "Brahma Sutra 3.3.60",
+          "text": "śiṣṭeś ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-61",
+          "label": "Brahma Sutra 3.3.61",
+          "text": "samāhārāt"
+        },
+        {
+          "id": "brahma-sutra-3-3-62",
+          "label": "Brahma Sutra 3.3.62",
+          "text": "guṇasādhāraṇyaśruteś ca"
+        },
+        {
+          "id": "brahma-sutra-3-3-63",
+          "label": "Brahma Sutra 3.3.63",
+          "text": "na vā tatsahabhāvāśruteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-3-64",
+          "label": "Brahma Sutra 3.3.64",
+          "text": "darśanāc ca"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Adhyāya 3 · Pāda 4",
+      "group": "Adhyāya 3",
+      "passages": [
+        {
+          "id": "brahma-sutra-3-4-1",
+          "label": "Brahma Sutra 3.4.1",
+          "text": "puruṣārtho 'taḥ śabdād iti bādarāyaṇaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-2",
+          "label": "Brahma Sutra 3.4.2",
+          "text": "śeṣatvātpuruṣārthavādo yathānyeṣv iti jaiminiḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-3",
+          "label": "Brahma Sutra 3.4.3",
+          "text": "ācāradarśanāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-4",
+          "label": "Brahma Sutra 3.4.4",
+          "text": "tacchruteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-5",
+          "label": "Brahma Sutra 3.4.5",
+          "text": "samanvārambhaṇāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-6",
+          "label": "Brahma Sutra 3.4.6",
+          "text": "tadvato vidhānāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-7",
+          "label": "Brahma Sutra 3.4.7",
+          "text": "niyamāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-8",
+          "label": "Brahma Sutra 3.4.8",
+          "text": "adhikopadeśāt tu bādarāyaṇasyaivaṃ taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-9",
+          "label": "Brahma Sutra 3.4.9",
+          "text": "tulyaṃ tu darśanam"
+        },
+        {
+          "id": "brahma-sutra-3-4-10",
+          "label": "Brahma Sutra 3.4.10",
+          "text": "asārvatrikī"
+        },
+        {
+          "id": "brahma-sutra-3-4-11",
+          "label": "Brahma Sutra 3.4.11",
+          "text": "vibhāgaḥ śatavat"
+        },
+        {
+          "id": "brahma-sutra-3-4-12",
+          "label": "Brahma Sutra 3.4.12",
+          "text": "adhyayanamātravataḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-13",
+          "label": "Brahma Sutra 3.4.13",
+          "text": "nāviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-14",
+          "label": "Brahma Sutra 3.4.14",
+          "text": "stutaye 'numatirvā"
+        },
+        {
+          "id": "brahma-sutra-3-4-15",
+          "label": "Brahma Sutra 3.4.15",
+          "text": "kāmakāreṇa caike"
+        },
+        {
+          "id": "brahma-sutra-3-4-16",
+          "label": "Brahma Sutra 3.4.16",
+          "text": "upamardaṃ ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-17",
+          "label": "Brahma Sutra 3.4.17",
+          "text": "ūrdhvaretassu ca śabde hi"
+        },
+        {
+          "id": "brahma-sutra-3-4-18",
+          "label": "Brahma Sutra 3.4.18",
+          "text": "parāmarśaṃ jaiminiracodanāccāpavadati hi"
+        },
+        {
+          "id": "brahma-sutra-3-4-19",
+          "label": "Brahma Sutra 3.4.19",
+          "text": "anuṣṭheyaṃ bādarāyaṇassāmyaśruteḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-20",
+          "label": "Brahma Sutra 3.4.20",
+          "text": "vidhir vā dhāraṇavat"
+        },
+        {
+          "id": "brahma-sutra-3-4-21",
+          "label": "Brahma Sutra 3.4.21",
+          "text": "stutimātram upādānād iti cen nāpūrvatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-22",
+          "label": "Brahma Sutra 3.4.22",
+          "text": "bhāvaśabdāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-23",
+          "label": "Brahma Sutra 3.4.23",
+          "text": "pāriplavārthā iti cen na viśeṣitatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-24",
+          "label": "Brahma Sutra 3.4.24",
+          "text": "tathā caikavākyopabandhāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-25",
+          "label": "Brahma Sutra 3.4.25",
+          "text": "ata eva cāgnīndhanādyanapekṣā"
+        },
+        {
+          "id": "brahma-sutra-3-4-26",
+          "label": "Brahma Sutra 3.4.26",
+          "text": "sarvāpekṣā ca yajñādiśruter aśvavat"
+        },
+        {
+          "id": "brahma-sutra-3-4-27",
+          "label": "Brahma Sutra 3.4.27",
+          "text": "śamadamādyupetas syāt tathāpi tu tadvidhes tadaṅgatayā teṣām apy avaśyānuṣṭheyatvāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-28",
+          "label": "Brahma Sutra 3.4.28",
+          "text": "sarvān nānumatiś ca prāṇātyaye taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-29",
+          "label": "Brahma Sutra 3.4.29",
+          "text": "abādhāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-30",
+          "label": "Brahma Sutra 3.4.30",
+          "text": "api smaryate"
+        },
+        {
+          "id": "brahma-sutra-3-4-31",
+          "label": "Brahma Sutra 3.4.31",
+          "text": "śabdaś cāto 'kāmakāre"
+        },
+        {
+          "id": "brahma-sutra-3-4-32",
+          "label": "Brahma Sutra 3.4.32",
+          "text": "vihitatvāc cā'śramakarmāpi"
+        },
+        {
+          "id": "brahma-sutra-3-4-33",
+          "label": "Brahma Sutra 3.4.33",
+          "text": "sahakāritvena ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-34",
+          "label": "Brahma Sutra 3.4.34",
+          "text": "sarvathāpi ta evobhayaliṅgāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-35",
+          "label": "Brahma Sutra 3.4.35",
+          "text": "anabhibhavaṃ ca darśayati"
+        },
+        {
+          "id": "brahma-sutra-3-4-36",
+          "label": "Brahma Sutra 3.4.36",
+          "text": "antarā cāpi tu taddṛṣṭeḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-37",
+          "label": "Brahma Sutra 3.4.37",
+          "text": "api smaryate"
+        },
+        {
+          "id": "brahma-sutra-3-4-38",
+          "label": "Brahma Sutra 3.4.38",
+          "text": "viśeṣānugrahaś ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-39",
+          "label": "Brahma Sutra 3.4.39",
+          "text": "atas tv itarajjyāyo liṅgāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-40",
+          "label": "Brahma Sutra 3.4.40",
+          "text": "tadbhūtasya tu nātadbhāvo jaiminer api niyamāt tadrūpābhāvebhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-41",
+          "label": "Brahma Sutra 3.4.41",
+          "text": "na cādhikārikam api patanānumānāt tadayogāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-42",
+          "label": "Brahma Sutra 3.4.42",
+          "text": "upapūrvam apīty eke bhāvamaśanavat tad uktam"
+        },
+        {
+          "id": "brahma-sutra-3-4-43",
+          "label": "Brahma Sutra 3.4.43",
+          "text": "bahis tūbhayathāpi smṛter ācārāc ca"
+        },
+        {
+          "id": "brahma-sutra-3-4-44",
+          "label": "Brahma Sutra 3.4.44",
+          "text": "svāminaḥ phalaśruter ity ātreyaḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-45",
+          "label": "Brahma Sutra 3.4.45",
+          "text": "ārtvijyam ity auḍulomiḥ tasmai hi parikrīyate"
+        },
+        {
+          "id": "brahma-sutra-3-4-46",
+          "label": "Brahma Sutra 3.4.46",
+          "text": "sahakāryantaravidhiḥ pakṣeṇa tṛtīyaṃ tadvato vidhyādivat"
+        },
+        {
+          "id": "brahma-sutra-3-4-47",
+          "label": "Brahma Sutra 3.4.47",
+          "text": "kṛtsnabhāvāt tu gṛhiṇopasaṃhāraḥ"
+        },
+        {
+          "id": "brahma-sutra-3-4-48",
+          "label": "Brahma Sutra 3.4.48",
+          "text": "maunavad itareṣām apy upadeśāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-49",
+          "label": "Brahma Sutra 3.4.49",
+          "text": "anāviṣkurvann anvayāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-50",
+          "label": "Brahma Sutra 3.4.50",
+          "text": "aihikam aprastutapratibandhe taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-3-4-51",
+          "label": "Brahma Sutra 3.4.51",
+          "text": "evaṃ muktiphalāniyamas tadavasthāvadhṛtes tadavasthāvadhṛteḥ"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Adhyāya 4 · Pāda 1",
+      "group": "Adhyāya 4",
+      "passages": [
+        {
+          "id": "brahma-sutra-4-1-1",
+          "label": "Brahma Sutra 4.1.1",
+          "text": "āvṛttir asakṛdupadeśāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-2",
+          "label": "Brahma Sutra 4.1.2",
+          "text": "liṅgāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-1-3",
+          "label": "Brahma Sutra 4.1.3",
+          "text": "ātmeti tūpagacchanti grāhayanti ca"
+        },
+        {
+          "id": "brahma-sutra-4-1-4",
+          "label": "Brahma Sutra 4.1.4",
+          "text": "na pratīke na hi saḥ"
+        },
+        {
+          "id": "brahma-sutra-4-1-5",
+          "label": "Brahma Sutra 4.1.5",
+          "text": "brahmadṛṣṭir utkarṣāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-6",
+          "label": "Brahma Sutra 4.1.6",
+          "text": "ādityādimatayaś cāṅga upapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-1-7",
+          "label": "Brahma Sutra 4.1.7",
+          "text": "āsīnaḥ saṃbhavāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-8",
+          "label": "Brahma Sutra 4.1.8",
+          "text": "dhyānāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-1-9",
+          "label": "Brahma Sutra 4.1.9",
+          "text": "acalatvaṃ cāpekṣya"
+        },
+        {
+          "id": "brahma-sutra-4-1-10",
+          "label": "Brahma Sutra 4.1.10",
+          "text": "smaranti ca"
+        },
+        {
+          "id": "brahma-sutra-4-1-11",
+          "label": "Brahma Sutra 4.1.11",
+          "text": "yatraikāgratā tatrāviśeṣāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-12",
+          "label": "Brahma Sutra 4.1.12",
+          "text": "āprayāṇāt tatrāpi hi dṛṣṭam"
+        },
+        {
+          "id": "brahma-sutra-4-1-13",
+          "label": "Brahma Sutra 4.1.13",
+          "text": "tadadhigama uttarapūrvāghayor aśleṣavināśau tadvyapadeśāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-14",
+          "label": "Brahma Sutra 4.1.14",
+          "text": "itarasyāpy evam asaṃśleṣaḥ pāte tu"
+        },
+        {
+          "id": "brahma-sutra-4-1-15",
+          "label": "Brahma Sutra 4.1.15",
+          "text": "anārabdhakārye eva tu pūrve tadavadheḥ"
+        },
+        {
+          "id": "brahma-sutra-4-1-16",
+          "label": "Brahma Sutra 4.1.16",
+          "text": "agnihotrādi tu tatkāryāyaiva taddarśanāt"
+        },
+        {
+          "id": "brahma-sutra-4-1-17",
+          "label": "Brahma Sutra 4.1.17",
+          "text": "ato 'nyāpi hy ekeṣām ubhayoḥ"
+        },
+        {
+          "id": "brahma-sutra-4-1-18",
+          "label": "Brahma Sutra 4.1.18",
+          "text": "yad eva vidyayeti hi"
+        },
+        {
+          "id": "brahma-sutra-4-1-19",
+          "label": "Brahma Sutra 4.1.19",
+          "text": "bhogena tv itare kṣapayitvātha saṃpadyate"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Adhyāya 4 · Pāda 2",
+      "group": "Adhyāya 4",
+      "passages": [
+        {
+          "id": "brahma-sutra-4-2-1",
+          "label": "Brahma Sutra 4.2.1",
+          "text": "vāṅmanasi darśanāc chabdāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-2-2",
+          "label": "Brahma Sutra 4.2.2",
+          "text": "ata eva sarvāṇyanu"
+        },
+        {
+          "id": "brahma-sutra-4-2-3",
+          "label": "Brahma Sutra 4.2.3",
+          "text": "tanmanaḥ prāṇa uttarāt"
+        },
+        {
+          "id": "brahma-sutra-4-2-4",
+          "label": "Brahma Sutra 4.2.4",
+          "text": "so 'dhyakṣe tadupagamādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-4-2-5",
+          "label": "Brahma Sutra 4.2.5",
+          "text": "bhūteṣu tacchruteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-2-6",
+          "label": "Brahma Sutra 4.2.6",
+          "text": "naikasmin darśayato hi"
+        },
+        {
+          "id": "brahma-sutra-4-2-7",
+          "label": "Brahma Sutra 4.2.7",
+          "text": "samānā cāsṛtyupakramād amṛtatvaṃ cānupoṣya"
+        },
+        {
+          "id": "brahma-sutra-4-2-8",
+          "label": "Brahma Sutra 4.2.8",
+          "text": "tadāpīteḥ saṃsāravyapadeśāt"
+        },
+        {
+          "id": "brahma-sutra-4-2-9",
+          "label": "Brahma Sutra 4.2.9",
+          "text": "sūkṣmaṃ pramāṇataś ca tathopalabdheḥ"
+        },
+        {
+          "id": "brahma-sutra-4-2-10",
+          "label": "Brahma Sutra 4.2.10",
+          "text": "nopamardenātaḥ"
+        },
+        {
+          "id": "brahma-sutra-4-2-11",
+          "label": "Brahma Sutra 4.2.11",
+          "text": "asyaiva copapatter ūṣmā"
+        },
+        {
+          "id": "brahma-sutra-4-2-12",
+          "label": "Brahma Sutra 4.2.12",
+          "text": "pratiṣedhād iti cen na śārīrāt spaṣṭo hyekeṣām"
+        },
+        {
+          "id": "brahma-sutra-4-2-13",
+          "label": "Brahma Sutra 4.2.13",
+          "text": "smaryate ca"
+        },
+        {
+          "id": "brahma-sutra-4-2-14",
+          "label": "Brahma Sutra 4.2.14",
+          "text": "tāni pare tathā hy āha"
+        },
+        {
+          "id": "brahma-sutra-4-2-15",
+          "label": "Brahma Sutra 4.2.15",
+          "text": "avibhāgo vacanāt"
+        },
+        {
+          "id": "brahma-sutra-4-2-16",
+          "label": "Brahma Sutra 4.2.16",
+          "text": "tadokograjvalanaṃ tatprakāśitadvāro vidyāsāmarthyāt taccheṣagatyanusmṛtiyogāc"
+        },
+        {
+          "id": "brahma-sutra-4-2-17",
+          "label": "Brahma Sutra 4.2.17",
+          "text": "raśmyanusārī"
+        },
+        {
+          "id": "brahma-sutra-4-2-18",
+          "label": "Brahma Sutra 4.2.18",
+          "text": "niśi neti cen na sambandhasya yāvaddehabhāvitvād darśayati ca"
+        },
+        {
+          "id": "brahma-sutra-4-2-19",
+          "label": "Brahma Sutra 4.2.19",
+          "text": "ataś cāyane 'pi dakṣiṇe"
+        },
+        {
+          "id": "brahma-sutra-4-2-20",
+          "label": "Brahma Sutra 4.2.20",
+          "text": "yoginaḥ prati smaryete smārte caite"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Adhyāya 4 · Pāda 3",
+      "group": "Adhyāya 4",
+      "passages": [
+        {
+          "id": "brahma-sutra-4-3-1",
+          "label": "Brahma Sutra 4.3.1",
+          "text": "arcirādinā tatprathiteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-3-2",
+          "label": "Brahma Sutra 4.3.2",
+          "text": "vāyumabdādaviśeṣaviśeṣābhyām"
+        },
+        {
+          "id": "brahma-sutra-4-3-3",
+          "label": "Brahma Sutra 4.3.3",
+          "text": "taṭito 'dhi varuṇaḥ saṃbandhāt"
+        },
+        {
+          "id": "brahma-sutra-4-3-4",
+          "label": "Brahma Sutra 4.3.4",
+          "text": "ātivāhikās talliṅgāt"
+        },
+        {
+          "id": "brahma-sutra-4-3-5",
+          "label": "Brahma Sutra 4.3.5",
+          "text": "vaidyutenaiva tatas tacchruteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-3-6",
+          "label": "Brahma Sutra 4.3.6",
+          "text": "kāryaṃ bādarirasya gatyupapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-3-7",
+          "label": "Brahma Sutra 4.3.7",
+          "text": "viśeṣitatvāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-3-8",
+          "label": "Brahma Sutra 4.3.8",
+          "text": "sāmīpyāt tu tadvyapadeśaḥ"
+        },
+        {
+          "id": "brahma-sutra-4-3-9",
+          "label": "Brahma Sutra 4.3.9",
+          "text": "kāryātyaye tadadhyakṣeṇa sahātaḥ param abhidhānāt"
+        },
+        {
+          "id": "brahma-sutra-4-3-10",
+          "label": "Brahma Sutra 4.3.10",
+          "text": "smṛteś ca"
+        },
+        {
+          "id": "brahma-sutra-4-3-11",
+          "label": "Brahma Sutra 4.3.11",
+          "text": "paraṃ jaiminir mukhyatvāt"
+        },
+        {
+          "id": "brahma-sutra-4-3-12",
+          "label": "Brahma Sutra 4.3.12",
+          "text": "darśanāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-3-13",
+          "label": "Brahma Sutra 4.3.13",
+          "text": "na ca kārye pratyabhisandhiḥ"
+        },
+        {
+          "id": "brahma-sutra-4-3-14",
+          "label": "Brahma Sutra 4.3.14",
+          "text": "apratīkālambanān nayatīti bādarāyaṇa ubhayathā ca doṣāt tatkratuś ca"
+        },
+        {
+          "id": "brahma-sutra-4-3-15",
+          "label": "Brahma Sutra 4.3.15",
+          "text": "viśeṣaṃ ca darśayati"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Adhyāya 4 · Pāda 4",
+      "group": "Adhyāya 4",
+      "passages": [
+        {
+          "id": "brahma-sutra-4-4-1",
+          "label": "Brahma Sutra 4.4.1",
+          "text": "saṃpadyāvirbhāvaḥ svena śabdāt"
+        },
+        {
+          "id": "brahma-sutra-4-4-2",
+          "label": "Brahma Sutra 4.4.2",
+          "text": "muktaḥ pratijñānāt"
+        },
+        {
+          "id": "brahma-sutra-4-4-3",
+          "label": "Brahma Sutra 4.4.3",
+          "text": "ātmā prakaraṇāt"
+        },
+        {
+          "id": "brahma-sutra-4-4-4",
+          "label": "Brahma Sutra 4.4.4",
+          "text": "avibhāgena dṛṣṭatvāt"
+        },
+        {
+          "id": "brahma-sutra-4-4-5",
+          "label": "Brahma Sutra 4.4.5",
+          "text": "brāhmeṇa jaiminir upanyāsādibhyaḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-6",
+          "label": "Brahma Sutra 4.4.6",
+          "text": "cititanmātreṇa tadātmakatvād ity auḍulomiḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-7",
+          "label": "Brahma Sutra 4.4.7",
+          "text": "evam apy upanyāsāt pūrvabhāvād avirodhaṃ bādarāyaṇaḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-8",
+          "label": "Brahma Sutra 4.4.8",
+          "text": "saṃkalpād eva tacchruteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-9",
+          "label": "Brahma Sutra 4.4.9",
+          "text": "ata eva cānanyādhipatiḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-10",
+          "label": "Brahma Sutra 4.4.10",
+          "text": "abhāvaṃ bādarir āha hy evam"
+        },
+        {
+          "id": "brahma-sutra-4-4-11",
+          "label": "Brahma Sutra 4.4.11",
+          "text": "bhāvaṃ jaiminir vikalpāmananāt"
+        },
+        {
+          "id": "brahma-sutra-4-4-12",
+          "label": "Brahma Sutra 4.4.12",
+          "text": "dvādaśāhavad ubhayavidhaṃ bādarāyaṇo 'taḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-13",
+          "label": "Brahma Sutra 4.4.13",
+          "text": "tanvabhāve sandhyavad upapatteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-14",
+          "label": "Brahma Sutra 4.4.14",
+          "text": "bhāve jāgradvat"
+        },
+        {
+          "id": "brahma-sutra-4-4-15",
+          "label": "Brahma Sutra 4.4.15",
+          "text": "pradīpavadāveśas tathā hi darśayati"
+        },
+        {
+          "id": "brahma-sutra-4-4-16",
+          "label": "Brahma Sutra 4.4.16",
+          "text": "svāpyayasaṃpatyor anyatarāpekṣam āviṣkṛtaṃ hi"
+        },
+        {
+          "id": "brahma-sutra-4-4-17",
+          "label": "Brahma Sutra 4.4.17",
+          "text": "jagadvyāpāravarjaṃ prakaraṇād asaṃnihitatvāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-4-18",
+          "label": "Brahma Sutra 4.4.18",
+          "text": "pratyakṣopadeśād iti cen nādhikārikamaṇḍalasthokteḥ"
+        },
+        {
+          "id": "brahma-sutra-4-4-19",
+          "label": "Brahma Sutra 4.4.19",
+          "text": "vikārāvarti ca tathā hi sthitim āha"
+        },
+        {
+          "id": "brahma-sutra-4-4-20",
+          "label": "Brahma Sutra 4.4.20",
+          "text": "darśayataś caivaṃ pratyakṣānumāne"
+        },
+        {
+          "id": "brahma-sutra-4-4-21",
+          "label": "Brahma Sutra 4.4.21",
+          "text": "bhogamātrasāmyaliṅgāc ca"
+        },
+        {
+          "id": "brahma-sutra-4-4-22",
+          "label": "Brahma Sutra 4.4.22",
+          "text": "anāvṛttiḥ śabdād anāvṛttiḥ śabdāt"
+        }
+      ]
+    }
+  ]
+}

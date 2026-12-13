@@ -31,9 +31,10 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     index = {"schema": 1, "books": {}}
     for book in books:
         index["books"][book["id"]] = {"languages": {}}
-    if not DATA.is_dir():
-        return index, assets
     paths = sorted(DATA.glob("*/*.json"))
+    from hooks.reader_books import verse_index_enabled
+    if verse_index_enabled():
+        paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
     for path in paths:
         book_id, code = path.parent.name, path.stem
         if book_id not in book_by_id or code not in CODES:
@@ -73,6 +74,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                     or unit.get("sourceSha256") != digest(passages[passage_id])):
                 raise ValueError("Missing, unchanged or wrong-source translation: " + passage_id)
         key = f"assets/reader-translations/{book_id}/{code}.json"
+        if key in assets:
+            raise ValueError("Duplicate reviewed Reader pack: " + key)
         # Parse/validate before emitting UTF-8, preserving all original source keys.
         assets[key] = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
         index["books"][book_id]["languages"][code] = {

@@ -2,6 +2,7 @@
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -50,6 +51,18 @@ def install(site):
         if sha256((site / url).read_bytes()).hexdigest() != digest or not Path(url).stem == digest[:16]:
             raise ValueError("Approved homepage image bytes changed: " + url)
     new = (SOURCE / "index.html").read_text(encoding="utf-8")
+    guide = """<details class="shared-view" data-darshan-guide>
+<summary class="action">Guided Darshan</summary>
+<p>A quiet moment at your own pace. All steps are optional.</p>
+<ol>
+<li>Light a diya if you wish. <button type="button" class="action" data-guide-focus="diya" hidden>Find the diya button</button></li>
+<li>Ring the bells if you wish. <button type="button" class="action" data-guide-focus="temple-bell" hidden>Find the bells button</button></li>
+<li>Offer flowers if you wish. <button type="button" class="action" data-guide-focus="offer-flowers" hidden>Find the flowers button</button></li>
+</ol>
+<button type="button" class="action" data-guide-close hidden>Close this guide</button>
+</details>"""
+    new = new.replace("<!-- DHC_ROUND1_GUIDED_DARSHAN -->",
+                      guide if os.getenv("HDC_ROUND1_PREVIEW") == "1" else "")
     p = Page(new)
     need = {"living-light-home", "ghat-home-title", "welcome", "udhc-title", "udhc-query", "diya", "temple-bell", "find", "reader", "library", "panchang"}
     if not need.issubset(p.ids) or "Private design preview" in new or "Design preview only." in new:

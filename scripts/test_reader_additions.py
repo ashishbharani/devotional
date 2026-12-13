@@ -29,6 +29,8 @@ ADDED = {
  "hatha-yoga-pradipika":[70,78,130,114],
  "devi-mahatmya":[78,70,44,38,79,20,26,61,39,27,51,38,17],
 }
+if additions_enabled() and os.getenv("HDC_ROUND1_PREVIEW") == "1":
+    ADDED["brahma-sutra"] = [32,33,44,29,36,42,52,19,27,40,64,51,19,20,15,22]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -52,7 +54,7 @@ for book in books[4:]:
     assert [len(ch["passages"]) for ch in book["chapters"]] == ADDED[slug]
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
-        for name in [slug+".json","edition-sources.json","HANUMAN-MIT.txt"]:
+        for name in [slug+".json",("edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources.json"),"HANUMAN-MIT.txt"]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
         if not path.startswith("reader/"+slug+"/"):
@@ -80,7 +82,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors)==2249
+assert len(anchors) == (2794 if "brahma-sutra" in ADDED else 2249)
 extra={b["id"]:b for b in books[4:]}
 for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
     assert chapter["openingNote"].endswith(("śāntiḥ /","śāntiḥ //"))
@@ -120,4 +122,4 @@ assert "om ity etat" in katha["chapters"][1]["passages"][14]["text"]
 if mode=="enabled":
     overview=(site/"works/hanuman-chalisa/index.html").read_text()
     assert "../../reader/hanuman-chalisa/chapter-1/" in overview
-print(f"PASS {mode}: 2,249 edition-pinned anchors, 43 on one Chalisa page, sixteen full additions, all four inherited books intact")
+print(f"PASS {mode}: {len(anchors):,} edition-pinned anchors, 43 on one Chalisa page, {len(ADDED)-1} full additions, all four inherited books intact")

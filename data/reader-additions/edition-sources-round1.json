@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-13",
+  "editions": {
+    "brahma-sutra": {
+      "languageLabel": "Original Sanskrit in Roman script",
+      "credit": "Sansknet Project contributors; Reinhold Grünendahl and Maximilian Mehner; Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
+      "sourceSha256": "142d977c90208f6074bae962923a1a17c69242289b96833657559ba930bc1dea",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "The complete Bādarāyaṇa witness published by GRETIL on 2020-07-31: 545 numbered Sanskrit sūtras across four adhyāyas and sixteen pādas. Navigation, passage labels and anchors were added; editorial markers and their adjoining separators were not copied into the reading text. Other editions may number passages differently. No translation, commentary or recording is included.",
+      "download": "brahma-sutra.json",
+      "sha256": "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
+    }
+  }
+}

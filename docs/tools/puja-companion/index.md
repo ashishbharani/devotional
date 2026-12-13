@@ -9,6 +9,7 @@ A quiet guide for a simple Shri Ganesha home puja. Families and regions observe 
 
 <section data-dhc-puja markdown="1">
 
+<!-- DHC_ROUND1_PREP_START -->
 ## Set out what you’ll use
 
 <fieldset aria-label="Optional preparations">
@@ -17,6 +18,7 @@ A quiet guide for a simple Shri Ganesha home puja. Families and regions observe 
 <label class="dhc-puja-check"><input type="checkbox"> A diya and heat-safe holder, if using a flame</label>
 <label class="dhc-puja-check"><input type="checkbox"> Fruit or another offering, if customary</label>
 </fieldset>
+<!-- DHC_ROUND1_PREP_END -->
 <p data-puja-progress role="status"></p>
 
 ## Follow at your own pace
@@ -34,6 +36,8 @@ A quiet guide for a simple Shri Ganesha home puja. Families and regions observe 
 <p data-puja-text></p>
 <div class="dhc-puja-actions"><button type="button" class="abp-btn" data-puja-prev>Previous</button><button type="button" class="abp-btn abp-btn--primary" data-puja-next>Next</button><button type="button" class="abp-btn" data-puja-exit>Leave guided mode</button></div>
 </section>
+
+<!-- DHC_ROUND1_PRINT_LINK -->
 
 ## Source and privacy
 

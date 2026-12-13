@@ -1465,6 +1465,11 @@ def on_config(config, **kw):
         # Never load the retired and current engines together.
         config["extra_css"] = [p for p in config["extra_css"] if p != "stylesheets/festivals.css"] + ["stylesheets/living-festivals.css"]
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) != "javascripts/abp-festivals.js"] + ["javascripts/abp-living-festivals.js"]
+    if round1_preview_enabled():
+        config["extra_javascript"] = config["extra_javascript"] + ["javascripts/hdc-personal-routine.js", "javascripts/hdc-practice-time.js", "javascripts/hdc-weekly-devotion.js", "javascripts/hdc-private-notes.js"]
+    from hooks.reader_books import verse_index_enabled
+    if round1_preview_enabled() and verse_index_enabled():
+        config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
     if not PRACTICE_PREVIEW:
         config["extra_css"] = [p for p in config["extra_css"] if p not in {"stylesheets/practice.css", "stylesheets/festivals.css"}]
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
@@ -1686,8 +1691,34 @@ def on_page_markdown(markdown, page, config, **kw):
         }
         for reader_link, library_link in reader_fallbacks.get(page.file.src_uri, ()):
             markdown = markdown.replace(reader_link, library_link)
+    if page.file.src_uri == "reader/reading-plans/index.md":
+        from hooks.reader_plans import plans
+        markdown = markdown.replace("<!-- DHC_ROUND1_READING_PLANS -->", plans())
+    if page.file.src_uri == "tools/puja-companion/index.md" and round1_preview_enabled():
+        start = "<!-- DHC_ROUND1_PREP_START -->"
+        end = "<!-- DHC_ROUND1_PREP_END -->"
+        before, body = markdown.split(start, 1)
+        _, after = body.split(end, 1)
+        section = ROOT / "templates" / "round1" / "puja-preparation.md"
+        markdown = before + section.read_text(encoding="utf-8") + "\n" + after
+        markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
+                                    "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
         from hooks.royal_home import gita_picker
+        markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_GUIDES -->",
+                                    "- [Printable Puja Guides](printable-puja-guides/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_TODAY_PRACTICE -->",
+                                    "- [Today’s Practice](todays-practice/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_ROUTINE -->",
+                                    "- [My Devotional Routine](my-devotional-routine/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_FAMILY -->",
+                                    "- [Family Practice Cards](family-practice-cards/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_FIRST_VISIT -->",
+                                    "- [First Visit](first-visit/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_JOURNAL -->",
+                                    "- [Private Prayer Journal](prayer-journal/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND1_WEEKLY -->",
+                                    "- [Weekly Devotion](weekly-devotion/index.md)" if round1_preview_enabled() else "")
         appearance = str(config.get("extra", {}).get("hdc_cinematic_review")) == "1" and config["extra"].get("hdc_living_festival_release")
         markdown = markdown.replace("<!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->",
                                     "- [Festival appearance](#festival-appearance)" if appearance else "")
@@ -1719,12 +1750,21 @@ def on_page_markdown(markdown, page, config, **kw):
     return markdown
 
 
+def round1_preview_enabled():
+    return PRACTICE_PREVIEW and os.getenv("HDC_ROUND1_PREVIEW") == "1"
+
+
 def on_files(files, config, **kw):
     global _discovery_filters
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
+    if not round1_preview_enabled():
+        withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
+    from hooks.reader_books import verse_index_enabled
+    if not (round1_preview_enabled() and verse_index_enabled()):
+        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):
@@ -1827,9 +1867,14 @@ def on_files(files, config, **kw):
                                     content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
 
     if PRACTICE_PREVIEW:
-        from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books
+        from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
         from hooks.reader_translations import collect
-        reader_translation_index, reader_translation_assets = collect(load_books())
+        reader_books = load_books()
+        if verse_index_enabled():
+            files.append(File.generated(config, "reader/verse-index/index.md", content=front_matter(
+                title="Verse index", hide=["navigation", "toc"], search={"exclude": True}
+            ) + "\n" + verse_index_page(reader_books)))
+        reader_translation_index, reader_translation_assets = collect(reader_books)
         files.append(File.generated(config, "assets/reader-translations/index.json",
                                     content=json.dumps(reader_translation_index, ensure_ascii=False, separators=(",", ":"))))
         for target, value in sorted(reader_translation_assets.items()):

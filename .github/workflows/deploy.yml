@@ -95,12 +95,15 @@ jobs:
           HDC_LIVING_FESTIVAL_RELEASE: '1'
           HDC_CINEMATIC_REVIEW: '1'
           HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
+          node scripts/test_round1_practice_browser.mjs
+          node scripts/test_round1_parallel_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs
           uv run python scripts/test_reader_additions.py enabled

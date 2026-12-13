@@ -31,9 +31,25 @@ await p.goto(base+"tools/",{waitUntil:"domcontentloaded"});
 const nav=p.getByRole("navigation",{name:"Site tools",exact:true});
 await nav.getByRole("link",{name:"Puja Companion",exact:true}).click();
 await p.waitForURL("**/puja-companion/");
-assert.equal(await p.locator("[data-dhc-puja] input[type=checkbox]").count(),4);
-await p.locator("[data-dhc-puja] input").first().check();
-assert.match(await p.locator("[data-puja-progress]").innerText(),/1 of 4/);
+const puja = p.locator("[data-dhc-puja]");
+const roundOne = process.env.HDC_ROUND1_PREVIEW === "1";
+const prepLabels = roundOne ? [
+  "Clear a stable space for the items you plan to use.",
+  "Set out the image or murti you normally use, if you use one.",
+  "Set out a flower or petals if you want to offer them.",
+  "Set out fruit or another offering if customary.",
+  "If lighting a diya, place it in a heat-safe holder. Skip it if you cannot tend it safely.",
+  "If you follow a particular observance, check which offerings, chants or steps your family or temple uses.",
+] : [
+  "A clean, stable space for your image or murti",
+  "A flower or petals, if available",
+  "A diya and heat-safe holder, if using a flame",
+  "Fruit or another offering, if customary",
+];
+assert.equal(await puja.getByRole("checkbox").count(), prepLabels.length);
+for (const label of prepLabels) assert.equal(await puja.getByRole("checkbox", {name:label,exact:true}).count(), 1, label);
+await puja.getByRole("checkbox", {name:prepLabels[0],exact:true}).check();
+assert.match(await p.locator("[data-puja-progress]").innerText(),new RegExp("1 of " + prepLabels.length + "\\b"));
 await p.locator("[data-puja-start]").click();
 assert.match(await p.locator("[data-puja-title]").innerText(),/Step 1 of 5/);
 assert.equal(await p.evaluate(()=>document.activeElement?.hasAttribute("data-puja-title")),true);

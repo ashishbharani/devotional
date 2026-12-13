@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createReadStream, statSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {resolve, sep, extname} from 'node:path';
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
+const site=resolve(process.env.HDC_SITE_DIR||'site');
+const type={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.json':'application/json'};
+const server=createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');
+ if(!url.pathname.startsWith('/devotional/'))return res.writeHead(404).end();
+ const rel=decodeURIComponent(url.pathname.slice('/devotional/'.length));
+ const file=resolve(site,rel.endsWith('/')||!rel?rel+'index.html':rel);
+ if(!file.startsWith(site+sep))return res.writeHead(404).end();
+ try{if(!statSync(file).isFile())return res.writeHead(404).end()}catch{return res.writeHead(404).end()}
+ res.writeHead(200,{'Content-Type':type[extname(file)]||'application/octet-stream'});createReadStream(file).pipe(res);
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/devotional/';
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+try {
+ const verseURL=base+'reader/bhagavad-gita/chapter-2/#gita-2-47';
+ const packPath='assets/reader-translations/bhagavad-gita/en.json';
+ for(const width of [320,390,1440]){
+  const context=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
+  await context.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const p=await context.newPage(),errors=[],requests=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('request',r=>{if(r.url().includes('/reader-translations/'))requests.push(r.url());});
+  const pack=await(await p.request.get(base+packPath)).json();
+  assert.equal(pack.review.reviewer,'Independent reviewer (name withheld at their request)');
+  assert.deepEqual(Object.keys(pack.translations),['gita-2-47']);
+  await p.goto(verseURL);
+  const selector=p.locator('[data-reader-parallel]');
+  const verse=p.locator('#gita-2-47'), original=verse.locator('p.hdc-verse');
+  const translated=verse.locator('[data-reader-translation]');
+  const source=await original.textContent();
+  assert.equal(await selector.inputValue(),'original');
+  assert.equal(requests.length,0);
+  assert.equal(await translated.isVisible(),false);
+  await selector.selectOption('en');
+  await translated.waitFor({state:'visible'});
+  assert.equal(await original.textContent(),source);
+  assert.equal(await translated.locator('[data-reader-translation-text]').textContent(),pack.translations['gita-2-47'].text);
+  assert.equal(await translated.locator('[data-reader-translation-text]').getAttribute('lang'),'en');
+  assert.equal(await p.locator('[data-reader-translation]:visible').count(),1);
+  assert.equal(await p.locator('#gita-2-46 [data-reader-translation]').isVisible(),false);
+  const geometry=await verse.evaluate(a=>{
+   const one=a.querySelector('.hdc-verse').getBoundingClientRect(), two=a.querySelector('[data-reader-translation]').getBoundingClientRect();
+   return {one:{top:one.top,bottom:one.bottom,right:one.right},two:{top:two.top,left:two.left},layout:getComputedStyle(a).display};
+  });
+  if(width>=1200){
+    assert.equal(geometry.layout,'grid');
+    assert(geometry.two.left>=geometry.one.right-1 && Math.abs(geometry.two.top-geometry.one.top)<40,JSON.stringify(geometry));
+  }else assert(geometry.two.top>=geometry.one.bottom-1,JSON.stringify(geometry));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await translated.getByRole('link',{name:'Annie Besant, 1922 · Source and review'}).click();
+  await p.waitForURL(base+'reader/review/gita-2-47/');
+  assert.match(await p.locator('main').innerText(),/does not cover other verses/);
+  assert(!/Sentinel_|chatgpt\.com\/c\//i.test(await p.locator('article').innerText()));
+  await p.getByRole('link',{name:'Return to Bhagavad Gita 2.47'}).click();
+  await p.waitForURL(verseURL);
+  await selector.selectOption('hi');
+  await p.waitForFunction(()=>/No reviewed translations/.test(document.querySelector('[data-reader-translation-status]').innerText));
+  assert.equal(await translated.isVisible(),false);
+  await selector.selectOption('en');
+  await translated.waitFor({state:'visible'});
+  await selector.selectOption('original');
+  assert.equal(await translated.isVisible(),false);
+  assert(await original.isVisible());
+  assert.deepEqual(errors,[]);
+  await context.close();
+  console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
+ }
+ const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:800}});
+ await nojs.goto(verseURL);
+ assert(await nojs.locator('#gita-2-47 p.hdc-verse').isVisible());
+ assert.equal(await nojs.locator('[data-reader-parallel]').isVisible(),false);
+ assert.equal(await nojs.locator('#gita-2-47 [data-reader-translation]').isVisible(),false);
+ await nojs.close();
+ console.log('PASS no-JS canonical original and hidden interactive controls');
+}finally{await browser.close();server.close()}

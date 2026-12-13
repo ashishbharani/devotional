@@ -45,12 +45,21 @@ Search the catalogue, look up a date, or continue your reading and practice.
 
 ## Practise and save
 
+<!-- DHC_ROUND1_TODAY_PRACTICE -->
+<!-- DHC_ROUND1_ROUTINE -->
+<!-- DHC_ROUND1_FAMILY -->
+<!-- DHC_ROUND1_PRINT_GUIDES -->
+<!-- DHC_ROUND1_WEEKLY -->
+<!-- DHC_ROUND1_JOURNAL -->
+
 - [Puja Companion](puja-companion/index.md)
 - [Japa Counter](../japa-counter.md)
 - [My Favourites](../favourites.md)
 - [My Devotional Journey](../journeys.md)
 
 ## Help with the site
+
+<!-- DHC_ROUND1_FIRST_VISIT -->
 
 - [Send feedback](feedback/index.md)
 

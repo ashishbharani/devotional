@@ -76,6 +76,7 @@
     for (const details of root.querySelectorAll('[data-reader-translation]')) {
       details.hidden = true;
       details.open = false;
+      details.closest('[data-reader-passage]')?.removeAttribute('data-reader-parallel-pair');
       const text = details.querySelector('[data-reader-translation-text]');
       if (text) { text.textContent = ''; text.removeAttribute('lang'); }
     }
@@ -86,9 +87,20 @@
     const root = document.querySelector('[data-reader][data-reader-book]');
     if (!root) return;
     const book = root.dataset.readerBook;
-    const code = window.abpI18n?.language || 'en';
+    const selector = root.querySelector('[data-reader-parallel]');
+    if (selector && selector.dataset.bound !== 'true') {
+      selector.dataset.bound = 'true';
+      selector.addEventListener('change', render);
+      selector.closest('[data-reader-parallel-controls]').hidden = false;
+    }
+    const choice = selector?.value || 'interface';
+    const code = choice === 'interface' ? (window.abpI18n?.language || 'en') : choice;
     const status = root.querySelector('[data-reader-translation-status]');
     clear(root);
+    if (code === 'original') {
+      status.textContent = 'Showing original text only. No Reader translation was requested.';
+      return;
+    }
     if (!codes.has(code)) {
       status.textContent = t('readerOriginal');
       return;
@@ -119,6 +131,7 @@
         details.querySelector('summary').textContent = t('readerTranslationTitle');
         details.hidden = false;
         details.open = true;
+        if (selector) article.setAttribute('data-reader-parallel-pair', '');
         shown++;
       }
       status.textContent = shown
