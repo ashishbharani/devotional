@@ -31,6 +31,11 @@
     const $ = (id) => root.querySelector("#" + id);
     const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), country = $("abp-country"), form = $("abp-form");
     const status = $("abp-status"), out = $("abp-results");
+    const recentPanel = root.querySelector('[data-recent-finds]');
+    if (recentPanel) import(new URL('javascripts/dhc-recent-finds.mjs', siteRoot))
+      .then(module => { if (root.isConnected) module.initRecentFinds(root, siteRoot, out); })
+      .catch(() => { /* Search remains usable when this optional feature cannot load. */ });
+
     const filterPanel = $("abp-advanced-filters"), filterCount = $("abp-active-filters");
     const initialParams = new URLSearchParams(location.search);
     let searchLocation = new URL(location.href);
@@ -133,22 +138,27 @@
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
+      const recentPath = recentPanel ? new URL(place[0], siteRoot) : null;
+      if (recentPath) recentPath.hash = 'work-' + w[6];
+      const recordAttrs = recentPath ? ` data-recent-id="${esc(w[6])}" data-recent-title="${esc(w[0])}" data-recent-path="${esc(recentPath.pathname+recentPath.hash)}"` : "";
+      const recordOpen = recentPath ? ' data-recent-open' : '';
+
       const workCountries = Array.isArray(w[7]) ? w[7] : data.countries?.baseline ? [data.countries.baseline] : [];
       const countryText = (workCountries.length ? workCountries : ['unverified']).map(countryLabel).join(', ');
       const readerPath = readerRoutes.get(w[0].toLowerCase());
-      const readHere = readerPath ? `<br><a class="abp-reading-link" href="${esc(readerPath)}" aria-label="Read ${esc(w[0])} here, original text">Read original here</a>` : "";
+      const readHere = readerPath ? `<br><a class="abp-reading-link"${recordOpen} href="${esc(readerPath)}" aria-label="Read ${esc(w[0])} here, original text">Read original here</a>` : "";
       const favourite = window.abpFavourites?.buttonHTML({
         id: w[6], title: w[0], category: place[3] || String(place[1]), group: grp,
         language: data.langs[w[2]], form: data.forms[w[3]], tier: w[4],
         location: place[0], youtube: href,
       }) || "";
       return (
-        `<tr role="row"><td role="cell" class="n">${i + 1}</td>` +
-        `<th role="rowheader" scope="row" class="w"><a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
+        `<tr role="row"${recordAttrs}><td role="cell" class="n">${i + 1}</td>` +
+        `<th role="rowheader" scope="row" class="w"><a${recordOpen} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
-        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a href="${new URL(place[0], siteRoot).href}">${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
+        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${new URL(place[0], siteRoot).href}">${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
         `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small></td></tr>`
       );
     }

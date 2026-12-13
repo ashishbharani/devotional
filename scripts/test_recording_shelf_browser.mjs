@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
+const rec=JSON.parse(await readFile('data/reader-audio/gita-chapter-1.json','utf8'));
+assert.equal(createHash('sha256').update(await readFile('site/assets/reader-audio/'+rec.file)).digest('hex'),rec.sha256);
+const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4381'},stdio:['ignore','pipe','inherit']});
+await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no);server.once('exit',v=>no(Error('preview exited '+v)));});
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined,args:['--no-sandbox']});
+const home='http://127.0.0.1:4381/devotional/';
+const shelf=home+'tools/recording-shelf/';
+try{
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+  const page=await ctx.newPage(), media=[], errors=[];
+  page.on('pageerror', e=>errors.push(e.message));
+  page.on('request',r=>{if(r.resourceType()==='media'||r.url().includes(rec.file))media.push(r.url());});
+  await ctx.route('**/*',r=>r.request().url().startsWith(home)?r.continue():r.abort());
+  await page.goto(home+'tools/',{waitUntil:'domcontentloaded'});
+  await page.getByRole('link',{name:'Licensed Recording Shelf',exact:true}).click();
+  await page.waitForURL(shelf);
+  const sec=page.getByRole('region',{name:'Licensed Recording Shelf'});
+  const audio=sec.locator('audio');
+  assert.equal(await audio.getAttribute('preload'),'none');
+  assert.equal(await audio.getAttribute('autoplay'),null);
+  assert.equal(await audio.evaluate(x=>x.paused),true);
+  assert.equal(await audio.evaluate(x=>x.currentSrc||new URL(x.getAttribute('src'),location.href).href),home+'assets/reader-audio/'+rec.file);
+  assert.deepEqual(media,[],'no media on entrance');
+  assert(await sec.getByText(/translation|synchronized verse by verse/).isVisible());
+  const ref=sec.getByRole('link',{name:'Original recording and credits'});
+  assert.equal(await ref.getAttribute('href'),rec.sourceUrl);
+  assert.equal(await sec.getByRole('link',{name:rec.license,exact:true}).getAttribute('href'),rec.licenseUrl);
+  const links=await page.evaluate(()=>({width:innerWidth,doc:document.documentElement.scrollWidth,media:document.querySelector('audio').getBoundingClientRect().width}));
+  assert(links.doc<=width+1,`Overflow ${JSON.stringify(links)} at ${width}px`);
+  await sec.getByRole('link',{name:'Read Chapter 1 in Sacred Reader',exact:true}).click();
+  await page.waitForURL(home+'reader/bhagavad-gita/chapter-1/');
+  await page.goto(home+'reader/');
+  await page.getByRole('link',{name:'Licensed Recording Shelf',exact:true}).click();
+  await page.waitForURL(shelf);
+  assert.deepEqual(errors,[]);
+  await ctx.close();console.log('PASS '+width+'px live-style route, no preload or overflow, known audio/rights and return paths');
+ }
+ const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:740}});
+ await ctx.route('**/*',r=>r.request().url().startsWith(home)?r.continue():r.abort());
+ const p=await ctx.newPage();await p.goto(home+'tools/');
+ await p.getByRole('link',{name:'Licensed Recording Shelf',exact:true}).click();
+ await p.waitForURL(shelf);
+ const a=p.locator('[data-recording-shelf-audio]');
+ assert(await a.isVisible());assert.notEqual(await a.getAttribute('controls'),null);
+ assert.equal(await a.getAttribute('preload'),'none');
+ const bb=await a.boundingBox();assert(bb&&bb.width<=320&&bb.height>0);
+ assert(await p.getByRole('link',{name:rec.license,exact:true}).isVisible());
+ console.log('PASS no-JavaScript native audio controls and credits, exact licensed MP3 SHA-256');
+ await ctx.close();
+}finally{await browser.close();server.kill();}

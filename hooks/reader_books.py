@@ -226,6 +226,7 @@ def hub():
            *([verse_index_form(books)] if verse_index_enabled() else []),
            *(['<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
+           *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
            '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
     for book in books:
@@ -325,9 +326,51 @@ def gita_recording():
     return entry
 
 
+def recording_shelf_enabled():
+    return additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1" and gita_recording() is not None
+
+
+def recording_shelf():
+    recording = gita_recording()
+    if not recording:
+        raise ValueError("The recording shelf requires a verified recording")
+    q = html.escape
+    media = "../../assets/reader-audio/" + q(recording["file"])
+    return f"""
+<section class="hdc-practice hdc-recording-shelf" aria-labelledby="recording-shelf-start" markdown="0">
+<h1 id="recording-shelf-start">Licensed Recording Shelf</h1>
+<p>Listen to human recitation with its source and license beside the player. Playback starts only when you press Play. An internet connection may be needed.</p>
+<article aria-labelledby="recording-gita-chapter-one">
+<h2 id="recording-gita-chapter-one">Bhagavad Gita · Chapter 1</h2>
+<p>Sanskrit recitation by {q(recording["credit"])}. This chapter recording is not synchronized verse by verse.</p>
+<audio controls preload="none" aria-label="Bhagavad Gita Chapter 1, Sanskrit recitation" data-recording-shelf-audio src="{media}">
+Your browser cannot play this recording. <a href="{media}">Open the audio file</a>.
+</audio>
+<ul>
+<li><a href="../../reader/bhagavad-gita/chapter-1/">Read Chapter 1 in Sacred Reader</a></li>
+<li><a href="{q(recording["sourceUrl"])}">Original recording and credits</a></li>
+<li><a href="{q(recording["licenseUrl"])}" rel="license">{q(recording["license"])}</a> · {q(recording["changes"])}</li>
+</ul>
+</article>
+<p><a href="../">All site tools</a> · <a href="../recitation-studio/">Recitation Studio</a></p>
+</section>
+"""
+
+
 def listen_panel(book, page, relative):
     if book["id"] not in {"bhagavad-gita", "hanuman-chalisa"}:
         return ""
+    repeat = ""
+    recite = ""
+    if os.getenv("HDC_ROUND2_PREVIEW") == "1":
+        repeat = """<p data-listen-repeat-option hidden><label for="hdc-listen-repeat">
+<input id="hdc-listen-repeat" type="checkbox" data-listen-repeat aria-describedby="hdc-listen-repeat-help"> Repeat this passage</label>
+<span id="hdc-listen-repeat-help">Device read-aloud only. Press Pause to stop.</span></p>"""
+        recite = """<div data-listen-recite-controls hidden>
+<p><label for="hdc-listen-recite"><input type="checkbox" id="hdc-listen-recite" data-listen-recite aria-describedby="hdc-listen-recite-help"> Recite along</label></p>
+<p id="hdc-listen-recite-help">Device read-aloud pauses for you after each passage. No microphone or recording is used.</p>
+<button type="button" data-listen-recite-next hidden>Play next passage</button>
+</div>"""
     device = """<details class="hdc-practice-details" data-listen-device hidden><summary>Device read-aloud</summary>
 <p>Spoken by an installed voice, not a traditional chant. Only a voice matching the text language is used.</p>
 <div class="hdc-practice-controls">
@@ -342,7 +385,7 @@ def listen_panel(book, page, relative):
 </div>
 <p data-listen-progress></p><p data-listen-status role="status" aria-live="polite"></p>
 <p>Pausing keeps your passage. Play starts that passage again.</p>
-</details>"""
+""" + repeat + recite + "</details>"
     esc = html.escape
     audio = ""
     recording = gita_recording() if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 1 and page["part"] == 1 else None
@@ -360,10 +403,31 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 <p><a href="{esc(recording["sourceUrl"])}">{esc(recording["title"])}</a> · {esc(recording["credit"])}
 · <a href="{esc(recording["licenseUrl"])}" rel="license">{esc(recording["license"])}</a>. {esc(recording["changes"])}</p>
 </details>"""
+    timer = ""
+    focus_controls = ""
+    if os.getenv("HDC_ROUND2_PREVIEW") == "1":
+        focus_controls = """<div data-listen-focus-controls hidden>
+<button type="button" data-listen-focus aria-pressed="false" aria-describedby="hdc-listen-focus-help">Listen-only view</button>
+<p id="hdc-listen-focus-help">Temporarily hide the reading area. Switch back any time. Play starts only when you choose it.</p>
+<p data-listen-focus-status role="status" aria-live="polite"></p>
+</div>"""
+        timer = """<div data-listen-timer hidden>
+<div class="hdc-practice-controls">
+<label for="hdc-reader-sleep-minutes">Sleep timer</label>
+<select id="hdc-reader-sleep-minutes" data-listen-timer-minutes>
+<option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+</select>
+<button type="button" data-listen-timer-start>Start sleep timer</button>
+<button type="button" data-listen-timer-cancel disabled>Cancel timer</button>
+</div>
+<p data-listen-timer-status role="status" aria-live="polite"></p>
+</div>"""
     hidden = "" if audio else " hidden"
     return f"""<details class="hdc-practice-details hdc-reader-listen" data-reader-listen{hidden}>
 <summary>Listen</summary>
 <p>Choose how to listen. Audio begins only when you press Play.</p>
+{focus_controls}
+{timer}
 {audio}
 {device}
 <noscript>Device read-aloud requires JavaScript. You can continue with the written text.</noscript>
