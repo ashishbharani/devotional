@@ -103,17 +103,25 @@ try {
  const library=await browser.newPage({viewport:{width:390,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
  await route(library);
  assert((await library.goto(base+'library/')).ok());
- assert.equal(await library.locator('.abp-book').count(),80);
- assert.equal(await library.locator('[data-book-reader]').count(),19);
- const gunamala=library.getByRole('link',{name:'Read here: Gunamala',exact:true});
- assert.match(await gunamala.getAttribute('href'),/reader\/gunamala\/$/);
- const card=library.locator('.abp-book').filter({has:gunamala});
- assert(await card.locator('[data-book-action]').count()>0,'Original external edition/search links must stay in the card');
- await gunamala.click();
- await library.waitForURL('**/reader/gunamala/');
- assert.equal(await library.locator('[data-book-contents] a').count(),6);
+ const retained=await library.locator('.abp-book h3').allTextContents();
+ const migration=library.locator('[data-library-reader-migration]');
+ assert.equal(retained.length,61,'Only 19 previously verified complete editions leave the 80-card Library');
+ assert.equal(new Set(retained).size,61);
+ for(const title of ['Bhagavad Gita','Hanuman Chalisa','Gunamala','Mahabharata','Valmiki Ramayana','Ramcharitmanas','Hatha Yoga Pradipika','Devi Mahatmya'])
+  assert(!retained.includes(title),title+' must no longer be a duplicate card');
+ for(const title of ['Dnyaneshwari','Srimad Bhagavata Purana'])
+  assert(retained.includes(title),title+' must stay until a complete on-site edition is verified');
+ assert.equal(await library.locator('[data-library-hosted-only]').count(),0);
+ await library.locator('#hdc-library-query').fill('Dnyaneshwari');
+ assert.equal(await library.locator('.abp-book:visible').count(),1);
+ await library.locator('[data-library-clear]').click();
+ assert.equal(await library.locator('.abp-book:visible').count(),61);
+ await migration.getByRole('link',{name:'Open Sacred Reader'}).click();
+ await library.waitForURL(base+'reader/');
+ for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
+  assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);
  await library.close();
- console.log('PASS 80 Library cards and 19 on-site Reader handoffs; Gunamala keeps other source links');
+ console.log('PASS migrated duplicates removed, 61 other records retained, search count and Reader handoff correct');
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
  await route(nojs);
  await nojs.goto(base+'reader/hanuman-chalisa/chapter-1/#chalisa-chaupai-40');
