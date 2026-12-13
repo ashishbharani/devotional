@@ -4,6 +4,7 @@ const VERSION = "__UDHC_VERSION__";
 const SHELL_CACHE = `udhc-shell-${VERSION}`;
 const RUNTIME_CACHE = `udhc-runtime-${VERSION}`;
 const SHELL = __UDHC_SHELL__;
+const READER_BOOKS = new Set(__UDHC_READER_BOOKS__);
 const scopeUrl = new URL(self.registration.scope);
 const inScope = (url) => url.origin === scopeUrl.origin && url.pathname.startsWith(scopeUrl.pathname);
 const shellUrls = () => SHELL.map((path) => new URL(path, scopeUrl).href);
@@ -101,7 +102,8 @@ self.addEventListener("fetch", (event) => {
   }
   // Material instant-navigation HTML requests also need to cache visited
   // book pages; they are not navigation-mode requests. Never prefetch books.
-  const readerHtml = /^reader\/(?:bhagavad-gita|ramcharitmanas|mahabharata|valmiki-ramayana)\/(?:chapter-[1-9]\d*\/(?:part-[1-9]\d*\/)?)?(?:index\.html)?$/.test(url.pathname.slice(scopeUrl.pathname.length));
+  const readerRoute = /^reader\/([a-z0-9-]+)\/(?:chapter-[1-9]\d*\/(?:part-[1-9]\d*\/)?)?(?:index\.html)?$/.exec(url.pathname.slice(scopeUrl.pathname.length));
+  const readerHtml = readerRoute && READER_BOOKS.has(readerRoute[1]);
   if (request.mode === "navigate" || readerHtml) {
     event.respondWith(networkFirst(request, true));
     return;

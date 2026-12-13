@@ -11,7 +11,7 @@ import {runInNewContext} from 'node:vm';
 {
  const handlers={},warn=[],online={ok:true,type:'basic',clone(){return this;}},cached={name:'cached'},offline={name:'offline'},failed={name:'network-error'};
  let mode='put-fails',net=true,reads=true,hasCache=false;
- const worker=(await readFile('hooks/sw.template.js','utf8')).replace('__UDHC_VERSION__','fixture').replace('__UDHC_SHELL__','[]');
+ const worker=(await readFile('hooks/sw.template.js','utf8')).replace('__UDHC_VERSION__','fixture').replace('__UDHC_SHELL__','[]').replace('__UDHC_READER_BOOKS__','["bhagavad-gita","hanuman-chalisa"]');
  const scope='https://example.test/devotional/';
  const api=runInNewContext(worker+'\n({networkFirst,staleWhileRevalidate})',{
   self:{registration:{scope},addEventListener:(name,fn)=>{handlers[name]=fn;}},
@@ -55,7 +55,12 @@ import {runInNewContext} from 'node:vm';
  assert.equal(await response,failed,'Reader-subtree asset failure must not return HTML');
  handlers.fetch({request:{url:scope+'reader/bhagavad-gita/chapter-1/',method:'GET'},respondWith:value=>{response=value;}});
  assert.equal(await response,offline,'instant navigation chapter HTML gets the offline page');
- console.log('PASS service-worker cache failure handling and response-type boundaries (15 focused cases)');
+ handlers.fetch({request:{url:scope+'reader/hanuman-chalisa/chapter-1/',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(await response,offline,'added Reader editions also use the document fallback');
+ response=undefined;
+ handlers.fetch({request:{url:scope+'reader/not-a-hosted-edition/chapter-1/',method:'GET'},respondWith:value=>{response=value;}});
+ assert.equal(response,undefined,'unregistered Reader routes do not become cacheable instant HTML');
+ console.log('PASS service-worker cache failure handling and response-type boundaries (17 focused cases)');
 }
 
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4337'},stdio:['ignore','pipe','inherit']});
