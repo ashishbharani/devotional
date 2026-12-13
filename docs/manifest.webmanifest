@@ -9,7 +9,7 @@
   "background_color": "#fbf6e8",
   "theme_color": "#590817",
   "icons": [
-    { "src": "assets/images/hdc-brand/pwa-tab-192-31adb186-v1.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/images/hdc-brand/pwa-tab-512-31adb186-v1.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "assets/images/hdc-brand/pwa-sapphire-192-31adb186-v1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/images/hdc-brand/pwa-sapphire-512-31adb186-v1.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
