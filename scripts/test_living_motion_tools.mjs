@@ -46,7 +46,13 @@ try {
     ["First Visit", "first-visit/"],
   ];
   const roundOne = process.env.HDC_ROUND1_PREVIEW === "1";
-  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0));
+  const roundTwo = process.env.HDC_ROUND2_PREVIEW === "1";
+  const recordingShelf = tools.getByRole("link", {name:"Licensed Recording Shelf", exact:true});
+  assert.equal(await recordingShelf.count(), roundTwo ? 1 : 0, "Licensed Recording Shelf must follow the Round 2 release flag");
+  if (roundTwo) {
+    assert.equal(await recordingShelf.evaluate(el => el.href), new URL("tools/recording-shelf/", base).href);
+  }
+  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0) + (roundTwo ? 1 : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
     assert.equal(await link.count(), roundOne ? 1 : 0, label);
