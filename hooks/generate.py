@@ -1252,6 +1252,18 @@ def page_find(d, compact, quick_revision):
     reader_routes = esc(json.dumps(verified["books"], ensure_ascii=False, separators=(",", ":")))
     quick = esc(json.dumps({"works": verified["works"], **{k: compact[k] for k in ("langs", "forms", "countries")},
                             "total": len(compact["works"]), "revision": quick_revision}, ensure_ascii=False, separators=(",", ":")))
+    from hooks.reader_first_line import first_line_markup
+    verse_find = first_line_markup() if round2_first_line_enabled() else ""
+    recent = (
+        '<details class="abp-search-assist" data-recent-finds hidden markdown="0"><summary>Recent finds</summary>'
+        '<p>Optional. Keep up to eight catalogue entries you open from search on this device. '
+        'Search terms are not saved. Other people using this browser profile could see this list.</p>'
+        '<label class="abp-recent-toggle"><input type="checkbox"> Keep recent finds on this device</label>'
+        '<p data-recent-empty></p><ol hidden></ol>'
+        '<button type="button" class="abp-btn" data-clear-recent>Clear recent finds</button>'
+        '<p role="status"></p></details>'
+    ) if PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1" else ""
+
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
         f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" data-quick-search="{quick}">\n'
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
@@ -1288,6 +1300,7 @@ def page_find(d, compact, quick_revision):
         '<p class="abp-search-assist__examples">Try <a href="?w=Ganesha+aarti&amp;language=Marathi">Marathi Ganesha aartis</a>'
         ' or <a href="?w=Hanuman+Chalisa">Hanuman Chalisa</a>.</p>'
         '</details>'
+        f'{recent}{verse_find}'
         '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
         '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
@@ -1707,6 +1720,9 @@ def on_page_markdown(markdown, page, config, **kw):
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
         from hooks.royal_home import gita_picker
+        from hooks.reader_books import recording_shelf_enabled
+        markdown = markdown.replace("<!-- DHC_RECORDING_SHELF -->",
+            "- [Licensed Recording Shelf](recording-shelf/)" if PRACTICE_PREVIEW and recording_shelf_enabled() else "")
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_GUIDES -->",
                                     "- [Printable Puja Guides](printable-puja-guides/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_ROUND1_TODAY_PRACTICE -->",
@@ -1756,6 +1772,10 @@ def round1_preview_enabled():
     return PRACTICE_PREVIEW and os.getenv("HDC_ROUND1_PREVIEW") == "1"
 
 
+def round2_first_line_enabled():
+    from hooks.reader_books import additions_enabled
+    return PRACTICE_PREVIEW and additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1"
+
 def on_files(files, config, **kw):
     global _discovery_filters
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
@@ -1764,6 +1784,10 @@ def on_files(files, config, **kw):
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
+    if not round2_first_line_enabled():
+        withheld.add("javascripts/reader-first-line.mjs")
+    if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
+        withheld.add("javascripts/dhc-recent-finds.mjs")
     from hooks.reader_books import verse_index_enabled
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})
@@ -1872,6 +1896,15 @@ def on_files(files, config, **kw):
         from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
         from hooks.reader_translations import collect
         reader_books = load_books()
+        from hooks.reader_books import recording_shelf, recording_shelf_enabled
+        if recording_shelf_enabled():
+            files.append(File.generated(config, "tools/recording-shelf/index.md", content=front_matter(
+                title="Licensed Recording Shelf", hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
+            ) + "\n" + recording_shelf()))
+        if round2_first_line_enabled():
+            from hooks.reader_first_line import first_line_index
+            files.append(File.generated(config, "assets/reader-first-lines.json", content=json.dumps(
+                first_line_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
         if verse_index_enabled():
             files.append(File.generated(config, "reader/verse-index/index.md", content=front_matter(
                 title="Verse index", hide=["navigation", "toc"], search={"exclude": True}

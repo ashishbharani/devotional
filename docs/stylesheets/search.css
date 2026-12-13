@@ -68,3 +68,9 @@
 .abp-search-recovery [hidden] { display: none; }
 .md-typeset .abp-search-assist__examples a { color: var(--abp-link); text-decoration: underline; }
 [data-assist-apply] { overflow-wrap: anywhere; }
+
+/* Recent Finds is an optional device-only panel, not a search filter. */
+[data-recent-finds][hidden]{display:none}
+.md-typeset [data-recent-finds] summary{min-height:44px;padding:.52rem .15rem;font-weight:700}
+.md-typeset [data-recent-finds] .abp-recent-toggle{display:inline-flex;align-items:center;gap:.6rem;min-height:44px}
+.abp-search-assist .abp-recent-toggle input{width:1.2rem;min-height:1.2rem;height:1.2rem;flex:none;margin:0;padding:0}

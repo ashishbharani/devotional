@@ -27,6 +27,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 - [Ask the Library](../ask-library.md)
 - [A–Z Directory](../a-z.md)
 - [Explore the collection](../explore.md)
+<!-- DHC_RECORDING_SHELF -->
 
 ## Read scripture
 

@@ -60,3 +60,32 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
   .md-typeset [data-reader-parallel-pair] > .hdc-verse { grid-column: 1; }
   .md-typeset [data-reader-parallel-pair] > [data-reader-translation] { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* Screen-only listening layout; semantic text and print output stay intact. */
+.hdc-reader [data-listen-focus-controls] { margin-block: .75rem; }
+.hdc-reader [data-listen-focus-controls][hidden] { display: none !important; }
+.hdc-reader [data-listen-focus] { min-block-size: 44px; max-inline-size: 100%; }
+@media screen {
+  .hdc-reader[data-reader-listen-only] > :not([data-reader-listen]) { display: none !important; }
+}
+
+.hdc-reader [data-listen-recite-controls][hidden],
+.hdc-reader [data-listen-recite-next][hidden] { display: none !important; }
+.hdc-reader [data-listen-recite-next] { min-block-size: 44px; max-inline-size: 100%; }
+
+/* Let the native audio controls shrink inside the room at narrow widths. */
+.hdc-recording-shelf,
+.hdc-recording-shelf article {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.hdc-recording-shelf a {
+  overflow-wrap: anywhere;
+}
+[data-recording-shelf-audio] {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 30rem;
+  margin-block: 0.8rem;
+}

@@ -111,6 +111,15 @@
     const play = q('[data-listen-play]'), prev = q('[data-listen-prev]'), next = q('[data-listen-next]');
     const start = q('[data-listen-start]'), speed = q('[data-listen-speed]'), kind = q('[data-listen-text]');
     const progress = q('[data-listen-progress]'), status = q('[data-listen-status]');
+    const repeat = q('[data-listen-repeat]'), repeatOption = q('[data-listen-repeat-option]');
+    const recite = q('[data-listen-recite]'), reciteControls = q('[data-listen-recite-controls]');
+    const reciteNext = q('[data-listen-recite-next]');
+    let awaitingRecitation = false;
+    const resetPracticeModes = () => {
+      if (repeat) repeat.checked = false;
+      if (recite) recite.checked = false;
+      awaitingRecitation = false;
+    };
     let engine;
     try { engine = window.speechSynthesis; } catch (_) { /* browser policy */ }
     const listenKey = 'hdc-listen-v1';
@@ -141,26 +150,71 @@
       } catch (_) { /* controls remain usable for this visit */ }
     };
     const describe = () => {
-      play.textContent = speaking ? 'Pause' : 'Play';
+      play.textContent = speaking ? 'Pause' : awaitingRecitation ? 'Play this passage again' : 'Play';
       const current = positioned ? cursor : Math.max(0, passages.indexOf(active()));
       const passage = passages[current];
       progress.textContent = `Passage ${current+1} of ${passages.length}: ${passage.querySelector('h2').textContent.trim()}`;
       prev.disabled = current === 0;
       next.disabled = current === passages.length - 1;
+      if (reciteNext) reciteNext.hidden = !awaitingRecitation || next.disabled;
     };
     const stopSpeech = () => {
       ++generation;
       const started = !!speech;
-      speech = null; speaking = false;
+      speech = null; speaking = false; awaitingRecitation = false;
       if (started) try { engine.cancel(); } catch (_) { /* unsupported */ }
       describe();
     };
-    let rememberRecording = () => {};
-    const stop = () => { stopSpeech(); rememberRecording(); if (audio && !audio.paused) audio.pause(); };
+    let rememberRecording = () => {}, cancelRecordingSeek = () => {};
+    let timerId = null;
+    const timer = q('[data-listen-timer]'), timerStatus = q('[data-listen-timer-status]');
+    const timerMinutes = q('[data-listen-timer-minutes]'), timerStart = q('[data-listen-timer-start]');
+    const timerCancel = q('[data-listen-timer-cancel]');
+    const clearTimer = (message = '') => {
+      if (timerId !== null) window.clearTimeout(timerId);
+      timerId = null;
+      if (timerCancel) timerCancel.disabled = true;
+      if (timerStatus) timerStatus.textContent = message;
+    };
+    const stop = (cancelPending = false) => {
+      clearTimer();
+      resetPracticeModes();
+      stopSpeech();
+      rememberRecording();
+      if (cancelPending) cancelRecordingSeek();
+      if (audio && (cancelPending || !audio.paused)) audio.pause();  // Also cancels a pending start while the recording loads.
+    };
     const on = (el, type, fn) => el?.addEventListener(type, fn, {signal});
-    on(panel,'toggle',()=>{ if(!panel.open) stop(); });
+    if (timer && timerMinutes && timerStart && timerCancel && timerStatus) {
+      on(timerStart,'click',()=>{
+        const minutes = Number(timerMinutes.value);
+        if (![5,15,30].includes(minutes)) return;
+        clearTimer(`Sleep timer set for ${minutes} minutes from now.`);
+        timerCancel.disabled = false;
+        timerId = window.setTimeout(()=>{
+          stop(true);
+          timerStatus.textContent = 'Sleep timer ended. Playback stopped.';
+        }, minutes * 60_000);
+      });
+      on(timerCancel,'click',()=>clearTimer('Sleep timer cancelled.'));
+      timer.hidden = false;
+    }
+    const focusControls = q('[data-listen-focus-controls]'), focusButton = q('[data-listen-focus]');
+    const focusStatus = q('[data-listen-focus-status]');
+    const focusView = enabled => {
+      if (!focusControls || !focusButton || !focusStatus) return;
+      root.toggleAttribute('data-reader-listen-only', enabled);
+      focusButton.setAttribute('aria-pressed', String(enabled));
+      focusStatus.textContent = enabled ? 'Listen-only view is on. The written text is temporarily hidden.' : 'Reading view restored.';
+    };
+    const leave = () => { stop(); if (root.hasAttribute('data-reader-listen-only')) focusView(false); };
+    if (focusControls && (audio || (engine && typeof window.SpeechSynthesisUtterance === 'function'))) {
+      focusControls.hidden = false;
+      on(focusButton,'click',()=>focusView(!root.hasAttribute('data-reader-listen-only')));
+    }
+    on(panel,'toggle',()=>{ if(!panel.open) leave(); });
     on(human,'toggle',()=>{ if(!human.open&&!audio.paused) audio.pause(); });
-    on(audio,'play',()=>{ if(speaking) { stopSpeech(); status.textContent='Device read-aloud paused.'; } });
+    on(audio,'play',()=>{ if(speaking || awaitingRecitation) { stopSpeech(); status.textContent='Device read-aloud paused.'; } });
     if (audio) {
       const recordingKey = 'hdc-listen-recording-gita-1-v1', resume = q('[data-listen-human-resume]');
       const humanSpeed = q('[data-listen-human-speed]'), humanStatus = q('[data-listen-human-status]');
@@ -186,6 +240,7 @@
         if (pendingSeek < audio.duration - 1) audio.currentTime = pendingSeek;
         pendingSeek = null;
       };
+      cancelRecordingSeek = () => { pendingSeek = null; };
       on(audio,'loadedmetadata',seek);
       rememberRecording = () => {if (!audio.ended && audio.currentTime>=2) {time=audio.currentTime;save();}};
       on(audio,'pause',rememberRecording);
@@ -205,8 +260,19 @@
       device.hidden = false; panel.hidden = false;
       for (const el of device.querySelectorAll('select,button')) el.disabled = true;
       status.textContent = 'Device read-aloud is unavailable in this browser. The written text is available below.';
-      return stop;
+      return leave;
     }
+    resetPracticeModes();
+    if (repeatOption && repeat) repeatOption.hidden = false;
+    if (reciteControls && recite && reciteNext) reciteControls.hidden = false;
+    on(repeat,'change',()=>{
+      if(repeat.checked && recite) recite.checked=false;
+      if(awaitingRecitation && repeat.checked){awaitingRecitation=false;describe();status.textContent='Press Play to repeat this passage.';}
+    });
+    on(recite,'change',()=>{
+      if(recite.checked && repeat) repeat.checked=false;
+      if(!recite.checked && awaitingRecitation){awaitingRecitation=false;describe();status.textContent='Press Play to resume ordinary read-aloud.';}
+    });
     function suitableVoice(lang) {
       const requested = lang.toLowerCase().split('-');
       const language = requested[0], script = requested.find(t=>/^[a-z]{4}$/.test(t));
@@ -234,6 +300,7 @@
       try { voice = lang && suitableVoice(lang); } catch (_) { /* blocked */ }
       if (!words) { status.textContent = 'No reviewed translation is available for this passage and the selected site language. Choose Original text or change the site language.'; return; }
       if (!voice) { status.textContent = `No installed voice matches this text (${lang}). No fallback voice will be used.`; return; }
+      awaitingRecitation = false;
       const token = ++generation, utterance = new SpeechSynthesisUtterance(words);
       utterance.voice = voice; utterance.lang = voice.lang; utterance.rate = Number(speed.value);
       speech = utterance; speaking = true;
@@ -243,6 +310,15 @@
       utterance.onend = () => {
         if (generation !== token || signal.aborted) return;
         speech = null; speaking = false;
+        if (recite?.checked) {
+          awaitingRecitation = true;
+          describe();
+          status.textContent = cursor === passages.length-1
+            ? 'Your turn to recite. This is the last passage on this page.'
+            : 'Your turn to recite. When you are ready, choose Play next passage.';
+          return;
+        }
+        if (repeat?.checked) { speak(); return; }
         if (cursor === passages.length-1) { describe(); status.textContent = 'End of this reading page.'; return; }
         cursor++; describe(); speak();
       };
@@ -271,6 +347,12 @@
       if (speaking) { stopSpeech(); status.textContent = 'Paused at this passage.'; return; }
       if (audio && !audio.paused) audio.pause();
       if (!positioned) position();
+      speak();
+    });
+    on(reciteNext,'click',()=>{
+      if(!awaitingRecitation || !recite?.checked || cursor >= passages.length-1) return;
+      play.focus();
+      shift(1);
       speak();
     });
     on(prev,'click',()=>shift(-1)); on(next,'click',()=>shift(1));
@@ -302,7 +384,7 @@
     const observer = new MutationObserver(syncReviewed);
     on(device,'toggle',()=>{
       if(device.open){syncReviewed();observer.observe(root,{subtree:true,attributeFilter:['hidden','lang'],childList:true});}
-      else {observer.disconnect();stopSpeech();}
+      else {observer.disconnect();resetPracticeModes();stopSpeech();}
     });
     signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
     syncReviewed();
@@ -312,7 +394,7 @@
       position();
     }
     device.hidden = false; panel.hidden = false; describe();
-    return stop;
+    return leave;
   }
   function init() {
     cleanup();
