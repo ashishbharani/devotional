@@ -330,6 +330,8 @@ jobs:
           node scripts/test_reader_first_line_browser.mjs
           node scripts/test_recent_finds.mjs
           node scripts/test_recent_finds_browser.mjs
+          node scripts/test_find_browse_browser.mjs
+          node scripts/test_easy_mode_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs
           node scripts/test_living_shell_continuity.mjs

@@ -24,11 +24,13 @@ document.querySelector('.skip')?.addEventListener('click',event=>{
 anchors.forEach(a=>{a.addEventListener('pointerenter',()=>move(a));a.addEventListener('focus',()=>move(a));});tabs.addEventListener('pointerleave',()=>move(current()));tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))move(current());});window.addEventListener('hashchange',()=>select(true));window.addEventListener('resize',()=>move(current()));select();
 function pause(on){root.toggleAttribute('data-still',on);motion.setAttribute('aria-pressed',String(on));}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let volatileDisplay=null;
 const storedMotion=()=>{try{
- const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');
+ const saved=volatileDisplay||JSON.parse(localStorage.getItem('abp-a11y')||'{}');
+ if(saved?.easy===true)return true;
  return typeof saved?.motion==='boolean'?saved.motion:localStorage.getItem('dhc-preview-comfort-still')==='yes';
 }catch{return false;}};
-function applyMotion(){motion.hidden=reduce.matches;pause(reduce.matches||storedMotion());}
+function applyMotion(){motion.hidden=reduce.matches;motion.disabled=root.hasAttribute('data-easy');pause(reduce.matches||storedMotion());}
 applyMotion();reduce.addEventListener('change',applyMotion);
 addEventListener('storage',event=>{if(event.key==='abp-a11y')applyMotion();});
 motion.onclick=()=>{const off=!root.hasAttribute('data-still');try{const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');localStorage.setItem('abp-a11y',JSON.stringify({...saved,motion:off}));}catch{}pause(off);};
@@ -336,6 +338,7 @@ light.addEventListener('click',()=>{const on=!root.hasAttribute('data-light');ch
 
 
 const comfort=document.getElementById('screen-comfort'), comfortSheet=document.getElementById('screen-comfort-dialog');
+const easyInput=document.getElementById('home-easy-mode');
 const sizeInputs=[...comfortSheet.querySelectorAll('input[name="comfort-size"]')];
 const knownSizes=['normal','large','largest'];
 function localRead(key){try{return localStorage.getItem(key)}catch{return null}}
@@ -348,6 +351,7 @@ function setComfortSize(value){
 }
 const liveComfortKey='abp-a11y';
 function sharedDisplay(){
+ if(volatileDisplay)return volatileDisplay;
  const raw=localRead(liveComfortKey);
  if(raw===null)return null;
  try{const p=JSON.parse(raw);return p&&typeof p==='object'&&!Array.isArray(p)?p:null;}catch{return null;}
@@ -355,10 +359,11 @@ function sharedDisplay(){
 function saveDisplayChange(key,value){
  const p=sharedDisplay()||{
   ...(knownSizes.indexOf(localRead('dhc-preview-comfort-size'))>0&&{text:knownSizes.indexOf(localRead('dhc-preview-comfort-size'))}),
-  ...(localRead('dhc-preview-contrast')==='yes'&&{contrast:true})
+  ...(localRead('dhc-preview-contrast')==='yes'&&{contrast:true}),
+  ...(localRead('dhc-preview-comfort-still')==='yes'&&{motion:true})
  };
  if(value)p[key]=value;else delete p[key];
- localWrite(liveComfortKey,JSON.stringify(p));
+ try{localStorage.setItem(liveComfortKey,JSON.stringify(p));}catch{volatileDisplay=p;}
 }
 function restoreSharedDisplay(){
  const p=sharedDisplay();
@@ -366,13 +371,19 @@ function restoreSharedDisplay(){
  const oldContrast=localRead('dhc-preview-contrast')==='yes';
  const text=Number(p?.text);
  const size=text===1?'large':([2,3].includes(text)?'largest':(p?'normal':oldSize));
- setComfortSize(size);
- clearContrast(p?p.contrast===true:oldContrast);
+ const easy=p?.easy===true;
+ root.toggleAttribute('data-easy',easy);
+ easyInput.checked=easy;
+ setComfortSize(easy?'largest':size);
+ sizeInputs.forEach(input=>input.checked=input.value===(knownSizes.includes(size)?size:'normal'));
+ clearContrast(easy||(p?p.contrast===true:oldContrast));
+ contrastButton.disabled=easy;
+ applyMotion();
 }
 sizeInputs.forEach(input=>input.addEventListener('change',()=>{
  if(!input.checked)return;
- setComfortSize(input.value);
  saveDisplayChange('text',knownSizes.indexOf(input.value));
+ restoreSharedDisplay();
 }));
 if(typeof comfortSheet.showModal==='function'){comfort.hidden=false;comfort.onclick=()=>comfortSheet.showModal();}
 
@@ -419,7 +430,9 @@ function quietReader(on){
  quietButton.setAttribute('aria-pressed',String(on));
 }
 restoreSharedDisplay();
-addEventListener('storage',event=>{if(event.key===liveComfortKey)restoreSharedDisplay();});
+easyInput.addEventListener('change',()=>{saveDisplayChange('easy',easyInput.checked);restoreSharedDisplay();});
+addEventListener('storage',event=>{if(event.key===liveComfortKey||event.key===null)restoreSharedDisplay();});
+addEventListener('pageshow',restoreSharedDisplay);
 quietReader(localRead('dhc-preview-quiet-reader')==='yes');
 contrastButton.onclick=()=>{
  const on=!root.hasAttribute('data-clear');clearContrast(on);

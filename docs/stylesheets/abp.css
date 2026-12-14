@@ -1268,3 +1268,8 @@ html.abp-cards .md-typeset .abp-catalogue-card-note { display: block; }
 
 /* The optional account action must stay unavailable before auth enhancement. */
 #account [data-account-panel-sign-in][hidden]{display:none}
+
+/* Easy Mode is a reversible viewing layer, not a replacement for stored preferences. */
+.abp-easy-setting { margin-bottom: .85rem; }
+html.abp-easy .abp-sacred-intro img[alt=""] { display: none; }
+html.abp-easy .abp-page :is(.abp-btn, .abp-reader-nav a) { min-block-size: 44px; }

@@ -8,30 +8,34 @@
   "use strict";
   const KEY = "abp-a11y";
   const root = document.documentElement;
+  let volatilePrefs = null;
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
 
   function normalizePrefs(value) {
     const p = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const text = [1,2,3,'1','2','3'].includes(p.text) ? Number(p.text) : 0;
-    return {text, contrast:p.contrast===true, spacing:p.spacing===true, underline:p.underline===true, motion:p.motion===true, noshortcuts:p.noshortcuts===true};
+    return {text, easy:p.easy===true, contrast:p.contrast===true, spacing:p.spacing===true, underline:p.underline===true, motion:p.motion===true, noshortcuts:p.noshortcuts===true};
   }
   const loadRaw = () => {
+    if (volatilePrefs) return volatilePrefs;
     try {
       const p = JSON.parse(localStorage.getItem(KEY) || "{}");
       return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
     } catch (e) { return {}; }
   };
   const load = () => normalizePrefs(loadRaw());
-  const save = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} };
+  const save = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { volatilePrefs = p; } };
 
   function apply(p) {
     root.classList.remove("abp-text-1", "abp-text-2", "abp-text-3");
-    if (p.text) root.classList.add("abp-text-" + p.text);
-    root.classList.toggle("abp-cards", (p.text || 0) >= 2);
-    root.classList.toggle("abp-hc", !!p.contrast);
-    root.classList.toggle("abp-spacing", !!p.spacing);
-    root.classList.toggle("abp-underline", !!p.underline);
-    root.classList.toggle("abp-still", !!p.motion);
+    const text = p.easy ? Math.max(2, p.text) : p.text;
+    if (text) root.classList.add("abp-text-" + text);
+    root.classList.toggle("abp-easy", p.easy);
+    root.classList.toggle("abp-cards", text >= 2);
+    root.classList.toggle("abp-hc", p.easy || p.contrast);
+    root.classList.toggle("abp-spacing", p.easy || p.spacing);
+    root.classList.toggle("abp-underline", p.easy || p.underline);
+    root.classList.toggle("abp-still", p.easy || p.motion);
     root.classList.toggle("abp-noshortcuts", !!p.noshortcuts);
   }
 
@@ -52,6 +56,8 @@
     dlg.setAttribute("aria-labelledby", "abp-a11y-title");
     dlg.innerHTML =
       `<h2 id="abp-a11y-title">${t("readingAccessibility")}</h2>` +
+      '<label class="abp-a11y-toggle abp-easy-setting"><span>Easy Mode<small id="abp-easy-hint">Larger text, clearer contrast, wider spacing, and no decorative motion. Turn it off to restore your other choices.</small></span>' +
+      `<input type="checkbox" role="switch" name="easy" aria-label="Easy Mode" aria-describedby="abp-easy-hint"${p.easy ? " checked" : ""}></label>` +
       `<fieldset><legend>${t("textSize")}</legend><div class="abp-a11y-sizes">` +
       SIZES.map(([v, label, nameKey], i) =>
         `<label><input type="radio" name="abp-size" value="${v}" aria-label="${t(nameKey)}"${String(p.text || 0) === v ? " checked" : ""}>` +
@@ -71,6 +77,8 @@
       // Explicit edits replace only known display settings; retain any
       // unknown keys for compatibility with future versions.
       const next = {...loadRaw()};
+      delete next.easy;
+      if (dlg.querySelector('input[name="easy"]').checked) next.easy = true;
       const text = +dlg.querySelector('input[name="abp-size"]:checked').value;
       delete next.text;
       if (text) next.text = text;
@@ -119,6 +127,9 @@
     inner.insertBefore(b, anchor);
     apply(load());
   }
+
+  window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) apply(load()); });
+  window.addEventListener("pageshow", () => apply(load()));
 
   /* WCAG 2.1.4: Material binds single-character keys (s, f, /, n, p, ",", ".") — let people switch them off */
   document.addEventListener("keydown", (e) => {
