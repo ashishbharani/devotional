@@ -49,7 +49,7 @@ try {
     if(javaScriptEnabled){
       await listening.click();
       await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#reader-listen-shortcut-target');
-      await page.locator('#reader-listen-shortcut-target').press('Enter');
+      await page.locator('[data-reader-listen][open]').waitFor();
       assert.equal(await page.locator('[data-reader-listen]').getAttribute('open'),'');
     }
     await shortcuts.getByRole('link',{name:'Jump to edition sources'}).click();
