@@ -39,6 +39,7 @@ try {
     await article.getByRole('link',{name:'Back to Site tools'}).click();
     assert.equal(page.url(),base+'tools/');
     const updates=page.locator('main').getByRole('link',{name:'What’s new on Divine Hindu Cosmos',exact:true});
+    await updates.waitFor({state:'visible'});
     assert.equal(await updates.count(),1);
     await updates.click();
     await page.waitForURL(base+'site-updates/');
