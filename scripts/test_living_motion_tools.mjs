@@ -66,7 +66,7 @@ try {
       assert.equal(await link.evaluate(el => el.href), new URL(slug, base).href, label);
     }
   }
-  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0)
+  assert.equal(await tools.getByRole("link").count(), 19 + (roundOne ? roundOneLinks.length : 0)
     + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
@@ -77,6 +77,17 @@ try {
   }
   assert.equal(await tools.getByRole("link",{name:"Festival appearance",exact:true}).evaluate(link=>new URL(link.href).hash),"#festival-appearance");
   assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
+  const templeDirectory = tools.getByRole("link", {name:"Temple Directory", exact:true});
+  assert.equal(await templeDirectory.count(), 1);
+  assert.equal(await templeDirectory.evaluate(link => link.href), new URL("tools/temple-directory/", base).href);
+  await templeDirectory.tap();
+  await phone.getByRole("heading", {name:"Temple Directory", exact:true, level:1}).waitFor();
+  for (const name of ["Shri Mata Vaishno Devi, Katra", "Shree Somnath Temple, Prabhas Patan",
+    "Shri Mahakaleshwar Temple, Ujjain", "Shree Siddhivinayak Ganapati Mandir, Mumbai"]) {
+    assert(await phone.getByRole("heading", {name, exact:true}).isVisible());
+  }
+  assert(await phone.getByRole("link", {name:"All tools", exact:true}).first().isVisible());
+  assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await phone.goto(base,{waitUntil:"domcontentloaded"});
   assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
   await phone.locator("#screen-comfort").tap();
