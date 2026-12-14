@@ -1,4 +1,49 @@
 /* Search additions use the existing glass, parchment and accessibility tokens. */
+/* The Find browse menu is accessible before the search index loads. */
+.md-typeset .hdc-find-browse,
+.md-typeset .hdc-find-browse__forms > details {
+  padding: 0 .8rem;
+  border: 1px solid var(--abp-ink-3);
+  border-radius: .6rem;
+  background: var(--abp-paper);
+  color: var(--abp-ink);
+}
+.md-typeset .hdc-find-browse { margin-block: .8rem 1rem; }
+.md-typeset .hdc-find-browse__forms { display: grid; gap: .4rem; }
+.md-typeset .hdc-find-browse summary {
+  min-height: 44px;
+  padding-block: .45rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+.md-typeset .hdc-find-browse ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  list-style: none;
+  gap: .35rem;
+  margin-inline: 0;
+  padding: 0;
+}
+.md-typeset .hdc-find-browse li { margin: 0; }
+.md-typeset .hdc-find-browse a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--abp-link);
+  text-decoration: underline;
+}
+.md-typeset .hdc-find-browse li a {
+  width: 100%;
+  padding: .35rem;
+  border: 1px solid var(--abp-ink-3);
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+.md-typeset .hdc-find-browse :is(summary, a):focus-visible {
+  outline: 3px solid var(--abp-focus);
+  outline-offset: 2px;
+}
 .abp-search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; padding: 0; list-style: none; }
 .abp-search-grid li { padding: .8rem; border: 1px solid var(--abp-gold); border-radius: .7rem; background: var(--abp-paper-2); color: var(--abp-ink-2); overflow-wrap: anywhere; }
 .md-typeset .abp-search-grid > li { list-style: none; margin: 0; }

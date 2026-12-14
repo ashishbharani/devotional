@@ -102,11 +102,13 @@
       try { a = JSON.parse(localStorage.getItem("abp-a11y") || "{}"); } catch (e) {}
       if (!a || typeof a !== "object" || Array.isArray(a)) a = {};
       var size = [1,2,3,"1","2","3"].includes(a.text) ? Number(a.text) : 0;
+      var easy = a.easy === true;
+      if (easy) { c.add("abp-easy"); size = Math.max(size, 2); }
       if (size) c.add("abp-text-" + size);
-      if (a.contrast === true) c.add("abp-hc");
-      if (a.spacing === true) c.add("abp-spacing");
-      if (a.underline === true) c.add("abp-underline");
-      if (a.motion === true) c.add("abp-still");
+      if (easy || a.contrast === true) c.add("abp-hc");
+      if (easy || a.spacing === true) c.add("abp-spacing");
+      if (easy || a.underline === true) c.add("abp-underline");
+      if (easy || a.motion === true) c.add("abp-still");
       if (a.noshortcuts === true) c.add("abp-noshortcuts");
       if (size >= 2) c.add("abp-cards");
       var l = localStorage.getItem("abp-language") || "en";
