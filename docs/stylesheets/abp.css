@@ -1273,3 +1273,11 @@ html.abp-cards .md-typeset .abp-catalogue-card-note { display: block; }
 .abp-easy-setting { margin-bottom: .85rem; }
 html.abp-easy .abp-sacred-intro img[alt=""] { display: none; }
 html.abp-easy .abp-page :is(.abp-btn, .abp-reader-nav a) { min-block-size: 44px; }
+
+/* Expandable content: omit Material's decorative note pencil, not the toggle. */
+.md-typeset :where(details:not(.abp-work-evidence)) > summary {
+  padding-inline-start: .8rem;
+}
+.md-typeset details:not(.abp-work-evidence) > summary::before {
+  content: none;
+}
