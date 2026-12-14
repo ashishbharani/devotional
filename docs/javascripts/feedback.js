@@ -8,7 +8,7 @@
     "Book / Scripture Link Problem", "Audio / YouTube Link Problem", "Website Technical Problem", "Other"];
   const TOPICS = new Map([
     ["correction", [TYPES[2], "Include the page or title, what should change, and a source if you have one."]],
-    ["resource", [TYPES[3], "Include the title and language, and a source or edition if you know it."]],
+    ["resource", [TYPES[3], "Tell us which text, language or recording you would like. Include the title, performer or edition if you know it."]],
   ]);
   const LINK_TYPES = new Set([TYPES[1], TYPES[7], TYPES[8]]);
   const RATE_KEY = "abp-feedback-last-success";
