@@ -6,6 +6,11 @@
     {% include "partials/sacred-intro.html" %}
     <h1>Page not found</h1>
     <p>This address may be outdated or mistyped. Search for the work or section by name, or start again from a main destination.</p>
+    <form action="{{ config.extra.navigation_base }}find/" method="get" role="search" aria-label="Find a work from this page" class="abp-search-form">
+      <label for="hdc-recovery-query">Search for a devotional work</label>
+      <input id="hdc-recovery-query" type="search" name="w" required>
+      <button class="abp-btn abp-btn--big" type="submit">Find a work</button>
+    </form>
     <ul aria-label="Ways to continue">
       <li><a href="{{ config.extra.navigation_base }}find/">Find a work or title</a></li>
       <li><a href="{{ config.extra.navigation_base }}master-index/">Browse devotional categories</a></li>

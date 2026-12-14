@@ -105,4 +105,31 @@ try {
  assert.equal(new URL(exact.url()).searchParams.get('language'),'awadhi','opening a shared link does not rewrite it');
  await exactContext.close();
  console.log('PASS exact-title failure/retry and canonical case-insensitive Awadhi links');
+ for (const [width,javaScriptEnabled] of [[320,true],[768,false]]) {
+  const c=await browser.newContext({viewport:{width,height:860},javaScriptEnabled,serviceWorkers:'block'});
+  const missing=base+'old/deep/missing-page/';
+  const recovery=await c.request.get(base+'404.html');
+  assert.equal(recovery.status(),200);
+  const responseHtml=await recovery.text();
+  await c.route(missing,r=>r.fulfill({status:404,contentType:'text/html',body:responseHtml}));
+  const page=await c.newPage();
+  assert.equal((await page.goto(missing)).status(),404);
+  await page.getByRole('heading',{name:'Page not found',exact:true}).waitFor();
+  const form=page.getByRole('search',{name:'Find a work from this page'});
+  const input=form.getByRole('searchbox',{name:'Search for a devotional work'});
+  assert.equal(await input.inputValue(),'','never reuse the invalid address as a query');
+  const links=page.getByRole('list',{name:'Ways to continue'});
+  assert.equal(await links.getByRole('link',{name:'Browse devotional categories'}).evaluate(a=>a.href),base+'master-index/');
+  assert.equal(await links.getByRole('link',{name:'Open the Scriptures and Books Library'}).evaluate(a=>a.href),base+'library/');
+  await input.fill('Hanuman Chalisa');
+  await input.press('Enter');
+  await page.waitForURL(url=>url.pathname===new URL(base+'find/').pathname&&url.searchParams.get('w')==='Hanuman Chalisa');
+  if(javaScriptEnabled){
+   const result=page.locator('#abp-results tr').first();
+   await result.waitFor({timeout:55000});
+   assert.match(await result.innerText(),/Hanuman Chalisa/i);
+  }
+  await c.close();
+  console.log('PASS missing-page search recovery',width,'JavaScript:',javaScriptEnabled);
+ }
 }finally{await browser.close();}
