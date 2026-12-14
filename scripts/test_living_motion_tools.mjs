@@ -87,6 +87,27 @@ try {
     assert(await phone.getByRole("heading", {name, exact:true}).isVisible());
   }
   assert(await phone.getByRole("link", {name:"All tools", exact:true}).first().isVisible());
+  for (const [width, javaScriptEnabled] of [[320, false], [768, true], [1440, true]]) {
+    const visitor = await browser.newPage({viewport:{width,height:900},javaScriptEnabled,serviceWorkers:"block"});
+    try {
+      await visitor.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await visitor.goto(base+"tools/temple-directory/",{waitUntil:"domcontentloaded"});
+      const jump = visitor.getByRole("link", {name:"Jump to accessible temple visits", exact:true});
+      assert.equal(await jump.evaluate(link => new URL(link.href).hash), "#accessible-temple-visits");
+      await jump.click();
+      await visitor.waitForURL("**/#accessible-temple-visits");
+      const access = visitor.getByRole("heading", {name:"Accessible temple visits",level:2,exact:true});
+      assert.equal(await access.getAttribute("id"), "accessible-temple-visits");
+      assert(await access.isVisible());
+      const content = visitor.getByRole("main").locator("article");
+      assert.equal(await content.getByRole("link",{name:"Read the Trust’s accessibility FAQ",exact:true}).getAttribute("href"), "https://somnath.org/faq/");
+      assert.equal(await content.getByRole("link",{name:"Read the Shrine Board’s alternative-track guidance",exact:true}).getAttribute("href"), "https://www.maavaishnodevi.org/blog/alternative-track");
+      assert(await content.getByText(/Step-free routes, accessible seating and wheelchair availability are not verified here/).isVisible());
+      assert(await visitor.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    } finally {
+      await visitor.close();
+    }
+  }
   assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await phone.goto(base,{waitUntil:"domcontentloaded"});
   assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
