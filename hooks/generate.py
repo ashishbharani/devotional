@@ -1813,6 +1813,7 @@ def on_files(files, config, **kw):
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
+        withheld.add("tools/temple-directory/index.md")
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
