@@ -26,3 +26,12 @@ The same work can be read, sung or recited. A category label describes one usefu
 - **To listen:** Use the [forms and genres catalogue](../categories/10-devotional-literary-forms-and-genres/index.md) to choose a form. Its YouTube search links are for discovery; check the recording’s performer and description if you want to match a particular version.
 
 The artwork is an imagined arrangement of hand cymbals and a folio, not a claim that every form uses accompaniment.
+
+## Aarti collection: start with the version you know
+
+These are different hymns sung in different settings, not interchangeable versions of one text. Choose by the name or opening line you remember. Source links open other websites; they are not hosted recordings.
+
+- **Sukhkarta Dukhharta · Shri Ganesha, Maharashtra.** The Maharashtra Department of Tourism names this hymn in its account of Ganesh Chaturthi. [See the festival context](https://maharashtratourism.gov.in/festivals/ganesh-chaturthi/).
+- **Shri Swaminarayan Arti · Gujarati, BAPS.** The BAPS page gives the Akshar-Purushottam hymn in Gujarati and Roman transliteration, and separately describes the earlier **Jay Sadguru Swami**. [Compare the two names at the source](https://www.baps.org/Spiritual-Living/Hindu-Practices/Aarti.aspx).
+- **Gaura Arati · Gaudiya Vaishnava, ISKCON Bangalore.** The temple’s guide gives the words and explanation of the hymn to Shri Chaitanya associated with its evening worship. [Open the temple’s Gaura Arati guide](https://www.iskconbangalore.org/blog/gaura-arati/).
+- **Khandana Bhava Bandhana · Ramakrishna Math.** Belur Math identifies it as a composition of Swami Vivekananda sung during vespers. [Read Belur Math’s account of the hymn](https://belurmath.org/old-math/).
