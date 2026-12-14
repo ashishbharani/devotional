@@ -236,8 +236,8 @@ def reading_level_guide():
            '<p>Choose how much context or detail you want today. These labels describe the reading task, '
            'not the value or difficulty of a scripture. The linked passages may be in the original language.</p>',
            '<div class="hdc-practice-controls" data-reader-level-controls hidden>'
-           '<label>Reading level <select data-reader-level-select><option value="">All levels</option>'
-           + options + '</select></label></div><p data-reader-level-status role="status"></p>']
+           '<label for="hdc-reading-level">Reading level</label><select id="hdc-reading-level" data-reader-level-select><option value="">All levels</option>'
+           + options + '</select></div><p data-reader-level-status role="status"></p>']
     for key, label, entries in levels:
         out.append(f'<div data-reader-level="{key}"><h3>{label}</h3><ul>')
         for title, href, note in entries:
