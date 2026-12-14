@@ -24,7 +24,30 @@ try {
     });
     const p=await ctx.newPage();
     await p.goto(root+'tools/');
-    await p.getByRole('link',{name:'Source Explorer',exact:true}).click();
+    const shelfIsPublished=await p.getByRole('link',{name:'Licensed Recording Shelf',exact:true}).count();
+    assert.ok(shelfIsPublished<=1);
+    await p.getByRole('link',{name:'Rights and Credits Register',exact:true}).click();
+    await p.waitForURL(root+'tools/rights-and-credits/');
+    const rights=p.getByRole('main').filter({has:p.getByRole('heading',{name:'Rights and Credits Register',exact:true})});
+    await rights.getByRole('heading',{name:'External works and library links'}).waitFor();
+    for (const [name,destination] of [
+      ['Find devotional works','find/'],
+      ['Scriptures & Books Library','library/'],
+      ['Report a missing credit or unclear reuse terms','tools/feedback/'],
+    ]) {
+      const href=await rights.getByRole('link',{name,exact:true}).getAttribute('href');
+      assert.equal(new URL(href,p.url()).href,root+destination);
+    }
+    const shelf=rights.getByRole('link',{name:'Open Licensed Recording Shelf',exact:true});
+    assert.equal(await shelf.count(),shelfIsPublished);
+    if (await shelf.count()) {
+      const url=new URL(await shelf.getAttribute('href'),p.url()).href;
+      assert.equal(url,root+'tools/recording-shelf/');
+      assert.equal((await ctx.request.get(url)).status(),200);
+    }
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.equal(creditRequests,0,'Rights register must not make external credit requests');
+    await rights.getByRole('link',{name:'Open Source Explorer',exact:true}).click();
     await p.waitForURL(root+route);
     await p.getByRole('heading',{name:'Source Explorer',exact:true}).waitFor();
     const books=p.locator('details[id^="source-"]');
