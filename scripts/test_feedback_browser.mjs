@@ -193,7 +193,7 @@ try {
   const openedRequests = requests.length;
   for (const [name, type, hint] of [
     ["Suggest a correction", "Incorrect Information", /what should change/],
-    ["Request a devotional work or book", "Missing Work", /title and language/],
+    ["Request a text, language or recording", "Missing Work", /text, language or recording/],
   ]) {
     const entry = page.getByRole("button", {name, exact: true});
     await entry.click(); await dialog.waitFor();
