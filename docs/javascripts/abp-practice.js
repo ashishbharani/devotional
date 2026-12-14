@@ -396,7 +396,28 @@
     device.hidden = false; panel.hidden = false; describe();
     return leave;
   }
+  function initReadingLevels() {
+    const guide = document.querySelector('[data-reader-level-guide]');
+    const select = guide?.querySelector('[data-reader-level-select]');
+    if (!select || select.dataset.bound) return;
+    const groups = [...guide.querySelectorAll('[data-reader-level]')];
+    const status = guide.querySelector('[data-reader-level-status]');
+    const show = () => {
+      let total = 0;
+      for (const group of groups) {
+        group.hidden = Boolean(select.value && group.dataset.readerLevel !== select.value);
+        if (!group.hidden) total += group.querySelectorAll('a').length;
+      }
+      status.textContent = total + ' reading suggestions';
+    };
+    select.addEventListener('change',show);
+    select.dataset.bound = 'true';
+    guide.querySelector('[data-reader-level-controls]').hidden = false;
+    show();
+  }
+
   function init() {
+    initReadingLevels();
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
     if(root?.hasAttribute('data-reader')||document.querySelector('[data-reader-hub-resume]')){

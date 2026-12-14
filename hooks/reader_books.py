@@ -212,6 +212,41 @@ def verse_index_page(books):
 
 
 
+def reading_level_guide():
+    """Curate entry points, not a difficulty rating for entire sacred texts."""
+    levels = (
+        ("introductory", "Introductory", (
+            ("Read one passage on action and its fruits", "bhagavad-gita/chapter-2/#gita-2-47",
+             "Bhagavad Gita 2.47. Start with a single verse rather than a whole chapter."),
+            ("Read Hanuman Chalisa", "hanuman-chalisa/chapter-1/",
+             "Read the complete Awadhi text on one page, one couplet or verse at a time."),
+        )),
+        ("intermediate", "Intermediate", (
+            ("Follow a Reading Plan", "reading-plans/", "Return for a passage each day, with no daily deadline."),
+            ("Read Bhagavad Gita, Chapter 2", "bhagavad-gita/chapter-2/", "Read the whole dialogue around the introductory verse."),
+        )),
+        ("specialist", "Specialist", (
+            ("Compare Gita verse numbering", "compare-gita-editions/", "Check how references correspond across two editions."),
+            ("Browse the Verse Index", "verse-index/", "Find exact references across hosted editions."),
+        )),
+    )
+    options = ''.join(f'<option value="{key}">{label}</option>' for key, label, _ in levels)
+    out = ['<details class="hdc-practice-details" data-reader-level-guide>',
+           '<summary>Find reading by level</summary>',
+           '<p>Choose how much context or detail you want today. These labels describe the reading task, '
+           'not the value or difficulty of a scripture. The linked passages may be in the original language.</p>',
+           '<div class="hdc-practice-controls" data-reader-level-controls hidden>'
+           '<label>Reading level <select data-reader-level-select><option value="">All levels</option>'
+           + options + '</select></label></div><p data-reader-level-status role="status"></p>']
+    for key, label, entries in levels:
+        out.append(f'<div data-reader-level="{key}"><h3>{label}</h3><ul>')
+        for title, href, note in entries:
+            out.append(f'<li><a href="{href}">{title}</a> · {note}</li>')
+        out.append('</ul></div>')
+    out.append('</details>')
+    return ''.join(out)
+
+
 def hub():
     from hooks.reader_translations import review_inventory
     books = load_books()
@@ -228,7 +263,9 @@ def hub():
            *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
            '<h2>Choose a book</h2>',
-           '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
+           '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p>',
+           *([reading_level_guide()] if verse_index_enabled() else []),
+           '<div class="hdc-reader-books">']
     for book in books:
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
         title = html.escape(book["title"])
