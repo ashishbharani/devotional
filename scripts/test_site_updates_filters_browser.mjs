@@ -42,6 +42,7 @@ try {
       await p.getByRole('button',{name:'Clear filters'}).click();
       await p.waitForFunction(()=>document.querySelector('[data-updates-count]').textContent==='7 updates');
       assert.equal(await visible.count(),7);
+      assert.deepEqual(await form.locator('select').evaluateAll(nodes=>nodes.map(node=>node.value)),['','','']);
     } else assert.equal(await form.isVisible(),false);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await context.close();

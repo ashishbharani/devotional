@@ -179,12 +179,37 @@ try {
     await page.evaluate((href) => { const link = document.createElement("a"); link.id = "feedback-test-nav"; link.href = href; link.textContent = "Test transition"; document.querySelector(".md-content__inner").appendChild(link); }, base + route);
     await page.locator("#feedback-test-nav").click();
     await page.waitForURL(base + route);
-    if (route === "tools/feedback/") { await dialog.waitFor({ state: "visible" }); await close(); }
+    if (route === "tools/feedback/") {
+      const correction = page.getByRole("button", {name: "Suggest a correction", exact: true});
+      await correction.waitFor();
+      assert.equal(await dialog.isVisible(), false);
+    }
     await floating.waitFor();
     assert.equal(await floating.count(), 1);
   }
   assert.equal(await page.locator("#abp-navigation a[href$='/tools/feedback/']").count() > 0, true);
-  passed("book context, Tools auto-open, repeated Material instant navigation and single floating action");
+  passed("book context, explicit feedback opening, repeated Material instant navigation and single floating action");
+  await page.setViewportSize({width: 320, height: 900});
+  const openedRequests = requests.length;
+  for (const [name, type, hint] of [
+    ["Suggest a correction", "Incorrect Information", /what should change/],
+    ["Request a text, language or recording", "Missing Work", /text, language or recording/],
+  ]) {
+    const entry = page.getByRole("button", {name, exact: true});
+    await entry.click(); await dialog.waitFor();
+    assert.equal(await page.getByLabel("Report Type").inputValue(), type);
+    assert.match(await dialog.locator("#abp-feedback-guide").innerText(), hint);
+    assert.equal(await message.inputValue(), "");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "abp-feedback-message");
+    assert.equal(await page.getByLabel("Name (optional)").inputValue(), "");
+    assert.equal(await page.getByLabel("Email (optional)").inputValue(), "");
+    await page.getByLabel("Report Type").selectOption("Other");
+    assert.equal(await dialog.locator("#abp-feedback-guide").isVisible(), false);
+    await close();
+    assert.equal(await entry.evaluate(button => button === document.activeElement), true);
+  }
+  assert.equal(requests.length, openedRequests);
+  passed("320px dedicated correction and resource requests, editable types, no automatic submission");
   await page.goto(base); await open();
   for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

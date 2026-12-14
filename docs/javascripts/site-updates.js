@@ -26,7 +26,11 @@
       event.preventDefault();
       apply();
     });
-    form.addEventListener("reset", () => queueMicrotask(apply));
+    form.addEventListener("reset", event => {
+      event.preventDefault();
+      for (const select of form.querySelectorAll("select")) select.value = "";
+      apply();
+    });
     form.dataset.bound = "1";
     form.hidden = false;
     apply();
