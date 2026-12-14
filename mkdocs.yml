@@ -81,6 +81,7 @@ extra_javascript:
   - javascripts/abp-pwa.js
   - javascripts/abp-a11y.js
   - javascripts/feedback.js
+  - javascripts/site-updates.js
   - javascripts/hdc-threshold.js
   - javascripts/hdc-library-guide.js
   - javascripts/abp-festivals.js
