@@ -295,6 +295,7 @@ def controls(export_enabled=False):
 <button type="button" data-reader-share>Share passage link</button>
 <button type="button" data-reader-cite>Copy passage citation</button>
 <button type="button" data-reader-print>Print passage</button>
+<span hidden data-feedback-context-entry><button type="button" data-context-correction="passage" aria-haspopup="dialog">Suggest a correction for this passage</button></span>
 <button type="button" data-reader-clear>Clear this page's progress and reader history</button>
 </div></details>
 <p data-reader-progress role="status"></p>
