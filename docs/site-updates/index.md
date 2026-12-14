@@ -11,13 +11,13 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 
 <form class="hdc-practice" data-updates-filter hidden>
 <div class="hdc-practice-controls">
-<label for="updates-language">Content language
+<div><label for="updates-language">Content language</label>
 <select id="updates-language" name="language">
 <option value="">Any language</option>
 <option value="sanskrit">Sanskrit</option>
 <option value="english">English</option>
-</select></label>
-<label for="updates-topic">Topic
+</select></div>
+<div><label for="updates-topic">Topic</label>
 <select id="updates-topic" name="topic">
 <option value="">Any topic</option>
 <option value="discovery">Discovery</option>
@@ -25,8 +25,8 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 <option value="darshan">Darshan</option>
 <option value="scripture">Scripture</option>
 <option value="listening">Listening</option>
-</select></label>
-<label for="updates-tool">Tool
+</select></div>
+<div><label for="updates-tool">Tool</label>
 <select id="updates-tool" name="tool">
 <option value="">Any tool</option>
 <option value="find">Find</option>
@@ -34,7 +34,7 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 <option value="comfort">Screen comfort</option>
 <option value="install">Install help</option>
 <option value="reader">Sacred Reader</option>
-</select></label>
+</select></div>
 <button class="abp-btn" type="submit">Apply filters</button>
 <button class="abp-btn" type="reset">Clear filters</button>
 </div>
