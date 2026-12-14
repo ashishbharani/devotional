@@ -259,6 +259,8 @@ def hub():
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
            *([verse_index_form(books)] if verse_index_enabled() else []),
+           *(['<p><a href="prayer-stories/">Stories Behind the Prayers</a> · '
+              '<a href="sacred-symbols/">Sacred Symbols Guide</a></p>'] if verse_index_enabled() else []),
            *(['<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
