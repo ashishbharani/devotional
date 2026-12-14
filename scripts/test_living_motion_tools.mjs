@@ -52,7 +52,21 @@ try {
   if (roundTwo) {
     assert.equal(await recordingShelf.evaluate(el => el.href), new URL("tools/recording-shelf/", base).href);
   }
-  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0) + (roundTwo ? 1 : 0));
+  const roundThreeLinks = [
+    ["Official Online Darshan", "tools/online-darshan/"],
+    ["Install on your phone or tablet", "tools/install-help/"],
+    ["Source Explorer", "reader/source-explorer/"],
+  ];
+  const roundThree = process.env.HDC_ROUND3_PREVIEW === "1";
+  for (const [label, slug] of roundThreeLinks) {
+    const link = tools.getByRole("link", {name:label, exact:true});
+    assert.equal(await link.count(), roundThree ? 1 : 0, label);
+    if (roundThree) {
+      assert.equal(await link.evaluate(el => el.href), new URL(slug, base).href, label);
+    }
+  }
+  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0)
+    + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
     assert.equal(await link.count(), roundOne ? 1 : 0, label);

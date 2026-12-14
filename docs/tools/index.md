@@ -33,6 +33,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 
 - [Scriptures & Books Library](../library.md)
 - [Sacred Reader](../reader/index.md)
+<!-- HDC_ROUND3_SOURCE_EXPLORER -->
 - [Scripture Companion](../reader/companion/index.md)
 - [Recitation Studio](recitation-studio/index.md)
 
@@ -45,6 +46,8 @@ Search the catalogue, look up a date, or continue your reading and practice.
 <!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->
 
 ## Practise and save
+
+<!-- DHC_ROUND3_ONLINE_DARSHAN -->
 
 <!-- DHC_ROUND1_TODAY_PRACTICE -->
 <!-- DHC_ROUND1_ROUTINE -->
@@ -61,6 +64,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 ## Help with the site
 
 <!-- DHC_ROUND1_FIRST_VISIT -->
+<!-- DHC_ROUND3_INSTALL_HELP -->
 
 - [Send feedback](feedback/index.md)
 

@@ -5,4 +5,6 @@ description: Read Bhagavad Gita, Ramcharitmanas, Mahabharata and Valmiki Ramayan
 
 # Sacred Reader
 
+<!-- HDC_ROUND3_SOURCE_EXPLORER -->
+
 <!-- HDC_READER_BOOKS -->
