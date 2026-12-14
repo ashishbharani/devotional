@@ -9,14 +9,15 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 
 ## 14 December 2026
 
-<form class="abp-search-form" data-updates-filter hidden>
-<label for="updates-language">Content language</label>
+<form class="hdc-practice" data-updates-filter hidden>
+<div class="hdc-practice-controls">
+<label for="updates-language">Content language
 <select id="updates-language" name="language">
 <option value="">Any language</option>
 <option value="sanskrit">Sanskrit</option>
 <option value="english">English</option>
-</select>
-<label for="updates-topic">Topic</label>
+</select></label>
+<label for="updates-topic">Topic
 <select id="updates-topic" name="topic">
 <option value="">Any topic</option>
 <option value="discovery">Discovery</option>
@@ -24,8 +25,8 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 <option value="darshan">Darshan</option>
 <option value="scripture">Scripture</option>
 <option value="listening">Listening</option>
-</select>
-<label for="updates-tool">Tool</label>
+</select></label>
+<label for="updates-tool">Tool
 <select id="updates-tool" name="tool">
 <option value="">Any tool</option>
 <option value="find">Find</option>
@@ -33,9 +34,10 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 <option value="comfort">Screen comfort</option>
 <option value="install">Install help</option>
 <option value="reader">Sacred Reader</option>
-</select>
+</select></label>
 <button class="abp-btn" type="submit">Apply filters</button>
 <button class="abp-btn" type="reset">Clear filters</button>
+</div>
 <p data-updates-count role="status"></p>
 </form>
 

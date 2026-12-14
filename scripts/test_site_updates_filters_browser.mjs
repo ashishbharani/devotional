@@ -27,6 +27,9 @@ try {
     const form=p.locator('[data-updates-filter]');
     if(javaScriptEnabled) {
       await form.waitFor();
+      for(const control of await form.locator('select, button').all()) {
+        assert.ok((await control.boundingBox()).height>=44);
+      }
       await p.getByLabel('Content language').selectOption('english');
       await p.getByLabel('Tool',{exact:true}).selectOption('reader');
       await p.getByRole('button',{name:'Apply filters'}).click();
