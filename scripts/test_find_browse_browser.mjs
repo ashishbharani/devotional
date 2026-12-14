@@ -29,6 +29,7 @@ try {
     for (const javaScriptEnabled of [false, true]) {
       const page = await browser.newPage({
         viewport: { width, height: 800 }, hasTouch: width < 500, isMobile: width < 500,
+        colorScheme: width === 390 || width === 1440 ? "dark" : "light",
         javaScriptEnabled, serviceWorkers: "block",
       });
       await page.route("**/*", request => request.request().url().startsWith(base) ? request.continue() : request.abort());
@@ -39,6 +40,17 @@ try {
       assert.equal(await browse.getAttribute("open"), null);
       assert((await summary.boundingBox()).height >= 44);
       assert.deepEqual(await browse.locator("details > summary").allTextContents(), forms);
+      const badges = await browse.locator("summary").evaluateAll(rows => rows.map(row => ({
+        label: row.textContent,
+        pencil: getComputedStyle(row, "::before").content,
+        arrow: getComputedStyle(row, "::after").maskImage,
+      })));
+      assert.equal(badges.length, 7);
+      for (const { label, pencil, arrow } of badges) {
+        assert.equal(pencil, "none", `No decorative pencil on ${label}`);
+        assert.notEqual(arrow, "none", `Keep the expand arrow on ${label}`);
+      }
+
       const all = await browse.locator("li a").evaluateAll(items => items.map(a => a.href));
       assert(all.length >= 48 && new Set(all).size === all.length, "Catalogue paths must be real and distinct");
       assert(all.every(a => a.startsWith(base + "categories/") && new URL(a).hash));
