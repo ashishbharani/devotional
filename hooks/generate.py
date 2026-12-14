@@ -1567,6 +1567,7 @@ def on_config(config, **kw):
             "ABOUT": [
                 {("Foreword"): "foreword.md"},
                 {("About Divine Hindu Cosmos" if clean_release else "About Me"): "about.md"},
+                {"Help using the site": "help.md"},
                 *([{"Contribution": "contribution.md"}] if config.get("extra", {}).get("contributions_enabled", False) else []),
                 {"Disclaimer & Terms": "disclaimer.md"},
                 {"Legend": "legend.md"},

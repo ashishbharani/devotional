@@ -9,6 +9,10 @@ description: Current Divine Hindu Cosmos terms, policies, privacy information an
 
 Read the current [Terms and Conditions](../disclaimer.md) together with the policy relevant to the feature you use. Mandatory law, valid binding orders and non-waivable rights prevail. Public browsing does not by itself constitute consent to unrelated processing. No unpublished document imposes contractual obligations on users.
 
+## Need help?
+
+[Get support](support.md) to report an error, ask about your data, report a rights concern, or get help using the site.
+
 ## Legal and contractual terms
 
 - [Terms of use and acceptable use](terms.md) — access, agreements, user obligations and disputes.
