@@ -7,7 +7,7 @@ description: Official visitor information for selected temples and shrines in In
 
 Planning a visit? Use the temple trust or shrine board’s own guidance. This starter directory covers four places. Check the official source before travelling, especially on festival days. Hours and entry arrangements can change.
 
-[Jump to accessible temple visits](#accessible-temple-visits)
+[Jump to accessible temple visits](#accessible-temple-visits) · [Jump to the Pilgrimage Explorer](#pilgrimage-explorer)
 
 ## Shri Mata Vaishno Devi, Katra
 
@@ -35,6 +35,23 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 **Maharashtra.** The temple trust publishes separate arrangements for Tuesdays and other observance days.
 
 - [Check the Siddhivinayak Trust’s official temple schedule](https://www.siddhivinayak.org/temple-schedule/)
+
+## Pilgrimage Explorer
+
+Browse two journeys and the traditions associated with them. This is a reading guide, not turn-by-turn directions or a prescribed order of worship. Ask the shrine authority about current access and route changes before travelling.
+
+### Katra to Shri Mata Vaishno Devi Bhawan
+
+- **Tarakote Marg to Adhkuwari:** The Shrine Board describes Tarakote Marg as a pedestrian approach to Adhkuwari, linked to the existing Banganga track. [Read the Shrine Board’s description of Tarakote Marg (PDF)](https://www.maavaishnodevi.org/sites/default/files/2023-08/AdministartiveReport2018-19.pdf#page=43).
+- **Adhkuwari toward Bhawan:** The alternative route starts below Adhkuwari near Inderprastha and approaches the Bhawan complex. It is a separate stretch, not another name for Tarakote Marg. [Read the Shrine Board’s alternative-track description](https://www.maavaishnodevi.org/blog/alternative-track).
+
+### Somnath and the places associated with Shri Krishna’s last journey
+
+- **Bhalka Tirth:** The Somnath Trust recounts the tradition of Shri Krishna being struck by an arrow here.
+- **Golokdham Tirth:** The Trust associates this place with Shri Krishna’s departure for his divine abode.
+- **Triveni Sangam Ghat:** The Trust lists this ghat among the nearby places of pilgrimage. These stops are grouped by place and story, not as an official walking route. [Explore nearby sites with the Somnath Trust](https://somnath.org/nearest-places/).
+
+**Explorer sources checked:** 15 December 2026.
 
 ## Accessible temple visits
 

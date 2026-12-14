@@ -99,6 +99,13 @@ try {
       const access = visitor.getByRole("heading", {name:"Accessible temple visits",level:2,exact:true});
       assert.equal(await access.getAttribute("id"), "accessible-temple-visits");
       assert(await access.isVisible());
+      const explorer = visitor.getByRole("link", {name:"Jump to the Pilgrimage Explorer",exact:true});
+      await explorer.click();
+      await visitor.waitForURL("**/#pilgrimage-explorer");
+      assert(await visitor.getByRole("heading", {name:"Pilgrimage Explorer",level:2,exact:true}).isVisible());
+      assert(await visitor.getByRole("heading", {name:"Katra to Shri Mata Vaishno Devi Bhawan",level:3,exact:true}).isVisible());
+      const officialStops = visitor.getByRole("link", {name:"Explore nearby sites with the Somnath Trust",exact:true});
+      assert.equal(await officialStops.getAttribute("href"), "https://somnath.org/nearest-places/");
       const content = visitor.getByRole("main").locator("article");
       assert.equal(await content.getByRole("link",{name:"Read the Trust’s accessibility FAQ",exact:true}).getAttribute("href"), "https://somnath.org/faq/");
       assert.equal(await content.getByRole("link",{name:"Read the Shrine Board’s alternative-track guidance",exact:true}).getAttribute("href"), "https://www.maavaishnodevi.org/blog/alternative-track");
