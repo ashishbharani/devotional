@@ -36,6 +36,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 - [Scriptures & Books Library](../library.md)
 - [Sacred Reader](../reader/index.md)
 <!-- HDC_ROUND3_SOURCE_EXPLORER -->
+<!-- DHC_RIGHTS_CREDITS_REGISTER -->
 - [Scripture Companion](../reader/companion/index.md)
 - [Recitation Studio](recitation-studio/index.md)
 

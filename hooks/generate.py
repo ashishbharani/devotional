@@ -1730,6 +1730,8 @@ def on_page_markdown(markdown, page, config, **kw):
             "- [Source Explorer](../reader/source-explorer/index.md)" if round3_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_ROUND3_INSTALL_HELP -->",
             "- [Install on your phone or tablet](install-help/index.md)" if round3_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_RIGHTS_CREDITS_REGISTER -->",
+            "- [Rights and Credits Register](rights-and-credits/index.md)" if round3_preview_enabled() else "")
         from hooks.royal_home import gita_picker
         from hooks.reader_books import recording_shelf_enabled
         markdown = markdown.replace("<!-- DHC_RECORDING_SHELF -->",
@@ -1757,6 +1759,10 @@ def on_page_markdown(markdown, page, config, **kw):
     if page.file.src_uri == "catalogue-updates.md":
         from hooks.catalogue_updates import render_updates
         markdown = markdown.replace("<!-- HDC_CATALOGUE_UPDATES -->", render_updates(load(), PRACTICE_PREVIEW))
+    if round3_preview_enabled() and page.file.src_uri == "tools/rights-and-credits/index.md":
+        from hooks.reader_books import recording_shelf_enabled
+        markdown = markdown.replace("<!-- DHC_RIGHTS_RECORDING_SHELF -->",
+            "[Open Licensed Recording Shelf](../recording-shelf/)" if recording_shelf_enabled() else "")
     if round3_preview_enabled() and page.file.src_uri == "reader/source-explorer/index.md":
         from hooks.reader_source_explorer import explorer
         markdown = markdown.replace("<!-- HDC_ROUND3_READER_SOURCES -->", explorer())
@@ -1809,7 +1815,7 @@ def on_files(files, config, **kw):
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
-        withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md"})
+        withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
     if not round2_first_line_enabled():

@@ -56,6 +56,7 @@ try {
     ["Official Online Darshan", "tools/online-darshan/"],
     ["Install on your phone or tablet", "tools/install-help/"],
     ["Source Explorer", "reader/source-explorer/"],
+    ["Rights and Credits Register", "tools/rights-and-credits/"],
   ];
   const roundThree = process.env.HDC_ROUND3_PREVIEW === "1";
   for (const [label, slug] of roundThreeLinks) {
