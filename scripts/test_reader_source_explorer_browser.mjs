@@ -43,8 +43,25 @@ try {
     await p.waitForURL(root+'reader/hanuman-chalisa/');
     await p.getByRole('link',{name:'All books',exact:true}).click();
     await p.waitForURL(root+'reader/');
+    const editions=p.locator('[data-reader-edition]');
+    const counts=await editions.count();
+    assert.equal(counts,22);
+    assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
+    assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
+    assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
+      /English: 1 of 701 passages reviewed/);
+    assert.match(await p.locator('[data-reader-edition="hanuman-chalisa"] [data-reader-edition-status]').textContent(),
+      /No reviewed translation hosted/);
     await p.getByRole('link',{name:/Source Explorer: editions, credits and reuse/}).click();
     await p.waitForURL(root+route);
+    await p.goto(root+'library/');
+    const libraryLinks=p.locator('a[data-book-link-kind]');
+    assert.ok(await libraryLinks.count()>30);
+    assert.ok(await libraryLinks.evaluateAll(rows=>rows.every(link=>
+      link.querySelector('small')?.textContent.includes('Internet needed') &&
+      link.getAttribute('aria-description')?.includes('Internet needed') &&
+      new URL(link.href).origin!==location.origin)));
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await ctx.close();
     console.log('PASS Source Explorer links, keyboard and credit privacy: '+width+'px JS='+javaScriptEnabled);
   }

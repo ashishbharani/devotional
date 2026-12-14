@@ -579,8 +579,8 @@ def library_link(button, value, title):
         kind, cue = "source", host
     return (
         f'<a class="abp-btn" data-book-action="{button}" data-book-link-kind="{kind}" href="{esc(value)}" target="_blank" rel="noopener noreferrer" '
-        f'aria-label="{esc(accessible.format(t=title))} (opens in a new tab)" aria-description="{esc(cue)}">'
-        f'<span>{label}</span><small aria-hidden="true">{esc(cue)}</small></a>'
+        f'aria-label="{esc(accessible.format(t=title))} (opens in a new tab)" aria-description="{esc(cue)}. Internet needed.">'
+        f'<span>{label}</span><small aria-hidden="true">{esc(cue)} · Internet needed</small></a>'
     )
 
 
