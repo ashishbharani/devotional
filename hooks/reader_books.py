@@ -538,12 +538,14 @@ def render(book, page, all_pages):
     shortcuts = ""
     if verse_index_enabled() and page["passages"]:
         first = esc(page["passages"][0]["id"])
-        hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
+        listen_link = ""
+        if listen:
+            hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
+            listen_link = (f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
+                           'Jump to listening controls</a> · </span>')
         shortcuts = (
             '<nav aria-label="Reading shortcuts"><p>'
-            f'<a href="#{first}">Jump to first passage</a> · '
-            f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
-            'Jump to listening controls</a> · </span>'
+            f'<a href="#{first}">Jump to first passage</a> · {listen_link}'
             '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
