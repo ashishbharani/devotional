@@ -11,6 +11,8 @@ description: Find devotional works, read scripture, check local Panchang and use
 
 Search the catalogue, look up a date, or continue your reading and practice.
 
+[What’s new on Divine Hindu Cosmos](../site-updates/index.md)
+
 </div>
 
 <form action="../find/" method="get" role="search" class="abp-search-form">
