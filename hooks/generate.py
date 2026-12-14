@@ -1943,6 +1943,9 @@ def on_files(files, config, **kw):
             files.append(File.generated(config, "assets/reader-first-lines.json", content=json.dumps(
                 first_line_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
         if verse_index_enabled():
+            from hooks.reader_books import offline_gita_chapters
+            for chapter, payload in offline_gita_chapters().items():
+                files.append(File.generated(config, f"assets/reader-offline/bhagavad-gita-chapter-{chapter}.txt", content=payload))
             files.append(File.generated(config, "reader/verse-index/index.md", content=front_matter(
                 title="Verse index", hide=["navigation", "toc"], search={"exclude": True}
             ) + "\n" + verse_index_page(reader_books)))

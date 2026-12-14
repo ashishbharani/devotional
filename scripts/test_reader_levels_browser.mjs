@@ -55,6 +55,16 @@ try {
     await shortcuts.getByRole('link',{name:'Jump to edition sources'}).click();
     await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#reader-edition-sources');
     await page.getByRole('heading',{name:'Edition sources'}).waitFor();
+    const offline=page.getByRole('link',{name:'Download Sanskrit chapter for offline reading'});
+    const declaredSize=Number((await offline.locator('..').textContent()).match(/([0-9,]+) bytes/)[1].replaceAll(',',''));
+    const downloadURL=await offline.evaluate(link=>link.href);
+    assert.equal(downloadURL,base+'assets/reader-offline/bhagavad-gita-chapter-2.txt');
+    const download=await context.request.get(downloadURL);
+    assert.equal(download.status(),200);
+    const bytes=await download.body();
+    assert.equal(bytes.length,declaredSize);
+    assert.match(bytes.toString('utf8'),/कर्मण्येवाधिकारस्ते/);
+    assert.match(bytes.toString('utf8'),/unlicense[.]org/);
     for(const [guide,link,destination] of [
       ['prayer-stories','Chaupai 9','hanuman-chalisa/chapter-1/#chalisa-chaupai-9'],
       ['sacred-symbols','Bhagavad Gita 5.10','bhagavad-gita/chapter-5/#gita-5-10'],

@@ -50,6 +50,36 @@ def addition_assets():
             yield ADDITIONS / entry["download"]
 
 
+@cache
+def offline_gita_chapters():
+    """On-demand plain text. Do not add full books to the PWA install cache."""
+    if not verse_index_enabled():
+        return {}
+    source = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))["sources"]["gita"]
+    origin = f'{source["repository"]}/blob/{source["commit"]}/{source["path"]}'
+    notice = (DATA / "GITA-UNLICENSE.txt").read_text(encoding="utf-8").strip()
+    gita = next(book for book in load_books() if book["id"] == "bhagavad-gita")
+    return {
+        chapter["number"]: ("Divine Hindu Cosmos · Bhagavad Gita\n"
+            f'{chapter["title"]} · Original Sanskrit\n'
+            f'Source: {origin}\n'
+            'This is the same chapter text as Sacred Reader. No translation is included.\n\n'
+            + '\n\n'.join(f'{v["label"]}\n{v["text"]}' for v in chapter["passages"])
+            + '\n\nSource reuse notice\n' + notice + '\n').encode("utf-8")
+        for chapter in gita["chapters"]
+    }
+
+
+def offline_gita_link(book, page, relative):
+    if book["id"] != "bhagavad-gita" or not verse_index_enabled():
+        return ""
+    chapter = page["chapter"]["number"]
+    size = len(offline_gita_chapters()[chapter])
+    path = relative("assets/reader-offline").rstrip("/") + f"/bhagavad-gita-chapter-{chapter}.txt"
+    return (f'<p><a href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
+            f' · Plain text, {size:,} bytes. Open the saved file from Downloads.</p>')
+
+
 def source_credit(book, relative):
     entry = book.get("edition")
     if not entry:
@@ -518,7 +548,7 @@ def render(book, page, all_pages):
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup,
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup, offline_gita_link(book, page, relative),
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
