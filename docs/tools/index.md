@@ -11,6 +11,8 @@ description: Find devotional works, read scripture, check local Panchang and use
 
 Search the catalogue, look up a date, or continue your reading and practice.
 
+<!-- DHC_SITE_UPDATES_LINK -->
+
 </div>
 
 <form action="../find/" method="get" role="search" class="abp-search-form">

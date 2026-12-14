@@ -1721,6 +1721,9 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
+        markdown = markdown.replace("<!-- DHC_SITE_UPDATES_LINK -->",
+            "[What’s new on Divine Hindu Cosmos](../site-updates/index.md)"
+            if online_darshan_preview_enabled(config) else "")
         markdown = markdown.replace("<!-- DHC_ROUND3_ONLINE_DARSHAN -->",
             "- [Official Online Darshan](online-darshan/index.md)" if online_darshan_preview_enabled(config) else "")
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
@@ -1804,7 +1807,7 @@ def on_files(files, config, **kw):
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
     if not online_darshan_preview_enabled(config):
-        withheld.add("tools/online-darshan/index.md")
+        withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md"})
     if not round1_preview_enabled():

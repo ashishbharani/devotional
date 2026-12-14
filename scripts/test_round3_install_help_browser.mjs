@@ -38,6 +38,19 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),'no horizontal overflow');
     await article.getByRole('link',{name:'Back to Site tools'}).click();
     assert.equal(page.url(),base+'tools/');
+    const updates=page.locator('main').getByRole('link',{name:'What’s new on Divine Hindu Cosmos',exact:true});
+    assert.equal(await updates.count(),1);
+    await updates.click();
+    await page.waitForURL(base+'site-updates/');
+    await page.getByRole('heading',{name:'What’s new on Divine Hindu Cosmos',level:1}).waitFor();
+    const links=await page.locator('main article a').evaluateAll(els=>els.map(a=>a.href));
+    for (const path of ['catalogue-updates/','find/#browse-without-typing','','tools/online-darshan/',
+                        'tools/install-help/','reader/source-explorer/','tools/']) {
+      assert.ok(links.includes(new URL(path,base).href),path);
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1),'updates must not overflow');
+    await page.locator('main').getByRole('link',{name:'Back to Site tools',exact:true}).click();
+    await page.waitForURL(base+'tools/');
     assert.deepEqual(errors,[]);
     await context.close();
     console.log(`PASS Tools → phone install guide → Tools at ${width}px (scripts ${javaScriptEnabled?'on':'off'})`);

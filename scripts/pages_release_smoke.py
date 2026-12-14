@@ -17,6 +17,7 @@ HTML_WITNESSES = {
     "": ("ghat-home-title", "udhc-title", "udhc-query", "welcome", "reader"),
     "find/": ("abp-q", "catalogue-assist", "reader-first-line"),
     "tools/": (),
+    "site-updates/": ("14-december-2026",),
     "tools/online-darshan/": ("pages-that-offer-live-darshan", "daily-darshan-media"),
     "tools/install-help/": ("android-chrome", "iphone-or-ipad-safari"),
     "reader/": (),
@@ -40,6 +41,9 @@ HTML_WITNESSES = {
     HANUMAN: ("work-HDL2-CWID-25F980F2BD34A2107382",),
 }
 REQUIRED_LINKS = (
+    ("tools/", "site-updates/"),
+    ("site-updates/", "find/#browse-without-typing"),
+    ("site-updates/", "reader/source-explorer/"),
     ("tools/", "tools/online-darshan/"),
     ("tools/", "tools/install-help/"),
     ("tools/", "reader/source-explorer/"),
