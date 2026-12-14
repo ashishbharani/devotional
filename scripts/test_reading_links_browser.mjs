@@ -66,8 +66,8 @@ try {
      const kind=key.startsWith('find_')?'edition-search':key==='listen'?'audio-search':'source';
      const cue=kind==='edition-search'?'Web search':kind==='audio-search'?'YouTube search':host;
      assert.equal(await link.getAttribute('data-book-link-kind'),kind);
-     assert.equal(await link.getAttribute('aria-description'),cue);
-     assert.equal(await link.locator('small').innerText(),cue);
+     assert.equal(await link.getAttribute('aria-description'),cue + '. Internet needed.');
+     assert.equal(await link.locator('small').innerText(),cue + ' · Internet needed');
      if(key.startsWith('find_') || key==='listen') {
       const visible=(await link.locator('span').innerText()).trim();
       assert.ok((await link.getAttribute('aria-label')).startsWith(visible+': '),

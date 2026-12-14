@@ -57,11 +57,11 @@ assert [a["href"] for a in links] == expected
 for a in links:
     key, kind = a["data-book-action"], a["data-book-link-kind"]
     if key.startswith("find_"):
-        assert (kind, a["aria-description"]) == ("edition-search", "Web search")
+        assert (kind, a["aria-description"]) == ("edition-search", "Web search. Internet needed.")
     elif key == "listen":
-        assert (kind, a["aria-description"]) == ("audio-search", "YouTube search")
+        assert (kind, a["aria-description"]) == ("audio-search", "YouTube search. Internet needed.")
     else:
-        assert (kind, a["aria-description"]) == ("source", urlsplit(a["href"]).hostname.removeprefix("www."))
+        assert (kind, a["aria-description"]) == ("source", urlsplit(a["href"]).hostname.removeprefix("www.") + ". Internet needed.")
 assert all(a["href"].startswith("https://") and a["target"] == "_blank" and a["rel"] == "noopener noreferrer" for a in links)
 assert 'iframe' not in rendered and 'data-book-reader' not in rendered
 hosted = [a for a in Links(library_content(raw, "../reader/")).links if "data-book-reader" in a]
