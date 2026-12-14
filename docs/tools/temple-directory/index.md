@@ -7,7 +7,7 @@ description: Official visitor information for selected temples and shrines in In
 
 Planning a visit? Use the temple trust or shrine board’s own guidance. This starter directory covers four places. Check the official source before travelling, especially on festival days. Hours and entry arrangements can change.
 
-[Jump to accessible temple visits](#accessible-temple-visits) · [Jump to the Pilgrimage Explorer](#pilgrimage-explorer)
+[Jump to accessible temple visits](#accessible-temple-visits) · [Jump to temple worship traditions](#temple-worship-traditions) · [Jump to the Pilgrimage Explorer](#pilgrimage-explorer)
 
 ## Shri Mata Vaishno Devi, Katra
 
@@ -35,6 +35,18 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 **Maharashtra.** The temple trust publishes separate arrangements for Tuesdays and other observance days.
 
 - [Check the Siddhivinayak Trust’s official temple schedule](https://www.siddhivinayak.org/temple-schedule/)
+
+## Temple worship traditions
+
+The names below identify observances at named temples. They are not instructions for home worship or promises of public access.
+
+### Shri Siddhivinayak: morning and closing aarti
+
+The Mumbai trust distinguishes **Kakad Aarti** in the morning, **Dhup Aarti** in the evening and **Shejaarti** at the close of the day. The trust also shows how the pattern differs on Tuesdays and observance days. [Read the trust’s temple programme](https://www.siddhivinayak.org/temple-schedule/).
+
+### Tirumala: distinct services within one temple day
+
+Tirumala Tirupati Devasthanams distinguishes **Suprabhatam**, **Thomala Seva** and **Archana** for Shri Venkateswara and places them at different points of its programme. It lists **Ekanta Seva** separately near the close. The Siddhivinayak terms above are not translations of these services. [Read the official Tirumala daily seva programme](https://www.tirumala.org/DailySevas.aspx/Suprabhatam.aspx).
 
 ## Pilgrimage Explorer
 

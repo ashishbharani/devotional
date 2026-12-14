@@ -24,3 +24,15 @@ Two entries can use the same word without describing the same activity. An aarti
 3. **Choose a source for your next step.** [Open the Puja Companion](../tools/puja-companion/index.md) for one clearly labelled example of Shri Ganesha home worship. For a temple liturgy or a family rite, ask the institution or officiant who actually leads it.
 
 [Return to Rituals, Worship, Samskaras & Liturgical Procedures](../categories/08-rituals-worship-samskaras-and-liturgical-procedures/index.md). The category artwork is an imagined still life, not an inventory of required objects or a depiction of a particular ceremony.
+
+## When two families do it differently
+
+A familiar name does not settle a question about your own household. [BAPS’s account of arti](https://www.baps.org/Spiritual-Living/Hindu-Practices/Aarti.aspx) describes a shared act of worship and also distinguishes how often it is performed in two kinds of BAPS mandir. It does not prescribe a schedule for a family. [IGNCA’s Rohilkhand field account](https://ignca.gov.in/coilnet/ruh0025.htm) records different elements associated with Annaprashana, including the blessing of the vessels. Read it as a description of customs, not as feeding or safety advice.
+
+If you're preparing for an observance together, ask each family:
+
+- **Meaning:** What part of the observance matters most to you, and why?
+- **Variation:** What does your household do differently from the account we read?
+- **Participation:** What can we share, and what would you prefer to do separately?
+
+Keep both answers visible. You do not need to call one custom the default to make a plan together.

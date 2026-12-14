@@ -107,6 +107,8 @@
   function initListen(root, passages, verseSelector, active, signal) {
     const panel = root.querySelector('[data-reader-listen]');
     if (!panel) return () => {};
+    const listenShortcut = root.querySelector("[data-reader-listen-shortcut]");
+    if (listenShortcut) listenShortcut.hidden = false;
     const q = s => panel.querySelector(s), device = q('[data-listen-device]'), human = q('[data-listen-human]'), audio = q('[data-listen-audio]');
     const play = q('[data-listen-play]'), prev = q('[data-listen-prev]'), next = q('[data-listen-next]');
     const start = q('[data-listen-start]'), speed = q('[data-listen-speed]'), kind = q('[data-listen-text]');

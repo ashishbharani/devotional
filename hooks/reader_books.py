@@ -471,7 +471,7 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 </div>"""
     hidden = "" if audio else " hidden"
     return f"""<details class="hdc-practice-details hdc-reader-listen" data-reader-listen{hidden}>
-<summary>Listen</summary>
+<summary id="reader-listen-shortcut-target">Listen</summary>
 <p>Choose how to listen. Audio begins only when you press Play.</p>
 {focus_controls}
 {timer}
@@ -504,9 +504,21 @@ def render(book, page, all_pages):
         '<p id="reader-parallel-hint">The original stays visible. Only reviewed translations appear, where available.</p>'
         '</div>'
     ) if verse_index_enabled() else ""
+    listen = listen_panel(book, page, relative)
+    shortcuts = ""
+    if verse_index_enabled() and page["passages"]:
+        first = esc(page["passages"][0]["id"])
+        hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
+        shortcuts = (
+            '<nav aria-label="Reading shortcuts"><p>'
+            f'<a href="#{first}">Jump to first passage</a> · '
+            f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
+            'Jump to listening controls</a> · </span>'
+            '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
+        )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', listen_panel(book, page, relative), controls(bool(export_markup)), parallel_controls, export_markup,
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup,
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
@@ -522,7 +534,7 @@ def render(book, page, all_pages):
     if page["part"] == 1 and page["chapter"].get("openingNote"):
         opening = "<br>".join(esc(line) for line in page["chapter"]["openingNote"].splitlines())
         out.append(f'<p class="hdc-reader-credit notranslate" data-reader-opening lang="{esc(book["language"])}" translate="no">{opening}</p>')
-    for passage in page["passages"]:
+    for passage_index, passage in enumerate(page["passages"]):
         if passage["id"] in page.get("sections", {}):
             out.append(f'<h2 class="hdc-reader-section-title">{esc(page["sections"][passage["id"]])}</h2>')
         lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
@@ -531,7 +543,11 @@ def render(book, page, all_pages):
         if verse_index_enabled() and passage["id"] == "gita-2-47":
             review = relative("reader/review/gita-2-47")
             translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a></p>{terms}</article>')
+        next_link = ""
+        if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
+            next_id = esc(page["passages"][passage_index + 1]["id"])
+            next_link = f' · <a href="#{next_id}">Next passage</a>'
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}</article>')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
@@ -549,6 +565,8 @@ def render(book, page, all_pages):
     if chapter.get("closingNote") and page["passages"][-1] is chapter["passages"][-1]:
         colophon = "<br>".join(esc(line) for line in chapter["closingNote"].splitlines())
         out.append(f'<p class="hdc-reader-credit notranslate" lang="{esc(book["language"])}" translate="no">{colophon}</p>')
+    if shortcuts:
+        out.append('<h2 id="reader-edition-sources" tabindex="-1">Edition sources</h2>')
     credit = source_credit(book, relative)
     if credit:
         out.append(credit)

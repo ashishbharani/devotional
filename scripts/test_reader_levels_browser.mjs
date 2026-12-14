@@ -39,6 +39,31 @@ try {
     await guide.getByRole('link',{name:'Read one passage on action and its fruits'}).click();
     await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');
     await page.locator('#gita-2-47').waitFor({state:'attached'});
+    const shortcuts=page.getByRole('navigation',{name:'Reading shortcuts'});
+    await shortcuts.getByRole('link',{name:'Jump to first passage'}).click();
+    await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#gita-2-1');
+    await page.locator('#gita-2-1').getByRole('link',{name:'Next passage'}).click();
+    await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#gita-2-2');
+    const listening=shortcuts.getByRole('link',{name:'Jump to listening controls'});
+    assert.equal(await listening.isVisible(),javaScriptEnabled);
+    if(javaScriptEnabled){
+      await listening.click();
+      await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#reader-listen-shortcut-target');
+      await page.locator('#reader-listen-shortcut-target').press('Enter');
+      assert.equal(await page.locator('[data-reader-listen]').getAttribute('open'),'');
+    }
+    await shortcuts.getByRole('link',{name:'Jump to edition sources'}).click();
+    await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#reader-edition-sources');
+    await page.getByRole('heading',{name:'Edition sources'}).waitFor();
+    for(const [guide,link,destination] of [
+      ['prayer-stories','Chaupai 9','hanuman-chalisa/chapter-1/#chalisa-chaupai-9'],
+      ['sacred-symbols','Bhagavad Gita 5.10','bhagavad-gita/chapter-5/#gita-5-10'],
+    ]){
+      await page.goto(base+'reader/'+guide+'/');
+      await page.getByRole('link',{name:link,exact:true}).click();
+      await page.waitForURL(base+'reader/'+destination);
+      await page.locator('#'+destination.split('#')[1]).waitFor();
+    }
     await context.close();
     console.log('PASS reading levels and exact passage link',width,javaScriptEnabled);
   }
