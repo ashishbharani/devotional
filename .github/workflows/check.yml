@@ -314,6 +314,7 @@ jobs:
           HDC_READER_ADDITIONS: '1'
           HDC_ROUND1_PREVIEW: '1'
           HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
@@ -330,6 +331,9 @@ jobs:
           node scripts/test_reader_first_line_browser.mjs
           node scripts/test_recent_finds.mjs
           node scripts/test_recent_finds_browser.mjs
+          node scripts/test_online_darshan_browser.mjs
+          node scripts/test_round3_install_help_browser.mjs
+          node scripts/test_reader_source_explorer_browser.mjs
           node scripts/test_find_browse_browser.mjs
           node scripts/test_easy_mode_browser.mjs
           node scripts/test_living_editorial.mjs

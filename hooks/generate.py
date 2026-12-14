@@ -1721,6 +1721,12 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
+        markdown = markdown.replace("<!-- DHC_ROUND3_ONLINE_DARSHAN -->",
+            "- [Official Online Darshan](online-darshan/index.md)" if online_darshan_preview_enabled(config) else "")
+        markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
+            "- [Source Explorer](../reader/source-explorer/index.md)" if round3_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_ROUND3_INSTALL_HELP -->",
+            "- [Install on your phone or tablet](install-help/index.md)" if round3_preview_enabled() else "")
         from hooks.royal_home import gita_picker
         from hooks.reader_books import recording_shelf_enabled
         markdown = markdown.replace("<!-- DHC_RECORDING_SHELF -->",
@@ -1748,9 +1754,14 @@ def on_page_markdown(markdown, page, config, **kw):
     if page.file.src_uri == "catalogue-updates.md":
         from hooks.catalogue_updates import render_updates
         markdown = markdown.replace("<!-- HDC_CATALOGUE_UPDATES -->", render_updates(load(), PRACTICE_PREVIEW))
+    if round3_preview_enabled() and page.file.src_uri == "reader/source-explorer/index.md":
+        from hooks.reader_source_explorer import explorer
+        markdown = markdown.replace("<!-- HDC_ROUND3_READER_SOURCES -->", explorer())
     if PRACTICE_PREVIEW and page.file.src_uri == "reader/index.md":
         from hooks.reader_books import hub
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
+        markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
+            "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
         markdown = markdown.replace("<!-- HDC_DISCOVERY_START -->", discovery_start(load()))
         markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
@@ -1778,12 +1789,24 @@ def round2_first_line_enabled():
     from hooks.reader_books import additions_enabled
     return PRACTICE_PREVIEW and additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1"
 
+def round3_preview_enabled():
+    return PRACTICE_PREVIEW and os.getenv("HDC_ROUND3_PREVIEW") == "1"
+
+
+def online_darshan_preview_enabled(config):
+    return round3_preview_enabled() and str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
+
+
 def on_files(files, config, **kw):
     global _discovery_filters
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
+    if not online_darshan_preview_enabled(config):
+        withheld.add("tools/online-darshan/index.md")
+    if not round3_preview_enabled():
+        withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md"})
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
     if not round2_first_line_enabled():

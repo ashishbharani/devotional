@@ -16,6 +16,11 @@ HANUMAN = "categories/01-deities-sub-deities-and-divine-forms/hanuman/"
 HTML_WITNESSES = {
     "": ("ghat-home-title", "udhc-title", "udhc-query", "welcome", "reader"),
     "find/": ("abp-q", "catalogue-assist", "reader-first-line"),
+    "tools/": (),
+    "tools/online-darshan/": ("pages-that-offer-live-darshan", "daily-darshan-media"),
+    "tools/install-help/": ("android-chrome", "iphone-or-ipad-safari"),
+    "reader/": (),
+    "reader/source-explorer/": ("reader-source-list", "source-hanuman-chalisa"),
     "tools/recording-shelf/": ("recording-shelf-start",),
     "reader/bhagavad-gita/chapter-1/": ("gita-1-1",),
     "explore/": ("featured-devotion", "documented-pathways"),
@@ -35,6 +40,11 @@ HTML_WITNESSES = {
     HANUMAN: ("work-HDL2-CWID-25F980F2BD34A2107382",),
 }
 REQUIRED_LINKS = (
+    ("tools/", "tools/online-darshan/"),
+    ("tools/", "tools/install-help/"),
+    ("tools/", "reader/source-explorer/"),
+    ("reader/", "reader/source-explorer/"),
+    ("reader/source-explorer/", "reader/hanuman-chalisa/"),
     ("ask-library/", "find/#catalogue-assist"),
     ("works/hanuman-chalisa/", "reader/hanuman-chalisa/chapter-1/"),
     ("works/hanuman-chalisa/", HANUMAN + "#work-HDL2-CWID-25F980F2BD34A2107382"),
