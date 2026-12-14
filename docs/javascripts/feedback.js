@@ -6,6 +6,10 @@
   const TYPES = ["Suggestion", "Broken / Dead Link", "Incorrect Information", "Missing Work",
     "Duplicate Entry", "Wrong Category / Section", "Spelling / Typographical Error",
     "Book / Scripture Link Problem", "Audio / YouTube Link Problem", "Website Technical Problem", "Other"];
+  const TOPICS = new Map([
+    ["correction", [TYPES[2], "Include the page or title, what should change, and a source if you have one."]],
+    ["resource", [TYPES[3], "Include the title and language, and a source or edition if you know it."]],
+  ]);
   const LINK_TYPES = new Set([TYPES[1], TYPES[7], TYPES[8]]);
   const RATE_KEY = "abp-feedback-last-success";
   const COOLDOWN = 60000;
@@ -101,7 +105,8 @@
           <input id="abp-feedback-url" name="reported_url" type="url" maxlength="8192" placeholder="https://…"></div>
         <p class="abp-feedback-context" data-feedback-context hidden></p>
         <label for="abp-feedback-message">Message / Description (required)</label>
-        <textarea id="abp-feedback-message" name="message" required maxlength="3000" rows="5" aria-describedby="abp-feedback-count"></textarea>
+        <p id="abp-feedback-guide" hidden></p>
+        <textarea id="abp-feedback-message" name="message" required maxlength="3000" rows="5" aria-describedby="abp-feedback-guide abp-feedback-count"></textarea>
         <small id="abp-feedback-count">0 / 3,000 characters</small>
         <div class="abp-feedback-pair"><div><label for="abp-feedback-name">Name (optional)</label>
           <input id="abp-feedback-name" name="name" autocomplete="name" maxlength="100"></div>
@@ -134,13 +139,19 @@
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
-    field("report_type").addEventListener("change", linkField);
+    field("report_type").addEventListener("change", updateType);
     field("message").addEventListener("input", () => {
       field("message").setCustomValidity("");
       modal.querySelector("#abp-feedback-count").textContent = `${field("message").value.length} / 3,000 characters`;
     });
     form.addEventListener("submit", submit);
     document.body.appendChild(modal);
+  }
+  function updateType() {
+    linkField();
+    const guide = modal.querySelector("#abp-feedback-guide");
+    guide.textContent = [...TOPICS.values()].find(([type]) => type === field("report_type").value)?.[1] || "";
+    guide.hidden = !guide.textContent;
   }
   function open(opener, anchor, correction = false) {
     if (!modal) createModal();
@@ -156,7 +167,8 @@
     form.reset();
     sent = false;
     field("message").setCustomValidity("");
-    field("report_type").value = correction ? TYPES[2] : anchor ? TYPES[1] : TYPES[0];
+    const topic = TOPICS.get(opener?.dataset.feedbackTopic);
+    field("report_type").value = correction ? TYPES[2] : anchor ? TYPES[1] : (topic?.[0] || TYPES[0]);
     correctionTemplate = correction ? "What should change?\n\nSource or evidence (if available):\n" : "";
     field("message").value = correctionTemplate;
     field("reported_url").value = context.reported_url;
@@ -165,12 +177,13 @@
       context.source_v15_page && `v15 page ${context.source_v15_page}`].filter(Boolean).join(" · ");
     details.hidden = !details.textContent;
     modal.querySelector("#abp-feedback-count").textContent = `${correctionTemplate.length} / 3,000 characters`;
-    linkField();
+    updateType();
     form.querySelector('[type="submit"]').disabled = !endpoint();
     status(endpoint() ? (correction ? "Review this draft and describe the correction. Nothing has been sent." : "") : "Feedback sending is not yet enabled. The site owner needs to connect the receiving form. Your message has not been sent.");
     if (!modal.open) modal.showModal();
     document.documentElement.classList.add("abp-feedback-open");
     if (correction) { field("message").focus(); field("message").setSelectionRange(20, 20); }
+    else if (topic) field("message").focus();
     else field("report_type").focus();
   }
   async function submit(event) {
@@ -289,8 +302,6 @@
       }
     } else if (root) scan(root);
     floatingPosition();
-    const action = root?.querySelector("[data-feedback-open]");
-    if (action && !action.dataset.feedbackInvoked) { action.dataset.feedbackInvoked = "true"; open(action); }
   }
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.(".abp-feedback-float, .abp-feedback-report, [data-feedback-open], [data-work-correction]");
