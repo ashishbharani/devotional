@@ -163,7 +163,26 @@
     }
     if (sending) { if (!modal.open) modal.showModal(); document.documentElement.classList.add("abp-feedback-open"); return; }
     trigger = opener;
+    const contextKind = opener?.dataset.contextCorrection;
     context = collect(correction ? opener : anchor, correction);
+    if (contextKind === "passage") {
+      const reader = opener.closest("[data-reader]");
+      const id = reader?.querySelector("[data-reader-select]")?.value;
+      const passage = id && document.getElementById(id);
+      if (passage?.matches("[data-reader-passage]") && reader.contains(passage)) {
+        const page = new URL(context.page_url);
+        page.hash = passage.id;
+        context.page_url = page.href;
+        context.reader_edition = clean(reader.dataset.readerBook);
+        context.passage_id = passage.id;
+        context.passage_label = text(passage.querySelector("h2"));
+      }
+    } else if (contextKind === "date") {
+      const input = opener.closest("[data-panchang-view='full']")?.querySelector("[data-panchang-date]");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(input?.value || "") && input.validity.valid) {
+        context.panchang_date = input.value;
+      }
+    }
     form.reset();
     sent = false;
     field("message").setCustomValidity("");
@@ -174,6 +193,9 @@
     field("reported_url").value = context.reported_url;
     const details = modal.querySelector("[data-feedback-context]");
     details.textContent = [context.work_title || context.book_title, context.cwid, context.anchor_text,
+      context.reader_edition && `Edition: ${context.reader_edition}`,
+      context.passage_label && `${context.passage_label} (${context.passage_id})`,
+      context.panchang_date && `Selected date: ${context.panchang_date}`,
       context.source_v15_page && `v15 page ${context.source_v15_page}`].filter(Boolean).join(" · ");
     details.hidden = !details.textContent;
     modal.querySelector("#abp-feedback-count").textContent = `${correctionTemplate.length} / 3,000 characters`;
@@ -301,14 +323,15 @@
         observer.observe(root, { childList: true, subtree: true });
       }
     } else if (root) scan(root);
+    root?.querySelectorAll("[data-feedback-context-entry]").forEach(node => { node.hidden = false; });
     floatingPosition();
   }
   document.addEventListener("click", (event) => {
-    const button = event.target.closest?.(".abp-feedback-float, .abp-feedback-report, [data-feedback-open], [data-work-correction]");
+    const button = event.target.closest?.(".abp-feedback-float, .abp-feedback-report, [data-feedback-open], [data-work-correction], [data-context-correction]");
     if (!button) return;
     const anchor = sources.get(button);
     if (anchor && !qualifies(anchor)) return;
-    event.preventDefault(); open(button, anchor, button.hasAttribute("data-work-correction"));
+    event.preventDefault(); open(button, anchor, button.matches("[data-work-correction], [data-context-correction]"));
   });
   // The install-help banner can appear independently of page navigation.
   const bodyObserver = new MutationObserver(floatingPosition);

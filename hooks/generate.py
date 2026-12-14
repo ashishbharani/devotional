@@ -873,6 +873,7 @@ def page_panchang(d):
         '<label for="abp-panchang-date"><span class="abp-sr">Choose date</span>'
         '<input id="abp-panchang-date" type="date" data-panchang-date></label>'
         '<button type="button" class="abp-btn" data-date-shift="1">Next Day →</button></div>'
+        '<p hidden data-feedback-context-entry><button type="button" class="abp-btn" data-context-correction="date" aria-haspopup="dialog">Suggest a correction for this date</button></p>'
         + panchang_scope_navigation("panchang")
         + '<details class="hdc-panchang-settings" data-hdc-panchang-settings>'
         '<summary>Change location and calendar settings</summary>'

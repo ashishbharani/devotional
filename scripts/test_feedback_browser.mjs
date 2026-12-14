@@ -210,6 +210,37 @@ try {
   }
   assert.equal(requests.length, openedRequests);
   passed("320px dedicated correction and resource requests, editable types, no automatic submission");
+  await page.goto(base + "reader/bhagavad-gita/chapter-2/?private=fixture-secret#gita-2-47");
+  await page.evaluate(() => sessionStorage.removeItem("abp-feedback-last-success"));
+  await page.getByText("Search, text size and more options", {exact: true}).click();
+  const passageReport = page.getByRole("button", {name: "Suggest a correction for this passage", exact: true});
+  await passageReport.click();
+  assert.match(await dialog.locator("[data-feedback-context]").innerText(), /gita-2-47/);
+  assert.equal(requests.length, openedRequests);
+  await message.fill("Automated fixture: review this exact verse.");
+  await send.click();
+  await page.getByText("🙏 Thank you. Your feedback has been received.", {exact: true}).waitFor();
+  assert.ok(requests.at(-1).body.includes(base + "reader/bhagavad-gita/chapter-2/#gita-2-47"));
+  assert.ok(requests.at(-1).body.includes('name="passage_id"'));
+  assert.ok(!requests.at(-1).body.includes("fixture-secret"));
+  await close();
+
+  await page.goto(base + "panchang/?private=fixture-secret");
+  await page.evaluate(() => sessionStorage.removeItem("abp-feedback-last-success"));
+  const dateInput = page.locator("[data-panchang-date]");
+  await dateInput.fill("2026-12-15");
+  const dateReport = page.getByRole("button", {name: "Suggest a correction for this date", exact: true});
+  await dateReport.click();
+  assert.match(await dialog.locator("[data-feedback-context]").innerText(), /Selected date: 2026-12-15/);
+  assert.equal(requests.length, openedRequests + 1);
+  await message.fill("Automated fixture: review the date.");
+  await send.click();
+  await page.getByText("🙏 Thank you. Your feedback has been received.", {exact: true}).waitFor();
+  assert.ok(requests.at(-1).body.includes('name="panchang_date"'));
+  assert.ok(requests.at(-1).body.includes("2026-12-15"));
+  assert.ok(!/fixture-secret|name="(?:location|latitude|longitude|coordinates)"/i.test(requests.at(-1).body));
+  await close();
+  passed("Exact Reader verse and Panchang date, visible before consent; no private URL parameters or coordinates");
   await page.goto(base); await open();
   for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
