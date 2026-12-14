@@ -12,7 +12,7 @@ Help improve and preserve this free devotional collection. You can suggest a wor
 
 <p><button type="button" class="abp-btn abp-btn--big" data-feedback-open data-feedback-topic="correction" aria-haspopup="dialog">Suggest a correction</button></p>
 
-<p><button type="button" class="abp-btn abp-btn--big" data-feedback-open data-feedback-topic="resource" aria-haspopup="dialog">Request a devotional work or book</button></p>
+<p><button type="button" class="abp-btn abp-btn--big" data-feedback-open data-feedback-topic="resource" aria-haspopup="dialog">Request a text, language or recording</button></p>
 
 <p><button type="button" class="abp-btn abp-btn--big" data-feedback-open aria-haspopup="dialog">Other feedback or technical issue</button></p>
 
