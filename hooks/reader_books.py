@@ -235,9 +235,16 @@ def hub():
         slug = html.escape(book["id"])
         short = book["id"] == "hanuman-chalisa"
         desc = ("43 passages" if short else f'{len(book["chapters"])} reading chapters') + " · " + language_label(book)
+        # Use the same validated counts as the full translation coverage panel.
+        row = inventory[book["id"]]
+        reviewed = [f'{labels[code]}: {item["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages reviewed'
+                    for code, item in row["languages"].items() if item["reviewedPassages"]]
+        status = "; ".join(reviewed) if reviewed else "No reviewed translation hosted"
+        edition_status = ('<p data-reader-edition-status><strong>Original text hosted here.</strong> '
+                          + html.escape(status) + '.</p>')
         action = "Read complete text" if short else "Choose a chapter →"
         href = slug + ("/chapter-1/" if short else "/")
-        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p><a href="{href}">{action}</a>{legacy}</article>')
+        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}<a href="{href}">{action}</a>{legacy}</article>')
     out.append(
         '</div><details id="translation-coverage" class="hdc-practice-details">'
         '<summary>What can I read in another language?</summary>'
