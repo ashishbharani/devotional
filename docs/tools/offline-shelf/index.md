@@ -29,4 +29,4 @@ Open a Bhagavad Gita chapter in Sacred Reader and choose **Save to Offline Shelf
 
 <noscript><p>Turn on JavaScript to open and manage the chapters stored in this browser.</p></noscript>
 
-[Browse Bhagavad Gita chapters](../../reader/bhagavad-gita/)
+[Browse Bhagavad Gita chapters](../../reader/bhagavad-gita/index.md)
