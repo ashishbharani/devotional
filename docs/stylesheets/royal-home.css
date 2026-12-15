@@ -317,6 +317,13 @@ html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-th
 .hdc-panchang-glance dt { font-size:.65rem; color:var(--abp-ink-3); }
 .md-typeset .hdc-panchang-glance dd { margin:0; font-weight:700; font-size:.78rem; line-height:1.4; overflow-wrap:anywhere; }
 .hdc-panchang-settings > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+.md-typeset .hdc-panchang-compare[hidden] { display:none; }
+.hdc-panchang-compare__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.6rem; align-items:end; }
+.hdc-panchang-compare__grid :is(label,select) { display:block; min-width:0; width:100%; }
+.hdc-panchang-compare__grid :is(select,button) { min-height:44px; }
+.hdc-panchang-compare__grid select { background:var(--abp-row); color:var(--abp-ink); border:1px solid currentColor; border-radius:.35rem; padding:.3rem; font:inherit; }
+.hdc-panchang-compare__grid :is(select,button):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.hdc-panchang-compare__grid > article { align-self:stretch; padding:.65rem; border-radius:.4rem; background:var(--abp-row); }
 @media (max-width:370px) {
   .hdc-panchang-glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .hdc-panchang-glance > div:last-child { grid-column:1/-1; }

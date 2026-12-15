@@ -15,6 +15,16 @@ Search the catalogue, look up a date, or continue your reading and practice.
 
 </div>
 
+<details id="help-me-choose" markdown="1">
+<summary>Help me choose</summary>
+
+- Know the name of a prayer, hymn, or recording? [Find a devotional work](../find.md).
+- Want to read a scripture on the site? Open [Sacred Reader](../reader/index.md). For book and edition links, use the [Scriptures & Books Library](../library.md).
+- Checking today’s tithi or local timings? Open [Today’s Panchang](../panchang.md). To look up a Hindu date from a Gregorian date, use the [Date Converter](../date-converter.md).
+- Preparing for a puja? Use the [Puja Companion](puja-companion/index.md). To keep count while reciting, use the [Japa Counter](../japa-counter.md).
+
+</details>
+
 <form action="../find/" method="get" role="search" class="abp-search-form">
 <label for="dhc-tools-query">Search devotional works</label>
 <input id="dhc-tools-query" type="search" name="w" placeholder="Try Hanuman Chalisa" required>

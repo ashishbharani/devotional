@@ -38,10 +38,12 @@ check 'Find journeys' node scripts/test_find_browse_browser.mjs
 check 'Calendar export browser' env PANCHANG_BROWSER="$panchang_browser" PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
 check 'Festival list browser' env PANCHANG_BROWSER="$panchang_browser" PANCHANG_FESTIVAL_LIST_ONLY=1 node scripts/test_panchang_browser.mjs
 check 'Panchang learning' node scripts/test_panchang_learning_browser.mjs
+check 'Panchang city comparison' node scripts/test_panchang_city_compare_browser.mjs
 check 'Seasonal practice' node scripts/test_seasonal_practice_browser.mjs
 check 'Easy Mode and Reader comfort' node scripts/test_easy_mode_browser.mjs
 check 'Reduced motion' node scripts/test_living_motion_tools.mjs
 check 'Install help' node scripts/test_round3_install_help_browser.mjs
+check 'Help me choose' node scripts/test_tools_chooser_browser.mjs
 test "$(git rev-parse HEAD)" = "$before"
 test -z "$(git status --short --untracked-files=normal)"
 if ((${#failures[@]})); then

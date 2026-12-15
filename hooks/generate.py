@@ -910,6 +910,18 @@ def page_panchang(d):
         '<p class="abp-panchang__note">The selected place and convention change these calculations, not the published festival puja window.</p>'
         '<p class="abp-panchang__note" data-puja-coverage-tip>Published festival puja timings have separate city coverage.</p>'
         + panchang_location_controls("full") + '</details>'
+        + '<details class="hdc-panchang-settings hdc-panchang-compare" data-panchang-compare hidden>'
+        '<summary>Compare two cities</summary>'
+        '<p>Why can the same date look different? Each city has its own sunrise and daylight hours. '
+        'A tithi can change between the two sunrises.</p>'
+        '<form class="hdc-panchang-compare__grid">'
+        '<label>First city<select required data-compare-city="first"></select></label>'
+        '<label>Second city<select required data-compare-city="second"></select></label>'
+        '<button type="submit" class="abp-btn">Compare for this date</button></form>'
+        '<p>These are calculated local times (IST), not published festival or temple puja timings. '
+        'Comparison does not change your saved location.</p>'
+        '<p role="status" data-compare-status></p>'
+        '<div class="hdc-panchang-compare__grid" data-compare-results></div></details>'
         + panchang_reading_guide()
         + '<dl class="abp-panchang__details" data-panchang-details></dl>'
         + panchang_timing_sections()
