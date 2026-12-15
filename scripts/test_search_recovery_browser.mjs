@@ -119,7 +119,7 @@ try {
   assert.equal(await page.evaluate(()=>performance.timeOrigin),documentTimeOrigin,'retry must preserve the original document');
   assert.equal(await reference.evaluate((node,original)=>node===original,referenceHandle),true);
   await page.goto(base+'find/?w=zzzz99999&country=IN&language=Hindi&full=1');
-  await page.waitForFunction(()=>/^0\\s+works$/i.test(document.querySelector('#abp-status')?.textContent.trim()||''));
+  await page.waitForFunction(()=>/^0\s+works$/i.test(document.querySelector('#abp-status')?.textContent.trim()||''));
   assert.equal(await retry.isVisible(),false,'a completed empty search must not look like a failed request');
  } finally {
   await serverContext.close();
