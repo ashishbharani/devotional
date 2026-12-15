@@ -22,10 +22,20 @@ try {
     assert.equal((await page.goto(base + 'panchang/')).status(), 200);
     const guide = page.locator('details[data-panchang-reading-guide]');
     const entry = guide.getByRole('link', {name: 'Learn one Panchang concept at a time'});
+    const explainer = page.locator('details[data-panchang-timing-explainer]');
     if (process.env.HDC_PANCHANG_LEARNING_DISABLED === '1') {
+      assert.equal(await explainer.count(), 0);
       assert.equal(await guide.locator('a[href*="panchang-learning"]').count(), 0);
       assert.equal((await page.goto(base + 'tools/panchang-learning/')).status(), 404);
     } else {
+      assert.equal(await explainer.count(), 1);
+      await explainer.locator('summary').press('Enter');
+      for (const label of ['Calculated daily windows', 'Published festival puja windows', 'Before you use a time']) {
+        assert(await explainer.getByText(label, {exact: true}).isVisible());
+      }
+      assert.match(await explainer.innerText(), /not a substitute/);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await explainer.locator('summary').press('Enter');
       await guide.locator('summary').press('Enter');
       await entry.click();
       await page.waitForURL(base + 'tools/panchang-learning/');

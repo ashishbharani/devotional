@@ -808,7 +808,33 @@ def panchang_timing_sections(level=2):
         f'<section class="abp-panchang__muhurtas"><h{level}>SHUBH MUHURTA</h{level}>'
         '<dl class="abp-panchang__details" data-panchang-muhurtas></dl>'
         '<p class="abp-panchang__note">Local solar timings · Brahma: penultimate night division; Abhijit: 8th '
-        'daylight division; Vijaya: 11th daylight division; Godhuli: sunset ±12 minutes. Traditions may differ.</p></section>'
+        'daylight division; Vijaya: 11th daylight division; Godhuli: sunset ±12 minutes. Traditions may differ.</p>'
+        + (panchang_timing_explainer() if level == 2 and round1_preview_enabled() else '')
+        + '</section>'
+    )
+
+
+def panchang_timing_explainer():
+    """Explain which timing rules the current UI uses; never infer ritual windows."""
+    return (
+        '<details class="abp-location-manual" data-panchang-timing-explainer>'
+        '<summary>What these timing windows mean</summary>'
+        '<dl>'
+        '<dt>Calculated daily windows</dt>'
+        '<dd>The times above use the selected place’s sunrise and sunset. Brahma takes the next-to-last '
+        'of 15 equal parts of the previous night. Abhijit and Vijaya take the 8th and 11th parts of '
+        '15 equal daylight parts. Godhuli runs from 12 minutes before until 12 minutes after sunset.</dd>'
+        '<dt>Published festival puja windows</dt>'
+        '<dd>A festival-specific window is a separate entry with a city, tradition and source. '
+        'The daily windows above are not a substitute for one. If no published window is shown, '
+        'that does not mean the festival is cancelled or that its puja must be at sunrise.</dd>'
+        '<dt>Before you use a time</dt>'
+        '<dd>Check the selected city, date and timezone. Use both ends of the window, not just its midpoint. '
+        'A window may cross midnight; check its end date. A blank result is not midnight.</dd>'
+        '</dl>'
+        '<p class="abp-panchang__note">These are the site’s stated calendar conventions, not personal '
+        'muhurta advice. Traditions can use different rules.</p>'
+        '</details>'
     )
 
 
