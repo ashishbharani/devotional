@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 34 staged; verify exact bundle
-- 14 audit baseline, then implement
+- 35 staged; verify exact bundle
+- 13 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -23,6 +23,8 @@ On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 
 After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `a7cf3674a3608c8f6d30ce570e71f879e4b189fd`) passed the strict 6,182-page build, exact search URL preservation, shared navigation, and simulated offline update/recovery checks. Twelve regression suites passed in the combined run; Install Help timed out once, then passed all six browser journeys on the same unchanged build when rerun alone. The corrected Tools guide and the city comparison passed at narrow phone, tablet, and desktop widths. No new production release; other checklist scope remains open.
 
 Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b195f29ef`; strict build, all 100,325 search destinations and zero invalid internal references across 6,182 pages passed. The newer shared changes through `141a73e` affect only search registry/index/test files and the register. No duplicate shelf patch was applied, and the shelves are not counted as live. Recheck on the final complete release candidate.
+
+Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb348bb5d465052c008cb59b`, identical to tested `27cf2508`) passed the strict build, exact preservation of all 100,325 YouTube search links, and the audit of 6,182 generated pages. The focused festival checks passed at 320, 390, 768 and 1440 pixels, with keyboard routes and scripts off on phone and tablet. Only the agreed two-journey scope is credited; the final round and its release checks are still open.
 
 ## Integrated sequence
 
@@ -96,7 +98,7 @@ Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b19
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 41 | Festival Journey | Audit baseline, then implement | Show preparation, the festival day, and closing observances. |
+| 41 | Festival Journey | Staged; verify exact bundle | Diwali and Ganesh Chaturthi have sourced preparation, observance and closing journeys, discoverable from Panchang and Seasonal Practice. The two journeys passed keyboard navigation and return paths on phone, tablet and desktop; no timing changes. |
 | 42 | Festival-by-Region Calendar | Source or verification required | Show differing dates and names without treating one tradition as universal. Use named region and calendar convention for each date. |
 | 43 | Compare Two Cities | Staged; verify exact bundle | Existing Panchang compares local sunrise, tithi at sunrise and calculated Abhijit for two Indian cities. Phone, tablet, desktop, keyboard and date-change checks passed; saved location is unchanged. |
 | 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
@@ -105,7 +107,7 @@ Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b19
 | 47 | Festival Preparation Reminders | Source or verification required | Optional notices set by the visitor, with clear timing. Local opt-in reminders, explicit time and timezone; do not imply background delivery without evidence. |
 | 48 | Panchang Learning Mode | Staged; verify exact bundle | Unpack one concept at a time, such as tithi or nakshatra. |
 | 49 | Seasonal Practice Calendar | Staged; verify exact bundle | Browse observances by season or month, not just date. Included in shared integration; test again on the consolidated revision. |
-| 50 | Festival Story and Sources | Audit baseline, then implement | Give the story, regional variants, and references alongside ritual timings. |
+| 50 | Festival Story and Sources | Audit baseline, then implement | Pilot: Diwali and Ganesh Chaturthi include explicitly regional examples and primary references with a reciprocal Panchang link. Wider festival coverage and links beside the exact published timing still need review. |
 
 ## 51–60 · Devotional collections
 
