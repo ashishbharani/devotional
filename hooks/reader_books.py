@@ -461,6 +461,7 @@ def listen_panel(book, page, relative):
         return ""
     repeat = ""
     recite = ""
+    queue = ""
     if os.getenv("HDC_ROUND2_PREVIEW") == "1":
         repeat = """<p data-listen-repeat-option hidden><label for="hdc-listen-repeat">
 <input id="hdc-listen-repeat" type="checkbox" data-listen-repeat aria-describedby="hdc-listen-repeat-help"> Repeat this passage</label>
@@ -470,6 +471,21 @@ def listen_panel(book, page, relative):
 <p id="hdc-listen-recite-help">Device read-aloud pauses for you after each passage. No microphone or recording is used.</p>
 <button type="button" data-listen-recite-next hidden>Play next passage</button>
 </div>"""
+        chapters = [chapter["number"] for chapter in book.get("chapters", [])]
+        if book["id"] == "bhagavad-gita" and len(chapters) > 1:
+            options = "".join(f'<option value="{number}">Chapter {number}</option>' for number in chapters)
+            queue = f"""<details class="hdc-practice-details" id="reader-chapter-queue" data-listen-queue
+ data-chapter="{page["chapter"]["number"]}" data-chapter-base="{html.escape(relative("reader/bhagavad-gita"))}" hidden>
+<summary>Audio chapter queue</summary>
+<p>Plan a sequence for device read-aloud in this browser. Open a chapter and press Play when you are ready.</p>
+<div class="hdc-practice-controls">
+<label>Chapter to queue <select data-queue-select>{options}</select></label>
+<button type="button" data-queue-add>Add chapter</button>
+</div>
+<ol data-queue-items></ol>
+<p><a class="abp-btn" data-queue-next hidden>Open next queued chapter</a></p>
+<p data-queue-status role="status"></p>
+</details>"""
     device = """<details class="hdc-practice-details" data-listen-device hidden><summary>Device read-aloud</summary>
 <p>Spoken by an installed voice, not a traditional chant. Only a voice matching the text language is used.</p>
 <div class="hdc-practice-controls">
@@ -484,7 +500,7 @@ def listen_panel(book, page, relative):
 </div>
 <p data-listen-progress></p><p data-listen-status role="status" aria-live="polite"></p>
 <p>Pausing keeps your passage. Play starts that passage again.</p>
-""" + repeat + recite + "</details>"
+""" + repeat + recite + queue + "</details>"
     esc = html.escape
     audio = ""
     recording = gita_recording() if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 1 and page["part"] == 1 else None
@@ -515,6 +531,7 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 <label for="hdc-reader-sleep-minutes">Sleep timer</label>
 <select id="hdc-reader-sleep-minutes" data-listen-timer-minutes>
 <option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+<option value="chapter">End of this chapter</option>
 </select>
 <button type="button" data-listen-timer-start>Start sleep timer</button>
 <button type="button" data-listen-timer-cancel disabled>Cancel timer</button>

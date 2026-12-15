@@ -78,6 +78,18 @@ for(const width of [320,1440]){
   await page.evaluate(()=>fixture.lastUtterance.onend());
   assert.equal(await page.evaluate(()=>fixture.speaks),speechCount);
   assert(await panel.getByRole('button',{name:'Play',exact:true}).isVisible());
+  await minutes.selectOption('chapter');await start.click();
+  assert.match(await status.textContent(),/end of this chapter/);
+  await repeat.check();await panel.getByRole('button',{name:'Play',exact:true}).click();
+  const chapterSpeechCount=await page.evaluate(()=>fixture.speaks);
+  await page.evaluate(()=>fixture.lastUtterance.onend());
+  assert.equal(await page.evaluate(()=>fixture.speaks),chapterSpeechCount);
+  assert.match(await status.textContent(),/Playback stopped/);
+  assert.equal(await repeat.isChecked(),false);
+  await start.click();
+  await audio.evaluate(async a=>{await a.play();a.dispatchEvent(new Event('ended'));});
+  assert.match(await status.textContent(),/Playback stopped/);
+  assert.equal(await audio.evaluate(a=>a.paused),true);
   await start.click(); await panel.locator(':scope > summary').click();
   await page.clock.runFor(10); await panel.locator(':scope > summary').click();
   assert.equal(await status.textContent(),'');assert.equal(await cancel.isDisabled(),true);
@@ -85,6 +97,6 @@ for(const width of [320,1440]){
   assert.equal(await status.textContent(),'');assert.equal(await cancel.isDisabled(),true);
   assert.deepEqual(errors,[]);
   await page.close();
-  console.log('PASS '+width+'px Reader sleep timer: preview gate, 5/15/30 controls, explicit start, cancel, audio/speech expiry, resume and cleanup');
+  console.log('PASS '+width+'px Reader sleep timer: gated timed and chapter-end stops for recordings and device speech, explicit start, cancellation and cleanup');
 }
 } finally {await browser.close();server.close();}
