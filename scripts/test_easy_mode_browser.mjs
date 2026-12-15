@@ -82,6 +82,34 @@ try {
     assert.deepEqual(errors,[]);
     await p.close();
   }
+  // #86: Sacred Reader's own size/spacing and the site-wide contrast
+  // switch must coexist and restore independently after reloading a chapter.
+  const reading = await browser.newPage({viewport:{width:390,height:900},serviceWorkers:'block'});
+  await reading.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const chapter = base+'reader/bhagavad-gita/chapter-2/';
+  await reading.goto(chapter);
+  await reading.locator('[data-reader-options] > summary').click();
+  const size = reading.locator('[data-reader-size]');
+  const spacing = reading.locator('[data-reader-spacing]');
+  await size.selectOption('1.5');
+  await spacing.selectOption('2.2');
+  const readingPanel = reading.locator('.abp-a11y-btn');
+  const contrast = reading.locator('.abp-a11y-dialog input[name="contrast"]');
+  const highContrast = () => reading.locator('html').evaluate(e=>e.classList.contains('abp-hc'));
+  assert.equal(await highContrast(),false);
+  await readingPanel.click(); await contrast.check(); await reading.keyboard.press('Escape');
+  assert.equal(await highContrast(),true);
+  assert.equal(await size.inputValue(),'1.5');
+  assert.equal(await spacing.inputValue(),'2.2');
+  await reading.reload();
+  await reading.waitForFunction(()=>document.querySelector('[data-reader-size]').value==='1.5');
+  assert.equal(await highContrast(),true);
+  assert.equal(await spacing.inputValue(),'2.2');
+  await readingPanel.click(); await contrast.uncheck(); await reading.keyboard.press('Escape');
+  assert.equal(await highContrast(),false);
+  assert.equal(await size.inputValue(),'1.5');
+  assert.equal(await spacing.inputValue(),'2.2');
+  await reading.close();
   const tabs = await browser.newContext({serviceWorkers:'block'});
   await tabs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const settings = await tabs.newPage();
