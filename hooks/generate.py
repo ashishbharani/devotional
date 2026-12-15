@@ -1497,6 +1497,8 @@ def on_config(config, **kw):
         config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
     if offline_shelf_enabled():
         config["extra_javascript"].append("javascripts/hdc-offline-shelf.js")
+    if round1_preview_enabled():
+        config["extra_javascript"].append("javascripts/hdc-artwork-detail.js")
     if not PRACTICE_PREVIEW:
         config["extra_css"] = [p for p in config["extra_css"] if p not in {"stylesheets/practice.css", "stylesheets/festivals.css"}]
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
@@ -1731,6 +1733,8 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
+        markdown = markdown.replace("<!-- DHC_ART_GALLERY -->",
+            "- [Devotional Art Gallery](art-gallery/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "- [Personal Saved Shelf](saved-shelf/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
@@ -1774,6 +1778,8 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.catalogue_updates import render_updates
         markdown = markdown.replace("<!-- HDC_CATALOGUE_UPDATES -->", render_updates(load(), PRACTICE_PREVIEW))
     if round3_preview_enabled() and page.file.src_uri == "tools/rights-and-credits/index.md":
+        markdown = markdown.replace("<!-- DHC_ART_GALLERY -->",
+            "[Browse credited artwork](../art-gallery/index.md)." if round1_preview_enabled() else "")
         from hooks.reader_books import recording_shelf_enabled
         markdown = markdown.replace("<!-- DHC_RIGHTS_RECORDING_SHELF -->",
             "[Open Licensed Recording Shelf](../recording-shelf/)" if recording_shelf_enabled() else "")
@@ -1842,6 +1848,7 @@ def on_files(files, config, **kw):
     if not round3_preview_enabled():
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
+        withheld.add("javascripts/hdc-artwork-detail.js")
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
         withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"})
     if not offline_shelf_enabled():
@@ -1954,6 +1961,11 @@ def on_files(files, config, **kw):
     for shard, values in sorted(legacy_shards.items()):
         files.append(File.generated(config, f"assets/legacy-work-refs/{shard}.json",
                                     content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
+
+    if round1_preview_enabled():
+        from hooks.devotional_artwork import pages as artwork_pages
+        for src, title, body in artwork_pages():
+            files.append(File.generated(config, src, content=front_matter(title=title) + body))
 
     if PRACTICE_PREVIEW:
         from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
