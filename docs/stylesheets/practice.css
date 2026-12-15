@@ -93,3 +93,4 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
 [data-reader-level-guide] [hidden] { display: none !important; }
 [data-reader-level-select] { min-block-size: 44px; max-inline-size: 100%; }
 .md-typeset pre.hdc-offline-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+[data-saved-shelf] li a { display: inline-block; align-content: center; min-block-size: 44px; max-inline-size: 100%; }

@@ -71,6 +71,23 @@ try {
     await manage.focus();
     assert(await manage.evaluate(el => el.matches(':focus-visible')));
     assert((await manage.boundingBox()).height >= (hasTouch ? 44 : 24));
+    const listLinks = await shelf.locator('li a').evaluateAll(links => links.map(link => link.getBoundingClientRect().height));
+    assert(listLinks.every(height => height >= (hasTouch ? 44 : 24)), 'saved items have accessible tap targets');
+    for (const highContrast of [false, true]) {
+      const contrast = await shelf.evaluate((root, highContrast) => {
+        document.documentElement.classList.toggle('abp-hc', highContrast);
+        const luminance = value => value.match(/[\d.]+/g).slice(0, 3).map(Number).reduce((sum, channel, index) => {
+          const v = channel / 255;
+          return sum + [0.2126, 0.7152, 0.0722][index] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        }, 0);
+        const surface = luminance(getComputedStyle(root).backgroundColor);
+        return [...root.querySelectorAll('li a, h2, p')].map(node => {
+          const ink = luminance(getComputedStyle(node).color);
+          return (Math.max(surface, ink) + 0.05) / (Math.min(surface, ink) + 0.05);
+        });
+      }, highContrast);
+      assert(contrast.every(ratio => ratio >= 4.5), `${scheme} high contrast=${highContrast}: shelf text contrast ${Math.min(...contrast)}`);
+    }
 
     const other = await context.newPage();
     await other.goto(base + manas);
@@ -84,7 +101,7 @@ try {
     assert(external.every(url => !url.includes('firebase')), 'guest shelf does not restore a cloud account');
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(`PASS ${width}px ${scheme}: real bookmarks, cross-tab removal, named routine, checklist, guest favourite and keyboard focus`);
+    console.log(`PASS ${width}px ${scheme}: real bookmarks, cross-tab removal, named routine, checklist, guest favourite, focus, tap targets and contrast`);
   }
 } finally {
   await browser.close();
