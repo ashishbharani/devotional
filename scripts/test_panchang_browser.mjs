@@ -70,6 +70,36 @@ if (process.env.PANCHANG_BASELINE) {
   process.exit(0);
 }
 try {
+  if (process.env.PANCHANG_CALENDAR_EXPORT_ONLY) {
+    for (const width of [320, 390, 768, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 },
+        acceptDownloads: true, serviceWorkers: "block" });
+      const page = await context.newPage();
+      await page.goto(base + "panchang/?date=2026-11-08");
+      await ready(page);
+      const link = page.getByRole("link", { name: "Download all-day calendar event for Diwali (Lakshmi Puja)", exact: true });
+      await link.scrollIntoViewIfNeeded();
+      assert.ok((await link.boundingBox()).height >= 44, `${width}px: 44px calendar link`);
+      await checkLayout(page, `${width}px festival calendar event`);
+      await link.focus();
+      const pending = page.waitForEvent("download");
+      await page.keyboard.press("Enter");
+      const file = await pending;
+      assert.equal(file.suggestedFilename(), "observance-2026-11-08.ics");
+      const event = (await readFile(await file.path(), "utf8")).replace(/\r\n /g, "");
+      assert.match(event, /DTSTART;VALUE=DATE:20261108\r\nDTEND;VALUE=DATE:20261109/);
+      assert.match(event, /SUMMARY:Diwali \(Lakshmi Puja\)/);
+      assert.match(event, /No ritual time is included/);
+      await page.goto(base + "panchang/?date=2026-10-03");
+      await ready(page);
+      assert.equal(await page.locator("[data-panchang-festivals] a[download]").count(), 0);
+      await context.close();
+    }
+    console.log("Calendar exports downloaded with Enter at 320, 390, 768 and 1440px; no bogus link on empty day.");
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    process.exit(0);
+  }
   if (process.env.LOCATION_WORKFLOW_ONLY) {
     await testLocationWorkflow(browser, base);
     await browser.close();
