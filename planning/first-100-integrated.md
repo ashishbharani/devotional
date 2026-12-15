@@ -22,6 +22,8 @@ On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 
 
 After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `a7cf3674a3608c8f6d30ce570e71f879e4b189fd`) passed the strict 6,182-page build, exact search URL preservation, shared navigation, and simulated offline update/recovery checks. Twelve regression suites passed in the combined run; Install Help timed out once, then passed all six browser journeys on the same unchanged build when rerun alone. The corrected Tools guide and the city comparison passed at narrow phone, tablet, and desktop widths. No new production release; other checklist scope remains open.
 
+Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b195f29ef`; strict build, all 100,325 search destinations and zero invalid internal references across 6,182 pages passed. The newer shared changes through `141a73e` affect only search registry/index/test files and the register. No duplicate shelf patch was applied, and the shelves are not counted as live. Recheck on the final complete release candidate.
+
 ## Integrated sequence
 
 1. Reconcile the current production revision, the shared tested branch and the Codex handoffs. Keep one item ID and one owner per change; do not build a duplicate of any existing route or launcher.
@@ -156,9 +158,9 @@ After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `
 |---:|---|---|---|
 | 81 | Easy Mode | Live credit | Larger text and controls, fewer choices at once, and no features removed. |
 | 82 | Save for Offline | Staged; verify exact bundle | Download selected chapters or licensed tracks, with sizes shown first. Selected downloadable Sanskrit chapters are tested; show sizes, check offline behavior, and do not imply audio is cleared. |
-| 83 | Offline Shelf | Staged; verify exact bundle | Show exactly what’s stored and let visitors clear it. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
-| 84 | Personal Saved Shelf | Staged; verify exact bundle | Organize bookmarks, routines, and favourites in one place. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
-| 85 | Take Your Saved Items With You | Staged; verify exact bundle | Export and import bookmarks and reading progress. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
+| 83 | Offline Shelf | Staged; verify exact bundle | Already integrated. Passed offline chapter reopening, individual removal, confirmed clearing and corrupt-download rejection. Unrelated caches and bookmarks were preserved. |
+| 84 | Personal Saved Shelf | Staged; verify exact bundle | Already integrated. Existing bookmarks, routines and guest favourites passed at 320 and 1440 px; cross-tab bookmark removal updated the shelf. |
+| 85 | Take Your Saved Items With You | Staged; verify exact bundle | Already integrated. Export, validation, preview and cancel, concurrent-edit detection, and quota-error recovery passed; import preserved local choices and excluded journal data. |
 | 86 | Text Comfort Controls | Staged; verify exact bundle | Reused the existing Reader size and line spacing with the independent site contrast switch. Browser verification of all three choices, including reload and turning contrast off independently, passed on the integrated Gita chapter. Production parity check remains. |
 | 87 | Captions and Transcripts | Existing or partial; verify | Provide readable alternatives for recordings and narrated scenes. Use licensed text or a transcript based on the exact audio. Do not label unaligned text as synchronized captions. Needs licensed/source-matched transcripts or recording-specific timing. |
 | 88 | Screen Reader Shortcuts | Staged; verify exact bundle | Jump straight to the next verse, playback controls, or sources. |
