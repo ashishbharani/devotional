@@ -7,10 +7,15 @@ import { chromium } from 'playwright';
 const site = path.resolve(process.env.HDC_TEST_SITE || 'site');
 const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
 const allCategories = `Browse All ${edition.category_count} Categories`;
+const missingRoute = 'reader/bhagavad-gita/nonexistent-test-passage/';
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (!url.pathname.startsWith('/devotional/')) return res.writeHead(404).end();
+    if (url.pathname === '/devotional/' + missingRoute) {
+      const body = await readFile(path.join(site, '404.html'));
+      return res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(body);
+    }
     let file = path.resolve(site, decodeURIComponent(url.pathname.slice(12)));
     if (!file.startsWith(site + path.sep) && file !== site) return res.writeHead(403).end();
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
@@ -90,6 +95,32 @@ try {
     await context.close();
     console.log(`PASS navigation ${width}px: keyboard, accordion, outside/ESC close, links, back, overflow`);
   }
+  for (const [width, javaScriptEnabled] of [[390, true], [1440, true], [390, false]]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 }, javaScriptEnabled, serviceWorkers: 'block'
+    });
+    try {
+      const errorPage = await context.newPage();
+      const navigation = errorPage.locator('#abp-navigation');
+      const labels = () => navigation.locator('.abp-navigation__item > a, .abp-navigation__item > button').allTextContents();
+      await errorPage.goto(base);
+      const homeLabels = await labels();
+      assert.ok(homeLabels.length > 0, 'start page has a navigation bar');
+      const missing = await errorPage.goto(base + missingRoute);
+      assert.equal(missing.status(), 404);
+      assert.equal(await errorPage.getByRole('heading', {name:'Page not found', exact:true}).count(), 1);
+      if (javaScriptEnabled) await errorPage.locator('#abp-navigation[data-ready="true"]').waitFor({state:'attached'});
+      assert.deepEqual(await labels(), homeLabels, 'error pages preserve the shared navigation labels and order');
+      assert.equal(await errorPage.locator('#abp-navigation [aria-current], .hdc-bottom-navigation [aria-current]').count(), 0, 'a missing nested URL must not mark a room as current');
+      const recovery = errorPage.getByRole('link', {name:'Return to the homepage', exact:true});
+      assert.equal(await recovery.evaluate(el => el.href), base);
+      await recovery.click();
+      await errorPage.waitForURL(base);
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('PASS nested 404: shared navigation, neutral active state, and Home recovery with and without JavaScript');
   const page = await browser.newPage({ viewport: {width:1440,height:900} });
   await page.goto(base);
   for (const [section, label, route] of [[1,allCategories,'master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {

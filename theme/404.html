@@ -1,7 +1,7 @@
 {% extends "main.html" %}
 {% block content %}
   {% set m = {} %}{% set sacred_kind = 'editorial' %}{% set living_scene = 'editorial' %}{% set route = '404.html' %}
-  <div class="abp-page abp-sacred-page" data-sacred-kind="editorial"{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="editorial"{% endif %}>
+  <div class="abp-page abp-sacred-page" data-sacred-kind="editorial" data-hdc-not-found{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="editorial"{% endif %}>
     {% if config.extra.hdc_cinematic_review | string == '1' %}<div class="sc-room-layout sc-room-editorial"><div class="sc-room-main">{% endif %}
     {% include "partials/sacred-intro.html" %}
     <h1>Page not found</h1>
