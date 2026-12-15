@@ -34,7 +34,7 @@ try {
       });
       await page.route("**/*", request => request.request().url().startsWith(base) ? request.continue() : request.abort());
       assert((await page.goto(base + "find/")).ok());
-      const browse = page.locator("#browse-without-typing");
+      const browse = page.locator(".hdc-find-browse");
       const summary = browse.locator(":scope > summary");
       assert.equal(await summary.textContent(), "Browse without typing");
       assert.equal(await browse.getAttribute("open"), null);
@@ -88,10 +88,14 @@ try {
       assert.equal((await section.textContent()).trim().toUpperCase(), "CHALISA");
       const sectionTable = section.locator("xpath=following-sibling::*[1]//table");
       assert(await sectionTable.locator("a[href^='https://www.youtube.com/results?']").count() > 0);
+      await page.goto(base + "find/#browse-without-typing");
+      const intro = browse.locator("#browse-without-typing");
+      await intro.waitFor({ state: "visible" });
+      assert(await browse.evaluate(el => el.open), "The existing fragment reveals the Browse menu");
       await page.close();
     }
   }
-  console.log("Browse without typing: eight mobile/desktop, keyboard/touch, JS/no-JS journeys passed.");
+  console.log("Browse without typing: eight phone/tablet/desktop, keyboard/touch, JS/no-JS journeys and deep links passed.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
