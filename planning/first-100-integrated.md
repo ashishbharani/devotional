@@ -5,9 +5,9 @@ One integration batch for the remaining work; original roadmap numbers and accep
 Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
 - 42 live credit
-- 6 source or verification required
-- 45 staged; verify exact bundle
-- 6 audit baseline, then implement
+- 1 source or verification required
+- 54 staged; verify exact bundle
+- 2 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -17,6 +17,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 3. On the final combined revision, test visitor journeys and rollout risks: mobile/tablet/desktop, keyboard and reduced motion, offline/install paths, existing navigation, and a known rollback revision. Recheck any fix in the final candidate. A failed or unverified required check is not a pass.
 
 ## Latest tested revision
+
+Portable integration runtime `58838a182b499ff9a7dffb890ce9411ec86e248c` matches tested `b676929146a4416f2ff11170fa336e0522773829` apart from this register. The default strict build verified 3,265 pages and gate fallbacks; the enabled build verified 6,187 pages, all 100,325 exact original YouTube search destinations, and all 13 selected suites. All eleven feature-focused browser tests passed, including keyboard/no-script paths, opt-in audio, the actual changed 360° view and lower-data fallbacks. The offline shelf and failed/successful service-worker update tests passed. Release remains on hold: the older source-byte budget is exceeded both before and after this bundle (114,548 and 114,754 B versus 102,400 B), the legacy mobile keyboard check assumes a Material search control not present on the approved literal Home, and four roadmap scopes are not yet credited. No production publication.
 
 Slow Story Scenes runtime `d3bf254462960749f5ccbdb110e7ab08858ee473` matches the individually tested candidate `726b86bc3584924ed549ffe072cf8cedbec91a5a` apart from this register. All 13 suites passed; 6,183 HTML pages had zero invalid references and all 100,325 exact search destinations were preserved. The no-script keyboard, static reduced motion and one-scene checks passed at 320/390/768/1440. Not live.
 
@@ -88,21 +90,21 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 |---:|---|---|---|
 | 21 | Listen-Only Mode | Live credit | A readable player with large controls and no surrounding clutter. Verify both display modes and return from playback. |
 | 22 | Licensed Recording Shelf | Live credit | Human recitations with clear performer and rights credits. Only credit recordings with performer, edition and verified licence. |
-| 23 | Verse-by-Verse Audio | Source or verification required | Highlight passages only where timings have been verified. Rights-cleared recording plus checked timing against exact source edition. |
+| 23 | Verse-by-Verse Audio | Staged; verify exact bundle | Three individual, credited Sanskrit recordings matched by incipit to Bhagavad Gita 2.48–2.50; only the active full passage is highlighted. No word timing, chapter coverage or broader transcription is claimed. |
 | 24 | Repeat a Verse | Live credit | Loop a selected passage for slower practice. |
 | 25 | Recite Along | Live credit | Alternate a line of audio with a quiet space to repeat it. |
 | 26 | Audio Chapter Queue | Staged; verify exact bundle | Build a sequence without enabling autoplay by default. |
 | 27 | Sleep Timer | Live credit | Pause after a chosen time or at the end of a chapter. |
-| 28 | Pronunciation Clips | Source or verification required | Short, reviewed examples for difficult sounds and words. Licensed or commissioned clips and review by a qualified speaker; no unlabelled synthetic voice. |
-| 29 | Audio Filters | Source or verification required | Find spoken reading, traditional recitation, or an explanation in a chosen language. Present only categories supported by recording metadata. |
+| 28 | Pronunciation Clips | Source or verification required | Seven credited public-domain human sound clips work with labels, keyboard and no autoplay, including the Ganesha name by a Sanskrit pandit. Independent qualified review of the community-recorded contrasts remains open. |
+| 29 | Audio Filters | Staged; verify exact bundle | Language and type filters cover Bengali spoken reading, Sanskrit recitation and English explanation from credited sources. The no-script list and empty-result recovery passed. |
 | 30 | Low-Data Playback | Staged; verify exact bundle | Soorya Hebbar’s licensed Gita Chapter 1 recitation: optional 2.11 MB MP3 versus the byte-identical 4.21 MB default. Size and CC BY-SA re-encoding disclosure, one player, no autoplay/preload, and labelled same-tab no-script link. Scope is this recording only; not an independent Sanskrit listening review. |
 
 ## 31–40 · Find and discovery
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 31 | Cross-Script Search | Audit baseline, then implement | Pilot staged: five sourced regional-script title lookups find the same eight Awadhi Hanuman Chalisa records, without aliasing Homa or Sanskrit translations. Phone, tablet and desktop and exact catalogue checks passed. Wider work and script coverage remains open. |
-| 32 | One Result per Work | Audit baseline, then implement | Pilot groups eight individually verified Awadhi Hanuman Chalisa references without merging Sanskrit or Homa variants. Bhagavad Gita shortcut separates Read, Source and licensed Chapter 1 Listen. The original eight references and search links remain reachable. Catalogue-wide identity mapping remains open. |
+| 31 | Cross-Script Search | Staged; verify exact bundle | Six publisher-matched title aliases for Aditya Hridayam and Vishnu Sahasranama across Bengali, Kannada and Telugu; the Hanuman pilot remains intact. Southern short-vowel search keys verified. This is not universal title translation. |
+| 32 | One Result per Work | Audit baseline, then implement | Existing reviewed identity group plus optional exact catalogue listing grouping are tested; each original entry remains reachable. Broad edition/work identity mapping remains pending and is not inferred from shared titles or URLs. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
 | 35 | Spelling Suggestions | Staged; verify exact bundle | Reused the existing suggestions. At phone, tablet and desktop widths in both themes, original wording stayed in the field and URL until the visitor chose a suggestion; native-script search and ambiguous results also passed. Production parity still to verify. |
@@ -117,7 +119,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
 | 41 | Festival Journey | Staged; verify exact bundle | Diwali and Ganesh Chaturthi have sourced preparation, observance and closing journeys, discoverable from Panchang and Seasonal Practice. The two journeys passed keyboard navigation and return paths on phone, tablet and desktop; no timing changes. |
-| 42 | Festival-by-Region Calendar | Source or verification required | Show differing dates and names without treating one tradition as universal. Use named region and calendar convention for each date. |
+| 42 | Festival-by-Region Calendar | Staged; verify exact bundle | 2027 regional dates distinguish Tamil Nadu's gazette, Kerala's state diary draft, conflicting central-office holiday entry and local ritual times. Primary sources and keyboard routes passed. |
 | 43 | Compare Two Cities | Staged; verify exact bundle | Existing Panchang compares local sunrise, tithi at sunrise and calculated Abhijit for two Indian cities. Phone, tablet, desktop, keyboard and date-change checks passed; saved location is unchanged. |
 | 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
 | 45 | Calendar Export | Live credit | Add a chosen festival or sourced observance time to your calendar. Released in #140; exact Pages verification. |
@@ -131,12 +133,12 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 51 | Deity Pages | Audit baseline, then implement | Ganesha and Hanuman pilot journeys connect stories, prayers, festivals and primary sources, with source or catalogue alternatives when local Reader pages are unavailable. The broader deity set remains open. |
+| 51 | Deity Pages | Staged; verify exact bundle | Nine named deity journeys link distinct practices, reference sources, stories, art and readings. Tests cover shared Find and story routes. Not an exhaustive catalogue of all deities. |
 | 52 | Temple Tradition Collections | Staged; verify exact bundle | Explain distinctive forms of worship in specific documented traditions. |
 | 53 | Stories Behind the Prayers | Staged; verify exact bundle | Introduce the context and source of a well-known hymn. |
 | 54 | Composer and Saint Profiles | Staged; verify exact bundle | Trace a poet’s works, language, and devotional school. |
 | 55 | Aarti Collection | Staged; verify exact bundle | Group regional versions and label them clearly. |
-| 56 | Seasonal Listening Paths | Audit baseline, then implement | Link a short, curated set of recordings without changing the catalogue links. |
+| 56 | Seasonal Listening Paths | Staged; verify exact bundle | Seasonal listening paths give four credited recorded selections and a no-autoplay, no-embed experience. Original catalogue links are unchanged. |
 | 57 | Children’s Story Corner | Staged; verify exact bundle | Plain-language retellings that link to their sources. |
 | 58 | Devotional Music Guide | Staged; verify exact bundle | Explain forms such as bhajan, kirtan, and abhang with examples. |
 | 59 | Festival Recipe Cards | Staged; verify exact bundle | Present regional offerings with ingredients and preparation notes. |
@@ -149,7 +151,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 61 | Temple Directory | Staged; verify exact bundle | Link official visitor information and show when it was checked. |
 | 62 | Pilgrimage Explorer | Staged; verify exact bundle | Browse traditional routes and their cultural context without turning the site into a booking service. |
 | 63 | Accessible Temple Visits | Staged; verify exact bundle | Record verified step-free access, seating, and facilities where available. |
-| 64 | Panoramic Temple Visits | Source or verification required | Optional licensed 360° views with a lighter static alternative. Verified panorama rights and a static, no-motion alternative. |
+| 64 | Panoramic Temple Visits | Staged; verify exact bundle | Real 360° Mahalasa Temple photograph from Mardol, Goa, with credited CC0 still fallback, opt-in portable renderer, keyboard controls, reset and reduced-motion support. Changed rendered pixels and fallback passed. |
 | 65 | Architecture Walkthroughs | Staged; verify exact bundle | Original, numbered Khajuraho-style teaching illustration and readable five-part walkthrough, contrasted with UNESCO’s documented three-sanctum example. Tested at four widths without JavaScript; no visit or access claims. |
 | 66 | Maheshwari Heritage Section | Staged; verify exact bundle | A sourced heritage guide separates inherited origin tradition from documentary claims; presents specific examples from South Bengaluru and Chennai and provides prompts for families with different customs. Focused reading checks passed at four widths with scripts disabled. |
 | 67 | Community Traditions Atlas | Staged; verify exact bundle | Five source-linked examples are browsable by region and community setting, with English, Hindi and Malayalam source pathways explicitly distinguished from languages of worship. Keyboard and no-script navigation passed at four widths. Add further communities only after source review. |
@@ -168,8 +170,8 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 75 | Devotional Art Gallery | Staged; verify exact bundle | Curate images by subject or artistic tradition, with captions and licensing. Codex artwork handoff passed focused tests; verify credits and final route. |
 | 76 | Day and Evening Darshan | Staged; verify exact bundle | First Visit offers native Day and Evening controls with two light settings around the same approved Shri Ganesha artwork. Keyboard and no-script at four widths; artwork, existing interaction layout and approved literal Home remain unchanged. |
 | 77 | Motion Intensity Control | Staged; verify exact bundle | Let visitors choose still, gentle, or immersive motion. Codex motion handoff passed focused tests; confirm Still and Easy Mode on all routes. |
-| 78 | Optional Temple Soundscape | Audit baseline, then implement | Provide a separate ambience control so prayer audio stays clear. |
-| 79 | Manuscript Close-ups | Source or verification required | Explore approved or openly licensed folios alongside readable text. Only display source-linked, openly licensed or approved manuscript images. |
+| 78 | Optional Temple Soundscape | Staged; verify exact bundle | Optional, credited Kerala chenda field recording on its own Soundscape page. Actual audio bytes decoded; no preload or autoplay; controls fit 320 pixels. |
+| 79 | Manuscript Close-ups | Staged; verify exact bundle | Two uncropped Met Open Access manuscript folios hosted with exact credits and images, original full-resolution links and separate Sanskrit reading sources. |
 | 80 | Slow Story Scenes | Staged; verify exact bundle | Hanuman meets Rama in three manually controlled scenes. Native keyboard/no-script interaction, no automatic advance, sources stay reachable, and reduced motion is static. |
 
 ## 81–90 · Accessibility and offline
@@ -182,7 +184,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 84 | Personal Saved Shelf | Staged; verify exact bundle | Already integrated. Existing bookmarks, routines and guest favourites passed at 320 and 1440 px; cross-tab bookmark removal updated the shelf. |
 | 85 | Take Your Saved Items With You | Staged; verify exact bundle | Already integrated. Export, validation, preview and cancel, concurrent-edit detection, and quota-error recovery passed; import preserved local choices and excluded journal data. |
 | 86 | Text Comfort Controls | Staged; verify exact bundle | Reused the existing Reader size and line spacing with the independent site contrast switch. Browser verification of all three choices, including reload and turning contrast off independently, passed on the integrated Gita chapter. Production parity check remains. |
-| 87 | Captions and Transcripts | Existing or partial; verify | Provide readable alternatives for recordings and narrated scenes. Use licensed text or a transcript based on the exact audio. Do not label unaligned text as synchronized captions. Needs licensed/source-matched transcripts or recording-specific timing. |
+| 87 | Captions and Transcripts | Existing or partial; verify | Original text is accessible alongside bounded verse players, and pronunciation examples have written labels. Exact transcripts/captions for chapter recordings and wider media still require source alignment. |
 | 88 | Screen Reader Shortcuts | Staged; verify exact bundle | Jump straight to the next verse, playback controls, or sources. |
 | 89 | Simple Connection Labels | Live credit | Clearly distinguish Available Offline, Opens a New Site, and Internet Needed. |
 | 90 | Install Help for Phones | Live credit | Give a short, device-specific guide to opening the site from the home screen. |
