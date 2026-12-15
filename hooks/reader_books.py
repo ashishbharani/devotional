@@ -98,8 +98,11 @@ def source_credit(book, relative):
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
         license_url = asset + license_url
+    adaptation = ('<p>Devanagari display transliterated from the credited source IAST. The edition’s reuse terms apply.</p>'
+                  if roman_sanskrit(book) else '')
     return (f'<details class="hdc-practice-details hdc-reader-credit"><summary>Edition and reuse</summary>'
             f'<p>{esc(entry["languageLabel"])}. {esc(entry["note"])}</p>'
+            + adaptation +
             f'<p><a href="{esc(entry["sourceUrl"])}">{esc(entry["credit"])}</a> · '
             f'<a href="{esc(license_url)}">{esc(entry["license"])}</a> · '
             f'<a href="{esc(asset + entry["download"])}">Edition data</a> · '
@@ -107,9 +110,15 @@ def source_credit(book, relative):
 
 
 def language_label(book):
+    if roman_sanskrit(book):
+        return "Sanskrit in Devanagari with source IAST"
     if book.get("edition"):
         return book["edition"]["languageLabel"]
     return "Original Awadhi and Sanskrit" if book["language"] == "awa" else "Original Sanskrit"
+
+
+def roman_sanskrit(book):
+    return book.get("language") == "sa-Latn" and bool(book.get("edition"))
 
 
 def load_books():
@@ -358,7 +367,10 @@ def contents(book):
         return (f'# {book["title"]}\n\n<p><a href="../">All books</a></p>'
                 '<p>Read the two opening dohas, all 40 chaupais and the closing doha together in the original Awadhi.</p>'
                 '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + credit)
-    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>', '<h2>Choose a chapter</h2><div data-book-contents>']
+    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>']
+    if roman_sanskrit(book):
+        out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
+    out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
     for chapter in book['chapters']:
         groups.setdefault(chapter.get('group','Chapters'),[]).append(chapter)
@@ -550,11 +562,59 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 </details>"""
 
 
-def render(book, page, all_pages):
+def passage_markup(book, text, reference, language, css, opening=False):
+    """Keep source markup separate from the default reading script."""
+    esc = html.escape
+    attr = ' data-reader-opening' if opening else ''
+
+    def paragraph(content, lang, style, attributes=""):
+        lines = "<br>".join(esc(line) for line in content.split("\n"))
+        if lang == "sa-Deva":
+            from hooks.reader_iast import EDITORIAL
+            lines = lines.replace(EDITORIAL, f'<span lang="und-Latn">{EDITORIAL}</span>')
+        return f'<p class="{style} notranslate" lang="{esc(lang)}" translate="no"{attributes}>{lines}</p>'
+
+    if not roman_sanskrit(book) or language != "sa-Latn":
+        return paragraph(text, language, css, attr)
+    from hooks.reader_iast import project
+    rendered, reason = project(text, reference)
+    if rendered is None:
+        return (paragraph(text, language, css, attr) +
+                f'<p class="hdc-reader-credit" data-reader-script-hold>Source IAST retained for this passage. {esc(reason)}</p>')
+    return (
+        paragraph(rendered, "sa-Deva", css, attr)
+        + '<details class="hdc-practice-details" data-reader-transliteration><summary>Source text in IAST</summary>'
+        + paragraph(text, language, css)
+        + '</details>'
+    )
+
+
+def meaning_markup(meanings, passage_id):
+    """Provide the same approved Hindi/English text when scripts are unavailable."""
+    esc = html.escape
+    parts = []
+    for code, label in (("hi", "Hindi"), ("en", "English")):
+        pack = meanings.get(code)
+        unit = pack and pack["translations"].get(passage_id)
+        if unit:
+            review = pack["review"]
+            parts.append(
+                f'<details class="hdc-practice-details"><summary>Reviewed {label} translation</summary>'
+                f'<p lang="{code}" translate="no">{esc(unit["text"])}</p>'
+                f'<p class="hdc-reader-credit">{esc(review["rightsNote"])} '
+                f'<a href="{esc(review["evidence"])}">Source and review</a></p></details>'
+            )
+    return "<noscript>" + "".join(parts) + "</noscript>" if parts else ""
+
+
+def render(book, page, all_pages, meanings=None):
     esc = html.escape
     from hooks.reader_translations import digest
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
-    original_script = ' data-reader-roman-original' if book["language"] == "sa-Latn" and book.get("edition") else ""
+    original_script = ' data-reader-roman-original' if roman_sanskrit(book) else ""
+    meanings = meanings or {}
+    chapter = page["chapter"]
+    context_id = f'{book["id"]}-{chapter["number"]}'
     back_label = "Edition overview" if book["id"] == "hanuman-chalisa" else "Choose another chapter"
     export_markup = ""
     if verse_index_enabled():
@@ -570,7 +630,7 @@ def render(book, page, all_pages):
         '<option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="te" lang="te">తెలుగు</option>'
         '<option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option>'
         '<option value="ta" lang="ta">தமிழ்</option></select></label>'
-        '<p id="reader-parallel-hint">The original stays visible. Only reviewed translations appear, where available.</p>'
+        '<p id="reader-parallel-hint">The reading script stays visible. Choose a reviewed translation where available.</p>'
         '</div>'
     ) if verse_index_enabled() else ""
     listen = listen_panel(book, page, relative)
@@ -591,6 +651,19 @@ def render(book, page, all_pages):
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
            f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup, offline_gita_link(book, page, relative),
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+    if original_script:
+        out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
+                   'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
+    if verse_index_enabled():
+        ids = {passage["id"] for passage in page["passages"]}
+        coverage = [f'{label}: {len(ids & pack["translations"].keys())} of {len(ids)} passages'
+                    for code, label in (("hi", "Hindi"), ("en", "English"))
+                    if (pack := meanings.get(code)) and ids & pack["translations"].keys()]
+        if coverage:
+            out.append('<p data-reviewed-meaning-coverage>Reviewed meanings on this page · '
+                       + ' · '.join(coverage) + '.</p>')
+        elif original_script:
+            out.append('<p data-reviewed-meaning-coverage>No reviewed Hindi or English meanings are available on this page.</p>')
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
         out.append(speaker_view(book, page))
@@ -603,12 +676,13 @@ def render(book, page, all_pages):
         out.append('<nav aria-label="Chalisa sections"><ul>' +
                    ''.join(f'<li><a href="#{esc(pid)}">{esc(label)}</a></li>' for pid,label in page["sections"].items()) + '</ul></nav>')
     if page["part"] == 1 and page["chapter"].get("openingNote"):
-        opening = "<br>".join(esc(line) for line in page["chapter"]["openingNote"].splitlines())
-        out.append(f'<p class="hdc-reader-credit notranslate" data-reader-opening lang="{esc(book["language"])}" translate="no">{opening}</p>')
+        out.append(passage_markup(book, chapter["openingNote"], context_id + "-openingNote",
+                                  book["language"], "hdc-reader-credit", opening=True))
     for passage_index, passage in enumerate(page["passages"]):
         if passage["id"] in page.get("sections", {}):
             out.append(f'<h2 class="hdc-reader-section-title">{esc(page["sections"][passage["id"]])}</h2>')
-        lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
+        verse = passage_markup(book, passage["text"], passage["id"],
+                               passage.get("language", book["language"]), "hdc-verse")
         terms = glossary(book, passage) if verse_index_enabled() else ""
         translation_credit = ""
         if verse_index_enabled() and passage["id"] == "gita-2-47":
@@ -618,7 +692,7 @@ def render(book, page, all_pages):
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
             next_link = f' · <a href="#{next_id}">Next passage</a>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}</article>')
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}</article>{meaning_markup(meanings, passage["id"])}')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
@@ -632,10 +706,9 @@ def render(book, page, all_pages):
             out.append(f'<li><a href="{relative(target["path"].rstrip("/"))}">{label}: {esc(target["title"])}</a></li>')
     out.append('</ul></nav>')
     asset = relative('assets/reader-books').rstrip('/') + '/'
-    chapter=page['chapter']
     if chapter.get("closingNote") and page["passages"][-1] is chapter["passages"][-1]:
-        colophon = "<br>".join(esc(line) for line in chapter["closingNote"].splitlines())
-        out.append(f'<p class="hdc-reader-credit notranslate" lang="{esc(book["language"])}" translate="no">{colophon}</p>')
+        out.append(passage_markup(book, chapter["closingNote"], context_id + "-closingNote",
+                                  book["language"], "hdc-reader-credit"))
     if shortcuts:
         out.append('<h2 id="reader-edition-sources" tabindex="-1">Edition sources</h2>')
     credit = source_credit(book, relative)
@@ -652,8 +725,14 @@ def render(book, page, all_pages):
 
 
 def generated_pages():
-    for book in load_books():
+    from hooks.reader_translations import collect
+    books = load_books()
+    _, assets = collect(books)
+    for book in books:
+        root = f'assets/reader-translations/{book["id"]}/'
+        meanings = {code: json.loads(assets[key]) for code in ("hi", "en")
+                    if (key := root + code + ".json") in assets}
         yield 'reader/'+book['id']+'/index.md',book['title'],contents(book)
         book_pages = pages(book)
         for page in book_pages:
-            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages)
+            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages, meanings)

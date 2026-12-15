@@ -24,22 +24,22 @@ const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||unde
 try {
  const tests=[
   ['hanuman-chalisa','chalisa-chaupai-40','awa',43],
-  ['ashtavakra-gita','ashtavakra-1-1','sa-Latn',20],
-  ['patanjali-yoga-sutras','yoga-1-1','sa-Latn',25],
-  ['katha-upanishad','katha-1-1','sa-Latn',25],
+  ['ashtavakra-gita','ashtavakra-1-1','sa-Deva',20],
+  ['patanjali-yoga-sutras','yoga-1-1','sa-Deva',25],
+  ['katha-upanishad','katha-1-1','sa-Deva',25],
   ['isha-upanishad','isha-1-1','sa',18],
   ['kena-upanishad','kena-1-1','sa',9],
   ['mundaka-upanishad','mundaka-1-1-1','sa',9],
   ['aitareya-upanishad','aitareya-1-1','sa',4],
-  ['prashna-upanishad','prashna-1-1','sa-Latn',16],
-  ['taittiriya-upanishad','taittiriya-1-1-1','sa-Latn',23],
+  ['prashna-upanishad','prashna-1-1','sa-Deva',16],
+  ['taittiriya-upanishad','taittiriya-1-1-1','sa-Deva',23],
   ['tiruppavai','tiruppavai-1','ta',10],
   ['manache-shlok','manache-1','mr',25],
   ['gunamala','gunamala-1','as',5],
-  ['yamuna-catuhshloki','yamuna-catuhshloki-1','sa-Latn',4],
-  ['yamuna-stotraratna','yamuna-stotraratna-1','sa-Latn',25],
-  ['hatha-yoga-pradipika','hatha-yoga-1-1','sa-Latn',25],
-  ['devi-mahatmya','devi-mahatmya-1-1','sa-Latn',25],
+  ['yamuna-catuhshloki','yamuna-catuhshloki-1','sa-Deva',4],
+  ['yamuna-stotraratna','yamuna-stotraratna-1','sa-Deva',25],
+  ['hatha-yoga-pradipika','hatha-yoga-1-1','sa-Deva',25],
+  ['devi-mahatmya','devi-mahatmya-1-1','sa-Deva',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -53,7 +53,7 @@ try {
    await p.waitForURL('**/reader/'+slug+'/chapter-1/');
    await p.locator('[data-reader-passage]').first().waitFor();
    assert.equal(await p.locator('[data-reader-passage]').count(),count);
-   assert.equal(await p.locator('#'+id+' .hdc-verse').getAttribute('lang'),lang);
+   assert.equal(await p.locator('#'+id+' > .hdc-verse').getAttribute('lang'),lang);
    if (lang!=='awa') {
     await p.locator('[data-bookmark]').click();
     assert.equal(await p.locator('[data-bookmark]').getAttribute('aria-pressed'),'true',slug+' original text controls did not activate');
