@@ -70,7 +70,9 @@ try {
   }
   const offlineEnabled = roundOne && process.env.HDC_READER_ADDITIONS === "1" && process.env.HDC_CINEMATIC_REVIEW === "1";
   assert.equal(await tools.getByRole("link", {name:"Offline Shelf", exact:true}).count(), Number(offlineEnabled));
-  assert.equal(await tools.getByRole("link").count(), 19 + (roundOne ? roundOneLinks.length : 0)
+  const recipes = tools.getByRole("link", {name:"Festival Recipe Cards", exact:true});
+  assert.equal(await recipes.evaluate(link => link.href), new URL("tools/festival-recipe-cards/", base).href);
+  assert.equal(await tools.getByRole("link").count(), 21 + (roundOne ? roundOneLinks.length : 0)
     + Number(offlineEnabled) + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
@@ -81,6 +83,8 @@ try {
   }
   assert.equal(await tools.getByRole("link",{name:"Festival appearance",exact:true}).evaluate(link=>new URL(link.href).hash),"#festival-appearance");
   assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
+  const seasonal = tools.getByRole("link", {name:"Seasonal Practice Calendar", exact:true});
+  assert.equal(await seasonal.evaluate(link => link.href), new URL("tools/seasonal-practice/", base).href);
   const templeDirectory = tools.getByRole("link", {name:"Temple Directory", exact:true});
   assert.equal(await templeDirectory.count(), 1);
   assert.equal(await templeDirectory.evaluate(link => link.href), new URL("tools/temple-directory/", base).href);

@@ -933,6 +933,7 @@ def page_hindu_calendar(d):
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
         + panchang_scope_navigation("hindu-calendar")
+        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
         + panchang_location_controls("calendar")
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
@@ -1877,6 +1878,7 @@ def on_files(files, config, **kw):
         withheld.update({
             "tools/temple-directory/index.md",
             "tools/festival-recipe-cards/index.md",
+            "tools/seasonal-practice/index.md",
             "tools/sacred-rivers-ghats/index.md",
         })
     if not online_darshan_preview_enabled(config):

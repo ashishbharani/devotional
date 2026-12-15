@@ -45,6 +45,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 
 - [Today's Panchang](../panchang.md)
 - [Hindu Calendar](../hindu-calendar.md)
+- [Seasonal Practice Calendar](seasonal-practice/index.md)
 - [Date Converter](../date-converter.md)
 - [Indian Ephemeris](indian-ephemeris/index.md)
 - [Temple Directory](temple-directory/index.md)
