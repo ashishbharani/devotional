@@ -48,6 +48,7 @@ Search the catalogue, look up a date, or continue your reading and practice.
 - [Date Converter](../date-converter.md)
 - [Indian Ephemeris](indian-ephemeris/index.md)
 - [Temple Directory](temple-directory/index.md)
+- [Festival Recipe Cards](festival-recipe-cards/index.md)
 <!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->
 
 ## Practise and save
