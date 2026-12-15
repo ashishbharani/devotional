@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 6 source or verification required
-- 41 staged; verify exact bundle
-- 10 audit baseline, then implement
+- 42 staged; verify exact bundle
+- 9 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -35,6 +35,8 @@ Candidate `b06eab1da70ac95fb9c0a7210bb85c2b7e788719` matches `ac4a75b217a1c45d94
 Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700b4d385c2909727487bad7e2e1ad86` outside this register. Strict enabled: 6,182 pages, zero invalid references, exact all 100,325 original searches and all 13 selected suites passed. Four-width keyboard tests downloaded the ordinary file with no alarm and the opted-in file with the exact UTC alarm, preserving the all-day date. Final-release checks still apply.
 
 `3d36c46190374d59c93ec225c47bbde2436e63a8` matches tested `cabeedc558a25001fc587ae855cc2a1e46e5056f` outside this register. The Attukal trust and TTD date notices were reviewed directly. Four-width no-script browser checks passed for the keyboard jump, seven date witnesses and source links. Strict build checked all 6,182 pages with zero invalid references and exact all 100,325 protected search URLs. This is not a release.
+
+`768ab75370701f75bb6d36d53a86e4b5a4c8a56a` matches tested `82e7834537e951dd25a29ffbc04a9051b1ab92d5` outside this register. Strict build, all 6,182 pages with no invalid references, exact all 100,325 search links and all 13 selected suites passed. Four viewport checks verified that the quiet scene stays closed until opened, does not play sound, respects reduced motion and global Still, and that the native skip/continue paths open Darshan. No release was performed.
 
 ## Integrated sequence
 
@@ -153,7 +155,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 71 | Quiet Entrance | Audit baseline, then implement | An optional short arrival scene with an immediate Skip button. |
+| 71 | Quiet Entrance | Staged; verify exact bundle | First Visit offers a silent, opt-in, finite arrival scene and an immediate direct Darshan skip. Respects reduced motion and Easy Mode, with native no-script controls. No changes to the approved literal Home. |
 | 72 | Festival Scene Changes | Audit baseline, then implement | With a reviewed New Delhi Diwali date, Auto and Original kept identical navigation geometry on Find and Tools at 320/768/1440. The approved literal Home does not load the festival runtime; wider coverage remains open. |
 | 73 | Full Artwork View | Staged; verify exact bundle | Let visitors see uncropped art with its credits, away from interface overlays. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 74 | Artwork Detail Explorer | Staged; verify exact bundle | Reveal individual carvings, flowers, and ornaments in a zoomable view. Codex artwork handoff passed focused tests; verify integration and final route. |
