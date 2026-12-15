@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 6 source or verification required
-- 43 staged; verify exact bundle
-- 8 audit baseline, then implement
+- 44 staged; verify exact bundle
+- 7 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -39,6 +39,8 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 `768ab75370701f75bb6d36d53a86e4b5a4c8a56a` matches tested `82e7834537e951dd25a29ffbc04a9051b1ab92d5` outside this register. Strict build, all 6,182 pages with no invalid references, exact all 100,325 search links and all 13 selected suites passed. Four viewport checks verified that the quiet scene stays closed until opened, does not play sound, respects reduced motion and global Still, and that the native skip/continue paths open Darshan. No release was performed.
 
 `7aab11884756a7abd858bea72b0853d72039d69b` matches tested `57bcaad1466a92b69fbbc149593b5d448d680705` outside this register. The five source-attributed regional/community entries, reading-language links and keyboard paths passed at four widths without scripts. The strict build reports 6,183 HTML pages, zero broken internal references and exact all 100,325 original YouTube searches. Final release checks are separate.
+
+`2c5e98b0845581e5c3b668c12f1060e5a3e5be5e` has the same source tree as `3549f6033bfe8b84efa7ec194c335daff8fedfda`. At 320, 390, 768 and 1440 px, the optional First Visit day/evening view passed native radio keyboard, scripts off, exact artwork and unchanged control geometry checks. Strict build checked 6,183 pages with zero broken internal references and all 100,325 original search links exact. The retired Sanctuary route and approved literal Home were left unchanged; no release was performed.
 
 ## Integrated sequence
 
@@ -162,7 +164,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 73 | Full Artwork View | Staged; verify exact bundle | Let visitors see uncropped art with its credits, away from interface overlays. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 74 | Artwork Detail Explorer | Staged; verify exact bundle | Reveal individual carvings, flowers, and ornaments in a zoomable view. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 75 | Devotional Art Gallery | Staged; verify exact bundle | Curate images by subject or artistic tradition, with captions and licensing. Codex artwork handoff passed focused tests; verify credits and final route. |
-| 76 | Day and Evening Darshan | Audit baseline, then implement | Offer two crafted light settings using the same accessible layout. |
+| 76 | Day and Evening Darshan | Staged; verify exact bundle | First Visit offers native Day and Evening controls with two light settings around the same approved Shri Ganesha artwork. Keyboard and no-script at four widths; artwork, existing interaction layout and approved literal Home remain unchanged. |
 | 77 | Motion Intensity Control | Staged; verify exact bundle | Let visitors choose still, gentle, or immersive motion. Codex motion handoff passed focused tests; confirm Still and Easy Mode on all routes. |
 | 78 | Optional Temple Soundscape | Audit baseline, then implement | Provide a separate ambience control so prayer audio stays clear. |
 | 79 | Manuscript Close-ups | Source or verification required | Explore approved or openly licensed folios alongside readable text. Only display source-linked, openly licensed or approved manuscript images. |
