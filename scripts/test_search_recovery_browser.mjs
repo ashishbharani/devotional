@@ -78,6 +78,48 @@ try {
   console.log('PASS search recovery',width,'offline, retry, single-filter removal and Back');
  }
 
+ // A reachable site can still have an unavailable search index. Keep this
+ // separate from the offline simulation and from a successful empty response.
+ const serverContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ try {
+  let unavailable=true;
+  let failures=0;
+  await serverContext.route('**/*',route=>{
+   const url=route.request().url();
+   if(!url.startsWith(base)) return route.abort();
+   if(unavailable && url.endsWith('/assets/universal-search.json')) {
+    failures++;
+    return route.fulfill({status:503,body:'Temporarily unavailable'});
+   }
+   return route.continue();
+  });
+  const page=await serverContext.newPage();
+  await page.goto(base+'find/?w=Hanuman+Chalisa&full=1');
+  const retry=page.getByRole('button',{name:'Retry search',exact:true});
+  const status=page.locator('#abp-status');
+  const reference=page.locator('#abp-exact-source');
+  await retry.waitFor();
+  assert.ok(failures>0);
+  assert.match(await status.innerText(),/Could not load the works index/i);
+  assert.equal(await reference.isVisible(),true,'independently available source content survives a search failure');
+  const referenceHandle=await reference.elementHandle();
+  let documentLoads=0;
+  page.on('framenavigated',frame=>{if(frame===page.mainFrame())documentLoads++;});
+  unavailable=false;
+  await retry.click();
+  const row=page.locator('#abp-results tr').first();
+  await row.waitFor({timeout:55000});
+  assert.match(await row.innerText(),/Hanuman Chalisa/i);
+  assert.equal(documentLoads,0,'retry must not reload the page');
+  assert.equal(await reference.evaluate((node,original)=>node===original,referenceHandle),true);
+  await page.goto(base+'find/?w=zzzz99999&country=IN&language=Hindi&full=1');
+  await page.waitForFunction(()=>/^0\\s+works$/i.test(document.querySelector('#abp-status')?.textContent.trim()||''));
+  assert.equal(await retry.isVisible(),false,'a completed empty search must not look like a failed request');
+ } finally {
+  await serverContext.close();
+ }
+ console.log('PASS online 503, section-only retry, and successful empty result');
+
  const exactContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  let failShard=true;
  await exactContext.route('**/*',route=>{
