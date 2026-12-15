@@ -6,9 +6,9 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 32 staged; verify exact bundle
-- 15 audit baseline, then implement
-- 2 existing or partial; verify
+- 34 staged; verify exact bundle
+- 14 audit baseline, then implement
+- 1 existing or partial; verify
 
 ## Three checks before release
 
@@ -19,6 +19,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 ## Latest tested revision
 
 On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 11 selected combined regression suites, strict build, the internal-reference audit across 6,182 pages, and exact preservation of the 100,325 original search URLs. Supplemental navigation and simulated PWA failed/successful update checks passed on those generated files. This is evidence for that revision only; it does not clear the unimplemented/source-dependent rows, certify native device installation, or approve release.
+
+After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `a7cf3674a3608c8f6d30ce570e71f879e4b189fd`) passed the strict 6,182-page build, exact search URL preservation, shared navigation, and simulated offline update/recovery checks. Twelve regression suites passed in the combined run; Install Help timed out once, then passed all six browser journeys on the same unchanged build when rerun alone. The corrected Tools guide and the city comparison passed at narrow phone, tablet, and desktop widths. No new production release; other checklist scope remains open.
 
 ## Integrated sequence
 
@@ -77,7 +79,7 @@ On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 31 | Cross-Script Search | Audit baseline, then implement | Find the same work in Roman script, Devanagari, and supported regional scripts. |
+| 31 | Cross-Script Search | Audit baseline, then implement | Roman/Devanagari Hanuman Chalisa entries match existing records. A sourced pilot for five more scripts is being tested; broader catalogue coverage remains open. |
 | 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
@@ -94,7 +96,7 @@ On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 
 |---:|---|---|---|
 | 41 | Festival Journey | Audit baseline, then implement | Show preparation, the festival day, and closing observances. |
 | 42 | Festival-by-Region Calendar | Source or verification required | Show differing dates and names without treating one tradition as universal. Use named region and calendar convention for each date. |
-| 43 | Compare Two Cities | Audit baseline, then implement | See why a tithi or puja window differs by location. |
+| 43 | Compare Two Cities | Staged; verify exact bundle | Existing Panchang compares local sunrise, tithi at sunrise and calculated Abhijit for two Indian cities. Phone, tablet, desktop, keyboard and date-change checks passed; saved location is unchanged. |
 | 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
 | 45 | Calendar Export | Live credit | Add a chosen festival or sourced observance time to your calendar. Released in #140; exact Pages verification. |
 | 46 | My Festival List | Live credit | Follow and filter selected observances. PR #141; Pages run 49495917237 verified 31 exact public release witnesses. |
@@ -175,6 +177,6 @@ On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 
 | 96 | Broken-Link Recovery | Live credit | Offer a verified replacement or report a missing source instead of leaving a dead end. |
 | 97 | Resource Request Form | Live credit | Let visitors suggest a text, language, or recording they’d like next. |
 | 98 | Rights and Credits Register | Live credit | Make it easy to see what can be reused and what can only be linked. |
-| 99 | Help Me Choose | Existing or partial; verify | A short guide that directs visitors to the right tool instead of guessing at an answer. Existing Help candidate has earlier checks. Confirm exact live behavior and reuse the working route; no second Help page. |
+| 99 | Help Me Choose | Staged; verify exact bundle | Existing Tools page now has a native, keyboard-accessible chooser with seven verified destinations. Narrow-phone overflow was fixed and rechecked. No second Help page. |
 | 100 | What’s New for Me | Staged; verify exact bundle | Let visitors browse additions by language, topic, or tool without an account. |
 
