@@ -1282,3 +1282,12 @@ html.abp-easy .abp-page :is(.abp-btn, .abp-reader-nav a) { min-block-size: 44px;
 .md-typeset details:not(.abp-work-evidence) > summary::before {
   content: none;
 }
+
+.abp-panchang__festival-shelf summary, .abp-panchang__festival-shelf label,
+.abp-panchang__festival-shelf button, [data-panchang-festivals] button {
+  min-height: 44px;
+}
+.abp-panchang__festival-shelf summary, .abp-panchang__festival-shelf label {
+  display: flex; align-items: center; gap: .5rem; width: fit-content;
+}
+[data-panchang-festivals] li[hidden] { display: none !important; }

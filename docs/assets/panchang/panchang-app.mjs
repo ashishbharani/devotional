@@ -14,6 +14,7 @@ import {
 } from "./date-time.mjs";
 import { FESTIVAL_POLICY_NOTE, observanceNames } from "./festival-rules.mjs";
 import { formatTime, formatMoonEvent, renderTimingSections } from "./panchang-display.mjs";
+import { festivalList, connectFestivalList } from "./festival-list.mjs";
 import { festivalCalendar } from "./calendar-export.mjs";
 import { attachLocationControls } from "./location-controls.mjs";
 import { timezoneOffsetForInstant } from "./date-time.mjs";
@@ -274,6 +275,12 @@ async function renderFull(root, state, isCurrent = () => true) {
   renderRows(root.querySelector("[data-panchang-details]"), rows.filter(([label]) => !additional.has(label)));
   renderRows(root.querySelector("[data-panchang-additional]"), rows.filter(([label]) => additional.has(label)));
   const festivals = root.querySelector("[data-panchang-festivals]");
+  const rowsByName = new Map(), followButtons = new Map();
+  if (!root._festivalListState) {
+    let storage;
+    try { storage = localStorage; } catch { /* browser blocked storage */ }
+    root._festivalListState = {store: festivalList(storage), filtered: false};
+  }
   festivals.replaceChildren(...((result.festivals || []).map((festival) => {
     const item = document.createElement("li");
     const strong = document.createElement("strong");
@@ -298,6 +305,14 @@ async function renderFull(root, state, isCurrent = () => true) {
     } catch {
       // A malformed export must not hide the observance or the day calculation.
     }
+    const follow = document.createElement("button");
+    follow.type = "button";
+    follow.className = "abp-btn";
+    follow.textContent = "Follow observance";
+    follow.setAttribute("aria-label", `Follow observance: ${festival.name}`);
+    item.append(follow);
+    rowsByName.set(festival.name, item);
+    followButtons.set(festival.name, follow);
     return item;
   })));
   if (!festivals.children.length) {
@@ -309,6 +324,10 @@ async function renderFull(root, state, isCurrent = () => true) {
   policy.className = "abp-panchang__policy";
   policy.textContent = FESTIVAL_POLICY_NOTE;
   festivals.append(policy);
+  const open = root._festivalShelf?.open;
+  root._festivalShelf?.remove();
+  root._festivalShelf = connectFestivalList(festivals, rowsByName, followButtons, root._festivalListState);
+  root._festivalShelf.open = Boolean(open);
   renderDevotionalLinks(root, result, root._siteRoot);
   const url = new URL(location.href);
   url.searchParams.set("date", selected);
