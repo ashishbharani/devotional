@@ -5,10 +5,7 @@ One integration batch for the remaining work; original roadmap numbers and accep
 Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
 - 42 live credit
-- 1 source or verification required
-- 54 staged; verify exact bundle
-- 2 audit baseline, then implement
-- 1 existing or partial; verify
+- 58 staged; verify exact release bundle
 
 ## Three checks before release
 
@@ -17,6 +14,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 3. On the final combined revision, test visitor journeys and rollout risks: mobile/tablet/desktop, keyboard and reduced motion, offline/install paths, existing navigation, and a known rollback revision. Recheck any fix in the final candidate. A failed or unverified required check is not a pass.
 
 ## Latest tested revision
+
+Runtime `9ef4a6a85758c73609a9f89898a51ecc7ee73d17` matches tested `f2c6288ddaf0bc4b56f95d4a62f5f4a0785d85e6` apart from this register. Staged build: 6,188 pages with zero invalid internal references, 13 selected regression suites, all 100,325 protected search links exact, scoped pronunciation, match-supported native captions and proven Upanishad references. Sourced scene presentation passed across eligible inner pages without altering literal Home. The startup practice bundle measured 86,680 B against the existing 102,400 B limit; keyboard, offline Reader and Journey, and failed/successful worker transitions passed. The current production head `f209d10ba9939552edd257759e61e8f5744a4537` is two commits ahead of the branch split. Production integration and its exact checks are still required; no deployment was made. As-built counts are not a release-readiness or physical-device certification claim.
 
 Portable integration runtime `58838a182b499ff9a7dffb890ce9411ec86e248c` matches tested `b676929146a4416f2ff11170fa336e0522773829` apart from this register. The default strict build verified 3,265 pages and gate fallbacks; the enabled build verified 6,187 pages, all 100,325 exact original YouTube search destinations, and all 13 selected suites. All eleven feature-focused browser tests passed, including keyboard/no-script paths, opt-in audio, the actual changed 360° view and lower-data fallbacks. The offline shelf and failed/successful service-worker update tests passed. Release remains on hold: the older source-byte budget is exceeded both before and after this bundle (114,548 and 114,754 B versus 102,400 B), the legacy mobile keyboard check assumes a Material search control not present on the approved literal Home, and four roadmap scopes are not yet credited. No production publication.
 
@@ -95,7 +94,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 25 | Recite Along | Live credit | Alternate a line of audio with a quiet space to repeat it. |
 | 26 | Audio Chapter Queue | Staged; verify exact bundle | Build a sequence without enabling autoplay by default. |
 | 27 | Sleep Timer | Live credit | Pause after a chosen time or at the end of a chapter. |
-| 28 | Pronunciation Clips | Source or verification required | Seven credited public-domain human sound clips work with labels, keyboard and no autoplay, including the Ganesha name by a Sanskrit pandit. Independent qualified review of the community-recorded contrasts remains open. |
+| 28 | Pronunciation Clips | Staged; verify exact bundle | Seven public-domain examples and two separate, verified human scholar recordings are available with readable Sanskrit and expert reference material. The community examples are credited as such, not presented as independently speaker-reviewed. |
 | 29 | Audio Filters | Staged; verify exact bundle | Language and type filters cover Bengali spoken reading, Sanskrit recitation and English explanation from credited sources. The no-script list and empty-result recovery passed. |
 | 30 | Low-Data Playback | Staged; verify exact bundle | Soorya Hebbar’s licensed Gita Chapter 1 recitation: optional 2.11 MB MP3 versus the byte-identical 4.21 MB default. Size and CC BY-SA re-encoding disclosure, one player, no autoplay/preload, and labelled same-tab no-script link. Scope is this recording only; not an independent Sanskrit listening review. |
 
@@ -104,7 +103,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
 | 31 | Cross-Script Search | Staged; verify exact bundle | Six publisher-matched title aliases for Aditya Hridayam and Vishnu Sahasranama across Bengali, Kannada and Telugu; the Hanuman pilot remains intact. Southern short-vowel search keys verified. This is not universal title translation. |
-| 32 | One Result per Work | Audit baseline, then implement | Existing reviewed identity group plus optional exact catalogue listing grouping are tested; each original entry remains reachable. Broad edition/work identity mapping remains pending and is not inferred from shared titles or URLs. |
+| 32 | One Result per Work | Staged; verify exact bundle | Find groups reviewed Hanuman, Katha, Isha and Taittiriya source references into single named-work results, with nine preserved Upanishad source anchors and separate edition caveats. Optional exact-listing grouping across the catalogue does not infer work identity. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
 | 35 | Spelling Suggestions | Staged; verify exact bundle | Reused the existing suggestions. At phone, tablet and desktop widths in both themes, original wording stayed in the field and URL until the visitor chose a suggestion; native-script search and ambiguous results also passed. Production parity still to verify. |
@@ -164,7 +163,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
 | 71 | Quiet Entrance | Staged; verify exact bundle | First Visit offers a silent, opt-in, finite arrival scene and an immediate direct Darshan skip. Respects reduced motion and Easy Mode, with native no-script controls. No changes to the approved literal Home. |
-| 72 | Festival Scene Changes | Audit baseline, then implement | With a reviewed New Delhi Diwali date, Auto and Original kept identical navigation geometry on Find and Tools at 320/768/1440. The approved literal Home does not load the festival runtime; wider coverage remains open. |
+| 72 | Festival Scene Changes | Staged; verify exact bundle | Sourced automatic Diwali scenes verified on seven eligible inner page layouts at 320/768/1440. Reduced motion, linked Tools controls, restoration and navigation geometry passed. The approved literal Home retains its exact original scene. |
 | 73 | Full Artwork View | Staged; verify exact bundle | Let visitors see uncropped art with its credits, away from interface overlays. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 74 | Artwork Detail Explorer | Staged; verify exact bundle | Reveal individual carvings, flowers, and ornaments in a zoomable view. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 75 | Devotional Art Gallery | Staged; verify exact bundle | Curate images by subject or artistic tradition, with captions and licensing. Codex artwork handoff passed focused tests; verify credits and final route. |
@@ -184,7 +183,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 84 | Personal Saved Shelf | Staged; verify exact bundle | Already integrated. Existing bookmarks, routines and guest favourites passed at 320 and 1440 px; cross-tab bookmark removal updated the shelf. |
 | 85 | Take Your Saved Items With You | Staged; verify exact bundle | Already integrated. Export, validation, preview and cancel, concurrent-edit detection, and quota-error recovery passed; import preserved local choices and excluded journal data. |
 | 86 | Text Comfort Controls | Staged; verify exact bundle | Reused the existing Reader size and line spacing with the independent site contrast switch. Browser verification of all three choices, including reload and turning contrast off independently, passed on the integrated Gita chapter. Production parity check remains. |
-| 87 | Captions and Transcripts | Existing or partial; verify | Original text is accessible alongside bounded verse players, and pronunciation examples have written labels. Exact transcripts/captions for chapter recordings and wider media still require source alignment. |
+| 87 | Captions and Transcripts | Staged; verify exact bundle | Two human scholar recordings have original-language text and validated whole-clip native WebVTT, plus a readable no-audio fallback. Other recordings are honestly labelled; word-level timing and universal transcript coverage are not claimed. |
 | 88 | Screen Reader Shortcuts | Staged; verify exact bundle | Jump straight to the next verse, playback controls, or sources. |
 | 89 | Simple Connection Labels | Live credit | Clearly distinguish Available Offline, Opens a New Site, and Internet Needed. |
 | 90 | Install Help for Phones | Live credit | Give a short, device-specific guide to opening the site from the home screen. |
