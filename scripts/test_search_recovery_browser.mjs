@@ -103,14 +103,20 @@ try {
   assert.match(await status.innerText(),/Could not load the works index/i);
   assert.equal(await reference.isVisible(),true,'independently available source content survives a search failure');
   const referenceHandle=await reference.elementHandle();
+  const documentTimeOrigin=await page.evaluate(()=>performance.timeOrigin);
   let documentLoads=0;
-  page.on('framenavigated',frame=>{if(frame===page.mainFrame())documentLoads++;});
+  // History API updates on this same document must not count as reloads.
+  page.on('request',request=>{
+   if(request.isNavigationRequest() && request.resourceType()==='document' &&
+      request.frame()===page.mainFrame()) documentLoads++;
+  });
   unavailable=false;
   await retry.click();
   const row=page.locator('#abp-results tr').first();
   await row.waitFor({timeout:55000});
   assert.match(await row.innerText(),/Hanuman Chalisa/i);
-  assert.equal(documentLoads,0,'retry must not reload the page');
+  assert.equal(documentLoads,0,'retry must not make a new document request');
+  assert.equal(await page.evaluate(()=>performance.timeOrigin),documentTimeOrigin,'retry must preserve the original document');
   assert.equal(await reference.evaluate((node,original)=>node===original,referenceHandle),true);
   await page.goto(base+'find/?w=zzzz99999&country=IN&language=Hindi&full=1');
   await page.waitForFunction(()=>/^0\\s+works$/i.test(document.querySelector('#abp-status')?.textContent.trim()||''));
