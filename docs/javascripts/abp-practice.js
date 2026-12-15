@@ -629,7 +629,7 @@
     } else {
       const key='hdc-reader-v1',status=q('[data-reader-status]'),previous=load(reader,status),passages=[...root.querySelectorAll('[data-reader-passage]')];
       const verseSelector=root.hasAttribute('data-reader-roman-original')
-        ? ':scope > .hdc-verse[lang="sa-Latn"]' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
+        ? ':scope > .hdc-verse:is([lang="sa-Deva"],[lang="sa-Latn"])' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
       if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector(verseSelector)?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Reading tools are unavailable for this edition. Use the original text below.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
@@ -708,6 +708,9 @@
         const credits=[meta.querySelector('[data-export-name]').textContent.trim(),
           meta.querySelector('[data-export-license]').textContent.trim(),
           ...[...meta.querySelectorAll('a[href]')].map(a=>a.textContent.trim()+': '+a.href)];
+        if (original.lang === 'sa-Deva' && root.hasAttribute('data-reader-roman-original')) {
+          credits.push('Script adaptation: Devanagari rendered from this edition’s source IAST.');
+        }
         if(!words||!credits[0]||!credits[1])return null;
         return {label, words, language:original.getAttribute('lang'), credits, url:url.href};
       }
@@ -747,7 +750,7 @@
       });
       on('[data-reader-cite]','click',async()=>{
         const href=readingLink(location.pathname,active.id);
-        const title=readerTitles[root.dataset.readerBook];
+        const title=q('[data-reader-edition-export]')?.dataset.exportBookTitle||readerTitles[root.dataset.readerBook];
         if(!href||!title)return;
         const unit=active.querySelector('h2')?.textContent.trim()||active.id;
         const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
