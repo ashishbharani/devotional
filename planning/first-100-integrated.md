@@ -5,8 +5,8 @@ One integration batch for the remaining work; original roadmap numbers and accep
 Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
 - 42 live credit
-- 9 source or verification required
-- 38 staged; verify exact bundle
+- 8 source or verification required
+- 39 staged; verify exact bundle
 - 10 audit baseline, then implement
 - 1 existing or partial; verify
 
@@ -29,6 +29,8 @@ Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb34
 Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as `8da1d9d0beb29e55a607bae0412a28fd26a8db75`. Source and accessibility review covered the new Find grouping, two deity paths and the diagram. The default strict build had 3,263 pages, zero invalid internal references and exact original YouTube destinations, with no links to gated Reader or Listen routes shown by this feature. The enabled build passed 6,182 pages with zero broken references and all 13 selected regression suites. Focused browser checks passed the five-script work grouping, Read/Source/Listen gates, two deity routes and the illustrated walkthrough. These checks do not confer final release approval.
 
 On `c66767e8b0d6326a1e7c2ae32294228449c62d51` (same source tree as tested `f9416bc87a0283e20434f55768d5168e7f964cc3`), the three actual published timing rows retained their exact times and citations; each keyboard story link opened its matching heading at three widths. Seven time-rule regressions passed. The Maheshwari guide and primary references passed focused four-width no-script checks. These are staging results, not publication approval.
+
+Candidate `b06eab1da70ac95fb9c0a7210bb85c2b7e788719` matches `ac4a75b217a1c45d943f59b217de3b027d0d1675`. Both strict builds, all 100,325 link comparisons, and zero broken references (3,263 bare-default and 6,182 enabled pages) passed. Enabled regression ran all 13 suites successfully. At four widths the Shelf and Reader passed keyboard quality changes, no duplicate player or preload, and no-script fallback; Reader native local MP3 decoding also passed. Tests verified equal decoded length and original order across 351 one-second windows. Default build withheld the audio files and Shelf as intended. No release was performed.
 
 ## Integrated sequence
 
@@ -81,7 +83,7 @@ On `c66767e8b0d6326a1e7c2ae32294228449c62d51` (same source tree as tested `f9416
 | 27 | Sleep Timer | Live credit | Pause after a chosen time or at the end of a chapter. |
 | 28 | Pronunciation Clips | Source or verification required | Short, reviewed examples for difficult sounds and words. Licensed or commissioned clips and review by a qualified speaker; no unlabelled synthetic voice. |
 | 29 | Audio Filters | Source or verification required | Find spoken reading, traditional recitation, or an explanation in a chosen language. Present only categories supported by recording metadata. |
-| 30 | Low-Data Playback | Source or verification required | Offer a smaller stream where a suitable recording allows it. True alternative encodes of licensed media; downloads must disclose size. |
+| 30 | Low-Data Playback | Staged; verify exact bundle | Soorya Hebbar’s licensed Gita Chapter 1 recitation: optional 2.11 MB MP3 versus the byte-identical 4.21 MB default. Size and CC BY-SA re-encoding disclosure, one player, no autoplay/preload, and labelled same-tab no-script link. Scope is this recording only; not an independent Sanskrit listening review. |
 
 ## 31–40 · Find and discovery
 
