@@ -28,7 +28,7 @@ If Chrome only offers **Create shortcut**, you can still add an icon. It opens t
 
 1. Open [Divine Hindu Cosmos](../../index.md) in Safari.
 2. Tap **Share** (a square with an arrow pointing up). If you don’t see it, look under Safari’s page or More menu.
-3. Scroll to **Add to Home Screen**. If it’s missing, look for **Edit Actions** at the bottom of the Share menu.
+3. Choose **Add to Home Screen**. On iPad, tap **View More** first if Safari shows it. On iPhone, if **Add to Home Screen** is missing, scroll to **Edit Actions** to add it.
 4. Turn on **Open as Web App** if it’s shown, then tap **Add**. Look for **Divine Hindu Cosmos** on your Home Screen.
 
 [Apple Help for iPhone](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/26/ios/26)
