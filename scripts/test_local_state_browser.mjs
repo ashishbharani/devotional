@@ -14,6 +14,21 @@ const fixtures={
  'hdc-japa-history-v1':{schema:1,sessions:[]},
  'hdc-section-shortcuts-v1':{schema:1,paths:[]},
 };
+// Visit each feature's real route so deferred consumers register their own
+// validators. Never synthesize validation rules or eagerly load app code here.
+const consumerRoutes={
+ 'hdc-sanctuary-v1':'reader/bhagavad-gita/chapter-2/',
+ 'hdc-reader-v1':'reader/bhagavad-gita/chapter-2/',
+ 'hdc-journey-state-v1':'journeys/',
+ 'hdc-journey-routines-v1':'journeys/',
+ 'hdc-japa-history-v1':'japa-counter/',
+};
+async function waitForConsumer(page,key){
+ await page.waitForFunction(key=>{
+  try{return Boolean(window.hdcLocalState?.create({key}));}
+  catch(error){if(error.code==='unsupported')return false;throw error;}
+ },key);
+}
 try{
  const context=await browser.newContext({serviceWorkers:'block'}),errors=[];
  context.on('page',page=>page.on('pageerror',error=>errors.push(error.message)));
@@ -21,6 +36,8 @@ try{
  const page=await context.newPage(),other=await context.newPage();
  await page.goto(base);await other.goto(base);
  for(const [key,fixture] of Object.entries(fixtures)){
+  await page.goto(base+(consumerRoutes[key]||''));
+  await waitForConsumer(page,key);
   const value={...fixture,extraEnvelope:{keep:['unknown nested data']}};
   // Exercise the real consumer's validator, not a permissive testing substitute.
   await page.evaluate(({key,value})=>{
@@ -65,13 +82,13 @@ try{
  // Actual UI regression for AF1: preserve both library envelope and row fields.
  const libraryKey='hdc-journey-routines-v1';
  await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key:libraryKey,value:{...fixtures[libraryKey],extraEnvelope:{keep:true}}});
- await page.goto(base+'journeys/');await page.locator('[data-routine-name]').fill('New synthetic routine');await page.locator('[data-routine-library-save]').click();
+ await page.goto(base+'journeys/');await waitForConsumer(page,libraryKey);await page.locator('[data-routine-name]').fill('New synthetic routine');await page.locator('[data-routine-library-save]').click();
  let saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),libraryKey);
  assert.deepEqual(saved.extraEnvelope,{keep:true});assert.deepEqual(saved.routines[0].extra,{keep:true});assert.equal(saved.routines.length,2);
  // Actual UI regression for AF2: unfamiliar reader fields survive bookmark edits.
  const readerKey='hdc-reader-v1';
  await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key:readerKey,value:{...fixtures[readerKey],sourceMetadata:{keep:true}}});
- await page.goto(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');await page.locator('[data-bookmark]').click();
+ await page.goto(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');await waitForConsumer(page,readerKey);await page.locator('[data-bookmark]').click();
  saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),readerKey);
  assert.deepEqual(saved.sourceMetadata,{keep:true});assert.equal(saved.bookmark,true);
  // Actual UI regression for AF3: failed Finish then newer external history.
