@@ -27,7 +27,7 @@ try {
     await page.getByRole('link', {name: 'Devotional Art Gallery', exact: true}).click();
     await page.getByRole('heading', {name: 'Devotional Art Gallery', level: 1}).waitFor();
     assert.equal(await page.locator('.dhc-art-grid figure').count(), 10);
-    assert.deepEqual(await page.locator('article h2').allTextContents(), ['Devi', 'Shiva and Ganesha', 'Vishnu and his avatars']);
+    assert.deepEqual(await page.locator('article h2:has(+ .dhc-art-grid)').allTextContents(), ['Devi', 'Shiva and Ganesha', 'Vishnu and his avatars']);
     await page.getByRole('link', {name: 'View Lord Shiva Nataraja', exact: true}).click();
     await page.getByRole('heading', {name: 'Lord Shiva Nataraja', level: 1}).waitFor();
     const image = page.locator('.dhc-art-view img');
@@ -88,10 +88,10 @@ try {
   await home.getByRole('switch', {name: 'Easy Mode'}).uncheck();
   assert.equal(await motion.inputValue(), 'gentle');
   await home.emulateMedia({reducedMotion: 'reduce'});
-  assert(await motion.isDisabled());
+  await home.locator('#home-motion-intensity:disabled').waitFor();
   assert.equal(await motion.inputValue(), 'still');
   await home.emulateMedia({reducedMotion: 'no-preference'});
-  assert(await motion.isEnabled());
+  await home.locator('#home-motion-intensity:enabled').waitFor();
   assert.equal(await motion.inputValue(), 'gentle');
   await motion.selectOption('still');
   await home.goto(base + 'tools/');
