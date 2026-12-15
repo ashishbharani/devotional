@@ -104,9 +104,7 @@ self.addEventListener("fetch", (event) => {
   // book pages; they are not navigation-mode requests. Never prefetch books.
   const readerRoute = /^reader\/([a-z0-9-]+)\/(?:chapter-[1-9]\d*\/(?:part-[1-9]\d*\/)?)?(?:index\.html)?$/.exec(url.pathname.slice(scopeUrl.pathname.length));
   const readerHtml = readerRoute && READER_BOOKS.has(readerRoute[1]);
-  const shelfPath = "tools/offline-shelf/";
-  const offlineShelf = SHELL.includes(shelfPath) && url.pathname === scopeUrl.pathname + shelfPath;
-  if (request.mode === "navigate" || readerHtml || offlineShelf) {
+  if (request.mode === "navigate" || readerHtml) {
     event.respondWith(networkFirst(request, true));
     return;
   }

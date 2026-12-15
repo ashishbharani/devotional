@@ -1419,7 +1419,7 @@ def page_favourites(d):
 
 def page_offline(d, base_path):
     shelf_path = esc(base_path.rstrip('/') + '/tools/offline-shelf/')
-    shelf_link = (f'<p><a class="abp-btn" href="{shelf_path}">Open Offline Shelf</a></p>'
+    shelf_link = (f'<p><a class="abp-btn" href="{shelf_path}" target="_self">Open Offline Shelf</a></p>'
                   if offline_shelf_enabled() else '')
     return titlebar("You are offline", "Previously visited pages may still be available", "abp-titlebar--sand") + (
         '<div class="abp-offline" markdown="0">'
@@ -1734,7 +1734,7 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "- [Personal Saved Shelf](saved-shelf/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
-            "- [Offline Shelf](offline-shelf/index.md)" if offline_shelf_enabled() else "")
+            '- [Offline Shelf](offline-shelf/index.md){ target="_self" }' if offline_shelf_enabled() else "")
         markdown = markdown.replace("<!-- DHC_SITE_UPDATES_LINK -->",
             "[What’s new on Divine Hindu Cosmos](../site-updates/index.md)"
             if online_darshan_preview_enabled(config) else "")
@@ -1789,7 +1789,7 @@ def on_page_markdown(markdown, page, config, **kw):
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
     if page.file.src_uri == "tools/saved-shelf/index.md":
         markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
-            "[Open Offline Shelf](../offline-shelf/index.md)" if offline_shelf_enabled() else "")
+            '[Open Offline Shelf](../offline-shelf/index.md){ target="_self" }' if offline_shelf_enabled() else "")
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
         markdown = markdown.replace("<!-- HDC_DISCOVERY_START -->", discovery_start(load()))
         markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
@@ -2055,6 +2055,7 @@ def on_post_build(config, **kw):
         (site / "assets" / "section-shortcuts.json").write_text(json.dumps(shortcut_registry, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         shell.extend(["stylesheets/practice.css", "reader/", "journeys/", "explore/", "japa-counter/"])
         if offline_shelf_enabled():
+            # Shelf links use document navigation so the existing worker can open this shell entry offline.
             shell.append("tools/offline-shelf/")
         shell.append("stylesheets/living-festivals.css" if LIVING_FESTIVAL_PREVIEW else "stylesheets/festivals.css")
         # Material requests these even on an offline shell page. Keep its

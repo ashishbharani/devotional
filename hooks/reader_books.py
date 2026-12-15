@@ -84,7 +84,7 @@ def offline_gita_link(book, page, relative):
             '<div class="hdc-practice-controls">'
             f'<button type="button" data-save-offline data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
             f'<a class="abp-btn" href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
-            f'<a class="abp-btn" href="{html.escape(shelf)}">Open Offline Shelf</a></div>'
+            f'<a class="abp-btn" href="{html.escape(shelf)}" target="_self">Open Offline Shelf</a></div>'
             '<p data-offline-save-status role="status"></p></div>')
 
 
