@@ -31,6 +31,8 @@
     const $ = (id) => root.querySelector("#" + id);
     const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), country = $("abp-country"), form = $("abp-form");
     const status = $("abp-status"), out = $("abp-results");
+    const combine = $("abp-combine-listings");
+    if (combine) $("abp-combine-listing-controls").hidden = false;
     const recentPanel = root.querySelector('[data-recent-finds]');
     if (recentPanel) import(new URL('javascripts/dhc-recent-finds.mjs', siteRoot))
       .then(module => { if (root.isConnected) module.initRecentFinds(root, siteRoot, out); })
@@ -44,6 +46,9 @@
     let legacyTier = initialParams.get('tier') || '';
 
     const quick = JSON.parse(root.dataset.quickSearch);
+    const workIdentity = JSON.parse(root.dataset.workIdentity || '{"sources":{}}');
+    const reviewedByEntry = new Map(Object.values(workIdentity.reviewedGroups || {})
+      .flatMap(group => Object.keys(group.sources).map(id => [id, group])));
     let data = quick, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     let forceFull = initialParams.get('full') === '1';
     const langOrder = data.langs.map((l, i) => [l, i]).sort((a, b) => a[0].localeCompare(b[0]));
@@ -117,6 +122,10 @@
       };
       add(isHanuman ? 'View exact catalogue reference' : 'Read original here', ref[2]);
       if (isHanuman) add('Search recordings on YouTube', ref[3]);
+      else {
+        if (workIdentity.gitaListen) add('Listen to Chapter 1 · Sanskrit recording', new URL(workIdentity.gitaListen, siteRoot).href);
+        if (workIdentity.gitaSource) add('Source · Reader edition manifest', new URL(workIdentity.gitaSource, siteRoot).href);
+      }
       exactSource.replaceChildren(heading, text, actions);
       exactSource.hidden = false;
     }
@@ -134,7 +143,55 @@
     let hits = [], shown = 0;
     const readerRoutes = new Map(JSON.parse(root.dataset.readerRoutes || "[]").map(([title, path]) => [title.toLowerCase(), path]));
 
-    function row(w, i, reason) {
+    function groupWorkHits(rawHits, works, known) {
+      const results = [], sources = [];
+      let position = -1;
+      for (const hit of rawHits) {
+        const id = works[hit.index][6];
+        if (!Object.hasOwn(workIdentity.sources, id)) { results.push(hit); continue; }
+        sources.push(id);
+        // Keep the first hit's rank. Prefer the canonical row only when it
+        // matched these filters, so narrower queries retain their provenance.
+        if (position === -1) position = results.push(hit) - 1;
+        else if (id === workIdentity.primary) results[position] = hit;
+      }
+      if (position !== -1) {
+        results[position] = {...results[position], workSources: sources};
+        if (known?.kind === 'hanuman' && (!known.requested || known.requested === 'awadhi')) sourceCard(null);
+      }
+      const reviewedHits = [], positionByGroup = new Map();
+      for (const hit of results) {
+        const id = works[hit.index][6], group = reviewedByEntry.get(id);
+        if (!group) { reviewedHits.push(hit); continue; }
+        const existing = positionByGroup.get(group);
+        if (existing) existing.reviewed.ids.push(id);
+        else {
+          const row = {...hit, reviewed: {group, ids: [id]}};
+          reviewedHits.push(row);
+          positionByGroup.set(group, row);
+        }
+      }
+      if (!combine?.checked) return reviewedHits;
+      const byListing = new Map(), grouped = [];
+      for (const hit of reviewedHits) {
+        // Already-supported, independently sourced original-work cards keep
+        // their own reviewed identity and behaviour.
+        if (hit.workSources || hit.reviewed) { grouped.push(hit); continue; }
+        const w = works[hit.index];
+        const key = JSON.stringify([w[0], w[1], w[2], w[3], w[4],
+          Array.isArray(w[7]) ? [...w[7]].sort() : null]);
+        const previous = byListing.get(key);
+        if (previous === undefined) {
+          byListing.set(key, grouped.length);
+          grouped.push({...hit, matchingListings: []});
+        } else {
+          grouped[previous].matchingListings.push(w);
+        }
+      }
+      return grouped;
+    }
+
+    function row(w, i, {reason, workSources, matchingListings, reviewed}) {
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
@@ -145,27 +202,51 @@
 
       const workCountries = Array.isArray(w[7]) ? w[7] : data.countries?.baseline ? [data.countries.baseline] : [];
       const countryText = (workCountries.length ? workCountries : ['unverified']).map(countryLabel).join(', ');
-      const readerPath = readerRoutes.get(w[0].toLowerCase());
+      const titleKey = w[0].toLowerCase();
+      const readerPath = workSources ? (workIdentity.read && new URL(workIdentity.read, siteRoot).href)
+        : titleKey === 'hanuman chalisa' ? '' : readerRoutes.get(titleKey);
       const readHere = readerPath ? `<br><a class="abp-reading-link"${recordOpen} href="${esc(readerPath)}" aria-label="Read ${esc(w[0])} here, original text">Read original here</a>` : "";
       const favourite = window.abpFavourites?.buttonHTML({
         id: w[6], title: w[0], category: place[3] || String(place[1]), group: grp,
         language: data.langs[w[2]], form: data.forms[w[3]], tier: w[4],
         location: place[0], youtube: href,
       }) || "";
+      const title = `<span class="abp-work-title">${highlight(w[0], q.value)}</span>`;
+      const listen = `<a${recordOpen} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}">` +
+        `<span class="abp-play" aria-hidden="true"></span>${workSources ? 'Search recordings on YouTube' : title}</a>`;
+      const primarySource = workIdentity.sources[w[6]];
+      const otherSources = workSources?.filter(id => id !== w[6]) || [];
+      const moreSources = otherSources.length ? `<details><summary>Other source entries (${otherSources.length})</summary><ul>${otherSources.map(id => {
+        const source = workIdentity.sources[id];
+        return `<li><a href="${esc(new URL(source.url, siteRoot).href)}">${esc(source.group)} · v15 p. ${source.page}</a></li>`;
+      }).join('')}</ul></details>` : '';
+      const verifiedRefs = reviewed ? `<details data-reviewed-work><summary>Reviewed catalogue references (${reviewed.ids.length})</summary>
+        <p>These references name the same text. Their editions and recordings are not assumed identical.
+        <a href="${esc(reviewed.group.authority)}">Consult an independent text source</a>.</p><ul>
+        ${reviewed.ids.map(id => {
+          const ref = reviewed.group.sources[id];
+          return `<li><a href="${esc(new URL(ref.url,siteRoot).href)}">${esc(ref.group)} · v15 p. ${esc(ref.page)}</a></li>`;
+        }).join('')}</ul></details>` : '';
+      const matching = matchingListings?.length ? `<details><summary>Matching catalogue listings (${matchingListings.length + 1})</summary><ul>${[w, ...matchingListings].map(entry => {
+        const scope = Array.isArray(entry[5]) ? entry[5] : data.places[entry[5]];
+        const link = new URL(scope[0], siteRoot);
+        link.hash = `work-${entry[6]}`;
+        return `<li><a href="${esc(link.href)}">${esc(scope[2])} · ${esc(entry[6])}</a></li>`;
+      }).join('')}</ul></details>` : '';
       return (
-        `<tr role="row"${recordAttrs}><td role="cell" class="n">${i + 1}</td>` +
-        `<th role="rowheader" scope="row" class="w"><a${recordOpen} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}"><span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">${highlight(w[0], q.value)}</span></a>${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
+        `<tr role="row"${recordAttrs}${workSources ? ' data-work-result' : ''}><td role="cell" class="n">${i + 1}</td>` +
+        `<th role="rowheader" scope="row" class="w">${workSources ? title + '<small>Original Awadhi</small>' : ''}${listen}${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
-        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${new URL(place[0], siteRoot).href}">${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
-        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small></td></tr>`
+        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${esc(new URL(primarySource?.url || place[0], siteRoot).href)}">${workSources ? 'Source · ' : ''}${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
+        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}${verifiedRefs}${matching}</td></tr>`
       );
     }
 
     function renderMore() {
       const next = hits.slice(shown, shown + BATCH());
-      out.insertAdjacentHTML("beforeend", next.map((hit, i) => row(quickRows ? quickRows[hit.index] : data.works[hit.index], shown + i, hit.reason)).join(""));
+      out.insertAdjacentHTML("beforeend", next.map((hit, i) => row(quickRows ? quickRows[hit.index] : data.works[hit.index], shown + i, hit)).join(""));
       window.abpFavourites?.paintButtons(out);
       if (window.abpI18n) window.abpI18n.translate(out);
       // The existing transliterator intentionally replaces title text. Apply
@@ -174,7 +255,7 @@
       shown += next.length;
       more.hidden = shown >= hits.length;
       if (hits.length) status.textContent = quickMode
-        ? `${hits.length.toLocaleString()} exact catalogue ${hits.length === 1 ? 'entry' : 'entries'} · ${shown.toLocaleString()} ${t("shown")}`
+        ? `${hits.length.toLocaleString()} exact ${hits.length === 1 ? 'result' : 'results'} · ${shown.toLocaleString()} ${t("shown")}`
         : `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
       more.textContent = `${t("showMore")} (${(hits.length - shown).toLocaleString()})`;
     }
@@ -317,7 +398,7 @@
           if (known?.requested) exact = exact.filter(work =>
             (quick.langs[work[2]] || '').toLowerCase() === known.requested);
           quickRows = exact;
-          hits = exact.map((_, index) => ({ index, reason: 'Exact catalogue title' }));
+          hits = groupWorkHits(exact.map((_, index) => ({ index, reason: 'Exact catalogue title' })), exact, known);
           if (hits.length) renderMore();
           else status.textContent = 'See the original reference above. Search the full catalogue for other editions and variants.';
           setURL(historyMode, filters);
@@ -354,7 +435,7 @@
       if (current !== sequence || !root.isConnected) return;
       out.replaceChildren();
       quickRows = null;
-      hits = result.hits;
+      hits = groupWorkHits(result.hits, data.works, known);
       shown = 0;
       group('abp-search-identities', 'Deities and Divine Identities', result.identities.map(e =>
         `<li><a href="${esc(searchURL(e.name, e.id))}">${esc(e.name)}</a><small>Matched name: ${esc(e.matched)}${e.corrected ? ' (likely spelling correction)' : ''}</small><small>${esc(e.context)}${e.ambiguous ? ' · Choose an identity to disambiguate' : ''}</small></li>`));
@@ -416,6 +497,7 @@
     }
 
     more.addEventListener("click", renderMore);
+    combine?.addEventListener("change", () => { clearTimeout(timer); run(false, explicitlyRequested); });
     const submit = () => { clearTimeout(timer); run('push', true); };
     $("abp-exact-submit").addEventListener('click', submit);
     fullButton.addEventListener('click', () => { forceFull = true; submit(); });

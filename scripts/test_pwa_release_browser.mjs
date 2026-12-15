@@ -69,8 +69,29 @@ const browser=await chromium.launch(),base='http://127.0.0.1:4337/devotional/';
 await mkdir('work/release-qa',{recursive:true});
 const report={scope:'Local lab only. Not physical-device installation, field LCP/INP/CLS or authenticated sync certification.',bytes:0,lab:[]};
 try{
- for(const path of ['docs/javascripts/abp-local-state.js','docs/javascripts/abp-practice.js','docs/javascripts/abp-festivals.js','docs/javascripts/abp-journeys.js','docs/javascripts/abp-discovery.js','docs/javascripts/abp-sharing.js','docs/javascripts/abp-japa-history.js','docs/javascripts/abp-section-shortcuts.js','docs/stylesheets/practice.css','docs/stylesheets/festivals.css','docs/assets/festivals/themes.mjs'])report.bytes+=(await stat(path)).size;
- assert.ok(report.bytes<100*1024,'incremental feature code stays below the explicit 100 KiB source budget');
+ const toolsMarkup=await readFile('site/tools/index.html','utf8');
+ const living=/src="[^"]*abp-living-festivals[.]js/.test(toolsMarkup);
+ const initial = ['javascripts/abp-local-state.js','javascripts/abp-practice-loader.js','javascripts/abp-discovery.js',
+  'javascripts/abp-sharing.js','javascripts/abp-japa-history.js','javascripts/abp-section-shortcuts.js','stylesheets/practice.css',
+  ...(living?['javascripts/abp-living-festivals.js','stylesheets/living-festivals.css','assets/festivals/living-scheduler.mjs','assets/festivals/living-presentation.mjs']:
+  ['javascripts/abp-festivals.js','stylesheets/festivals.css','assets/festivals/themes.mjs'])];
+ for(const path of initial) report.bytes+=(await stat('docs/'+path)).size;
+ assert.ok(report.bytes<100*1024,'initial practice source stays below the existing 100 KiB budget');
+ report.deferred={reader:(await stat('docs/javascripts/abp-practice.js')).size,journey:(await stat('docs/javascripts/abp-journeys.js')).size};
+ assert.ok(report.deferred.reader<50*1024&&report.deferred.journey<25*1024,'cap each deferred module');
+ {
+  const lazy=await browser.newContext({serviceWorkers:'block'});
+  const page=await lazy.newPage(), requests=[];
+  page.on('request', request=>requests.push(new URL(request.url()).pathname));
+  await page.goto(base+'find/');
+  assert.ok(!requests.some(x=>x.endsWith('/abp-practice.js')||x.endsWith('/abp-journeys.js')),'non-practice pages load neither deferred module');
+  await page.goto(base+'reader/bhagavad-gita/chapter-2/');
+  await page.waitForFunction(()=>[...document.scripts].some(el=>el.src.endsWith('/abp-practice.js')));
+  await page.goto(base+'journeys/');
+  await page.locator('[data-journey-ready]').waitFor({state:'attached'});
+  assert.ok(requests.some(x=>x.endsWith('/abp-journeys.js')),'Journey module loads when requested');
+  await lazy.close();
+ }
  const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir('site/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
  const bundled=JSON.parse(await readFile('site/assets/stylesheet-bundle.json','utf8'));
  helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
@@ -96,7 +117,7 @@ try{
     if(entry.value>.05&&window.__lab.sources.length<8)window.__lab.sources.push({startTime:entry.startTime,value:entry.value,nodes:entry.sources.map(s=>({tag:s.node?.nodeName,id:s.node?.id,class:s.node?.getAttribute?.('class'),previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});
    }}).observe({type:'layout-shift',buffered:true});}catch(_){}
   });
-  await page.goto(base);await page.locator('.udhc-hero-art img').evaluate(img=>img.decode());
+  await page.goto(base);await page.locator('img[src$="dhc-ghat-welcome.webp"], .udhc-hero-art img').first().evaluate(img=>img.decode());
   // A declared observation interval, not a readiness workaround. Snapshot before
   // screenshot capture so its instrumentation is outside the measurement.
   await page.waitForTimeout(1000);

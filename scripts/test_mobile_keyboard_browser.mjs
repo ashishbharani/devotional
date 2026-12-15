@@ -7,10 +7,22 @@ const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{.
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
 const browser=await chromium.launch(),base='http://127.0.0.1:4351/devotional/';await mkdir('work/mobile-keyboard',{recursive:true});
 try{
+ for(const width of [320,768,1440]){
+  const fallback=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false,serviceWorkers:'block'});
+  const home=await fallback.newPage();
+  await home.goto(base);
+  const literal=home.getByRole('navigation',{name:'Main navigation',exact:true});
+  if(await literal.count()&&await home.locator('#__search').count()===0){
+   const find=literal.getByRole('link',{name:'Find',exact:true});
+   await find.press('Enter');
+   await home.waitForURL(/\/find\/$/);
+  }
+  await fallback.close();
+ }
  for(const width of [320,375,768,1024,1440])for(const theme of ['abp-light','abp-dark']){
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<=768,hasTouch:width<=1024,serviceWorkers:'block',reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
-  await page.goto(base);await page.evaluate(t=>document.body.setAttribute('data-md-color-scheme',t),theme);
+  await page.goto(base+'find/');await page.evaluate(t=>document.body.setAttribute('data-md-color-scheme',t),theme);
   assert.equal(await page.locator('#__search').count(),1,'reuse the original toggle, never duplicate IDs');
   assert.equal(await page.locator('[data-md-toggle=search]').evaluate(el=>el.parentElement===document.querySelector('.hdc-header').parentElement),true,'native search CSS sibling contract');
   const input=page.locator('.md-search__input'),opener=page.locator('.hdc-header .md-header__button[for="__search"]');

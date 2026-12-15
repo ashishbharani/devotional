@@ -50,6 +50,44 @@ def addition_assets():
             yield ADDITIONS / entry["download"]
 
 
+@cache
+def offline_gita_chapters():
+    """On-demand plain text. Do not add full books to the PWA install cache."""
+    if not verse_index_enabled():
+        return {}
+    source = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))["sources"]["gita"]
+    origin = f'{source["repository"]}/blob/{source["commit"]}/{source["path"]}'
+    notice = (DATA / "GITA-UNLICENSE.txt").read_text(encoding="utf-8").strip()
+    gita = next(book for book in load_books() if book["id"] == "bhagavad-gita")
+    return {
+        chapter["number"]: ("Divine Hindu Cosmos · Bhagavad Gita\n"
+            f'{chapter["title"]} · Original Sanskrit\n'
+            f'Source: {origin}\n'
+            'This is the same chapter text as Sacred Reader. No translation is included.\n\n'
+            + '\n\n'.join(f'{v["label"]}\n{v["text"]}' for v in chapter["passages"])
+            + '\n\nSource reuse notice\n' + notice + '\n').encode("utf-8")
+        for chapter in gita["chapters"]
+    }
+
+
+def offline_gita_link(book, page, relative):
+    if book["id"] != "bhagavad-gita" or not verse_index_enabled():
+        return ""
+    chapter = page["chapter"]["number"]
+    payload = offline_gita_chapters()[chapter]
+    size = len(payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    path = relative("assets/reader-offline").rstrip("/") + f"/bhagavad-gita-chapter-{chapter}.txt"
+    shelf = relative("tools/offline-shelf")
+    return ('<div data-offline-save>'
+            f'<p>Sanskrit chapter · Plain text, {size:,} bytes.</p>'
+            '<div class="hdc-practice-controls">'
+            f'<button type="button" data-save-offline data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
+            f'<a class="abp-btn" href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
+            f'<a class="abp-btn" href="{html.escape(shelf)}" target="_self">Open Offline Shelf</a></div>'
+            '<p data-offline-save-status role="status"></p></div>')
+
+
 def source_credit(book, relative):
     entry = book.get("edition")
     if not entry:
@@ -60,8 +98,11 @@ def source_credit(book, relative):
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
         license_url = asset + license_url
+    adaptation = ('<p>Devanagari display transliterated from the credited source IAST. The edition’s reuse terms apply.</p>'
+                  if roman_sanskrit(book) else '')
     return (f'<details class="hdc-practice-details hdc-reader-credit"><summary>Edition and reuse</summary>'
             f'<p>{esc(entry["languageLabel"])}. {esc(entry["note"])}</p>'
+            + adaptation +
             f'<p><a href="{esc(entry["sourceUrl"])}">{esc(entry["credit"])}</a> · '
             f'<a href="{esc(license_url)}">{esc(entry["license"])}</a> · '
             f'<a href="{esc(asset + entry["download"])}">Edition data</a> · '
@@ -69,9 +110,15 @@ def source_credit(book, relative):
 
 
 def language_label(book):
+    if roman_sanskrit(book):
+        return "Sanskrit in Devanagari with source IAST"
     if book.get("edition"):
         return book["edition"]["languageLabel"]
     return "Original Awadhi and Sanskrit" if book["language"] == "awa" else "Original Sanskrit"
+
+
+def roman_sanskrit(book):
+    return book.get("language") == "sa-Latn" and bool(book.get("edition"))
 
 
 def load_books():
@@ -130,6 +177,20 @@ def pages(book):
             result.append({"path": path, "title": f"{book['title']} — {chapter['title']}" + (f" · Part {part}" if part > 1 else ""),
                            "chapter": chapter, "part": part, "passages": chapter["passages"][start:start + size]})
     return result
+
+
+def saved_passage_index(books):
+    """Resolve older bookmarks by stable ID without depending on a stored URL."""
+    routes, passages = [], {}
+    for book in books:
+        for page in pages(book):
+            route = len(routes)
+            routes.append([page["path"], book["title"]])
+            for passage in page["passages"]:
+                if passage["id"] in passages:
+                    raise ValueError(f'Duplicate saved passage ID: {passage["id"]}')
+                passages[passage["id"]] = [route, passage["label"]]
+    return {"routes": routes, "passages": passages}
 
 
 def verse_index_groups(books):
@@ -212,6 +273,41 @@ def verse_index_page(books):
 
 
 
+def reading_level_guide():
+    """Curate entry points, not a difficulty rating for entire sacred texts."""
+    levels = (
+        ("introductory", "Introductory", (
+            ("Read one passage on action and its fruits", "bhagavad-gita/chapter-2/#gita-2-47",
+             "Bhagavad Gita 2.47. Start with a single verse rather than a whole chapter."),
+            ("Read Hanuman Chalisa", "hanuman-chalisa/chapter-1/",
+             "Read the complete Awadhi text on one page, one couplet or verse at a time."),
+        )),
+        ("intermediate", "Intermediate", (
+            ("Follow a Reading Plan", "reading-plans/", "Return for a passage each day, with no daily deadline."),
+            ("Read Bhagavad Gita, Chapter 2", "bhagavad-gita/chapter-2/", "Read the whole dialogue around the introductory verse."),
+        )),
+        ("specialist", "Specialist", (
+            ("Compare Gita verse numbering", "compare-gita-editions/", "Check how references correspond across two editions."),
+            ("Browse the Verse Index", "verse-index/", "Find exact references across hosted editions."),
+        )),
+    )
+    options = ''.join(f'<option value="{key}">{label}</option>' for key, label, _ in levels)
+    out = ['<details class="hdc-practice-details" data-reader-level-guide>',
+           '<summary>Find reading by level</summary>',
+           '<p>Choose how much context or detail you want today. These labels describe the reading task, '
+           'not the value or difficulty of a scripture. The linked passages may be in the original language.</p>',
+           '<div class="hdc-practice-controls" data-reader-level-controls hidden>'
+           '<label for="hdc-reading-level">Reading level</label><select id="hdc-reading-level" data-reader-level-select><option value="">All levels</option>'
+           + options + '</select></div><p data-reader-level-status role="status"></p>']
+    for key, label, entries in levels:
+        out.append(f'<div data-reader-level="{key}"><h3>{label}</h3><ul>')
+        for title, href, note in entries:
+            out.append(f'<li><a href="{href}">{title}</a> · {note}</li>')
+        out.append('</ul></div>')
+    out.append('</details>')
+    return ''.join(out)
+
+
 def hub():
     from hooks.reader_translations import review_inventory
     books = load_books()
@@ -224,11 +320,15 @@ def hub():
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
            *([verse_index_form(books)] if verse_index_enabled() else []),
+           *(['<p><a href="prayer-stories/">Stories Behind the Prayers</a> · '
+              '<a href="sacred-symbols/">Sacred Symbols Guide</a></p>'] if verse_index_enabled() else []),
            *(['<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
            *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
            '<h2>Choose a book</h2>',
-           '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p><div class="hdc-reader-books">']
+           '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p>',
+           *([reading_level_guide()] if verse_index_enabled() else []),
+           '<div class="hdc-reader-books">']
     for book in books:
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
         title = html.escape(book["title"])
@@ -267,7 +367,10 @@ def contents(book):
         return (f'# {book["title"]}\n\n<p><a href="../">All books</a></p>'
                 '<p>Read the two opening dohas, all 40 chaupais and the closing doha together in the original Awadhi.</p>'
                 '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + credit)
-    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>', '<h2>Choose a chapter</h2><div data-book-contents>']
+    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>']
+    if roman_sanskrit(book):
+        out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
+    out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
     for chapter in book['chapters']:
         groups.setdefault(chapter.get('group','Chapters'),[]).append(chapter)
@@ -338,12 +441,55 @@ def recording_shelf_enabled():
     return additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1" and gita_recording() is not None
 
 
+GITA_LOW_DATA_ASSET = "assets/reader-audio/gita-chapter-1-hebbar-low-data.mp3"
+
+
+@cache
+def gita_low_data_recording():
+    original = gita_recording()
+    path = ROOT / "data" / "reader-audio" / "gita-chapter-1-low-data.json"
+    alternate = json.loads(path.read_text(encoding="utf-8"))
+    if (not original or not isinstance(alternate, dict)
+            or set(alternate) != {"file", "sha256", "derivedFromSha256", "changes"}
+            or not all(isinstance(value, str) and value.strip() for value in alternate.values())
+            or alternate["file"] != Path(GITA_LOW_DATA_ASSET).name
+            or alternate["derivedFromSha256"] != original["sha256"]):
+        raise ValueError("Gita Chapter 1 low-data audio must identify its verified original")
+    asset = ROOT / "docs" / GITA_LOW_DATA_ASSET
+    with asset.open("rb") as media:
+        if hashlib.file_digest(media, "sha256").hexdigest() != alternate["sha256"]:
+            raise ValueError("Gita Chapter 1 low-data audio checksum mismatch")
+    original_bytes = (asset.parent / original["file"]).stat().st_size
+    low_data_bytes = asset.stat().st_size
+    if not 0 < low_data_bytes < original_bytes:
+        raise ValueError("Gita Chapter 1 low-data audio must be smaller than its original")
+    return alternate, original_bytes, low_data_bytes
+
+
+def recording_formats(original_url, alternate_url):
+    alternate, original_bytes, low_data_bytes = gita_low_data_recording()
+    original_size = f"{original_bytes / 1_000_000:.2f} MB"
+    low_data_size = f"{low_data_bytes / 1_000_000:.2f} MB"
+    reduction = f"{1 - low_data_bytes / original_bytes:.0%} smaller"
+    q = html.escape
+    return f"""<div data-recording-formats hidden>
+<div class="hdc-practice-controls"><label>Recording version <select data-recording-version>
+<option value="{q(original_url)}">Original MP3 · {original_size}</option>
+<option value="{q(alternate_url)}">Low-data MP3 · {low_data_size} ({reduction})</option>
+</select></label></div>
+<p>{q(alternate["changes"])}</p><p data-recording-format-status role="status"></p>
+</div>
+<noscript><p><a href="{q(alternate_url)}" target="_self">Open low-data MP3 · {low_data_size} ({reduction} than the {original_size} original)</a>.
+{q(alternate["changes"])}</p></noscript>"""
+
+
 def recording_shelf():
     recording = gita_recording()
     if not recording:
         raise ValueError("The recording shelf requires a verified recording")
     q = html.escape
-    media = "../../assets/reader-audio/" + q(recording["file"])
+    media = "../../assets/reader-audio/" + recording["file"]
+    formats = recording_formats(media, "../../" + GITA_LOW_DATA_ASSET)
     return f"""
 <section class="hdc-practice hdc-recording-shelf" aria-labelledby="recording-shelf-start" markdown="0">
 <h1 id="recording-shelf-start">Licensed Recording Shelf</h1>
@@ -351,8 +497,9 @@ def recording_shelf():
 <article aria-labelledby="recording-gita-chapter-one">
 <h2 id="recording-gita-chapter-one">Bhagavad Gita · Chapter 1</h2>
 <p>Sanskrit recitation by {q(recording["credit"])}. This chapter recording is not synchronized verse by verse.</p>
-<audio controls preload="none" aria-label="Bhagavad Gita Chapter 1, Sanskrit recitation" data-recording-shelf-audio src="{media}">
-Your browser cannot play this recording. <a href="{media}">Open the audio file</a>.
+{formats}
+<audio controls preload="none" aria-label="Bhagavad Gita Chapter 1, Sanskrit recitation" data-recording-shelf-audio src="{q(media)}">
+Your browser cannot play this recording. <a href="{q(media)}">Open the audio file</a>.
 </audio>
 <ul>
 <li><a href="../../reader/bhagavad-gita/chapter-1/">Read Chapter 1 in Sacred Reader</a></li>
@@ -370,6 +517,7 @@ def listen_panel(book, page, relative):
         return ""
     repeat = ""
     recite = ""
+    queue = ""
     if os.getenv("HDC_ROUND2_PREVIEW") == "1":
         repeat = """<p data-listen-repeat-option hidden><label for="hdc-listen-repeat">
 <input id="hdc-listen-repeat" type="checkbox" data-listen-repeat aria-describedby="hdc-listen-repeat-help"> Repeat this passage</label>
@@ -379,6 +527,21 @@ def listen_panel(book, page, relative):
 <p id="hdc-listen-recite-help">Device read-aloud pauses for you after each passage. No microphone or recording is used.</p>
 <button type="button" data-listen-recite-next hidden>Play next passage</button>
 </div>"""
+        chapters = [chapter["number"] for chapter in book.get("chapters", [])]
+        if book["id"] == "bhagavad-gita" and len(chapters) > 1:
+            options = "".join(f'<option value="{number}">Chapter {number}</option>' for number in chapters)
+            queue = f"""<details class="hdc-practice-details" id="reader-chapter-queue" data-listen-queue
+ data-chapter="{page["chapter"]["number"]}" data-chapter-base="{html.escape(relative("reader/bhagavad-gita"))}" hidden>
+<summary>Audio chapter queue</summary>
+<p>Plan a sequence for device read-aloud in this browser. Open a chapter and press Play when you are ready.</p>
+<div class="hdc-practice-controls">
+<label>Chapter to queue <select data-queue-select>{options}</select></label>
+<button type="button" data-queue-add>Add chapter</button>
+</div>
+<ol data-queue-items></ol>
+<p><a class="abp-btn" data-queue-next hidden>Open next queued chapter</a></p>
+<p data-queue-status role="status"></p>
+</details>"""
     device = """<details class="hdc-practice-details" data-listen-device hidden><summary>Device read-aloud</summary>
 <p>Spoken by an installed voice, not a traditional chant. Only a voice matching the text language is used.</p>
 <div class="hdc-practice-controls">
@@ -393,14 +556,17 @@ def listen_panel(book, page, relative):
 </div>
 <p data-listen-progress></p><p data-listen-status role="status" aria-live="polite"></p>
 <p>Pausing keeps your passage. Play starts that passage again.</p>
-""" + repeat + recite + "</details>"
+""" + repeat + recite + queue + "</details>"
     esc = html.escape
     audio = ""
     recording = gita_recording() if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 1 and page["part"] == 1 else None
     if recording:
         media = relative("assets/reader-audio") + recording["file"]
+        formats = (recording_formats(media, relative("assets/reader-audio") + Path(GITA_LOW_DATA_ASSET).name)
+                   if recording_shelf_enabled() else "")
         audio = f"""<details class="hdc-practice-details" data-listen-human><summary>Human recitation</summary>
 <p>A separate human recording of Chapter 1. Playback is not synchronized to this edition’s individual passages.</p>
+{formats}
 <audio controls preload="none" data-listen-audio aria-label="Chapter 1 human recitation" src="{esc(media)}">
 Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file</a>.</audio>
 <div class="hdc-practice-controls" data-listen-human-options hidden>
@@ -424,6 +590,7 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 <label for="hdc-reader-sleep-minutes">Sleep timer</label>
 <select id="hdc-reader-sleep-minutes" data-listen-timer-minutes>
 <option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+<option value="chapter">End of this chapter</option>
 </select>
 <button type="button" data-listen-timer-start>Start sleep timer</button>
 <button type="button" data-listen-timer-cancel disabled>Cancel timer</button>
@@ -432,7 +599,7 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 </div>"""
     hidden = "" if audio else " hidden"
     return f"""<details class="hdc-practice-details hdc-reader-listen" data-reader-listen{hidden}>
-<summary>Listen</summary>
+<summary id="reader-listen-shortcut-target">Listen</summary>
 <p>Choose how to listen. Audio begins only when you press Play.</p>
 {focus_controls}
 {timer}
@@ -442,11 +609,59 @@ Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file<
 </details>"""
 
 
-def render(book, page, all_pages):
+def passage_markup(book, text, reference, language, css, opening=False):
+    """Keep source markup separate from the default reading script."""
+    esc = html.escape
+    attr = ' data-reader-opening' if opening else ''
+
+    def paragraph(content, lang, style, attributes=""):
+        lines = "<br>".join(esc(line) for line in content.split("\n"))
+        if lang == "sa-Deva":
+            from hooks.reader_iast import EDITORIAL
+            lines = lines.replace(EDITORIAL, f'<span lang="und-Latn">{EDITORIAL}</span>')
+        return f'<p class="{style} notranslate" lang="{esc(lang)}" translate="no"{attributes}>{lines}</p>'
+
+    if not roman_sanskrit(book) or language != "sa-Latn":
+        return paragraph(text, language, css, attr)
+    from hooks.reader_iast import project
+    rendered, reason = project(text, reference)
+    if rendered is None:
+        return (paragraph(text, language, css, attr) +
+                f'<p class="hdc-reader-credit" data-reader-script-hold>Source IAST retained for this passage. {esc(reason)}</p>')
+    return (
+        paragraph(rendered, "sa-Deva", css, attr)
+        + '<details class="hdc-practice-details" data-reader-transliteration><summary>Source text in IAST</summary>'
+        + paragraph(text, language, css)
+        + '</details>'
+    )
+
+
+def meaning_markup(meanings, passage_id):
+    """Provide the same approved Hindi/English text when scripts are unavailable."""
+    esc = html.escape
+    parts = []
+    for code, label in (("hi", "Hindi"), ("en", "English")):
+        pack = meanings.get(code)
+        unit = pack and pack["translations"].get(passage_id)
+        if unit:
+            review = pack["review"]
+            parts.append(
+                f'<details class="hdc-practice-details"><summary>Reviewed {label} translation</summary>'
+                f'<p lang="{code}" translate="no">{esc(unit["text"])}</p>'
+                f'<p class="hdc-reader-credit">{esc(review["rightsNote"])} '
+                f'<a href="{esc(review["evidence"])}">Source and review</a></p></details>'
+            )
+    return "<noscript>" + "".join(parts) + "</noscript>" if parts else ""
+
+
+def render(book, page, all_pages, meanings=None):
     esc = html.escape
     from hooks.reader_translations import digest
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
-    original_script = ' data-reader-roman-original' if book["language"] == "sa-Latn" and book.get("edition") else ""
+    original_script = ' data-reader-roman-original' if roman_sanskrit(book) else ""
+    meanings = meanings or {}
+    chapter = page["chapter"]
+    context_id = f'{book["id"]}-{chapter["number"]}'
     back_label = "Edition overview" if book["id"] == "hanuman-chalisa" else "Choose another chapter"
     export_markup = ""
     if verse_index_enabled():
@@ -462,13 +677,40 @@ def render(book, page, all_pages):
         '<option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="te" lang="te">తెలుగు</option>'
         '<option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option>'
         '<option value="ta" lang="ta">தமிழ்</option></select></label>'
-        '<p id="reader-parallel-hint">The original stays visible. Only reviewed translations appear, where available.</p>'
+        '<p id="reader-parallel-hint">The reading script stays visible. Choose a reviewed translation where available.</p>'
         '</div>'
     ) if verse_index_enabled() else ""
+    listen = listen_panel(book, page, relative)
+    shortcuts = ""
+    if verse_index_enabled() and page["passages"]:
+        first = esc(page["passages"][0]["id"])
+        listen_link = ""
+        if listen:
+            hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
+            listen_link = (f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
+                           'Jump to listening controls</a> · </span>')
+        shortcuts = (
+            '<nav aria-label="Reading shortcuts"><p>'
+            f'<a href="#{first}">Jump to first passage</a> · {listen_link}'
+            '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
+        )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', listen_panel(book, page, relative), controls(bool(export_markup)), parallel_controls, export_markup,
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup, offline_gita_link(book, page, relative),
            '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+    if original_script:
+        out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
+                   'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
+    if verse_index_enabled():
+        ids = {passage["id"] for passage in page["passages"]}
+        coverage = [f'{label}: {len(ids & pack["translations"].keys())} of {len(ids)} passages'
+                    for code, label in (("hi", "Hindi"), ("en", "English"))
+                    if (pack := meanings.get(code)) and ids & pack["translations"].keys()]
+        if coverage:
+            out.append('<p data-reviewed-meaning-coverage>Reviewed meanings on this page · '
+                       + ' · '.join(coverage) + '.</p>')
+        elif original_script:
+            out.append('<p data-reviewed-meaning-coverage>No reviewed Hindi or English meanings are available on this page.</p>')
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
         out.append(speaker_view(book, page))
@@ -481,23 +723,36 @@ def render(book, page, all_pages):
         out.append('<nav aria-label="Chalisa sections"><ul>' +
                    ''.join(f'<li><a href="#{esc(pid)}">{esc(label)}</a></li>' for pid,label in page["sections"].items()) + '</ul></nav>')
     if page["part"] == 1 and page["chapter"].get("openingNote"):
-        opening = "<br>".join(esc(line) for line in page["chapter"]["openingNote"].splitlines())
-        out.append(f'<p class="hdc-reader-credit notranslate" data-reader-opening lang="{esc(book["language"])}" translate="no">{opening}</p>')
-    for passage in page["passages"]:
+        out.append(passage_markup(book, chapter["openingNote"], context_id + "-openingNote",
+                                  book["language"], "hdc-reader-credit", opening=True))
+    for passage_index, passage in enumerate(page["passages"]):
         if passage["id"] in page.get("sections", {}):
             out.append(f'<h2 class="hdc-reader-section-title">{esc(page["sections"][passage["id"]])}</h2>')
-        lines = '<br>'.join(esc(line) for line in passage["text"].split('\n'))
+        verse = passage_markup(book, passage["text"], passage["id"],
+                               passage.get("language", book["language"]), "hdc-verse")
         terms = glossary(book, passage) if verse_index_enabled() else ""
+        verse_recording = ""
+        if os.getenv("HDC_ROUND2_PREVIEW") == "1":
+            from hooks.reader_single_verse_audio import recording_control
+            verse_recording = recording_control(book, passage, relative)
         translation_credit = ""
         if verse_index_enabled() and passage["id"] == "gita-2-47":
             review = relative("reader/review/gita-2-47")
             translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2><p class="hdc-verse notranslate" lang="{passage.get("language", book["language"])}" translate="no">{lines}</p><details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a></p>{terms}</article>')
+        next_link = ""
+        if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
+            next_id = esc(page["passages"][passage_index + 1]["id"])
+            next_link = f' · <a href="#{next_id}">Next passage</a>'
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}</article>{meaning_markup(meanings, passage["id"])}')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
     if export_markup:
+        # Keep the manual-copy field inside the reader, before its closing markup.
         out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
+    if os.getenv("HDC_ROUND2_PREVIEW") == "1" and book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 2:
+        src = relative("javascripts") + "single-verse-audio.js"
+        out.append(f'<script defer src="{esc(src)}"></script>')
     index = all_pages.index(page)
     out.append('<nav aria-label="Book reading order"><ul>')
     for label, neighbour in [('Previous reading page', index - 1), ('Next reading page', index + 1)]:
@@ -506,10 +761,11 @@ def render(book, page, all_pages):
             out.append(f'<li><a href="{relative(target["path"].rstrip("/"))}">{label}: {esc(target["title"])}</a></li>')
     out.append('</ul></nav>')
     asset = relative('assets/reader-books').rstrip('/') + '/'
-    chapter=page['chapter']
     if chapter.get("closingNote") and page["passages"][-1] is chapter["passages"][-1]:
-        colophon = "<br>".join(esc(line) for line in chapter["closingNote"].splitlines())
-        out.append(f'<p class="hdc-reader-credit notranslate" lang="{esc(book["language"])}" translate="no">{colophon}</p>')
+        out.append(passage_markup(book, chapter["closingNote"], context_id + "-closingNote",
+                                  book["language"], "hdc-reader-credit"))
+    if shortcuts:
+        out.append('<h2 id="reader-edition-sources" tabindex="-1">Edition sources</h2>')
     credit = source_credit(book, relative)
     if credit:
         out.append(credit)
@@ -524,8 +780,14 @@ def render(book, page, all_pages):
 
 
 def generated_pages():
-    for book in load_books():
+    from hooks.reader_translations import collect
+    books = load_books()
+    _, assets = collect(books)
+    for book in books:
+        root = f'assets/reader-translations/{book["id"]}/'
+        meanings = {code: json.loads(assets[key]) for code in ("hi", "en")
+                    if (key := root + code + ".json") in assets}
         yield 'reader/'+book['id']+'/index.md',book['title'],contents(book)
         book_pages = pages(book)
         for page in book_pages:
-            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages)
+            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages, meanings)

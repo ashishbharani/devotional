@@ -7,4 +7,6 @@ description: Read Bhagavad Gita, Ramcharitmanas, Mahabharata and Valmiki Ramayan
 
 <!-- HDC_ROUND3_SOURCE_EXPLORER -->
 
+<!-- DHC_SAVED_SHELF -->
+
 <!-- HDC_READER_BOOKS -->

@@ -37,7 +37,7 @@ try {
       });
       await page.route("**/*", request => request.request().url().startsWith(base) ? request.continue() : request.abort());
       assert((await page.goto(base + "find/")).ok());
-      const browse = page.locator("#browse-without-typing");
+      const browse = page.locator(".hdc-find-browse");
       const summary = browse.locator(":scope > summary");
       assert.equal(await summary.textContent(), "Browse without typing");
       assert.equal(await browse.getAttribute("open"), null);
@@ -53,6 +53,26 @@ try {
         assert.equal(pencil, "none", `No decorative pencil on ${label}`);
         assert.notEqual(arrow, "none", `Keep the expand arrow on ${label}`);
       }
+
+      const formsPanel = page.locator(".hdc-find-forms");
+      assert.deepEqual(await formsPanel.locator("details > summary").allTextContents(),
+        ["Stotra / hymn", "Aarti", "Chalisa", "Katha / vrat story", "Scripture", "Bhajan", "Mantra"]);
+      const formGateway = formsPanel.locator(":scope > summary");
+      assert((await formGateway.boundingBox()).height >= 44);
+      await formGateway.focus();
+      await page.keyboard.press("Space");
+      const katha = formsPanel.locator("details").filter({ has: page.getByText("Katha / vrat story", { exact: true }) });
+      await katha.locator("summary").click();
+      const kathaLink = katha.locator("li a").first();
+      assert((await kathaLink.boundingBox()).height >= 44);
+      const kathaTarget = new URL(await kathaLink.getAttribute("href"), page.url());
+      assert(kathaTarget.hash && kathaTarget.pathname.startsWith(mount + "categories/"));
+      if (width === 320 && !javaScriptEnabled) {
+        await kathaLink.click();
+        await page.waitForURL(kathaTarget.href);
+        await page.locator(`[id=${JSON.stringify(decodeURIComponent(kathaTarget.hash.slice(1)))}]`).waitFor({state:"visible"});
+        await page.goto(base + "find/");
+      } else await formGateway.click();
 
       const all = await browse.locator("li a").evaluateAll(items => items.map(a => a.href));
       assert(all.length >= 48 && new Set(all).size === all.length, "Catalogue paths must be real and distinct");
@@ -91,7 +111,11 @@ try {
       assert.equal((await section.textContent()).trim().toUpperCase(), "CHALISA");
       const sectionTable = section.locator("xpath=following-sibling::*[1]//table");
       assert(await sectionTable.locator("a[href^='https://www.youtube.com/results?']").count() > 0);
-      await page.goto(base + "find/");
+      await page.goto(base + "find/#browse-without-typing");
+      const intro = browse.locator("#browse-without-typing");
+      await intro.waitFor({ state: "visible" });
+      assert(await browse.evaluate(el => el.open), "The existing fragment reveals the Browse menu");
+
       const occasionPanel = page.locator(".hdc-find-occasion");
       const occasionToggle = occasionPanel.locator("summary");
       assert.equal(await occasionPanel.getAttribute("open"), null);
@@ -134,7 +158,7 @@ try {
       await page.close();
     }
   }
-  console.log("Browse without typing: eight phone/tablet/desktop, keyboard/touch, JS/no-JS journeys passed.");
+  console.log("Browse without typing: eight phone/tablet/desktop, keyboard/touch, JS/no-JS journeys and deep links passed.");
   console.log("Find by occasion: nine catalogue destinations, phone/tablet/desktop keyboard journeys, JS/no-JS and deep links passed.");
 } finally {
   await browser.close();

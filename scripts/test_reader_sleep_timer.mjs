@@ -10,8 +10,7 @@ const js = readFileSync(new URL('../docs/javascripts/abp-practice.js', import.me
 const render = enabled => {
   const r = spawnSync('python3', ['-c', `
 from hooks import reader_books as b
-b.gita_recording = lambda: dict(file="fixture.wav", title="Fixture", credit="Fixture", sourceUrl="#",
-                                licenseUrl="#", license="Fixture", changes="")
+# Use the shipped, checksum-verified recording metadata; media transport is mocked below.
 print('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">')
 print('<section data-reader data-reader-book="bhagavad-gita">')
 print(b.listen_panel({"id":"bhagavad-gita"}, {"chapter":{"number":1},"part":1}, lambda x:"/"+x+"/"))
@@ -24,7 +23,7 @@ print('<script src="/devotional/javascripts/abp-practice.js"></script>')
 const fixture=render(true), baseline=render(false);
 const server=createServer((req,res)=>{
   if(req.url.includes('.js')) {res.setHeader('Content-Type','text/javascript');res.end(js);}
-  else if(req.url.includes('.wav')) {res.writeHead(404);res.end();}
+  else if(req.url.includes('.mp3')) {res.writeHead(404);res.end();}
   else {res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url.endsWith('?disabled')?baseline:fixture);}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -78,6 +77,18 @@ for(const width of [320,1440]){
   await page.evaluate(()=>fixture.lastUtterance.onend());
   assert.equal(await page.evaluate(()=>fixture.speaks),speechCount);
   assert(await panel.getByRole('button',{name:'Play',exact:true}).isVisible());
+  await minutes.selectOption('chapter');await start.click();
+  assert.match(await status.textContent(),/end of this chapter/);
+  await repeat.check();await panel.getByRole('button',{name:'Play',exact:true}).click();
+  const chapterSpeechCount=await page.evaluate(()=>fixture.speaks);
+  await page.evaluate(()=>fixture.lastUtterance.onend());
+  assert.equal(await page.evaluate(()=>fixture.speaks),chapterSpeechCount);
+  assert.match(await status.textContent(),/Playback stopped/);
+  assert.equal(await repeat.isChecked(),false);
+  await start.click();
+  await audio.evaluate(async a=>{await a.play();a.dispatchEvent(new Event('ended'));});
+  assert.match(await status.textContent(),/Playback stopped/);
+  assert.equal(await audio.evaluate(a=>a.paused),true);
   await start.click(); await panel.locator(':scope > summary').click();
   await page.clock.runFor(10); await panel.locator(':scope > summary').click();
   assert.equal(await status.textContent(),'');assert.equal(await cancel.isDisabled(),true);
@@ -85,6 +96,6 @@ for(const width of [320,1440]){
   assert.equal(await status.textContent(),'');assert.equal(await cancel.isDisabled(),true);
   assert.deepEqual(errors,[]);
   await page.close();
-  console.log('PASS '+width+'px Reader sleep timer: preview gate, 5/15/30 controls, explicit start, cancel, audio/speech expiry, resume and cleanup');
+  console.log('PASS '+width+'px Reader sleep timer: gated timed and chapter-end stops for recordings and device speech, explicit start, cancellation and cleanup');
 }
 } finally {await browser.close();server.close();}

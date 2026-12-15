@@ -24,3 +24,5 @@ Look for place names, regional variants and the form of the work before choosing
 - [Read about temples and sacred shrines](sacred-shrines.md)
 
 For travel, use current information from the pilgrimage or local authority for safety, access and registration. The category artwork is interpretive, not a map.
+
+[Open the Community Traditions Atlas](community-atlas/index.md) to compare documented observances by place, community setting and reading language.

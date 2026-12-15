@@ -42,8 +42,9 @@ def browse_panel(data):
     if not choices:
         return ""
     return (
-        '<details class="hdc-find-browse" id="browse-without-typing"><summary>Browse without typing</summary>'
-        '<p>Choose a devotional form, then a deity to open that section in the catalogue.</p>'
+        '<details class="hdc-find-browse"><summary>Browse without typing</summary>'
+        '<p id="browse-without-typing" class="abp-section-anchor">'
+        'Choose a devotional form, then a deity to open that section in the catalogue.</p>'
         f'<div class="hdc-find-browse__forms">{"".join(choices)}</div>'
         '<p><a class="hdc-find-browse__all" href="../master-index/">See all categories and traditions</a></p>'
         '</details>'

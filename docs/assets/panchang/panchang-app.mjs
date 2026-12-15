@@ -1,4 +1,4 @@
-import { LOCATION_PRESETS, findCity, loadSettings, saveSettings, subscribeSettings, settingsEqual } from "./settings.mjs";
+import { INDIAN_CITIES, LOCATION_PRESETS, findCity, loadSettings, saveSettings, subscribeSettings, settingsEqual } from "./settings.mjs";
 import { GENERAL_LINKS, devotionalContext } from "./festival-links.mjs";
 import {
   calculatePanchangDay,
@@ -302,6 +302,43 @@ async function renderFull(root, state, isCurrent = () => true) {
       download.textContent = "Download calendar event (.ics)";
       download.setAttribute("aria-label", `Download all-day calendar event for ${festival.name}`);
       item.append(download);
+      if (state.location.timezone === "Asia/Kolkata" && shiftDateKey(selected, -1) >= localDateKey(new Date(), "Asia/Kolkata")) {
+        const previousDay = shiftDateKey(selected, -1);
+        const reminder = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Add a preparation reminder";
+        const note = document.createElement("p");
+        note.textContent = `Choose a time on ${previousDay} (India time, IST). Import the file into your calendar to use the reminder. Your calendar app may ignore imported alerts. The site does not send notifications.`;
+        const label = document.createElement("label");
+        label.textContent = "Reminder time (IST) ";
+        const time = document.createElement("input");
+        time.type = "time";
+        time.value = "18:00";
+        label.append(time);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "abp-btn";
+        button.textContent = "Download event with reminder (.ics)";
+        const status = document.createElement("p");
+        status.setAttribute("role", "status");
+        button.addEventListener("click", () => {
+          status.textContent = "";
+          try {
+            const contents = festivalCalendar({date: selected, title: festival.name, city: state.location.name,
+              timezone: state.location.timezone, source: source.href, reminderTime: time.value});
+            const link = document.createElement("a");
+            link.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(contents)}`;
+            link.download = `observance-reminder-${selected}.ics`;
+            reminder.append(link);
+            link.click();
+            link.remove();
+          } catch {
+            status.textContent = "Choose a future reminder time for the day before this observance.";
+          }
+        });
+        reminder.append(summary, note, label, button, status);
+        item.append(reminder);
+      }
     } catch {
       // A malformed export must not hide the observance or the day calculation.
     }
@@ -498,6 +535,82 @@ async function convertHindu(root, state, current = () => true) {
   setStatus(root, matches.length === 1 ? "One matching date found." : `${matches.length} possible matching dates found. Hindu dates can be ambiguous across conventions and locations.`);
 }
 
+function setupCityComparison(root) {
+  const panel = root.querySelector("[data-panchang-compare]");
+  if (!panel) return () => {};
+  const form = panel.querySelector("form");
+  const selects = [...form.querySelectorAll("[data-compare-city]")];
+  const status = panel.querySelector("[data-compare-status]");
+  const results = panel.querySelector("[data-compare-results]");
+  const input = root.querySelector("[data-panchang-date]");
+  const cities = new Map(INDIAN_CITIES.map((city) => [city.id, city]));
+  let token = 0;
+  for (const select of selects) {
+    for (const city of cities.values()) {
+      const option = document.createElement("option");
+      option.value = city.id;
+      option.textContent = city.name;
+      select.append(option);
+    }
+  }
+  selects[0].value = cities.has(root._panchangSettings.location.id) ? root._panchangSettings.location.id : "delhi";
+  selects[1].value = selects[0].value === "mumbai" ? "delhi" : "mumbai";
+  const reset = () => {
+    token += 1;
+    results.replaceChildren();
+    status.textContent = "";
+  };
+  form.addEventListener("change", reset);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    reset();
+    const run = token;
+    const date = input.value;
+    const locations = selects.map((select) => cities.get(select.value));
+    if (!parseDateKey(date) || !locations.every(Boolean)) {
+      status.textContent = "Choose a valid date and two cities.";
+      return;
+    }
+    if (locations[0] === locations[1]) {
+      status.textContent = "Choose two different cities.";
+      return;
+    }
+    const active = () => root.isConnected && token === run && input.value === date;
+    status.textContent = "Calculating both locations…";
+    try {
+      const days = await Promise.all(locations.map((location) =>
+        calculatePanchangDay(date, { ...root._panchangSettings, location: { ...location } })));
+      if (!active()) return;
+      results.replaceChildren(...days.map((day, index) => {
+        const city = locations[index];
+        const article = document.createElement("article");
+        const heading = document.createElement("h3");
+        heading.textContent = city.name;
+        const list = document.createElement("dl");
+        const muhurta = day.abhijitMuhurta;
+        for (const [label, value] of [
+          ["Sunrise", formatTime(day.sunrise, city, date)],
+          ["Tithi at sunrise", `${day.paksha} ${day.sunriseTithi.name}`],
+          ["Abhijit Muhurta", muhurta ? timeRange(muhurta, city, date) : "Not available"],
+        ]) {
+          const term = document.createElement("dt");
+          term.textContent = label;
+          const description = document.createElement("dd");
+          description.textContent = value;
+          list.append(term, description);
+        }
+        article.append(heading, list);
+        return article;
+      }));
+      status.textContent = `Comparison for ${longDate(date, locations[0])} (IST).`;
+    } catch {
+      if (active()) status.textContent = "Could not compare these cities. Please try again.";
+    }
+  });
+  panel.hidden = false;
+  return reset;
+}
+
 function setupFullNavigation(root, refresh) {
   const input = root.querySelector("[data-panchang-date]");
   input.value = selectedDateFromURL() || partsDate(new Date(), root._panchangSettings.location.timezone);
@@ -583,8 +696,10 @@ export function initializePanchang(root, { siteRoot }) {
   root._siteRoot = siteRoot;
   const view = root.dataset.panchangView;
   let generation = 0;
+  const clearComparison = view === "full" ? setupCityComparison(root) : () => {};
   const refresh = async () => {
     if (!root.isConnected) return;
+    clearComparison();
     const run = ++generation;
     try {
       const state = { ...root._panchangSettings, location: { ...root._panchangSettings.location } };

@@ -10,6 +10,10 @@ const consonants = {
 const vowels = { 5: 'a', 6: 'aa', 7: 'i', 8: 'ii', 9: 'u', 10: 'uu', 11: 'ri', 12: 'li', 15: 'e', 16: 'ai', 19: 'o', 20: 'au' };
 const marks = { 62: 'aa', 63: 'i', 64: 'ii', 65: 'u', 66: 'uu', 67: 'ri', 68: 'rii', 71: 'e', 72: 'ai', 75: 'o', 76: 'au' };
 const bases = [0x0900, 0x0980, 0x0a00, 0x0a80, 0x0b00, 0x0c00, 0x0c80, 0x0d00];
+// Unicode Telugu/Kannada/Malayalam include distinct short e/o offsets.
+const SOUTHERN_SHORT = new Set([0x0c00, 0x0c80, 0x0d00]);
+const shortVowels = { 14: 'e', 18: 'o' };
+const shortMarks = { 70: 'e', 74: 'o' };
 const tamilConsonants = { 'க': 'k', 'ங': 'ng', 'ச': 'ch', 'ஞ': 'ny', 'ட': 't', 'ண': 'n', 'த': 't', 'ந': 'n', 'ப': 'p', 'ம': 'm', 'ய': 'y', 'ர': 'r', 'ல': 'l', 'வ': 'v', 'ழ': 'zh', 'ள': 'l', 'ற': 'r', 'ன': 'n', 'ஜ': 'j', 'ஶ': 'sh', 'ஷ': 'sh', 'ஸ': 's', 'ஹ': 'h' };
 const tamilVowels = { 'அ': 'a', 'ஆ': 'aa', 'இ': 'i', 'ஈ': 'ii', 'உ': 'u', 'ஊ': 'uu', 'எ': 'e', 'ஏ': 'e', 'ஐ': 'ai', 'ஒ': 'o', 'ஓ': 'o', 'ஔ': 'au' };
 const tamilMarks = { 'ா': 'aa', 'ி': 'i', 'ீ': 'ii', 'ு': 'u', 'ூ': 'uu', 'ெ': 'e', 'ே': 'e', 'ை': 'ai', 'ொ': 'o', 'ோ': 'o', 'ௌ': 'au', '்': '' };
@@ -23,10 +27,10 @@ export function romanizeIndic(value) {
       if (pending && output.endsWith('a')) output = output.slice(0, -1);
       output += tamilMarks[char]; pending = false;
     } else if (consonants[offset]) { output += consonants[offset] + 'a'; pending = true; }
-    else if (marks[offset] || offset === 77) {
+    else if (marks[offset] || offset === 77 || SOUTHERN_SHORT.has(base) && shortMarks[offset]) {
       if (pending && output.endsWith('a')) output = output.slice(0, -1);
-      output += marks[offset] || ''; pending = false;
-    } else { output += tamilVowels[char] || vowels[offset] || ({ 1: 'n', 2: 'm', 3: 'h' }[offset]) || char; pending = false; }
+      output += marks[offset] || (SOUTHERN_SHORT.has(base) ? shortMarks[offset] : '') || ''; pending = false;
+    } else { output += tamilVowels[char] || vowels[offset] || (SOUTHERN_SHORT.has(base) && shortVowels[offset]) || ({ 1: 'n', 2: 'm', 3: 'h' }[offset]) || char; pending = false; }
   }
   return output;
 }

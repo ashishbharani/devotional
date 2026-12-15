@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350">
+  <title>Five elements of a Khajuraho-style temple sequence</title>
+  <desc>From left to right: entrance porch, hall, vestibule and sanctum with a tower. The chambers and porch rest on a raised platform.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#233b70"/><stop offset="1" stop-color="#0e1c3a"/></linearGradient>
+    <linearGradient id="stone" x2=".9" y2="1"><stop stop-color="#eed4a4"/><stop offset=".5" stop-color="#b18a5c"/><stop offset="1" stop-color="#5d3e37"/></linearGradient>
+    <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#455675"/><stop offset="1" stop-color="#28364e"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="716" height="346" rx="22" fill="url(#sky)" stroke="#62789d" stroke-width="2"/>
+  <path d="M47 65h626M47 115h626M47 165h626M47 215h626" stroke="#53668c" stroke-opacity=".34" stroke-dasharray="3 9"/>
+  <g fill="url(#stone)" stroke="#f2d7a2" stroke-width="2" stroke-linejoin="round">
+    <path d="M75 245h567v17H68v-9h7zm-20 17h596v19H51v-9h4z"/>
+    <path d="M86 176h116v69H86zm-7 0 23-22h84l23 22zm34-22 14-18h33l15 18z"/>
+    <path d="M210 150h183v95H210zm-8 0 25-23h151l25 23zm39-23 16-19h89l15 19zm30-19 13-14h34l13 14z"/>
+    <path d="M396 176h73v69h-73zm-5 0 13-17h58l12 17z"/>
+    <path d="M476 150h145v95H476zm-6 0 18-24h125l15 24zm18-24c13-35 20-62 58-88 37 24 45 52 67 88zm34-77 24-17 26 18z"/>
+  </g>
+  <g fill="url(#hall)" stroke="#f4dcaf" stroke-width="2">
+    <path d="M99 189h91v56H99zm128-26h148v82H227zm181 25h49v57h-49zm82-22h117v79H490z"/>
+  </g>
+  <g fill="none" stroke="#ecd0a0" stroke-width="2">
+    <path d="M117 189v56m51-56v56m82-82v82m34-82v82m34-82v82m34-82v82"/>
+    <path d="M488 126h124m-116-14h111m-107-13h101m-95-14h86m-77-14h66m-56-13h49" opacity=".8"/>
+  </g>
+  <g fill="#121f3b" stroke="#fff0c8" stroke-width="2">
+    <circle cx="146" cy="213" r="17"/><circle cx="301" cy="207" r="17"/>
+    <circle cx="432" cy="213" r="17"/><circle cx="548" cy="207" r="17"/><circle cx="552" cy="273" r="17"/>
+  </g>
+  <g fill="#fff2d9" font-family="sans-serif" font-weight="700" font-size="19" text-anchor="middle">
+    <text x="146" y="220">1</text><text x="301" y="214">2</text><text x="432" y="220">3</text><text x="548" y="214">4</text><text x="552" y="280">5</text>
+  </g>
+  <path d="M88 309h520l-14-8m14 8-14 8" fill="none" stroke="#c4d6fa" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {chromium} from 'playwright';
+import {createRequire} from "node:module";
+const {chromium} = createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT || "playwright");
 
 const port = process.env.HDC_PREVIEW_PORT || '4389';
 const base = `http://127.0.0.1:${port}/devotional/`;
@@ -15,7 +16,7 @@ try {
     server.once('exit', code => reject(new Error(`Preview server exited: ${code}`)));
   });
   browser = await chromium.launch(process.env.HDC_CHROME ? {executablePath: process.env.HDC_CHROME} : {});
-  for (const [width, javaScriptEnabled] of [[320,true], [768,true], [375,false]]) {
+  for (const [width, javaScriptEnabled] of [[320,true], [375,true], [768,true], [320,false], [375,false], [768,false]]) {
     const context = await browser.newContext({viewport: {width, height: 900}, javaScriptEnabled, reducedMotion: 'reduce', serviceWorkers: 'block'});
     await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     const page = await context.newPage();
@@ -29,7 +30,11 @@ try {
     await page.getByRole('heading',{name:'Install on your phone or tablet',level:1}).waitFor();
     const article = page.locator('main article');
     assert.equal(await article.locator('ol li').count(),8);
+    assert.ok(await article.getByRole('heading',{name:'Android · Chrome',level:2}).isVisible());
+    assert.ok(await article.getByRole('heading',{name:'iPhone or iPad · Safari',level:2}).isVisible());
     assert.match(await article.innerText(),/Create shortcut/);
+    assert.match(await article.innerText(),/On iPad, tap View More/);
+    assert.match(await article.innerText(),/On iPhone, if Add to Home Screen is missing, scroll to Edit Actions/);
     assert.match(await article.innerText(),/YouTube and other external links still need an internet connection/);
     assert.equal(await article.getByRole('link',{name:'Divine Hindu Cosmos',exact:true}).count(),2);
     for (const home of await article.getByRole('link',{name:'Divine Hindu Cosmos',exact:true}).all()) {

@@ -11,6 +11,10 @@
  const library=globalThis.hdcLocalState?.create({key:routineKey,defaults:{schema:1,routines:[]},validate:value=>value.schema===1&&Array.isArray(value.routines)&&value.routines.length<=10&&!value.routines.some(r=>!r||typeof r.id!=='string'||!/^[-a-zA-Z0-9]{1,80}$/.test(r.id)||typeof r.name!=='string'||!r.name.trim()||r.name.length>120||![5,10,20].includes(r.minutes)||!optional(r,'references',referencesValid))&&new Set(value.routines.map(r=>r.id)).size===value.routines.length});
  const readJourney=()=>{if(!journey)throw new Error('Unavailable local records');return journey.get();};
  const readLibrary=()=>{if(!library)throw new Error('Unavailable local records');return library.get().routines;};
+ globalThis.hdcSavedRoutines=()=>{
+  if(!library)throw new Error('Unavailable local records');
+  return library.check(localStorage.getItem(routineKey)).routines.map(({id,name,minutes})=>({id,name,minutes}));
+ };
  function init(){
   const root=document.querySelector('[data-journey]');
   // Material and pageshow can both announce the same document. Do not abort
@@ -136,8 +140,11 @@
    }catch(_){status.textContent='Routine library changed or could not be saved. Existing data and this draft have been kept.';}
   }
   if(q('[data-routine-library]')){
-   renderLibrary();
-   on('[data-routine-library]','change',()=>{const r=routines.find(r=>r.id===q('[data-routine-library]').value);q('[data-routine-library-remove]').disabled=!r;if(r){q('[data-routine-name]').value=r.name;q('[data-routine-minutes]').value=r.minutes;setReferences(r.references||[],true);start();status.textContent='Routine selected for this draft. Journal notes have not been changed.';}});
+   const applyRoutine=()=>{const r=routines.find(r=>r.id===q('[data-routine-library]').value);q('[data-routine-library-remove]').disabled=!r;if(r){q('[data-routine-name]').value=r.name;q('[data-routine-minutes]').value=r.minutes;setReferences(r.references||[],true);start();status.textContent='Routine selected for this draft. Journal notes have not been changed.';}};
+   const requestedRoutine=new URLSearchParams(location.hash.slice(1)).get('routine');
+   renderLibrary(requestedRoutine);
+   if(requestedRoutine&&q('[data-routine-library]').value){applyRoutine();q('#saved-routine').scrollIntoView({block:'start'});}
+   on('[data-routine-library]','change',applyRoutine);
    on('[data-routine-library-save]','click',()=>{
     const rows=latestLibrary(),name=q('[data-routine-name]').value.trim().slice(0,120),minutes=Number(q('[data-routine-minutes]').value);if(!rows)return;
     if(!name){status.textContent='Enter a routine name before saving to the library.';return;}
@@ -187,5 +194,10 @@
   root.dataset.journeyReady='true';
  }
  window.addEventListener('pagehide',()=>cleanup());window.addEventListener('pageshow',init);
- if(window.document$?.subscribe)window.document$.subscribe(init);else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ if(window.document$?.subscribe){
+  let initialized=false;
+  window.document$.subscribe(()=>{initialized=true;init();});
+  if(!initialized&&document.readyState!=='loading')init();
+ }else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ document.dispatchEvent(new Event('hdc-routines-module-ready'));
 })();

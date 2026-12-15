@@ -105,6 +105,7 @@ try {
       const context = await browser.newContext({ viewport: { width, height: 900 },
         acceptDownloads: true, serviceWorkers: "block" });
       const page = await context.newPage();
+      await page.clock.setFixedTime(new Date("2026-11-07T08:00:00Z"));
       await page.goto(base + "panchang/?date=2026-11-08");
       await ready(page);
       const link = page.getByRole("link", { name: "Download all-day calendar event for Diwali (Lakshmi Puja)", exact: true });
@@ -120,12 +121,30 @@ try {
       assert.match(event, /DTSTART;VALUE=DATE:20261108\r\nDTEND;VALUE=DATE:20261109/);
       assert.match(event, /SUMMARY:Diwali \(Lakshmi Puja\)/);
       assert.match(event, /No ritual time is included/);
+      assert.doesNotMatch(event, /VALARM/);
+      const festival = link.locator("..");
+      const summary = festival.getByText("Add a preparation reminder", {exact:true});
+      await summary.press("Enter");
+      await expectDownloadWithReminder();
+      async function expectDownloadWithReminder() {
+        assert.match(await festival.innerText(), /site does not send notifications/);
+        const input = festival.getByLabel("Reminder time (IST)");
+        await input.fill("19:45");
+        await checkLayout(page, `${width}px reminder remains within layout`);
+        const alarmDownload = page.waitForEvent("download");
+        await festival.getByRole("button", {name:"Download event with reminder (.ics)",exact:true}).press("Enter");
+        const alarmFile = await alarmDownload;
+        assert.equal(alarmFile.suggestedFilename(), "observance-reminder-2026-11-08.ics");
+        const alarm = (await readFile(await alarmFile.path(),"utf8")).replace(/\r\n /g, "");
+        assert.match(alarm, /BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER;VALUE=DATE-TIME:20261107T141500Z/);
+        assert.match(alarm, /DTSTART;VALUE=DATE:20261108/);
+      }
       await page.goto(base + "panchang/?date=2026-10-03");
       await ready(page);
       assert.equal(await page.locator("[data-panchang-festivals] a[download]").count(), 0);
       await context.close();
     }
-    console.log("Calendar exports downloaded with Enter at 320, 390, 768 and 1440px; no bogus link on empty day.");
+    console.log("Calendar exports and optional preparation alarms downloaded with Enter at 320, 390, 768 and 1440px; no bogus link on empty day.");
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
     process.exit(0);

@@ -28,3 +28,19 @@ This catalogue includes teachers, saints, poets and figures remembered through s
 When saving a verse or rendition, record the first line, the credited poet or tradition, and the name of the edition or performer. If the source gives an attribution rather than a confirmed authorship claim, keep that distinction in your notes. The artwork is an imagined listening room, not a portrait or a historical reconstruction.
 
 [Return to Saints, Gurus, Acharyas, Siddhas & Bhakti Poets](../categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/index.md) or [find a work by title](../find.md).
+
+## Composer and saint profiles
+
+Each profile pairs a named work with a source from the tradition that preserves it. A short profile is a starting point, not a claim about every work attributed to that person.
+
+### Muktanand Swami · Swaminarayan Sampraday
+
+BAPS credits him with the earlier **Jay Sadguru Swami** arti. Its account of the Shikshapatri manuscript also identifies a Gujarati hymn by Muktanand Muni at the end of that manuscript. [Read the arti account](https://www.baps.org/Spiritual-Living/Hindu-Practices/Aarti.aspx) and [the manuscript description](https://www.baps.org/Article/2011/Bhagwan-Swaminarayans-Shikshapatri-2091.aspx).
+
+### Bhaktivinoda Thakura · Gaudiya Vaishnava tradition
+
+ISKCON Bangalore names Bhaktivinoda Thakura as the composer of **Gaura Arati**, in praise of Shri Chaitanya. Read the words in Roman transliteration, with a separate English explanation, in [the temple’s song guide](https://www.iskconbangalore.org/blog/gaura-arati/). The temple also describes singing it in its [Gaura Purnima account](https://www.iskconbangalore.org/sri-gaura-purnima-2026-celebrations/).
+
+### Swami Vivekananda · Ramakrishna tradition
+
+Belur Math identifies the Old Math as the place where Vivekananda wrote **Khandana Bhava Bandhana** and the separate hymn **Om Hrim Ritam**. The account distinguishes the aarti song from the hymn chanted after it. [Read the Old Math account](https://belurmath.org/old-math/).

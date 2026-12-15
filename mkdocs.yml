@@ -75,16 +75,16 @@ extra_javascript:
   - javascripts/abp-japa-history.js
   - javascripts/abp-daily.js
   - javascripts/abp-gita-picker.js
-  - javascripts/abp-practice.js
+  - javascripts/abp-practice-loader.js
   - javascripts/abp-panchang.js
   - javascripts/abp-ephemeris.js
   - javascripts/abp-pwa.js
   - javascripts/abp-a11y.js
   - javascripts/feedback.js
+  - javascripts/site-updates.js
   - javascripts/hdc-threshold.js
   - javascripts/hdc-library-guide.js
   - javascripts/abp-festivals.js
-  - javascripts/abp-journeys.js
   - javascripts/abp-discovery.js
   - javascripts/abp-sharing.js
   - javascripts/abp-section-shortcuts.js

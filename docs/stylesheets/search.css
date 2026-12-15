@@ -1,6 +1,6 @@
 /* Search additions use the existing glass, parchment and accessibility tokens. */
 /* Find browse menus are accessible before the search index loads. */
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion),
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms),
 .md-typeset .hdc-find-browse__forms > details {
   padding: 0 .8rem;
   border: 1px solid var(--abp-ink-3);
@@ -8,15 +8,15 @@
   background: var(--abp-paper);
   color: var(--abp-ink);
 }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) { margin-block: .8rem 1rem; }
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) { margin-block: .8rem 1rem; }
 .md-typeset .hdc-find-browse__forms { display: grid; gap: .4rem; }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) summary {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) summary {
   min-height: 44px;
   padding-block: .45rem;
   cursor: pointer;
   font-weight: 700;
 }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) ul {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hdc-find-link-width, 6rem)), 1fr));
   list-style: none;
@@ -25,8 +25,8 @@
   padding: 0;
 }
 .hdc-find-occasion { --hdc-find-link-width: 8rem; }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) li { margin: 0; }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) a {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) li { margin: 0; }
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -34,14 +34,14 @@
   color: var(--abp-link);
   text-decoration: underline;
 }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) li a {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) li a {
   width: 100%;
   padding: .35rem;
   border: 1px solid var(--abp-ink-3);
   border-radius: .35rem;
   overflow-wrap: anywhere;
 }
-.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) :is(summary, a):focus-visible {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion, .hdc-find-forms) :is(summary, a):focus-visible {
   outline: 3px solid var(--abp-focus);
   outline-offset: 2px;
 }
@@ -66,6 +66,15 @@
 .abp-universal-overlay:empty { display: none; }
 .abp-universal-overlay a { display: block; padding: .5rem; min-height: 44px; color: var(--abp-maroon); overflow-wrap: anywhere; }
 .abp-finder mark { color: var(--abp-maroon); background: var(--abp-paper-2); font-weight: 700; text-decoration: underline; }
+.md-typeset [data-work-result] .w > :is(.abp-work-title, small) { display: block; }
+.md-typeset [data-work-result] :is(.w, .where) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.md-typeset [data-work-result] .where summary { min-height: 44px; }
 @media (min-width: 60.01em) {
   .abp-finder__controls { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
 }

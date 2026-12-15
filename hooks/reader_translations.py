@@ -41,9 +41,10 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
             raise ValueError("Unexpected reviewed Reader translation pack: " + path.as_posix())
         document = json.loads(path.read_text(encoding="utf-8"))
         original_file = book_id + ".json"
+        source_hash = original_hashes.get(original_file) or book_by_id[book_id].get("edition", {}).get("sha256")
         if (document.get("schema") != 1 or document.get("book") != book_id
                 or document.get("language") != code
-                or document.get("sourceSha256") != original_hashes[original_file]
+                or not source_hash or document.get("sourceSha256") != source_hash
                 or document.get("status") != "reviewed"):
             raise ValueError("Unreviewed/stale/invalid Reader pack: " + str(path))
         review = document.get("review")
@@ -82,7 +83,7 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
             "path": key,
             "reviewedPassages": len(units),
             "totalPassages": len(passages),
-            "sourceSha256": original_hashes[original_file],
+            "sourceSha256": source_hash,
         }
     return index, assets
 

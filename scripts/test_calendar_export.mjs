@@ -24,4 +24,13 @@ assert.notEqual(uid(event), uid(festivalCalendar({...entry, city: "Mumbai"})));
 for (const patch of [{title:"A\r\nBEGIN:VEVENT"}, {date:"2026-02-29"}, {source:"javascript:alert(1)"}]) {
   assert.throws(() => festivalCalendar({...entry,...patch}), TypeError);
 }
+const reminder = festivalCalendar({...entry, reminderTime: "18:30"}).replace(/\r\n /g, "");
+assert.match(reminder, /BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER;VALUE=DATE-TIME:20261230T130000Z\r\n/);
+assert.match(reminder, /DESCRIPTION:Prepare for /);
+assert.equal(uid(reminder), uid(event));
+for (const value of ["", "24:00", "12:99", "18:00\r\nACTION:EMAIL"]) {
+  assert.throws(() => festivalCalendar({...entry, reminderTime: value}), TypeError);
+}
+assert.throws(() => festivalCalendar({...entry, reminderTime: "18:30", timezone: "Europe/London"}), TypeError);
+assert.throws(() => festivalCalendar({...entry, reminderTime: "18:30", generatedAt: new Date("2026-12-31")}), RangeError);
 console.log("Calendar export: date rollover, UTF-8 folding, escaping, stable UID and validation passed.");

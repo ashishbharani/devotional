@@ -1815,6 +1815,140 @@
       "source": "https://cldr.unicode.org/translation/displaynames/languagelocale-names"
     }
   ],
+  "verified_work_titles": [
+    {
+      "title": "Devi Mahatmyam",
+      "form": "PATH",
+      "names": [
+        "Durga Saptashati",
+        "Durgā Saptaśatī",
+        "दुर्गासप्तशती"
+      ],
+      "source": "https://sanskritdocuments.org/doc_devii/durga700.html",
+      "scope": "Alternate name of the text; separate catalogue recitations remain separate records."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "હનુમાન ચાલીસા"
+      ],
+      "source": "https://sanskritdocuments.org/gujarati/hindi/",
+      "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "হনুমান চালীসা"
+      ],
+      "source": "https://sanskritdocuments.org/bengali/hindi/",
+      "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "ಹನುಮಾನ ಚಾಲೀಸಾ"
+      ],
+      "source": "https://sanskritdocuments.org/kannada/hindi/",
+      "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "హనుమాన చాలీసా"
+      ],
+      "source": "https://sanskritdocuments.org/telugu/hindi/",
+      "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "ஹநுமாந சாலீஸா"
+      ],
+      "source": "https://sanskritdocuments.org/tamil/hindi/",
+      "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Aditya Hridayam",
+      "form": "Hridayam",
+      "edition_language": "Sanskrit",
+      "edition_form": "Hridayam",
+      "names": [
+        "ఆదిత్యహృదయమ్"
+      ],
+      "source": "https://sanskritdocuments.org/telugu/hridaya/",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Aditya Hridayam",
+      "form": "Hridayam",
+      "edition_language": "Sanskrit",
+      "edition_form": "Hridayam",
+      "names": [
+        "আদিত্যহৃদয়ম্"
+      ],
+      "source": "https://sanskritdocuments.org/bengali/hridaya.php",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Aditya Hridayam",
+      "form": "Hridayam",
+      "edition_language": "Sanskrit",
+      "edition_form": "Hridayam",
+      "names": [
+        "ಆದಿತ್ಯಹೃದಯಮ್"
+      ],
+      "source": "https://sanskritdocuments.org/kannada/hridaya/",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Vishnu Sahasranama",
+      "form": "Sahasranama",
+      "edition_language": "Sanskrit",
+      "edition_form": "Sahasranama",
+      "names": [
+        "విష్ణుసహస్రనామస్తోత్రమ్"
+      ],
+      "source": "https://sanskritdocuments.org/telugu/sahasranama/",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Vishnu Sahasranama",
+      "form": "Sahasranama",
+      "edition_language": "Sanskrit",
+      "edition_form": "Sahasranama",
+      "names": [
+        "বিষ্ণুসহস্রনামস্তোত্রম্"
+      ],
+      "source": "https://sanskritdocuments.org/bengali/sahasranama/",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Vishnu Sahasranama",
+      "form": "Sahasranama",
+      "edition_language": "Sanskrit",
+      "edition_form": "Sahasranama",
+      "names": [
+        "ವಿಷ್ಣುಸಹಸ್ರನಾಮಸ್ತೋತ್ರಮ್"
+      ],
+      "source": "https://sanskritdocuments.org/kannada/sahasranama/",
+      "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    }
+  ],
   "proposed": [
     {
       "text": "Ghanshyam|Shyamsundar|Nandlal|Yashodanandan|Venugopala",

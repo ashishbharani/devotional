@@ -23,6 +23,8 @@ Check the recording’s own credit for the performer, source, and license. A tex
 
 ## Artwork and other material
 
+<!-- DHC_ART_GALLERY -->
+
 Use an item’s credit or license if one is provided. If you cannot determine the reuse terms, ask before reusing it. This page does not grant a site-wide license.
 
 [Report a missing credit or unclear reuse terms](../feedback/index.md)

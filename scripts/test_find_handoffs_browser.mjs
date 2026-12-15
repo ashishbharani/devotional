@@ -36,7 +36,21 @@ try {
       await direct.press('Enter');
       await page.waitForURL(url => url.pathname.endsWith('/find/'));
       assertFind(page.url(),phrase);
-      await page.getByText('Hanuman Chalisa · Original Awadhi.',{exact:false}).waitFor();
+      // Find now renders the reviewed catalogue sources in one canonical row,
+      // rather than duplicating the original-language shortcut.
+      const result = page.locator('#abp-results [data-work-result]');
+      await result.waitFor();
+      assert.equal(await result.count(), 1);
+      assert.match(await result.textContent(), /Original Awadhi/);
+      const source = new URL(await result.locator('.where > a').getAttribute('href'), base);
+      assert.equal(source.pathname, new URL('categories/01-deities-sub-deities-and-divine-forms/hanuman/', base).pathname);
+      assert.equal(source.hash, '#work-HDL2-CWID-25F980F2BD34A2107382');
+      const recordingSearch = result.locator('a[target="_blank"]');
+      assert.equal(await recordingSearch.count(), 1);
+      assert.equal(await recordingSearch.innerText(), 'Search recordings on YouTube');
+      assert.match(await recordingSearch.getAttribute('aria-label'), /^Hanuman Chalisa\b/);
+      assert.equal(await recordingSearch.getAttribute('href'),
+        'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
     } finally {
       release();
       await context.close();

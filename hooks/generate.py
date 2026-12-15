@@ -44,7 +44,9 @@ from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noq
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
+from hooks.find_forms import form_panel  # noqa: E402
 from hooks.find_occasion import occasion_panel  # noqa: E402
+from hooks.find_work_identity import HANUMAN_CHALISA_ID, HANUMAN_CHALISA_SOURCES, find_work_identity  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -809,7 +811,33 @@ def panchang_timing_sections(level=2):
         f'<section class="abp-panchang__muhurtas"><h{level}>SHUBH MUHURTA</h{level}>'
         '<dl class="abp-panchang__details" data-panchang-muhurtas></dl>'
         '<p class="abp-panchang__note">Local solar timings · Brahma: penultimate night division; Abhijit: 8th '
-        'daylight division; Vijaya: 11th daylight division; Godhuli: sunset ±12 minutes. Traditions may differ.</p></section>'
+        'daylight division; Vijaya: 11th daylight division; Godhuli: sunset ±12 minutes. Traditions may differ.</p>'
+        + (panchang_timing_explainer() if level == 2 and round1_preview_enabled() else '')
+        + '</section>'
+    )
+
+
+def panchang_timing_explainer():
+    """Explain which timing rules the current UI uses; never infer ritual windows."""
+    return (
+        '<details class="abp-location-manual" data-panchang-timing-explainer>'
+        '<summary>What these timing windows mean</summary>'
+        '<dl>'
+        '<dt>Calculated daily windows</dt>'
+        '<dd>The times above use the selected place’s sunrise and sunset. Brahma takes the next-to-last '
+        'of 15 equal parts of the previous night. Abhijit and Vijaya take the 8th and 11th parts of '
+        '15 equal daylight parts. Godhuli runs from 12 minutes before until 12 minutes after sunset.</dd>'
+        '<dt>Published festival puja windows</dt>'
+        '<dd>A festival-specific window is a separate entry with a city, tradition and source. '
+        'The daily windows above are not a substitute for one. If no published window is shown, '
+        'that does not mean the festival is cancelled or that its puja must be at sunrise.</dd>'
+        '<dt>Before you use a time</dt>'
+        '<dd>Check the selected city, date and timezone. Use both ends of the window, not just its midpoint. '
+        'A window may cross midnight; check its end date. A blank result is not midnight.</dd>'
+        '</dl>'
+        '<p class="abp-panchang__note">These are the site’s stated calendar conventions, not personal '
+        'muhurta advice. Traditions can use different rules.</p>'
+        '</details>'
     )
 
 
@@ -833,7 +861,9 @@ def panchang_reading_guide():
         '</dl>'
         '<p class="abp-panchang__note">Observances and traditional timing rules may vary by region and sampradaya. '
         'These explanations are general calendar guidance, not individual astrological advice.</p>'
-        '</details>'
+        + ('<p><a class="abp-btn" href="../tools/panchang-learning/">Learn one Panchang concept at a time</a></p>'
+           if round1_preview_enabled() else '')
+        + '</details>'
     )
 
 
@@ -881,6 +911,18 @@ def page_panchang(d):
         '<p class="abp-panchang__note">The selected place and convention change these calculations, not the published festival puja window.</p>'
         '<p class="abp-panchang__note" data-puja-coverage-tip>Published festival puja timings have separate city coverage.</p>'
         + panchang_location_controls("full") + '</details>'
+        + '<details class="hdc-panchang-settings hdc-panchang-compare" data-panchang-compare hidden>'
+        '<summary>Compare two cities</summary>'
+        '<p>Why can the same date look different? Each city has its own sunrise and daylight hours. '
+        'A tithi can change between the two sunrises.</p>'
+        '<form class="hdc-panchang-compare__grid">'
+        '<label>First city<select required data-compare-city="first"></select></label>'
+        '<label>Second city<select required data-compare-city="second"></select></label>'
+        '<button type="submit" class="abp-btn">Compare for this date</button></form>'
+        '<p>These are calculated local times (IST), not published festival or temple puja timings. '
+        'Comparison does not change your saved location.</p>'
+        '<p role="status" data-compare-status></p>'
+        '<div class="hdc-panchang-compare__grid" data-compare-results></div></details>'
         + panchang_reading_guide()
         + '<dl class="abp-panchang__details" data-panchang-details></dl>'
         + panchang_timing_sections()
@@ -888,8 +930,9 @@ def page_panchang(d):
         '<dl class="abp-panchang__details" data-panchang-additional></dl></section>'
         + '<section class="abp-panchang__observances"><h2>Festivals &amp; Vratas</h2><ul data-panchang-festivals></ul>'
         '<p>These are rule-based observances, not a local puja timetable. The festival-season display uses published civil dates; '
-        'a sourced puja window, when available, is specific to a city and tradition.</p></section>'
-        '<aside class="abp-panchang__devotional" data-panchang-devotional hidden><h2>Related devotional collection</h2>'
+        'a sourced puja window, when available, is specific to a city and tradition.</p>'
+        + ('<p><a class="abp-btn" data-puja-festival-context href="../tools/seasonal-practice/#festival-journeys">Read festival stories and regional traditions</a></p>' if PRACTICE_PREVIEW else "")
+        + '</section><aside class="abp-panchang__devotional" data-panchang-devotional hidden><h2>Related devotional collection</h2>'
         '<p data-panchang-significance hidden></p><ul></ul></aside></section>\n'
     )
 
@@ -905,6 +948,7 @@ def page_hindu_calendar(d):
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
         + panchang_scope_navigation("hindu-calendar")
+        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
         + panchang_location_controls("calendar")
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
@@ -1082,7 +1126,6 @@ def work_evidence(work: dict) -> str:
             '<button type="button" data-work-correction aria-haspopup="dialog">Suggest a correction</button></details>')
 
 
-HANUMAN_CHALISA_ID = "HDL2-CWID-25F980F2BD34A2107382"
 HANUMAN_CHALISA_ROOM = "works/hanuman-chalisa/"
 
 
@@ -1126,7 +1169,7 @@ def page_group(c, g, part):
         for n, w in enumerate(f["works"], f["start"] + 1):
             rows.append(
                 f'<tr data-work-id="{esc(w["cwid"])}"'
-                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW or w["cwid"] == HANUMAN_CHALISA_ID else "") + ">"
+                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW or w["cwid"] in HANUMAN_CHALISA_SOURCES else "") + ">"
                 + f'<td class="n">{n}</td>'
                 f'<th scope="row" class="w"><a href="{esc(w["url"])}" target="_blank" rel="noopener" title="Search YouTube for this work">'
                 f'<span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">{esc(w["title"])}</span></a>'
@@ -1255,6 +1298,16 @@ def page_find(d, compact, quick_revision):
     reader_routes = esc(json.dumps(verified["books"], ensure_ascii=False, separators=(",", ":")))
     quick = esc(json.dumps({"works": verified["works"], **{k: compact[k] for k in ("langs", "forms", "countries")},
                             "total": len(compact["works"]), "revision": quick_revision}, ensure_ascii=False, separators=(",", ":")))
+    from hooks.reader_books import additions_enabled, recording_shelf_enabled
+    hanuman_read = "reader/hanuman-chalisa/chapter-1/" if PRACTICE_PREVIEW and additions_enabled() else ""
+    work_identity = find_work_identity(d, hanuman_read)
+    if PRACTICE_PREVIEW:
+        from hooks.find_work_identity import reviewed_upanishads
+        work_identity["reviewedGroups"] = reviewed_upanishads(d)
+        work_identity["gitaSource"] = "assets/reader-books/manifest.json"
+        if recording_shelf_enabled():
+            work_identity["gitaListen"] = "tools/recording-shelf/#recording-gita-chapter-one"
+    encoded_identity = esc(json.dumps(work_identity, ensure_ascii=False, separators=(",", ":")))
     from hooks.reader_first_line import first_line_markup
     verse_find = first_line_markup() if round2_first_line_enabled() else ""
     recent = (
@@ -1267,10 +1320,19 @@ def page_find(d, compact, quick_revision):
         '<p role="status"></p></details>'
     ) if PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1" else ""
 
+    combine_listings = (
+        '<div id="abp-combine-listing-controls" hidden><label>'
+        '<input type="checkbox" id="abp-combine-listings" aria-describedby="abp-combine-hint"> '
+        'Group matching catalogue listings</label><p id="abp-combine-hint">'
+        'Groups only matching titles, languages, forms and original recording searches. Expand a group to open its sources. '
+        'A shared search does not prove that editions or recordings are identical.</p></div>\n'
+    ) if PRACTICE_PREVIEW else ""
+
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
-        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" data-quick-search="{quick}">\n'
+        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" '
+        f'data-quick-search="{quick}" data-work-identity="{encoded_identity}">\n'
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
-        + browse_panel(d) + occasion_panel(d) +
+        + browse_panel(d) + occasion_panel(d) + form_panel(d, reader_available=PRACTICE_PREVIEW) +
         '<div class="abp-finder__controls">'
         '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
         '<div class="abp-search-assist__actions"><button class="abp-btn" type="button" id="abp-exact-submit">Search</button>'
@@ -1306,6 +1368,7 @@ def page_find(d, compact, quick_revision):
         '</details>'
         f'{recent}{verse_find}'
         '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
+        f'{combine_listings}'
         '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
         '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
@@ -1396,8 +1459,10 @@ def japa_history_panel():
 
 
 def page_favourites(d):
+    shelf_link = ('<p><a href="../tools/saved-shelf/">Open your Personal Saved Shelf</a></p>'
+                  if round1_preview_enabled() else '')
     return titlebar("My Favourites", "Saved devotional works on this device", "abp-titlebar--sand") + (
-        '<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n'
+        f'<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n{shelf_link}'
         '<p class="abp-favourites-page__privacy" data-i18n="favouritesPrivacy">Guest favourites stay on this device. Sign in to synchronize favourites across your devices.</p>'
         '<section class="abp-favourites-page__account" id="account"><h2 data-i18n="account">Account</h2><p id="abp-account-summary" data-i18n="signInGoogle">Sign in with Google</p>'
         '<button class="abp-btn" type="button" data-account-panel-sign-in hidden>Sign in with Google</button><p role="status" data-account-panel-status></p>'
@@ -1416,13 +1481,17 @@ def page_favourites(d):
     )
 
 
-def page_offline(d):
+def page_offline(d, base_path):
+    shelf_path = esc(base_path.rstrip('/') + '/tools/offline-shelf/')
+    shelf_link = (f'<p><a class="abp-btn" href="{shelf_path}" target="_self">Open Offline Shelf</a></p>'
+                  if offline_shelf_enabled() else '')
     return titlebar("You are offline", "Previously visited pages may still be available", "abp-titlebar--sand") + (
         '<div class="abp-offline" markdown="0">'
         '<p data-i18n="offlineMessage">This page has not been saved on this device. Reconnect to the internet and try again.</p>'
         '<p><a class="abp-btn abp-btn--big" href="../" data-i18n="home">Home</a> '
         '<a class="abp-btn abp-btn--big" href="../favourites/" data-i18n="myFavourites">My Favourites</a></p>'
         '<p data-i18n="externalOnlineOnly">YouTube and external resources require an internet connection.</p>'
+        f'{shelf_link}'
         '<details class="hdc-practice-details"><summary>What works offline?</summary><ul>'
         '<li><strong>Sacred Reader:</strong> chapters you opened while online may remain available on this device. Installing the app does not download whole books.</li>'
         '<li><strong>Saved works:</strong> browser-only favourites can remain available locally; account sync needs a connection.</li>'
@@ -1486,12 +1555,17 @@ def on_config(config, **kw):
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) != "javascripts/abp-festivals.js"] + ["javascripts/abp-living-festivals.js"]
     if round1_preview_enabled():
         config["extra_javascript"] = config["extra_javascript"] + ["javascripts/hdc-personal-routine.js", "javascripts/hdc-practice-time.js", "javascripts/hdc-weekly-devotion.js", "javascripts/hdc-private-notes.js"]
+        config["extra_javascript"].extend(["javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"])
     from hooks.reader_books import verse_index_enabled
     if round1_preview_enabled() and verse_index_enabled():
         config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
+    if offline_shelf_enabled():
+        config["extra_javascript"].append("javascripts/hdc-offline-shelf.js")
+    if round1_preview_enabled():
+        config["extra_javascript"].append("javascripts/hdc-artwork-detail.js")
     if not PRACTICE_PREVIEW:
         config["extra_css"] = [p for p in config["extra_css"] if p not in {"stylesheets/practice.css", "stylesheets/festivals.css"}]
-        config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
+        config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-practice-loader.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
     d = load()
     translation_report, translation_errors = audit_catalogue(ROOT / "docs" / "assets" / "i18n.json")
     for line in translation_report:
@@ -1706,10 +1780,34 @@ def on_page_markdown(markdown, page, config, **kw):
             "tools/recitation-studio/index.md": (
                 ("[Return to the Sacred Reader](../../reader/index.md)",
                  "[Browse the Scriptures & Books Library](../../library.md)"),
+                ('<a href="../../reader/bhagavad-gita/chapter-1/#reader-listen-shortcut-target">Bhagavad Gita, Chapter 1 (Sacred Reader)</a>',
+                 '<a href="https://commons.wikimedia.org/wiki/Special:PermanentLink/822884058">Bhagavad Gita, Chapter 1 (Wikimedia Commons recording)</a>'),
+                ('Sanskrit recitation by Soorya Hebbar. Open Listen and choose the chapter recording.',
+                 'Sanskrit recitation by Soorya Hebbar. The linked provider page offers the recording.'),
             ),
         }
         for reader_link, library_link in reader_fallbacks.get(page.file.src_uri, ()):
             markdown = markdown.replace(reader_link, library_link)
+    if page.file.src_uri == "guides/deities.md":
+        from hooks.reader_books import additions_enabled
+        if not PRACTICE_PREVIEW:
+            markdown = markdown.replace("/ganesha/#work-HDL2-CWID-F7FDEBEF3115D064FADD", "/ganesha/")
+            markdown = markdown.replace(
+                "[Read the Shivaratri festival journey](../../tools/seasonal-practice/#maha-shivaratri-story)",
+                "[Read the Ministry of Tourism’s Shivaratri guide](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/mahashivratri)",
+            ).replace(
+                ", an external recording selected in the [seasonal listening guide](../../tools/seasonal-practice/#seasonal-listening)",
+                ", an external recording",
+            )
+
+        if not PRACTICE_PREVIEW or not additions_enabled():
+            markdown = markdown.replace(
+                "[Read Valmiki Ramayana, Sundara Kanda, Sarga 1](../../reader/valmiki-ramayana/chapter-339/) in Sacred Reader, or consult the [same sarga in the Sanskrit Documents edition]",
+                "[Read Sundara Kanda, Sarga 1 in the Sanskrit Documents edition]",
+            ).replace(
+                "[Read the complete Awadhi Hanuman Chalisa](../../reader/hanuman-chalisa/chapter-1/) in Sacred Reader.",
+                "[Find Hanuman Chalisa recitation searches](../../categories/01-deities-sub-deities-and-divine-forms/hanuman/). The catalogue links are searches, not specific performances.",
+            )
     if page.file.src_uri == "reader/reading-plans/index.md":
         from hooks.reader_plans import plans
         markdown = markdown.replace("<!-- DHC_ROUND1_READING_PLANS -->", plans())
@@ -1723,6 +1821,12 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
+        markdown = markdown.replace("<!-- DHC_ART_GALLERY -->",
+            "- [Devotional Art Gallery](art-gallery/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
+            "- [Personal Saved Shelf](saved-shelf/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
+            '- [Offline Shelf](offline-shelf/index.md){ target="_self" }' if offline_shelf_enabled() else "")
         markdown = markdown.replace("<!-- DHC_SITE_UPDATES_LINK -->",
             "[What’s new on Divine Hindu Cosmos](../site-updates/index.md)"
             if online_darshan_preview_enabled(config) else "")
@@ -1762,6 +1866,8 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.catalogue_updates import render_updates
         markdown = markdown.replace("<!-- HDC_CATALOGUE_UPDATES -->", render_updates(load(), PRACTICE_PREVIEW))
     if round3_preview_enabled() and page.file.src_uri == "tools/rights-and-credits/index.md":
+        markdown = markdown.replace("<!-- DHC_ART_GALLERY -->",
+            "[Browse credited artwork](../art-gallery/index.md)." if round1_preview_enabled() else "")
         from hooks.reader_books import recording_shelf_enabled
         markdown = markdown.replace("<!-- DHC_RIGHTS_RECORDING_SHELF -->",
             "[Open Licensed Recording Shelf](../recording-shelf/)" if recording_shelf_enabled() else "")
@@ -1770,9 +1876,14 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- HDC_ROUND3_READER_SOURCES -->", explorer())
     if PRACTICE_PREVIEW and page.file.src_uri == "reader/index.md":
         from hooks.reader_books import hub
+        markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
+            "[Open your Personal Saved Shelf](../tools/saved-shelf/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
+    if page.file.src_uri == "tools/saved-shelf/index.md":
+        markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
+            '[Open Offline Shelf](../offline-shelf/index.md){ target="_self" }' if offline_shelf_enabled() else "")
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
         markdown = markdown.replace("<!-- HDC_DISCOVERY_START -->", discovery_start(load()))
         markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
@@ -1796,6 +1907,11 @@ def round1_preview_enabled():
     return PRACTICE_PREVIEW and os.getenv("HDC_ROUND1_PREVIEW") == "1"
 
 
+def offline_shelf_enabled():
+    from hooks.reader_books import verse_index_enabled
+    return PRACTICE_PREVIEW and verse_index_enabled()
+
+
 def round2_first_line_enabled():
     from hooks.reader_books import additions_enabled
     return PRACTICE_PREVIEW and additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1"
@@ -1814,18 +1930,44 @@ def on_files(files, config, **kw):
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
+        # These editorial pages are reached through the practice Tools hub and
+        # link back to it or the Temple Directory. Keep the whole set together
+        # so a default build neither exposes the pages nor emits dead links.
+        withheld.update({
+            "tools/temple-directory/index.md",
+            "tools/festival-recipe-cards/index.md",
+            "tools/seasonal-practice/index.md",
+            "tools/seasonal-practice/region-calendar/index.md",
+            "tools/temple-directory/virtual-visit/index.md",
+            "javascripts/mahalasa-panorama.js",
+            "assets/temple-panorama/mahalasa-still.webp",
+            "assets/temple-panorama/mahalasa-sphere.webp",
+            "tools/sacred-rivers-ghats/index.md",
+            "tools/temple-soundscape/index.md",
+            "assets/temple-audio/kerala-chenda-vis-m-excerpt.mp3",
+        })
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
+        withheld.update({"javascripts/hdc-artwork-detail.js", "tools/panchang-learning/index.md"})
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
+        withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"})
+    if not offline_shelf_enabled():
+        withheld.update({"tools/offline-shelf/index.md", "javascripts/hdc-offline-shelf.js"})
     if not round2_first_line_enabled():
         withheld.add("javascripts/reader-first-line.mjs")
+    from hooks.reader_books import GITA_LOW_DATA_ASSET, recording_shelf_enabled, verse_index_enabled
+    if not (PRACTICE_PREVIEW and recording_shelf_enabled()):
+        withheld.add(GITA_LOW_DATA_ASSET)
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
         withheld.add("javascripts/dhc-recent-finds.mjs")
-    from hooks.reader_books import verse_index_enabled
+        withheld.add("javascripts/single-verse-audio.js")
+        withheld.update(f"assets/reader-audio/gita-verse/ch2-{n}.mp3" for n in (48, 49, 50))
+
     if not (round1_preview_enabled() and verse_index_enabled()):
+        withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
         withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
@@ -1928,11 +2070,20 @@ def on_files(files, config, **kw):
         files.append(File.generated(config, f"assets/legacy-work-refs/{shard}.json",
                                     content=json.dumps(values, ensure_ascii=False, separators=(",", ":"))))
 
+    if round1_preview_enabled():
+        from hooks.devotional_artwork import pages as artwork_pages
+        for src, title, body in artwork_pages():
+            files.append(File.generated(config, src, content=front_matter(title=title) + body))
+
     if PRACTICE_PREVIEW:
         from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
         from hooks.reader_translations import collect
         reader_books = load_books()
-        from hooks.reader_books import recording_shelf, recording_shelf_enabled
+        if round1_preview_enabled():
+            from hooks.reader_books import saved_passage_index
+            files.append(File.generated(config, "assets/saved-passages.json", content=json.dumps(
+                saved_passage_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
+        from hooks.reader_books import recording_shelf
         if recording_shelf_enabled():
             files.append(File.generated(config, "tools/recording-shelf/index.md", content=front_matter(
                 title="Licensed Recording Shelf", hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
@@ -1942,6 +2093,9 @@ def on_files(files, config, **kw):
             files.append(File.generated(config, "assets/reader-first-lines.json", content=json.dumps(
                 first_line_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
         if verse_index_enabled():
+            from hooks.reader_books import offline_gita_chapters
+            for chapter, payload in offline_gita_chapters().items():
+                files.append(File.generated(config, f"assets/reader-offline/bhagavad-gita-chapter-{chapter}.txt", content=payload))
             files.append(File.generated(config, "reader/verse-index/index.md", content=front_matter(
                 title="Verse index", hide=["navigation", "toc"], search={"exclude": True}
             ) + "\n" + verse_index_page(reader_books)))
@@ -1969,7 +2123,8 @@ def on_files(files, config, **kw):
         files.append(File.generated(config, "assets/" + name, content=json.dumps(value, ensure_ascii=False, separators=(",", ":"))))
     if not files.get_file_from_path("offline.md"):
         offline_meta = {"title": "You are offline", "hide": ["navigation", "toc"]}
-        files.append(File.generated(config, "offline.md", content=front_matter(**offline_meta) + page_offline(d)))
+        files.append(File.generated(config, "offline.md", content=front_matter(**offline_meta)
+                                    + page_offline(d, urlsplit(config["site_url"]).path)))
     return files
 
 
@@ -2019,6 +2174,9 @@ def on_post_build(config, **kw):
         shortcut_registry = {"schema": 1, "sections": [{"path": url_of(p["src"]), "title": p["title"]} for p in _pages if "cat" in p]}
         (site / "assets" / "section-shortcuts.json").write_text(json.dumps(shortcut_registry, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         shell.extend(["stylesheets/practice.css", "reader/", "journeys/", "explore/", "japa-counter/"])
+        if offline_shelf_enabled():
+            # Shelf links use document navigation so the existing worker can open this shell entry offline.
+            shell.append("tools/offline-shelf/")
         shell.append("stylesheets/living-festivals.css" if LIVING_FESTIVAL_PREVIEW else "stylesheets/festivals.css")
         # Material requests these even on an offline shell page. Keep its
         # built-in text search and instant-navigation bootstrap available;
@@ -2028,7 +2186,7 @@ def on_post_build(config, **kw):
         shell.extend(["assets/images/deities/ganesha-640.webp", "assets/images/deities/shiva-640.webp"])
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and path.name.startswith(("living-", "puja-muhurta")) == LIVING_FESTIVAL_PREVIEW)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
-                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
+                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-practice-loader.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
                  and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
     shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "panchang").glob("*.mjs")))

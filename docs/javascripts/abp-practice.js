@@ -16,6 +16,22 @@
     'prashna-upanishad': 'Prashna Upanishad', 'taittiriya-upanishad': 'Taittiriya Upanishad',
     'tiruppavai': 'Tiruppavai', 'manache-shlok': 'Manache Shlok', 'gunamala': 'Gunamala',
   };
+  function initRecordingFormats(audio, signal, beforeSwitch) {
+    const panel = audio.parentElement.querySelector('[data-recording-formats]');
+    if (!panel) return;
+    const select = panel.querySelector('[data-recording-version]');
+    const status = panel.querySelector('[data-recording-format-status]');
+    select.value = audio.getAttribute('src');
+    select.addEventListener('change', () => {
+      const option = select.selectedOptions[0];
+      if (!option || option.value === audio.getAttribute('src')) return;
+      beforeSwitch?.();
+      audio.pause();
+      audio.src = option.value;
+      status.textContent = `${option.textContent} selected. Press Play to listen.`;
+    }, {signal});
+    panel.hidden = false;
+  }
   function readingLink(path,id) {
     if (typeof path !== 'string' || !/^[-a-z0-9]{1,80}$/.test(id || '')) return null;
     try {
@@ -82,10 +98,11 @@
         const value = reader?.get();
         const href = readingLink(value?.lastReadingPath, value?.lastPassage);
         const slug = href?.slice((siteRoot.pathname+'reader/').length).split('/')[0];
-        const available = [...document.querySelectorAll('[data-reader-edition]')].some(el=>el.dataset.readerEdition===slug);
-        if (!href || !available || !Object.hasOwn(readerTitles,slug)) return;
+        const edition = [...document.querySelectorAll('[data-reader-edition]')].find(el=>el.dataset.readerEdition===slug);
+        const title = edition?.dataset.readerEditionTitle;
+        if (!href || !title) return;
         const verse = value.lastPassage.match(/^gita-(\d+)-(\d+)$/);
-        link.textContent = 'Continue reading: ' + readerTitles[slug] + (verse ? ` ${verse[1]}.${verse[2]}` : '');
+        link.textContent = 'Continue reading: ' + title + (verse ? ` ${verse[1]}.${verse[2]}` : '');
         link.href = href;
         panel.hidden = false;
       } catch (_) { /* Unavailable or corrupt state does not become a link. */ }
@@ -104,9 +121,119 @@
     try{if(!record)throw new Error('Unavailable local records');const result=record.write(edit(record.get()));if(!result.persisted)status.textContent='Storage is unavailable. Changes work for this visit only.';return result.value;}
     catch(_){unavailable(status);return null;}
   }
+  function initChapterQueue(root, signal) {
+    const select = root.querySelector('[data-queue-select]');
+    const add = root.querySelector('[data-queue-add]');
+    const list = root.querySelector('[data-queue-items]');
+    const next = root.querySelector('[data-queue-next]');
+    const status = root.querySelector('[data-queue-status]');
+    const chapter = Number(root.dataset.chapter);
+    const available = new Set([...select.options].map(option => Number(option.value)));
+    const base = new URL(root.dataset.chapterBase, location.href);
+    const key = 'hdc-reader-chapter-queue-v1';
+    const record = globalThis.hdcLocalState?.create({key, defaults: {version: 1, chapters: []},
+      validate: value => value.version === 1 && Array.isArray(value.chapters) &&
+        value.chapters.length <= available.size && value.chapters.every(number => available.has(number)) &&
+        new Set(value.chapters).size === value.chapters.length});
+    if (!record) return;
+    const url = number => new URL(`chapter-${number}/#reader-chapter-queue`, base).href;
+    select.value = String(chapter);
+
+    function render(chapters) {
+      list.replaceChildren();
+      chapters.forEach((number, index) => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'abp-btn';
+        link.href = url(number);
+        link.textContent = `Open Chapter ${number}`;
+        if (number === chapter) link.setAttribute('aria-current','page');
+        const controls = document.createElement('div');
+        controls.className = 'hdc-practice-controls';
+        for (const [action, label, disabled] of [
+          ['earlier','Move earlier',index === 0], ['later','Move later',index === chapters.length-1], ['remove','Remove',false]
+        ]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.disabled = disabled;
+          button.dataset.queueAction = action;
+          button.dataset.chapter = String(number);
+          button.textContent = label;
+          button.setAttribute('aria-label', `${label}: Chapter ${number}`);
+          controls.append(button);
+        }
+        li.append(link, controls);
+        list.append(li);
+      });
+      const upcoming = chapters[chapters.indexOf(chapter) + 1];
+      next.hidden = !upcoming;
+      if (upcoming) next.href = url(upcoming);
+      else next.removeAttribute('href');
+    }
+
+    function refresh() {
+      try {
+        const {chapters} = record.get();
+        render(chapters);
+        status.textContent = chapters.length ? '' : 'No chapters queued.';
+      } catch (_) { status.textContent = 'The saved queue is unavailable in this browser.'; }
+    }
+    function edit(change) {
+      try {
+        const value = record.get();
+        const [chapters, message] = change(value.chapters);
+        if (chapters === value.chapters) {
+          status.textContent = message;
+          return false;
+        }
+        const result = record.write({...value, chapters});
+        render(chapters);
+        status.textContent = message + (result.persisted ? '' : ' Changes last for this visit only.');
+        return true;
+      } catch (_) {
+        status.textContent = 'The queue could not be changed. Choose a chapter again after checking the saved queue.';
+        return false;
+      }
+    }
+    add.addEventListener('click', () => {
+      const number = Number(select.value);
+      if (!available.has(number)) return;
+      edit(chapters => chapters.includes(number)
+        ? [chapters, `Chapter ${number} is already queued.`]
+        : [[...chapters, number], `Chapter ${number} added.`]);
+    }, {signal});
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-queue-action]');
+      if (!button) return;
+      const {queueAction: action, chapter: id} = button.dataset;
+      const number = Number(id);
+      if (!edit(chapters => {
+        const index = chapters.indexOf(number);
+        if (index < 0) return [chapters, 'That chapter is already out of the queue.'];
+        if (action === 'remove') return [chapters.filter(item => item !== number), `Chapter ${number} removed.`];
+        const to = index + (action === 'earlier' ? -1 : 1);
+        if (to < 0 || to >= chapters.length) return [chapters, 'That chapter is already at the end of this move.'];
+        const moved = [...chapters];
+        [moved[index], moved[to]] = [moved[to], moved[index]];
+        return [moved, `Chapter ${number} moved.`];
+      })) return;
+      const moved = [...list.querySelectorAll('button')].filter(item => !item.disabled && item.dataset.chapter === id);
+      (moved.find(item => item.dataset.queueAction === action) || moved[0] || add).focus();
+    }, {signal});
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) refresh();
+    }, {signal});
+    root.hidden = false;
+    refresh();
+  }
   function initListen(root, passages, verseSelector, active, signal) {
     const panel = root.querySelector('[data-reader-listen]');
     if (!panel) return () => {};
+    const listenShortcut = root.querySelector("[data-reader-listen-shortcut]");
+    if (listenShortcut) {
+      listenShortcut.hidden = false;
+      listenShortcut.querySelector('a')?.addEventListener('click', () => { panel.open = true; }, {signal});
+    }
     const q = s => panel.querySelector(s), device = q('[data-listen-device]'), human = q('[data-listen-human]'), audio = q('[data-listen-audio]');
     const play = q('[data-listen-play]'), prev = q('[data-listen-prev]'), next = q('[data-listen-next]');
     const start = q('[data-listen-start]'), speed = q('[data-listen-speed]'), kind = q('[data-listen-text]');
@@ -166,13 +293,14 @@
       describe();
     };
     let rememberRecording = () => {}, cancelRecordingSeek = () => {};
-    let timerId = null;
+    let timerId = null, chapterTimer = false;
     const timer = q('[data-listen-timer]'), timerStatus = q('[data-listen-timer-status]');
     const timerMinutes = q('[data-listen-timer-minutes]'), timerStart = q('[data-listen-timer-start]');
     const timerCancel = q('[data-listen-timer-cancel]');
     const clearTimer = (message = '') => {
       if (timerId !== null) window.clearTimeout(timerId);
       timerId = null;
+      chapterTimer = false;
       if (timerCancel) timerCancel.disabled = true;
       if (timerStatus) timerStatus.textContent = message;
     };
@@ -184,17 +312,24 @@
       if (cancelPending) cancelRecordingSeek();
       if (audio && (cancelPending || !audio.paused)) audio.pause();  // Also cancels a pending start while the recording loads.
     };
+    const finishTimer = () => {
+      stop(true);
+      timerStatus.textContent = 'Sleep timer ended. Playback stopped.';
+    };
     const on = (el, type, fn) => el?.addEventListener(type, fn, {signal});
     if (timer && timerMinutes && timerStart && timerCancel && timerStatus) {
       on(timerStart,'click',()=>{
+        if (timerMinutes.value === 'chapter') {
+          clearTimer('Sleep timer set for the end of this chapter.');
+          chapterTimer = true;
+          timerCancel.disabled = false;
+          return;
+        }
         const minutes = Number(timerMinutes.value);
         if (![5,15,30].includes(minutes)) return;
         clearTimer(`Sleep timer set for ${minutes} minutes from now.`);
         timerCancel.disabled = false;
-        timerId = window.setTimeout(()=>{
-          stop(true);
-          timerStatus.textContent = 'Sleep timer ended. Playback stopped.';
-        }, minutes * 60_000);
+        timerId = window.setTimeout(finishTimer, minutes * 60_000);
       });
       on(timerCancel,'click',()=>clearTimer('Sleep timer cancelled.'));
       timer.hidden = false;
@@ -244,8 +379,8 @@
       on(audio,'loadedmetadata',seek);
       rememberRecording = () => {if (!audio.ended && audio.currentTime>=2) {time=audio.currentTime;save();}};
       on(audio,'pause',rememberRecording);
-      on(audio,'ended',()=>{time=0;save();});
-      on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.playbackRate=rate;save();});
+      on(audio,'ended',()=>{time=0;save();if(chapterTimer)finishTimer();});
+      on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.defaultPlaybackRate=rate;audio.playbackRate=rate;save();});
       on(resume,'click',()=>{
         pendingSeek=time;
         seek();
@@ -253,6 +388,11 @@
       });
       on(audio,'error',()=>{humanStatus.textContent='The recording could not load. Check the connection and try again.';});
       on(audio,'playing',()=>{humanStatus.textContent='';});
+      initRecordingFormats(audio, signal, () => {
+        rememberRecording();
+        cancelRecordingSeek();
+        humanStatus.textContent = '';
+      });
       humanSpeed.value=String(rate);audio.defaultPlaybackRate=rate;audio.playbackRate=rate;showResume();
       q('[data-listen-human-options]').hidden=false;
     }
@@ -310,6 +450,7 @@
       utterance.onend = () => {
         if (generation !== token || signal.aborted) return;
         speech = null; speaking = false;
+        if (chapterTimer && cursor === passages.length-1) { finishTimer(); return; }
         if (recite?.checked) {
           awaitingRecitation = true;
           describe();
@@ -393,16 +534,55 @@
       if (!location.hash) start.value='saved';
       position();
     }
-    device.hidden = false; panel.hidden = false; describe();
+    device.hidden = false; panel.hidden = false;
+    const queue = q('[data-listen-queue]');
+    if (queue) {
+      initChapterQueue(queue, signal);
+      if (location.hash === '#reader-chapter-queue') {
+        panel.open = device.open = queue.open = true;
+        start.value = 'first';
+        position();
+      }
+    }
+    describe();
     return leave;
   }
+  function initReadingLevels() {
+    const guide = document.querySelector('[data-reader-level-guide]');
+    const select = guide?.querySelector('[data-reader-level-select]');
+    if (!select || select.dataset.bound) return;
+    const groups = [...guide.querySelectorAll('[data-reader-level]')];
+    const status = guide.querySelector('[data-reader-level-status]');
+    const show = () => {
+      let total = 0;
+      for (const group of groups) {
+        group.hidden = Boolean(select.value && group.dataset.readerLevel !== select.value);
+        if (!group.hidden) total += group.querySelectorAll('a').length;
+      }
+      status.textContent = total + ' reading suggestions';
+    };
+    select.addEventListener('change',show);
+    select.dataset.bound = 'true';
+    guide.querySelector('[data-reader-level-controls]').hidden = false;
+    show();
+  }
+
   function init() {
+    initReadingLevels();
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
     if(root?.hasAttribute('data-reader')||document.querySelector('[data-reader-hub-resume]')){
       try { globalThis.hdcLocalState?.readReaderWithLegacyBookmark(siteRoot.pathname+'reader/bhagavad-gita/chapter-2/'); } catch (_) { /* normal Reader validation reports unavailable data */ }
     }
-    if (!root) { cleanup = initReaderHub(); return; }
+    if (!root) {
+      const stopHub = initReaderHub();
+      const shelfAudio = document.querySelector('[data-recording-shelf-audio]');
+      if (!shelfAudio) { cleanup = stopHub; return; }
+      const controller = new AbortController();
+      initRecordingFormats(shelfAudio, controller.signal);
+      cleanup = () => { controller.abort(); shelfAudio.pause(); stopHub(); };
+      return;
+    }
     const controller = new AbortController(), q = selector => root.querySelector(selector);
     const on = (selector, event, listener) => q(selector)?.addEventListener(event, listener, {signal:controller.signal});
     let stop = () => {};
@@ -478,7 +658,7 @@
     } else {
       const key='hdc-reader-v1',status=q('[data-reader-status]'),previous=load(reader,status),passages=[...root.querySelectorAll('[data-reader-passage]')];
       const verseSelector=root.hasAttribute('data-reader-roman-original')
-        ? ':scope > .hdc-verse[lang="sa-Latn"]' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
+        ? ':scope > .hdc-verse:is([lang="sa-Deva"],[lang="sa-Latn"])' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
       if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector(verseSelector)?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Reading tools are unavailable for this edition. Use the original text below.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
@@ -557,6 +737,9 @@
         const credits=[meta.querySelector('[data-export-name]').textContent.trim(),
           meta.querySelector('[data-export-license]').textContent.trim(),
           ...[...meta.querySelectorAll('a[href]')].map(a=>a.textContent.trim()+': '+a.href)];
+        if (original.lang === 'sa-Deva' && root.hasAttribute('data-reader-roman-original')) {
+          credits.push('Script adaptation: Devanagari rendered from this edition’s source IAST.');
+        }
         if(!words||!credits[0]||!credits[1])return null;
         return {label, words, language:original.getAttribute('lang'), credits, url:url.href};
       }
@@ -596,7 +779,7 @@
       });
       on('[data-reader-cite]','click',async()=>{
         const href=readingLink(location.pathname,active.id);
-        const title=readerTitles[root.dataset.readerBook];
+        const title=q('[data-reader-edition-export]')?.dataset.exportBookTitle||readerTitles[root.dataset.readerBook];
         if(!href||!title)return;
         const unit=active.querySelector('h2')?.textContent.trim()||active.id;
         const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
@@ -633,7 +816,12 @@
   }
   window.addEventListener('pagehide',()=>cleanup());
   window.addEventListener('pageshow',init);
-  if(window.document$?.subscribe)window.document$.subscribe(init);
+  if(window.document$?.subscribe){
+    // The loader may arrive after the current Material page notification.
+    let initialized = false;
+    window.document$.subscribe(() => { initialized = true; init(); });
+    if (!initialized && document.readyState !== 'loading') init();
+  }
   else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();

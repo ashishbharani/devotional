@@ -23,7 +23,7 @@ function fold(line) {
   return [...parts, segment].join("\r\n");
 }
 
-export function festivalCalendar({ date, title, city, timezone, source, generatedAt = new Date() }) {
+export function festivalCalendar({ date, title, city, timezone, source, reminderTime, generatedAt = new Date() }) {
   const fields = [title, city, timezone];
   if (!parseDateKey(date) || fields.some((value) => typeof value !== "string" || !value.trim() || value.length > 160
        || /[\u0000-\u001f\u007f]/u.test(value))) throw new TypeError("Invalid festival calendar event");
@@ -32,6 +32,16 @@ export function festivalCalendar({ date, title, city, timezone, source, generate
   const dateDigits = (value) => value.replace(/-/g, "");
   const uid = [dateDigits(date), title, city, timezone].map(encodeURIComponent).join(".") + "@divinehinducosmos";
   const description = `Rule-based observance for ${city} (${timezone}). Confirm dates for your region and tradition. No ritual time is included.\nPanchang: ${url.href}`;
+  const alarm = [];
+  if (reminderTime !== undefined) {
+    if (timezone !== "Asia/Kolkata" || typeof reminderTime !== "string" ||
+        !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(reminderTime)) throw new TypeError("Invalid preparation reminder");
+    const when = new Date(`${shiftDateKey(date, -1)}T${reminderTime}:00+05:30`);
+    if (!Number.isFinite(when.getTime()) || when <= generatedAt) throw new RangeError("Preparation reminder must be in the future");
+    alarm.push("BEGIN:VALARM", "ACTION:DISPLAY",
+      `TRIGGER;VALUE=DATE-TIME:${when.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+      `DESCRIPTION:${text("Prepare for " + title)}`, "END:VALARM");
+  }
   return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Divine Hindu Cosmos//Panchang//EN",
     "BEGIN:VEVENT",
@@ -41,6 +51,6 @@ export function festivalCalendar({ date, title, city, timezone, source, generate
     `DTEND;VALUE=DATE:${dateDigits(shiftDateKey(date, 1))}`,
     `SUMMARY:${text(title)}`,
     `DESCRIPTION:${text(description)}`,
-    "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR", "",
+    "TRANSP:TRANSPARENT", ...alarm, "END:VEVENT", "END:VCALENDAR", "",
   ].map(fold).join("\r\n");
 }

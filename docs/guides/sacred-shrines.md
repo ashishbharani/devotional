@@ -19,6 +19,20 @@ Start here if you know the name of a temple or shrine. The catalogue groups devo
 
 UNESCO’s [Sacred Ensembles of the Hoysalas](https://whc.unesco.org/en/list/1670/) describe three temple complexes in Karnataka as examples of a distinctive Hoysala architectural style. UNESCO emphasizes their carving and sculptural treatment. That is a useful way to look closely at one group of temples; it is not a template for interpreting every shrine in India.
 
+## Walk through a Khajuraho-style layout { #temple-architecture }
+
+![Original schematic, from left to right: entrance porch, hall, vestibule and sanctum, on a raised platform.](../assets/architecture/khajuraho-sequence.svg)
+
+This is an explanatory drawing, not a measured plan or a route visitors can necessarily follow. It illustrates the sequence documented for the Khajuraho group by the [Archaeological Survey of India](https://asi.nic.in/pages/WorldHeritageKhajuraho/).
+
+1. **Entrance porch (ardhamandapa).** The covered entrance leads towards the larger interior hall.
+2. **Hall (mandapa).** In the sequence shown, this is the larger gathering space before the vestibule.
+3. **Vestibule (antarala).** The short connecting space marks the passage from the hall towards the sanctum.
+4. **Sanctum (garbhagriha).** The innermost chamber is distinct from the hall. The drawing shows a tower rising above it; visitors should not infer that access inside is allowed.
+5. **Raised platform (jagati).** The terrace supports the temple above the surrounding ground.
+
+Not all temples include these spaces in this order or use the same names. For a contrast, compare the [Keshava temple at Somanathapura](https://whc.unesco.org/en/decisions/8419). UNESCO describes three sanctums with towers, rather than the single sanctum in this drawing.
+
 ## Continue exploring
 
 - [Browse Temples, Shakti Peethas & Sacred Shrines](../categories/04-temples-shakti-peethas-and-sacred-shrines/index.md)

@@ -22,18 +22,38 @@ document.querySelector('.skip')?.addEventListener('click',event=>{
  main.scrollIntoView({block:'start'});
 });
 anchors.forEach(a=>{a.addEventListener('pointerenter',()=>move(a));a.addEventListener('focus',()=>move(a));});tabs.addEventListener('pointerleave',()=>move(current()));tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))move(current());});window.addEventListener('hashchange',()=>select(true));window.addEventListener('resize',()=>move(current()));select();
-function pause(on){root.toggleAttribute('data-still',on);motion.setAttribute('aria-pressed',String(on));}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let volatileDisplay=null;
-const storedMotion=()=>{try{
- const saved=volatileDisplay||JSON.parse(localStorage.getItem('abp-a11y')||'{}');
- if(saved?.easy===true)return true;
- return typeof saved?.motion==='boolean'?saved.motion:localStorage.getItem('dhc-preview-comfort-still')==='yes';
-}catch{return false;}};
-function applyMotion(){motion.hidden=reduce.matches;motion.disabled=root.hasAttribute('data-easy');pause(reduce.matches||storedMotion());}
-applyMotion();reduce.addEventListener('change',applyMotion);
-addEventListener('storage',event=>{if(event.key==='abp-a11y')applyMotion();});
-motion.onclick=()=>{const off=!root.hasAttribute('data-still');try{const saved=JSON.parse(localStorage.getItem('abp-a11y')||'{}');localStorage.setItem('abp-a11y',JSON.stringify({...saved,motion:off}));}catch{}pause(off);};
+const intensity=document.createElement('select');
+intensity.className='motion';
+intensity.id='home-motion-intensity';
+intensity.setAttribute('aria-describedby','screen-motion-help');
+intensity.append(new Option('Still','still'),new Option('Gentle','gentle'),new Option('Immersive','immersive'));
+const intensityLabel=document.createElement('label');
+intensityLabel.textContent='Motion intensity ';
+intensityLabel.append(intensity);
+motion.after(intensityLabel);
+function applyMotion(){
+ const saved=sharedDisplay();
+ const limited=reduce.matches||saved?.easy===true;
+ const paused=typeof saved?.motion==='boolean'?saved.motion:localRead('dhc-preview-comfort-still')==='yes';
+ const level=limited||paused?'still':saved?.motionIntensity==='gentle'?'gentle':'immersive';
+ root.toggleAttribute('data-still',level==='still');
+ root.toggleAttribute('data-gentle-motion',level==='gentle');
+ motion.setAttribute('aria-pressed',String(level==='still'));
+ motion.hidden=reduce.matches;
+ motion.disabled=limited;
+ intensity.disabled=limited;
+ intensity.value=level;
+}
+reduce.addEventListener('change',applyMotion);
+motion.onclick=()=>{saveDisplayChange('motion',!root.hasAttribute('data-still'));applyMotion();};
+intensity.addEventListener('change',()=>{
+ const level=intensity.value;
+ if(intensity.disabled||!['still','gentle','immersive'].includes(level))return;
+ saveDisplayChange('motion',level==='still',level==='still'?{}:{motionIntensity:level});
+ applyMotion();
+});
 const soundButton=document.getElementById('sound');
 let sound=true;
 try {sound=localStorage.getItem('dhc-ritual-audio')!=='muted';} catch {}
@@ -196,17 +216,17 @@ function shower(){
  },showerDuration);
 }
 const stopMotionShower=()=>{
- if(root.hasAttribute('data-still')&&petals.childElementCount){stopShower();words.textContent='Flower offering made. Motion is off.';}
+ if(root.matches('[data-still],[data-gentle-motion]')&&offeringActive){stopShower();words.textContent='Flower offering made.';}
 };
-new MutationObserver(stopMotionShower).observe(root,{attributeFilter:['data-still']});
+new MutationObserver(stopMotionShower).observe(root,{attributeFilter:['data-still','data-gentle-motion']});
 window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#darshan'&&petals.childElementCount){stopShower();words.textContent='Choose Offer flowers to make a flower offering.';}});
 ring.hidden=false;
 const offerButton=document.getElementById('offer-flowers');
 offerButton.hidden=false;
 offerButton.onclick=()=>{
- const show=!root.hasAttribute('data-still');
+ const show=!root.matches('[data-still],[data-gentle-motion]');
  if(show){revealShrine();shower();}
- words.textContent=show?'A 15-second flower offering falls around the shrine.':'Flower offering made. Motion is off.';
+ words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
@@ -356,14 +376,15 @@ function sharedDisplay(){
  if(raw===null)return null;
  try{const p=JSON.parse(raw);return p&&typeof p==='object'&&!Array.isArray(p)?p:null;}catch{return null;}
 }
-function saveDisplayChange(key,value){
+function saveDisplayChange(key,value,other={}){
  const p=sharedDisplay()||{
   ...(knownSizes.indexOf(localRead('dhc-preview-comfort-size'))>0&&{text:knownSizes.indexOf(localRead('dhc-preview-comfort-size'))}),
   ...(localRead('dhc-preview-contrast')==='yes'&&{contrast:true}),
   ...(localRead('dhc-preview-comfort-still')==='yes'&&{motion:true})
  };
- if(value)p[key]=value;else delete p[key];
- try{localStorage.setItem(liveComfortKey,JSON.stringify(p));}catch{volatileDisplay=p;}
+ if(value||key==='motion')p[key]=value;else delete p[key];
+ Object.assign(p,other);
+ try{localStorage.setItem(liveComfortKey,JSON.stringify(p));volatileDisplay=null;}catch{volatileDisplay=p;}
 }
 function restoreSharedDisplay(){
  const p=sharedDisplay();

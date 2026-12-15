@@ -67,6 +67,13 @@ def build_search(catalogue, compact, registry_path):
         if alias.get("work") not in work_ids or not alias.get("source"):
             raise ValueError("invalid or unsourced work alias")
         aliases.append({**alias, "canonical": compact["works"][work_ids[alias["work"]]][0]})
+    curated_titles = defaultdict(list)
+    verified_titles = registry.get("verified_work_titles", [])
+    for rule_id, title in enumerate(verified_titles):
+        if not title.get("source", "").startswith("https://") or not title.get("names") or not title.get("title") or not title.get("form"):
+            raise ValueError("Unusable verified alternate title")
+        curated_titles[(normalize(title["title"]), normalize(title["form"]))].append((rule_id, title))
+    matched_titles = set()
     by_group = defaultdict(list)
     for entity in entities:
         for group in entity.get("groups", []):
@@ -121,6 +128,20 @@ def build_search(catalogue, compact, registry_path):
                     section["works"].extend(rows)
                     category["works"].extend(rows)
                     for model in form["works"]:
+                        curated_key = (normalize(model["title"]), normalize(form["name"]))
+                        for rule_id, title in curated_titles.get(curated_key, []):
+                            row = compact["works"][work_ids[model["cwid"]]]
+                            edition_fields = {
+                                "edition_language": compact["langs"][row[2]],
+                                "edition_form": compact["forms"][row[3]],
+                            }
+                            if any(title.get(field) and normalize(title[field]) != normalize(value)
+                                   for field, value in edition_fields.items()):
+                                continue
+                            matched_titles.add(rule_id)
+                            aliases.extend({"text": name, "work": model["cwid"], "canonical": model["title"],
+                                            "source": title["source"], "status": "verified", "type": "ALTERNATIVE_NAME",
+                                            "scope": title["scope"]} for name in title["names"])
                         addition = model.get("_worldwide")
                         if addition:
                             aliases.extend({"text": alias, "work": model["cwid"], "canonical": model["title"],
@@ -143,6 +164,9 @@ def build_search(catalogue, compact, registry_path):
                                             "type": "ALTERNATIVE_NAME", "language": "und", "script": "Latn",
                                             "status": "catalogue", "source": "collection#" + section["id"],
                                             "confidence": 1, "scope": "collection section only"})
+
+    if len(matched_titles) != len(verified_titles):
+        raise ValueError("Verified alternate title has no matching catalogue title, form and edition scope")
 
     # Explicitly curated form-to-title phrases connect specific forms without
     # falsely assigning every Krishna work to Banke Bihari, for example.

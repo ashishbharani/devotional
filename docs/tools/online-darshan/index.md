@@ -23,6 +23,8 @@ Choose a temple to visit its official viewing page. An internet connection is ne
 
 [Back to Site tools](../index.md){ .abp-btn .dhc-darshan-directory-link }
 
+Planning an in-person visit? [Find official visitor information in the Temple Directory](../temple-directory/index.md).
+
 ## Pages that offer live darshan
 
 The temple authorities advertise a live offering. That does not mean the feed is on now. Check the temple’s own page for its schedule and availability.

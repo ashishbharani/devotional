@@ -44,6 +44,8 @@ try {
     ["Weekly Devotion", "weekly-devotion/"],
     ["Private Prayer Journal", "prayer-journal/"],
     ["First Visit", "first-visit/"],
+    ["Personal Saved Shelf", "saved-shelf/"],
+    ["Devotional Art Gallery", "art-gallery/"],
   ];
   const roundOne = process.env.HDC_ROUND1_PREVIEW === "1";
   const roundTwo = process.env.HDC_ROUND2_PREVIEW === "1";
@@ -66,8 +68,16 @@ try {
       assert.equal(await link.evaluate(el => el.href), new URL(slug, base).href, label);
     }
   }
-  assert.equal(await tools.getByRole("link").count(), 18 + (roundOne ? roundOneLinks.length : 0)
-    + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
+  const offlineEnabled = roundOne && process.env.HDC_READER_ADDITIONS === "1" && process.env.HDC_CINEMATIC_REVIEW === "1";
+  assert.equal(await tools.getByRole("link", {name:"Offline Shelf", exact:true}).count(), Number(offlineEnabled));
+  const recipes = tools.getByRole("link", {name:"Festival Recipe Cards", exact:true});
+  assert.equal(await recipes.evaluate(link => link.href), new URL("tools/festival-recipe-cards/", base).href);
+  const soundscapeEnabled = process.env.HDC_PRACTICE_PREVIEW === "1";
+  const soundscape = tools.getByRole("link", {name:"Temple Soundscape", exact:true});
+  assert.equal(await soundscape.count(), Number(soundscapeEnabled), "Soundscape follows the practice gate");
+  if (soundscapeEnabled) assert.equal(await soundscape.evaluate(el => el.href), new URL("tools/temple-soundscape/", base).href);
+  assert.equal(await tools.getByRole("link").count(), 21 + (roundOne ? roundOneLinks.length : 0)
+    + Number(offlineEnabled) + Number(soundscapeEnabled) + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
     assert.equal(await link.count(), roundOne ? 1 : 0, label);
@@ -77,6 +87,47 @@ try {
   }
   assert.equal(await tools.getByRole("link",{name:"Festival appearance",exact:true}).evaluate(link=>new URL(link.href).hash),"#festival-appearance");
   assert.equal(await phone.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false);
+  const seasonal = tools.getByRole("link", {name:"Seasonal Practice Calendar", exact:true});
+  assert.equal(await seasonal.evaluate(link => link.href), new URL("tools/seasonal-practice/", base).href);
+  const templeDirectory = tools.getByRole("link", {name:"Temple Directory", exact:true});
+  assert.equal(await templeDirectory.count(), 1);
+  assert.equal(await templeDirectory.evaluate(link => link.href), new URL("tools/temple-directory/", base).href);
+  await templeDirectory.tap();
+  await phone.getByRole("heading", {name:"Temple Directory", exact:true, level:1}).waitFor();
+  for (const name of ["Shri Mata Vaishno Devi, Katra", "Shree Somnath Temple, Prabhas Patan",
+    "Shri Mahakaleshwar Temple, Ujjain", "Shree Siddhivinayak Ganapati Mandir, Mumbai"]) {
+    assert(await phone.getByRole("heading", {name, exact:true}).isVisible());
+  }
+  assert(await phone.getByRole("link", {name:"All tools", exact:true}).first().isVisible());
+  for (const [width, javaScriptEnabled] of [[320, false], [768, true], [1440, true]]) {
+    const visitor = await browser.newPage({viewport:{width,height:900},javaScriptEnabled,serviceWorkers:"block"});
+    try {
+      await visitor.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await visitor.goto(base+"tools/temple-directory/",{waitUntil:"domcontentloaded"});
+      const jump = visitor.getByRole("link", {name:"Jump to accessible temple visits", exact:true});
+      assert.equal(await jump.evaluate(link => new URL(link.href).hash), "#accessible-temple-visits");
+      await jump.click();
+      await visitor.waitForURL("**/#accessible-temple-visits");
+      const access = visitor.getByRole("heading", {name:"Accessible temple visits",level:2,exact:true});
+      assert.equal(await access.getAttribute("id"), "accessible-temple-visits");
+      assert(await access.isVisible());
+      const explorer = visitor.getByRole("link", {name:"Jump to the Pilgrimage Explorer",exact:true});
+      await explorer.click();
+      await visitor.waitForURL("**/#pilgrimage-explorer");
+      assert(await visitor.getByRole("heading", {name:"Pilgrimage Explorer",level:2,exact:true}).isVisible());
+      assert(await visitor.getByRole("heading", {name:"Katra to Shri Mata Vaishno Devi Bhawan",level:3,exact:true}).isVisible());
+      const officialStops = visitor.getByRole("link", {name:"Explore nearby sites with the Somnath Trust",exact:true});
+      assert.equal(await officialStops.getAttribute("href"), "https://somnath.org/nearest-places/");
+      const content = visitor.getByRole("main").locator("article");
+      assert.equal(await content.getByRole("link",{name:"Read the Trust’s accessibility FAQ",exact:true}).getAttribute("href"), "https://somnath.org/faq/");
+      assert.equal(await content.getByRole("link",{name:"Read the Shrine Board’s alternative-track guidance",exact:true}).getAttribute("href"), "https://www.maavaishnodevi.org/blog/alternative-track");
+      assert(await content.getByText(/Step-free routes, accessible seating and wheelchair availability are not verified here/).isVisible());
+      assert(await visitor.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    } finally {
+      await visitor.close();
+    }
+  }
+  assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await phone.goto(base,{waitUntil:"domcontentloaded"});
   assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
   await phone.locator("#screen-comfort").tap();

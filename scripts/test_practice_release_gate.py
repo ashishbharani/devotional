@@ -17,14 +17,38 @@ bundled = json.loads(bundle_file.read_text(encoding='utf-8')) if enabled else {'
 if enabled:
     assert bundled['bundle'] in home and bundled['bundle'] in shell
     assert (site / bundled['bundle']).is_file()
-for route in ('reader', 'journeys', 'explore'):
+for route in ('reader', 'journeys', 'explore', 'tools',
+              'tools/temple-directory', 'tools/festival-recipe-cards',
+              'tools/sacred-rivers-ghats'):
     assert (site / route / 'index.html').exists() == enabled, route
-for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css', 'javascripts/abp-practice.js', 'javascripts/abp-journeys.js', 'javascripts/abp-discovery.js', 'javascripts/abp-sharing.js', 'javascripts/abp-japa-history.js', 'javascripts/abp-section-shortcuts.js'):
+for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css',
+              'javascripts/abp-practice-loader.js', 'javascripts/abp-discovery.js',
+              'javascripts/abp-sharing.js', 'javascripts/abp-japa-history.js',
+              'javascripts/abp-section-shortcuts.js'):
     if asset.startswith('stylesheets/'):
         assert (asset in [item['path'] for item in bundled['sources']]) == enabled, asset
     else:
         assert (asset in home) == enabled, asset
     assert (asset in worker) == enabled, asset
+# The small loader is included in practice profiles. The larger controllers
+# must not become eager Home dependencies, but must remain in the offline shell.
+deferred = {
+    'javascripts/abp-practice.js': ('reader/bhagavad-gita/chapter-2', 'data-reader'),
+    'javascripts/abp-journeys.js': ('journeys', 'data-journey'),
+}
+loader_path = 'javascripts/abp-practice-loader.js'
+assert (loader_path in shell) == enabled, loader_path
+if enabled:
+    loader = (site / loader_path).read_text(encoding='utf-8')
+for asset, (route, marker) in deferred.items():
+    assert asset not in home, f'Controller loaded eagerly on Home: {asset}'
+    assert (asset in shell) == enabled, f'Offline controller gate: {asset}'
+    if enabled:
+        assert (site / asset).is_file(), asset
+        rendered = (site / route / 'index.html').read_text(encoding='utf-8')
+        assert loader_path in rendered and marker in rendered, route
+        assert asset not in rendered, f'Controller loaded eagerly on {route}: {asset}'
+        assert f"path:'{Path(asset).name}'" in loader and f'[{marker}]' in loader, asset
 sources = [item['path'] for item in bundled['sources']]
 assert ('stylesheets/festivals.css' in sources) == (enabled and not living)
 assert ('stylesheets/living-festivals.css' in sources) == living
