@@ -33,16 +33,18 @@
       save.disabled = true;
       status.textContent = 'Saving chapter…';
       try {
-        const cache = await caches.open(cacheName);
-        const saved = await cache.match(url);
+        const saved = await caches.match(url, {cacheName});
         if (saved?.headers.get('X-DHC-SHA256') !== digest) {
           const response = await fetch(url, {cache: 'no-store', redirect: 'error'});
           if (!response.ok) throw new Error('Chapter download failed');
           const bytes = await response.arrayBuffer();
           const fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
           if (bytes.byteLength !== size || fingerprint !== digest) throw new Error('Chapter content mismatch');
+          const cache = await caches.open(cacheName);
           await cache.put(url, new Response(bytes, {headers: {'Content-Type': 'text/plain; charset=utf-8', 'X-DHC-SHA256': digest}}));
         }
+        const stored = await caches.match(url, {cacheName});
+        if (stored?.headers.get('X-DHC-SHA256') !== digest) throw new Error('Chapter was cleared during save');
         status.textContent = `${caption(number)} is saved on your Offline Shelf.`;
       } catch (_) {
         status.textContent = 'The chapter could not be saved. Check your connection or browser storage and try again.';

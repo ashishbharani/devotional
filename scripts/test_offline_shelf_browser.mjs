@@ -84,7 +84,11 @@ try {
   await context.close();
 
   const corrupted = await browser.newContext({serviceWorkers: 'block'});
-  await corrupted.route(base + asset(1), route => route.fulfill({body: 'damaged fixture', contentType: 'text/plain'}));
+  await corrupted.route('**/*', route => {
+    const url = route.request().url();
+    if (url === base + asset(1)) return route.fulfill({body: 'damaged fixture', contentType: 'text/plain'});
+    return url.startsWith(base) ? route.continue() : route.abort();
+  });
   const attempt = await corrupted.newPage();
   await attempt.goto(base + chapter(1));
   await attempt.getByRole('button', {name: 'Save to Offline Shelf', exact: true}).click();
