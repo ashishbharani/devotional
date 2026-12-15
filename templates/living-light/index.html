@@ -1639,11 +1639,11 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
   let requested = 0;
   function clear() { cancelAnimationFrame(requested); requested = 0; joinery.removeAttribute('data-raking'); }
   host.addEventListener('pointermove', (e) => {
-   if (!canMove.matches || doc.hasAttribute('data-still') || e.pointerType !== 'mouse' || requested) return;
+   if (!canMove.matches || doc.matches('[data-still],[data-gentle-motion]') || e.pointerType !== 'mouse' || requested) return;
    const x=e.clientX;
    requested = requestAnimationFrame(() => {
     requested=0;
-    if (doc.hasAttribute('data-still')) return;
+    if (doc.matches('[data-still],[data-gentle-motion]')) return;
     const bounds=host.getBoundingClientRect();
     joinery.style.setProperty('--light-fall',Math.max(0,Math.min(100,(x-bounds.left)/bounds.width*100)).toFixed(1)+'%');
     joinery.dataset.raking='';
@@ -1683,7 +1683,7 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
  const query=matchMedia('(prefers-reduced-motion:reduce)');
  const replay=document.getElementById('replay-scene');
  let current='', moving=null, raf=0, release=0;
- const paused=()=>query.matches||doc.hasAttribute('data-still')||doc.hasAttribute('data-clear');
+ const paused=()=>query.matches||doc.matches('[data-still],[data-clear],[data-gentle-motion]');
  function clear(){
    cancelAnimationFrame(raf);clearTimeout(release);
    moving?.removeAttribute('data-light-entry');moving=null;doc.removeAttribute('data-living-arrival');
@@ -1709,7 +1709,7 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
    if(paused()||next==='reader')clear();
    else if(changed&&(!first||document.visibilityState==='visible'))launch(document.getElementById(next));
  }
- new MutationObserver(()=>sync()).observe(doc,{attributeFilter:['data-room-active','data-still','data-clear']});
+ new MutationObserver(()=>sync()).observe(doc,{attributeFilter:['data-room-active','data-still','data-clear','data-gentle-motion']});
  query.addEventListener('change',()=>sync());
  replay.addEventListener('click',()=>{document.getElementById('screen-comfort-dialog')?.close();launch(document.getElementById(current));});
  // Non-blocking, silent arrival lighting; art and controls are immediately usable.
