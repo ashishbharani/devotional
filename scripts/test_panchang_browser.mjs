@@ -70,6 +70,36 @@ if (process.env.PANCHANG_BASELINE) {
   process.exit(0);
 }
 try {
+  if (process.env.PANCHANG_FESTIVAL_LIST_ONLY) {
+    for (const width of [320, 768, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
+      const page = await context.newPage();
+      await page.goto(base + "panchang/?date=2026-11-08");
+      await ready(page);
+      const follow = page.getByRole("button", {name:"Follow observance: Diwali (Lakshmi Puja)", exact:true});
+      await follow.press("Enter");
+      assert.equal(await follow.getAttribute("aria-pressed"), "true");
+      await page.getByText("My Festival List",{exact:true}).press("Enter");
+      await page.getByLabel("Only show followed observances").check();
+      assert.equal(await page.locator("[data-panchang-festivals] button:visible").count(),1);
+      await page.reload();
+      await ready(page);
+      assert.equal(await follow.getAttribute("aria-pressed"),"true");
+      await page.goto(base + "panchang/?date=2026-10-03");
+      await ready(page);
+      await page.getByText("My Festival List",{exact:true}).press("Enter");
+      await page.getByRole("button",{name:"Remove Diwali (Lakshmi Puja) from My Festival List",exact:true}).press("Enter");
+      await page.goto(base + "panchang/?date=2026-11-08");
+      await ready(page);
+      assert.equal(await follow.getAttribute("aria-pressed"),"false");
+      await checkLayout(page,`${width}px festival list`);
+      await context.close();
+    }
+    console.log("Panchang festival list: follow, filter, reload, remove across dates; 320/768/1440px.");
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    process.exit(0);
+  }
   if (process.env.PANCHANG_CALENDAR_EXPORT_ONLY) {
     for (const width of [320, 390, 768, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 },

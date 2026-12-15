@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { festivalList } from "../docs/assets/panchang/festival-list.mjs";
+const db = new Map();
+const storage = {getItem: key => db.get(key), setItem: (key,value) => db.set(key,value)};
+let list = festivalList(storage);
+assert.deepEqual(list.names(), []);
+assert.deepEqual(list.toggle("Diwali (Lakshmi Puja)"), {changed:true,saved:true});
+assert.deepEqual(festivalList(storage).names(), ["Diwali (Lakshmi Puja)"]);
+list.toggle("Diwali (Lakshmi Puja)");
+assert.deepEqual(festivalList(storage).names(), []);
+assert.equal(list.toggle(" ").changed, false);
+assert.equal(list.toggle("invalid\nlabel").changed, false);
+list.replace(Array.from({length:40}, (_,i) => "Festival " + i));
+assert.equal(list.toggle("Another festival").changed, false);
+const memoryOnly = festivalList({getItem: () => { throw Error(); },setItem: () => { throw Error(); }});
+assert.deepEqual(memoryOnly.toggle("Holi"), {changed:true,saved:false});
+assert.equal(memoryOnly.has("Holi"), true);
+console.log("Festival list local persistence, removal, validity and blocked-storage fallback passed.");
