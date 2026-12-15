@@ -79,7 +79,7 @@ After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 31 | Cross-Script Search | Audit baseline, then implement | Roman/Devanagari Hanuman Chalisa entries match existing records. A sourced pilot for five more scripts is being tested; broader catalogue coverage remains open. |
+| 31 | Cross-Script Search | Audit baseline, then implement | Pilot staged: five sourced regional-script title lookups find the same eight Awadhi Hanuman Chalisa records, without aliasing Homa or Sanskrit translations. Phone, tablet and desktop and exact catalogue checks passed. Wider work and script coverage remains open. |
 | 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
@@ -140,7 +140,7 @@ After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
 | 71 | Quiet Entrance | Audit baseline, then implement | An optional short arrival scene with an immediate Skip button. |
-| 72 | Festival Scene Changes | Audit baseline, then implement | Let a documented festival alter the atmosphere without moving core controls. |
+| 72 | Festival Scene Changes | Audit baseline, then implement | With a reviewed New Delhi Diwali date, Auto and Original kept identical navigation geometry on Find and Tools at 320/768/1440. The approved literal Home does not load the festival runtime; wider coverage remains open. |
 | 73 | Full Artwork View | Staged; verify exact bundle | Let visitors see uncropped art with its credits, away from interface overlays. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 74 | Artwork Detail Explorer | Staged; verify exact bundle | Reveal individual carvings, flowers, and ornaments in a zoomable view. Codex artwork handoff passed focused tests; verify integration and final route. |
 | 75 | Devotional Art Gallery | Staged; verify exact bundle | Curate images by subject or artistic tradition, with captions and licensing. Codex artwork handoff passed focused tests; verify credits and final route. |
