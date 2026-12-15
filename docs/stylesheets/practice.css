@@ -94,3 +94,34 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
 [data-reader-level-select] { min-block-size: 44px; max-inline-size: 100%; }
 .md-typeset pre.hdc-offline-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
 [data-saved-shelf] li a { display: inline-block; align-content: center; min-block-size: 44px; max-inline-size: 100%; }
+
+/* Optional First Visit scene. It never obscures or moves the entry links. */
+.hdc-quiet-arrival {
+  border: 1px solid var(--abp-border, #7888a6);
+  border-radius: 1rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+}
+.hdc-quiet-arrival .abp-btn, .hdc-quiet-arrival summary { min-block-size: 44px; }
+.hdc-quiet-arrival summary { padding-block: .5rem; cursor: pointer; }
+.hdc-quiet-arrival__scene {
+  position: relative;
+  overflow: hidden;
+  margin-inline: 0;
+  border-radius: .9rem;
+  color: #fff2d6;
+  background: #142442;
+}
+.hdc-quiet-arrival__scene img { display: block; width: 100%; height: auto; }
+.hdc-quiet-arrival__scene figcaption { margin: 0; padding: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.abp-still):not(.abp-hc) .hdc-quiet-arrival details[open] .hdc-quiet-arrival__scene img {
+    animation: hdc-quiet-arrival-open 2.4s ease-out 1 both;
+  }
+}
+@keyframes hdc-quiet-arrival-open {
+  from { opacity: .74; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-data: reduce) {
+  html:not(.abp-still):not(.abp-hc) .hdc-quiet-arrival details[open] .hdc-quiet-arrival__scene img { animation: none; }
+}

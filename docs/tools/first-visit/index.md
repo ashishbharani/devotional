@@ -7,6 +7,20 @@ description: Three optional ways to begin at Divine Hindu Cosmos.
 
 Welcome. There is no required tour or sign-in. Choose the doorway that suits you today.
 
+<section class="hdc-quiet-arrival" aria-labelledby="quiet-arrival-title">
+  <h2 id="quiet-arrival-title">A quiet entrance</h2>
+  <p>Open a short, silent arrival scene or go straight to Darshan. Nothing plays until you choose the scene.</p>
+  <p><a class="abp-btn" href="../../#darshan" target="_self">Skip the scene and open Darshan</a></p>
+  <details>
+    <summary>Open the quiet entrance</summary>
+    <figure class="hdc-quiet-arrival__scene">
+      <img src="../../assets/images/dhc-temple-threshold.webp" width="1600" height="900" alt="An imagined temple threshold, with lamps and blue evening light." loading="lazy" decoding="async">
+      <figcaption>Take a moment at the threshold. Continue whenever you’re ready.</figcaption>
+    </figure>
+    <p><a class="abp-btn" href="../../#darshan" target="_self">Continue to Darshan</a></p>
+  </details>
+</section>
+
 <nav aria-label="Three ways to begin">
   <section>
     <h2>Pray</h2>
