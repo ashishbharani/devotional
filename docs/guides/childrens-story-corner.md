@@ -27,6 +27,24 @@ Sugriva saw two people he did not know. He asked Hanuman to find out who they we
 
 [Read Kiṣkindhā Kāṇḍa, Sarga 3 at IIT Kanpur](https://heritage.iitk.ac.in/VRAM/section/1046).
 
+<section class="hdc-slow-story" aria-labelledby="slow-hanuman-title">
+  <h3 id="slow-hanuman-title">Hanuman meets Rama, one scene at a time</h3>
+  <p>Open a scene when you’re ready. Nothing advances automatically. You can also read the full short story above.</p>
+  <details name="hdc-hanuman-story" open>
+    <summary>1. Sugriva sends Hanuman</summary>
+    <p>Sugriva sees two people he does not know. He asks Hanuman to find out who they are.</p>
+  </details>
+  <details name="hdc-hanuman-story">
+    <summary>2. Hanuman introduces himself</summary>
+    <p>Hanuman approaches Rama and Lakshmana. Rather than rushing to a conclusion, he speaks with care.</p>
+  </details>
+  <details name="hdc-hanuman-story">
+    <summary>3. Rama listens</summary>
+    <p>Rama notices how clearly Hanuman speaks. Pause here: what makes it easier to listen to someone you have just met?</p>
+  </details>
+  <p><a href="https://heritage.iitk.ac.in/VRAM/section/1046">Source: Vālmīki Rāmāyaṇa, Kiṣkindhā Kāṇḍa, Sarga 3</a></p>
+</section>
+
 ## A ring for Sita
 
 When Hanuman was going to look for Sita, Rama gave him a ring marked with his name. If Hanuman found Sita, the ring would help her know that Rama had sent him.

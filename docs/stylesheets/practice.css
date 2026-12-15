@@ -173,3 +173,26 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
   border-radius: .4rem;
   padding: .25rem .5rem;
 }
+
+/* Manually opened story panels retain readable, native controls without JS. */
+.hdc-slow-story {
+  background: rgba(131, 159, 200, .1);
+  border: 1px solid var(--abp-border, #7c8da8);
+  border-radius: .9rem;
+  padding: clamp(.75rem, 3vw, 1.3rem);
+}
+.hdc-slow-story details { margin-block: .55rem; }
+.hdc-slow-story summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: .55rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.abp-still):not(.abp-hc) .hdc-slow-story details[open]:not(:first-of-type) > p {
+    animation: hdc-slow-story-open .3s ease-out both;
+  }
+}
+@keyframes hdc-slow-story-open {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
