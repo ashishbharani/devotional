@@ -9,6 +9,8 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 
 [Jump to accessible temple visits](#accessible-temple-visits) · [Jump to temple worship traditions](#temple-worship-traditions) · [Jump to the Pilgrimage Explorer](#pilgrimage-explorer)
 
+[Explore sacred rivers and ghats](../sacred-rivers-ghats/index.md)
+
 ## Shri Mata Vaishno Devi, Katra
 
 **Jammu and Kashmir.** The Shri Mata Vaishno Devi Shrine Board explains the yatra and how to prepare for it.
