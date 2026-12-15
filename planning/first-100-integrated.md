@@ -6,9 +6,9 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 30 staged; verify exact bundle
+- 31 staged; verify exact bundle
 - 15 audit baseline, then implement
-- 4 existing or partial; verify
+- 3 existing or partial; verify
 
 ## Integrated sequence
 
@@ -147,7 +147,7 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 | 83 | Offline Shelf | Staged; verify exact bundle | Show exactly what’s stored and let visitors clear it. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
 | 84 | Personal Saved Shelf | Staged; verify exact bundle | Organize bookmarks, routines, and favourites in one place. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
 | 85 | Take Your Saved Items With You | Staged; verify exact bundle | Export and import bookmarks and reading progress. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
-| 86 | Text Comfort Controls | Existing or partial; verify | Adjust line spacing, text size, and contrast separately. Reader has text size and line spacing. Verify a separate contrast choice and preference persistence. |
+| 86 | Text Comfort Controls | Staged; verify exact bundle | Reused the existing Reader size and line spacing with the independent site contrast switch. Browser verification of all three choices, including reload and turning contrast off independently, passed on the integrated Gita chapter. Production parity check remains. |
 | 87 | Captions and Transcripts | Existing or partial; verify | Provide readable alternatives for recordings and narrated scenes. Use licensed text or a transcript based on the exact audio. Do not label unaligned text as synchronized captions. Needs licensed/source-matched transcripts or recording-specific timing. |
 | 88 | Screen Reader Shortcuts | Staged; verify exact bundle | Jump straight to the next verse, playback controls, or sources. |
 | 89 | Simple Connection Labels | Live credit | Clearly distinguish Available Offline, Opens a New Site, and Internet Needed. |
