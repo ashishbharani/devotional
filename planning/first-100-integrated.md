@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 6 source or verification required
-- 42 staged; verify exact bundle
-- 9 audit baseline, then implement
+- 43 staged; verify exact bundle
+- 8 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -37,6 +37,8 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 `3d36c46190374d59c93ec225c47bbde2436e63a8` matches tested `cabeedc558a25001fc587ae855cc2a1e46e5056f` outside this register. The Attukal trust and TTD date notices were reviewed directly. Four-width no-script browser checks passed for the keyboard jump, seven date witnesses and source links. Strict build checked all 6,182 pages with zero invalid references and exact all 100,325 protected search URLs. This is not a release.
 
 `768ab75370701f75bb6d36d53a86e4b5a4c8a56a` matches tested `82e7834537e951dd25a29ffbc04a9051b1ab92d5` outside this register. Strict build, all 6,182 pages with no invalid references, exact all 100,325 search links and all 13 selected suites passed. Four viewport checks verified that the quiet scene stays closed until opened, does not play sound, respects reduced motion and global Still, and that the native skip/continue paths open Darshan. No release was performed.
+
+`7aab11884756a7abd858bea72b0853d72039d69b` matches tested `57bcaad1466a92b69fbbc149593b5d448d680705` outside this register. The five source-attributed regional/community entries, reading-language links and keyboard paths passed at four widths without scripts. The strict build reports 6,183 HTML pages, zero broken internal references and exact all 100,325 original YouTube searches. Final release checks are separate.
 
 ## Integrated sequence
 
@@ -146,7 +148,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 64 | Panoramic Temple Visits | Source or verification required | Optional licensed 360° views with a lighter static alternative. Verified panorama rights and a static, no-motion alternative. |
 | 65 | Architecture Walkthroughs | Staged; verify exact bundle | Original, numbered Khajuraho-style teaching illustration and readable five-part walkthrough, contrasted with UNESCO’s documented three-sanctum example. Tested at four widths without JavaScript; no visit or access claims. |
 | 66 | Maheshwari Heritage Section | Staged; verify exact bundle | A sourced heritage guide separates inherited origin tradition from documentary claims; presents specific examples from South Bengaluru and Chennai and provides prompts for families with different customs. Focused reading checks passed at four widths with scripts disabled. |
-| 67 | Community Traditions Atlas | Audit baseline, then implement | Browse documented practices by region, language, and community. |
+| 67 | Community Traditions Atlas | Staged; verify exact bundle | Five source-linked examples are browsable by region and community setting, with English, Hindi and Malayalam source pathways explicitly distinguished from languages of worship. Keyboard and no-script navigation passed at four widths. Add further communities only after source review. |
 | 68 | Sacred Rivers and Ghats | Staged; verify exact bundle | Map places alongside stories, images, and historical notes. |
 | 69 | Temple Festival Calendar | Staged; verify exact bundle | Temple Directory lists official Attukal 2027 festival and main offering dates plus two dated TTD records with distinct venues and date ranges. Civil dates, source links and previous periods are clearly distinguished from calculated ritual times; four-width keyboard/no-script checks passed. |
 | 70 | Official Online Darshan Directory | Live credit | Link verified temple streams and label recorded versus live material. |
