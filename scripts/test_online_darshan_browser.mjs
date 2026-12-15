@@ -37,14 +37,19 @@ try {
    return route.abort();
   });
   const page = await context.newPage();
-  await page.goto(base + 'tools/');
   const entry = page.getByRole('link', {name: 'Official Online Darshan', exact: true});
   if (process.env.HDC_DARSHAN_EXPECT_DISABLED === '1') {
-   assert.equal(await entry.count(), 0);
+   const toolsStatus = (await context.request.get(base + 'tools/')).status();
+   assert([200, 404].includes(toolsStatus), `Unexpected Site tools status ${toolsStatus}`);
+   if (toolsStatus === 200) {
+    await page.goto(base + 'tools/');
+    assert.equal(await entry.count(), 0);
+   }
    assert.equal((await context.request.get(base + 'tools/online-darshan/')).status(), 404);
    await context.close();
    continue;
   }
+  assert.equal((await page.goto(base + 'tools/')).status(), 200);
   await entry.click();
   await page.waitForURL(base + 'tools/online-darshan/');
   assert.equal(await page.locator('h1').count(), 1);
