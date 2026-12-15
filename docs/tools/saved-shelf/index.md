@@ -26,3 +26,19 @@ Return to the passages, routines and works you saved. Reader bookmarks and routi
 </div>
 
 <noscript><p>Turn on JavaScript to see saved items here.</p></noscript>
+
+<section class="hdc-practice" aria-labelledby="reader-backup-title" data-reader-backup hidden>
+<h2 id="reader-backup-title">Take your Reader bookmarks and progress with you</h2>
+<p>Download a JSON file with your Reader bookmarks, passages marked read and reading position. Keep this personal file somewhere private. Everything here is processed in your browser.</p>
+<button type="button" data-backup-download>Download Reader backup</button>
+<p>Choose a backup from this site to review a merge. Your current Reader choices take precedence.</p>
+<label>Choose a Reader backup file <input type="file" accept=".json,application/json"></label>
+<div data-backup-review hidden>
+<p data-backup-summary></p>
+<div class="hdc-practice-controls">
+<button type="button" data-backup-confirm>Import reviewed changes</button>
+<button type="button" data-backup-cancel>Cancel import</button>
+</div>
+</div>
+<p data-backup-status role="status"></p>
+</section>

@@ -28,16 +28,16 @@
    }
    return reload();
   }
-  function write(value){
+  function write(value,{allowVisitOnly=true}={}){
    valid(value);const next=copy(value);
    if(!loaded)get();
    if(conflicted)throw failure('conflict');
    let text;
-   try{text=raw();}catch(_){memory=next;dirty=true;return {persisted:false,reason:'unavailable',value:copy(memory)};}
+   const unsaved=reason=>{if(allowVisitOnly){memory=next;dirty=true;}return {persisted:false,reason,value:copy(memory)};};
+   try{text=raw();}catch(_){return unsaved('unavailable');}
    if(text!==seen){conflicted=true;throw failure('conflict');}
-   memory=next;
-   try{const serialized=JSON.stringify(memory);globalThis.localStorage.setItem(key,serialized);seen=serialized;dirty=false;return {persisted:true,value:copy(memory)};}
-   catch(_){dirty=true;return {persisted:false,reason:'blocked',value:copy(memory)};}
+   try{const serialized=JSON.stringify(next);globalThis.localStorage.setItem(key,serialized);memory=next;seen=serialized;dirty=false;return {persisted:true,value:copy(memory)};}
+   catch(_){return unsaved('blocked');}
   }
   const record=Object.freeze({get,reload,write,check:decode,snapshot:()=>copy(memory),changed:()=>{if(dirty)conflicted=true;},get dirty(){return dirty;},get conflicted(){return conflicted;}});
   records.set(key,record);return record;

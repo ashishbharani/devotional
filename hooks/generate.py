@@ -1487,7 +1487,7 @@ def on_config(config, **kw):
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) != "javascripts/abp-festivals.js"] + ["javascripts/abp-living-festivals.js"]
     if round1_preview_enabled():
         config["extra_javascript"] = config["extra_javascript"] + ["javascripts/hdc-personal-routine.js", "javascripts/hdc-practice-time.js", "javascripts/hdc-weekly-devotion.js", "javascripts/hdc-private-notes.js"]
-        config["extra_javascript"].append("javascripts/hdc-saved-shelf.js")
+        config["extra_javascript"].extend(["javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"])
     from hooks.reader_books import verse_index_enabled
     if round1_preview_enabled() and verse_index_enabled():
         config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
@@ -1827,7 +1827,7 @@ def on_files(files, config, **kw):
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
-        withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js"})
+        withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"})
     if not round2_first_line_enabled():
         withheld.add("javascripts/reader-first-line.mjs")
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
