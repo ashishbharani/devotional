@@ -105,6 +105,111 @@
     try{if(!record)throw new Error('Unavailable local records');const result=record.write(edit(record.get()));if(!result.persisted)status.textContent='Storage is unavailable. Changes work for this visit only.';return result.value;}
     catch(_){unavailable(status);return null;}
   }
+  function initChapterQueue(root, signal) {
+    const select = root.querySelector('[data-queue-select]');
+    const add = root.querySelector('[data-queue-add]');
+    const list = root.querySelector('[data-queue-items]');
+    const next = root.querySelector('[data-queue-next]');
+    const status = root.querySelector('[data-queue-status]');
+    const chapter = Number(root.dataset.chapter);
+    const available = new Set([...select.options].map(option => Number(option.value)));
+    const base = new URL(root.dataset.chapterBase, location.href);
+    const key = 'hdc-reader-chapter-queue-v1';
+    const record = globalThis.hdcLocalState?.create({key, defaults: {version: 1, chapters: []},
+      validate: value => value.version === 1 && Array.isArray(value.chapters) &&
+        value.chapters.length <= available.size && value.chapters.every(number => available.has(number)) &&
+        new Set(value.chapters).size === value.chapters.length});
+    if (!record) return;
+    const url = number => new URL(`chapter-${number}/#reader-chapter-queue`, base).href;
+    select.value = String(chapter);
+
+    function render(chapters) {
+      list.replaceChildren();
+      chapters.forEach((number, index) => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'abp-btn';
+        link.href = url(number);
+        link.textContent = `Open Chapter ${number}`;
+        if (number === chapter) link.setAttribute('aria-current','page');
+        const controls = document.createElement('div');
+        controls.className = 'hdc-practice-controls';
+        for (const [action, label, disabled] of [
+          ['earlier','Move earlier',index === 0], ['later','Move later',index === chapters.length-1], ['remove','Remove',false]
+        ]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.disabled = disabled;
+          button.dataset.queueAction = action;
+          button.dataset.chapter = String(number);
+          button.textContent = label;
+          button.setAttribute('aria-label', `${label}: Chapter ${number}`);
+          controls.append(button);
+        }
+        li.append(link, controls);
+        list.append(li);
+      });
+      const upcoming = chapters[chapters.indexOf(chapter) + 1];
+      next.hidden = !upcoming;
+      if (upcoming) next.href = url(upcoming);
+      else next.removeAttribute('href');
+    }
+
+    function refresh() {
+      try {
+        const {chapters} = record.get();
+        render(chapters);
+        status.textContent = chapters.length ? '' : 'No chapters queued.';
+      } catch (_) { status.textContent = 'The saved queue is unavailable in this browser.'; }
+    }
+    function edit(change) {
+      try {
+        const value = record.get();
+        const [chapters, message] = change(value.chapters);
+        if (chapters === value.chapters) {
+          status.textContent = message;
+          return false;
+        }
+        const result = record.write({...value, chapters});
+        render(chapters);
+        status.textContent = message + (result.persisted ? '' : ' Changes last for this visit only.');
+        return true;
+      } catch (_) {
+        status.textContent = 'The queue could not be changed. Choose a chapter again after checking the saved queue.';
+        return false;
+      }
+    }
+    add.addEventListener('click', () => {
+      const number = Number(select.value);
+      if (!available.has(number)) return;
+      edit(chapters => chapters.includes(number)
+        ? [chapters, `Chapter ${number} is already queued.`]
+        : [[...chapters, number], `Chapter ${number} added.`]);
+    }, {signal});
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-queue-action]');
+      if (!button) return;
+      const {queueAction: action, chapter: id} = button.dataset;
+      const number = Number(id);
+      if (!edit(chapters => {
+        const index = chapters.indexOf(number);
+        if (index < 0) return [chapters, 'That chapter is already out of the queue.'];
+        if (action === 'remove') return [chapters.filter(item => item !== number), `Chapter ${number} removed.`];
+        const to = index + (action === 'earlier' ? -1 : 1);
+        if (to < 0 || to >= chapters.length) return [chapters, 'That chapter is already at the end of this move.'];
+        const moved = [...chapters];
+        [moved[index], moved[to]] = [moved[to], moved[index]];
+        return [moved, `Chapter ${number} moved.`];
+      })) return;
+      const moved = [...list.querySelectorAll('button')].filter(item => !item.disabled && item.dataset.chapter === id);
+      (moved.find(item => item.dataset.queueAction === action) || moved[0] || add).focus();
+    }, {signal});
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) refresh();
+    }, {signal});
+    root.hidden = false;
+    refresh();
+  }
   function initListen(root, passages, verseSelector, active, signal) {
     const panel = root.querySelector('[data-reader-listen]');
     if (!panel) return () => {};
@@ -172,13 +277,14 @@
       describe();
     };
     let rememberRecording = () => {}, cancelRecordingSeek = () => {};
-    let timerId = null;
+    let timerId = null, chapterTimer = false;
     const timer = q('[data-listen-timer]'), timerStatus = q('[data-listen-timer-status]');
     const timerMinutes = q('[data-listen-timer-minutes]'), timerStart = q('[data-listen-timer-start]');
     const timerCancel = q('[data-listen-timer-cancel]');
     const clearTimer = (message = '') => {
       if (timerId !== null) window.clearTimeout(timerId);
       timerId = null;
+      chapterTimer = false;
       if (timerCancel) timerCancel.disabled = true;
       if (timerStatus) timerStatus.textContent = message;
     };
@@ -190,17 +296,24 @@
       if (cancelPending) cancelRecordingSeek();
       if (audio && (cancelPending || !audio.paused)) audio.pause();  // Also cancels a pending start while the recording loads.
     };
+    const finishTimer = () => {
+      stop(true);
+      timerStatus.textContent = 'Sleep timer ended. Playback stopped.';
+    };
     const on = (el, type, fn) => el?.addEventListener(type, fn, {signal});
     if (timer && timerMinutes && timerStart && timerCancel && timerStatus) {
       on(timerStart,'click',()=>{
+        if (timerMinutes.value === 'chapter') {
+          clearTimer('Sleep timer set for the end of this chapter.');
+          chapterTimer = true;
+          timerCancel.disabled = false;
+          return;
+        }
         const minutes = Number(timerMinutes.value);
         if (![5,15,30].includes(minutes)) return;
         clearTimer(`Sleep timer set for ${minutes} minutes from now.`);
         timerCancel.disabled = false;
-        timerId = window.setTimeout(()=>{
-          stop(true);
-          timerStatus.textContent = 'Sleep timer ended. Playback stopped.';
-        }, minutes * 60_000);
+        timerId = window.setTimeout(finishTimer, minutes * 60_000);
       });
       on(timerCancel,'click',()=>clearTimer('Sleep timer cancelled.'));
       timer.hidden = false;
@@ -250,7 +363,7 @@
       on(audio,'loadedmetadata',seek);
       rememberRecording = () => {if (!audio.ended && audio.currentTime>=2) {time=audio.currentTime;save();}};
       on(audio,'pause',rememberRecording);
-      on(audio,'ended',()=>{time=0;save();});
+      on(audio,'ended',()=>{time=0;save();if(chapterTimer)finishTimer();});
       on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.playbackRate=rate;save();});
       on(resume,'click',()=>{
         pendingSeek=time;
@@ -316,6 +429,7 @@
       utterance.onend = () => {
         if (generation !== token || signal.aborted) return;
         speech = null; speaking = false;
+        if (chapterTimer && cursor === passages.length-1) { finishTimer(); return; }
         if (recite?.checked) {
           awaitingRecitation = true;
           describe();
@@ -399,7 +513,17 @@
       if (!location.hash) start.value='saved';
       position();
     }
-    device.hidden = false; panel.hidden = false; describe();
+    device.hidden = false; panel.hidden = false;
+    const queue = q('[data-listen-queue]');
+    if (queue) {
+      initChapterQueue(queue, signal);
+      if (location.hash === '#reader-chapter-queue') {
+        panel.open = device.open = queue.open = true;
+        start.value = 'first';
+        position();
+      }
+    }
+    describe();
     return leave;
   }
   function initReadingLevels() {
