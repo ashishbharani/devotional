@@ -115,6 +115,9 @@ jobs:
           node scripts/test_recent_finds.mjs
           node scripts/test_recent_finds_browser.mjs
           node scripts/test_find_browse_browser.mjs
+          node scripts/test_calendar_export.mjs
+          PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
+          PANCHANG_FESTIVAL_LIST_ONLY=1 node scripts/test_panchang_browser.mjs
           node scripts/test_online_darshan_browser.mjs
           node scripts/test_round3_install_help_browser.mjs
           node scripts/test_panchang_learning_browser.mjs
