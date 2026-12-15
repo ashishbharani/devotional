@@ -10,6 +10,12 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 - 15 audit baseline, then implement
 - 3 existing or partial; verify
 
+## Three checks before release
+
+1. Review the exact candidate diff, catalogue preservation, accessibility requirements, and evidence/rights for new content.
+2. Build that revision with strict checks, verify every protected search URL and internal reference, and run targeted feature and accessibility tests.
+3. On the final combined revision, test visitor journeys and rollout risks: mobile/tablet/desktop, keyboard and reduced motion, offline/install paths, existing navigation, and a known rollback revision. Recheck any fix in the final candidate. A failed or unverified required check is not a pass.
+
 ## Integrated sequence
 
 1. Reconcile the current production revision, the shared tested branch and the Codex handoffs. Keep one item ID and one owner per change; do not build a duplicate of any existing route or launcher.

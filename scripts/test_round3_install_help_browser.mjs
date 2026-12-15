@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {chromium} from 'playwright';
+import {createRequire} from "node:module";
+const {chromium} = createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT || "playwright");
 
 const port = process.env.HDC_PREVIEW_PORT || '4389';
 const base = `http://127.0.0.1:${port}/devotional/`;
