@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 6 source or verification required
-- 44 staged; verify exact bundle
-- 7 audit baseline, then implement
+- 45 staged; verify exact bundle
+- 6 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -17,6 +17,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 3. On the final combined revision, test visitor journeys and rollout risks: mobile/tablet/desktop, keyboard and reduced motion, offline/install paths, existing navigation, and a known rollback revision. Recheck any fix in the final candidate. A failed or unverified required check is not a pass.
 
 ## Latest tested revision
+
+Slow Story Scenes runtime `d3bf254462960749f5ccbdb110e7ab08858ee473` matches the individually tested candidate `726b86bc3584924ed549ffe072cf8cedbec91a5a` apart from this register. All 13 suites passed; 6,183 HTML pages had zero invalid references and all 100,325 exact search destinations were preserved. The no-script keyboard, static reduced motion and one-scene checks passed at 320/390/768/1440. Not live.
 
 On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 11 selected combined regression suites, strict build, the internal-reference audit across 6,182 pages, and exact preservation of the 100,325 original search URLs. Supplemental navigation and simulated PWA failed/successful update checks passed on those generated files. This is evidence for that revision only; it does not clear the unimplemented/source-dependent rows, certify native device installation, or approve release.
 
@@ -168,7 +170,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 77 | Motion Intensity Control | Staged; verify exact bundle | Let visitors choose still, gentle, or immersive motion. Codex motion handoff passed focused tests; confirm Still and Easy Mode on all routes. |
 | 78 | Optional Temple Soundscape | Audit baseline, then implement | Provide a separate ambience control so prayer audio stays clear. |
 | 79 | Manuscript Close-ups | Source or verification required | Explore approved or openly licensed folios alongside readable text. Only display source-linked, openly licensed or approved manuscript images. |
-| 80 | Slow Story Scenes | Audit baseline, then implement | Use restrained motion to reveal a devotional story one panel at a time. |
+| 80 | Slow Story Scenes | Staged; verify exact bundle | Hanuman meets Rama in three manually controlled scenes. Native keyboard/no-script interaction, no automatic advance, sources stay reachable, and reduced motion is static. |
 
 ## 81–90 · Accessibility and offline
 
