@@ -1907,9 +1907,11 @@ def on_files(files, config, **kw):
         withheld.update({"tools/offline-shelf/index.md", "javascripts/hdc-offline-shelf.js"})
     if not round2_first_line_enabled():
         withheld.add("javascripts/reader-first-line.mjs")
+    from hooks.reader_books import GITA_LOW_DATA_ASSET, recording_shelf_enabled, verse_index_enabled
+    if not (PRACTICE_PREVIEW and recording_shelf_enabled()):
+        withheld.add(GITA_LOW_DATA_ASSET)
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
         withheld.add("javascripts/dhc-recent-finds.mjs")
-    from hooks.reader_books import verse_index_enabled
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
         withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})
@@ -2027,7 +2029,7 @@ def on_files(files, config, **kw):
             from hooks.reader_books import saved_passage_index
             files.append(File.generated(config, "assets/saved-passages.json", content=json.dumps(
                 saved_passage_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
-        from hooks.reader_books import recording_shelf, recording_shelf_enabled
+        from hooks.reader_books import recording_shelf
         if recording_shelf_enabled():
             files.append(File.generated(config, "tools/recording-shelf/index.md", content=front_matter(
                 title="Licensed Recording Shelf", hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"

@@ -16,6 +16,22 @@
     'prashna-upanishad': 'Prashna Upanishad', 'taittiriya-upanishad': 'Taittiriya Upanishad',
     'tiruppavai': 'Tiruppavai', 'manache-shlok': 'Manache Shlok', 'gunamala': 'Gunamala',
   };
+  function initRecordingFormats(audio, signal, beforeSwitch) {
+    const panel = audio.parentElement.querySelector('[data-recording-formats]');
+    if (!panel) return;
+    const select = panel.querySelector('[data-recording-version]');
+    const status = panel.querySelector('[data-recording-format-status]');
+    select.value = audio.getAttribute('src');
+    select.addEventListener('change', () => {
+      const option = select.selectedOptions[0];
+      if (!option || option.value === audio.getAttribute('src')) return;
+      beforeSwitch?.();
+      audio.pause();
+      audio.src = option.value;
+      status.textContent = `${option.textContent} selected. Press Play to listen.`;
+    }, {signal});
+    panel.hidden = false;
+  }
   function readingLink(path,id) {
     if (typeof path !== 'string' || !/^[-a-z0-9]{1,80}$/.test(id || '')) return null;
     try {
@@ -364,7 +380,7 @@
       rememberRecording = () => {if (!audio.ended && audio.currentTime>=2) {time=audio.currentTime;save();}};
       on(audio,'pause',rememberRecording);
       on(audio,'ended',()=>{time=0;save();if(chapterTimer)finishTimer();});
-      on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.playbackRate=rate;save();});
+      on(humanSpeed,'change',()=>{rate=Number(humanSpeed.value);audio.defaultPlaybackRate=rate;audio.playbackRate=rate;save();});
       on(resume,'click',()=>{
         pendingSeek=time;
         seek();
@@ -372,6 +388,11 @@
       });
       on(audio,'error',()=>{humanStatus.textContent='The recording could not load. Check the connection and try again.';});
       on(audio,'playing',()=>{humanStatus.textContent='';});
+      initRecordingFormats(audio, signal, () => {
+        rememberRecording();
+        cancelRecordingSeek();
+        humanStatus.textContent = '';
+      });
       humanSpeed.value=String(rate);audio.defaultPlaybackRate=rate;audio.playbackRate=rate;showResume();
       q('[data-listen-human-options]').hidden=false;
     }
@@ -553,7 +574,15 @@
     if(root?.hasAttribute('data-reader')||document.querySelector('[data-reader-hub-resume]')){
       try { globalThis.hdcLocalState?.readReaderWithLegacyBookmark(siteRoot.pathname+'reader/bhagavad-gita/chapter-2/'); } catch (_) { /* normal Reader validation reports unavailable data */ }
     }
-    if (!root) { cleanup = initReaderHub(); return; }
+    if (!root) {
+      const stopHub = initReaderHub();
+      const shelfAudio = document.querySelector('[data-recording-shelf-audio]');
+      if (!shelfAudio) { cleanup = stopHub; return; }
+      const controller = new AbortController();
+      initRecordingFormats(shelfAudio, controller.signal);
+      cleanup = () => { controller.abort(); shelfAudio.pause(); stopHub(); };
+      return;
+    }
     const controller = new AbortController(), q = selector => root.querySelector(selector);
     const on = (selector, event, listener) => q(selector)?.addEventListener(event, listener, {signal:controller.signal});
     let stop = () => {};

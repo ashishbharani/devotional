@@ -441,12 +441,55 @@ def recording_shelf_enabled():
     return additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1" and gita_recording() is not None
 
 
+GITA_LOW_DATA_ASSET = "assets/reader-audio/gita-chapter-1-hebbar-low-data.mp3"
+
+
+@cache
+def gita_low_data_recording():
+    original = gita_recording()
+    path = ROOT / "data" / "reader-audio" / "gita-chapter-1-low-data.json"
+    alternate = json.loads(path.read_text(encoding="utf-8"))
+    if (not original or not isinstance(alternate, dict)
+            or set(alternate) != {"file", "sha256", "derivedFromSha256", "changes"}
+            or not all(isinstance(value, str) and value.strip() for value in alternate.values())
+            or alternate["file"] != Path(GITA_LOW_DATA_ASSET).name
+            or alternate["derivedFromSha256"] != original["sha256"]):
+        raise ValueError("Gita Chapter 1 low-data audio must identify its verified original")
+    asset = ROOT / "docs" / GITA_LOW_DATA_ASSET
+    with asset.open("rb") as media:
+        if hashlib.file_digest(media, "sha256").hexdigest() != alternate["sha256"]:
+            raise ValueError("Gita Chapter 1 low-data audio checksum mismatch")
+    original_bytes = (asset.parent / original["file"]).stat().st_size
+    low_data_bytes = asset.stat().st_size
+    if not 0 < low_data_bytes < original_bytes:
+        raise ValueError("Gita Chapter 1 low-data audio must be smaller than its original")
+    return alternate, original_bytes, low_data_bytes
+
+
+def recording_formats(original_url, alternate_url):
+    alternate, original_bytes, low_data_bytes = gita_low_data_recording()
+    original_size = f"{original_bytes / 1_000_000:.2f} MB"
+    low_data_size = f"{low_data_bytes / 1_000_000:.2f} MB"
+    reduction = f"{1 - low_data_bytes / original_bytes:.0%} smaller"
+    q = html.escape
+    return f"""<div data-recording-formats hidden>
+<div class="hdc-practice-controls"><label>Recording version <select data-recording-version>
+<option value="{q(original_url)}">Original MP3 · {original_size}</option>
+<option value="{q(alternate_url)}">Low-data MP3 · {low_data_size} ({reduction})</option>
+</select></label></div>
+<p>{q(alternate["changes"])}</p><p data-recording-format-status role="status"></p>
+</div>
+<noscript><p><a href="{q(alternate_url)}" target="_self">Open low-data MP3 · {low_data_size} ({reduction} than the {original_size} original)</a>.
+{q(alternate["changes"])}</p></noscript>"""
+
+
 def recording_shelf():
     recording = gita_recording()
     if not recording:
         raise ValueError("The recording shelf requires a verified recording")
     q = html.escape
-    media = "../../assets/reader-audio/" + q(recording["file"])
+    media = "../../assets/reader-audio/" + recording["file"]
+    formats = recording_formats(media, "../../" + GITA_LOW_DATA_ASSET)
     return f"""
 <section class="hdc-practice hdc-recording-shelf" aria-labelledby="recording-shelf-start" markdown="0">
 <h1 id="recording-shelf-start">Licensed Recording Shelf</h1>
@@ -454,8 +497,9 @@ def recording_shelf():
 <article aria-labelledby="recording-gita-chapter-one">
 <h2 id="recording-gita-chapter-one">Bhagavad Gita · Chapter 1</h2>
 <p>Sanskrit recitation by {q(recording["credit"])}. This chapter recording is not synchronized verse by verse.</p>
-<audio controls preload="none" aria-label="Bhagavad Gita Chapter 1, Sanskrit recitation" data-recording-shelf-audio src="{media}">
-Your browser cannot play this recording. <a href="{media}">Open the audio file</a>.
+{formats}
+<audio controls preload="none" aria-label="Bhagavad Gita Chapter 1, Sanskrit recitation" data-recording-shelf-audio src="{q(media)}">
+Your browser cannot play this recording. <a href="{q(media)}">Open the audio file</a>.
 </audio>
 <ul>
 <li><a href="../../reader/bhagavad-gita/chapter-1/">Read Chapter 1 in Sacred Reader</a></li>
@@ -518,8 +562,11 @@ def listen_panel(book, page, relative):
     recording = gita_recording() if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 1 and page["part"] == 1 else None
     if recording:
         media = relative("assets/reader-audio") + recording["file"]
+        formats = (recording_formats(media, relative("assets/reader-audio") + Path(GITA_LOW_DATA_ASSET).name)
+                   if recording_shelf_enabled() else "")
         audio = f"""<details class="hdc-practice-details" data-listen-human><summary>Human recitation</summary>
 <p>A separate human recording of Chapter 1. Playback is not synchronized to this edition’s individual passages.</p>
+{formats}
 <audio controls preload="none" data-listen-audio aria-label="Chapter 1 human recitation" src="{esc(media)}">
 Your browser cannot play this audio. <a href="{esc(media)}">Open the audio file</a>.</audio>
 <div class="hdc-practice-controls" data-listen-human-options hidden>
