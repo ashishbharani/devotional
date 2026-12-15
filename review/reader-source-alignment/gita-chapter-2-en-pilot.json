@@ -1,0 +1,32 @@
+{
+  "schema": "dhc-reader-meaning-pilot-v1",
+  "status": "pending_independent_review",
+  "publicDisplay": false,
+  "book": "bhagavad-gita",
+  "chapter": 2,
+  "language": "en",
+  "kind": "translation",
+  "readerChapterPath": "reader/bhagavad-gita/chapter-2/",
+  "readerBookSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "alignment": "gita-chapter-2-alignment.tsv",
+  "edition": {
+    "title": "The Bhagavad-Gita or The Lord’s Song",
+    "translator": "Annie Besant",
+    "edition": 4,
+    "publisher": "G. A. Natesan & Co., Madras",
+    "publication": "October 1922",
+    "archive": "https://archive.org/details/bhagavadgitaorlo00besa",
+    "facsimile": "https://commons.wikimedia.org/wiki/File:Bhagavad_Gita_-_Annie_Besant_4th_edition.djvu",
+    "facsimileSha256": "3ccdcdc9e6fe9499603361beb25e9ad6c31a8a01f09f70136028c791ccf403de",
+    "transcription": "https://en.wikisource.org/w/index.php?title=Bhagavad-Gita_(Besant_4th)/Discourse_2&oldid=9206900",
+    "scanPageBase": "https://en.wikisource.org/wiki/Page:Bhagavad_Gita_-_Annie_Besant_4th_edition.djvu/",
+    "rights": "Public domain in India and the United States for the original printed English translation. Wikisource is used to locate and cross-check the facsimile."
+  },
+  "candidates": {
+    "gita-2-48": {
+      "text": "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga.",
+      "printedPage": 36,
+      "scanLeaf": 46
+    }
+  }
+}
