@@ -747,11 +747,12 @@ def render(book, page, all_pages, meanings=None):
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
+    if export_markup:
+        # Keep the manual-copy field inside the reader, before its closing markup.
+        out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
     if os.getenv("HDC_ROUND2_PREVIEW") == "1" and book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 2:
         src = relative("javascripts") + "single-verse-audio.js"
         out.append(f'<script defer src="{esc(src)}"></script>')
-    if export_markup:
-        out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
     index = all_pages.index(page)
     out.append('<nav aria-label="Book reading order"><ul>')
     for label, neighbour in [('Previous reading page', index - 1), ('Next reading page', index + 1)]:
