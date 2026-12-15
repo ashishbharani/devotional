@@ -46,6 +46,7 @@ from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
 from hooks.find_forms import form_panel  # noqa: E402
 from hooks.find_occasion import occasion_panel  # noqa: E402
+from hooks.find_work_identity import HANUMAN_CHALISA_ID, HANUMAN_CHALISA_SOURCES, find_work_identity  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -1124,7 +1125,6 @@ def work_evidence(work: dict) -> str:
             '<button type="button" data-work-correction aria-haspopup="dialog">Suggest a correction</button></details>')
 
 
-HANUMAN_CHALISA_ID = "HDL2-CWID-25F980F2BD34A2107382"
 HANUMAN_CHALISA_ROOM = "works/hanuman-chalisa/"
 
 
@@ -1168,7 +1168,7 @@ def page_group(c, g, part):
         for n, w in enumerate(f["works"], f["start"] + 1):
             rows.append(
                 f'<tr data-work-id="{esc(w["cwid"])}"'
-                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW or w["cwid"] == HANUMAN_CHALISA_ID else "") + ">"
+                + (f' id="work-{esc(w["cwid"])}"' if PRACTICE_PREVIEW or w["cwid"] in HANUMAN_CHALISA_SOURCES else "") + ">"
                 + f'<td class="n">{n}</td>'
                 f'<th scope="row" class="w"><a href="{esc(w["url"])}" target="_blank" rel="noopener" title="Search YouTube for this work">'
                 f'<span class="abp-play" aria-hidden="true"></span><span class="abp-work-title">{esc(w["title"])}</span></a>'
@@ -1297,6 +1297,14 @@ def page_find(d, compact, quick_revision):
     reader_routes = esc(json.dumps(verified["books"], ensure_ascii=False, separators=(",", ":")))
     quick = esc(json.dumps({"works": verified["works"], **{k: compact[k] for k in ("langs", "forms", "countries")},
                             "total": len(compact["works"]), "revision": quick_revision}, ensure_ascii=False, separators=(",", ":")))
+    from hooks.reader_books import additions_enabled, recording_shelf_enabled
+    hanuman_read = "reader/hanuman-chalisa/chapter-1/" if PRACTICE_PREVIEW and additions_enabled() else ""
+    work_identity = find_work_identity(d, hanuman_read)
+    if PRACTICE_PREVIEW:
+        work_identity["gitaSource"] = "assets/reader-books/manifest.json"
+        if recording_shelf_enabled():
+            work_identity["gitaListen"] = "tools/recording-shelf/#recording-gita-chapter-one"
+    encoded_identity = esc(json.dumps(work_identity, ensure_ascii=False, separators=(",", ":")))
     from hooks.reader_first_line import first_line_markup
     verse_find = first_line_markup() if round2_first_line_enabled() else ""
     recent = (
@@ -1310,7 +1318,8 @@ def page_find(d, compact, quick_revision):
     ) if PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1" else ""
 
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
-        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" data-quick-search="{quick}">\n'
+        f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" '
+        f'data-quick-search="{quick}" data-work-identity="{encoded_identity}">\n'
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
         + browse_panel(d) + occasion_panel(d) + form_panel(d) +
         '<div class="abp-finder__controls">'
