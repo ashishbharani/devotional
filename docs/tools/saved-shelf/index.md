@@ -36,9 +36,9 @@ Return to the passages, routines and works you saved. Reader bookmarks and routi
 <p>Choose a backup from this site to review a merge. Your current Reader choices take precedence.</p>
 <label>Choose a Reader backup file <input type="file" accept=".json,application/json"></label>
 <div data-backup-review hidden>
-<p data-backup-summary></p>
+<p id="reader-backup-summary" data-backup-summary></p>
 <div class="hdc-practice-controls">
-<button type="button" data-backup-confirm>Import reviewed changes</button>
+<button type="button" data-backup-confirm aria-describedby="reader-backup-summary">Import reviewed changes</button>
 <button type="button" data-backup-cancel>Cancel import</button>
 </div>
 </div>

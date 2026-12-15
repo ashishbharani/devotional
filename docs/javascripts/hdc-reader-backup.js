@@ -132,8 +132,12 @@
         const snapshot = localSnapshot(record);
         const plan = prepare(snapshot, backup, path);
         const {bookmarks, marks, kept, resume} = plan;
+        let position = '';
+        if (resume) position = ' Add the backup’s reading position.';
+        else if (backup.resume) position = snapshot.state.lastPassage || snapshot.legacy
+          ? ' Keep this browser’s reading position.' : ' The backup’s reading position could not be resolved here.';
         summary.textContent = `Add ${total(bookmarks, 'bookmark')} and ${total(marks, 'read mark')}. Keep ${kept} ${kept === 1 ? 'choice' : 'choices'} already made here.` +
-          (resume ? ' Add the backup’s reading position.' : backup.resume ? ' Keep this browser’s reading position or leave it empty if the passage is unavailable.' : '');
+          position;
         pending = {snapshot, plan};
         review.hidden = false;
         confirm.disabled = !(bookmarks || marks || resume);

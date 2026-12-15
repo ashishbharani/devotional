@@ -120,7 +120,8 @@ try {
   assert.equal(imported.extension, concurrent.extension);
   assert.deepEqual(imported.passages['gita-2-48'], {read: false, bookmark: true, extra: 'keep'});
   assert.equal(await to.evaluate(() => localStorage.getItem('hdc-journey-state-v1')), '{"journal":"keep target note"}');
-  await to.locator('[data-shelf-bookmarks]').getByRole('link', {name: 'Bhagavad Gita 2.48'}).click();
+  await to.goto(base + 'reader/');
+  await to.getByRole('link', {name: 'Continue reading: Bhagavad Gita 2.48'}).click();
   await to.waitForURL(base + gita + '#gita-2-48');
   assert.equal(await to.locator('[data-bookmark]').getAttribute('aria-pressed'), 'true');
   assert.equal(await to.locator('[data-read]').getAttribute('aria-pressed'), 'false');
@@ -129,6 +130,17 @@ try {
   await to.getByText('This backup has no new Reader changes to save.').waitFor();
   assert(await confirm.isDisabled());
   assert.equal(await to.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  const fresh = await target.newPage();
+  await fresh.goto(base + shelf);
+  await fresh.evaluate(key => localStorage.removeItem(key), key);
+  await fresh.getByLabel('Choose a Reader backup file').setInputFiles(file({...backup, passages: [], resume: 'brahma-sutra-1-1-1'}));
+  await fresh.getByRole('button', {name: 'Import reviewed changes'}).click();
+  await fresh.getByText(/Reading position restored/).waitFor();
+  await fresh.goto(base + 'reader/');
+  const brahma = fresh.getByRole('link', {name: 'Continue reading: Brahma Sutra'});
+  await brahma.click();
+  await fresh.waitForURL(url => url.pathname.endsWith('/reader/brahma-sutra/chapter-1/') && url.hash === '#brahma-sutra-1-1-1');
+  assert(await fresh.locator('[id="brahma-sutra-1-1-1"]').isVisible());
   assert.deepEqual(errors, []);
   await target.close();
   console.log('PASS actual Reader download and import, validation, cancellation, second-tab conflict, quota recovery, explicit local choices and private journal exclusion');

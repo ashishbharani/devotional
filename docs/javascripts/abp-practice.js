@@ -82,10 +82,11 @@
         const value = reader?.get();
         const href = readingLink(value?.lastReadingPath, value?.lastPassage);
         const slug = href?.slice((siteRoot.pathname+'reader/').length).split('/')[0];
-        const available = [...document.querySelectorAll('[data-reader-edition]')].some(el=>el.dataset.readerEdition===slug);
-        if (!href || !available || !Object.hasOwn(readerTitles,slug)) return;
+        const edition = [...document.querySelectorAll('[data-reader-edition]')].find(el=>el.dataset.readerEdition===slug);
+        const title = edition?.dataset.readerEditionTitle;
+        if (!href || !title) return;
         const verse = value.lastPassage.match(/^gita-(\d+)-(\d+)$/);
-        link.textContent = 'Continue reading: ' + readerTitles[slug] + (verse ? ` ${verse[1]}.${verse[2]}` : '');
+        link.textContent = 'Continue reading: ' + title + (verse ? ` ${verse[1]}.${verse[2]}` : '');
         link.href = href;
         panel.hidden = false;
       } catch (_) { /* Unavailable or corrupt state does not become a link. */ }
