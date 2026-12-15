@@ -14,7 +14,7 @@ FORM_SECTIONS = (
 )
 
 
-def form_panel(data):
+def form_panel(data, *, reader_available=False):
     choices = []
     for title, names, keyword in FORM_SECTIONS:
         by_category = {}
@@ -45,7 +45,8 @@ def form_panel(data):
             for group, form, link in shortlist
         )
         if keyword == "scripture":
-            extra = '<p><a href="../reader/">Open Sacred Reader</a> · <a href="../library/">Open Scriptures and Books Library</a></p>'
+            reader = '<a href="../reader/">Open Sacred Reader</a> · ' if reader_available else ""
+            extra = f'<p>{reader}<a href="../library/">Open Scriptures and Books Library</a></p>'
         else:
             target = escape("?" + urlencode({"w": keyword, "full": "1"}), quote=True)
             extra = f'<p><a href="{target}">Search the full catalogue for {escape(title.lower())}</a></p>'

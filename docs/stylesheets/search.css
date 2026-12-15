@@ -66,6 +66,15 @@
 .abp-universal-overlay:empty { display: none; }
 .abp-universal-overlay a { display: block; padding: .5rem; min-height: 44px; color: var(--abp-maroon); overflow-wrap: anywhere; }
 .abp-finder mark { color: var(--abp-maroon); background: var(--abp-paper-2); font-weight: 700; text-decoration: underline; }
+.md-typeset [data-work-result] .w > :is(.abp-work-title, small) { display: block; }
+.md-typeset [data-work-result] :is(.w, .where) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.md-typeset [data-work-result] .where summary { min-height: 44px; }
 @media (min-width: 60.01em) {
   .abp-finder__controls { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
 }

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { gzipSync } from 'node:zlib';
 
-const site = path.resolve('site');
+const site = path.resolve(process.env.HDC_SITE_DIR || 'site');
 const baseline = process.env.SEARCH_BASELINE_SITE ? path.resolve(process.env.SEARCH_BASELINE_SITE) : null;
 const server = createServer(async (req, res) => {
   try {
@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}/devotional/`;
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath: process.env.HDC_CHROME || undefined});
 const screenshots = process.env.SEARCH_SCREENSHOTS;
 if (screenshots) await mkdir(screenshots, { recursive: true });
 try {
@@ -143,9 +143,11 @@ try {
     await input.fill('हनुमान चालीसा');
     await page.locator('#abp-results tr').first().waitFor();
     const source = page.locator('#abp-exact-source');
-    assert.match(await source.textContent(), /Original Awadhi/);
-    assert.match(await source.getByRole('link',{name:'View exact catalogue reference'}).getAttribute('href'), /hanuman\/#work-HDL2-CWID-/);
-    assert.equal(await source.getByRole('link',{name:'Search recordings on YouTube'}).getAttribute('href'), 'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
+    const unified = page.locator('#abp-results [data-work-result]');
+    await unified.waitFor();
+    assert.match(await unified.textContent(), /Original Awadhi/);
+    assert.match(await unified.locator('.where > a').getAttribute('href'), /hanuman\/#work-HDL2-CWID-/);
+    assert.equal(await unified.locator('a[target="_blank"]').getAttribute('href'), 'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
     assert.match(await page.locator('#abp-results .where a').first().getAttribute('href'), /\/hanuman\//);
     await input.fill('show me Hanuman Chalisa in Hindi');
     await input.press('Enter');
@@ -165,8 +167,15 @@ try {
       const fixture = JSON.parse(await readFile(new URL('./find-benchmark.json', import.meta.url), 'utf8'));
       for (const [query, expected, kind] of fixture.original) {
         await input.fill('');
-        await source.waitFor({ state: 'hidden' });
+        await Promise.all([source.waitFor({ state: 'hidden' }), unified.waitFor({state:'hidden'})]);
         await input.fill(query);
+        if (kind === 'hanuman' && expected === 'Original Awadhi') {
+          await unified.waitFor();
+          assert.match(await unified.textContent(), /Original Awadhi/);
+          assert.match(await unified.locator('.where > a').getAttribute('href'), /hanuman\/#work-HDL2-CWID-/);
+          assert.equal(await unified.locator('a[target="_blank"]').getAttribute('href'), 'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
+          continue;
+        }
         await page.waitForFunction(text => {
           const card = document.querySelector('#abp-exact-source');
           return card && !card.hidden && card.textContent.includes(text);
