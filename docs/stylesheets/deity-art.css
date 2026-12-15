@@ -27,3 +27,9 @@
   .md-typeset img.abp-deity-portrait { width: 88px; }
   .md-typeset .udhc-deities img.abp-deity-portrait { width: 96px; height: 96px; }
 }
+.dhc-art-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; }
+.md-typeset .dhc-art-grid figure { margin:0; max-width:none; }
+.dhc-art-grid img,.dhc-art-view img { display:block; width:100%; height:auto; object-fit:contain; }
+.md-typeset .dhc-art-view { max-width: min(100%, 42rem); margin-inline:auto; }
+.dhc-art-stage { overflow:auto; max-block-size: min(60dvh, 32rem); }
+.md-typeset .dhc-art-stage img { display:block; inline-size:var(--art-zoom,100%); max-inline-size:none; block-size:auto; }

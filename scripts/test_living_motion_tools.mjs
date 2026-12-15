@@ -44,6 +44,8 @@ try {
     ["Weekly Devotion", "weekly-devotion/"],
     ["Private Prayer Journal", "prayer-journal/"],
     ["First Visit", "first-visit/"],
+    ["Personal Saved Shelf", "saved-shelf/"],
+    ["Devotional Art Gallery", "art-gallery/"],
   ];
   const roundOne = process.env.HDC_ROUND1_PREVIEW === "1";
   const roundTwo = process.env.HDC_ROUND2_PREVIEW === "1";
@@ -66,8 +68,10 @@ try {
       assert.equal(await link.evaluate(el => el.href), new URL(slug, base).href, label);
     }
   }
+  const offlineEnabled = roundOne && process.env.HDC_READER_ADDITIONS === "1" && process.env.HDC_CINEMATIC_REVIEW === "1";
+  assert.equal(await tools.getByRole("link", {name:"Offline Shelf", exact:true}).count(), Number(offlineEnabled));
   assert.equal(await tools.getByRole("link").count(), 19 + (roundOne ? roundOneLinks.length : 0)
-    + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
+    + Number(offlineEnabled) + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
     assert.equal(await link.count(), roundOne ? 1 : 0, label);
