@@ -1,6 +1,11 @@
 (() => {
   'use strict';
   const key = "dhc-devotional-routine-v1";
+  const practiceIds = new Set(['darshan', 'read', 'recite', 'japa', 'reflect']);
+  const selectedPractices = (value, allowed = practiceIds) => Array.isArray(value)
+    ? [...new Set(value.filter(id => allowed.has(id)))] : [];
+  const loadRoutine = () => JSON.parse(localStorage.getItem(key) || 'null');
+  globalThis.hdcDailyRoutineCount = () => selectedPractices(loadRoutine()?.selected).length;
   const asLocalDate = () => {
     const d = new Date();
     return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(p => String(p).padStart(2, '0')).join('-');
@@ -14,14 +19,13 @@
     const status = $('[data-routine-status]'), confirm = $('[data-routine-confirm]');
     const picker = [...form.elements].filter(el => el.name === 'practice');
     const names = new Map(picker.map(el => [el.value, el.labels[0].textContent.trim()]));
-    const clean = (value, allowed = names) => Array.isArray(value) ? [...new Set(value.filter(id => allowed.has(id)))] : [];
     let state = {selected:[], done:[], day:asLocalDate()};
     const say = value => { status.textContent = value; };
     try {
-      const raw = JSON.parse(localStorage.getItem(key) || 'null');
+      const raw = loadRoutine();
       if (raw && typeof raw === 'object') {
-        state.selected = clean(raw.selected);
-        state.done = raw.day === state.day ? clean(raw.done, new Set(state.selected)) : [];
+        state.selected = selectedPractices(raw.selected, names);
+        state.done = raw.day === state.day ? selectedPractices(raw.done, new Set(state.selected)) : [];
       }
     } catch (_) {}
     const store = caption => {
@@ -61,7 +65,7 @@
       event.preventDefault();
       rollover();
       state.selected = picker.filter(el => el.checked).map(el => el.value);
-      state.done = clean(state.done, new Set(state.selected));
+      state.done = selectedPractices(state.done, new Set(state.selected));
       confirm.hidden = true;
       draw();
       store(state.selected.length ? 'Routine saved.' : 'No practices selected.');

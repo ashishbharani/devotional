@@ -74,10 +74,18 @@ def offline_gita_link(book, page, relative):
     if book["id"] != "bhagavad-gita" or not verse_index_enabled():
         return ""
     chapter = page["chapter"]["number"]
-    size = len(offline_gita_chapters()[chapter])
+    payload = offline_gita_chapters()[chapter]
+    size = len(payload)
+    digest = hashlib.sha256(payload).hexdigest()
     path = relative("assets/reader-offline").rstrip("/") + f"/bhagavad-gita-chapter-{chapter}.txt"
-    return (f'<p><a href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
-            f' · Plain text, {size:,} bytes. Open the saved file from Downloads.</p>')
+    shelf = relative("tools/offline-shelf")
+    return ('<div data-offline-save>'
+            f'<p>Sanskrit chapter · Plain text, {size:,} bytes.</p>'
+            '<div class="hdc-practice-controls">'
+            f'<button type="button" data-save-offline data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
+            f'<a class="abp-btn" href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
+            f'<a class="abp-btn" href="{html.escape(shelf)}" target="_self">Open Offline Shelf</a></div>'
+            '<p data-offline-save-status role="status"></p></div>')
 
 
 def source_credit(book, relative):
@@ -160,6 +168,20 @@ def pages(book):
             result.append({"path": path, "title": f"{book['title']} — {chapter['title']}" + (f" · Part {part}" if part > 1 else ""),
                            "chapter": chapter, "part": part, "passages": chapter["passages"][start:start + size]})
     return result
+
+
+def saved_passage_index(books):
+    """Resolve older bookmarks by stable ID without depending on a stored URL."""
+    routes, passages = [], {}
+    for book in books:
+        for page in pages(book):
+            route = len(routes)
+            routes.append([page["path"], book["title"]])
+            for passage in page["passages"]:
+                if passage["id"] in passages:
+                    raise ValueError(f'Duplicate saved passage ID: {passage["id"]}')
+                passages[passage["id"]] = [route, passage["label"]]
+    return {"routes": routes, "passages": passages}
 
 
 def verse_index_groups(books):

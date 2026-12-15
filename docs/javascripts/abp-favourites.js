@@ -12,6 +12,7 @@
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
   let currentUser = null;
   let active = new Map();
+  let scopeReady = false;
   let dbPromise = null;
 
   function openDb() {
@@ -245,6 +246,7 @@
   window.addEventListener("online", () => flush().catch(() => {}));
   window.abpFirebase.observe((state) => {
     if (!state.ready) return;
+    scopeReady = true;
     if (state.user) {
       try { localStorage.setItem(LAST_SCOPE, state.user.uid); } catch (error) { /* storage unavailable */ }
       mergeAccount(state.user).catch(() => loadActive());
@@ -258,8 +260,15 @@
       try { localStorage.removeItem(LAST_SCOPE); } catch (error) { /* storage unavailable */ }
       loadActive().catch(() => {});
     }
+    document.dispatchEvent(new Event("abp-favouritesscopechange"));
   });
-  window.abpFavourites = { buttonHTML, paintButtons, renderPage };
+  async function savedWorks() {
+    if (!scopeReady) return null;
+    const owner = scope();
+    const records = await getAll("favourites", owner);
+    return owner === scope() ? records.map(cleanRecord) : null;
+  }
+  window.abpFavourites = { buttonHTML, paintButtons, renderPage, savedWorks };
   if (window.document$?.subscribe) window.document$.subscribe(initPage);
   else document.addEventListener("DOMContentLoaded", initPage);
 })();

@@ -62,6 +62,8 @@ Search the catalogue, look up a date, or continue your reading and practice.
 
 - [Puja Companion](puja-companion/index.md)
 - [Japa Counter](../japa-counter.md)
+<!-- DHC_SAVED_SHELF -->
+<!-- DHC_OFFLINE_SHELF -->
 - [My Favourites](../favourites.md)
 - [My Devotional Journey](../journeys.md)
 

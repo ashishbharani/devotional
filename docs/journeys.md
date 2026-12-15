@@ -20,7 +20,7 @@ Optional, local-first tools for your own practice. No account is required. No sp
 <ul data-shortcut-items></ul><p data-shortcut-status role="status" aria-live="polite"></p>
 <details class="hdc-practice-details"><summary>Erase only section shortcuts</summary><label><input type="checkbox" data-shortcut-erase-consent>I want to erase only my saved section shortcut list.</label><button type="button" data-shortcut-erase disabled>Erase section shortcuts</button></details>
 </section>
-<h2>Your optional routine</h2>
+<h2 id="saved-routine">Your optional routine</h2>
 <p>Save up to ten named routines in this browser. The routine library stores names, durations and explicitly selected work or passage references, separately from your active routine and private journal. Up to ten references per routine can be saved; completion is self-reported, not a measure of spiritual progress.</p>
 <label>Saved routine <select data-routine-library><option value="">Choose a saved routine</option></select></label>
 <div class="hdc-practice-controls"><button type="button" data-routine-library-save>Save as new routine</button><button type="button" data-routine-library-remove disabled>Remove selected saved routine</button></div>
