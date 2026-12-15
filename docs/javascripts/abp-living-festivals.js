@@ -58,7 +58,19 @@
       node('p',record.recommendedStart?'Recommended start: '+formatMoment(record.recommendedStart.at,record.timeZone)+' · '+record.recommendedStart.rule:'Earliest published start: '+formatMoment(record.startAt,record.timeZone)+'. This source does not specify a single best minute.'));
      const sources=node('ul');
      for(const source of [...record.sources,...(record.recommendedStart?[record.recommendedStart.source]:[])]){const item=node('li'),a=node('a',source.label);a.href=source.url;item.append(a);sources.append(item);}
-     article.append(sources);times.append(article);
+     article.append(sources);
+     const stories=new Map([
+      ['diwali',['Diwali story and regional traditions','diwali-story']],
+      ['maha-shivaratri',['Maha Shivaratri stories and observance traditions','maha-shivaratri-story']],
+     ]);
+     const story=stories.get(record.festivalId);
+     if(story&&document.querySelector('[data-puja-festival-context]')){
+      const context=node('p'),link=node('a',story[0]);
+      link.href=new URL('tools/seasonal-practice/#'+story[1],base).href;
+      context.append(link,document.createTextNode(' · Background reading, not a puja timing source.'));
+      article.append(context);
+     }
+     times.append(article);
     }
    }
    select.addEventListener('change',()=>{pujaCity=select.value;render();},{signal});

@@ -9,7 +9,7 @@ hide:
 
 Explore readings, songs and observances through the six traditional *ṛtus*, or seasons. This is a browsing guide, not a festival timetable: the month ranges are approximate, seasonal boundaries vary by convention, and regional observances can fall in different months. For a particular date or puja time, choose your city in the [Hindu Monthly Calendar](../../hindu-calendar/) or [Daily Panchang](../../panchang/).
 
-[Read two festival journeys: Diwali and Ganesh Chaturthi](#festival-journeys)
+[Read festival journeys and regional traditions](#festival-journeys)
 
 <nav aria-label="Jump to a season" markdown="1">
 
@@ -68,7 +68,7 @@ Explore readings, songs and observances through the six traditional *ṛtus*, or
 
 Read the story and compare how families observe each festival. These examples describe specific traditions, not rules for all households. For a date or time for your city, use the [Daily Panchang and published puja time references](../../panchang/). A story, prepared activity, or recurring date is not a local muhurta.
 
-### Diwali: from Dhanteras to Bhai Dooj
+### Diwali: from Dhanteras to Bhai Dooj { #diwali-story }
 
 One widely told story remembers Rama's return to Ayodhya after exile. At Ram Ki Paidi in Ayodhya, Deepotsav brings that association to life with lamps along the Sarayu.
 
@@ -87,6 +87,16 @@ Ganesh Chaturthi honours Ganesha’s birth. The length and form of the celebrati
 3. **As the celebration closes:** Visarjan marks the farewell. Some families conclude after a short home observance; others keep the image longer. Check the family’s custom rather than assuming one fixed day for everyone.
 
 Read more: [Ganesh Chaturthi in Maharashtra](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/ganesh-chaturthi) and [Ganesh Chavath in Goa](https://www.incredibleindia.gov.in/en/festivals-and-events/goa/ganesh-chavath-goa).
+
+### Maha Shivaratri: stories and ways to observe { #maha-shivaratri-story }
+
+One account commemorates the wedding of Shiva and Parvati. [Incredible India’s Maharashtra guide](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/mahashivratri) describes worship and a night vigil that can include hymns and meditation. [Isha’s account](https://isha.sadhguru.org/en/wisdom/article/significance-of-mahashivratri) distinguishes the wedding tradition from a yogic emphasis on Shiva as Adi Guru.
+
+1. **Before the night:** Ask which account and customs are familiar to your family, and check the temple’s own notice if you plan to visit.
+2. **During the observance:** Some gatherings keep a vigil; others may choose a quiet reading or recitation. The published Panchang puja window is a separate, city-specific reference.
+3. **At the close:** Follow the practices of your household or gathering. Do not assume that a puja crossing midnight ends the whole observance or applies to another city.
+
+These descriptions explain the traditions. They do not set a fasting rule or supply ritual times.
 
 For the seasonal framework, see the [Central Council for Research in Ayurvedic Sciences overview of Ayurveda, page 67](https://ccras.nic.in/wp-content/uploads/2024/07/AYURVEDA_The_Science_of_LifeDossier.pdf#page=67). The collections above are starting points for devotional reading, not prescriptions or fixed-date assignments.
 

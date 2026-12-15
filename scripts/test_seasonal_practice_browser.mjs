@@ -37,12 +37,12 @@ try {
         await page.waitForURL(url => url.hash === `#${id}`);
         assert.equal(await article.locator(`h2#${id}`).count(), 1);
       }
-      await article.getByRole("link", {name: /Read two festival journeys/}).press("Enter");
+      await article.getByRole("link", {name: /Read festival journeys and regional traditions/}).press("Enter");
       await page.waitForURL(url => url.hash === "#festival-journeys");
-      for (const name of [/^Diwali: from/, /^Ganesh Chaturthi: from/]) {
+      for (const name of [/^Diwali: from/, /^Ganesh Chaturthi: from/, /^Maha Shivaratri: stories/]) {
         assert.equal(await article.getByRole("heading", {name, level:3}).count(), 1);
       }
-      assert.equal(await article.locator("h3 + p + ol > li").count(), 6);
+      assert.equal(await article.locator("h3 + p + ol > li").count(), 9);
       assert.match(await article.innerText(), /a local muhurta/);
       assert.equal(await article.getByRole("link", {name:/published puja time references/}).count(), 1);
       assert.match(await article.innerText(), /not a festival timetable/);
