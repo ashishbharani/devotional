@@ -125,3 +125,51 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
 @media (prefers-reduced-data: reduce) {
   html:not(.abp-still):not(.abp-hc) .hdc-quiet-arrival details[open] .hdc-quiet-arrival__scene img { animation: none; }
 }
+
+/* The artwork, controls and destination stay the same in both light settings. */
+.hdc-sanctuary-light {
+  --sanctuary-ink: #101f36;
+  --sanctuary-frame: #7290b5;
+  --sanctuary-glow: #d5e5f4;
+  --sanctuary-stop: #a7bed8;
+  --sanctuary-panel: #edf2f7;
+  --sanctuary-outline: #0d4693;
+  color: var(--sanctuary-ink);
+  background: var(--sanctuary-panel);
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border-radius: .95rem;
+}
+.hdc-sanctuary-light h2 { color: inherit; }
+.hdc-sanctuary-light:has(input[value="evening"]:checked) {
+  --sanctuary-ink: #eef6ff;
+  --sanctuary-frame: #87a4d4;
+  --sanctuary-glow: #33487b;
+  --sanctuary-stop: #101b38;
+  --sanctuary-panel: #162543;
+  --sanctuary-outline: #a9cdff;
+}
+.hdc-sanctuary-light fieldset { border: 0; padding: 0; margin: 0 0 .7rem; }
+.hdc-sanctuary-light label {
+  display: inline-flex;
+  min-block-size: 44px;
+  padding-inline: .65rem;
+  align-items: center;
+  gap: .35rem;
+}
+.hdc-sanctuary-light input:focus-visible { outline: 3px solid var(--sanctuary-outline); outline-offset: 3px; }
+.hdc-sanctuary-light__frame {
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid var(--sanctuary-frame);
+  border-radius: .9rem;
+  background: radial-gradient(ellipse at 50% 10%, var(--sanctuary-glow), var(--sanctuary-stop));
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.25), 0 .3rem .75rem rgba(0,0,0,.18);
+}
+.hdc-sanctuary-light__frame img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.hdc-sanctuary-light__frame figcaption {
+  max-width: 100%;
+  color: var(--sanctuary-ink);
+  background: var(--sanctuary-panel);
+  border-radius: .4rem;
+  padding: .25rem .5rem;
+}

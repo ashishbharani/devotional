@@ -21,6 +21,21 @@ Welcome. There is no required tour or sign-in. Choose the doorway that suits you
   </details>
 </section>
 
+<section class="hdc-sanctuary-light" aria-labelledby="hdc-sanctuary-light-title">
+  <h2 id="hdc-sanctuary-light-title">Darshan lighting</h2>
+  <fieldset>
+    <legend>Choose the light around the artwork</legend>
+    <label><input type="radio" name="hdc-lighting" value="day" checked> Day</label>
+    <label><input type="radio" name="hdc-lighting" value="evening"> Evening</label>
+  </fieldset>
+  <p>These settings change the light around the artwork, not the site theme.</p>
+  <p><a class="abp-btn" href="../../#darshan" target="_self">Open Darshan</a></p>
+  <figure class="hdc-sanctuary-light__frame">
+    <img src="../../assets/images/deities/ganesha-640.webp" width="240" height="240" alt="Owner-approved devotional illustration of Shri Ganesha">
+    <figcaption>Shri Ganesha · approved collection artwork</figcaption>
+  </figure>
+</section>
+
 <nav aria-label="Three ways to begin">
   <section>
     <h2>Pray</h2>
