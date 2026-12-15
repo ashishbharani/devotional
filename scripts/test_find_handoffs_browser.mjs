@@ -36,7 +36,17 @@ try {
       await direct.press('Enter');
       await page.waitForURL(url => url.pathname.endsWith('/find/'));
       assertFind(page.url(),phrase);
-      await page.getByText('Hanuman Chalisa · Original Awadhi.',{exact:false}).waitFor();
+      // Find now renders the reviewed catalogue sources in one canonical row,
+      // rather than duplicating the original-language shortcut.
+      const result = page.locator('#abp-results [data-work-result]');
+      await result.waitFor();
+      assert.equal(await result.count(), 1);
+      assert.match(await result.textContent(), /Original Awadhi/);
+      const source = new URL(await result.locator('.where > a').getAttribute('href'), base);
+      assert.equal(source.pathname, new URL('hanuman/', base).pathname);
+      assert.equal(source.hash, '#work-HDL2-CWID-25F980F2BD34A2107382');
+      assert.equal(await result.getByRole('link', {name:'Search recordings on YouTube', exact:true}).getAttribute('href'),
+        'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
     } finally {
       release();
       await context.close();
