@@ -74,10 +74,18 @@ def offline_gita_link(book, page, relative):
     if book["id"] != "bhagavad-gita" or not verse_index_enabled():
         return ""
     chapter = page["chapter"]["number"]
-    size = len(offline_gita_chapters()[chapter])
+    payload = offline_gita_chapters()[chapter]
+    size = len(payload)
+    digest = hashlib.sha256(payload).hexdigest()
     path = relative("assets/reader-offline").rstrip("/") + f"/bhagavad-gita-chapter-{chapter}.txt"
-    return (f'<p><a href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
-            f' · Plain text, {size:,} bytes. Open the saved file from Downloads.</p>')
+    shelf = relative("tools/offline-shelf")
+    return ('<div data-offline-save>'
+            f'<p>Sanskrit chapter · Plain text, {size:,} bytes.</p>'
+            '<div class="hdc-practice-controls">'
+            f'<button type="button" data-save-offline data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
+            f'<a class="abp-btn" href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
+            f'<a class="abp-btn" href="{html.escape(shelf)}">Open Offline Shelf</a></div>'
+            '<p data-offline-save-status role="status"></p></div>')
 
 
 def source_credit(book, relative):

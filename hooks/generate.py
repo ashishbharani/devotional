@@ -1417,13 +1417,17 @@ def page_favourites(d):
     )
 
 
-def page_offline(d):
+def page_offline(d, base_path):
+    shelf_path = esc(base_path.rstrip('/') + '/tools/offline-shelf/')
+    shelf_link = (f'<p><a class="abp-btn" href="{shelf_path}">Open Offline Shelf</a></p>'
+                  if offline_shelf_enabled() else '')
     return titlebar("You are offline", "Previously visited pages may still be available", "abp-titlebar--sand") + (
         '<div class="abp-offline" markdown="0">'
         '<p data-i18n="offlineMessage">This page has not been saved on this device. Reconnect to the internet and try again.</p>'
         '<p><a class="abp-btn abp-btn--big" href="../" data-i18n="home">Home</a> '
         '<a class="abp-btn abp-btn--big" href="../favourites/" data-i18n="myFavourites">My Favourites</a></p>'
         '<p data-i18n="externalOnlineOnly">YouTube and external resources require an internet connection.</p>'
+        f'{shelf_link}'
         '<details class="hdc-practice-details"><summary>What works offline?</summary><ul>'
         '<li><strong>Sacred Reader:</strong> chapters you opened while online may remain available on this device. Installing the app does not download whole books.</li>'
         '<li><strong>Saved works:</strong> browser-only favourites can remain available locally; account sync needs a connection.</li>'
@@ -1491,6 +1495,8 @@ def on_config(config, **kw):
     from hooks.reader_books import verse_index_enabled
     if round1_preview_enabled() and verse_index_enabled():
         config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
+    if offline_shelf_enabled():
+        config["extra_javascript"].append("javascripts/hdc-offline-shelf.js")
     if not PRACTICE_PREVIEW:
         config["extra_css"] = [p for p in config["extra_css"] if p not in {"stylesheets/practice.css", "stylesheets/festivals.css"}]
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
@@ -1727,6 +1733,8 @@ def on_page_markdown(markdown, page, config, **kw):
     if page.file.src_uri == "tools/index.md":
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "- [Personal Saved Shelf](saved-shelf/index.md)" if round1_preview_enabled() else "")
+        markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
+            "- [Offline Shelf](offline-shelf/index.md)" if offline_shelf_enabled() else "")
         markdown = markdown.replace("<!-- DHC_SITE_UPDATES_LINK -->",
             "[What’s new on Divine Hindu Cosmos](../site-updates/index.md)"
             if online_darshan_preview_enabled(config) else "")
@@ -1779,6 +1787,9 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
+    if page.file.src_uri == "tools/saved-shelf/index.md":
+        markdown = markdown.replace("<!-- DHC_OFFLINE_SHELF -->",
+            "[Open Offline Shelf](../offline-shelf/index.md)" if offline_shelf_enabled() else "")
     if PRACTICE_PREVIEW and page.file.src_uri == "explore.md":
         markdown = markdown.replace("<!-- HDC_DISCOVERY_START -->", discovery_start(load()))
         markdown = markdown.replace("<!-- HDC_DISCOVERY_FILTERS -->", _discovery_filters)
@@ -1800,6 +1811,11 @@ def on_page_markdown(markdown, page, config, **kw):
 
 def round1_preview_enabled():
     return PRACTICE_PREVIEW and os.getenv("HDC_ROUND1_PREVIEW") == "1"
+
+
+def offline_shelf_enabled():
+    from hooks.reader_books import verse_index_enabled
+    return PRACTICE_PREVIEW and verse_index_enabled()
 
 
 def round2_first_line_enabled():
@@ -1828,6 +1844,8 @@ def on_files(files, config, **kw):
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
         withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"})
+    if not offline_shelf_enabled():
+        withheld.update({"tools/offline-shelf/index.md", "javascripts/hdc-offline-shelf.js"})
     if not round2_first_line_enabled():
         withheld.add("javascripts/reader-first-line.mjs")
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
@@ -1985,7 +2003,8 @@ def on_files(files, config, **kw):
         files.append(File.generated(config, "assets/" + name, content=json.dumps(value, ensure_ascii=False, separators=(",", ":"))))
     if not files.get_file_from_path("offline.md"):
         offline_meta = {"title": "You are offline", "hide": ["navigation", "toc"]}
-        files.append(File.generated(config, "offline.md", content=front_matter(**offline_meta) + page_offline(d)))
+        files.append(File.generated(config, "offline.md", content=front_matter(**offline_meta)
+                                    + page_offline(d, urlsplit(config["site_url"]).path)))
     return files
 
 
@@ -2035,6 +2054,8 @@ def on_post_build(config, **kw):
         shortcut_registry = {"schema": 1, "sections": [{"path": url_of(p["src"]), "title": p["title"]} for p in _pages if "cat" in p]}
         (site / "assets" / "section-shortcuts.json").write_text(json.dumps(shortcut_registry, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         shell.extend(["stylesheets/practice.css", "reader/", "journeys/", "explore/", "japa-counter/"])
+        if offline_shelf_enabled():
+            shell.append("tools/offline-shelf/")
         shell.append("stylesheets/living-festivals.css" if LIVING_FESTIVAL_PREVIEW else "stylesheets/festivals.css")
         # Material requests these even on an offline shell page. Keep its
         # built-in text search and instant-navigation bootstrap available;

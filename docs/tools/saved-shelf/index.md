@@ -10,6 +10,8 @@ search:
 
 Return to the passages, routines and works you saved. Reader bookmarks and routines are stored in this browser. My Favourites shows your work sync settings.
 
+<!-- DHC_OFFLINE_SHELF -->
+
 <div class="hdc-practice" data-saved-shelf hidden>
 <h2>Reader bookmarks</h2>
 <p data-shelf-bookmark-status role="status"></p>
