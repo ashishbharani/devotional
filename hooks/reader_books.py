@@ -162,6 +162,20 @@ def pages(book):
     return result
 
 
+def saved_passage_index(books):
+    """Resolve older bookmarks by stable ID without depending on a stored URL."""
+    routes, passages = [], {}
+    for book in books:
+        for page in pages(book):
+            route = len(routes)
+            routes.append([page["path"], book["title"]])
+            for passage in page["passages"]:
+                if passage["id"] in passages:
+                    raise ValueError(f'Duplicate saved passage ID: {passage["id"]}')
+                passages[passage["id"]] = [route, passage["label"]]
+    return {"routes": routes, "passages": passages}
+
+
 def verse_index_groups(books):
     """Compact chapter/section ranges derived from the emitted passage IDs."""
     indexed = []

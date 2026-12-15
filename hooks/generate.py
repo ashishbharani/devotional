@@ -1395,8 +1395,10 @@ def japa_history_panel():
 
 
 def page_favourites(d):
+    shelf_link = ('<p><a href="../tools/saved-shelf/">Open your Personal Saved Shelf</a></p>'
+                  if round1_preview_enabled() else '')
     return titlebar("My Favourites", "Saved devotional works on this device", "abp-titlebar--sand") + (
-        '<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n'
+        f'<div class="abp-favourites-page" id="abp-favourites-page" markdown="0">\n{shelf_link}'
         '<p class="abp-favourites-page__privacy" data-i18n="favouritesPrivacy">Guest favourites stay on this device. Sign in to synchronize favourites across your devices.</p>'
         '<section class="abp-favourites-page__account" id="account"><h2 data-i18n="account">Account</h2><p id="abp-account-summary" data-i18n="signInGoogle">Sign in with Google</p>'
         '<button class="abp-btn" type="button" data-account-panel-sign-in hidden>Sign in with Google</button><p role="status" data-account-panel-status></p>'
@@ -1485,6 +1487,7 @@ def on_config(config, **kw):
         config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) != "javascripts/abp-festivals.js"] + ["javascripts/abp-living-festivals.js"]
     if round1_preview_enabled():
         config["extra_javascript"] = config["extra_javascript"] + ["javascripts/hdc-personal-routine.js", "javascripts/hdc-practice-time.js", "javascripts/hdc-weekly-devotion.js", "javascripts/hdc-private-notes.js"]
+        config["extra_javascript"].append("javascripts/hdc-saved-shelf.js")
     from hooks.reader_books import verse_index_enabled
     if round1_preview_enabled() and verse_index_enabled():
         config["extra_javascript"].append("javascripts/hdc-reading-plans.js")
@@ -1722,6 +1725,8 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- DHC_ROUND1_PRINT_LINK -->",
                                     "[Open the large-print Ganesha puja guide](../printable-puja-guides/index.md).")
     if page.file.src_uri == "tools/index.md":
+        markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
+            "- [Personal Saved Shelf](saved-shelf/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- DHC_SITE_UPDATES_LINK -->",
             "[What’s new on Divine Hindu Cosmos](../site-updates/index.md)"
             if online_darshan_preview_enabled(config) else "")
@@ -1769,6 +1774,8 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- HDC_ROUND3_READER_SOURCES -->", explorer())
     if PRACTICE_PREVIEW and page.file.src_uri == "reader/index.md":
         from hooks.reader_books import hub
+        markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
+            "[Open your Personal Saved Shelf](../tools/saved-shelf/index.md)" if round1_preview_enabled() else "")
         markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
@@ -1820,6 +1827,7 @@ def on_files(files, config, **kw):
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
+        withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js"})
     if not round2_first_line_enabled():
         withheld.add("javascripts/reader-first-line.mjs")
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
@@ -1933,6 +1941,10 @@ def on_files(files, config, **kw):
         from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
         from hooks.reader_translations import collect
         reader_books = load_books()
+        if round1_preview_enabled():
+            from hooks.reader_books import saved_passage_index
+            files.append(File.generated(config, "assets/saved-passages.json", content=json.dumps(
+                saved_passage_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
         from hooks.reader_books import recording_shelf, recording_shelf_enabled
         if recording_shelf_enabled():
             files.append(File.generated(config, "tools/recording-shelf/index.md", content=front_matter(
