@@ -121,6 +121,39 @@ try {
     }
   }
   console.log('PASS nested 404: shared navigation, neutral active state, and Home recovery with and without JavaScript');
+  const landscape=await browser.newContext({
+    viewport:{width:844,height:390}, hasTouch:true, reducedMotion:'reduce', serviceWorkers:'block'
+  });
+  try {
+    const page=await landscape.newPage();
+    await page.goto(base+'reader/bhagavad-gita/chapter-1/');
+    const dock=page.locator('.hdc-bottom-navigation');
+    const current=dock.locator('[data-dock-route][href$="reader/"]');
+    await current.waitFor();
+    assert.equal(await current.getAttribute('aria-current'),'location');
+    const underlined=link=>link.locator(':scope > span:not(.hdc-icon)').evaluate(el=>getComputedStyle(el).textDecorationLine);
+    assert.equal(await underlined(current),'underline','current room has a static non-color label cue');
+    assert.equal(await underlined(dock.getByRole('link',{name:'Home',exact:true})),'none');
+    await page.locator('.abp-menu-toggle').tap();
+    const drawer=page.locator('#abp-navigation');
+    assert.equal(await drawer.evaluate(el=>el.scrollHeight>el.clientHeight),true);
+    for (const section of await drawer.locator('.abp-navigation__section').all()) {
+      await section.focus();
+      await page.keyboard.press('Enter');
+      const panel=drawer.locator('#'+await section.getAttribute('aria-controls'));
+      for (const link of await panel.getByRole('link').all()) {
+        await link.scrollIntoViewIfNeeded();
+        const box=await link.boundingBox();
+        assert.ok(box.y>=-1 && box.y+box.height<=391,'submenu link reachable inside the landscape viewport');
+      }
+    }
+    const about=drawer.getByRole('link',{name:'Foreword',exact:true});
+    await about.tap();
+    await page.waitForURL(base+'foreword/');
+  } finally {
+    await landscape.close();
+  }
+  console.log('PASS landscape drawer scrolling, keyboard opening, touch link, and static active-room cue');
   const page = await browser.newPage({ viewport: {width:1440,height:900} });
   await page.goto(base);
   for (const [section, label, route] of [[1,allCategories,'master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {
@@ -154,6 +187,7 @@ try {
     await page.waitForFunction(()=>document.querySelector('#abp-navigation a[href$="/reader/"]')?.getAttribute('aria-current')==='location');
     assert.equal(await readerLink.getAttribute('aria-current'),'location','Reader descendants retain their registered parent');
     assert.ok(await readerLink.evaluate(el=>el.closest('.abp-navigation__item').classList.contains('is-active')));
+    assert.equal(await readerLink.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
     const dockReader=page.locator('.hdc-bottom-navigation [data-dock-route][href$="reader/"]');
     assert.equal(await dockReader.getAttribute('aria-current'),'location');
     assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),null);
