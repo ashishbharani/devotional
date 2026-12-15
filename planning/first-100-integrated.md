@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 36 staged; verify exact bundle
-- 12 audit baseline, then implement
+- 38 staged; verify exact bundle
+- 10 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -27,6 +27,8 @@ Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b19
 Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb348bb5d465052c008cb59b`, identical to tested `27cf2508`) passed the strict build, exact preservation of all 100,325 YouTube search links, and the audit of 6,182 generated pages. The focused festival checks passed at 320, 390, 768 and 1440 pixels, with keyboard routes and scripts off on phone and tablet. Only the tested two-journey scope is credited; the final round and its release checks are still open.
 
 Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as `8da1d9d0beb29e55a607bae0412a28fd26a8db75`. Source and accessibility review covered the new Find grouping, two deity paths and the diagram. The default strict build had 3,263 pages, zero invalid internal references and exact original YouTube destinations, with no links to gated Reader or Listen routes shown by this feature. The enabled build passed 6,182 pages with zero broken references and all 13 selected regression suites. Focused browser checks passed the five-script work grouping, Read/Source/Listen gates, two deity routes and the illustrated walkthrough. These checks do not confer final release approval.
+
+On `c66767e8b0d6326a1e7c2ae32294228449c62d51` (same source tree as tested `f9416bc87a0283e20434f55768d5168e7f964cc3`), the three actual published timing rows retained their exact times and citations; each keyboard story link opened its matching heading at three widths. Seven time-rule regressions passed. The Maheshwari guide and primary references passed focused four-width no-script checks. These are staging results, not publication approval.
 
 ## Integrated sequence
 
@@ -109,7 +111,7 @@ Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as
 | 47 | Festival Preparation Reminders | Source or verification required | Optional notices set by the visitor, with clear timing. Local opt-in reminders, explicit time and timezone; do not imply background delivery without evidence. |
 | 48 | Panchang Learning Mode | Staged; verify exact bundle | Unpack one concept at a time, such as tithi or nakshatra. |
 | 49 | Seasonal Practice Calendar | Staged; verify exact bundle | Browse observances by season or month, not just date. Included in shared integration; test again on the consolidated revision. |
-| 50 | Festival Story and Sources | Audit baseline, then implement | Pilot: Diwali and Ganesh Chaturthi include explicitly regional examples and primary references with a reciprocal Panchang link. Wider festival coverage and links beside the exact published timing still need review. |
+| 50 | Festival Story and Sources | Staged; verify exact bundle | Story and regional context now sit beside every published timing record: two Maha Shivaratri cities and Delhi Diwali. Original timing and timing-source links are unchanged. Stories are explicitly not timing sources; contexts are optional and withheld if the guide is disabled. |
 
 ## 51–60 · Devotional collections
 
@@ -135,7 +137,7 @@ Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as
 | 63 | Accessible Temple Visits | Staged; verify exact bundle | Record verified step-free access, seating, and facilities where available. |
 | 64 | Panoramic Temple Visits | Source or verification required | Optional licensed 360° views with a lighter static alternative. Verified panorama rights and a static, no-motion alternative. |
 | 65 | Architecture Walkthroughs | Staged; verify exact bundle | Original, numbered Khajuraho-style teaching illustration and readable five-part walkthrough, contrasted with UNESCO’s documented three-sanctum example. Tested at four widths without JavaScript; no visit or access claims. |
-| 66 | Maheshwari Heritage Section | Audit baseline, then implement | Present sourced histories, customs, festivals, and regional variations. |
+| 66 | Maheshwari Heritage Section | Staged; verify exact bundle | A sourced heritage guide separates inherited origin tradition from documentary claims; presents specific examples from South Bengaluru and Chennai and provides prompts for families with different customs. Focused reading checks passed at four widths with scripts disabled. |
 | 67 | Community Traditions Atlas | Audit baseline, then implement | Browse documented practices by region, language, and community. |
 | 68 | Sacred Rivers and Ghats | Staged; verify exact bundle | Map places alongside stories, images, and historical notes. |
 | 69 | Temple Festival Calendar | Source or verification required | Show dates from the temple’s own notices, not inferred event times. Dates must come from official dated temple announcements. |
