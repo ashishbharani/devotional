@@ -1318,6 +1318,14 @@ def page_find(d, compact, quick_revision):
         '<p role="status"></p></details>'
     ) if PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1" else ""
 
+    combine_listings = (
+        '<div id="abp-combine-listing-controls" hidden><label>'
+        '<input type="checkbox" id="abp-combine-listings" aria-describedby="abp-combine-hint"> '
+        'Group matching catalogue listings</label><p id="abp-combine-hint">'
+        'Groups only matching titles, languages, forms and original recording searches. Expand a group to open its sources. '
+        'A shared search does not prove that editions or recordings are identical.</p></div>\n'
+    ) if PRACTICE_PREVIEW else ""
+
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
         f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" '
         f'data-quick-search="{quick}" data-work-identity="{encoded_identity}">\n'
@@ -1358,6 +1366,7 @@ def page_find(d, compact, quick_revision):
         '</details>'
         f'{recent}{verse_find}'
         '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
+        f'{combine_listings}'
         '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
         '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
         '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
@@ -1769,6 +1778,10 @@ def on_page_markdown(markdown, page, config, **kw):
             "tools/recitation-studio/index.md": (
                 ("[Return to the Sacred Reader](../../reader/index.md)",
                  "[Browse the Scriptures & Books Library](../../library.md)"),
+                ('<a href="../../reader/bhagavad-gita/chapter-1/#reader-listen-shortcut-target">Bhagavad Gita, Chapter 1 (Sacred Reader)</a>',
+                 '<a href="https://commons.wikimedia.org/wiki/Special:PermanentLink/822884058">Bhagavad Gita, Chapter 1 (Wikimedia Commons recording)</a>'),
+                ('Sanskrit recitation by Soorya Hebbar. Open Listen and choose the chapter recording.',
+                 'Sanskrit recitation by Soorya Hebbar. The linked provider page offers the recording.'),
             ),
         }
         for reader_link, library_link in reader_fallbacks.get(page.file.src_uri, ()):
@@ -1777,6 +1790,14 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_books import additions_enabled
         if not PRACTICE_PREVIEW:
             markdown = markdown.replace("/ganesha/#work-HDL2-CWID-F7FDEBEF3115D064FADD", "/ganesha/")
+            markdown = markdown.replace(
+                "[Read the Shivaratri festival journey](../../tools/seasonal-practice/#maha-shivaratri-story)",
+                "[Read the Ministry of Tourism’s Shivaratri guide](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/mahashivratri)",
+            ).replace(
+                ", an external recording selected in the [seasonal listening guide](../../tools/seasonal-practice/#seasonal-listening)",
+                ", an external recording",
+            )
+
         if not PRACTICE_PREVIEW or not additions_enabled():
             markdown = markdown.replace(
                 "[Read Valmiki Ramayana, Sundara Kanda, Sarga 1](../../reader/valmiki-ramayana/chapter-339/) in Sacred Reader, or consult the [same sarga in the Sanskrit Documents edition]",
@@ -1914,7 +1935,14 @@ def on_files(files, config, **kw):
             "tools/temple-directory/index.md",
             "tools/festival-recipe-cards/index.md",
             "tools/seasonal-practice/index.md",
+            "tools/seasonal-practice/region-calendar/index.md",
+            "tools/temple-directory/virtual-visit/index.md",
+            "javascripts/mahalasa-panorama.js",
+            "assets/temple-panorama/mahalasa-still.webp",
+            "assets/temple-panorama/mahalasa-sphere.webp",
             "tools/sacred-rivers-ghats/index.md",
+            "tools/temple-soundscape/index.md",
+            "assets/temple-audio/kerala-chenda-vis-m-excerpt.mp3",
         })
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
@@ -1933,6 +1961,9 @@ def on_files(files, config, **kw):
         withheld.add(GITA_LOW_DATA_ASSET)
     if not (PRACTICE_PREVIEW and os.getenv("HDC_ROUND2_PREVIEW") == "1"):
         withheld.add("javascripts/dhc-recent-finds.mjs")
+        withheld.add("javascripts/single-verse-audio.js")
+        withheld.update(f"assets/reader-audio/gita-verse/ch2-{n}.mp3" for n in (48, 49, 50))
+
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
         withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})

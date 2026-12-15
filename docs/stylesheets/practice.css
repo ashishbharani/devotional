@@ -196,3 +196,9 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
   from { opacity: .72; }
   to { opacity: 1; }
 }
+
+/* A still emphasis for the specific single-verse recording that is playing. */
+.hdc-reader [data-verse-playing] {
+  outline: 2px solid var(--md-accent-fg-color, currentColor);
+  outline-offset: 0.1rem;
+}

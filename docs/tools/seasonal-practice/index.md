@@ -9,7 +9,7 @@ hide:
 
 Explore readings, songs and observances through the six traditional *ṛtus*, or seasons. This is a browsing guide, not a festival timetable: the month ranges are approximate, seasonal boundaries vary by convention, and regional observances can fall in different months. For a particular date or puja time, choose your city in the [Hindu Monthly Calendar](../../hindu-calendar/) or [Daily Panchang](../../panchang/).
 
-[Read festival journeys and regional traditions](#festival-journeys)
+[Compare regional calendars for 2027](region-calendar/index.md) · [Choose a seasonal recording](#seasonal-listening) · [Read festival journeys and regional traditions](#festival-journeys)
 
 <nav aria-label="Jump to a season" markdown="1">
 
@@ -63,6 +63,15 @@ Explore readings, songs and observances through the six traditional *ṛtus*, or
 
 - [Gita Jayanti and Mokshada Ekadashi](../../categories/07-festivals-vratas-jayantis-and-observances/gita-jayanti-mokshada-ekadashi/) · [Gita Mahotsav, Haryana Art and Cultural Affairs Department](https://artandculturalaffairshry.gov.in/gita-mahotsav/)
 - [Dattatreya Jayanti](../../categories/07-festivals-vratas-jayantis-and-observances/dattatreya-jayanti/)
+
+## Seasonal listening paths { #seasonal-listening }
+
+Choose one recording for a quiet visit or to share with family. External recordings open on their publisher's site or YouTube and need internet access. This guide starts no playback and does not load any external player. Seasonal associations are browsing suggestions, not festival dates.
+
+- **Late winter · Maha Shivaratri:** [Open Rudram chanting from The Art of Living (external video)](https://youtu.be/QjsO4UVwsow). A chant rather than an explanation. [Publisher's listing](https://www.artofliving.org/in-en/culture/reads/powerful-chants).
+- **Rainy season · Ganesh Chaturthi:** [Open Rishi Nityapragya's Lambodara Hey Vigneshwara (external video)](https://youtu.be/kB8sk4uYTjo). A Ganesha bhajan for listening or singing along. [Publisher's song and lyrics page](https://www.artofliving.org/in-en/satsang-bhajan-lyrics).
+- **Autumn · Durga Puja:** [Open Belur Math's Navami Matri Sangeet (external publisher video page)](https://media.belurmath.org/matri-sangeet-navami-durga-puja-2019-5383/). Songs to the Divine Mother recorded at Belur Math on 7 October 2019, not a live stream.
+- **Early winter · Gita Jayanti:** [Open Bhagavad Gita Chapter 1 in Sacred Reader](../../reader/bhagavad-gita/chapter-1/index.md) and select **Listen**. Sanskrit recitation; playback is chapter-level, not synchronized to individual verses.
 
 ## Festival journeys { #festival-journeys }
 

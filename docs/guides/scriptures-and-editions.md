@@ -26,6 +26,7 @@ Start here when you know the title of a work or the name of a collection, such a
 3. For manuscript collections or transcriptions, use the holding institution’s entry. For example, the [Muktabodha Digital Library](https://muktabodha.org/digital-library/) describes its archive of images and searchable e-texts, including material from Śaiva traditions. That is a research lead, not a claim that all Āgamas are available here or that permission to reproduce the archive has been granted.
 
 ## Continue exploring
+- [Explore two illustrated Bhagavata Purana folios](manuscript-folios/index.md) with full images, museum credits and separate Sanskrit reading links.
 
 - [Browse Scriptures, Textual Corpora & Canonical Sources](../categories/05-scriptures-textual-corpora-and-canonical-sources/index.md)
 - [Open the complete list of hosted Sacred Reader editions](../reader/index.md)

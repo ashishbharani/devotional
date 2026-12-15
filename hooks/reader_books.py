@@ -731,6 +731,10 @@ def render(book, page, all_pages, meanings=None):
         verse = passage_markup(book, passage["text"], passage["id"],
                                passage.get("language", book["language"]), "hdc-verse")
         terms = glossary(book, passage) if verse_index_enabled() else ""
+        verse_recording = ""
+        if os.getenv("HDC_ROUND2_PREVIEW") == "1":
+            from hooks.reader_single_verse_audio import recording_control
+            verse_recording = recording_control(book, passage, relative)
         translation_credit = ""
         if verse_index_enabled() and passage["id"] == "gita-2-47":
             review = relative("reader/review/gita-2-47")
@@ -739,10 +743,13 @@ def render(book, page, all_pages, meanings=None):
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
             next_link = f' · <a href="#{next_id}">Next passage</a>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}</article>{meaning_markup(meanings, passage["id"])}')
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}</article>{meaning_markup(meanings, passage["id"])}')
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
+    if os.getenv("HDC_ROUND2_PREVIEW") == "1" and book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 2:
+        src = relative("javascripts") + "single-verse-audio.js"
+        out.append(f'<script defer src="{esc(src)}"></script>')
     if export_markup:
         out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
     index = all_pages.index(page)

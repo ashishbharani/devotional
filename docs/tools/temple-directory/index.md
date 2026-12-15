@@ -12,6 +12,7 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 [Jump to temple festival dates](#temple-festival-dates)
 
 [Explore sacred rivers and ghats](../sacred-rivers-ghats/index.md)
+[Visit Mahalasa Temple in 360° or open the still view](virtual-visit/index.md)
 
 ## Shri Mata Vaishno Devi, Katra
 

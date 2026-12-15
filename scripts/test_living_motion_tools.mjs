@@ -72,8 +72,12 @@ try {
   assert.equal(await tools.getByRole("link", {name:"Offline Shelf", exact:true}).count(), Number(offlineEnabled));
   const recipes = tools.getByRole("link", {name:"Festival Recipe Cards", exact:true});
   assert.equal(await recipes.evaluate(link => link.href), new URL("tools/festival-recipe-cards/", base).href);
+  const soundscapeEnabled = process.env.HDC_PRACTICE_PREVIEW === "1";
+  const soundscape = tools.getByRole("link", {name:"Temple Soundscape", exact:true});
+  assert.equal(await soundscape.count(), Number(soundscapeEnabled), "Soundscape follows the practice gate");
+  if (soundscapeEnabled) assert.equal(await soundscape.evaluate(el => el.href), new URL("tools/temple-soundscape/", base).href);
   assert.equal(await tools.getByRole("link").count(), 21 + (roundOne ? roundOneLinks.length : 0)
-    + Number(offlineEnabled) + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
+    + Number(offlineEnabled) + Number(soundscapeEnabled) + (roundTwo ? 1 : 0) + (roundThree ? roundThreeLinks.length : 0));
   for (const [label, slug] of roundOneLinks) {
     const link = tools.getByRole("link", {name:label, exact:true});
     assert.equal(await link.count(), roundOne ? 1 : 0, label);

@@ -31,6 +31,8 @@
     const $ = (id) => root.querySelector("#" + id);
     const q = $("abp-q"), cat = $("abp-cat"), lang = $("abp-lang"), country = $("abp-country"), form = $("abp-form");
     const status = $("abp-status"), out = $("abp-results");
+    const combine = $("abp-combine-listings");
+    if (combine) $("abp-combine-listing-controls").hidden = false;
     const recentPanel = root.querySelector('[data-recent-finds]');
     if (recentPanel) import(new URL('javascripts/dhc-recent-finds.mjs', siteRoot))
       .then(module => { if (root.isConnected) module.initRecentFinds(root, siteRoot, out); })
@@ -155,10 +157,27 @@
         results[position] = {...results[position], workSources: sources};
         if (known?.kind === 'hanuman' && (!known.requested || known.requested === 'awadhi')) sourceCard(null);
       }
-      return results;
+      if (!combine?.checked) return results;
+      const byListing = new Map(), grouped = [];
+      for (const hit of results) {
+        // Already-supported, independently sourced original-work cards keep
+        // their own reviewed identity and behaviour.
+        if (hit.workSources) { grouped.push(hit); continue; }
+        const w = works[hit.index];
+        const key = JSON.stringify([w[0], w[1], w[2], w[3], w[4],
+          Array.isArray(w[7]) ? [...w[7]].sort() : null]);
+        const previous = byListing.get(key);
+        if (previous === undefined) {
+          byListing.set(key, grouped.length);
+          grouped.push({...hit, matchingListings: []});
+        } else {
+          grouped[previous].matchingListings.push(w);
+        }
+      }
+      return grouped;
     }
 
-    function row(w, i, {reason, workSources}) {
+    function row(w, i, {reason, workSources, matchingListings}) {
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
@@ -187,6 +206,12 @@
         const source = workIdentity.sources[id];
         return `<li><a href="${esc(new URL(source.url, siteRoot).href)}">${esc(source.group)} · v15 p. ${source.page}</a></li>`;
       }).join('')}</ul></details>` : '';
+      const matching = matchingListings?.length ? `<details><summary>Matching catalogue listings (${matchingListings.length + 1})</summary><ul>${[w, ...matchingListings].map(entry => {
+        const scope = Array.isArray(entry[5]) ? entry[5] : data.places[entry[5]];
+        const link = new URL(scope[0], siteRoot);
+        link.hash = `work-${entry[6]}`;
+        return `<li><a href="${esc(link.href)}">${esc(scope[2])} · ${esc(entry[6])}</a></li>`;
+      }).join('')}</ul></details>` : '';
       return (
         `<tr role="row"${recordAttrs}${workSources ? ' data-work-result' : ''}><td role="cell" class="n">${i + 1}</td>` +
         `<th role="rowheader" scope="row" class="w">${workSources ? title + '<small>Original Awadhi</small>' : ''}${listen}${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
@@ -194,7 +219,7 @@
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
         `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${esc(new URL(primarySource?.url || place[0], siteRoot).href)}">${workSources ? 'Source · ' : ''}${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
-        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}</td></tr>`
+        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}${matching}</td></tr>`
       );
     }
 
@@ -451,6 +476,7 @@
     }
 
     more.addEventListener("click", renderMore);
+    combine?.addEventListener("change", () => { clearTimeout(timer); run(false, explicitlyRequested); });
     const submit = () => { clearTimeout(timer); run('push', true); };
     $("abp-exact-submit").addEventListener('click', submit);
     fullButton.addEventListener('click', () => { forceFull = true; submit(); });
