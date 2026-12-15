@@ -1,0 +1,171 @@
+# Divine Hindu Cosmos · Consolidated first 100
+
+One integration batch for the remaining work; original roadmap numbers and acceptance scopes are fixed. This implementation register is not published website content.
+
+Snapshot: 15 December 2026, 1:51 p.m. IST. **41 items verified live; 59 not yet live.** The 59 include the already merged My Festival List; its publication is checked separately as an in-flight release, not rebuilt. Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
+
+- 41 live credit
+- 9 source or verification required
+- 28 staged; verify exact bundle
+- 17 audit baseline, then implement
+- 4 existing or partial; verify
+- 1 merged, public check pending
+
+## Integrated sequence
+
+1. Reconcile the current production revision, the shared tested branch and the Codex handoffs. Keep one item ID and one owner per change; do not build a duplicate of any existing route or launcher.
+2. Test the UX, source and rights requirements on the combined revision: phone, tablet, desktop, keyboard, reduced motion, low/no network and no script where supported. Protect every original YouTube search URL and the full working Reader/Library and Panchang.
+3. Keep blocked source-dependent items explicit. Do not invent text, audio, attribution, timings, translations, durations, accessibility details or availability. The whole-round test must distinguish accepted, partial and blocked items rather than counting headings or placeholders as complete.
+4. Publish from the consolidated revision after combined readiness review. The already merged My Festival List can finish its in-flight deployment. Track production confirmation separately from code readiness.
+
+
+## 1–10 · Daily devotion
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 1 | Today’s Practice | Live credit | A five-minute observance, reading, or recitation in one tap. |
+| 2 | First Visit | Live credit | Three clear ways in: Pray, Read, or Explore. |
+| 3 | Guided Darshan | Live credit | An optional sequence for lighting a diya, ringing the bell, and offering flowers. |
+| 4 | My Devotional Routine | Live credit | Save a morning or evening practice on your device. |
+| 5 | Family Practice Cards | Live credit | A story, one verse, and a simple activity to do together. |
+| 6 | Practice by Time | Live credit | Choose a two-, five-, or fifteen-minute session. |
+| 7 | Puja Preparation Checklist | Live credit | See what’s needed, what’s optional, and what varies by tradition. |
+| 8 | Printable Puja Guides | Live credit | Clean printouts with the steps and sourced mantras. |
+| 9 | Weekly Devotion | Live credit | A source-linked introduction to one observance, deity, or practice. |
+| 10 | Private Prayer Journal | Live credit | Reflections stored on the device, with optional export. |
+
+## 11–20 · Sacred Reader
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 11 | More complete scriptures | Live credit | Add verified full editions from the Library and beyond it. Existing full editions are live. Verify each added edition's completeness, rights and version label; keep Library records until the Reader destination passes. |
+| 12 | Parallel Reading | Live credit | Original script, transliteration, and verified translation side by side. Original-script coverage and English/Hindi meaning are uneven. Keep unverified renderings out; verify verse-to-edition alignment and translation rights. |
+| 13 | Edition Comparison | Live credit | Compare the same passage across sourced editions. |
+| 14 | Tap-to-Explain Glossary | Live credit | Sourced explanations of unfamiliar words at the point of reading. |
+| 15 | Reading Plans | Live credit | Seven- or thirty-day paths that remember your next passage. |
+| 16 | Scripture Family Tree | Live credit | See where an excerpt belongs within its source work. |
+| 17 | Verse Index | Live credit | Jump straight to a chapter, canto, or verse number. |
+| 18 | Speaker View | Live credit | Show who is speaking in dialogues without altering the text. |
+| 19 | Personal Annotations | Live credit | Private notes attached to exact verse links. |
+| 20 | Share or Print a Passage | Live credit | Include the verse, edition, and source instead of a generic page share. |
+
+## 21–30 · Listening and recitation
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 21 | Listen-Only Mode | Live credit | A readable player with large controls and no surrounding clutter. Verify both display modes and return from playback. |
+| 22 | Licensed Recording Shelf | Live credit | Human recitations with clear performer and rights credits. Only credit recordings with performer, edition and verified licence. |
+| 23 | Verse-by-Verse Audio | Source or verification required | Highlight passages only where timings have been verified. Rights-cleared recording plus checked timing against exact source edition. |
+| 24 | Repeat a Verse | Live credit | Loop a selected passage for slower practice. |
+| 25 | Recite Along | Live credit | Alternate a line of audio with a quiet space to repeat it. |
+| 26 | Audio Chapter Queue | Staged; verify exact bundle | Build a sequence without enabling autoplay by default. |
+| 27 | Sleep Timer | Live credit | Pause after a chosen time or at the end of a chapter. |
+| 28 | Pronunciation Clips | Source or verification required | Short, reviewed examples for difficult sounds and words. Licensed or commissioned clips and review by a qualified speaker; no unlabelled synthetic voice. |
+| 29 | Audio Filters | Source or verification required | Find spoken reading, traditional recitation, or an explanation in a chosen language. Present only categories supported by recording metadata. |
+| 30 | Low-Data Playback | Source or verification required | Offer a smaller stream where a suitable recording allows it. True alternative encodes of licensed media; downloads must disclose size. |
+
+## 31–40 · Find and discovery
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 31 | Cross-Script Search | Audit baseline, then implement | Find the same work in Roman script, Devanagari, and supported regional scripts. |
+| 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
+| 33 | Alternate Names | Audit baseline, then implement | Recognize names such as Durga Saptashati alongside Devi Mahatmya. |
+| 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
+| 35 | Spelling Suggestions | Existing or partial; verify | Offer likely matches without silently replacing the query. A spelling prompt already exists. Verify exact-query retention and representative scripts; improve rather than duplicate. |
+| 36 | Find by Occasion | Live credit | Browse by festival, household practice, or ceremony. Released in #140; exact Pages verification. |
+| 37 | Find by Form | Audit baseline, then implement | Separate stotra, aarti, chalisa, katha, and scripture. |
+| 38 | Reading Level Filters | Staged; verify exact bundle | Mark introductory, intermediate, and specialist resources. |
+| 39 | Your Recent Finds | Live credit | Reopen recent searches locally, with a clear history control. |
+| 40 | Browse Without Typing | Live credit | Use a topic picker for visitors who find phone keyboards difficult. |
+
+## 41–50 · Panchang and festivals
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 41 | Festival Journey | Audit baseline, then implement | Show preparation, the festival day, and closing observances. |
+| 42 | Festival-by-Region Calendar | Source or verification required | Show differing dates and names without treating one tradition as universal. Use named region and calendar convention for each date. |
+| 43 | Compare Two Cities | Audit baseline, then implement | See why a tithi or puja window differs by location. |
+| 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
+| 45 | Calendar Export | Live credit | Add a chosen festival or sourced observance time to your calendar. Released in #140; exact Pages verification. |
+| 46 | My Festival List | Merged, public check pending | Follow only the observances you care about. Merged in #141; Pages run 49495917237, not yet credited live. |
+| 47 | Festival Preparation Reminders | Source or verification required | Optional notices set by the visitor, with clear timing. Local opt-in reminders, explicit time and timezone; do not imply background delivery without evidence. |
+| 48 | Panchang Learning Mode | Staged; verify exact bundle | Unpack one concept at a time, such as tithi or nakshatra. |
+| 49 | Seasonal Practice Calendar | Staged; verify exact bundle | Browse observances by season or month, not just date. Included in shared integration; test again on the consolidated revision. |
+| 50 | Festival Story and Sources | Audit baseline, then implement | Give the story, regional variants, and references alongside ritual timings. |
+
+## 51–60 · Devotional collections
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 51 | Deity Pages | Audit baseline, then implement | Bring together key stories, festivals, prayers, and source texts for each deity. |
+| 52 | Temple Tradition Collections | Staged; verify exact bundle | Explain distinctive forms of worship in specific documented traditions. |
+| 53 | Stories Behind the Prayers | Staged; verify exact bundle | Introduce the context and source of a well-known hymn. |
+| 54 | Composer and Saint Profiles | Staged; verify exact bundle | Trace a poet’s works, language, and devotional school. |
+| 55 | Aarti Collection | Staged; verify exact bundle | Group regional versions and label them clearly. |
+| 56 | Seasonal Listening Paths | Audit baseline, then implement | Link a short, curated set of recordings without changing the catalogue links. |
+| 57 | Children’s Story Corner | Staged; verify exact bundle | Plain-language retellings that link to their sources. |
+| 58 | Devotional Music Guide | Staged; verify exact bundle | Explain forms such as bhajan, kirtan, and abhang with examples. |
+| 59 | Festival Recipe Cards | Staged; verify exact bundle | Present regional offerings with ingredients and preparation notes. |
+| 60 | Sacred Symbols Guide | Staged; verify exact bundle | Explain objects such as the diya, kalash, and conch in context. |
+
+## 61–70 · Temples, places and communities
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 61 | Temple Directory | Staged; verify exact bundle | Link official visitor information and show when it was checked. |
+| 62 | Pilgrimage Explorer | Staged; verify exact bundle | Browse traditional routes and their cultural context without turning the site into a booking service. |
+| 63 | Accessible Temple Visits | Staged; verify exact bundle | Record verified step-free access, seating, and facilities where available. |
+| 64 | Panoramic Temple Visits | Source or verification required | Optional licensed 360° views with a lighter static alternative. Verified panorama rights and a static, no-motion alternative. |
+| 65 | Architecture Walkthroughs | Audit baseline, then implement | Use annotated artwork to explain a temple’s main spaces. |
+| 66 | Maheshwari Heritage Section | Audit baseline, then implement | Present sourced histories, customs, festivals, and regional variations. |
+| 67 | Community Traditions Atlas | Audit baseline, then implement | Browse documented practices by region, language, and community. |
+| 68 | Sacred Rivers and Ghats | Staged; verify exact bundle | Map places alongside stories, images, and historical notes. |
+| 69 | Temple Festival Calendar | Source or verification required | Show dates from the temple’s own notices, not inferred event times. Dates must come from official dated temple announcements. |
+| 70 | Official Online Darshan Directory | Live credit | Link verified temple streams and label recorded versus live material. |
+
+## 71–80 · Visual immersion
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 71 | Quiet Entrance | Audit baseline, then implement | An optional short arrival scene with an immediate Skip button. |
+| 72 | Festival Scene Changes | Audit baseline, then implement | Let a documented festival alter the atmosphere without moving core controls. |
+| 73 | Full Artwork View | Staged; verify exact bundle | Let visitors see uncropped art with its credits, away from interface overlays. Codex artwork handoff passed focused tests; verify integration and final route. |
+| 74 | Artwork Detail Explorer | Staged; verify exact bundle | Reveal individual carvings, flowers, and ornaments in a zoomable view. Codex artwork handoff passed focused tests; verify integration and final route. |
+| 75 | Devotional Art Gallery | Staged; verify exact bundle | Curate images by subject or artistic tradition, with captions and licensing. Codex artwork handoff passed focused tests; verify credits and final route. |
+| 76 | Day and Evening Darshan | Audit baseline, then implement | Offer two crafted light settings using the same accessible layout. |
+| 77 | Motion Intensity Control | Staged; verify exact bundle | Let visitors choose still, gentle, or immersive motion. Codex motion handoff passed focused tests; confirm Still and Easy Mode on all routes. |
+| 78 | Optional Temple Soundscape | Audit baseline, then implement | Provide a separate ambience control so prayer audio stays clear. |
+| 79 | Manuscript Close-ups | Source or verification required | Explore approved or openly licensed folios alongside readable text. Only display source-linked, openly licensed or approved manuscript images. |
+| 80 | Slow Story Scenes | Audit baseline, then implement | Use restrained motion to reveal a devotional story one panel at a time. |
+
+## 81–90 · Accessibility and offline
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 81 | Easy Mode | Live credit | Larger text and controls, fewer choices at once, and no features removed. |
+| 82 | Save for Offline | Staged; verify exact bundle | Download selected chapters or licensed tracks, with sizes shown first. Selected downloadable Sanskrit chapters are tested; show sizes, check offline behavior, and do not imply audio is cleared. |
+| 83 | Offline Shelf | Staged; verify exact bundle | Show exactly what’s stored and let visitors clear it. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
+| 84 | Personal Saved Shelf | Staged; verify exact bundle | Organize bookmarks, routines, and favourites in one place. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
+| 85 | Take Your Saved Items With You | Staged; verify exact bundle | Export and import bookmarks and reading progress. Codex saved and locally tested; shared integration exists, revalidate on exact bundle. |
+| 86 | Text Comfort Controls | Existing or partial; verify | Adjust line spacing, text size, and contrast separately. Reader has text size and line spacing. Verify a separate contrast choice and preference persistence. |
+| 87 | Captions and Transcripts | Existing or partial; verify | Provide readable alternatives for recordings and narrated scenes. Use licensed text or a transcript based on the exact audio. Do not label unaligned text as synchronized captions. Needs licensed/source-matched transcripts or recording-specific timing. |
+| 88 | Screen Reader Shortcuts | Staged; verify exact bundle | Jump straight to the next verse, playback controls, or sources. |
+| 89 | Simple Connection Labels | Live credit | Clearly distinguish Available Offline, Opens a New Site, and Internet Needed. |
+| 90 | Install Help for Phones | Live credit | Give a short, device-specific guide to opening the site from the home screen. |
+
+## 91–100 · Trust and editorial
+
+| ID | Item | State | Acceptance / remaining work |
+|---:|---|---|---|
+| 91 | Source Explorer | Live credit | Put edition, language, credits, and reuse terms in one place. |
+| 92 | Suggest a Correction | Live credit | Let visitors flag the exact verse, link, or date they’re looking at. |
+| 93 | Edition Status Labels | Live credit | Make complete text, excerpt, external link, and unverified edition easy to tell apart. |
+| 94 | Public Updates Page | Live credit | Log what was added or corrected and when. |
+| 95 | Tradition-Variation Notes | Staged; verify exact bundle | Highlight meaningful differences without deciding which practice is ‘the only right one.’ |
+| 96 | Broken-Link Recovery | Live credit | Offer a verified replacement or report a missing source instead of leaving a dead end. |
+| 97 | Resource Request Form | Live credit | Let visitors suggest a text, language, or recording they’d like next. |
+| 98 | Rights and Credits Register | Live credit | Make it easy to see what can be reused and what can only be linked. |
+| 99 | Help Me Choose | Existing or partial; verify | A short guide that directs visitors to the right tool instead of guessing at an answer. Existing Help candidate has earlier checks. Confirm exact live behavior and reuse the working route; no second Help page. |
+| 100 | What’s New for Me | Staged; verify exact bundle | Let visitors browse additions by language, topic, or tool without an account. |
+

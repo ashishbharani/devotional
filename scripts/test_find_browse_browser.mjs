@@ -54,6 +54,26 @@ try {
         assert.notEqual(arrow, "none", `Keep the expand arrow on ${label}`);
       }
 
+      const formsPanel = page.locator(".hdc-find-forms");
+      assert.deepEqual(await formsPanel.locator("details > summary").allTextContents(),
+        ["Stotra / hymn", "Aarti", "Chalisa", "Katha / vrat story", "Scripture", "Bhajan", "Mantra"]);
+      const formGateway = formsPanel.locator(":scope > summary");
+      assert((await formGateway.boundingBox()).height >= 44);
+      await formGateway.focus();
+      await page.keyboard.press("Space");
+      const katha = formsPanel.locator("details").filter({ has: page.getByText("Katha / vrat story", { exact: true }) });
+      await katha.locator("summary").click();
+      const kathaLink = katha.locator("li a").first();
+      assert((await kathaLink.boundingBox()).height >= 44);
+      const kathaTarget = new URL(await kathaLink.getAttribute("href"), page.url());
+      assert(kathaTarget.hash && kathaTarget.pathname.startsWith(mount + "categories/"));
+      if (width === 320 && !javaScriptEnabled) {
+        await kathaLink.click();
+        await page.waitForURL(kathaTarget.href);
+        await page.locator(`[id=${JSON.stringify(decodeURIComponent(kathaTarget.hash.slice(1)))}]`).waitFor({state:"visible"});
+        await page.goto(base + "find/");
+      } else await formGateway.click();
+
       const all = await browse.locator("li a").evaluateAll(items => items.map(a => a.href));
       assert(all.length >= 48 && new Set(all).size === all.length, "Catalogue paths must be real and distinct");
       assert(all.every(a => a.startsWith(base + "categories/") && new URL(a).hash));
