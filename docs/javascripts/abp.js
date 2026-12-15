@@ -47,6 +47,8 @@
 
     const quick = JSON.parse(root.dataset.quickSearch);
     const workIdentity = JSON.parse(root.dataset.workIdentity || '{"sources":{}}');
+    const reviewedByEntry = new Map(Object.values(workIdentity.reviewedGroups || {})
+      .flatMap(group => Object.keys(group.sources).map(id => [id, group])));
     let data = quick, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     let forceFull = initialParams.get('full') === '1';
     const langOrder = data.langs.map((l, i) => [l, i]).sort((a, b) => a[0].localeCompare(b[0]));
@@ -157,12 +159,24 @@
         results[position] = {...results[position], workSources: sources};
         if (known?.kind === 'hanuman' && (!known.requested || known.requested === 'awadhi')) sourceCard(null);
       }
-      if (!combine?.checked) return results;
-      const byListing = new Map(), grouped = [];
+      const reviewedHits = [], positionByGroup = new Map();
       for (const hit of results) {
+        const id = works[hit.index][6], group = reviewedByEntry.get(id);
+        if (!group) { reviewedHits.push(hit); continue; }
+        const existing = positionByGroup.get(group);
+        if (existing) existing.reviewed.ids.push(id);
+        else {
+          const row = {...hit, reviewed: {group, ids: [id]}};
+          reviewedHits.push(row);
+          positionByGroup.set(group, row);
+        }
+      }
+      if (!combine?.checked) return reviewedHits;
+      const byListing = new Map(), grouped = [];
+      for (const hit of reviewedHits) {
         // Already-supported, independently sourced original-work cards keep
         // their own reviewed identity and behaviour.
-        if (hit.workSources) { grouped.push(hit); continue; }
+        if (hit.workSources || hit.reviewed) { grouped.push(hit); continue; }
         const w = works[hit.index];
         const key = JSON.stringify([w[0], w[1], w[2], w[3], w[4],
           Array.isArray(w[7]) ? [...w[7]].sort() : null]);
@@ -177,7 +191,7 @@
       return grouped;
     }
 
-    function row(w, i, {reason, workSources, matchingListings}) {
+    function row(w, i, {reason, workSources, matchingListings, reviewed}) {
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
@@ -206,6 +220,13 @@
         const source = workIdentity.sources[id];
         return `<li><a href="${esc(new URL(source.url, siteRoot).href)}">${esc(source.group)} · v15 p. ${source.page}</a></li>`;
       }).join('')}</ul></details>` : '';
+      const verifiedRefs = reviewed ? `<details data-reviewed-work><summary>Reviewed catalogue references (${reviewed.ids.length})</summary>
+        <p>These references name the same text. Their editions and recordings are not assumed identical.
+        <a href="${esc(reviewed.group.authority)}">Consult an independent text source</a>.</p><ul>
+        ${reviewed.ids.map(id => {
+          const ref = reviewed.group.sources[id];
+          return `<li><a href="${esc(new URL(ref.url,siteRoot).href)}">${esc(ref.group)} · v15 p. ${esc(ref.page)}</a></li>`;
+        }).join('')}</ul></details>` : '';
       const matching = matchingListings?.length ? `<details><summary>Matching catalogue listings (${matchingListings.length + 1})</summary><ul>${[w, ...matchingListings].map(entry => {
         const scope = Array.isArray(entry[5]) ? entry[5] : data.places[entry[5]];
         const link = new URL(scope[0], siteRoot);
@@ -219,7 +240,7 @@
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
         `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${esc(new URL(primarySource?.url || place[0], siteRoot).href)}">${workSources ? 'Source · ' : ''}${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
-        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}${matching}</td></tr>`
+        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}${verifiedRefs}${matching}</td></tr>`
       );
     }
 

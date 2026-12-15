@@ -128,6 +128,7 @@
     document.addEventListener('abp-favouriteschange', favourites, {signal});
     document.addEventListener('abp-favouritesscopechange', favourites, {signal});
     document.addEventListener('hdc-reader-imported', bookmarks, {signal});
+    document.addEventListener('hdc-routines-module-ready', routines, {signal});
     window.addEventListener('storage', event => {
       if (event.key === readerKey || event.key === 'dhc-preview-saved-verse' || event.key === null) bookmarks();
       if (['hdc-journey-routines-v1', 'dhc-devotional-routine-v1', null].includes(event.key)) routines();

@@ -816,7 +816,12 @@
   }
   window.addEventListener('pagehide',()=>cleanup());
   window.addEventListener('pageshow',init);
-  if(window.document$?.subscribe)window.document$.subscribe(init);
+  if(window.document$?.subscribe){
+    // The loader may arrive after the current Material page notification.
+    let initialized = false;
+    window.document$.subscribe(() => { initialized = true; init(); });
+    if (!initialized && document.readyState !== 'loading') init();
+  }
   else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();

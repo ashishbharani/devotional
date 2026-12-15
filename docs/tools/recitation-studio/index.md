@@ -52,6 +52,16 @@ Use these filters for a small, reviewed set of recordings, not for the whole cat
 
 <script src="../../javascripts/recording-shelf.js" defer></script>
 
+## Follow the text without sound { #read-without-sound }
+
+[Open two scholar recordings with matching Sanskrit transcripts and downloadable captions](transcripts/index.md).
+
+The Sanskrit passage remains visible while you use its player in Sacred Reader. An original-language reading is not the same thing as a timed caption or a word-for-word transcript of a recording. You do not need to press Play to read it.
+
+- **Verse text beside a recording:** [Chinmaya International Foundation publishes selected Gita verses and matching players together](https://chinfo.org/cif-gita-jayanthi-2025/). Find the “Chapter / Verse No” table for the side-by-side text. This opens the publisher's page; the text there is not a timed caption.
+- **Chapter recitations:** Where the player is labelled “chapter-level,” use the passage headings in Sacred Reader. No word highlighting or exact transcript is claimed.
+- **Short pronunciation samples:** The written sound, its script and how it is formed are given below each practice group. These labels are readable without playing the audio.
+
 ## Pronunciation practice { #pronunciation }
 
 Start with one contrast: <span lang="sa-Deva">त</span> (t) is dental, with the tongue near the backs of the upper teeth. For <span lang="sa-Deva">ट</span> (ṭ), the tongue tip curls back. The short clips are spoken examples of the consonants with their inherent vowel, not pronunciations of whole verses. No microphone is used.

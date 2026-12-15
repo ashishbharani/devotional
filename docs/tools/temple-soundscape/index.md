@@ -4,7 +4,7 @@ description: An optional, credited field recording of Kerala temple percussion.
 ---
 # Temple Soundscape
 
-Listen to an optional field recording, separate from recitation or guided prayer. It is silent until you press Play, and it stops at the end. This recording contains percussion; you can also continue without sound.
+Listen to an optional field recording, separate from recitation or guided prayer. It is silent until you press Play, and it stops at the end. This recorded excerpt features chenda percussion. The visual visit and the text on this page do not depend on sound.
 
 ## Chenda melam at a temple in Kerala
 

@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data",
+  "revision": "9ea73b50734901a5fabbb98233e062a05d1b71f0",
+  "split": "train",
+  "row": 71,
+  "subset": "scholar",
+  "duration": 5.67,
+  "captureSha256": "29fb98cebdd06c262e32c7faf7a057fb493cda2b850bfee2a32d71efd7440e22",
+  "license": "CC BY 4.0",
+  "derivative": "Mono MP3 conversion; one original utterance-length caption"
+}

@@ -1302,6 +1302,8 @@ def page_find(d, compact, quick_revision):
     hanuman_read = "reader/hanuman-chalisa/chapter-1/" if PRACTICE_PREVIEW and additions_enabled() else ""
     work_identity = find_work_identity(d, hanuman_read)
     if PRACTICE_PREVIEW:
+        from hooks.find_work_identity import reviewed_upanishads
+        work_identity["reviewedGroups"] = reviewed_upanishads(d)
         work_identity["gitaSource"] = "assets/reader-books/manifest.json"
         if recording_shelf_enabled():
             work_identity["gitaListen"] = "tools/recording-shelf/#recording-gita-chapter-one"
@@ -1563,7 +1565,7 @@ def on_config(config, **kw):
         config["extra_javascript"].append("javascripts/hdc-artwork-detail.js")
     if not PRACTICE_PREVIEW:
         config["extra_css"] = [p for p in config["extra_css"] if p not in {"stylesheets/practice.css", "stylesheets/festivals.css"}]
-        config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
+        config["extra_javascript"] = [p for p in config["extra_javascript"] if str(p) not in {"javascripts/abp-local-state.js", "javascripts/abp-practice.js", "javascripts/abp-practice-loader.js", "javascripts/abp-festivals.js", "javascripts/abp-journeys.js", "javascripts/abp-discovery.js", "javascripts/abp-sharing.js", "javascripts/abp-section-shortcuts.js", "javascripts/abp-japa-history.js"}]
     d = load()
     translation_report, translation_errors = audit_catalogue(ROOT / "docs" / "assets" / "i18n.json")
     for line in translation_report:
@@ -2184,7 +2186,7 @@ def on_post_build(config, **kw):
         shell.extend(["assets/images/deities/ganesha-640.webp", "assets/images/deities/shiva-640.webp"])
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and path.name.startswith(("living-", "puja-muhurta")) == LIVING_FESTIVAL_PREVIEW)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
-                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
+                 if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-practice-loader.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
                  and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
     shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "panchang").glob("*.mjs")))
