@@ -1,6 +1,6 @@
 /* Search additions use the existing glass, parchment and accessibility tokens. */
-/* The Find browse menu is accessible before the search index loads. */
-.md-typeset .hdc-find-browse,
+/* Find browse menus are accessible before the search index loads. */
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion),
 .md-typeset .hdc-find-browse__forms > details {
   padding: 0 .8rem;
   border: 1px solid var(--abp-ink-3);
@@ -8,24 +8,25 @@
   background: var(--abp-paper);
   color: var(--abp-ink);
 }
-.md-typeset .hdc-find-browse { margin-block: .8rem 1rem; }
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) { margin-block: .8rem 1rem; }
 .md-typeset .hdc-find-browse__forms { display: grid; gap: .4rem; }
-.md-typeset .hdc-find-browse summary {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) summary {
   min-height: 44px;
   padding-block: .45rem;
   cursor: pointer;
   font-weight: 700;
 }
-.md-typeset .hdc-find-browse ul {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hdc-find-link-width, 6rem)), 1fr));
   list-style: none;
   gap: .35rem;
   margin-inline: 0;
   padding: 0;
 }
-.md-typeset .hdc-find-browse li { margin: 0; }
-.md-typeset .hdc-find-browse a {
+.hdc-find-occasion { --hdc-find-link-width: 8rem; }
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) li { margin: 0; }
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -33,14 +34,14 @@
   color: var(--abp-link);
   text-decoration: underline;
 }
-.md-typeset .hdc-find-browse li a {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) li a {
   width: 100%;
   padding: .35rem;
   border: 1px solid var(--abp-ink-3);
   border-radius: .35rem;
   overflow-wrap: anywhere;
 }
-.md-typeset .hdc-find-browse :is(summary, a):focus-visible {
+.md-typeset :is(.hdc-find-browse, .hdc-find-occasion) :is(summary, a):focus-visible {
   outline: 3px solid var(--abp-focus);
   outline-offset: 2px;
 }
