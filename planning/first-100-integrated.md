@@ -5,8 +5,8 @@ One integration batch for the remaining work; original roadmap numbers and accep
 Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
 - 42 live credit
-- 8 source or verification required
-- 39 staged; verify exact bundle
+- 7 source or verification required
+- 40 staged; verify exact bundle
 - 10 audit baseline, then implement
 - 1 existing or partial; verify
 
@@ -31,6 +31,8 @@ Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as
 On `c66767e8b0d6326a1e7c2ae32294228449c62d51` (same source tree as tested `f9416bc87a0283e20434f55768d5168e7f964cc3`), the three actual published timing rows retained their exact times and citations; each keyboard story link opened its matching heading at three widths. Seven time-rule regressions passed. The Maheshwari guide and primary references passed focused four-width no-script checks. These are staging results, not publication approval.
 
 Candidate `b06eab1da70ac95fb9c0a7210bb85c2b7e788719` matches `ac4a75b217a1c45d943f59b217de3b027d0d1675`. Both strict builds, all 100,325 link comparisons, and zero broken references (3,263 bare-default and 6,182 enabled pages) passed. Enabled regression ran all 13 suites successfully. At four widths the Shelf and Reader passed keyboard quality changes, no duplicate player or preload, and no-script fallback; Reader native local MP3 decoding also passed. Tests verified equal decoded length and original order across 351 one-second windows. Default build withheld the audio files and Shelf as intended. No release was performed.
+
+Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700b4d385c2909727487bad7e2e1ad86` outside this register. Strict enabled: 6,182 pages, zero invalid references, exact all 100,325 original searches and all 13 selected suites passed. Four-width keyboard tests downloaded the ordinary file with no alarm and the opted-in file with the exact UTC alarm, preserving the all-day date. Final-release checks still apply.
 
 ## Integrated sequence
 
@@ -110,7 +112,7 @@ Candidate `b06eab1da70ac95fb9c0a7210bb85c2b7e788719` matches `ac4a75b217a1c45d94
 | 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
 | 45 | Calendar Export | Live credit | Add a chosen festival or sourced observance time to your calendar. Released in #140; exact Pages verification. |
 | 46 | My Festival List | Live credit | Follow and filter selected observances. PR #141; Pages run 49495917237 verified 31 exact public release witnesses. |
-| 47 | Festival Preparation Reminders | Source or verification required | Optional notices set by the visitor, with clear timing. Local opt-in reminders, explicit time and timezone; do not imply background delivery without evidence. |
+| 47 | Festival Preparation Reminders | Staged; verify exact bundle | Optional calendar-file alarm at the visitor’s chosen IST time on the day before a shown observance. Ordinary export is byte-for-byte unaffected, and no site background notifications are promised. Import and delivery depend on the visitor’s calendar app. Four-width keyboard download verified UTC accuracy. |
 | 48 | Panchang Learning Mode | Staged; verify exact bundle | Unpack one concept at a time, such as tithi or nakshatra. |
 | 49 | Seasonal Practice Calendar | Staged; verify exact bundle | Browse observances by season or month, not just date. Included in shared integration; test again on the consolidated revision. |
 | 50 | Festival Story and Sources | Staged; verify exact bundle | Story and regional context now sit beside every published timing record: two Maha Shivaratri cities and Delhi Diwali. Original timing and timing-source links are unchanged. Stories are explicitly not timing sources; contexts are optional and withheld if the guide is disabled. |
