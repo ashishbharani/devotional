@@ -5,8 +5,8 @@ One integration batch for the remaining work; original roadmap numbers and accep
 Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
 - 42 live credit
-- 7 source or verification required
-- 40 staged; verify exact bundle
+- 6 source or verification required
+- 41 staged; verify exact bundle
 - 10 audit baseline, then implement
 - 1 existing or partial; verify
 
@@ -33,6 +33,8 @@ On `c66767e8b0d6326a1e7c2ae32294228449c62d51` (same source tree as tested `f9416
 Candidate `b06eab1da70ac95fb9c0a7210bb85c2b7e788719` matches `ac4a75b217a1c45d943f59b217de3b027d0d1675`. Both strict builds, all 100,325 link comparisons, and zero broken references (3,263 bare-default and 6,182 enabled pages) passed. Enabled regression ran all 13 suites successfully. At four widths the Shelf and Reader passed keyboard quality changes, no duplicate player or preload, and no-script fallback; Reader native local MP3 decoding also passed. Tests verified equal decoded length and original order across 351 one-second windows. Default build withheld the audio files and Shelf as intended. No release was performed.
 
 Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700b4d385c2909727487bad7e2e1ad86` outside this register. Strict enabled: 6,182 pages, zero invalid references, exact all 100,325 original searches and all 13 selected suites passed. Four-width keyboard tests downloaded the ordinary file with no alarm and the opted-in file with the exact UTC alarm, preserving the all-day date. Final-release checks still apply.
+
+`3d36c46190374d59c93ec225c47bbde2436e63a8` matches tested `cabeedc558a25001fc587ae855cc2a1e46e5056f` outside this register. The Attukal trust and TTD date notices were reviewed directly. Four-width no-script browser checks passed for the keyboard jump, seven date witnesses and source links. Strict build checked all 6,182 pages with zero invalid references and exact all 100,325 protected search URLs. This is not a release.
 
 ## Integrated sequence
 
@@ -144,7 +146,7 @@ Candidate `118cb631365c252edc2bd6b496d6d4e174daa456` matched tested `28f2b25e700
 | 66 | Maheshwari Heritage Section | Staged; verify exact bundle | A sourced heritage guide separates inherited origin tradition from documentary claims; presents specific examples from South Bengaluru and Chennai and provides prompts for families with different customs. Focused reading checks passed at four widths with scripts disabled. |
 | 67 | Community Traditions Atlas | Audit baseline, then implement | Browse documented practices by region, language, and community. |
 | 68 | Sacred Rivers and Ghats | Staged; verify exact bundle | Map places alongside stories, images, and historical notes. |
-| 69 | Temple Festival Calendar | Source or verification required | Show dates from the temple’s own notices, not inferred event times. Dates must come from official dated temple announcements. |
+| 69 | Temple Festival Calendar | Staged; verify exact bundle | Temple Directory lists official Attukal 2027 festival and main offering dates plus two dated TTD records with distinct venues and date ranges. Civil dates, source links and previous periods are clearly distinguished from calculated ritual times; four-width keyboard/no-script checks passed. |
 | 70 | Official Online Darshan Directory | Live credit | Link verified temple streams and label recorded versus live material. |
 
 ## 71–80 · Visual immersion
