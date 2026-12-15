@@ -82,6 +82,29 @@ try {
     assert.deepEqual(errors,[]);
     await p.close();
   }
+  const tabs = await browser.newContext({serviceWorkers:'block'});
+  await tabs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const settings = await tabs.newPage();
+  const otherTab = await tabs.newPage();
+  await settings.goto(base+'reader/');
+  await otherTab.goto(base);
+  await settings.locator('.abp-a11y-btn').click();
+  const panel = settings.locator('.abp-a11y-dialog');
+  const newerChoices = {text:3, contrast:true, motion:false, unknownFlag:'keep'};
+  await otherTab.evaluate(p=>localStorage.setItem('abp-a11y',JSON.stringify(p)),newerChoices);
+  await settings.waitForFunction(()=>document.querySelector('input[name="abp-size"][value="3"]').checked);
+  const sharedEasy = panel.getByRole('switch',{name:'Easy Mode',exact:true});
+  await sharedEasy.check();
+  await active(otherTab,true,true);
+  const storedPrefs = () => otherTab.evaluate(()=>JSON.parse(localStorage.getItem('abp-a11y')));
+  assert.deepEqual(await storedPrefs(),{...newerChoices,easy:true});
+  await otherTab.locator('#screen-comfort').click();
+  await otherTab.getByRole('switch',{name:'Easy Mode',exact:true}).uncheck();
+  await active(settings,false,false);
+  assert.equal(await sharedEasy.isChecked(),false);
+  assert.deepEqual(await storedPrefs(),newerChoices);
+  await tabs.close();
+
   const p=await browser.newPage({viewport:{width:320,height:900},serviceWorkers:'block', reducedMotion:'reduce'});
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage blocked');}})});
@@ -102,7 +125,7 @@ try {
   await staticPage.waitForURL(base+'reader/');
   assert(await staticPage.getByRole('heading',{level:1}).isVisible());
   await staticPage.close();
-  console.log('PASS Easy Mode on home and generated Reader at 320/390/768/1440; keyboard, restored defaults, retained unknown preferences, reduced motion and blocked storage.');
+  console.log('PASS Easy Mode on home and generated Reader at 320/390/768/1440; keyboard, cross-tab preferences, reduced motion, blocked storage and no-JS navigation.');
 } finally {
   await browser.close();
   await new Promise(r=>server.close(r));

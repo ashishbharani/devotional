@@ -7,13 +7,14 @@
 (function () {
   "use strict";
   const KEY = "abp-a11y";
+  const TEXT_LEVELS = [1, 2, 3, "1", "2", "3"];
   const root = document.documentElement;
   let volatilePrefs = null;
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
 
   function normalizePrefs(value) {
     const p = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-    const text = [1,2,3,'1','2','3'].includes(p.text) ? Number(p.text) : 0;
+    const text = TEXT_LEVELS.includes(p.text) ? Number(p.text) : 0;
     return {text, easy:p.easy===true, contrast:p.contrast===true, spacing:p.spacing===true, underline:p.underline===true, motion:p.motion===true, noshortcuts:p.noshortcuts===true};
   }
   const loadRaw = () => {
@@ -24,7 +25,10 @@
     } catch (e) { return {}; }
   };
   const load = () => normalizePrefs(loadRaw());
-  const save = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { volatilePrefs = p; } };
+  const save = (p) => {
+    try { localStorage.setItem(KEY, JSON.stringify(p)); volatilePrefs = null; }
+    catch (e) { volatilePrefs = p; }
+  };
 
   function apply(p) {
     root.classList.remove("abp-text-1", "abp-text-2", "abp-text-3");
@@ -47,6 +51,32 @@
     ["motion", "stopAnimations", "motionHint"],
     ["noshortcuts", "disableShortcuts", "shortcutsHint"],
   ];
+  const SWITCHES = ["easy", ...TOGGLES.map(([key]) => key)];
+
+  function refreshPrefs() {
+    const prefs = load();
+    apply(prefs);
+    const panel = document.querySelector(".abp-a11y-dialog");
+    if (!panel) return;
+    panel.querySelector('input[name="abp-size"][value="' + prefs.text + '"]').checked = true;
+    for (const key of SWITCHES) {
+      panel.querySelector('input[name="' + key + '"]').checked = prefs[key];
+    }
+  }
+
+  function saveChanges(changes) {
+    const next = {...loadRaw()};
+    if (!TEXT_LEVELS.includes(next.text)) delete next.text;
+    for (const key of SWITCHES) {
+      if (typeof next[key] !== "boolean") delete next[key];
+    }
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next[key] = value;
+      else delete next[key];
+    }
+    save(next);
+    refreshPrefs();
+  }
 
   function openPanel() {
     if (document.querySelector(".abp-a11y-dialog")) return;
@@ -73,32 +103,15 @@
       `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-reset>${t("reset")}</button>` +
       `<button type="button" class="abp-btn abp-btn--big abp-btn--primary" data-close>${t("done")}</button></div>`;
 
-    const update = () => {
-      // Explicit edits replace only known display settings; retain any
-      // unknown keys for compatibility with future versions.
-      const next = {...loadRaw()};
-      delete next.easy;
-      if (dlg.querySelector('input[name="easy"]').checked) next.easy = true;
-      const text = +dlg.querySelector('input[name="abp-size"]:checked').value;
-      delete next.text;
-      if (text) next.text = text;
-      TOGGLES.forEach(([k]) => {
-        delete next[k];
-        if (dlg.querySelector('input[name="' + k + '"]').checked) next[k] = true;
-      });
-      save(next);
-      apply(normalizePrefs(next));
-    };
-    dlg.addEventListener("change", update);
+    dlg.addEventListener("change", ({target}) => {
+      if (target.name === "abp-size") saveChanges({text: Number(target.value)});
+      else if (SWITCHES.includes(target.name)) saveChanges({[target.name]: target.checked});
+    });
     dlg.querySelector("[data-comfort]").addEventListener("click", () => {
-      dlg.querySelector('input[name="abp-size"][value="2"]').checked = true;
-      for (const key of ["spacing","underline","motion"]) dlg.querySelector('input[name="' + key + '"]').checked = true;
-      update();
+      saveChanges({text: 2, spacing: true, underline: true, motion: true});
     });
     dlg.querySelector("[data-reset]").addEventListener("click", () => {
-      dlg.querySelector('input[name="abp-size"][value="0"]').checked = true;
-      dlg.querySelectorAll('input[type="checkbox"]').forEach((c) => (c.checked = false));
-      update();
+      saveChanges({text: 0, ...Object.fromEntries(SWITCHES.map(key => [key, false]))});
     });
     dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
@@ -128,8 +141,8 @@
     apply(load());
   }
 
-  window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) apply(load()); });
-  window.addEventListener("pageshow", () => apply(load()));
+  window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) refreshPrefs(); });
+  window.addEventListener("pageshow", refreshPrefs);
 
   /* WCAG 2.1.4: Material binds single-character keys (s, f, /, n, p, ",", ".") — let people switch them off */
   document.addEventListener("keydown", (e) => {
