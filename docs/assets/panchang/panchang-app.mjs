@@ -302,6 +302,43 @@ async function renderFull(root, state, isCurrent = () => true) {
       download.textContent = "Download calendar event (.ics)";
       download.setAttribute("aria-label", `Download all-day calendar event for ${festival.name}`);
       item.append(download);
+      if (state.location.timezone === "Asia/Kolkata" && shiftDateKey(selected, -1) >= localDateKey(new Date(), "Asia/Kolkata")) {
+        const previousDay = shiftDateKey(selected, -1);
+        const reminder = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Add a preparation reminder";
+        const note = document.createElement("p");
+        note.textContent = `Choose a time on ${previousDay} (India time, IST). Import the file into your calendar to use the reminder. Your calendar app may ignore imported alerts. The site does not send notifications.`;
+        const label = document.createElement("label");
+        label.textContent = "Reminder time (IST) ";
+        const time = document.createElement("input");
+        time.type = "time";
+        time.value = "18:00";
+        label.append(time);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "abp-btn";
+        button.textContent = "Download event with reminder (.ics)";
+        const status = document.createElement("p");
+        status.setAttribute("role", "status");
+        button.addEventListener("click", () => {
+          status.textContent = "";
+          try {
+            const contents = festivalCalendar({date: selected, title: festival.name, city: state.location.name,
+              timezone: state.location.timezone, source: source.href, reminderTime: time.value});
+            const link = document.createElement("a");
+            link.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(contents)}`;
+            link.download = `observance-reminder-${selected}.ics`;
+            reminder.append(link);
+            link.click();
+            link.remove();
+          } catch {
+            status.textContent = "Choose a future reminder time for the day before this observance.";
+          }
+        });
+        reminder.append(summary, note, label, button, status);
+        item.append(reminder);
+      }
     } catch {
       // A malformed export must not hide the observance or the day calculation.
     }
