@@ -2,21 +2,20 @@
 
 One integration batch for the remaining work; original roadmap numbers and acceptance scopes are fixed. This implementation register is not published website content.
 
-Snapshot: 15 December 2026, 1:51 p.m. IST. **41 items verified live; 59 not yet live.** The 59 include the already merged My Festival List; its publication is checked separately as an in-flight release, not rebuilt. Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
+Snapshot: 15 December 2026, after the public My Festival List check. **42 items verified live; 58 not yet live.** Some credited live features have outstanding coverage checks as noted below. Staged items do not count as live, and unclassified items are not presumed unstarted.
 
-- 41 live credit
+- 42 live credit
 - 9 source or verification required
 - 30 staged; verify exact bundle
 - 15 audit baseline, then implement
 - 4 existing or partial; verify
-- 1 merged, public check pending
 
 ## Integrated sequence
 
 1. Reconcile the current production revision, the shared tested branch and the Codex handoffs. Keep one item ID and one owner per change; do not build a duplicate of any existing route or launcher.
 2. Test the UX, source and rights requirements on the combined revision: phone, tablet, desktop, keyboard, reduced motion, low/no network and no script where supported. Protect every original YouTube search URL and the full working Reader/Library and Panchang.
 3. Keep blocked source-dependent items explicit. Do not invent text, audio, attribution, timings, translations, durations, accessibility details or availability. The whole-round test must distinguish accepted, partial and blocked items rather than counting headings or placeholders as complete.
-4. Publish from the consolidated revision after combined readiness review. The already merged My Festival List can finish its in-flight deployment. Track production confirmation separately from code readiness.
+4. Publish from the consolidated revision after combined readiness review. Track production confirmation separately from code readiness.
 
 
 ## 1–10 · Daily devotion
@@ -88,7 +87,7 @@ Snapshot: 15 December 2026, 1:51 p.m. IST. **41 items verified live; 59 not yet 
 | 43 | Compare Two Cities | Audit baseline, then implement | See why a tithi or puja window differs by location. |
 | 44 | What This Timing Means | Staged; verify exact bundle | Explain the basis of a displayed puja window in plain language. |
 | 45 | Calendar Export | Live credit | Add a chosen festival or sourced observance time to your calendar. Released in #140; exact Pages verification. |
-| 46 | My Festival List | Merged, public check pending | Follow only the observances you care about. Merged in #141; Pages run 49495917237, not yet credited live. |
+| 46 | My Festival List | Live credit | Follow and filter selected observances. PR #141; Pages run 49495917237 verified 31 exact public release witnesses. |
 | 47 | Festival Preparation Reminders | Source or verification required | Optional notices set by the visitor, with clear timing. Local opt-in reminders, explicit time and timezone; do not imply background delivery without evidence. |
 | 48 | Panchang Learning Mode | Staged; verify exact bundle | Unpack one concept at a time, such as tithi or nakshatra. |
 | 49 | Seasonal Practice Calendar | Staged; verify exact bundle | Browse observances by season or month, not just date. Included in shared integration; test again on the consolidated revision. |
