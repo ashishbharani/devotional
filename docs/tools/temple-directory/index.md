@@ -9,6 +9,8 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 
 [Jump to accessible temple visits](#accessible-temple-visits) · [Jump to temple worship traditions](#temple-worship-traditions) · [Jump to the Pilgrimage Explorer](#pilgrimage-explorer)
 
+[Jump to temple festival dates](#temple-festival-dates)
+
 [Explore sacred rivers and ghats](../sacred-rivers-ghats/index.md)
 
 ## Shri Mata Vaishno Devi, Katra
@@ -37,6 +39,24 @@ Planning a visit? Use the temple trust or shrine board’s own guidance. This st
 **Maharashtra.** The temple trust publishes separate arrangements for Tuesdays and other observance days.
 
 - [Check the Siddhivinayak Trust’s official temple schedule](https://www.siddhivinayak.org/temple-schedule/)
+
+## Temple festival dates { #temple-festival-dates }
+
+These civil dates come from the named temple authorities. They are not dates calculated by the Panchang, puja windows, or confirmation of visiting arrangements. Check the authority’s latest notice before travelling.
+
+### February 2027 · Attukal Bhagavathy Temple, Thiruvananthapuram
+
+- **Attukal Pongala Mahotsavam:** <time datetime="2027-02-14">14 February 2027</time> to <time datetime="2027-02-23">23 February 2027</time>.
+- **Main Pongala offering:** <time datetime="2027-02-22">Monday, 22 February 2027</time>.
+
+[Read the Attukal temple’s announcements](https://www.attukal.org/) (Malayalam) or [view its 2027 Pongala programme](https://attukal.org/pongala). Dates were checked on 15 December 2026.
+
+### December 2026 to January 2027 · Tirumala and Tirupati
+
+These notices are kept as a dated record. They are not February programmes or annual dates.
+
+- **Sri Venkateswara Temple, Tirumala:** TTD announced Tiruppavai in place of Suprabhata Seva from <time datetime="2026-12-17">17 December 2026</time> through <time datetime="2027-01-14">14 January 2027</time>. [Read TTD’s 11 December notice](https://news.tirumala.org/dhanurmasam-to-commence-from-december-16/).
+- **Sri Govindaraja Swamy Temple, Tirupati:** TTD announced Dhanurmasam observances from <time datetime="2026-12-16">16 December 2026</time> through <time datetime="2027-01-14">14 January 2027</time>. [Read TTD’s 28 November notice](https://news.tirumala.org/special-festivals-at-sri-govindaraja-swamy-temple-in-december-_-%E0%B0%A1%E0%B0%BF%E0%B0%B8%E0%B1%86%E0%B0%82%E0%B0%AC%E0%B0%B0%E0%B1%81%E0%B0%B2%E0%B1%8B-%E0%B0%97%E0%B1%8B%E0%B0%B5%E0%B0%BF%E0%B0%82/).
 
 ## Temple worship traditions
 
