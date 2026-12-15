@@ -1822,7 +1822,12 @@
       "names": ["Durga Saptashati", "Durgā Saptaśatī", "दुर्गासप्तशती"],
       "source": "https://sanskritdocuments.org/doc_devii/durga700.html",
       "scope": "Alternate name of the text; separate catalogue recitations remain separate records."
-    }
+    },
+    {"title": "Hanuman Chalisa", "form": "Chalisa", "edition_language": "Awadhi", "edition_form": "Chalisa", "names": ["હનુમાન ચાલીસા"], "source": "https://sanskritdocuments.org/gujarati/hindi/", "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."},
+    {"title": "Hanuman Chalisa", "form": "Chalisa", "edition_language": "Awadhi", "edition_form": "Chalisa", "names": ["হনুমান চালীসা"], "source": "https://sanskritdocuments.org/bengali/hindi/", "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."},
+    {"title": "Hanuman Chalisa", "form": "Chalisa", "edition_language": "Awadhi", "edition_form": "Chalisa", "names": ["ಹನುಮಾನ ಚಾಲೀಸಾ"], "source": "https://sanskritdocuments.org/kannada/hindi/", "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."},
+    {"title": "Hanuman Chalisa", "form": "Chalisa", "edition_language": "Awadhi", "edition_form": "Chalisa", "names": ["హనుమాన చాలీసా"], "source": "https://sanskritdocuments.org/telugu/hindi/", "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."},
+    {"title": "Hanuman Chalisa", "form": "Chalisa", "edition_language": "Awadhi", "edition_form": "Chalisa", "names": ["ஹநுமாந சாலீஸா"], "source": "https://sanskritdocuments.org/tamil/hindi/", "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."}
   ],
   "proposed": [
     {

@@ -136,6 +136,24 @@ for (const query of ["Durga Saptashati", "Durgā Saptaśatī", "दुर्ग�
   assert(named.every(a => hits.some(h => compact.works[h.index][6] === a.work)), "alternate title reaches exact records");
 }
 const aliasFixture = { ...index, aliases: [...index.aliases, { text: 'Devotional work alternative test', work: compact.works[0][6], source: 'test-only', status: 'verified' }] };
+const hanumanOriginals = compact.works
+  .filter(w => w[0] === "Hanuman Chalisa" && compact.forms[w[3]] === "Chalisa" && compact.langs[w[2]] === "Awadhi")
+  .map(w => w[6]).sort();
+assert.equal(hanumanOriginals.length, 8, "Keep separate catalogue versions of the Awadhi Chalisa");
+for (const [script, query] of [
+  ["gujarati","હનુમાન ચાલીસા"], ["bengali","হনুমান চালীসা"], ["kannada","ಹನುಮಾನ ಚಾಲೀಸಾ"],
+  ["telugu","హనుమాన చాలీసా"], ["tamil","ஹநுமாந சாலீஸா"],
+]) {
+  const named = index.aliases.filter(v => v.text === query && v.status === "verified" &&
+    v.source === `https://sanskritdocuments.org/${script}/hindi/`);
+  assert.deepEqual(named.map(v => v.work).sort(), hanumanOriginals, `source-bound ${script} lookup excludes translations and homa`);
+  const actual = new Set(engine.search(query).hits.map(hit => compact.works[hit.index][6]));
+  assert(hanumanOriginals.every(id => actual.has(id)), `${script} title reaches the same exact catalogue records`);
+}
+for (const query of ["Hanuman Chalisa", "हनुमान चालीसा"]) {
+  const actual = new Set(engine.search(query).hits.map(hit => compact.works[hit.index][6]));
+  assert(hanumanOriginals.every(id => actual.has(id)), `original query still reaches the same records: ${query}`);
+}
 const fixtureEngine = new SearchEngine(compact, aliasFixture);
 assert.equal(fixtureEngine.search('Devotional work alternative test').hits[0].index, 0, 'work aliases resolve a CWID, not a guessed substring');
 const measurements = [];
