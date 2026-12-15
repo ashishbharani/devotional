@@ -14,6 +14,7 @@ import {
 } from "./date-time.mjs";
 import { FESTIVAL_POLICY_NOTE, observanceNames } from "./festival-rules.mjs";
 import { formatTime, formatMoonEvent, renderTimingSections } from "./panchang-display.mjs";
+import { festivalCalendar } from "./calendar-export.mjs";
 import { attachLocationControls } from "./location-controls.mjs";
 import { timezoneOffsetForInstant } from "./date-time.mjs";
 
@@ -282,6 +283,21 @@ async function renderFull(root, state, isCurrent = () => true) {
     const qualification = document.createElement("small");
     qualification.textContent = " Rule-based observance; verify the applicable regional tradition.";
     item.append(qualification);
+    try {
+      const source = new URL("panchang/", root._siteRoot);
+      source.searchParams.set("date", selected);
+      const ics = festivalCalendar({ date: selected, title: festival.name, city: state.location.name,
+        timezone: state.location.timezone, source: source.href });
+      const download = document.createElement("a");
+      download.className = "abp-panchang__festival-export";
+      download.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
+      download.download = `observance-${selected}.ics`;
+      download.textContent = "Download calendar event (.ics)";
+      download.setAttribute("aria-label", `Download all-day calendar event for ${festival.name}`);
+      item.append(download);
+    } catch {
+      // A malformed export must not hide the observance or the day calculation.
+    }
     return item;
   })));
   if (!festivals.children.length) {

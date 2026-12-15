@@ -23,6 +23,9 @@ await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}${mount}`;
 const browser = await chromium.launch({ executablePath: process.env.HDC_CHROME || undefined });
 const forms = ["Aartis", "Bhajans", "Chalisas", "Mantras", "Stotras", "Ashtakams"];
+const occasions = ["Ambubachi Mela", "Attukal Pongala", "Diwali / Deepavali", "Ekadashi",
+  "Ganesh Chaturthi", "Holi / Dol Yatra", "Krishna Janmashtami", "Maha Shivaratri", "Navaratri / Durga Puja"];
+const festivals = base + "categories/07-festivals-vratas-jayantis-and-observances/";
 
 try {
   for (const width of [320, 390, 768, 1440]) {
@@ -88,10 +91,51 @@ try {
       assert.equal((await section.textContent()).trim().toUpperCase(), "CHALISA");
       const sectionTable = section.locator("xpath=following-sibling::*[1]//table");
       assert(await sectionTable.locator("a[href^='https://www.youtube.com/results?']").count() > 0);
+      await page.goto(base + "find/");
+      const occasionPanel = page.locator(".hdc-find-occasion");
+      const occasionToggle = occasionPanel.locator("summary");
+      assert.equal(await occasionPanel.getAttribute("open"), null);
+      assert((await occasionToggle.boundingBox()).height >= 44);
+      await occasionToggle.focus();
+      await page.keyboard.press("Space");
+      assert(await occasionPanel.evaluate(el => el.open));
+      assert.equal(await occasionToggle.evaluate(el => getComputedStyle(el).outlineStyle), "solid");
+      const occasionLinks = occasionPanel.locator("li a");
+      assert.deepEqual(await occasionLinks.allTextContents(), occasions);
+      const destinations = await occasionLinks.evaluateAll(links => links.map(link => link.href));
+      assert.equal(new Set(destinations).size, occasions.length);
+      assert(destinations.every(url => url.startsWith(festivals) && url !== festivals));
+      assert(await occasionLinks.evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      const fallback = await occasionPanel.getByRole("link", { name: "All festivals and observances" }).getAttribute("href");
+      assert.equal(new URL(fallback, page.url()).href, festivals);
+      if (width === 320 && !javaScriptEnabled) {
+        for (const url of destinations) {
+          const response = await page.request.get(url);
+          assert(response.ok(), url);
+          assert.match(await response.text(), /data-work-id=/, url);
+        }
+        const guide = occasionPanel.getByRole("link", { name: "Guide to festivals, vratas and observances" });
+        assert((await page.request.get(new URL(await guide.getAttribute("href"), page.url()).href)).ok());
+      }
+      const catalogueRequests = [];
+      page.on("request", req => {
+        if (/\/assets\/(works-index|universal-search)\.json$/.test(req.url())) catalogueRequests.push(req.url());
+      });
+      const festival = occasionPanel.getByRole("link", { name: "Ganesh Chaturthi", exact: true });
+      await festival.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(festivals + "ganesh-chaturthi-vinayaka-chavithi/");
+      await page.getByRole("heading", { name: "GANESH CHATURTHI / VINAYAKA CHAVITHI", level: 2 }).waitFor({ state: "visible" });
+      await page.goto(base + "find/#find-by-occasion");
+      await occasionPanel.locator("#find-by-occasion").waitFor({ state: "visible" });
+      assert(await occasionPanel.evaluate(el => el.open), "The fragment reveals the occasion choices");
+      assert.deepEqual(catalogueRequests, [], "Occasion links do not download the search indices");
       await page.close();
     }
   }
-  console.log("Browse without typing: eight mobile/desktop, keyboard/touch, JS/no-JS journeys passed.");
+  console.log("Browse without typing: eight phone/tablet/desktop, keyboard/touch, JS/no-JS journeys passed.");
+  console.log("Find by occasion: nine catalogue destinations, phone/tablet/desktop keyboard journeys, JS/no-JS and deep links passed.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

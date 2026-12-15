@@ -44,6 +44,7 @@ from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noq
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
+from hooks.find_occasion import occasion_panel  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.abp")
 
@@ -1269,7 +1270,7 @@ def page_find(d, compact, quick_revision):
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
         f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" data-quick-search="{quick}">\n'
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
-        + browse_panel(d) +
+        + browse_panel(d) + occasion_panel(d) +
         '<div class="abp-finder__controls">'
         '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
         '<div class="abp-search-assist__actions"><button class="abp-btn" type="button" id="abp-exact-submit">Search</button>'
