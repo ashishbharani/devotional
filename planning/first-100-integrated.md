@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 35 staged; verify exact bundle
-- 13 audit baseline, then implement
+- 36 staged; verify exact bundle
+- 12 audit baseline, then implement
 - 1 existing or partial; verify
 
 ## Three checks before release
@@ -24,7 +24,9 @@ After those checks, candidate `1d56be8abcb553b95a3005846be446dc5b9ceb30` (tree `
 
 Independent shelf/backup verification ran on `d40cf351d7b10914bdec65d59feaa41b195f29ef`; strict build, all 100,325 search destinations and zero invalid internal references across 6,182 pages passed. The newer shared changes through `141a73e` affect only search registry/index/test files and the register. No duplicate shelf patch was applied, and the shelves are not counted as live. Recheck on the final complete release candidate.
 
-Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb348bb5d465052c008cb59b`, identical to tested `27cf2508`) passed the strict build, exact preservation of all 100,325 YouTube search links, and the audit of 6,182 generated pages. The focused festival checks passed at 320, 390, 768 and 1440 pixels, with keyboard routes and scripts off on phone and tablet. Only the agreed two-journey scope is credited; the final round and its release checks are still open.
+Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb348bb5d465052c008cb59b`, identical to tested `27cf2508`) passed the strict build, exact preservation of all 100,325 YouTube search links, and the audit of 6,182 generated pages. The focused festival checks passed at 320, 390, 768 and 1440 pixels, with keyboard routes and scripts off on phone and tablet. Only the tested two-journey scope is credited; the final round and its release checks are still open.
+
+Candidate `16517f3c6a192e4929457588b333dadff6b3fc4c` has the same source tree as `8da1d9d0beb29e55a607bae0412a28fd26a8db75`. Source and accessibility review covered the new Find grouping, two deity paths and the diagram. The default strict build had 3,263 pages, zero invalid internal references and exact original YouTube destinations, with no links to gated Reader or Listen routes shown by this feature. The enabled build passed 6,182 pages with zero broken references and all 13 selected regression suites. Focused browser checks passed the five-script work grouping, Read/Source/Listen gates, two deity routes and the illustrated walkthrough. These checks do not confer final release approval.
 
 ## Integrated sequence
 
@@ -84,7 +86,7 @@ Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb34
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
 | 31 | Cross-Script Search | Audit baseline, then implement | Pilot staged: five sourced regional-script title lookups find the same eight Awadhi Hanuman Chalisa records, without aliasing Homa or Sanskrit translations. Phone, tablet and desktop and exact catalogue checks passed. Wider work and script coverage remains open. |
-| 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
+| 32 | One Result per Work | Audit baseline, then implement | Pilot groups eight individually verified Awadhi Hanuman Chalisa references without merging Sanskrit or Homa variants. Bhagavad Gita shortcut separates Read, Source and licensed Chapter 1 Listen. The original eight references and search links remain reachable. Catalogue-wide identity mapping remains open. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
 | 35 | Spelling Suggestions | Staged; verify exact bundle | Reused the existing suggestions. At phone, tablet and desktop widths in both themes, original wording stayed in the field and URL until the visitor chose a suggestion; native-script search and ambiguous results also passed. Production parity still to verify. |
@@ -113,7 +115,7 @@ Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb34
 
 | ID | Item | State | Acceptance / remaining work |
 |---:|---|---|---|
-| 51 | Deity Pages | Audit baseline, then implement | Bring together key stories, festivals, prayers, and source texts for each deity. |
+| 51 | Deity Pages | Audit baseline, then implement | Ganesha and Hanuman pilot journeys connect stories, prayers, festivals and primary sources, with source or catalogue alternatives when local Reader pages are unavailable. The broader deity set remains open. |
 | 52 | Temple Tradition Collections | Staged; verify exact bundle | Explain distinctive forms of worship in specific documented traditions. |
 | 53 | Stories Behind the Prayers | Staged; verify exact bundle | Introduce the context and source of a well-known hymn. |
 | 54 | Composer and Saint Profiles | Staged; verify exact bundle | Trace a poet’s works, language, and devotional school. |
@@ -132,7 +134,7 @@ Candidate `64780d43a9d0b124292ed4f343890e536be78557` (tree `4cb4d219db2b74eabb34
 | 62 | Pilgrimage Explorer | Staged; verify exact bundle | Browse traditional routes and their cultural context without turning the site into a booking service. |
 | 63 | Accessible Temple Visits | Staged; verify exact bundle | Record verified step-free access, seating, and facilities where available. |
 | 64 | Panoramic Temple Visits | Source or verification required | Optional licensed 360° views with a lighter static alternative. Verified panorama rights and a static, no-motion alternative. |
-| 65 | Architecture Walkthroughs | Audit baseline, then implement | Use annotated artwork to explain a temple’s main spaces. |
+| 65 | Architecture Walkthroughs | Staged; verify exact bundle | Original, numbered Khajuraho-style teaching illustration and readable five-part walkthrough, contrasted with UNESCO’s documented three-sanctum example. Tested at four widths without JavaScript; no visit or access claims. |
 | 66 | Maheshwari Heritage Section | Audit baseline, then implement | Present sourced histories, customs, festivals, and regional variations. |
 | 67 | Community Traditions Atlas | Audit baseline, then implement | Browse documented practices by region, language, and community. |
 | 68 | Sacred Rivers and Ghats | Staged; verify exact bundle | Map places alongside stories, images, and historical notes. |
