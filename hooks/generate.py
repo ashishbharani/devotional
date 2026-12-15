@@ -929,8 +929,9 @@ def page_panchang(d):
         '<dl class="abp-panchang__details" data-panchang-additional></dl></section>'
         + '<section class="abp-panchang__observances"><h2>Festivals &amp; Vratas</h2><ul data-panchang-festivals></ul>'
         '<p>These are rule-based observances, not a local puja timetable. The festival-season display uses published civil dates; '
-        'a sourced puja window, when available, is specific to a city and tradition.</p></section>'
-        '<aside class="abp-panchang__devotional" data-panchang-devotional hidden><h2>Related devotional collection</h2>'
+        'a sourced puja window, when available, is specific to a city and tradition.</p>'
+        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/#festival-journeys">Read festival stories and regional traditions</a></p>' if PRACTICE_PREVIEW else "")
+        + '</section><aside class="abp-panchang__devotional" data-panchang-devotional hidden><h2>Related devotional collection</h2>'
         '<p data-panchang-significance hidden></p><ul></ul></aside></section>\n'
     )
 

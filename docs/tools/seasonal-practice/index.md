@@ -9,6 +9,8 @@ hide:
 
 Explore readings, songs and observances through the six traditional *ṛtus*, or seasons. This is a browsing guide, not a festival timetable: the month ranges are approximate, seasonal boundaries vary by convention, and regional observances can fall in different months. For a particular date or puja time, choose your city in the [Hindu Monthly Calendar](../../hindu-calendar/) or [Daily Panchang](../../panchang/).
 
+[Read two festival journeys: Diwali and Ganesh Chaturthi](#festival-journeys)
+
 <nav aria-label="Jump to a season" markdown="1">
 
 - [Shishira · January to March](#shishira)
@@ -61,6 +63,30 @@ Explore readings, songs and observances through the six traditional *ṛtus*, or
 
 - [Gita Jayanti and Mokshada Ekadashi](../../categories/07-festivals-vratas-jayantis-and-observances/gita-jayanti-mokshada-ekadashi/) · [Gita Mahotsav, Haryana Art and Cultural Affairs Department](https://artandculturalaffairshry.gov.in/gita-mahotsav/)
 - [Dattatreya Jayanti](../../categories/07-festivals-vratas-jayantis-and-observances/dattatreya-jayanti/)
+
+## Festival journeys { #festival-journeys }
+
+Read the story and compare how families observe each festival. These examples describe specific traditions, not rules for all households. For a date or time for your city, use the [Daily Panchang and published puja time references](../../panchang/). A story, prepared activity, or recurring date is not a local muhurta.
+
+### Diwali: from Dhanteras to Bhai Dooj
+
+One widely told story remembers Rama's return to Ayodhya after exile. At Ram Ki Paidi in Ayodhya, Deepotsav brings that association to life with lamps along the Sarayu.
+
+1. **Before the main celebration:** Read the story together and ask which customs each side of the family grew up with. Dhanteras begins the sequence in the tradition described here.
+2. **At the heart of the festival:** Many households light diyas and observe Lakshmi Puja. For families following Chhattisgarh's Devari Tihar, Lakshmi Pujan sits within a wider cycle that also includes folk practices such as Suwa and Gaura-Gauri Puja.
+3. **As the cycle closes:** In Chhattisgarh's five-day account, Bhai Dooj is the closing day. It is an occasion for siblings to honour their bond.
+
+Read more: [Diwali overview](https://www.incredibleindia.gov.in/en/festivals-and-events/diwali), [Ayodhya’s Ram Ki Paidi](https://www.incredibleindia.gov.in/en/uttar-pradesh/ayodhya/ram-ki-paidi), and [Chhattisgarh’s Devari Tihar](https://www.incredibleindia.gov.in/en/festivals-and-events/chhattisgarh/diwali-in-chhattisgarh).
+
+### Ganesh Chaturthi: from welcoming Ganesha to visarjan
+
+Ganesh Chaturthi honours Ganesha’s birth. The length and form of the celebration vary; public celebrations and home observances need not follow the same schedule.
+
+1. **Before the festival:** Decide together whether to make a home observance or visit a community celebration. If visiting a public pandal, check the organisers’ arrangements separately.
+2. **On Chaturthi:** Welcoming Ganesha and offering foods such as coconut are documented in Maharashtra. Goa’s Chavath includes distinct local traditions, such as Cumbharjua’s Sangod Utsav.
+3. **As the celebration closes:** Visarjan marks the farewell. Some families conclude after a short home observance; others keep the image longer. Check the family’s custom rather than assuming one fixed day for everyone.
+
+Read more: [Ganesh Chaturthi in Maharashtra](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/ganesh-chaturthi) and [Ganesh Chavath in Goa](https://www.incredibleindia.gov.in/en/festivals-and-events/goa/ganesh-chavath-goa).
 
 For the seasonal framework, see the [Central Council for Research in Ayurvedic Sciences overview of Ayurveda, page 67](https://ccras.nic.in/wp-content/uploads/2024/07/AYURVEDA_The_Science_of_LifeDossier.pdf#page=67). The collections above are starting points for devotional reading, not prescriptions or fixed-date assignments.
 

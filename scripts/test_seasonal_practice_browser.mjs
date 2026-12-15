@@ -37,9 +37,22 @@ try {
         await page.waitForURL(url => url.hash === `#${id}`);
         assert.equal(await article.locator(`h2#${id}`).count(), 1);
       }
+      await article.getByRole("link", {name: /Read two festival journeys/}).press("Enter");
+      await page.waitForURL(url => url.hash === "#festival-journeys");
+      for (const name of [/^Diwali: from/, /^Ganesh Chaturthi: from/]) {
+        assert.equal(await article.getByRole("heading", {name, level:3}).count(), 1);
+      }
+      assert.equal(await article.locator("h3 + p + ol > li").count(), 6);
+      assert.match(await article.innerText(), /a local muhurta/);
+      assert.equal(await article.getByRole("link", {name:/published puja time references/}).count(), 1);
       assert.match(await article.innerText(), /not a festival timetable/);
       assert.equal(await article.locator('a[href*="/categories/07-"]').count(), 12);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await article.getByRole("link", {name:/published puja time references/}).press("Enter");
+      await page.waitForURL(base + "panchang/");
+      await page.getByRole("link", {name:"Read festival stories and regional traditions"}).press("Enter");
+      await page.waitForURL(base + "tools/seasonal-practice/#festival-journeys");
+
       await page.goto(base + "tools/");
       assert.equal(await page.getByRole("link", {name:"Seasonal Practice Calendar", exact:true}).count(), 1);
     }
