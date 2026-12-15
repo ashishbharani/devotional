@@ -44,7 +44,7 @@ def pages():
             )
             views.append((f"tools/art-gallery/{slug}/index.md", title, f"""# {title}
 
-[Back to Devotional Art Gallery](../)
+[Back to Devotional Art Gallery](../index.md)
 
 <figure class="dhc-art-view">
 <img src="{full}" width="1254" height="1254" decoding="async" alt="Devotional illustration of {name}">

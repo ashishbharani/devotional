@@ -17,8 +17,9 @@
     stage.addEventListener('keydown', event => {
       const offsets = {ArrowUp: [0, -48], ArrowDown: [0, 48], ArrowLeft: [-48, 0], ArrowRight: [48, 0]};
       if (!Object.hasOwn(offsets, event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
       const [left, top] = offsets[event.key];
+      if ((left && stage.scrollWidth <= stage.clientWidth) || (top && stage.scrollHeight <= stage.clientHeight)) return;
+      event.preventDefault();
       stage.scrollBy({left, top, behavior: 'instant'});
     });
     root.hidden = false;
