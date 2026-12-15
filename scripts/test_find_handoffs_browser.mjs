@@ -43,7 +43,7 @@ try {
       assert.equal(await result.count(), 1);
       assert.match(await result.textContent(), /Original Awadhi/);
       const source = new URL(await result.locator('.where > a').getAttribute('href'), base);
-      assert.equal(source.pathname, new URL('hanuman/', base).pathname);
+      assert.equal(source.pathname, new URL('categories/01-deities-sub-deities-and-divine-forms/hanuman/', base).pathname);
       assert.equal(source.hash, '#work-HDL2-CWID-25F980F2BD34A2107382');
       assert.equal(await result.getByRole('link', {name:'Search recordings on YouTube', exact:true}).getAttribute('href'),
         'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
