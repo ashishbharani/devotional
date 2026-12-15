@@ -17,7 +17,9 @@ bundled = json.loads(bundle_file.read_text(encoding='utf-8')) if enabled else {'
 if enabled:
     assert bundled['bundle'] in home and bundled['bundle'] in shell
     assert (site / bundled['bundle']).is_file()
-for route in ('reader', 'journeys', 'explore'):
+for route in ('reader', 'journeys', 'explore', 'tools',
+              'tools/temple-directory', 'tools/festival-recipe-cards',
+              'tools/sacred-rivers-ghats'):
     assert (site / route / 'index.html').exists() == enabled, route
 for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css', 'javascripts/abp-practice.js', 'javascripts/abp-journeys.js', 'javascripts/abp-discovery.js', 'javascripts/abp-sharing.js', 'javascripts/abp-japa-history.js', 'javascripts/abp-section-shortcuts.js'):
     if asset.startswith('stylesheets/'):

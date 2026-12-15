@@ -832,7 +832,9 @@ def panchang_reading_guide():
         '</dl>'
         '<p class="abp-panchang__note">Observances and traditional timing rules may vary by region and sampradaya. '
         'These explanations are general calendar guidance, not individual astrological advice.</p>'
-        '</details>'
+        + ('<p><a class="abp-btn" href="../tools/panchang-learning/">Learn one Panchang concept at a time</a></p>'
+           if round1_preview_enabled() else '')
+        + '</details>'
     )
 
 
@@ -1842,13 +1844,20 @@ def on_files(files, config, **kw):
     withheld = {"sanctuary.md", "assets/pdfs/disclaimer.pdf"}  # Retired public assets.
     if not PRACTICE_PREVIEW:
         withheld.update({"sanctuary.md", "reader/index.md", "reader/companion/index.md", "journeys.md", "explore.md", "tools/index.md"})
-        withheld.add("tools/temple-directory/index.md")
+        # These editorial pages are reached through the practice Tools hub and
+        # link back to it or the Temple Directory. Keep the whole set together
+        # so a default build neither exposes the pages nor emits dead links.
+        withheld.update({
+            "tools/temple-directory/index.md",
+            "tools/festival-recipe-cards/index.md",
+            "tools/sacred-rivers-ghats/index.md",
+        })
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
         withheld.update({"tools/install-help/index.md", "reader/source-explorer/index.md", "tools/rights-and-credits/index.md"})
     if not round1_preview_enabled():
-        withheld.add("javascripts/hdc-artwork-detail.js")
+        withheld.update({"javascripts/hdc-artwork-detail.js", "tools/panchang-learning/index.md"})
         withheld.update({"tools/todays-practice/index.md", "javascripts/hdc-practice-time.js", "tools/first-visit/index.md", "tools/my-devotional-routine/index.md", "javascripts/hdc-personal-routine.js", "tools/family-practice-cards/index.md", "tools/printable-puja-guides/index.md", "tools/weekly-devotion/index.md", "javascripts/hdc-weekly-devotion.js", "tools/prayer-journal/index.md", "javascripts/hdc-private-notes.js"})
         withheld.update({"tools/saved-shelf/index.md", "javascripts/hdc-saved-shelf.js", "javascripts/hdc-reader-backup.js"})
     if not offline_shelf_enabled():

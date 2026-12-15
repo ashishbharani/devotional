@@ -333,6 +333,7 @@ jobs:
           node scripts/test_recent_finds_browser.mjs
           node scripts/test_online_darshan_browser.mjs
           node scripts/test_round3_install_help_browser.mjs
+          node scripts/test_panchang_learning_browser.mjs
           node scripts/test_reader_source_explorer_browser.mjs
           node scripts/test_site_updates_filters_browser.mjs
           node scripts/test_find_browse_browser.mjs
