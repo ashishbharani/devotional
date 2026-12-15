@@ -10,8 +10,7 @@ const js = readFileSync(new URL('../docs/javascripts/abp-practice.js', import.me
 const render = enabled => {
   const r = spawnSync('python3', ['-c', `
 from hooks import reader_books as b
-b.gita_recording = lambda: dict(file="fixture.wav", title="Fixture", credit="Fixture", sourceUrl="#",
-                                licenseUrl="#", license="Fixture", changes="")
+# Use the shipped, checksum-verified recording metadata; media transport is mocked below.
 print('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">')
 print('<section data-reader data-reader-book="bhagavad-gita">')
 print(b.listen_panel({"id":"bhagavad-gita"}, {"chapter":{"number":1},"part":1}, lambda x:"/"+x+"/"))
@@ -24,7 +23,7 @@ print('<script src="/devotional/javascripts/abp-practice.js"></script>')
 const fixture=render(true), baseline=render(false);
 const server=createServer((req,res)=>{
   if(req.url.includes('.js')) {res.setHeader('Content-Type','text/javascript');res.end(js);}
-  else if(req.url.includes('.wav')) {res.writeHead(404);res.end();}
+  else if(req.url.includes('.mp3')) {res.writeHead(404);res.end();}
   else {res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url.endsWith('?disabled')?baseline:fixture);}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
