@@ -6,15 +6,19 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 
 - 42 live credit
 - 9 source or verification required
-- 31 staged; verify exact bundle
+- 32 staged; verify exact bundle
 - 15 audit baseline, then implement
-- 3 existing or partial; verify
+- 2 existing or partial; verify
 
 ## Three checks before release
 
 1. Review the exact candidate diff, catalogue preservation, accessibility requirements, and evidence/rights for new content.
 2. Build that revision with strict checks, verify every protected search URL and internal reference, and run targeted feature and accessibility tests.
 3. On the final combined revision, test visitor journeys and rollout risks: mobile/tablet/desktop, keyboard and reduced motion, offline/install paths, existing navigation, and a known rollback revision. Recheck any fix in the final candidate. A failed or unverified required check is not a pass.
+
+## Latest tested revision
+
+On 15 December, candidate `f4e2197a6f29fd33cf254598a2a3dcb01dd782d6` passed all 11 selected combined regression suites, strict build, the internal-reference audit across 6,182 pages, and exact preservation of the 100,325 original search URLs. Supplemental navigation and simulated PWA failed/successful update checks passed on those generated files. This is evidence for that revision only; it does not clear the unimplemented/source-dependent rows, certify native device installation, or approve release.
 
 ## Integrated sequence
 
@@ -77,7 +81,7 @@ Snapshot: 15 December 2026, after the public My Festival List check. **42 items 
 | 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
 | 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
-| 35 | Spelling Suggestions | Existing or partial; verify | Offer likely matches without silently replacing the query. A spelling prompt already exists. Verify exact-query retention and representative scripts; improve rather than duplicate. |
+| 35 | Spelling Suggestions | Staged; verify exact bundle | Reused the existing suggestions. At phone, tablet and desktop widths in both themes, original wording stayed in the field and URL until the visitor chose a suggestion; native-script search and ambiguous results also passed. Production parity still to verify. |
 | 36 | Find by Occasion | Live credit | Browse by festival, household practice, or ceremony. Released in #140; exact Pages verification. |
 | 37 | Find by Form | Staged; verify exact bundle | Separate stotra, aarti, chalisa, katha, and scripture. The no-script form gateways link to actual catalogue sections. Strict build and link audit passed; browser validation still required. |
 | 38 | Reading Level Filters | Staged; verify exact bundle | Mark introductory, intermediate, and specialist resources. |
