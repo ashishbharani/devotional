@@ -1815,6 +1815,15 @@
       "source": "https://cldr.unicode.org/translation/displaynames/languagelocale-names"
     }
   ],
+  "verified_work_titles": [
+    {
+      "title": "Devi Mahatmyam",
+      "form": "PATH",
+      "names": ["Durga Saptashati", "Durgā Saptaśatī", "दुर्गासप्तशती"],
+      "source": "https://sanskritdocuments.org/doc_devii/durga700.html",
+      "scope": "Alternate name of the text; separate catalogue recitations remain separate records."
+    }
+  ],
   "proposed": [
     {
       "text": "Ghanshyam|Shyamsundar|Nandlal|Yashodanandan|Venugopala",

@@ -18,6 +18,7 @@ uv run python scripts/test_protected_catalogue_links.py
 # Reuse the exact same generated site for all of these browser checks.
 node scripts/test_panchang.mjs
 node scripts/test_calendar_export.mjs
+node scripts/test_universal_search.mjs
 node scripts/test_find_browse_browser.mjs
 PANCHANG_BROWSER="${HDC_CHROME:-${PANCHANG_BROWSER:-}}" PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
 PANCHANG_BROWSER="${HDC_CHROME:-${PANCHANG_BROWSER:-}}" PANCHANG_FESTIVAL_LIST_ONLY=1 node scripts/test_panchang_browser.mjs

@@ -6,8 +6,8 @@ Snapshot: 15 December 2026, 1:51 p.m. IST. **41 items verified live; 59 not yet 
 
 - 41 live credit
 - 9 source or verification required
-- 28 staged; verify exact bundle
-- 17 audit baseline, then implement
+- 30 staged; verify exact bundle
+- 15 audit baseline, then implement
 - 4 existing or partial; verify
 - 1 merged, public check pending
 
@@ -70,11 +70,11 @@ Snapshot: 15 December 2026, 1:51 p.m. IST. **41 items verified live; 59 not yet 
 |---:|---|---|---|
 | 31 | Cross-Script Search | Audit baseline, then implement | Find the same work in Roman script, Devanagari, and supported regional scripts. |
 | 32 | One Result per Work | Audit baseline, then implement | Group editions with distinct Read, Listen, and Source actions. |
-| 33 | Alternate Names | Audit baseline, then implement | Recognize names such as Durga Saptashati alongside Devi Mahatmya. |
+| 33 | Alternate Names | Staged; verify exact bundle | Recognize names such as Durga Saptashati alongside Devi Mahatmya. Tests found all four separate catalogue recitations under the verified Roman and Devanagari names. Broader title coverage remains a source-review task. |
 | 34 | Search by First Line | Live credit | Find a prayer when you remember the words but not the title. |
 | 35 | Spelling Suggestions | Existing or partial; verify | Offer likely matches without silently replacing the query. A spelling prompt already exists. Verify exact-query retention and representative scripts; improve rather than duplicate. |
 | 36 | Find by Occasion | Live credit | Browse by festival, household practice, or ceremony. Released in #140; exact Pages verification. |
-| 37 | Find by Form | Audit baseline, then implement | Separate stotra, aarti, chalisa, katha, and scripture. |
+| 37 | Find by Form | Staged; verify exact bundle | Separate stotra, aarti, chalisa, katha, and scripture. The no-script form gateways link to actual catalogue sections. Strict build and link audit passed; browser validation still required. |
 | 38 | Reading Level Filters | Staged; verify exact bundle | Mark introductory, intermediate, and specialist resources. |
 | 39 | Your Recent Finds | Live credit | Reopen recent searches locally, with a clear history control. |
 | 40 | Browse Without Typing | Live credit | Use a topic picker for visitors who find phone keyboards difficult. |

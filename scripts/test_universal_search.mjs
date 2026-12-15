@@ -127,6 +127,14 @@ assert.equal(engine.search('a-completely-unpublished-word-zzqqxx').hits.length, 
 assert.equal(engine.search('<script>alert("xss")</script>').hits.length, 0);
 assert.doesNotThrow(() => engine.search('constructor'), 'prototype-named tokens are ordinary text');
 assert.ok(engine.suggest('Hanuman Chal').some(s => /Hanuman Chalisa/i.test(s.label)), 'canonical work-title autocomplete');
+for (const query of ["Durga Saptashati", "Durgā Saptaśatī", "दुर्गासप्तशती"]) {
+  const named = index.aliases.filter(v => v.text === query && v.work && v.status === "verified");
+  assert(named.length >= 2, "preserve distinct sourced catalogue recitations");
+  assert(named.every(v => v.canonical === "Devi Mahatmyam" &&
+    v.source === "https://sanskritdocuments.org/doc_devii/durga700.html"));
+  const hits = engine.search(query).hits;
+  assert(named.every(a => hits.some(h => compact.works[h.index][6] === a.work)), "alternate title reaches exact records");
+}
 const aliasFixture = { ...index, aliases: [...index.aliases, { text: 'Devotional work alternative test', work: compact.works[0][6], source: 'test-only', status: 'verified' }] };
 const fixtureEngine = new SearchEngine(compact, aliasFixture);
 assert.equal(fixtureEngine.search('Devotional work alternative test').hits[0].index, 0, 'work aliases resolve a CWID, not a guessed substring');
