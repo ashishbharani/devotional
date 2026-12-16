@@ -36,11 +36,20 @@ try {
         const expected = "#" + id;
         const href = await jump.getAttribute("href");
         assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
-        await jump.focus();
-        assert.equal(await jump.evaluate(el => document.activeElement === el), true,
-          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled})`);
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
-        await page.keyboard.press("Enter");
+        // Focus and press one locator in a single browser action. A previous
+        // fragment jump may still be settling between separate tool calls.
+        await jump.evaluate(el => {
+          delete el.dataset.testFocusedEnter;
+          el.addEventListener("keydown", event => {
+            if (event.key === "Enter" && event.isTrusted && document.activeElement === el) {
+              el.dataset.testFocusedEnter = "yes";
+            }
+          }, {once:true});
+        });
+        await jump.press("Enter");
+        assert.equal(await jump.getAttribute("data-test-focused-enter"), "yes",
+          `A trusted Enter did not reach the focused ${id} link at ${width}px (JS ${javaScriptEnabled})`);
         try {
           // A same-document fragment jump has no new page load to wait for.
           await page.waitForURL(url => url.hash === expected, {waitUntil:"commit", timeout:4000});
