@@ -1361,7 +1361,7 @@ html.abp-hc .md-typeset .dhc-category-guide a{color:var(--abp-link);outline-colo
 .abp-navigation-shell--living:has(#abp-navigation[data-ready]) .abp-menu-toggle{
  display:inline-flex;position:static;align-items:center;justify-content:center;gap:.3rem;
  min-width:44px;min-height:44px;padding:.35rem .5rem;font:700 13px/1.15 system-ui;
- color:#eef5ff;border:1px solid #8baad0;border-radius:.5rem;background:#112744;cursor:pointer}
+ color:#e6f0fb;border:1px solid #8baad0;border-radius:.5rem;background:#112744;cursor:pointer}
 html:has(.abp-navigation-shell--living).abp-navigation-open,
 html:has(.abp-navigation-shell--living).abp-navigation-open body{overflow:hidden}
 html:has(.abp-navigation-shell--living).abp-navigation-open :is(.abp-feedback-float,.md-top){visibility:hidden}
@@ -1385,7 +1385,8 @@ html:has(.abp-navigation-shell--living).abp-navigation-open :is(.abp-feedback-fl
  .abp-navigation-shell--living .hdc-header .abp-account-btn .abp-google{display:none}
  .ll-mobile-rooms a[aria-current]{font-weight:800;text-decoration:underline;text-underline-offset:.2em}
 }
-html.abp-hc .abp-navigation-shell--living :is(.ll-header-sign-in,.abp-menu-toggle){
+html.abp-hc .abp-navigation-shell--living .ll-header-sign-in,
+html.abp-hc .abp-navigation-shell--living:has(#abp-navigation[data-ready]) .abp-menu-toggle{
  color:CanvasText;background:Canvas;border-color:CanvasText}
 
 html.abp-hc .ll-primary-rail,html.abp-hc .ll-room-back{background:Canvas;color:CanvasText;border:2px solid CanvasText;box-shadow:none}
