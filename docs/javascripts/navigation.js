@@ -113,6 +113,18 @@
       if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(activePath, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
       else control.removeAttribute('aria-current');
     });
+    // Material replaces page content during instant navigation but not these
+    // persistent rails. The incoming document provides the canonical room.
+    if (livingShell) {
+      const activeRoom = document.querySelector('[data-hdc-active-room]')?.dataset.hdcActiveRoom;
+      document.querySelectorAll('[data-living-room]').forEach(link => {
+        const active = activeRoom && link.dataset.livingRoom === activeRoom;
+        link.classList.toggle('is-active', !!active);
+        if (active) link.setAttribute('aria-current',
+          routeMatch(activePath, new URL(link.href).pathname) === 'page' ? 'page' : 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     arrangeControls();
     if (nav.dataset.ready) return;
     nav.dataset.ready = 'true';

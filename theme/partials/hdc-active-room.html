@@ -1,0 +1,20 @@
+{# The heading/content handoff carries this same route classification through instant navigation. #}
+{% macro room(page) -%}
+{% set hdc_nav_route = page.url or '' %}
+    {% if hdc_nav_route.startswith('reader/') %}
+      {% set active = 'reader' %}
+    {% elif hdc_nav_route.startswith('library/') %}
+      {% set active = 'library' %}
+    {% elif hdc_nav_route in ['find/','ask-library/','a-z/','master-index/','explore/'] or hdc_nav_route.startswith('categories/') or hdc_nav_route.startswith('works/') or (page.meta and page.meta.abp_category) %}
+      {% set active = 'find' %}
+    {% elif hdc_nav_route in ['panchang/','hindu-calendar/','date-converter/','tools/indian-ephemeris/'] or hdc_nav_route.startswith('festivals/') %}
+      {% set active = 'panchang' %}
+    {% elif hdc_nav_route.startswith('tools/') or hdc_nav_route.startswith('practice/') or hdc_nav_route in ['japa-counter/','feedback/','journeys/'] %}
+      {% set active = 'tools' %}
+    {% elif page.is_homepage %}
+      {% set active = 'home' %}
+    {% else %}
+      {% set active = '' %}
+    {% endif %}
+{{ active }}
+{%- endmacro %}

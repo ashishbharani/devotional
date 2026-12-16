@@ -2,7 +2,7 @@
 {% from 'partials/hdc-controls.html' import icon %}
 <nav class="hdc-bottom-navigation ll-mobile-rooms" aria-label="Sanctuary navigation">
 {% for key, target, label, glyph in [('home','','Home','HOME'),('find','find/','Find','FIND'),('library','library/','Library','SCRIPTURES & BOOKS'),('reader','reader/','Reader','READER'),('panchang','panchang/','Panchang','TODAY PANCHANG'),('tools','tools/','Tools','TOOLS')] %}
-  <a href="{{ config.extra.navigation_base }}{{ target }}"{% if key == 'home' %} target="_self"{% elif key == 'tools' %} data-dock-tools{% endif %}{% if hdc_active_room == key %} class="is-active" aria-current="{{ 'page' if hdc_nav_route == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
+  <a href="{{ config.extra.navigation_base }}{{ target }}" data-living-room="{{ key }}"{% if key == 'home' %} target="_self"{% elif key == 'tools' %} data-dock-tools{% endif %}{% if hdc_active_room == key %} class="is-active" aria-current="{{ 'page' if hdc_nav_route == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
 {% endfor %}
 </nav>
 {% else %}

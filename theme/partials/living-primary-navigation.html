@@ -2,6 +2,6 @@
 {% from 'partials/hdc-controls.html' import icon %}
 <nav class="ll-primary-rail" aria-label="Sanctuary navigation">
 {% for key, target, label, glyph in [('darshan','#darshan','Darshan','DEVOTIONAL WORKS'),('find','find/','Find','FIND'),('library','library/','Library','SCRIPTURES & BOOKS'),('reader','reader/','Reader','READER'),('panchang','panchang/','Panchang','TODAY PANCHANG'),('tools','tools/','Tools','TOOLS')] %}
- <a href="{{ config.extra.navigation_base }}{{ target }}"{% if key == 'darshan' %} target="_self"{% endif %}{% if hdc_active_room == key %} aria-current="{{ 'page' if hdc_nav_route == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
+ <a href="{{ config.extra.navigation_base }}{{ target }}" data-living-room="{{ key }}"{% if key == 'darshan' %} target="_self"{% endif %}{% if hdc_active_room == key %} aria-current="{{ 'page' if hdc_nav_route == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
 {% endfor %}
 </nav>

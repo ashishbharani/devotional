@@ -43,6 +43,18 @@ try{
    assert.ok(measured.every(h=>h>=44),route);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow');
   }
+  // Click actual links, not only fresh page loads: Material may replace
+  // content without replacing the persistent rails.
+  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
+  const primary=p.getByRole('navigation',{name:'Sanctuary navigation'});
+  await primary.getByRole('link',{name:'Find',exact:true}).click();
+  await p.waitForURL(root+'find/');
+  await p.waitForFunction(()=>document.querySelector('[data-living-room="find"][aria-current="page"]'));
+  assert.equal((await primary.locator('[aria-current]').innerText()).trim(),'Find');
+  await p.goBack();
+  await p.waitForURL(root+'reader/bhagavad-gita/chapter-2/');
+  await p.waitForFunction(()=>document.querySelector('[data-living-room="reader"][aria-current="location"]'));
+  assert.equal((await primary.locator('[aria-current]').innerText()).trim(),'Reader');
   await p.goto(root+'tools/puja-companion/');
   await p.getByRole('navigation',{name:'Tool navigation'}).getByRole('link',{name:'All tools'}).click();
   await p.waitForURL(root+'tools/');
