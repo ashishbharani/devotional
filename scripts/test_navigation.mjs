@@ -279,11 +279,11 @@ try {
       const from = await guest.newPage();
       assert((await from.goto(base + 'categories/01-deities-sub-deities-and-divine-forms/ganesha/')).ok());
       const crumb = from.locator('.abp-crumbs a').last();
-      const room = (await crumb.innerText()).trim();
+      const room = (await crumb.textContent()).trim();
       const parent = await crumb.evaluate(el => el.href);
       assert.notEqual(parent,base,'the real category, not Home, is the parent');
       const back = from.locator('.abp-pager__home');
-      assert.equal((await back.innerText()).trim(),'Back to ' + room);
+      assert.equal((await back.textContent()).trim(),'Back to ' + room);
       assert.equal(await back.evaluate(el => el.href),parent);
       await back.scrollIntoViewIfNeeded();
       assert.ok(await back.evaluate(el => {
@@ -292,7 +292,8 @@ try {
       }),'long category label remains within its touch target');
       await back.press('Enter');
       await from.waitForURL(parent);
-      const index = from.getByRole('link',{name:'Back to Devotional Works',exact:true});
+      const index = from.locator('.abp-pager__home');
+      assert.equal((await index.textContent()).trim(),'Back to Devotional Works');
       assert.equal(await index.evaluate(el => el.href),base+'master-index/');
     } finally {await guest.close();}
   }
