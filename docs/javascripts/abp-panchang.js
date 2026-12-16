@@ -11,22 +11,25 @@
     roots.forEach(root => {
       root.dataset.panchangReady = "loading";
       const monthSettings = root.querySelector("#monthly-calendar-location");
-      const monthSettingsLink = root.querySelector('a[href="#monthly-calendar-location"]');
+      const monthSettingsLink = root.querySelector("a[data-monthly-settings-jump]");
       if (monthSettings && monthSettingsLink) {
-        monthSettingsLink.addEventListener("click", (event) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          // Handle this same-document jump before Material's delegated routing can
-          // treat its bare fragment as a new route and discard the selected date.
-          event.preventDefault();
-          event.stopPropagation();
+        // A native link still works without JS. With JS, use a local command
+        // rather than an anchor that Material can route as a separate page.
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = monthSettingsLink.className;
+        jump.textContent = monthSettingsLink.textContent;
+        jump.setAttribute("aria-controls", monthSettings.id);
+        jump.addEventListener("click", () => {
           const target = new URL(window.location.href);
-          target.hash = monthSettingsLink.hash;
+          target.hash = monthSettings.id;
           if (target.href !== window.location.href) {
             history.pushState(history.state, "", target);
           }
           monthSettings.focus({ preventScroll: true });
           monthSettings.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
         });
+        monthSettingsLink.replaceWith(jump);
       }
       const changeCity = root.querySelector("[data-panchang-change-city]");
       const settings = root.querySelector("[data-hdc-panchang-settings]");
