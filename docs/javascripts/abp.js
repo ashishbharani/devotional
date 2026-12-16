@@ -8,6 +8,9 @@
   // so an in-flight navigation away from Find can still be cancelled by Back.
   let themePath = location.pathname;
   window.location$?.subscribe?.(url => { themePath = url.pathname; });
+  const findReturnKey = 'dhc:find-return';
+  let returnPopURL;
+  window.addEventListener('popstate', () => { returnPopURL = location.href; }, true);
   const YT = "https://www.youtube.com/results?search_query=";
   // smaller batches on phones keep the DOM light; "Show more" appends the next batch
   const BATCH = () => (window.matchMedia("(max-width: 37.5em)").matches ? 60 : 200);
@@ -497,8 +500,8 @@
       if (!hits.length) offerFilterRemoval();
     }
 
-    // Save only ordinary same-tab work links, on the existing Find history entry.
-    // No shared URL, new tab, storage record or external link carries this state.
+    // Save only ordinary same-tab work links. Material can replace history.state
+    // during navigation, so keep a short-lived copy in this tab, never in the link.
     out.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
           event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -507,7 +510,9 @@
       const target = new URL(link.href);
       if (target.origin !== siteRoot.origin || !target.pathname.startsWith(siteRoot.pathname) ||
           target.pathname === location.pathname) return;
-      history.replaceState({ ...history.state, abpFindReturn: { href: location.href, y: window.scrollY } }, '');
+      const entry = { href: location.href, y: window.scrollY, time: Date.now() };
+      try { sessionStorage.setItem(findReturnKey, JSON.stringify(entry)); }
+      catch { history.replaceState({ ...history.state, abpFindReturn: entry }, ''); }
     }, true);
 
     more.addEventListener("click", renderMore);
@@ -571,20 +576,28 @@
     q.value = draft.query; cat.value = draft.category;
     if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
     const matchesInitialQuery = draft.query === (initialParams.get('w') || '');
-    const returnEntry = history.state?.abpFindReturn;
     const returnHref = location.href;
+    const traversed = returnPopURL === returnHref ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    returnPopURL = undefined;
+    let returnEntry = history.state?.abpFindReturn;
     if (returnEntry) {
       const { abpFindReturn, ...remainingState } = history.state;
       history.replaceState(remainingState, '');
     }
+    try {
+      returnEntry ??= JSON.parse(sessionStorage.getItem(findReturnKey));
+      sessionStorage.removeItem(findReturnKey);
+    } catch { /* navigation remains native when session storage is unavailable */ }
+    if (!traversed || !(Date.now() - returnEntry?.time < 30 * 60 * 1000)) returnEntry = null;
     const initialRender = run(matchesInitialQuery ? false : 'replace', matchesInitialQuery);
     const initialRevision = sequence;
     if (matchesInitialQuery && returnEntry?.href === returnHref && Number.isFinite(returnEntry.y)) {
-      void initialRender.then(() => {
+      void initialRender.then(() => requestAnimationFrame(() => {
         if (root.isConnected && sequence === initialRevision && location.href === returnHref) {
           window.scrollTo({ top: returnEntry.y, behavior: 'instant' });
         }
-      });
+      }));
     }
     if (!location.hash && document.activeElement === document.body &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
