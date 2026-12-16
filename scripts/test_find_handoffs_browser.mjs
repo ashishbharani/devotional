@@ -53,7 +53,17 @@ try {
         'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
       // The real result link must land on this work, and a fresh guest may
       // open the very same URL without any preceding Find history.
-      await result.locator('.where > a').click();
+      const resultLink = result.locator('.where > a');
+      if (width === 390) {
+        await resultLink.evaluate(link => {
+          link.scrollIntoView({block:'center',behavior:'instant'});
+          link.addEventListener('click', () => {
+            // Record the real location at activation, independent of the app's history marker.
+            sessionStorage.setItem('test-find-origin-y',String(window.scrollY));
+          }, {capture:true,once:true});
+        });
+      }
+      await resultLink.click();
       await page.waitForURL(url => url.pathname === source.pathname && url.hash === source.hash);
       const target = page.locator(`[id="${source.hash.slice(1)}"]`);
       await target.waitFor({state:'attached'});
@@ -63,6 +73,10 @@ try {
       await result.waitFor();
       assert.equal(await result.count(),1);
       if (width === 390) {
+        const fromY = await page.evaluate(() => Number(sessionStorage.getItem('test-find-origin-y')));
+        assert(fromY > 0,'the work link was opened away from the top');
+        await page.waitForFunction(y => Math.abs(window.scrollY - y) <= 2,fromY);
+        console.log('PASS cross-page Find return keeps the result scroll position');
         // Make the previous scroll position deterministic across viewports.
         // In particular, the empty result state is normally too short to
         // observe whether the restored search actually called scrollTo.
