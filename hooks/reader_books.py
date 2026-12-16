@@ -696,8 +696,11 @@ def render(book, page, all_pages, meanings=None):
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts, listen, controls(bool(export_markup)), parallel_controls, export_markup, offline_gita_link(book, page, relative),
-           '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts]
+    # Keep the first original passage in reading order before optional tools.
+    chapter_tools = [listen, controls(bool(export_markup)), parallel_controls, export_markup,
+                     offline_gita_link(book, page, relative),
+                     '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if original_script:
         out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
                    'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
@@ -707,18 +710,18 @@ def render(book, page, all_pages, meanings=None):
                     for code, label in (("hi", "Hindi"), ("en", "English"))
                     if (pack := meanings.get(code)) and ids & pack["translations"].keys()]
         if coverage:
-            out.append('<p data-reviewed-meaning-coverage>Reviewed meanings on this page · '
+            chapter_tools.append('<p data-reviewed-meaning-coverage>Reviewed meanings on this page · '
                        + ' · '.join(coverage) + '.</p>')
         elif original_script:
-            out.append('<p data-reviewed-meaning-coverage>No reviewed Hindi or English meanings are available on this page.</p>')
+            chapter_tools.append('<p data-reviewed-meaning-coverage>No reviewed Hindi or English meanings are available on this page.</p>')
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
-        out.append(speaker_view(book, page))
+        chapter_tools.append(speaker_view(book, page))
         from hooks.reader_private_notes import annotations
-        out.append(annotations())
+        chapter_tools.append(annotations())
         if book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 13:
             target = relative("reader/compare-gita-editions")
-            out.append(f'<p><a href="{esc(target)}">Compare chapter 13 edition numbering</a></p>')
+            chapter_tools.append(f'<p><a href="{esc(target)}">Compare chapter 13 edition numbering</a></p>')
     if page.get("sections"):
         out.append('<nav aria-label="Chalisa sections"><ul>' +
                    ''.join(f'<li><a href="#{esc(pid)}">{esc(label)}</a></li>' for pid,label in page["sections"].items()) + '</ul></nav>')
@@ -744,6 +747,10 @@ def render(book, page, all_pages, meanings=None):
             next_id = esc(page["passages"][passage_index + 1]["id"])
             next_link = f' · <a href="#{next_id}">Next passage</a>'
         out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}</article>{meaning_markup(meanings, passage["id"])}')
+        if passage_index == 0:
+            out.extend(chapter_tools)
+    if not page["passages"]:
+        out.extend(chapter_tools)
     out.extend(['<details class="hdc-practice-details"><summary>My local reading history</summary><p>Only explicit read marking adds an entry. Up to 50 entries stay in this browser. Clearing this page’s progress also clears that history; other pages’ flags remain.</p><ol data-reader-history-items class="notranslate" translate="no"></ol></details>',
                 '<p data-reader-status role="status" aria-live="polite"></p>',
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])

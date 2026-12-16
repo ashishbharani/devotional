@@ -32,22 +32,40 @@ try{
   for(const [route,active] of [['find/','Find'],['library/','Library'],['reader/','Reader'],['panchang/','Panchang'],['tools/','Tools'],['tools/puja-companion/','Tools'],['japa-counter/','Tools'],['reader/bhagavad-gita/chapter-2/','Reader']]){
    await p.goto(root+route);
    const nav=p.getByRole('navigation',{name:'Sanctuary navigation'});
-   assert.deepEqual(await nav.locator('a').allTextContents().then(xs=>xs.map(x=>x.trim())),labels,route);
+   const expected=width<1200?['Home','Find','Library','Reader','Panchang','Tools']:labels;
+   assert.equal(await nav.count(),1,route+' exactly one visible primary navigation');
+   assert.deepEqual(await nav.locator('a').allTextContents().then(xs=>xs.map(x=>x.trim())),expected,route);
+   assert.equal(await p.locator('#abp-navigation').isVisible(),false,route+' directory closed by default');
+   assert.equal(await p.locator('nav.hdc-core-journey[aria-label="Explore Divine Hindu Cosmos"]').count(),0,route+' repeated core strip');
+   assert.equal(await p.locator('.md-header__inner :is(.ll-header-sign-in,.abp-account-btn):visible').count(),1,route+' single header account control');
    assert.equal((await nav.locator('[aria-current]').innerText()).trim(),active,route);
    const measured=await nav.locator('a').evaluateAll(xs=>xs.map(x=>x.getBoundingClientRect().height));
    assert.ok(measured.every(h=>h>=44),route);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow');
   }
+  // Click actual links, not only fresh page loads: Material may replace
+  // content without replacing the persistent rails.
+  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
+  const primary=p.getByRole('navigation',{name:'Sanctuary navigation'});
+  await primary.getByRole('link',{name:'Find',exact:true}).click();
+  await p.waitForURL(root+'find/');
+  await p.waitForFunction(()=>document.querySelector('[data-living-room="find"][aria-current="page"]'));
+  assert.equal((await primary.locator('[aria-current]').innerText()).trim(),'Find');
+  await p.goBack();
+  await p.waitForURL(root+'reader/bhagavad-gita/chapter-2/');
+  await p.waitForFunction(()=>document.querySelector('[data-living-room="reader"][aria-current="location"]'));
+  assert.equal((await primary.locator('[aria-current]').innerText()).trim(),'Reader');
   await p.goto(root+'tools/puja-companion/');
   await p.getByRole('navigation',{name:'Tool navigation'}).getByRole('link',{name:'All tools'}).click();
   await p.waitForURL(root+'tools/');
-  if(width<1200){
-   await p.locator('.ll-header-sign-in').click();
-   await p.waitForURL(root+'favourites/#account');
-  }else{
-   await p.locator('.md-header__inner .abp-account-btn').waitFor();
-   await p.goto(root+'favourites/#account');
-  }
+  const toggle=p.getByRole('button',{name:'Open navigation',exact:true});
+  await toggle.click();
+  await p.locator('#abp-navigation').getByRole('link',{name:'Darshan',exact:true}).waitFor();
+  assert.ok(await p.locator('#abp-navigation .abp-navigation__item').first().isVisible());
+  await p.keyboard.press('Escape');
+  assert.equal(await p.locator('#abp-navigation').isVisible(),false);
+  assert.ok(await toggle.evaluate(el=>document.activeElement===el),'directory restores opener focus');
+  await p.goto(root+'favourites/#account');
   assert.equal(externalAuth,0,'No provider activity during guest navigation');
   await p.waitForFunction(()=>window.abpFirebase && !document.querySelector('[data-account-panel-sign-in]').disabled);
   await p.evaluate(()=>{window.signInInvocations=0;window.abpFirebase.signIn=async()=>{window.signInInvocations++;throw Object.assign(new Error('synthetic blocked popup'),{code:'auth/popup-blocked'});};});
@@ -63,6 +81,8 @@ try{
  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
  await p.getByRole('navigation',{name:'Sanctuary navigation'}).getByRole('link',{name:'Tools',exact:true}).click();
  await p.waitForURL(root+'tools/');
+ await p.locator('.ll-nav-noscript summary').click();
+ await p.locator('.ll-nav-noscript').getByRole('link',{name:'Devotional Works',exact:true}).waitFor();
  await p.locator('.ll-header-sign-in').click();
  await p.waitForURL(root+'favourites/#account');
  await p.locator('#account').getByText('Optional sign-in needs JavaScript.',{exact:false}).waitFor();

@@ -303,7 +303,14 @@
   }
   function init() {
     if (!document.body) return;
-    if (!document.querySelector(".abp-feedback-float")) {
+    const floating = document.querySelector(".abp-feedback-float");
+    const inline = document.querySelector("[data-utility-feedback]");
+    if (inline) {
+      inline.setAttribute("aria-haspopup", "dialog");
+      inline.setAttribute("aria-controls", "abp-feedback-dialog");
+      floating?.remove();
+    }
+    else if (!floating) {
       const button = document.createElement("button");
       button.type = "button"; button.className = "abp-feedback-float";
       button.textContent = "💡 Suggestion / Report Issue";

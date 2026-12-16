@@ -1291,3 +1291,81 @@ html.abp-easy .abp-page :is(.abp-btn, .abp-reader-nav a) { min-block-size: 44px;
   display: flex; align-items: center; gap: .5rem; width: fit-content;
 }
 [data-panchang-festivals] li[hidden] { display: none !important; }
+
+/* Catalogue controls: keep category identities and artwork, not legacy orange/red frames.
+   Use the same sapphire/cobalt family as the portal without recolouring its scenes. */
+html:not(.abp-hc) .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars), .abp-subindex, .abp-jumpbox
+) {
+  --abp-catalogue-fill: #d4e1ed;
+  --abp-catalogue-hover: #b9cfe7;
+  --abp-catalogue-line: #557291;
+  --abp-catalogue-ink: #122f4e;
+  --abp-catalogue-detail: #2c4e70;
+  --abp-catalogue-focus: #134c8d;
+}
+html:not(.abp-hc) [data-md-color-scheme="abp-dark"] .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars), .abp-subindex, .abp-jumpbox
+) {
+  --abp-catalogue-fill: #1c3555;
+  --abp-catalogue-hover: #284d76;
+  --abp-catalogue-line: #759aca;
+  --abp-catalogue-ink: #eff5ff;
+  --abp-catalogue-detail: #c7ddfa;
+  --abp-catalogue-focus: #bcdcff;
+}
+html:not(.abp-hc) .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars) > a.abp-catbar,
+  .abp-subindex a.abp-group__bar, .abp-subindex .abp-group__forms a,
+  .abp-jumpbox > summary, .abp-jumpbox .abp-jump a
+) {
+  color: var(--abp-catalogue-ink);
+  background: var(--abp-catalogue-fill);
+  border-color: var(--abp-catalogue-line);
+  box-shadow: none;
+}
+html:not(.abp-hc) .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars) > a.abp-catbar,
+  .abp-subindex a.abp-group__bar, .abp-subindex .abp-group__forms a,
+  .abp-jumpbox > summary, .abp-jumpbox .abp-jump a
+):hover {
+  color: var(--abp-catalogue-ink);
+  background: var(--abp-catalogue-hover);
+  border-color: var(--abp-catalogue-line);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+html:not(.abp-hc) .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars) > a.abp-catbar,
+  .abp-subindex a.abp-group__bar, .abp-subindex .abp-group__forms a,
+  .abp-jumpbox > summary, .abp-jumpbox .abp-jump a
+):focus-visible { outline: 2px solid var(--abp-catalogue-focus); outline-offset: 2px; }
+html:not(.abp-hc) .md-typeset :is(
+  .abp-catbars:not(.abp-home-index .abp-catbars) :is(.abp-catbar__num, .abp-catbar__stats),
+  .abp-subindex a.abp-group__bar small, .abp-subindex .abp-group__forms small,
+  .abp-jumpbox .abp-jump small
+) { color: var(--abp-catalogue-detail); }
+
+.md-typeset :is(.abp-subindex .abp-group__forms, .abp-jumpbox .abp-jump) { gap: .4rem; }
+.md-typeset :is(.abp-subindex .abp-group__forms, .abp-jumpbox .abp-jump) a[href] {
+  box-sizing: border-box;
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  max-inline-size: 100%;
+  padding: .24rem .56rem;
+  font-size: .7rem;
+  line-height: 1.45;
+}
+.md-typeset :is(.abp-subindex .abp-group__forms, .abp-jumpbox .abp-jump) a[href] > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.md-typeset :is(.abp-subindex .abp-group__forms, .abp-jumpbox .abp-jump) a[href] > small { flex-shrink: 0; }
+@media (max-width: 600px), (pointer: coarse) {
+  .md-typeset :is(.abp-subindex .abp-group__forms, .abp-jumpbox .abp-jump) a[href] {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  .md-typeset .abp-jumpbox > summary { min-block-size: 44px; }
+}

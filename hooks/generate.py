@@ -947,9 +947,7 @@ def page_hindu_calendar(d):
     return titlebar("Hindu Monthly Calendar", "Tithi and supported observances by civil month", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
-        + panchang_scope_navigation("hindu-calendar")
-        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
-        + panchang_location_controls("calendar")
+        + '<p><a href="#monthly-calendar-location">Change location and calendar settings</a></p>'
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
         f'<label for="abp-calendar-month"><span class="abp-sr">Month</span><select id="abp-calendar-month" data-calendar-month>{month_options}</select></label>'
@@ -958,7 +956,12 @@ def page_hindu_calendar(d):
         + panchang_status()
         + f'<div class="abp-panchang-calendar__weekdays" aria-hidden="true">{weekdays}</div>'
         '<div class="abp-panchang-calendar__grid" data-calendar-grid aria-label="Hindu monthly calendar"></div>'
-        '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p></section>\n'
+        '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p>'
+        '<h2 id="monthly-calendar-location" tabindex="-1">Location and calendar settings</h2>'
+        + panchang_location_controls("calendar")
+        + panchang_scope_navigation("hindu-calendar")
+        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
+        + '</section>\n'
     )
 
 
@@ -1331,22 +1334,23 @@ def page_find(d, compact, quick_revision):
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
         f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" '
         f'data-quick-search="{quick}" data-work-identity="{encoded_identity}">\n'
-        '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
-        + browse_panel(d) + occasion_panel(d) + form_panel(d, reader_available=PRACTICE_PREVIEW) +
         '<div class="abp-finder__controls">'
+        '<label class="hdc-search-input-label" for="abp-q" data-i18n="searchWorks">Search works</label>'
         '<input type="search" id="abp-q" inputmode="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search works" data-i18n-aria="searchWorks" placeholder="Try Hanuman Chalisa…" autocomplete="off">'
-        '<div class="abp-search-assist__actions"><button class="abp-btn" type="button" id="abp-exact-submit">Search</button>'
-        '<button class="abp-btn" type="button" id="abp-full-search">Search full catalogue</button></div>'
-        '<p id="abp-exact-help">Enter a title for a quick match, or search the full catalogue for names and related works.</p>'
+        '<div class="abp-search-assist__actions"><button class="abp-btn" type="button" id="abp-exact-submit">Search</button></div>'
+        '<p id="abp-exact-help">Enter a title, deity or familiar phrase. Known originals and exact titles appear first.</p>'
         '<noscript><p>Search needs JavaScript. <a href="../master-index/">Browse the category index</a> instead.</p></noscript>'
         '<div id="abp-exact-source" hidden></div>'
-        '</div><details class="hdc-finder-filters" id="abp-advanced-filters"><summary>Filters <span id="abp-active-filters" hidden></span></summary>'
+        '</div><p class="hdc-extended-search"><button class="abp-btn" type="button" id="abp-full-search" hidden>Search full catalogue</button></p>'
+        '<details class="hdc-finder-filters" id="abp-advanced-filters"><summary>Filters <span id="abp-active-filters" hidden></span></summary>'
         '<div class="hdc-finder-filters__fields">'
         f'<select id="abp-cat" aria-label="Category" data-i18n-aria="category"><option value="" data-i18n="allCategories">All categories</option>{opts}</select>'
         '<select id="abp-lang" aria-label="Language" data-i18n-aria="language"><option value="" data-i18n="allLanguages">All languages</option></select>'
         '<select id="abp-form" aria-label="Devotional form"><option value="">All devotional forms</option></select>'
         '<select id="abp-country" aria-label="Country" data-i18n-aria="country"><option value="" data-i18n="allCountries">All countries</option></select>'
         '</div><p class="abp-country-note">Country indicates a catalogue association, not necessarily where a work was composed. The original v15 collection is classified as India.</p></details>'
+        + browse_panel(d) + occasion_panel(d) + form_panel(d, reader_available=PRACTICE_PREVIEW) +
+        '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
         '<p id="abp-legacy-tier-note" hidden>Only showing matches for the legacy filter in this link. <button type="button" id="abp-clear-legacy-tier">Remove old filter</button></p>\n'
         '<details class="abp-search-assist" id="catalogue-assist">'
         '<summary>Help me find a work</summary>'

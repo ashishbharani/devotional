@@ -68,3 +68,23 @@ html.abp-spacing .abp-feedback-dialog { line-height: 1.75; letter-spacing: .04em
   }
   body:has(.abp-feedback-float) { padding-bottom: 0; }
 }
+
+/* Utility help follows the tool, not a decorative rail or floating overlay. */
+html:has(meta[name="hdc-cinematic-review"]) .sc-room-layout:has(> .sc-utility-help) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sc-room-layout:has(> .sc-utility-help:not([data-tool-hub])) > .sc-room-main > .abp-sacred-intro {
+  display: none;
+}
+.sc-utility-help {
+  min-inline-size: 0; border-block-start: 1px solid var(--ll-edge, var(--abp-ink-3));
+  padding-block: .6rem; color: var(--abp-ink);
+}
+.md-typeset .sc-utility-help h2 { margin: 0 0 .35rem; font-size: 1rem; }
+.md-typeset .sc-utility-help p { margin: 0 0 .35rem; }
+.sc-utility-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.md-typeset .sc-utility-links a {
+  display: inline-flex; align-items: center; min-block-size: 44px;
+  text-decoration: underline; overflow-wrap: anywhere; max-inline-size: 100%;
+}
+.md-typeset .sc-utility-links a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

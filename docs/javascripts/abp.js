@@ -373,6 +373,7 @@
       const previousScroll = window.scrollY;
       const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
       const query = q.value.trim();
+      fullButton.hidden = !query;
       const hasFilter = Object.values(filters).some(Boolean);
       const known = identify(query);
       sourceCard(known, hasFilter);

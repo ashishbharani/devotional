@@ -327,6 +327,18 @@ try {
     await page.goto(`${base}hindu-calendar/`);
     await ready(page);
     assert.equal(await page.locator(".abp-panchang-calendar__card").count(), 31);
+    const position = await page.locator("[data-panchang-view='calendar']").evaluate((root) => {
+      const grid=root.querySelector("[data-calendar-grid]");
+      const settings=root.querySelector("#monthly-calendar-location");
+      const rail=root.closest(".sc-room-layout")?.querySelector(".sc-room-rail");
+      return {grid:grid.getBoundingClientRect().top, settings:settings.getBoundingClientRect().top,
+              rail:rail?.getBoundingClientRect().top, scenicGateway:!!rail?.closest(".sc-room-gateway")};
+    });
+    assert.ok(position.grid < position.settings && !position.scenicGateway,
+      "month dates follow month controls, not the large scenic gateway or location form");
+    await page.getByRole("link",{name:"Change location and calendar settings",exact:true}).press("Enter");
+    await page.waitForURL(`${base}hindu-calendar/#monthly-calendar-location`);
+    assert.equal(await page.locator("#monthly-calendar-location").evaluate(el=>document.activeElement===el),true);
     const oct3 = page.locator(".abp-panchang-calendar__card").filter({ has: page.locator("a[href*='date=2026-10-03']") });
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-compact-${width}.png`), fullPage: true });
