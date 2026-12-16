@@ -273,6 +273,31 @@ try {
   await page.waitForURL('**' + nextHref);
   await assertEventuallyHref(page.locator('.abp-pager__p'), '/devotional/' + middle[0]);
   console.log('PASS canonical pager: direct entry, refresh, anchor click, category boundary, endpoints');
+  for (const [width, javaScriptEnabled] of [[320, false], [1440, true]]) {
+    const guest = await browser.newContext({viewport:{width,height:900},javaScriptEnabled,serviceWorkers:'block'});
+    try {
+      const from = await guest.newPage();
+      assert((await from.goto(base + 'categories/01-deities-sub-deities-and-divine-forms/ganesha/')).ok());
+      const crumb = from.locator('.abp-crumbs a').last();
+      const room = (await crumb.innerText()).trim();
+      const parent = await crumb.evaluate(el => el.href);
+      assert.notEqual(parent,base,'the real category, not Home, is the parent');
+      const back = from.locator('.abp-pager__home');
+      assert.equal((await back.innerText()).trim(),'Back to ' + room);
+      assert.equal(await back.evaluate(el => el.href),parent);
+      await back.scrollIntoViewIfNeeded();
+      assert.ok(await back.evaluate(el => {
+        const rect=el.getBoundingClientRect();
+        return rect.left>=-1 && rect.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+1;
+      }),'long category label remains within its touch target');
+      await back.press('Enter');
+      await from.waitForURL(parent);
+      const index = from.getByRole('link',{name:'Back to Devotional Works',exact:true});
+      assert.equal(await index.evaluate(el => el.href),base+'master-index/');
+    } finally {await guest.close();}
+  }
+  console.log('PASS named catalogue Back links match breadcrumbs and work without JavaScript');
+
   for (const width of [320, 1440]) {
     await page.setViewportSize({width, height: 900});
     await page.locator('.abp-pager').scrollIntoViewIfNeeded();
