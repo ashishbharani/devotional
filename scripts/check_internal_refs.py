@@ -14,6 +14,24 @@ ASSETS = {"img": ("src",), "script": ("src",), "source": ("src",),
           "link": ("href",), "iframe": ("src",), "object": ("data",)}
 LINK_TAGS = {"a", "area"}
 
+# These exact routes are useful by direct entry, not destinations to add to
+# the ordinary navigation. Preserve them without waiving whole directories.
+DIRECT_ENTRY_EXCEPTIONS = {
+    "offline/index.html": "Service-worker fallback for unavailable navigation; not a menu destination.",
+    "welcome/index.html": "Optional direct-entry dawn scene; Home is the normal landing page.",
+}
+
+
+def classify_orphans(unreachable):
+    intentional, unexpected = {}, []
+    for name in unreachable:
+        if name in DIRECT_ENTRY_EXCEPTIONS:
+            intentional[name] = DIRECT_ENTRY_EXCEPTIONS[name]
+        else:
+            unexpected.append(name)
+    return intentional, unexpected
+
+
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -128,11 +146,14 @@ def main():
     print(f"Static Home-to-page navigation: {len(unreachable):,} indexable pages not reached by HTML links.")
     if args.orphan_report:
         args.orphan_report.write_text("".join(name + "\n" for name in unreachable), encoding="utf-8")
-    for name in unreachable[:25]:
-        print(f"  review direct-link or client-side entry point: {name}")
-    if len(unreachable) > 25:
-        print(f"  ({len(unreachable) - 25:,} additional pages not shown; use --orphan-report for the full list.)")
-    if issues:
+    intentional, unexpected = classify_orphans(unreachable)
+    for name, reason in intentional.items():
+        print(f"  deliberate direct entry: {name} ({reason})")
+    for name in unexpected[:25]:
+        print(f"  unexpected unreachable page: {name}")
+    if len(unexpected) > 25:
+        print(f"  ({len(unexpected) - 25:,} additional unexpected pages not shown; use --orphan-report for the full list.)")
+    if issues or unexpected:
         raise SystemExit(1)
 
 
