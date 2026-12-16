@@ -32,4 +32,28 @@ try {
   await ctx.close();
   console.log('PASS: Explore native filters, paths, search handoff and zero catalogue requests at '+width+'px');
  }
+
+ // Guides are visible, ordinary links; no JavaScript or catalogue data needed.
+ const guideContext = await browser.newContext({
+  viewport:{width:320,height:844}, javaScriptEnabled:false, serviceWorkers:'block'
+ });
+ const guidePage = await guideContext.newPage();
+ await guidePage.goto(base+'explore/');
+ const guides = guidePage.locator('#collection-reading-guides');
+ await guides.locator('summary').press('Enter');
+ assert.equal(await guides.getAttribute('open'),'');
+ const expected = ["guides/deities/","guides/rituals-and-worship/","guides/devotional-forms/","guides/festivals-and-observances/","guides/community-atlas/","guides/maheshwari/","guides/sacred-geography/","guides/sacred-shrines/","guides/scriptures-and-editions/","guides/manuscript-folios/","guides/saints-and-bhakti-poets/","guides/childrens-story-corner/"];
+ const links = guides.getByRole('link');
+ assert.equal(await links.count(),expected.length);
+ const actual = [];
+ for (const link of await links.all()) {
+  assert.ok(await link.isVisible());
+  actual.push(new URL(await link.getAttribute('href'),guidePage.url()).href);
+ }
+ assert.deepEqual(actual,expected.map(path=>new URL(path,base).href));
+ await guides.getByRole('link',{name:'Community Traditions Atlas',exact:true}).press('Enter');
+ await guidePage.waitForURL(new URL('guides/community-atlas/',base).href);
+ assert.ok(await guidePage.getByRole('heading',{name:'Community Traditions Atlas',exact:true,level:1}).isVisible());
+ await guideContext.close();
+ console.log('PASS: 12 native Explore guide links and keyboard navigation with JavaScript disabled at 320px');
 } finally {await browser.close();}
