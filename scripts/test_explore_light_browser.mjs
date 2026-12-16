@@ -19,8 +19,11 @@ try {
   assert.equal(await form.locator('button[type=submit]').count(),1);
   assert.equal(await form.locator('[name=w]').evaluate(input => {
     const form = input.form, submit = form.querySelector('button[type=submit]');
-    return Boolean(submit.compareDocumentPosition(form.querySelector('[name=category]')) & Node.DOCUMENT_POSITION_FOLLOWING);
-  }), true, 'Explore query and its action are ahead of optional filters');
+    const browse = form.querySelector('[aria-labelledby=hdc-explore-start-title]');
+    const filters = form.querySelector('[name=category]');
+    return Boolean(submit.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && Boolean(browse.compareDocumentPosition(filters) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), true, 'Explore opens with search and gives early access to popular links before extended filters');
   assert.equal(await form.locator('[name=category]').inputValue(),'1');
   assert.ok(await form.locator('[name=language] option').count()>1);
   assert.ok(await form.locator('[name=form] option').count()>1);
