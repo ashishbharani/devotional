@@ -11,13 +11,14 @@
     ['panchang', ['Panchang', 'panchang/']]
   ]);
   const matchPath = (target, path) => target.pathname === path.replace(/\/index\.html$/, '/');
-  function refresh() {
+  function refresh(event) {
     if (document.querySelector('[data-hdc-not-found]')) return;
     const readerUrl = new URL('reader/', home);
     const readerAvailable = [...document.querySelectorAll('#abp-navigation a[href]')]
       .some(link => link.href === readerUrl.href);
     try {
-      for (const [id, [, route]] of rooms) {
+      // A different tab may update the shortcut; never write its choice back.
+      if (event?.type !== 'storage') for (const [id, [, route]] of rooms) {
         const target = new URL(route, home);
         if ((id !== 'reader' || readerAvailable) && matchPath(target, location.pathname) &&
             (!target.hash || target.hash === location.hash)) {
@@ -50,6 +51,6 @@
   window.addEventListener('pageshow', refresh);
   window.addEventListener('hashchange', refresh);
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) refresh();
+    if (event.key === key || event.key === null) refresh(event);
   });
 })();

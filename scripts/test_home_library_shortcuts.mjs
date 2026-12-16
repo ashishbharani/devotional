@@ -100,6 +100,16 @@ try {
   await resumePage.getByRole("link", {name:"Read sacred texts", exact:true}).first().click();
   await resumePage.waitForURL(base + "library/");
   await resumePage.waitForFunction(key => localStorage.getItem(key) === "library", key);
+  const openFind = await resumeContext.newPage();
+  await resumePage.evaluate(() => window.addEventListener("storage", event => {
+    if (event.newValue === "find") document.documentElement.dataset.roomStorageSeen = "find";
+  }));
+  await openFind.goto(base+"find/");
+  await resumePage.waitForFunction(() => document.documentElement.dataset.roomStorageSeen === "find");
+  assert.equal(await openFind.evaluate(key => localStorage.getItem(key), key), "find", "open Library tab does not overwrite Find");
+  await openFind.close();
+  await resumePage.reload();
+  await resumePage.waitForFunction(key => localStorage.getItem(key) === "library", key);
   await resumePage.goto(base);
   await resumePage.getByRole("link", { name:"Resume: Library", exact:true }).waitFor();
   assert.equal(resumePage.url(), base, "a returning visit does not redirect");
@@ -132,6 +142,8 @@ try {
   console.log("PASS optional last-room shortcut from Home and Welcome, keyboard, invalid storage and storage denial");
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const page = await plain.newPage();
+  await page.goto(base + "welcome/");
+  assert.ok(await page.locator("[data-room-resume]").isHidden());
   await page.goto(base + "library/");
   assert.equal(await page.locator("[data-book-reader]").count(), 4);
   assert.equal(await page.getByRole("region", {name:"Read original texts here"}).getByRole("link").count(), 4);
