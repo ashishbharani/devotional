@@ -39,7 +39,7 @@ try {
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
         // Focus and press one locator in a single browser action. A previous
         // fragment jump may still be settling between separate tool calls.
-        await jump.evaluate(el => {
+        if (javaScriptEnabled) await jump.evaluate(el => {
           delete el.dataset.testFocusedEnter;
           el.addEventListener("keydown", event => {
             if (event.key === "Enter" && event.isTrusted && document.activeElement === el) {
@@ -48,7 +48,7 @@ try {
           }, {once:true});
         });
         await jump.press("Enter");
-        assert.equal(await jump.getAttribute("data-test-focused-enter"), "yes",
+        if (javaScriptEnabled) assert.equal(await jump.getAttribute("data-test-focused-enter"), "yes",
           `A trusted Enter did not reach the focused ${id} link at ${width}px (JS ${javaScriptEnabled})`);
         try {
           // A same-document fragment jump has no new page load to wait for.
