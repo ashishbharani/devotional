@@ -10,6 +10,14 @@
 <nav class="abp-pager" aria-label="Canonical content navigation" data-base="{{ config.extra.navigation_base }}"{% if m.get('abp_sections') %} data-sections='{{ m.abp_sections | tojson | forceescape }}'{% endif %}>
   {{ btn("abp_prev", "&lt;&lt; Previous", "abp-pager__p", "prev", "Previous page", "previous") }}
   <a class="abp-btn abp-pager__top" href="#" aria-label="Back to top of page" data-i18n="top" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('abp-still')?'auto':'smooth'});(document.querySelector('.md-content h1')||document.body).focus({preventScroll:true});return false">Top</a>
-  <a class="abp-btn abp-pager__home" href="{{ base_url }}/" data-i18n="home">Home</a>
+  {% if m.get('abp_category') and m.get('abp_category_url') %}
+    {% if page.url.rstrip('/') ~ '/' == m.abp_category_url %}
+      <a class="abp-btn abp-pager__home" href="{{ base_url }}/master-index/">Back to Devotional Works</a>
+    {% else %}
+      <a class="abp-btn abp-pager__home" href="{{ base_url }}/{{ m.abp_category_url | e }}">Back to {{ m.abp_category | e }}</a>
+    {% endif %}
+  {% else %}
+    <a class="abp-btn abp-pager__home" href="{{ base_url }}/" data-i18n="home">Home</a>
+  {% endif %}
   {{ btn("abp_next", "Next &gt;&gt;", "abp-pager__n", "next", "Next page", "next") }}
 </nav>
