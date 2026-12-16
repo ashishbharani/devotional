@@ -10,6 +10,20 @@
     if (!roots.length) return;
     roots.forEach(root => {
       root.dataset.panchangReady = "loading";
+      const monthSettings = root.querySelector("#monthly-calendar-location");
+      const monthSettingsLink = root.querySelector('a[href="#monthly-calendar-location"]');
+      if (monthSettings && monthSettingsLink) {
+        monthSettingsLink.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          // Keep the native fragment navigation (including its history and scroll).
+          // Material's instant navigation may scroll the fragment without focusing it.
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (monthSettings.isConnected && window.location.hash === monthSettingsLink.hash) {
+              monthSettings.focus({ preventScroll: true });
+            }
+          }));
+        });
+      }
       const changeCity = root.querySelector("[data-panchang-change-city]");
       const settings = root.querySelector("[data-hdc-panchang-settings]");
       const field = settings?.querySelector("[data-panchang-location]");
