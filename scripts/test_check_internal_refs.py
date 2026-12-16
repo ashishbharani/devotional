@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_internal_refs import audit
+from check_internal_refs import audit, classify_orphans
 
 
 class InternalReferenceTest(unittest.TestCase):
@@ -44,6 +44,20 @@ class InternalReferenceTest(unittest.TestCase):
         self.put("index.html", '<base href="/devotional/guide/"><a href="#keep">Jump</a>')
         self.put("guide/index.html", '<h2 id="keep">Here</h2>')
         self.assertFalse(audit(self.site)[1])
+
+    def test_public_orphan_classification_has_exact_exceptions(self):
+        self.put("index.html", '<a href="explore/">Explore</a>')
+        self.put("explore/index.html", '<details><summary>Guides</summary><a href="../guides/linked/">Read a guide</a></details>')
+        self.put("guides/linked/index.html", '<h1>A linked guide</h1>')
+        self.put("guides/unlinked/index.html", '<a href="../../">Home</a>')
+        self.put("offline/index.html", '<h1>Offline</h1>')
+        self.put("offline/future/index.html", '<p>A new page is not exempt merely because of its directory.</p>')
+        self.put("welcome/index.html", '<h1>Welcome</h1>')
+        unreachable = []
+        self.assertEqual(audit(self.site, unreachable=unreachable)[1], [])
+        intentional, unexpected = classify_orphans(unreachable)
+        self.assertEqual(set(intentional), {"offline/index.html", "welcome/index.html"})
+        self.assertEqual(unexpected, ["guides/unlinked/index.html", "offline/future/index.html"])
 
 
 if __name__ == "__main__":
