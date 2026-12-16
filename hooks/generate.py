@@ -959,6 +959,7 @@ def page_hindu_calendar(d):
         '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p>'
         '<h2 id="monthly-calendar-location" tabindex="-1">Location and calendar settings</h2>'
         + panchang_location_controls("calendar")
+        + '<p><a class="abp-btn" data-monthly-dates-jump href="#abp-calendar-month">Back to month dates</a></p>'
         + panchang_scope_navigation("hindu-calendar")
         + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
         + '</section>\n'
