@@ -15,13 +15,17 @@
       if (monthSettings && monthSettingsLink) {
         monthSettingsLink.addEventListener("click", (event) => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          // Keep the native fragment navigation (including its history and scroll).
-          // Material's instant navigation may scroll the fragment without focusing it.
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (monthSettings.isConnected && window.location.hash === monthSettingsLink.hash) {
-              monthSettings.focus({ preventScroll: true });
-            }
-          }));
+          // Handle this same-document jump before Material's delegated routing can
+          // treat its bare fragment as a new route and discard the selected date.
+          event.preventDefault();
+          event.stopPropagation();
+          const target = new URL(window.location.href);
+          target.hash = monthSettingsLink.hash;
+          if (target.href !== window.location.href) {
+            history.pushState(history.state, "", target);
+          }
+          monthSettings.focus({ preventScroll: true });
+          monthSettings.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
         });
       }
       const changeCity = root.querySelector("[data-panchang-change-city]");
