@@ -340,31 +340,20 @@ try {
     assert.ok(position.grid < position.settings && !position.scenicGateway,
       "month dates follow month controls, not the large scenic gateway or location form");
     const octoberUrl = page.url();
-    const settingsUrl = new URL(octoberUrl);
-    assert.match(settingsUrl.searchParams.get("date"), /^2026-10-/);
-    settingsUrl.hash = "monthly-calendar-location";
+    assert.equal(new URL(octoberUrl).searchParams.get("date"), "2026-10-03");
+    const entries = await page.evaluate(() => history.length);
     const liveGrid = await page.locator("[data-calendar-grid]").elementHandle();
-    await page.getByRole("button",{name:"Change location and calendar settings",exact:true}).press("Enter");
-    await page.waitForURL(settingsUrl.href);
-    await page.waitForFunction(() => document.activeElement?.id === "monthly-calendar-location", null, { timeout: 3500 });
-    assert.ok(await liveGrid.evaluate(el=>el===document.querySelector("[data-calendar-grid]")),
-      "a jump to settings must not replace the active month grid");
     const oct3 = page.locator(".abp-panchang-calendar__card").filter({ has: page.locator("a[href*='date=2026-10-03']") });
-    assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
-    await page.goBack();
-    await page.waitForURL(octoberUrl);
-    // Material's history navigation can report the URL and old ready marker
-    // before the restored month's asynchronous calculation replaces the grid.
-    await page.waitForFunction((expected) => {
-      const root=document.querySelector("[data-panchang-view='calendar']");
-      const grid=root?.querySelector("[data-calendar-grid]");
-      const cards=Array.from(grid?.querySelectorAll(".abp-panchang-calendar__card") ?? []);
-      const selected=cards.find(card=>card.querySelector("a[href*='date=2026-10-03']"));
-      return location.href===expected &&
-        root?.querySelector("[data-panchang-status]")?.dataset.state==="ready" &&
-        root?.querySelector("[data-calendar-month]")?.value==="10" &&
-        cards.length===31 && selected?.querySelectorAll(".abp-panchang-calendar__transition").length===3;
-    }, octoberUrl, {timeout: 25000});
+    const goSettings=page.getByRole("button",{name:"Change location and calendar settings",exact:true});
+    const goDates=page.getByRole("button",{name:"Back to month dates",exact:true});
+    await goSettings.press("Enter");
+    await page.waitForFunction(() => document.activeElement?.id === "monthly-calendar-location");
+    await goDates.press("Space");
+    await page.waitForFunction(() => document.activeElement?.id === "abp-calendar-month");
+    assert.equal(page.url(), octoberUrl, "local commands retain the full dated URL");
+    assert.equal(await page.evaluate(() => history.length), entries, "local commands add no history entries");
+    assert.ok(await liveGrid.evaluate(el=>el===document.querySelector("[data-calendar-grid]")),
+      "the original computed month grid stays mounted in both directions");
     assert.equal(await page.locator("[data-calendar-month]").inputValue(), "10");
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-compact-${width}.png`), fullPage: true });
@@ -372,6 +361,31 @@ try {
     assert.deepEqual(await moonText(oct3), mumbaiMoon, "monthly and daily agree at the selected location");
     assert.equal(await oct3.locator("[data-panchang-muhurtas] dt").count(), 4);
     await checkLayout(page, `monthly ${width}`);
+    if (width===390) {
+      await goSettings.press("Enter");
+      await page.locator("[data-panchang-convention]").selectOption("purnimanta");
+      await page.waitForFunction(() => {
+        const root=document.querySelector("[data-panchang-view='calendar']");
+        return root?.querySelector("[data-panchang-setting=convention]")?.textContent==="Purnimanta" &&
+          root?.querySelector("[data-panchang-status]")?.dataset.state==="ready";
+      });
+      await goDates.press("Enter");
+      assert.equal(page.url(), octoberUrl);
+      assert.equal(await page.evaluate(() => history.length), entries);
+      await page.locator('[data-panchang-route="panchang"]').click();
+      await page.waitForURL("**/panchang/?date=2026-10-03");
+      await page.locator("[data-panchang-view='full']").waitFor({state:"visible"});
+      await page.goBack();
+      await page.waitForURL(octoberUrl);
+      await page.waitForFunction(() => {
+        const root=document.querySelector("[data-panchang-view='calendar']");
+        return root?.querySelector("[data-calendar-month]")?.value==="10" &&
+          root?.querySelector("[data-panchang-setting=convention]")?.textContent==="Purnimanta" &&
+          root?.querySelector("[data-panchang-status]")?.dataset.state==="ready" &&
+          root?.querySelectorAll(".abp-panchang-calendar__card").length===31;
+      }, null, {timeout:25000});
+      assert.equal(page.url(), octoberUrl, "real Back returns to the selected month");
+    }
     await page.evaluate(() => window.scrollTo(0, 0));
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-${width}.png`), fullPage: true });
     assert.deepEqual(errors, [], `no console errors at ${width}px`);
@@ -388,6 +402,11 @@ try {
     await fallback.press("Enter");
     await staticMonth.waitForURL(`${base}hindu-calendar/?date=2026-10-03#monthly-calendar-location`);
     assert.ok(await staticMonth.locator("#monthly-calendar-location").isVisible());
+    const datesFallback = staticMonth.getByRole("link", {name:"Back to month dates",exact:true});
+    assert.equal(await datesFallback.getAttribute("href"), "#abp-calendar-month");
+    await datesFallback.press("Enter");
+    await staticMonth.waitForURL(`${base}hindu-calendar/?date=2026-10-03#abp-calendar-month`);
+    assert.ok(await staticMonth.locator("#abp-calendar-month").isVisible());
     await noScript.close();
   }
   // Follow the actual cross-tool navigation; only a civil date is shared in URLs.

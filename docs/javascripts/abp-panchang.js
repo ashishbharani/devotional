@@ -5,31 +5,32 @@
   const moduleUrl = new URL("../assets/panchang/panchang-app.mjs", script.src).href;
   const siteRoot = new URL("../", script.src).href;
 
+  function enhanceMonthlyJump(root, selector, targetId) {
+    const link = root.querySelector(selector);
+    const target = root.querySelector("#" + targetId);
+    if (!link || !target) return;
+    // Keep native links without scripts. With scripts this is a local view
+    // command, so the dated URL, page history, and computed grid stay intact.
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = link.className;
+    button.textContent = link.textContent;
+    button.setAttribute("aria-controls", target.id);
+    button.addEventListener("click", () => {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    });
+    link.replaceWith(button);
+  }
+
   async function initialize() {
     const roots = document.querySelectorAll("[data-panchang-view]:not([data-panchang-ready])");
     if (!roots.length) return;
     roots.forEach(root => {
       root.dataset.panchangReady = "loading";
-      const monthSettings = root.querySelector("#monthly-calendar-location");
-      const monthSettingsLink = root.querySelector("a[data-monthly-settings-jump]");
-      if (monthSettings && monthSettingsLink) {
-        // A native link still works without JS. With JS, use a local command
-        // rather than an anchor that Material can route as a separate page.
-        const jump = document.createElement("button");
-        jump.type = "button";
-        jump.className = monthSettingsLink.className;
-        jump.textContent = monthSettingsLink.textContent;
-        jump.setAttribute("aria-controls", monthSettings.id);
-        jump.addEventListener("click", () => {
-          const target = new URL(window.location.href);
-          target.hash = monthSettings.id;
-          if (target.href !== window.location.href) {
-            history.pushState(history.state, "", target);
-          }
-          monthSettings.focus({ preventScroll: true });
-          monthSettings.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
-        });
-        monthSettingsLink.replaceWith(jump);
+      if (root.dataset.panchangView === "calendar") {
+        enhanceMonthlyJump(root, "a[data-monthly-settings-jump]", "monthly-calendar-location");
+        enhanceMonthlyJump(root, "a[data-monthly-dates-jump]", "abp-calendar-month");
       }
       const changeCity = root.querySelector("[data-panchang-change-city]");
       const settings = root.querySelector("[data-hdc-panchang-settings]");
