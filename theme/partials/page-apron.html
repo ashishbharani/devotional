@@ -1,6 +1,6 @@
 {# Extend site structure without duplicating book text, forms, inputs or table rows. #}
 {% set tool_first = route in ['find/', 'panchang/'] %}
-{% set gateway = route in ['find/', 'library/', 'panchang/', 'hindu-calendar/', 'date-converter/'] %}
+{% set gateway = route in ['find/', 'library/', 'panchang/', 'date-converter/'] %}
 <div class="sc-room-layout sc-room-{{ living_scene }}{% if gateway %} sc-room-gateway{% endif %}">
   {% if gateway and not tool_first %}{% include "partials/sanctuary-rail.html" %}{% endif %}
   <div class="sc-room-main" id="sc-main-tools">

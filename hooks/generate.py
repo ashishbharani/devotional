@@ -947,9 +947,7 @@ def page_hindu_calendar(d):
     return titlebar("Hindu Monthly Calendar", "Tithi and supported observances by civil month", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
-        + panchang_scope_navigation("hindu-calendar")
-        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
-        + panchang_location_controls("calendar")
+        + '<p><a href="#monthly-calendar-location">Change location and calendar settings</a></p>'
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
         f'<label for="abp-calendar-month"><span class="abp-sr">Month</span><select id="abp-calendar-month" data-calendar-month>{month_options}</select></label>'
@@ -958,7 +956,12 @@ def page_hindu_calendar(d):
         + panchang_status()
         + f'<div class="abp-panchang-calendar__weekdays" aria-hidden="true">{weekdays}</div>'
         '<div class="abp-panchang-calendar__grid" data-calendar-grid aria-label="Hindu monthly calendar"></div>'
-        '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p></section>\n'
+        '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p>'
+        '<h2 id="monthly-calendar-location" tabindex="-1">Location and calendar settings</h2>'
+        + panchang_location_controls("calendar")
+        + panchang_scope_navigation("hindu-calendar")
+        + ('<p><a class="abp-btn" href="../tools/seasonal-practice/">Browse practices by season</a></p>' if PRACTICE_PREVIEW else "")
+        + '</section>\n'
     )
 
 

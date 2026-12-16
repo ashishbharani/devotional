@@ -7,7 +7,7 @@ await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.o
 const browser=await chromium.launch(),base='http://127.0.0.1:4364/devotional/',key='hdc-reader-v1';
 await mkdir('work/reader-books',{recursive:true});
 try{
- for(const width of [375,768,1440])for(const theme of ['abp-light','abp-dark']){
+ for(const width of [320,390,768,1440])for(const theme of ['abp-light','abp-dark']){
   const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
@@ -21,6 +21,14 @@ try{
   await page.waitForURL(base+'reader/bhagavad-gita/');
   await page.waitForFunction(()=>document.querySelectorAll('[data-book-contents] a').length===18);
   assert.equal(await page.getByRole('link',{name:/^Chapter \d+$/}).count(),18);
+
+  await page.goto(base+'reader/bhagavad-gita/chapter-1/');
+  const first=page.locator('#gita-1-1 .hdc-verse');
+  assert.match(await first.textContent(),/धर्मक्षेत्रे/);
+  assert.ok((await first.boundingBox()).y < (await page.locator('[data-reader-select]').boundingBox()).y,
+    'rendered original first verse precedes the optional chapter controls');
+  const firstJump=page.getByRole('link',{name:'Jump to first passage',exact:true});
+  await firstJump.press('Enter'); await page.waitForURL(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
   await page.goto(base+'reader/ramcharitmanas/');
   assert.equal(await page.locator('[data-book-contents] a').count(),7);
   await page.goto(base+'reader/bhagavad-gita/chapter-13/#gita-13-35');
@@ -67,6 +75,9 @@ try{
  await page.goto(base+'reader/bhagavad-gita/chapter-2/');assert.equal(await page.locator('[data-reader-global-continue]').isVisible(),false);assert.equal(await page.locator('[data-reader-history-items] a').count(),0);
  await context.close();
  const noJS=await browser.newContext({javaScriptEnabled:false}),staticPage=await noJS.newPage();
+ await staticPage.goto(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
+ assert.match(await staticPage.locator('#gita-1-1 .hdc-verse').textContent(),/धर्मक्षेत्रे/);
+ assert.equal(await staticPage.locator('#gita-1-1 a[href="#gita-1-1"]').count(),1);
  await staticPage.goto(base+'reader/ramcharitmanas/chapter-1/');assert.match(await staticPage.locator('.hdc-verse').first().textContent(),/वर्णानामर्थसंघानां/);assert.ok(await staticPage.getByRole('link',{name:/Next reading page/}).count());await noJS.close();
  console.log('PASS real-worker visited-book offline caching, cross-page continue, unsafe saved-link rejection and no-JS original text');
 }finally{await browser.close();server.kill();}
