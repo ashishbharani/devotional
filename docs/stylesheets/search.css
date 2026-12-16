@@ -140,3 +140,15 @@
 .hdc-discovery-query input { width: min(100%, 28rem); min-width: 0; min-height: 44px; box-sizing: border-box; }
 .hdc-discovery-filters label { display: block; margin-block-start: .45rem; }
 .hdc-discovery-filters select { display: block; inline-size: 100%; min-height: 44px; }
+
+@media(max-width:34em) {
+  .md-typeset [data-discovery] .hdc-discovery-query {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .1rem .25rem;
+    align-items: end;
+  }
+  .md-typeset [data-discovery] .hdc-discovery-query label { grid-column: 1 / -1; }
+  .md-typeset [data-discovery] .hdc-discovery-query button { padding-inline: .4rem; }
+  .md-typeset [data-discovery] .hdc-early-content { margin-block: .26rem; padding-block: .18rem; }
+  .md-typeset [data-discovery] .hdc-early-content ul { row-gap: 0; }
+}
