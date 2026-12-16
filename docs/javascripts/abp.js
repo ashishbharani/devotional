@@ -54,6 +54,7 @@
       .flatMap(group => Object.keys(group.sources).map(id => [id, group])));
     let data = quick, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     let forceFull = initialParams.get('full') === '1';
+    let pendingReturn = null;
     const langOrder = data.langs.map((l, i) => [l, i]).sort((a, b) => a[0].localeCompare(b[0]));
     lang.insertAdjacentHTML("beforeend", langOrder.map(([l, i]) => `<option value="${i}">${esc(l || "—")}</option>`).join(""));
     const offeredForms = new Set();
@@ -257,6 +258,18 @@
       out.querySelectorAll('.abp-work-title').forEach(title => { title.innerHTML = highlight(title.textContent, q.value); });
       shown += next.length;
       more.hidden = shown >= hits.length;
+      // A language change can supersede the initial results request. Restore
+      // from whichever matching render actually displays results.
+      if (pendingReturn && shown) {
+        const entry = pendingReturn, revision = sequence;
+        requestAnimationFrame(() => {
+          if (pendingReturn === entry && revision === sequence && root.isConnected &&
+              location.href === entry.href && q.value === entry.query) {
+            pendingReturn = null;
+            window.scrollTo({ top: entry.y, behavior: 'instant' });
+          }
+        });
+      }
       if (hits.length) status.textContent = quickMode
         ? `${hits.length.toLocaleString()} exact ${hits.length === 1 ? 'result' : 'results'} · ${shown.toLocaleString()} ${t("shown")}`
         : `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
@@ -590,16 +603,11 @@
       sessionStorage.removeItem(findReturnKey);
     } catch { /* navigation remains native when session storage is unavailable */ }
     if (!traversed || !(Date.now() - returnEntry?.time < 30 * 60 * 1000)) returnEntry = null;
-    const initialRender = run(matchesInitialQuery ? false : 'replace', matchesInitialQuery);
-    const initialRevision = sequence;
     if (matchesInitialQuery && returnEntry?.href === returnHref && Number.isFinite(returnEntry.y)) {
-      void initialRender.then(() => requestAnimationFrame(() => {
-        if (root.isConnected && sequence === initialRevision && location.href === returnHref) {
-          window.scrollTo({ top: returnEntry.y, behavior: 'instant' });
-        }
-      }));
+      pendingReturn = { ...returnEntry, query: q.value };
     }
-    if (!location.hash && document.activeElement === document.body &&
+    run(matchesInitialQuery ? false : 'replace', matchesInitialQuery);
+    if (!pendingReturn && !location.hash && document.activeElement === document.body &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }
 
