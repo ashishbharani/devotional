@@ -140,6 +140,13 @@ try {
     await page.goto(base + 'find/');
     const input = page.locator('#abp-q');
     assert.equal(full.length, 0, 'blank Find must not request the full index pair');
+    assert.ok(await page.locator('label[for=abp-q]').isVisible());
+    assert.equal(await page.locator('.abp-finder__controls').getByRole('button',{name:'Search',exact:true}).count(),1);
+    assert.ok(await page.locator('#abp-full-search').isHidden(), 'blank Find has one primary search action');
+    assert.equal(await input.evaluate(el => {
+      const filter = document.querySelector('#abp-advanced-filters');
+      return Boolean(el.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }), true, 'filters follow the query and its primary action');
     await input.fill('हनुमान चालीसा');
     await page.locator('#abp-results tr').first().waitFor();
     const source = page.locator('#abp-exact-source');
