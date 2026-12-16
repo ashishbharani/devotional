@@ -61,6 +61,36 @@ html.abp-hc [data-md-color-scheme="abp-dark"] .eph { --eph-panel: #000; --eph-in
   .eph-definition dd { margin-bottom: .5rem; }
   .md-typeset .eph-table tbody th { max-width: 125px; white-space: normal; }
 }
+/* Phone cards keep the native header relationships and display the label next
+   to each value. Desktop, print, and monthly comparison keep the wide table. */
+.eph-cell-label, .eph-hint-cards { display: none; }
+@media screen and (max-width: 600px) {
+  .eph [data-ephemeris-view="instant"] .eph-scroll { max-height: none; overflow: visible; border: 0; }
+  .eph [data-ephemeris-view="instant"] .eph-hint-scroll { display: none; }
+  .eph [data-ephemeris-view="instant"] .eph-hint-cards { display: inline; }
+  .md-typeset .eph-table--instant { display: block; width: 100%; min-width: 0; position: relative; }
+  .md-typeset .eph-table--instant caption, .md-typeset .eph-table--instant tbody { display: block; }
+  .md-typeset .eph-table--instant caption { overflow-wrap: anywhere; }
+  .md-typeset .eph-table--instant thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .md-typeset .eph-table--instant tbody tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 .65rem; border: 1px solid var(--eph-border); border-radius: .35rem;
+  }
+  .md-typeset .eph-table--instant tbody tr > :is(th,td) {
+    display: block; position: static; min-width: 0; max-width: none; padding: .55rem .6rem;
+    border: 0; white-space: normal; overflow-wrap: anywhere; background: transparent;
+  }
+  .md-typeset .eph-table--instant tbody tr > th {
+    grid-column: 1 / -1; border-bottom: 1px solid var(--eph-border);
+  }
+  .md-typeset .eph-table--instant tbody tr.eph-separator > th {
+    border-bottom: 0; background: #243654; color: #fff6df;
+  }
+  .eph-table--instant .eph-cell-label { display: block; font-weight: 700; margin-bottom: .15rem; }
+}
 @media print {
   .eph-controls, .eph-tabs, .eph-export, .eph-about, .eph-status, .eph-hero { display: none !important; }
   .eph-scroll { overflow: visible; max-height: none; }
