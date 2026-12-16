@@ -303,7 +303,14 @@ try {
     await page.setViewportSize({width, height: 900});
     await page.locator('.abp-pager').scrollIntoViewIfNeeded();
     for (const control of await page.locator('.abp-pager .abp-btn').all()) {
-      assert.ok((await control.boundingBox()).height >= 44);
+      const measured = await control.evaluate(el => {
+        const style = getComputedStyle(el), box = el.getBoundingClientRect();
+        return {label:el.textContent.trim(), height:box.height, minimum:style.minHeight, transform:style.transform};
+      });
+      // Chromium can return 43.999999 for a 44px computed box after resize.
+      // Allow floating-point noise only, not a real reduction in tap size.
+      assert.ok(measured.height + 0.001 >= 44,
+        `Pager control is shorter than 44px at width ${width}: ${JSON.stringify(measured)}`);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (shots) await page.screenshot({path:path.join(shots, `section-pager-${width}.png`)});
