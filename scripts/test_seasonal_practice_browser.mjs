@@ -37,24 +37,54 @@ try {
         const href = await jump.getAttribute("href");
         assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
-        // Focus and press one locator in a single browser action. A previous
-        // fragment jump may still be settling between separate tool calls.
-        if (javaScriptEnabled) await jump.evaluate(el => {
-          delete el.dataset.testFocusedEnter;
-          el.addEventListener("keydown", event => {
-            if (event.key === "Enter" && event.isTrusted && document.activeElement === el) {
-              el.dataset.testFocusedEnter = "yes";
+        // URL polling can see a new fragment before its queued hashchange and
+        // browser focus updates have run. Let that navigation complete before
+        // moving focus to the next season; retain evidence from real Enter.
+        if (javaScriptEnabled) await jump.evaluate((el, expected) => {
+          window.__seasonJumpTrace = {entered:false, hashChanged:false, events:[]};
+          const trace = window.__seasonJumpTrace;
+          const record = event => {
+            if (trace.events.length >= 30) return;
+            trace.events.push({
+              type:event.type, key:event.key, trusted:event.isTrusted,
+              target:event.target?.id || event.target?.getAttribute?.("href") || event.target?.nodeName,
+              active:document.activeElement?.id || document.activeElement?.getAttribute("href") || document.activeElement?.nodeName,
+            });
+          };
+          for (const type of ["focusin", "focusout", "keydown"]) {
+            document.addEventListener(type, record, true);
+          }
+          const onEnter = event => {
+            if (event.key === "Enter" && event.target === el && event.isTrusted &&
+                document.activeElement === el) trace.entered = true;
+          };
+          document.addEventListener("keydown", onEnter, true);
+          const onHashChange = event => {
+            record(event);
+            if (event.isTrusted && new URL(event.newURL).hash === expected) {
+              requestAnimationFrame(() => { trace.hashChanged = true; });
             }
-          }, {once:true});
-        });
+          };
+          window.addEventListener("hashchange", onHashChange);
+          trace.cleanup = () => {
+            for (const type of ["focusin", "focusout", "keydown"]) document.removeEventListener(type, record, true);
+            document.removeEventListener("keydown", onEnter, true);
+            window.removeEventListener("hashchange", onHashChange);
+          };
+        }, expected);
         await jump.press("Enter");
-        if (javaScriptEnabled) assert.equal(await jump.getAttribute("data-test-focused-enter"), "yes",
-          `A trusted Enter did not reach the focused ${id} link at ${width}px (JS ${javaScriptEnabled})`);
         try {
-          // A same-document fragment jump has no new page load to wait for.
           await page.waitForURL(url => url.hash === expected, {waitUntil:"commit", timeout:4000});
+          if (javaScriptEnabled) {
+            await page.waitForFunction(() => window.__seasonJumpTrace.hashChanged, null, {timeout:4000});
+            assert.equal(await page.evaluate(() => window.__seasonJumpTrace.entered), true,
+              "A trusted Enter must reach the focused link");
+          }
         } catch (error) {
-          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}`, {cause:error});
+          const trace = javaScriptEnabled ? await page.evaluate(() => window.__seasonJumpTrace?.events) : [];
+          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}; events: ${JSON.stringify(trace)}`, {cause:error});
+        } finally {
+          if (javaScriptEnabled) await page.evaluate(() => window.__seasonJumpTrace?.cleanup());
         }
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
       };
