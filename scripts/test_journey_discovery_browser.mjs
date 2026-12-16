@@ -64,7 +64,8 @@ try{
  assert.ok(anchor,'canonical work anchor exists');
  await page.evaluate(id=>{const url=new URL(location.href);url.searchParams.set('privateToken','synthetic-private');url.hash=id;history.replaceState(history.state,'',url);},anchor);
  await page.locator('[data-page-share]').click();await page.locator('[data-page-share-link]:visible').waitFor();
- assert.equal(await page.locator('[data-page-share-link] input').inputValue(),canonical+'#'+anchor,'share exact canonical work, omit unrelated query');
+ const workShare=await page.locator('[data-page-share-link] input').inputValue();
+ assert.equal(workShare,canonical+'#'+anchor,'share exact canonical work, omit unrelated query');
  await page.evaluate(()=>{const url=new URL(location.href);url.hash='synthetic-private-fragment';history.replaceState(history.state,'',url);});
  await page.locator('[data-page-share]').click();await page.locator('[data-page-share-link]:visible').waitFor();
  assert.equal(await page.locator('[data-page-share-link] input').inputValue(),canonical,'unknown fragment is omitted');
@@ -77,6 +78,36 @@ try{
  await page.goto(base+'reader/bhagavad-gita/chapter-1/');
  assert.equal(await page.locator('[data-share-page]').count(),0,'Reader chapters use their dedicated private-safe sharing');
  assert.equal(await page.locator('[data-reader-share]').count(),1);
+ await page.goto(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');
+ await page.locator('[data-reader-options] > summary').click();
+ await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});});
+ await page.locator('[data-reader-share]').click();
+ await page.locator('[data-reader-link]:visible').waitFor();
+ const verseShare=await page.locator('[data-reader-link] input').inputValue();
+ assert.equal(verseShare,base+'reader/bhagavad-gita/chapter-2/#gita-2-47');
+ for(const [url,id] of [[workShare,anchor],[verseShare,'gita-2-47']]){
+  const visitor=await browser.newContext({serviceWorkers:'block',javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try {
+   const landing=await visitor.newPage();
+   assert((await landing.goto(url)).ok());
+   assert.equal(new URL(landing.url()).hash,'#'+id);
+   await landing.locator(`[id="${id}"]`).waitFor({state:'attached'});
+  } finally {await visitor.close();}
+ }
+ await page.goto(base+'hindu-calendar/?date=2026-10-03');
+ const dayLink=page.locator('a[href*="panchang/"][href*="date=2026-10-03"]').first();
+ await dayLink.waitFor();
+ const dayShare=new URL(await dayLink.getAttribute('href'),page.url());
+ assert.equal(dayShare.pathname,new URL('panchang/',base).pathname);
+ assert.deepEqual([...dayShare.searchParams], [['date','2026-10-03']]);
+ const dateVisitor=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
+ try {
+  const landing=await dateVisitor.newPage();
+  assert((await landing.goto(dayShare.href)).ok());
+  await landing.waitForFunction(()=>document.querySelector('[data-panchang-date]')?.value==='2026-10-03' &&
+    document.querySelector('[data-panchang-status]')?.dataset.state==='ready');
+ } finally {await dateVisitor.close();}
+ console.log('PASS actual shared work, verse and calendar-day links in separate fresh guest contexts');
  await page.evaluate(()=>localStorage.setItem('hdc-journey-state-v1','{bad-json'));
  await page.goto(base+'journeys/');assert.equal(await page.locator('[data-routine-minutes]').inputValue(),'5');
  await page.locator('[data-journal]').fill('Unsent synthetic draft');

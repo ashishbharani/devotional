@@ -72,6 +72,11 @@ try {
   await page.getByText('Clear saved chapters', {exact: true}).click();
   const clear = page.getByRole('button', {name: 'Clear all stored chapters'});
   assert(await clear.isDisabled());
+  const scopeId = await clear.getAttribute('aria-describedby');
+  assert.equal(scopeId, 'offline-shelf-clear-scope');
+  const scope = await page.locator('#offline-shelf-clear-scope').innerText();
+  assert.match(scope, /only the offline copies stored on this shelf/);
+  assert.match(scope, /keeps your bookmarks, reading progress, preferences and files/);
   await page.getByRole('checkbox', {name: 'Remove every chapter stored on this shelf'}).check();
   await clear.click();
   await page.getByText('Your Offline Shelf is empty.').waitFor();

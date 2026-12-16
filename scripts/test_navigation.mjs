@@ -273,11 +273,44 @@ try {
   await page.waitForURL('**' + nextHref);
   await assertEventuallyHref(page.locator('.abp-pager__p'), '/devotional/' + middle[0]);
   console.log('PASS canonical pager: direct entry, refresh, anchor click, category boundary, endpoints');
+  for (const [width, javaScriptEnabled] of [[320, false], [1440, true]]) {
+    const guest = await browser.newContext({viewport:{width,height:900},javaScriptEnabled,serviceWorkers:'block'});
+    try {
+      const from = await guest.newPage();
+      assert((await from.goto(base + 'categories/01-deities-sub-deities-and-divine-forms/ganesha/')).ok());
+      const crumb = from.locator('.abp-crumbs a').last();
+      const room = (await crumb.textContent()).trim();
+      const parent = await crumb.evaluate(el => el.href);
+      assert.notEqual(parent,base,'the real category, not Home, is the parent');
+      const back = from.locator('.abp-pager__home');
+      assert.equal((await back.textContent()).trim(),'Back to ' + room);
+      assert.equal(await back.evaluate(el => el.href),parent);
+      await back.scrollIntoViewIfNeeded();
+      assert.ok(await back.evaluate(el => {
+        const rect=el.getBoundingClientRect();
+        return rect.left>=-1 && rect.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+1;
+      }),'long category label remains within its touch target');
+      await back.press('Enter');
+      await from.waitForURL(parent);
+      const index = from.locator('.abp-pager__home');
+      assert.equal((await index.textContent()).trim(),'Back to Devotional Works');
+      assert.equal(await index.evaluate(el => el.href),base+'master-index/');
+    } finally {await guest.close();}
+  }
+  console.log('PASS named catalogue Back links match breadcrumbs and work without JavaScript');
+
   for (const width of [320, 1440]) {
     await page.setViewportSize({width, height: 900});
     await page.locator('.abp-pager').scrollIntoViewIfNeeded();
     for (const control of await page.locator('.abp-pager .abp-btn').all()) {
-      assert.ok((await control.boundingBox()).height >= 44);
+      const measured = await control.evaluate(el => {
+        const style = getComputedStyle(el), box = el.getBoundingClientRect();
+        return {label:el.textContent.trim(), height:box.height, minimum:style.minHeight, transform:style.transform};
+      });
+      // Chromium can return 43.999999 for a 44px computed box after resize.
+      // Allow floating-point noise only, not a real reduction in tap size.
+      assert.ok(measured.height + 0.001 >= 44,
+        `Pager control is shorter than 44px at width ${width}: ${JSON.stringify(measured)}`);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (shots) await page.screenshot({path:path.join(shots, `section-pager-${width}.png`)});

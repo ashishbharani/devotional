@@ -36,16 +36,54 @@ try {
         const expected = "#" + id;
         const href = await jump.getAttribute("href");
         assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
-        await jump.focus();
-        assert.equal(await jump.evaluate(el => document.activeElement === el), true,
-          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled})`);
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
-        await page.keyboard.press("Enter");
+        // Material can set the fragment via history.pushState (no hashchange).
+        // Wait for its visible destination to settle before the next key;
+        // capture real focus/Enter events without pinning a replaced DOM node.
+        if (javaScriptEnabled) await jump.evaluate((el, expected) => {
+          window.__seasonJumpTrace = {entered:false, events:[]};
+          const trace = window.__seasonJumpTrace;
+          const record = event => {
+            if (trace.events.length >= 30) return;
+            trace.events.push({
+              type:event.type, key:event.key, trusted:event.isTrusted,
+              target:event.target?.id || event.target?.getAttribute?.("href") || event.target?.nodeName,
+              active:document.activeElement?.id || document.activeElement?.getAttribute("href") || document.activeElement?.nodeName,
+            });
+          };
+          for (const type of ["focusin", "focusout", "keydown"]) {
+            document.addEventListener(type, record, true);
+          }
+          const onEnter = event => {
+            const active = document.activeElement;
+            if (event.key === "Enter" && event.target === active && event.isTrusted &&
+                active?.matches("a") && new URL(active.href).hash === expected) trace.entered = true;
+          };
+          document.addEventListener("keydown", onEnter, true);
+          window.addEventListener("hashchange", record);
+          trace.cleanup = () => {
+            for (const type of ["focusin", "focusout", "keydown"]) document.removeEventListener(type, record, true);
+            document.removeEventListener("keydown", onEnter, true);
+            window.removeEventListener("hashchange", record);
+          };
+        }, expected);
+        await jump.press("Enter");
         try {
-          // A same-document fragment jump has no new page load to wait for.
           await page.waitForURL(url => url.hash === expected, {waitUntil:"commit", timeout:4000});
+          if (javaScriptEnabled) {
+            await page.waitForFunction(id => {
+              const rect = document.getElementById(id)?.getBoundingClientRect();
+              return rect && rect.top >= 0 && rect.top < innerHeight && rect.bottom > 0;
+            }, id, {timeout:4000});
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+            assert.equal(await page.evaluate(() => window.__seasonJumpTrace.entered), true,
+              "A trusted Enter must reach the focused link");
+          }
         } catch (error) {
-          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}`, {cause:error});
+          const trace = javaScriptEnabled ? await page.evaluate(() => window.__seasonJumpTrace?.events) : [];
+          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}; events: ${JSON.stringify(trace)}`, {cause:error});
+        } finally {
+          if (javaScriptEnabled) await page.evaluate(() => window.__seasonJumpTrace?.cleanup());
         }
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
       };
