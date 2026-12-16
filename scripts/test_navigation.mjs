@@ -121,6 +121,40 @@ try {
     }
   }
   console.log('PASS nested 404: shared navigation, neutral active state, and Home recovery with and without JavaScript');
+  // Real page controls must not sit behind the fixed mobile dock at enlarged text size.
+  const enlarged=await browser.newContext({viewport:{width:390,height:720},reducedMotion:'reduce',serviceWorkers:'block'});
+  try {
+    const page=await enlarged.newPage();
+    await page.goto(base+'tools/');
+    await page.locator('.hdc-bottom-navigation').waitFor({state:'visible'});
+    await page.addStyleTag({content:'html { font-size: 200% !important; }'});
+    await page.keyboard.press('Tab');
+    const placed=await page.evaluate(() => {
+      const dock=document.querySelector('.hdc-bottom-navigation').getBoundingClientRect();
+      const scrolling=document.scrollingElement;
+      for (const link of document.querySelectorAll('main article a[href]')) {
+        const b=link.getBoundingClientRect();
+        const top=scrollY+b.top-dock.top-3;
+        if (!b.width || !b.height || b.height>=dock.top-10 || top<0 ||
+            top+b.height+16>scrolling.scrollHeight-innerHeight ||
+            b.right<=dock.left || b.left>=dock.right) continue;
+        window.scrollTo({top,behavior:'instant'});
+        link.focus({preventScroll:true});
+        return {overlap:link.getBoundingClientRect().bottom>dock.top,
+          focused:document.activeElement===link, keyboard:link.matches(':focus-visible')};
+      }
+      return null;
+    });
+    assert.deepEqual(placed,{overlap:true,focused:true,keyboard:true},'the real keyboard target starts overlapped by the dock');
+    await page.waitForFunction(() => {
+      const box=document.activeElement.getBoundingClientRect();
+      const dock=document.querySelector('.hdc-bottom-navigation').getBoundingClientRect();
+      return document.activeElement.matches('main article a:focus-visible') && box.top>=0 && box.bottom<dock.top;
+    },null,{timeout:4000});
+  } finally {
+    await enlarged.close();
+  }
+  console.log('PASS enlarged phone text: focused Tools link is scrolled above the sticky dock');
   const landscape=await browser.newContext({
     viewport:{width:844,height:390}, hasTouch:true, reducedMotion:'reduce', serviceWorkers:'block'
   });
