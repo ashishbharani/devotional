@@ -51,11 +51,58 @@ try {
       assert.match(await recordingSearch.getAttribute('aria-label'), /^Hanuman Chalisa\b/);
       assert.equal(await recordingSearch.getAttribute('href'),
         'https://www.youtube.com/results?search_query=Hanuman+Chalisa');
+      // The real result link must land on this work, and a fresh guest may
+      // open the very same URL without any preceding Find history.
+      await result.locator('.where > a').click();
+      await page.waitForURL(url => url.pathname === source.pathname && url.hash === source.hash);
+      const target = page.locator(`[id="${source.hash.slice(1)}"]`);
+      await target.waitFor({state:'attached'});
+      await page.goBack();
+      await page.waitForURL(url => url.pathname === new URL('find/',base).pathname && url.searchParams.get('w') === phrase);
+      assert.equal(await page.locator('#abp-q').inputValue(),phrase);
+      await result.waitFor();
+      assert.equal(await result.count(),1);
+      if (width === 390) {
+        // Make the previous scroll position deterministic across viewports.
+        // In particular, the empty result state is normally too short to
+        // observe whether the restored search actually called scrollTo.
+        const previousY = await page.evaluate(() => {
+          const spacer = document.createElement('div');
+          spacer.style.height = '1000px';
+          document.body.append(spacer);
+          window.scrollTo({top:420,behavior:'instant'});
+          const y = window.scrollY;
+          const nativeScroll = window.scrollTo.bind(window);
+          window.__findRestoredY = null;
+          window.scrollTo = (...args) => {
+            if (args[0]?.behavior === 'instant') window.__findRestoredY = args[0].top;
+            return nativeScroll(...args);
+          };
+          const field = document.querySelector('#abp-q');
+          field.value = '';
+          field.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+          return y;
+        });
+        assert(previousY > 0);
+        await page.waitForURL(url => !url.searchParams.has('w'));
+        await page.evaluate(() => window.history.back());
+        await page.waitForURL(url => url.searchParams.get('w') === phrase);
+        await result.waitFor();
+        await page.waitForFunction(y => window.__findRestoredY === y,previousY);
+        const guestContext = await browser.newContext({javaScriptEnabled:false, viewport:{width,height:844}, serviceWorkers:'block'});
+        try {
+          const guest = await guestContext.newPage();
+          assert((await guest.goto(source.href)).ok());
+          assert.equal(new URL(guest.url()).hash,source.hash);
+          await guest.locator(`[id="${source.hash.slice(1)}"]`).waitFor({state:'attached'});
+        } finally { await guestContext.close(); }
+      }
+
     } finally {
       release();
       await context.close();
     }
-    console.log('PASS header-to-Find handoff with unavailable suggestions at '+width+'px');
+    console.log('PASS header-to-Find, exact work landing and browser Back at '+width+'px');
   }
   const context = await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block'});
   const page = await context.newPage();
