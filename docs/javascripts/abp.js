@@ -497,6 +497,19 @@
       if (!hits.length) offerFilterRemoval();
     }
 
+    // Save only ordinary same-tab work links, on the existing Find history entry.
+    // No shared URL, new tab, storage record or external link carries this state.
+    out.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest('a[href]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const target = new URL(link.href);
+      if (target.origin !== siteRoot.origin || !target.pathname.startsWith(siteRoot.pathname) ||
+          target.pathname === location.pathname) return;
+      history.replaceState({ ...history.state, abpFindReturn: { href: location.href, y: window.scrollY } }, '');
+    }, true);
+
     more.addEventListener("click", renderMore);
     combine?.addEventListener("change", () => { clearTimeout(timer); run(false, explicitlyRequested); });
     const submit = () => { clearTimeout(timer); run('push', true); };
@@ -557,7 +570,22 @@
     restore();
     q.value = draft.query; cat.value = draft.category;
     if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
-    run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false, draft.query === (initialParams.get('w') || ''));
+    const matchesInitialQuery = draft.query === (initialParams.get('w') || '');
+    const returnEntry = history.state?.abpFindReturn;
+    const returnHref = location.href;
+    if (returnEntry) {
+      const { abpFindReturn, ...remainingState } = history.state;
+      history.replaceState(remainingState, '');
+    }
+    const initialRender = run(matchesInitialQuery ? false : 'replace', matchesInitialQuery);
+    const initialRevision = sequence;
+    if (matchesInitialQuery && returnEntry?.href === returnHref && Number.isFinite(returnEntry.y)) {
+      void initialRender.then(() => {
+        if (root.isConnected && sequence === initialRevision && location.href === returnHref) {
+          window.scrollTo({ top: returnEntry.y, behavior: 'instant' });
+        }
+      });
+    }
     if (!location.hash && document.activeElement === document.body &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }
