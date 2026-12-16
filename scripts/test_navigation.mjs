@@ -133,15 +133,19 @@ try {
       const dock=document.querySelector('.hdc-bottom-navigation').getBoundingClientRect();
       const scrolling=document.scrollingElement;
       for (const link of document.querySelectorAll('main article a[href]')) {
+        if (link.tabIndex<0 || link.closest('[inert], [hidden]') ||
+            getComputedStyle(link).visibility!=='visible') continue;
         const b=link.getBoundingClientRect();
         const top=scrollY+b.top-dock.top-3;
         if (!b.width || !b.height || b.height>=dock.top-10 || top<0 ||
             top+b.height+16>scrolling.scrollHeight-innerHeight ||
             b.right<=dock.left || b.left>=dock.right) continue;
         window.scrollTo({top,behavior:'instant'});
+        const overlapped=link.getBoundingClientRect();
+        if (overlapped.top>=dock.bottom || overlapped.bottom<=dock.top) continue;
         link.focus({preventScroll:true});
-        return {overlap:link.getBoundingClientRect().bottom>dock.top,
-          focused:document.activeElement===link, keyboard:link.matches(':focus-visible')};
+        if (document.activeElement!==link) continue;
+        return {overlap:true,focused:true,keyboard:link.matches(':focus-visible')};
       }
       return null;
     });
