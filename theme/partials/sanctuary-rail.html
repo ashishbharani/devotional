@@ -1,3 +1,20 @@
+{% if route == 'japa-counter/' or (route.startswith('tools/') and route != 'tools/feedback/') %}
+{% set utility = {
+  'tools/': ('Help choosing a tool', 'Start with a task, such as reading, planning an observance or keeping count.', 'Jump to Help me choose', '#help-me-choose'),
+  'japa-counter/': ('Japa counter help', 'This counter stays in this browser. Sign-in is not needed.', 'Find a mantra or prayer', 'find/'),
+  'tools/install-help/': ('Installation help', 'You can keep using the website in your browser without installing the app.', '', ''),
+  'tools/offline-shelf/': ('Offline reading help', 'Save a chapter from Sacred Reader before going offline. YouTube links still need an internet connection.', 'Browse Bhagavad Gita chapters', 'reader/bhagavad-gita/'),
+  'tools/indian-ephemeris/': ('Calendar and timing help', 'For local sunrise, tithi and other observance timings, use Panchang.', 'Open today’s Panchang', 'panchang/')
+}.get(route, ('Help with this tool', '', '', '')) %}
+<aside class="sc-utility-help" aria-labelledby="sc-utility-help-title"{% if route == 'tools/' %} data-tool-hub{% endif %}>
+  <h2 id="sc-utility-help-title">{{ utility[0] }}</h2>
+  {% if utility[1] %}<p>{{ utility[1] }}</p>{% endif %}
+  <div class="sc-utility-links">
+    {% if utility[2] %}<a href="{{ utility[3] if utility[3].startswith('#') else utility[3] | url }}">{{ utility[2] }}</a>{% endif %}
+    <a href="{{ 'tools/feedback/' | url }}" data-utility-feedback data-feedback-open>Report an issue or suggest a change</a>
+  </div>
+</aside>
+{% else %}
 {# The sidebar is a real navigation aid, not a copy of the page heading. #}
 {% set journeys = {
  'discovery': ('Search desk', 'Find the right work', 'Search by title first, or browse by deity and tradition.', [('Ask the Library','ask-library/'),('Browse by deity','explore/'),('All devotional categories','master-index/')]),
@@ -30,3 +47,4 @@
     </nav>
   </div>
 </aside>
+{% endif %}
