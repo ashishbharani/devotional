@@ -121,6 +121,31 @@ try {
   assert.equal(await continueLibrary.getAttribute("href"), base+"library/");
   await continueLibrary.press("Enter");
   await resumePage.waitForURL(base + "library/");
+  // Activate the actual mobile Reader link in either rendered navigation shell.
+  const readerRoom = resumePage.locator('a:is([data-dock-route], [data-living-room="reader"])[href$="/reader/"]:visible');
+  await readerRoom.click();
+  await resumePage.waitForURL(base + "reader/");
+  await resumePage.waitForFunction(key => localStorage.getItem(key) === "reader", key);
+  await resumePage.goto(base);
+  const continueReader = resumePage.getByRole("link", {name:"Resume: Sacred Reader", exact:true});
+  await continueReader.waitFor();
+  assert.equal(resumePage.url(), base, "returning after Reader does not redirect");
+  assert.equal(await continueReader.getAttribute("href"), base + "reader/");
+  await continueReader.press("Enter");
+  await resumePage.waitForURL(base + "reader/");
+
+  // A utility is not the primary Tools room; its path/parameters never persist.
+  await resumePage.goto(base + "tools/indian-ephemeris/?from=fixture");
+  assert.equal(await resumePage.evaluate(key => localStorage.getItem(key), key), "reader");
+  await resumePage.goto(base + "tools/?from=fixture");
+  await resumePage.waitForFunction(key => localStorage.getItem(key) === "tools", key);
+  await resumePage.goto(base);
+  const continueTools = resumePage.getByRole("link", {name:"Resume: Tools", exact:true});
+  await continueTools.waitFor();
+  assert.equal(resumePage.url(), base, "returning after Tools does not redirect");
+  assert.equal(await continueTools.getAttribute("href"), base + "tools/", "only the canonical room URL is offered");
+  await continueTools.press("Enter");
+  await resumePage.waitForURL(base + "tools/");
   await resumePage.goto(base + "#darshan");
   await resumePage.waitForFunction(key => localStorage.getItem(key) === "darshan", key);
   await resumePage.goto(base + "welcome/");

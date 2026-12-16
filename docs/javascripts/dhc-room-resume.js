@@ -8,19 +8,21 @@
     ['find', ['Find', 'find/']],
     ['library', ['Library', 'library/']],
     ['reader', ['Sacred Reader', 'reader/']],
-    ['panchang', ['Panchang', 'panchang/']]
+    ['panchang', ['Panchang', 'panchang/']],
+    ['tools', ['Tools', 'tools/']]
   ]);
   const matchPath = (target, path) => target.pathname === path.replace(/\/index\.html$/, '/');
   function refresh(event) {
     if (document.querySelector('[data-hdc-not-found]')) return;
-    const readerUrl = new URL('reader/', home);
-    const readerAvailable = [...document.querySelectorAll('#abp-navigation a[href]')]
-      .some(link => link.href === readerUrl.href);
+    // The complete directory lists only routes emitted by this build. The
+    // visible primary rail/dock may differ across layouts and build profiles.
+    const directoryRoutes = new Set([...document.querySelectorAll('#abp-navigation a[href]')].map(link => link.href));
+    const isAvailable = (id, route) => (id !== 'reader' && id !== 'tools') || directoryRoutes.has(new URL(route, home).href);
     try {
       // A different tab may update the shortcut; never write its choice back.
       if (event?.type !== 'storage') for (const [id, [, route]] of rooms) {
         const target = new URL(route, home);
-        if ((id !== 'reader' || readerAvailable) && matchPath(target, location.pathname) &&
+        if (isAvailable(id, route) && matchPath(target, location.pathname) &&
             (!target.hash || target.hash === location.hash)) {
           if (localStorage.getItem(key) !== id) localStorage.setItem(key, id);
           break;
@@ -32,7 +34,7 @@
     let id;
     try { id = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
     const room = rooms.get(id);
-    if (!room || (id === 'reader' && !readerAvailable) ||
+    if (!room || !isAvailable(id, room[1]) ||
         (id === 'darshan' && location.hash === '#darshan')) {
       wrapper.hidden = true;
       wrapper.replaceChildren();
