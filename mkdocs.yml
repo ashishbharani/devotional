@@ -59,6 +59,7 @@ extra_javascript:
   - javascripts/universal-search.js
   - javascripts/section-pager.js
   - javascripts/navigation.js
+  - javascripts/dhc-room-resume.js
   - javascripts/abp-transliterate.js
   - javascripts/abp-i18n.js
   - javascripts/reader-translations.js
