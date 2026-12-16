@@ -25,9 +25,9 @@ try{
   await page.goto(base+'reader/bhagavad-gita/chapter-1/');
   const first=page.locator('#gita-1-1 .hdc-verse');
   assert.match(await first.textContent(),/धर्मक्षेत्रे/);
-  assert.ok((await first.boundingBox()).y < (await page.locator('[data-reader-select]').boundingBox()).y,
+  assert.ok((await first.boundingBox()).y < (await page.locator('[data-bookmark]').boundingBox()).y,
     'rendered original first verse precedes the optional chapter controls');
-  const firstJump=page.getByRole('link',{name:'Jump to first passage',exact:true});
+  const firstJump=page.locator('#gita-1-1').getByRole('link',{name:'Permanent passage link',exact:true});
   await firstJump.press('Enter'); await page.waitForURL(base+'reader/bhagavad-gita/chapter-1/#gita-1-1');
   await page.goto(base+'reader/ramcharitmanas/');
   assert.equal(await page.locator('[data-book-contents] a').count(),7);
