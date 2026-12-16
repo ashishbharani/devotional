@@ -45,7 +45,10 @@ try{
   await duration.focus();
   await p.keyboard.press('Home');
   assert.equal(await duration.inputValue(),'two-minutes');
-  assert(await p.getByRole('heading',{name:'2 minutes: Pause at Darshan'}).isVisible());
+  // Wait for the actual content switch, not just the native select value.
+  const twoMinuteHeading=p.getByRole('heading',{name:'2 minutes: Pause at Darshan'});
+  await twoMinuteHeading.waitFor({state:'visible',timeout:4000});
+  assert.equal(await p.getByRole('link',{name:'Read Bhagavad Gita 2.47'}).count(),0);
   const ganesha=p.getByRole('link',{name:'Darshan',exact:true}).first();
   assert.equal(await ganesha.getAttribute('target'),'_self');
   await ganesha.click();
