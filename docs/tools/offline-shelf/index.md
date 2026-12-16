@@ -17,8 +17,9 @@ Open a Bhagavad Gita chapter in Sacred Reader and choose **Save to Offline Shelf
 <p data-offline-action role="status"></p>
 <details class="hdc-practice-details" data-offline-clear hidden>
 <summary>Clear saved chapters</summary>
+<p id="offline-shelf-clear-scope">This removes only the offline copies stored on this shelf in this browser. It keeps your bookmarks, reading progress, preferences and files you downloaded separately.</p>
 <label><input type="checkbox" data-offline-consent> Remove every chapter stored on this shelf</label>
-<div class="hdc-practice-controls"><button type="button" data-offline-clear-confirm disabled>Clear all stored chapters</button></div>
+<div class="hdc-practice-controls"><button type="button" data-offline-clear-confirm aria-describedby="offline-shelf-clear-scope" disabled>Clear all stored chapters</button></div>
 </details>
 <section data-offline-reading hidden aria-labelledby="offline-reading-title">
 <h2 id="offline-reading-title" tabindex="-1" data-offline-reading-title></h2>
