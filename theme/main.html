@@ -123,15 +123,47 @@
 {% endblock %}
 
 {% block header %}
-<div class="abp-navigation-shell">
+<div class="abp-navigation-shell{% if living_brand %} abp-navigation-shell--living{% endif %}">
   {{ super() }}
-  <button class="abp-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="abp-navigation">☰</button>
+  {% if living_brand %}
+    {% set hdc_nav_route = page.url or '' %}
+    {% if hdc_nav_route.startswith('reader/') %}
+      {% set hdc_active_room = 'reader' %}
+    {% elif hdc_nav_route.startswith('library/') %}
+      {% set hdc_active_room = 'library' %}
+    {% elif hdc_nav_route in ['find/','ask-library/','a-z/','master-index/','explore/'] or hdc_nav_route.startswith('categories/') or hdc_nav_route.startswith('works/') or (page.meta and page.meta.abp_category) %}
+      {% set hdc_active_room = 'find' %}
+    {% elif hdc_nav_route in ['panchang/','hindu-calendar/','date-converter/','tools/indian-ephemeris/'] or hdc_nav_route.startswith('festivals/') %}
+      {% set hdc_active_room = 'panchang' %}
+    {% elif hdc_nav_route.startswith('tools/') or hdc_nav_route.startswith('practice/') or hdc_nav_route in ['japa-counter/','feedback/','journeys/'] %}
+      {% set hdc_active_room = 'tools' %}
+    {% elif page.is_homepage %}
+      {% set hdc_active_room = 'home' %}
+    {% else %}
+      {% set hdc_active_room = '' %}
+    {% endif %}
+    <div class="ll-nav-row">
+      {% include "partials/living-primary-navigation.html" %}
+      <button class="abp-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="abp-navigation"><span aria-hidden="true">☰</span><span class="ll-nav-toggle-word">More</span></button>
+    </div>
+    <noscript>
+      <details class="ll-nav-noscript">
+        <summary>More destinations</summary>
+        <ul>
+          <li><a href="{{ config.extra.navigation_base }}">Home</a></li>
+          <li><a href="{{ config.extra.navigation_base }}#darshan">Darshan</a></li>
+          <li><a href="{{ config.extra.navigation_base }}master-index/">Devotional Works</a></li>
+          <li><a href="{{ config.extra.navigation_base }}a-z/">A–Z Directory</a></li>
+          <li><a href="{{ config.extra.navigation_base }}about/">About</a></li>
+        </ul>
+      </details>
+    </noscript>
+  {% else %}
+    <button class="abp-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="abp-navigation">☰</button>
+  {% endif %}
   <button class="abp-menu-shade" type="button" aria-label="Close navigation" hidden tabindex="-1"></button>
   {% include "partials/abp-navigation.html" %}
 </div>
-{% if living_brand and page and not page.is_homepage %}
-{% include "partials/living-primary-navigation.html" %}
-{% endif %}
 {% include 'partials/hdc-bottom-navigation.html' %}
 <p class="abp-sr" id="hdc-install-announcement" role="status" aria-live="polite"></p>
 {% endblock %}

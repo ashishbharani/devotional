@@ -1,21 +1,7 @@
-{# The six entrance destinations stay distinct from the full catalogue menu. #}
+{# Wide-screen primary rooms. Narrow layouts use the bottom navigation instead. #}
 {% from 'partials/hdc-controls.html' import icon %}
-{% set r = page.url or '' %}
-{% if r.startswith('reader/') %}
-{% set section='reader' %}
-{% elif r.startswith('library/') %}
-{% set section='library' %}
-{% elif r in ['find/','ask-library/','a-z/','master-index/','explore/'] or r.startswith('categories/') or r.startswith('works/') %}
-{% set section='find' %}
-{% elif r in ['panchang/','hindu-calendar/'] or r.startswith('festivals/') %}
-{% set section='panchang' %}
-{% elif r.startswith('tools/') or r.startswith('practice/') or r in ['japa-counter/','date-converter/','feedback/'] %}
-{% set section='tools' %}
-{% else %}
-{% set section='' %}
-{% endif %}
 <nav class="ll-primary-rail" aria-label="Sanctuary navigation">
 {% for key, target, label, glyph in [('darshan','#darshan','Darshan','DEVOTIONAL WORKS'),('find','find/','Find','FIND'),('library','library/','Library','SCRIPTURES & BOOKS'),('reader','reader/','Reader','READER'),('panchang','panchang/','Panchang','TODAY PANCHANG'),('tools','tools/','Tools','TOOLS')] %}
- <a href="{{ config.extra.navigation_base }}{{ target }}"{% if key == 'darshan' %} target="_self"{% endif %}{% if section == key %} aria-current="{{ 'page' if r == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
+ <a href="{{ config.extra.navigation_base }}{{ target }}"{% if key == 'darshan' %} target="_self"{% endif %}{% if hdc_active_room == key %} aria-current="{{ 'page' if hdc_nav_route == target else 'location' }}"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
 {% endfor %}
 </nav>
