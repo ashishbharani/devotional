@@ -5,14 +5,17 @@ description: Search existing devotional works or browse documented deities, trad
 
 # Explore the Collection
 
-Search for a work you know, or browse by deity, tradition or book.
-
 <section class="hdc-practice" data-discovery aria-label="Explore devotional works">
-<!-- HDC_DISCOVERY_START -->
 <form id="filters" action="../find/" method="get" role="search" aria-label="Explore existing works">
-<label>Title, deity or phrase <input type="search" name="w" placeholder="Try Hanuman Chalisa"></label>
+<div class="hdc-discovery-query">
+<label for="hdc-discovery-query">Title, deity or phrase</label>
+<input id="hdc-discovery-query" type="search" name="w" placeholder="Try Hanuman Chalisa">
+<button type="submit" aria-label="Search the existing collection">Search</button>
+</div>
+<!-- HDC_DISCOVERY_START -->
+<div class="hdc-discovery-filters">
 <!-- HDC_DISCOVERY_FILTERS -->
-<button type="submit">Search the existing collection</button>
+</div>
 </form>
 <p data-discovery-status role="status" hidden></p>
 <!-- HDC_DISCOVERY_PATHS -->

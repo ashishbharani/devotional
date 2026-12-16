@@ -67,6 +67,19 @@ try {
       assert(await p.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());
       await p.goto(base,{waitUntil:"domcontentloaded"});
     }
+    await p.goto(base+"reader/bhagavad-gita/chapter-1/",{waitUntil:"domcontentloaded"});
+    const firstVerse=p.locator("#gita-1-1 .hdc-verse");
+    assert.match(await firstVerse.textContent(),/धर्मक्षेत्रे/);
+    const firstBox=await firstVerse.boundingBox(), toolsBox=await p.locator("[data-bookmark]").boundingBox();
+    assert(firstBox && toolsBox && firstBox.y<toolsBox.y && firstBox.y<900, `verse before controls at ${width}px`);
+    await p.getByRole("link",{name:"Jump to first passage",exact:true}).press("Enter");
+    await p.waitForURL(base+"reader/bhagavad-gita/chapter-1/#gita-1-1");
+    await p.goto(base+"hindu-calendar/",{waitUntil:"domcontentloaded"});
+    const monthNav=await p.locator(".abp-panchang__monthnav").boundingBox();
+    const location=await p.locator("#monthly-calendar-location").boundingBox();
+    assert(monthNav && location && monthNav.y<location.y && monthNav.y<800, `month controls before settings at ${width}px`);
+    assert.equal(await p.locator(".sc-room-layout.sc-room-gateway").count(),0);
+    assert.equal(await p.locator(".sc-room-layout .sc-room-rail .sc-rail-art").count(),1,"monthly scene is retained as a rail");
     assert.deepEqual(errors,[]);
     await p.close();
   }

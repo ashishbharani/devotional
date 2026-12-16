@@ -128,6 +128,56 @@ try {
     }
   }
   assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  const utilityTests = [
+    ["japa-counter/", /Japa \/ Devotional Counter/i, "Japa counter help"],
+    ["tools/temple-directory/", /Temple Directory/i, "Help with this tool"],
+    ...(roundThree ? [["tools/install-help/", /Install on your phone or tablet/i, "Installation help"]] : []),
+    ...(offlineEnabled ? [["tools/offline-shelf/", /Offline Shelf/i, "Offline reading help"]] : [])
+  ];
+  for (const [width, javaScriptEnabled] of [[320, false], [390, true], [1440, true]]) {
+    const visitor = await browser.newPage({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:"block"});
+    try {
+      await visitor.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      for (const [route, title, help] of utilityTests) {
+        assert((await visitor.goto(base+route,{waitUntil:"load"})).ok());
+        const main = visitor.getByRole("main");
+        const content = main.getByRole("heading",{name:title,level:1});
+        assert(await content.isVisible());
+        assert(await main.getByRole("navigation",{name:"Tool navigation"}).getByRole("link",{name:"All tools",exact:true}).isVisible());
+        const assist = main.getByRole("complementary",{name:help,exact:true});
+        const report = assist.getByRole("link",{name:"Report an issue or suggest a change",exact:true});
+        assert.equal(await report.evaluate(a=>a.href),base+"tools/feedback/");
+        assert.equal(await visitor.locator(".sc-room-rail, .abp-feedback-float").count(),0,route);
+        assert(await assist.evaluate(a=>Boolean(a.compareDocumentPosition(document.querySelector(".sc-room-main"))&Node.DOCUMENT_POSITION_PRECEDING)));
+        assert(await report.evaluate(a=>a.getBoundingClientRect().height >= 44 && getComputedStyle(a).position !== "fixed"));
+        assert(await visitor.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),route+" at "+width);
+        await report.focus();
+        await visitor.keyboard.press("Enter");
+        if (javaScriptEnabled) {
+          const form = visitor.getByRole("dialog",{name:"Help Improve the Divine Hindu Cosmos",exact:true});
+          await form.waitFor({state:"visible"});
+          await visitor.keyboard.press("Escape");
+          await form.waitFor({state:"hidden"});
+          assert.equal(await report.evaluate(a=>document.activeElement===a),true,route+" returns keyboard focus");
+        } else {
+          await visitor.waitForURL(base+"tools/feedback/");
+          assert(await visitor.getByRole("heading",{name:"Suggestion / Report Issue",level:1,exact:true}).isVisible());
+        }
+      }
+      if(javaScriptEnabled){
+        await visitor.goto(base+"find/",{waitUntil:"load"});
+        await visitor.locator(".abp-feedback-float").waitFor({state:"visible"});
+        const toolLink = visitor.locator(".ll-primary-rail").getByRole("link",{name:"Tools",exact:true});
+        if(await toolLink.isVisible()){
+          await toolLink.click();
+          await visitor.waitForURL(base+"tools/");
+          await visitor.locator("[data-utility-feedback]").waitFor();
+          await visitor.locator(".abp-feedback-float").waitFor({state:"detached"});
+        }
+      }
+      console.log("PASS scoped utility help and keyboard feedback at "+width+"px (JS "+javaScriptEnabled+")");
+    } finally { await visitor.close(); }
+  }
   await phone.goto(base,{waitUntil:"domcontentloaded"});
   assert.equal(await phone.locator("html[data-still]").count(),1,"Pause must persist when returning home");
   await phone.locator("#screen-comfort").tap();

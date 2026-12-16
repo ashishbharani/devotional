@@ -94,6 +94,7 @@
       ? `${t("account")}: ${user.displayName || user.email || "Google"}`
       : t("signInGoogle");
     button.disabled = !authState.ready;
+    button.closest('.abp-account').toggleAttribute('data-account-ready', authState.ready && authState.configured);
     if (!user) {
       button.classList.remove("is-signed-in");
       button.setAttribute("aria-label", t("signInGoogle"));

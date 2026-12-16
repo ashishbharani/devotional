@@ -30,6 +30,7 @@ const browser = await chromium.launch();
 const shots = process.env.NAV_SCREENSHOTS;
 if (shots) await mkdir(shots, { recursive: true });
 try {
+  await checkCatalogueControls();
   for (const width of [320,360,390,414,768,1024,1280,1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -291,4 +292,50 @@ async function assertEventuallyHref(control, expected) {
   await control.page().waitForFunction(({selector, expected}) => document.querySelector(selector)?.getAttribute('href') === expected,
     {selector: '.abp-pager ' + (await control.getAttribute('class')).split(' ').find(x => x.startsWith('abp-pager__')).replace(/^/, '.'), expected});
   assert.equal(await control.getAttribute('href'), expected);
+}
+
+async function checkCatalogueControls() {
+  const category = 'categories/01-deities-sub-deities-and-divine-forms/';
+  for (const [width, javaScriptEnabled, dark] of [[320, false, false], [390, true, true], [1440, false, false]]) {
+    const context = await browser.newContext({
+      viewport: {width, height: 900}, javaScriptEnabled, serviceWorkers: 'block', reducedMotion: 'reduce'
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(base + category);
+      const forms = page.getByRole('navigation', {name: /^Forms of Ganesha$/i});
+      const links = forms.getByRole('link');
+      assert.ok(await links.count() > 10, 'actual Ganesha catalogue forms');
+      const sample = links.first();
+      if (dark) await page.locator('body').evaluate(el => el.setAttribute('data-md-color-scheme', 'abp-dark'));
+      for (const control of (await links.all()).slice(0, 12)) {
+        const box = await control.boundingBox();
+        const minimum = width <= 600 ? 44 : 36;
+        assert.ok(box && box.height >= minimum - 0.01 && box.width >= minimum - 0.01,
+          `${width}px ${await control.textContent()}: ${box?.width}×${box?.height}px`);
+        assert.equal(await control.evaluate(el => getComputedStyle(el).borderTopColor),
+          dark ? 'rgb(117, 154, 202)' : 'rgb(85, 114, 145)');
+      }
+      const href = await sample.evaluate(el => el.href);
+      await sample.locator('span[data-transliterate-ui]').evaluate(el => {
+        // Mixed-script stress test on the real native link; restore before navigation.
+        el.textContent = 'श्रीगणेशमङ्गलस्तोत्रमहागणपतिगणनाथस्तवनसंग्रह';
+      });
+      const metric = await sample.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const label = el.querySelector('span[data-transliterate-ui]');
+        return [box.left, box.right, label.scrollWidth, label.clientWidth,
+          document.documentElement.scrollWidth, document.documentElement.clientWidth];
+      });
+      assert.ok(metric[0] >= 0 && metric[1] <= width + 1 && metric[2] <= metric[3] + 1 &&
+        metric[4] <= metric[5] + 1, `Indic label fits without clipping at ${width}: ${metric}`);
+      await page.reload();
+      await sample.press('Enter');
+      await page.waitForURL(href);
+      const fragment = decodeURIComponent(new URL(href).hash.slice(1));
+      assert.ok(await page.evaluate(id => !!document.getElementById(id), fragment),
+        'keyboard reaches the original exact form anchor');
+      console.log(`PASS catalogue controls ${width}px: readable target, palette, Indic wrapping and keyboard handoff (${javaScriptEnabled ? 'JS' : 'no JS'})`);
+    } finally { await context.close(); }
+  }
 }

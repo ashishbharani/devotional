@@ -11,7 +11,8 @@
     const move = () => {
       const controls = ['.abp-account','.abp-language-btn'].map(selector => document.querySelector(selector)).filter(Boolean);
       if (matchMedia(compactQuery).matches) {
-        controls.filter(node => node.parentElement !== slot).forEach(node => slot.appendChild(node));
+        const livingShell = header.closest('.abp-navigation-shell--living');
+        controls.filter(node => node.parentElement !== slot && !(livingShell && node.matches('.abp-account'))).forEach(node => slot.appendChild(node));
       } else {
         const anchor = header.querySelector('[data-install-app]') || header.querySelector('.md-search');
         if (controls.some((node, i) => node.parentElement !== header || node.nextElementSibling !== (controls[i + 1] || anchor))) {
@@ -86,14 +87,16 @@
         routeMatch(activePath, url.pathname) === 'location';
     });
     const longest = Math.max(0, ...ancestors.map(link => new URL(link.href).pathname.length));
+    const livingShell = nav.closest('.abp-navigation-shell--living');
     for (const link of links) {
-      if (exact.includes(link)) link.setAttribute('aria-current', 'page');
+      if (livingShell) link.removeAttribute('aria-current');
+      else if (exact.includes(link)) link.setAttribute('aria-current', 'page');
       else if (!exact.length && ancestors.includes(link) && new URL(link.href).pathname.length === longest) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
     nav.querySelectorAll('.abp-navigation__item').forEach(item => {
       const category = activePath.includes('/categories/') && [...item.querySelectorAll('a[href]')].some(link => new URL(link.href).pathname.endsWith('/master-index/'));
-      item.classList.toggle('is-active', category || !!item.querySelector('[aria-current]'));
+      item.classList.toggle('is-active', !livingShell && (category || !!item.querySelector('[aria-current]')));
     });
     let directMatch = false;
     document.querySelectorAll('.hdc-bottom-navigation [data-dock-route]').forEach(link => {
@@ -110,6 +113,18 @@
       if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(activePath, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
       else control.removeAttribute('aria-current');
     });
+    // Material replaces page content during instant navigation but not these
+    // persistent rails. The incoming document provides the canonical room.
+    if (livingShell) {
+      const activeRoom = document.querySelector('[data-hdc-active-room]')?.dataset.hdcActiveRoom;
+      document.querySelectorAll('[data-living-room]').forEach(link => {
+        const active = activeRoom && link.dataset.livingRoom === activeRoom;
+        link.classList.toggle('is-active', !!active);
+        if (active) link.setAttribute('aria-current',
+          routeMatch(activePath, new URL(link.href).pathname) === 'page' ? 'page' : 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     arrangeControls();
     if (nav.dataset.ready) return;
     nav.dataset.ready = 'true';
@@ -166,7 +181,7 @@
       if (event.target.closest('a')) close();
     });
     document.addEventListener('click', event => {
-      if (!mobile.matches && !nav.contains(event.target)) collapse();
+      if (!livingShell && !mobile.matches && !nav.contains(event.target)) collapse();
     });
     document.addEventListener('keydown', event => {
       if (document.querySelector('dialog[open]')) return;
@@ -185,7 +200,7 @@
       }
     });
     nav.addEventListener('focusout', event => {
-      if (!mobile.matches && !nav.contains(event.relatedTarget)) collapse();
+      if (!livingShell && !mobile.matches && !nav.contains(event.relatedTarget)) collapse();
     });
     mobile.addEventListener('change', () => close(nav.classList.contains('is-open')));
     // A tablet multi-window transition need not cross a width breakpoint.
