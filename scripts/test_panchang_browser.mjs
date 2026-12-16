@@ -338,7 +338,7 @@ try {
       "month dates follow month controls, not the large scenic gateway or location form");
     await page.getByRole("link",{name:"Change location and calendar settings",exact:true}).press("Enter");
     await page.waitForURL(`${base}hindu-calendar/#monthly-calendar-location`);
-    assert.equal(await page.locator("#monthly-calendar-location").evaluate(el=>document.activeElement===el),true);
+    await page.waitForFunction(() => document.activeElement?.id === "monthly-calendar-location", null, { timeout: 3500 });
     const oct3 = page.locator(".abp-panchang-calendar__card").filter({ has: page.locator("a[href*='date=2026-10-03']") });
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-compact-${width}.png`), fullPage: true });
