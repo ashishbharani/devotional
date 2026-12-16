@@ -29,6 +29,8 @@ jobs:
           enable-cache: true
       - name: Test exact-commit release evidence classification
         run: uv run python scripts/test_release_evidence.py
+      - name: Verify Pages releases cannot interrupt each other or publish from a feature branch
+        run: node scripts/test_pages_deploy_contract.mjs
       - name: Test internal references and public release evidence
         run: |
           python scripts/test_check_internal_refs.py

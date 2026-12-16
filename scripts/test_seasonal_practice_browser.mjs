@@ -32,13 +32,28 @@ try {
       assert.equal(await article.getByRole("heading", {name:"Seasonal Practice Calendar", level:1}).count(), 1);
       const nav = article.getByRole("navigation", {name:"Jump to a season"});
       assert.equal(await nav.getByRole("link").count(), 6);
+      const checkSeasonJump = async (jump, id) => {
+        const expected = "#" + id;
+        const href = await jump.getAttribute("href");
+        assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
+        await jump.focus();
+        assert.equal(await jump.evaluate(el => document.activeElement === el), true,
+          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled})`);
+        const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
+        await page.keyboard.press("Enter");
+        try {
+          // A same-document fragment jump has no new page load to wait for.
+          await page.waitForURL(url => url.hash === expected, {waitUntil:"commit", timeout:4000});
+        } catch (error) {
+          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}`, {cause:error});
+        }
+        assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
+      };
       for (const id of ["shishira","vasanta","grishma","varsha","sharada","hemanta"]) {
-        await nav.getByRole("link", {name: new RegExp(`^${id} ·`, "i")}).press("Enter");
-        await page.waitForURL(url => url.hash === `#${id}`);
+        await checkSeasonJump(nav.getByRole("link", {name:new RegExp(`^${id} ·`, "i")}), id);
         assert.equal(await article.locator(`h2#${id}`).count(), 1);
       }
-      await article.getByRole("link", {name: /Read festival journeys and regional traditions/}).press("Enter");
-      await page.waitForURL(url => url.hash === "#festival-journeys");
+      await checkSeasonJump(article.getByRole("link", {name:/Read festival journeys and regional traditions/}), "festival-journeys");
       for (const name of [/^Diwali: from/, /^Ganesh Chaturthi: from/, /^Maha Shivaratri: stories/]) {
         assert.equal(await article.getByRole("heading", {name, level:3}).count(), 1);
       }

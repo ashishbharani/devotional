@@ -77,12 +77,13 @@
     if (header && searchToggle && searchToggle.parentElement !== header.parentElement) header.before(searchToggle);
     const items = [...nav.querySelectorAll('.abp-navigation__item')];
     const homePath = new URL(items[0].querySelector('a').href).pathname;
+    const activePath = document.querySelector('[data-hdc-not-found]') ? '' : location.pathname;
     const links = [...nav.querySelectorAll('.abp-navigation__item a[href]:not([data-nav-fragment])')];
-    const exact = links.filter(link => routeMatch(location.pathname, new URL(link.href).pathname) === 'page');
+    const exact = links.filter(link => routeMatch(activePath, new URL(link.href).pathname) === 'page');
     const ancestors = links.filter(link => {
       const url = new URL(link.href);
       return url.origin === location.origin && url.pathname !== homePath &&
-        routeMatch(location.pathname, url.pathname) === 'location';
+        routeMatch(activePath, url.pathname) === 'location';
     });
     const longest = Math.max(0, ...ancestors.map(link => new URL(link.href).pathname.length));
     for (const link of links) {
@@ -91,12 +92,12 @@
       else link.removeAttribute('aria-current');
     }
     nav.querySelectorAll('.abp-navigation__item').forEach(item => {
-      const category = location.pathname.includes('/categories/') && [...item.querySelectorAll('a[href]')].some(link => new URL(link.href).pathname.endsWith('/master-index/'));
+      const category = activePath.includes('/categories/') && [...item.querySelectorAll('a[href]')].some(link => new URL(link.href).pathname.endsWith('/master-index/'));
       item.classList.toggle('is-active', category || !!item.querySelector('[aria-current]'));
     });
     let directMatch = false;
     document.querySelectorAll('.hdc-bottom-navigation [data-dock-route]').forEach(link => {
-      const match = routeMatch(location.pathname, new URL(link.href).pathname);
+      const match = routeMatch(activePath, new URL(link.href).pathname);
       link.classList.toggle('is-active', !!match);
       if (match) {
         link.setAttribute('aria-current', match);
@@ -106,7 +107,7 @@
     document.querySelectorAll('.hdc-bottom-navigation [data-nav-section]').forEach(control => {
       const active = !directMatch && items[Number(control.dataset.navSection) - 1]?.classList.contains('is-active');
       control.classList.toggle('is-active', !!active);
-      if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(location.pathname, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
+      if (active) control.setAttribute('aria-current', control.tagName === 'A' && routeMatch(activePath, new URL(control.href).pathname) === 'page' ? 'page' : 'location');
       else control.removeAttribute('aria-current');
     });
     arrangeControls();

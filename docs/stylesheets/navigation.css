@@ -9,7 +9,7 @@
 .abp-navigation a, .abp-navigation__section { display: flex; align-items: center; gap: .4rem; min-height: 44px; padding: 10px 16px; font: inherit; font-size: calc(16px * var(--abp-scale, 1)); line-height: 1.4; text-align: left; color: inherit; cursor: pointer; border-radius: 4px; }
 .abp-navigation__section { width: 100%; }
 .abp-navigation a:is(:hover,:focus-visible), .abp-navigation__section:is(:hover,:focus-visible), .abp-navigation__item.is-active > :is(a,button) { background: color-mix(in srgb, var(--abp-gold, #b58b3c) 18%, transparent); }
-.abp-navigation [aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.abp-navigation [aria-current]:not([aria-current="false"]) { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .abp-navigation-shell button:focus-visible, .abp-navigation a:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: -3px; }
 .abp-navigation__submenu { position: absolute; top: 100%; left: 0; width: 300px; max-width: calc(100vw - 24px); max-height: 65vh; overflow-y: auto; background: var(--md-default-bg-color); border: 1px solid var(--abp-gold, #b58b3c); border-radius: 0 0 8px 8px; box-shadow: 0 8px 20px var(--abp-shadow); }
 .abp-navigation__item:last-child .abp-navigation__submenu { left: auto; right: 0; }

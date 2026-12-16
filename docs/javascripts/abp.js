@@ -8,6 +8,9 @@
   // so an in-flight navigation away from Find can still be cancelled by Back.
   let themePath = location.pathname;
   window.location$?.subscribe?.(url => { themePath = url.pathname; });
+  const findReturnKey = 'dhc:find-return';
+  let returnPopURL;
+  window.addEventListener('popstate', () => { returnPopURL = location.href; }, true);
   const YT = "https://www.youtube.com/results?search_query=";
   // smaller batches on phones keep the DOM light; "Show more" appends the next batch
   const BATCH = () => (window.matchMedia("(max-width: 37.5em)").matches ? 60 : 200);
@@ -51,6 +54,7 @@
       .flatMap(group => Object.keys(group.sources).map(id => [id, group])));
     let data = quick, service, sequence = 0, identity = '', literal = false, committedURL = location.href, nodeLimit = 30;
     let forceFull = initialParams.get('full') === '1';
+    let pendingReturn = null;
     const langOrder = data.langs.map((l, i) => [l, i]).sort((a, b) => a[0].localeCompare(b[0]));
     lang.insertAdjacentHTML("beforeend", langOrder.map(([l, i]) => `<option value="${i}">${esc(l || "—")}</option>`).join(""));
     const offeredForms = new Set();
@@ -254,6 +258,18 @@
       out.querySelectorAll('.abp-work-title').forEach(title => { title.innerHTML = highlight(title.textContent, q.value); });
       shown += next.length;
       more.hidden = shown >= hits.length;
+      // A language change can supersede the initial results request. Restore
+      // from whichever matching render actually displays results.
+      if (pendingReturn && shown) {
+        const entry = pendingReturn, revision = sequence;
+        requestAnimationFrame(() => {
+          if (pendingReturn === entry && revision === sequence && root.isConnected &&
+              location.href === entry.href && q.value === entry.query) {
+            pendingReturn = null;
+            window.scrollTo({ top: entry.y, behavior: 'instant' });
+          }
+        });
+      }
       if (hits.length) status.textContent = quickMode
         ? `${hits.length.toLocaleString()} exact ${hits.length === 1 ? 'result' : 'results'} · ${shown.toLocaleString()} ${t("shown")}`
         : `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
@@ -294,7 +310,7 @@
       literal = params.get('literal') === '1';
       forceFull = params.get('full') === '1';
     }
-    function setURL(historyMode, filters) {
+    function setURL(historyMode, filters, previousScroll) {
       if (!historyMode) return;
       const url = new URL(location.href);
       const urlFilters = { ...filters,
@@ -304,7 +320,7 @@
         value !== '' ? url.searchParams.set(key, value) : url.searchParams.delete(key);
       }
       if (historyMode === 'push' && url.href !== committedURL) {
-        history.replaceState(history.state, '', committedURL);
+        history.replaceState({ ...history.state, abpFindY: previousScroll }, '', committedURL);
         history.pushState(null, '', url);
         committedURL = url.href;
       } else if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -354,6 +370,7 @@
         filterCount.textContent = count ? `(${count})` : "";
       }
       const current = ++sequence;
+      const previousScroll = window.scrollY;
       const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
       const query = q.value.trim();
       const hasFilter = Object.values(filters).some(Boolean);
@@ -365,7 +382,7 @@
       if (!query && !hasFilter && !forceFull) {
         clearResults();
         status.textContent = `${quick.total.toLocaleString()} ${t("works")} · Enter a title or choose a filter.`;
-        setURL(historyMode, filters);
+        setURL(historyMode, filters, previousScroll);
         return;
       }
       if (!hasFilter && !forceFull && (known || !service)) {
@@ -384,7 +401,7 @@
           retryExact = true;
           retry.textContent = 'Retry exact-title lookup';
           retry.hidden = false;
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
         if (exact.length || known) {
@@ -401,12 +418,12 @@
           hits = groupWorkHits(exact.map((_, index) => ({ index, reason: 'Exact catalogue title' })), exact, known);
           if (hits.length) renderMore();
           else status.textContent = 'See the original reference above. Search the full catalogue for other editions and variants.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
         if (!explicit) {
           status.textContent = 'No exact title found. Press Search for related works and other spellings.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
       }
@@ -426,7 +443,7 @@
       } catch {
         if (current === sequence && root.isConnected) {
           status.textContent = navigator.onLine ? t('errorIndex') : 'You’re offline. Reconnect and retry. Your search is still here.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           retry.textContent = 'Retry search';
           retry.hidden = false;
         }
@@ -485,7 +502,7 @@
       } else if (literal) {
         action('Interpret natural-language query', () => { literal = false; nodeLimit = 30; run('push'); q.focus(); });
       }
-      setURL(historyMode, filters);
+      setURL(historyMode, filters, previousScroll);
       if (!q.value.trim() && ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean)) {
         status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
         more.hidden = true;
@@ -495,6 +512,21 @@
       renderMore();
       if (!hits.length) offerFilterRemoval();
     }
+
+    // Save only ordinary same-tab work links. Material can replace history.state
+    // during navigation, so keep a short-lived copy in this tab, never in the link.
+    out.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest('a[href]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const target = new URL(link.href);
+      if (target.origin !== siteRoot.origin || !target.pathname.startsWith(siteRoot.pathname) ||
+          target.pathname === location.pathname) return;
+      const entry = { href: location.href, y: window.scrollY, time: Date.now() };
+      try { sessionStorage.setItem(findReturnKey, JSON.stringify(entry)); }
+      catch { history.replaceState({ ...history.state, abpFindReturn: entry }, ''); }
+    }, true);
 
     more.addEventListener("click", renderMore);
     combine?.addEventListener("change", () => { clearTimeout(timer); run(false, explicitlyRequested); });
@@ -541,8 +573,14 @@
       clearTimeout(timer);
       committedURL = next.href;
       restore();
-      run(false, true);
-      if (Number.isFinite(event.state?.y)) window.scrollTo(0, event.state.y);
+      const targetY = event.state?.abpFindY ?? event.state?.y;
+      const restored = run(false, true);
+      const revision = sequence;
+      if (Number.isFinite(targetY)) void restored.then(() => {
+        if (revision === sequence && root.isConnected && location.href === next.href) {
+          window.scrollTo({ top: targetY, behavior: 'instant' });
+        }
+      });
     };
     // Preserve text and available filters entered while the lazy index/worker
     // was loading; restoring URL defaults must not erase an early keystroke.
@@ -550,8 +588,26 @@
     restore();
     q.value = draft.query; cat.value = draft.category;
     if (draft.query !== (initialParams.get('w') || '')) { identity = ''; literal = false; }
-    run(draft.query !== (initialParams.get('w') || '') ? 'replace' : false, draft.query === (initialParams.get('w') || ''));
-    if (!location.hash && document.activeElement === document.body &&
+    const matchesInitialQuery = draft.query === (initialParams.get('w') || '');
+    const returnHref = location.href;
+    const traversed = returnPopURL === returnHref ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    returnPopURL = undefined;
+    let returnEntry = history.state?.abpFindReturn;
+    if (returnEntry) {
+      const { abpFindReturn, ...remainingState } = history.state;
+      history.replaceState(remainingState, '');
+    }
+    try {
+      returnEntry ??= JSON.parse(sessionStorage.getItem(findReturnKey));
+      sessionStorage.removeItem(findReturnKey);
+    } catch { /* navigation remains native when session storage is unavailable */ }
+    if (!traversed || !(Date.now() - returnEntry?.time < 30 * 60 * 1000)) returnEntry = null;
+    if (matchesInitialQuery && returnEntry?.href === returnHref && Number.isFinite(returnEntry.y)) {
+      pendingReturn = { ...returnEntry, query: q.value };
+    }
+    run(matchesInitialQuery ? false : 'replace', matchesInitialQuery);
+    if (!pendingReturn && !location.hash && document.activeElement === document.body &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches) q.focus();
   }
 

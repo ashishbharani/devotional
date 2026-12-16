@@ -7,10 +7,15 @@ import { chromium } from 'playwright';
 const site = path.resolve(process.env.HDC_TEST_SITE || 'site');
 const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
 const allCategories = `Browse All ${edition.category_count} Categories`;
+const missingRoute = 'reader/bhagavad-gita/nonexistent-test-passage/';
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (!url.pathname.startsWith('/devotional/')) return res.writeHead(404).end();
+    if (url.pathname === '/devotional/' + missingRoute) {
+      const body = await readFile(path.join(site, '404.html'));
+      return res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(body);
+    }
     let file = path.resolve(site, decodeURIComponent(url.pathname.slice(12)));
     if (!file.startsWith(site + path.sep) && file !== site) return res.writeHead(403).end();
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
@@ -90,6 +95,103 @@ try {
     await context.close();
     console.log(`PASS navigation ${width}px: keyboard, accordion, outside/ESC close, links, back, overflow`);
   }
+  for (const [width, javaScriptEnabled] of [[390, true], [1440, true], [390, false]]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 }, javaScriptEnabled, serviceWorkers: 'block'
+    });
+    try {
+      const errorPage = await context.newPage();
+      const navigation = errorPage.locator('#abp-navigation');
+      const labels = () => navigation.locator('.abp-navigation__item > a, .abp-navigation__item > button').allTextContents();
+      await errorPage.goto(base);
+      const homeLabels = await labels();
+      assert.ok(homeLabels.length > 0, 'start page has a navigation bar');
+      const missing = await errorPage.goto(base + missingRoute);
+      assert.equal(missing.status(), 404);
+      assert.equal(await errorPage.getByRole('heading', {name:'Page not found', exact:true}).count(), 1);
+      if (javaScriptEnabled) await errorPage.locator('#abp-navigation[data-ready="true"]').waitFor({state:'attached'});
+      assert.deepEqual(await labels(), homeLabels, 'error pages preserve the shared navigation labels and order');
+      assert.equal(await errorPage.locator('#abp-navigation [aria-current], .hdc-bottom-navigation [aria-current]').count(), 0, 'a missing nested URL must not mark a room as current');
+      const recovery = errorPage.getByRole('link', {name:'Return to the homepage', exact:true});
+      assert.equal(await recovery.evaluate(el => el.href), base);
+      await recovery.click();
+      await errorPage.waitForURL(base);
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('PASS nested 404: shared navigation, neutral active state, and Home recovery with and without JavaScript');
+  // Real page controls must not sit behind the fixed mobile dock at enlarged text size.
+  const enlarged=await browser.newContext({viewport:{width:390,height:720},reducedMotion:'reduce',serviceWorkers:'block'});
+  try {
+    const page=await enlarged.newPage();
+    await page.goto(base+'tools/');
+    await page.locator('.hdc-bottom-navigation').waitFor({state:'visible'});
+    await page.addStyleTag({content:'html { font-size: 200% !important; }'});
+    await page.keyboard.press('Tab');
+    const placed=await page.evaluate(() => {
+      const dock=document.querySelector('.hdc-bottom-navigation').getBoundingClientRect();
+      const scrolling=document.scrollingElement;
+      for (const link of document.querySelectorAll('main article a[href]')) {
+        if (link.tabIndex<0 || link.closest('[inert], [hidden]') ||
+            getComputedStyle(link).visibility!=='visible') continue;
+        const b=link.getBoundingClientRect();
+        const top=scrollY+b.top-dock.top-3;
+        if (!b.width || !b.height || b.height>=dock.top-10 || top<0 ||
+            top+b.height+16>scrolling.scrollHeight-innerHeight ||
+            b.right<=dock.left || b.left>=dock.right) continue;
+        window.scrollTo({top,behavior:'instant'});
+        const overlapped=link.getBoundingClientRect();
+        if (overlapped.top>=dock.bottom || overlapped.bottom<=dock.top) continue;
+        link.focus({preventScroll:true});
+        if (document.activeElement!==link) continue;
+        return {overlap:true,focused:true,keyboard:link.matches(':focus-visible')};
+      }
+      return null;
+    });
+    assert.deepEqual(placed,{overlap:true,focused:true,keyboard:true},'the real keyboard target starts overlapped by the dock');
+    await page.waitForFunction(() => {
+      const box=document.activeElement.getBoundingClientRect();
+      const dock=document.querySelector('.hdc-bottom-navigation').getBoundingClientRect();
+      return document.activeElement.matches('main article a:focus-visible') && box.top>=0 && box.bottom<dock.top;
+    },null,{timeout:4000});
+  } finally {
+    await enlarged.close();
+  }
+  console.log('PASS enlarged phone text: focused Tools link is scrolled above the sticky dock');
+  const landscape=await browser.newContext({
+    viewport:{width:844,height:390}, hasTouch:true, reducedMotion:'reduce', serviceWorkers:'block'
+  });
+  try {
+    const page=await landscape.newPage();
+    await page.goto(base+'reader/bhagavad-gita/chapter-1/');
+    const dock=page.locator('.hdc-bottom-navigation');
+    const current=dock.locator('[data-dock-route][href$="reader/"]');
+    await current.waitFor();
+    assert.equal(await current.getAttribute('aria-current'),'location');
+    const underlined=link=>link.locator(':scope > span:not(.hdc-icon)').evaluate(el=>getComputedStyle(el).textDecorationLine);
+    assert.equal(await underlined(current),'underline','current room has a static non-color label cue');
+    assert.equal(await underlined(dock.getByRole('link',{name:'Home',exact:true})),'none');
+    await page.locator('.abp-menu-toggle').tap();
+    const drawer=page.locator('#abp-navigation');
+    assert.equal(await drawer.evaluate(el=>el.scrollHeight>el.clientHeight),true);
+    for (const section of await drawer.locator('.abp-navigation__section').all()) {
+      await section.focus();
+      await page.keyboard.press('Enter');
+      const panel=drawer.locator('#'+await section.getAttribute('aria-controls'));
+      for (const link of await panel.getByRole('link').all()) {
+        await link.scrollIntoViewIfNeeded();
+        const box=await link.boundingBox();
+        assert.ok(box.y>=-1 && box.y+box.height<=391,'submenu link reachable inside the landscape viewport');
+      }
+    }
+    const about=drawer.getByRole('link',{name:'Foreword',exact:true});
+    await about.tap();
+    await page.waitForURL(base+'foreword/');
+  } finally {
+    await landscape.close();
+  }
+  console.log('PASS landscape drawer scrolling, keyboard opening, touch link, and static active-room cue');
   const page = await browser.newPage({ viewport: {width:1440,height:900} });
   await page.goto(base);
   for (const [section, label, route] of [[1,allCategories,'master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {
@@ -123,6 +225,7 @@ try {
     await page.waitForFunction(()=>document.querySelector('#abp-navigation a[href$="/reader/"]')?.getAttribute('aria-current')==='location');
     assert.equal(await readerLink.getAttribute('aria-current'),'location','Reader descendants retain their registered parent');
     assert.ok(await readerLink.evaluate(el=>el.closest('.abp-navigation__item').classList.contains('is-active')));
+    assert.equal(await readerLink.evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
     const dockReader=page.locator('.hdc-bottom-navigation [data-dock-route][href$="reader/"]');
     assert.equal(await dockReader.getAttribute('aria-current'),'location');
     assert.equal(await page.locator('.hdc-bottom-navigation button[data-open-section]').getAttribute('aria-current'),null);
