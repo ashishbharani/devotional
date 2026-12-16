@@ -367,6 +367,21 @@ try {
     }, octoberUrl, {timeout: 25000});
     assert.equal(await page.locator("[data-calendar-month]").inputValue(), "10");
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
+    assert.ok(await liveGrid.evaluate(el=>el===document.querySelector("[data-calendar-grid]")),
+      "local Back keeps that same calculated grid");
+    await page.waitForFunction(() => document.activeElement?.matches("button[aria-controls='monthly-calendar-location']"));
+    if (width===390) {
+      // Exercise Material's viewport replaceState behavior before Forward.
+      await page.evaluate(() => history.replaceState({x:scrollX,y:scrollY},"",location.href));
+      await page.goForward();
+      await page.waitForURL(settingsUrl.href);
+      await page.waitForFunction(() => document.activeElement?.id === "monthly-calendar-location");
+      assert.ok(await liveGrid.evaluate(el=>el===document.querySelector("[data-calendar-grid]")));
+      assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
+      await page.goBack();
+      await page.waitForURL(octoberUrl);
+      await page.waitForFunction(() => document.activeElement?.matches("button[aria-controls='monthly-calendar-location']"));
+    }
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-compact-${width}.png`), fullPage: true });
     await oct3.locator("summary").click();
     assert.deepEqual(await moonText(oct3), mumbaiMoon, "monthly and daily agree at the selected location");
