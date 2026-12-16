@@ -29,21 +29,28 @@
     } catch { /* Normal browsing remains available with storage blocked. */ }
     const wrapper = document.querySelector('[data-room-resume]');
     if (!wrapper) return;
-    const link = wrapper.querySelector('a');
-    // Remove any old link before validating current storage, including on BFCache restore.
-    wrapper.hidden = true;
-    link.removeAttribute('href');
-    link.textContent = '';
-    try {
-      const id = localStorage.getItem(key);
-      const room = rooms.get(id);
-      if (!room || (id === 'reader' && !readerAvailable) ||
-          (id === 'darshan' && location.hash === '#darshan')) return;
-      const [label, route] = room;
-      link.href = new URL(route, home).href;
-      link.textContent = 'Resume: ' + label;
-      wrapper.hidden = false;
-    } catch { /* No shortcut without a readable, supported room. */ }
+    let id;
+    try { id = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
+    const room = rooms.get(id);
+    if (!room || (id === 'reader' && !readerAvailable) ||
+        (id === 'darshan' && location.hash === '#darshan')) {
+      wrapper.hidden = true;
+      wrapper.replaceChildren();
+      return;
+    }
+    const [label, route] = room;
+    const href = new URL(route, home).href;
+    const text = 'Resume: ' + label;
+    const current = wrapper.firstElementChild;
+    // Keep a focused link in place for repeated page-ready/storage callbacks.
+    if (!current || current.href !== href || current.textContent !== text) {
+      const link = document.createElement('a');
+      link.className = wrapper.dataset.roomResume === 'home' ? 'udhc-button udhc-button--outline' : 'abp-btn';
+      link.href = href;
+      link.textContent = text;
+      wrapper.replaceChildren(link);
+    }
+    wrapper.hidden = false;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh);
   else refresh();

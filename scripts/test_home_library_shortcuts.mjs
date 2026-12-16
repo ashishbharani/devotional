@@ -97,6 +97,7 @@ try {
   const resume = resumePage.locator("[data-room-resume]");
   await resumePage.goto(base);
   assert.ok(await resume.isHidden(), "first visit has no shortcut");
+  assert.equal(await resume.locator("a").count(), 0, "first visit has no placeholder anchor");
   await resumePage.getByRole("link", {name:"Read sacred texts", exact:true}).first().click();
   await resumePage.waitForURL(base + "library/");
   await resumePage.waitForFunction(key => localStorage.getItem(key) === "library", key);
@@ -129,7 +130,7 @@ try {
   await resumePage.evaluate(key => localStorage.setItem(key, "https://example.test/"),key);
   await resumePage.reload();
   assert.ok(await resume.isHidden());
-  assert.equal(await resume.locator("a").getAttribute("href"), null);
+  assert.equal(await resume.locator("a").count(), 0, "invalid storage has no placeholder anchor");
   assert.equal(resumePage.url(), base+"welcome/");
   await resumeContext.close();
 
@@ -138,12 +139,14 @@ try {
   const blockedPage = await blocked.newPage();
   await blockedPage.goto(base+"welcome/");
   assert.ok(await blockedPage.locator("[data-room-resume]").isHidden());
+  assert.equal(await blockedPage.locator("[data-room-resume] a").count(), 0);
   await blocked.close();
   console.log("PASS optional last-room shortcut from Home and Welcome, keyboard, invalid storage and storage denial");
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const page = await plain.newPage();
   await page.goto(base + "welcome/");
   assert.ok(await page.locator("[data-room-resume]").isHidden());
+  assert.equal(await page.locator("[data-room-resume] a").count(), 0);
   await page.goto(base + "library/");
   assert.equal(await page.locator("[data-book-reader]").count(), 4);
   assert.equal(await page.getByRole("region", {name:"Read original texts here"}).getByRole("link").count(), 4);

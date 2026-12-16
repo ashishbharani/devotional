@@ -20,6 +20,6 @@ hide:
       <a href="../library/">Library</a>
       <a href="../panchang/">Panchang</a>
     </nav>
-    <p data-room-resume hidden><a class="abp-btn"></a></p>
+    <p data-room-resume="welcome" hidden></p>
   </div>
 </section>
