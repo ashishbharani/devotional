@@ -353,7 +353,18 @@ try {
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
     await page.goBack();
     await page.waitForURL(octoberUrl);
-    await ready(page);
+    // Material's history navigation can report the URL and old ready marker
+    // before the restored month's asynchronous calculation replaces the grid.
+    await page.waitForFunction((expected) => {
+      const root=document.querySelector("[data-panchang-view='calendar']");
+      const grid=root?.querySelector("[data-calendar-grid]");
+      const cards=Array.from(grid?.querySelectorAll(".abp-panchang-calendar__card") ?? []);
+      const selected=cards.find(card=>card.querySelector("a[href*='date=2026-10-03']"));
+      return location.href===expected &&
+        root?.querySelector("[data-panchang-status]")?.dataset.state==="ready" &&
+        root?.querySelector("[data-calendar-month]")?.value==="10" &&
+        cards.length===31 && selected?.querySelectorAll(".abp-panchang-calendar__transition").length===3;
+    }, octoberUrl, {timeout: 25000});
     assert.equal(await page.locator("[data-calendar-month]").inputValue(), "10");
     assert.equal(await oct3.locator(".abp-panchang-calendar__transition").count(), 3);
     if (shots) await page.screenshot({ path: path.join(shots, `monthly-compact-${width}.png`), fullPage: true });
