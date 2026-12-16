@@ -8,13 +8,18 @@ description: Search existing devotional works or browse documented deities, trad
 Search for a work you know, or browse by deity, tradition or book.
 
 <section class="hdc-practice" data-discovery aria-label="Explore devotional works">
-<!-- HDC_DISCOVERY_START -->
 <form id="filters" action="../find/" method="get" role="search" aria-label="Explore existing works">
-<label>Title, deity or phrase <input type="search" name="w" placeholder="Try Hanuman Chalisa"></label>
-<!-- HDC_DISCOVERY_FILTERS -->
+<div class="hdc-discovery-query">
+<label for="hdc-discovery-query">Title, deity or phrase</label>
+<input id="hdc-discovery-query" type="search" name="w" placeholder="Try Hanuman Chalisa">
 <button type="submit">Search the existing collection</button>
+</div>
+<div class="hdc-discovery-filters">
+<!-- HDC_DISCOVERY_FILTERS -->
+</div>
 </form>
 <p data-discovery-status role="status" hidden></p>
+<!-- HDC_DISCOVERY_START -->
 <!-- HDC_DISCOVERY_PATHS -->
 <details class="hdc-practice-details" id="more-ways-to-browse">
 <summary>More ways to browse</summary>
