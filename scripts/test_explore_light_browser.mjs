@@ -16,6 +16,11 @@ try {
   await page.goto(base+'explore/?w=Shiva&category=1');
   const form=page.locator('[data-discovery] form');
   assert.equal(await form.locator('[name=w]').inputValue(),'Shiva');
+  assert.equal(await form.locator('button[type=submit]').count(),1);
+  assert.equal(await form.locator('[name=w]').evaluate(input => {
+    const form = input.form, submit = form.querySelector('button[type=submit]');
+    return Boolean(submit.compareDocumentPosition(form.querySelector('[name=category]')) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), true, 'Explore query and its action are ahead of optional filters');
   assert.equal(await form.locator('[name=category]').inputValue(),'1');
   assert.ok(await form.locator('[name=language] option').count()>1);
   assert.ok(await form.locator('[name=form] option').count()>1);
@@ -54,6 +59,14 @@ try {
  await guides.getByRole('link',{name:'Community Traditions Atlas',exact:true}).press('Enter');
  await guidePage.waitForURL(new URL('guides/community-atlas/',base).href);
  assert.ok(await guidePage.getByRole('heading',{name:'Community Traditions Atlas',exact:true,level:1}).isVisible());
+ await guidePage.goto(base+'explore/');
+ const nativeSearch = guidePage.getByRole('search',{name:'Explore existing works'});
+ await nativeSearch.getByRole('searchbox',{name:'Title, deity or phrase'}).fill('Hanuman Chalisa');
+ await nativeSearch.getByRole('button',{name:'Search the existing collection',exact:true}).press('Enter');
+ await guidePage.waitForURL(/\/find\/\?/);
+ assert.equal(new URL(guidePage.url()).searchParams.get('w'),'Hanuman Chalisa');
+ assert.ok(await guidePage.getByRole('link',{name:'Browse the category index',exact:true}).isVisible());
+ assert.ok(await guidePage.locator('#abp-full-search').isHidden());
  await guideContext.close();
  console.log('PASS: 12 native Explore guide links and keyboard navigation with JavaScript disabled at 320px');
 } finally {await browser.close();}
