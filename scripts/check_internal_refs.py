@@ -21,6 +21,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.refs = set()
         self.base = None
+        self.indexable = True
         self.feed(text)
         self.close()
 
@@ -29,6 +30,10 @@ class Page(HTMLParser):
         for attr in ("id", "name") if tag == "a" else ("id",):
             if a.get(attr):
                 self.ids.add(a[attr])
+        if tag == "meta" and (a.get("name") or "").strip().lower() == "robots":
+            directives = {part.strip().lower() for part in (a.get("content") or "").split(",")}
+            if directives & {"noindex", "none"}:
+                self.indexable = False
         if tag == "base" and a.get("href") and self.base is None:
             self.base = a["href"]
         if tag in LINK_TAGS and a.get("href"):
@@ -56,11 +61,12 @@ def resolve(base, raw):
     return path, unquote(url.fragment).split(":~:text=", 1)[0]
 
 
-def audit(build):
+def audit(build, *, unreachable=None):
     generated = {f.relative_to(build).as_posix(): f for f in build.rglob("*") if f.is_file()}
     if "index.html" not in generated:
         raise ValueError("Generated root page is missing")
     pages, refs = {}, {}
+    indexable, edges = set(), {}
     for name, source in sorted(generated.items()):
         if not name.endswith(".html"):
             continue
@@ -68,6 +74,10 @@ def audit(build):
         base = ORIGIN + PREFIX + (name[:-len("index.html")] if name == "index.html" or name.endswith("/index.html") else name)
         refs[name] = (urljoin(base, page.base) if page.base else base, page.refs)
         pages[name] = page.ids
+        if page.indexable:
+            indexable.add(name)
+        if unreachable is not None:
+            edges[name] = set()
     problems = set()
     for source, (base, unresolved) in refs.items():
         for role, raw in unresolved:
@@ -86,19 +96,42 @@ def audit(build):
             elif (fragment and fragment.lower() != "top" and target in pages
                   and fragment not in pages[target]):
                 problems.add(("missing HTML fragment", source, raw))
+            elif unreachable is not None and role == "link" and target in pages and source != target:
+                edges[source].add(target)
+    if unreachable is not None:
+        # Walk actual HTML links out from Home. Internal links from another
+        # unreachable page, a self link, and asset references do not make a
+        # page discoverable. A noindex page can still provide a real link.
+        visited = {"index.html"}
+        pending = ["index.html"]
+        while pending:
+            source = pending.pop()
+            new = edges[source] - visited
+            visited.update(new)
+            pending.extend(new)
+        unreachable.extend(sorted(indexable - visited))
     return len(pages), sorted(problems)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
+    parser.add_argument("--orphan-report", type=Path, help="Write the full sorted list of indexable pages without a static path from Home.")
     args = parser.parse_args()
-    n, issues = audit(args.build)
+    unreachable = []
+    n, issues = audit(args.build, unreachable=unreachable)
     print(f"Checked {n:,} generated HTML pages; {len(issues):,} internal-reference violations.")
     for category, count in Counter(x[0] for x in issues).most_common():
         print(f"{category}: {count}")
     for reason, source, ref in issues[:35]:
         print(f"{reason}: {source} -> {ref!r}")
+    print(f"Static Home-to-page navigation: {len(unreachable):,} indexable pages not reached by HTML links.")
+    if args.orphan_report:
+        args.orphan_report.write_text("".join(name + "\n" for name in unreachable), encoding="utf-8")
+    for name in unreachable[:25]:
+        print(f"  review direct-link or client-side entry point: {name}")
+    if len(unreachable) > 25:
+        print(f"  ({len(unreachable) - 25:,} additional pages not shown; use --orphan-report for the full list.)")
     if issues:
         raise SystemExit(1)
 
