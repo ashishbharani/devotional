@@ -294,7 +294,7 @@
       literal = params.get('literal') === '1';
       forceFull = params.get('full') === '1';
     }
-    function setURL(historyMode, filters) {
+    function setURL(historyMode, filters, previousScroll) {
       if (!historyMode) return;
       const url = new URL(location.href);
       const urlFilters = { ...filters,
@@ -304,7 +304,7 @@
         value !== '' ? url.searchParams.set(key, value) : url.searchParams.delete(key);
       }
       if (historyMode === 'push' && url.href !== committedURL) {
-        history.replaceState(history.state, '', committedURL);
+        history.replaceState({ ...history.state, abpFindY: previousScroll }, '', committedURL);
         history.pushState(null, '', url);
         committedURL = url.href;
       } else if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -354,6 +354,7 @@
         filterCount.textContent = count ? `(${count})` : "";
       }
       const current = ++sequence;
+      const previousScroll = window.scrollY;
       const filters = { category: cat.value, language: lang.value, tier: legacyTier, country: country.value, form: form.value, identity, literal: literal ? '1' : '' };
       const query = q.value.trim();
       const hasFilter = Object.values(filters).some(Boolean);
@@ -365,7 +366,7 @@
       if (!query && !hasFilter && !forceFull) {
         clearResults();
         status.textContent = `${quick.total.toLocaleString()} ${t("works")} · Enter a title or choose a filter.`;
-        setURL(historyMode, filters);
+        setURL(historyMode, filters, previousScroll);
         return;
       }
       if (!hasFilter && !forceFull && (known || !service)) {
@@ -384,7 +385,7 @@
           retryExact = true;
           retry.textContent = 'Retry exact-title lookup';
           retry.hidden = false;
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
         if (exact.length || known) {
@@ -401,12 +402,12 @@
           hits = groupWorkHits(exact.map((_, index) => ({ index, reason: 'Exact catalogue title' })), exact, known);
           if (hits.length) renderMore();
           else status.textContent = 'See the original reference above. Search the full catalogue for other editions and variants.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
         if (!explicit) {
           status.textContent = 'No exact title found. Press Search for related works and other spellings.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           return;
         }
       }
@@ -426,7 +427,7 @@
       } catch {
         if (current === sequence && root.isConnected) {
           status.textContent = navigator.onLine ? t('errorIndex') : 'You’re offline. Reconnect and retry. Your search is still here.';
-          setURL(historyMode, filters);
+          setURL(historyMode, filters, previousScroll);
           retry.textContent = 'Retry search';
           retry.hidden = false;
         }
@@ -485,7 +486,7 @@
       } else if (literal) {
         action('Interpret natural-language query', () => { literal = false; nodeLimit = 30; run('push'); q.focus(); });
       }
-      setURL(historyMode, filters);
+      setURL(historyMode, filters, previousScroll);
       if (!q.value.trim() && ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean)) {
         status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
         more.hidden = true;
@@ -541,8 +542,14 @@
       clearTimeout(timer);
       committedURL = next.href;
       restore();
-      run(false, true);
-      if (Number.isFinite(event.state?.y)) window.scrollTo(0, event.state.y);
+      const targetY = event.state?.abpFindY ?? event.state?.y;
+      const restored = run(false, true);
+      const revision = sequence;
+      if (Number.isFinite(targetY)) void restored.then(() => {
+        if (revision === sequence && root.isConnected && location.href === next.href) {
+          window.scrollTo({ top: targetY, behavior: 'instant' });
+        }
+      });
     };
     // Preserve text and available filters entered while the lazy index/worker
     // was loading; restoring URL defaults must not erase an early keystroke.
