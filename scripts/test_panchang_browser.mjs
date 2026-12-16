@@ -344,7 +344,7 @@ try {
     assert.match(settingsUrl.searchParams.get("date"), /^2026-10-/);
     settingsUrl.hash = "monthly-calendar-location";
     const liveGrid = await page.locator("[data-calendar-grid]").elementHandle();
-    await page.getByRole("link",{name:"Change location and calendar settings",exact:true}).press("Enter");
+    await page.getByRole("button",{name:"Change location and calendar settings",exact:true}).press("Enter");
     await page.waitForURL(settingsUrl.href);
     await page.waitForFunction(() => document.activeElement?.id === "monthly-calendar-location", null, { timeout: 3500 });
     assert.ok(await liveGrid.evaluate(el=>el===document.querySelector("[data-calendar-grid]")),
@@ -367,6 +367,17 @@ try {
     passed += 1;
     console.log(`PASS browser viewport ${width}: Today, keyboard disclosures, daily, location, Vriddhi, monthly, layout, console`);
     await context.close();
+  }
+  if (!process.env.PANCHANG_PWA_ONLY) {
+    const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: {width:320,height:800} });
+    const staticMonth = await noScript.newPage();
+    await staticMonth.goto(`${base}hindu-calendar/?date=2026-10-03`);
+    const fallback = staticMonth.getByRole("link", {name:"Change location and calendar settings",exact:true});
+    assert.equal(await fallback.getAttribute("href"), "#monthly-calendar-location");
+    await fallback.press("Enter");
+    await staticMonth.waitForURL(`${base}hindu-calendar/?date=2026-10-03#monthly-calendar-location`);
+    assert.ok(await staticMonth.locator("#monthly-calendar-location").isVisible());
+    await noScript.close();
   }
   // Follow the actual cross-tool navigation; only a civil date is shared in URLs.
   const scoped = await browser.newContext({ viewport:{width:390,height:844}, serviceWorkers:"block" });

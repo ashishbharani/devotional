@@ -947,7 +947,7 @@ def page_hindu_calendar(d):
     return titlebar("Hindu Monthly Calendar", "Tithi and supported observances by civil month", "abp-titlebar--sand") + (
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
-        + '<p><a href="#monthly-calendar-location">Change location and calendar settings</a></p>'
+        + '<p><a class="abp-btn" data-monthly-settings-jump href="#monthly-calendar-location">Change location and calendar settings</a></p>'
         + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
         '<button type="button" class="abp-btn" data-month-today>Today</button>'
         f'<label for="abp-calendar-month"><span class="abp-sr">Month</span><select id="abp-calendar-month" data-calendar-month>{month_options}</select></label>'
