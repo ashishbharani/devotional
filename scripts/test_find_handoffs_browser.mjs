@@ -16,6 +16,32 @@ try {
     let release;
     const waitForFailure = new Promise(resolve => { release = resolve; });
     await context.route(outbound, async route => { await waitForFailure; await route.abort(); });
+    if (width === 390) await context.addInitScript(() => {
+      const key = 'test-find-return-trace';
+      const get = Storage.prototype.getItem;
+      const set = Storage.prototype.setItem;
+      const record = (event, value) => {
+        try {
+          const trace = JSON.parse(get.call(sessionStorage,key) || '[]');
+          trace.push({event,value,path:location.pathname,y:scrollY});
+          set.call(sessionStorage,key,JSON.stringify(trace.slice(-30)));
+        } catch { /* diagnostics cannot affect browser behavior */ }
+      };
+      for (const method of ['getItem','setItem','removeItem']) {
+        const original = Storage.prototype[method];
+        Storage.prototype[method] = function(name,...args) {
+          const result = original.call(this,name,...args);
+          if (name === 'dhc:find-return') record(method,method === 'getItem' ? result : args[0]);
+          return result;
+        };
+      }
+      window.addEventListener('popstate', () => record('popstate', history.state), true);
+      const nativeScroll = window.scrollTo;
+      window.scrollTo = function(...args) {
+        record('scrollTo',args);
+        return nativeScroll.apply(window,args);
+      };
+    });
     const page = await context.newPage();
     const phrase = 'Śrī Hanumān Chālīsā';
     try {
@@ -75,7 +101,17 @@ try {
       if (width === 390) {
         const fromY = await page.evaluate(() => Number(sessionStorage.getItem('test-find-origin-y')));
         assert(fromY > 0,'the work link was opened away from the top');
-        await page.waitForFunction(y => Math.abs(window.scrollY - y) <= 2,fromY);
+        try {
+          await page.waitForFunction(y => Math.abs(window.scrollY - y) <= 2,fromY);
+        } catch (error) {
+          const diagnosis = await page.evaluate(() => ({
+            currentY:scrollY, availableY:document.scrollingElement.scrollHeight - innerHeight,
+            navType:performance.getEntriesByType('navigation')[0]?.type,
+            trace:JSON.parse(sessionStorage.getItem('test-find-return-trace') || '[]')
+          }));
+          console.error('Find cross-page scroll mismatch:',JSON.stringify({expectedY:fromY,...diagnosis}));
+          throw error;
+        }
         console.log('PASS cross-page Find return keeps the result scroll position');
         // Make the previous scroll position deterministic across viewports.
         // In particular, the empty result state is normally too short to
