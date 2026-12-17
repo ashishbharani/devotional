@@ -61,6 +61,16 @@ try {
       await page.waitForLoadState('networkidle',{timeout:30000});
       const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
         errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
+      if(f.name==='search'){
+        const metadata=url=>/\/assets\/(works-index|universal-search)\.json$/.test(new URL(url).pathname);
+        assert.ok(![...local.values()].some(metadata),'idle Find does not download the deep catalogue');
+        await surface.pressSequentially('Hanuman Chalisa');
+        assert.equal(await surface.inputValue(),'Hanuman Chalisa','cold guest Find accepts keyboard input');
+        const catalogue=page.waitForResponse(r=>metadata(r.url())&&r.ok(),{timeout:30000});
+        await page.getByRole('button',{name:'Search full catalogue',exact:true}).click();
+        await catalogue;
+        assert.equal(new URL(page.url()).searchParams.get('w'),'Hanuman Chalisa','first search preserves the typed query');
+      }
       if(f.name==='art'){
         const part='assets/living-light/1a4c877e0e4094ea.webp';
         const asset=new URL(part,base).href;
