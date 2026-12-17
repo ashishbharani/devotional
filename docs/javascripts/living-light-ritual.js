@@ -235,9 +235,12 @@ window.addEventListener('hashchange',()=>{if(currentRoom!=='darshan')finishOffsc
 ring.hidden=false;
 const offerButton=document.getElementById('offer-flowers');
 offerButton.hidden=false;
+let latestFlowerStart=-Infinity;
 offerButton.onclick=()=>{
+ const now=performance.now();
+ if(offeringActive&&now-latestFlowerStart<560)return;
  const show=!document.hidden&&currentRoom==='darshan'&&!root.matches('[data-still],[data-gentle-motion]');
- if(show){revealShrine();shower();}
+ if(show){latestFlowerStart=now;revealShrine();shower();}
  words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{

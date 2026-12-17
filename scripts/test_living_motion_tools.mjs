@@ -29,6 +29,14 @@ try {
   assert.equal(await phone.locator("#diya").isVisible(),true);
   await phone.locator("#offer-flowers").tap();
   assert.ok(await phone.locator(".petal-layer .petal").count());
+  const keptFirstWave=await phone.evaluate(()=>{
+    const offer=document.querySelector("#offer-flowers");
+    offer.click();
+    const original=document.querySelector(".petal-layer .petal");
+    offer.click();
+    return Boolean(original&&original.isConnected&&original===document.querySelector(".petal-layer .petal"));
+  });
+  assert.equal(keptFirstWave,true,"Rapid repeat clicks do not restart the active flower offering");
   await phone.evaluate(()=>{
     Object.defineProperty(document,"hidden",{configurable:true,get:()=>true});
     document.dispatchEvent(new Event("visibilitychange"));
