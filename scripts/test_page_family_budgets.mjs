@@ -38,10 +38,10 @@ try {
       await session.send('Network.setCacheDisabled',{cacheDisabled:true});
       await session.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:200000,uploadThroughput:93750});
       await session.send('Emulation.setCPUThrottlingRate',{rate:4});
-      const local=new Map(),failed=[],errors=[];
+      const local=new Map(),failed=[],errors=[],resources=[];
       let transferBytes=0,completedRequests=0;
       session.on('Network.requestWillBeSent',e=>{if(e.request.url.startsWith(origin+'/'))local.set(e.requestId,e.request.url);});
-      session.on('Network.loadingFinished',e=>{if(local.has(e.requestId)){transferBytes+=e.encodedDataLength;completedRequests++;}});
+      session.on('Network.loadingFinished',e=>{if(local.has(e.requestId)){transferBytes+=e.encodedDataLength;completedRequests++;resources.push({path:new URL(local.get(e.requestId)).pathname,bytes:e.encodedDataLength});}});
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)failed.push(r.status()+' '+new URL(r.url()).pathname);});
       const start=performance.now();
@@ -59,7 +59,7 @@ try {
       if(f.name==='search')await surface.focus();
       const readinessMs=Math.round(performance.now()-start);
       await page.waitForLoadState('networkidle',{timeout:30000});
-      results.push({family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,errors,failed});
+      results.push({family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,errors,failed,resources:resources.sort((a,b)=>b.bytes-a.bytes)});
     } catch (error) {
       results.push({family:f.name,budget:f,measurementError:String(error)});
     } finally { await context.close(); }
