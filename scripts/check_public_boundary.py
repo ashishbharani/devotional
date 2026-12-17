@@ -43,6 +43,19 @@ def audit(site, repo):
             if path.is_file() and not path.is_symlink() and path.suffix.lower() in REVIEW_TYPES:
                 raw = path.read_bytes()
                 hashes_by_size.setdefault(len(raw), set()).add(hashlib.sha256(raw).digest())
+    # Byte-match visual QA captures even if copied under a public asset name.
+    # Restrict this inventory to design-review fixtures, not public help images,
+    # development documentation or numerical fixtures used by released tools.
+    fixtures = repo / "scripts" / "fixtures"
+    for folder in fixtures.iterdir() if fixtures.is_dir() else ():
+        if not folder.is_dir() or folder.is_symlink() or not (
+            folder.name == "design-board-fidelity" or folder.name.endswith(("-review", "-screenshots"))
+        ):
+            continue
+        for path in folder.rglob("*"):
+            if path.is_file() and not path.is_symlink() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".avif"}:
+                raw = path.read_bytes()
+                hashes_by_size.setdefault(len(raw), set()).add(hashlib.sha256(raw).digest())
     findings = {}
     for path in sorted(site.rglob("*")):
         rel = path.relative_to(site)
@@ -82,7 +95,16 @@ def self_test():
         provenance = site / "reader/review/gita-2-47/index.html"
         provenance.parent.mkdir(parents=True)
         provenance.write_text("public provenance, anonymous reviewer")
+        board = root / "scripts/fixtures/design-board-fidelity"
+        board.mkdir(parents=True)
+        (board / "mockup.png").write_bytes(b"fixture designer-only visual capture")
+        (site / "development").mkdir()
+        (site / "development/notes.html").write_text("public development notes")
         assert audit(site, root) == {}
+        renamed_capture = site / "guest-art.png"
+        renamed_capture.write_bytes((board / "mockup.png").read_bytes())
+        assert audit(site, root) == {"known restricted source bytes": 1}
+        renamed_capture.unlink()
         (provenance.parent / "additional.html").write_text("restricted sibling")
         assert audit(site, root) == {"nonpublic directory": 1}
         (provenance.parent / "additional.html").unlink()
