@@ -11,6 +11,9 @@ import tempfile
 
 NONPUBLIC = {"review", "planning", "work", "private", "drafts", "reviewer-data",
              "private-artwork", "account-exports"}
+# This public edition-provenance page omits reviewer identity and correspondence.
+# Exempt only its generated HTML, not the directory or any sibling.
+PUBLIC_REVIEW_PAGES = {"reader/review/gita-2-47/index.html"}
 PRIVATE_FIELDS = {"reviewername", "revieweremail", "revieweridentity",
                   "reviewercontact", "accountuid", "accountemail", "privateaccountid"}
 FIELD_SCOPE = {".json", ".jsonl", ".ndjson"}
@@ -49,7 +52,8 @@ def audit(site, repo):
         if not path.is_file():
             continue
         suffix = path.suffix.lower()
-        if any(part.casefold() in NONPUBLIC for part in rel.parts[:-1]):
+        if (rel.as_posix() not in PUBLIC_REVIEW_PAGES
+                and any(part.casefold() in NONPUBLIC for part in rel.parts[:-1])):
             findings["nonpublic directory"] = findings.get("nonpublic directory", 0) + 1
         size = path.stat().st_size
         candidates = hashes_by_size.get(size)
@@ -75,7 +79,13 @@ def self_test():
         site.mkdir()
         (site / "index.html").write_text("public")
         (site / "public.json").write_text('{"author":"Public attribution","reviewerName":null}')
+        provenance = site / "reader/review/gita-2-47/index.html"
+        provenance.parent.mkdir(parents=True)
+        provenance.write_text("public provenance, anonymous reviewer")
         assert audit(site, root) == {}
+        (provenance.parent / "additional.html").write_text("restricted sibling")
+        assert audit(site, root) == {"nonpublic directory": 1}
+        (provenance.parent / "additional.html").unlink()
         (site / "renamed.png").write_bytes(b"fixture private artwork")
         (site / "drafts").mkdir()
         (site / "drafts" / "entry.html").write_text("fixture")
