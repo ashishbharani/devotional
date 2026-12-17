@@ -173,6 +173,7 @@
   {% set route = page.url or '' %}
   {% set living_scene = 'darshan' if page.is_homepage else ('reader' if m.quiet_work_room or route.startswith('reader/') else ('library' if route.startswith('library/') else ('calendar' if route in ['panchang/', 'hindu-calendar/', 'date-converter/'] or route.startswith('tools/indian-ephemeris/') or route.startswith('festivals/') else ('catalogue' if m.abp_category or route.startswith('works/') else ('discovery' if route in ['find/', 'ask-library/', 'a-z/', 'master-index/', 'explore/'] else ('practice' if route.startswith('practice/') or route.startswith('journeys/') or route.startswith('tools/') else 'editorial')))))) %}
   <div class="abp-page{% if not page.is_homepage %} abp-sacred-page{% endif %}{% if hdc_core_room %} hdc-core-page{% endif %}{% if m.abp_color %} abp-page--cat{% endif %}" data-sacred-kind="{{ sacred_kind }}"{% if config.extra.hdc_cinematic_review | string == '1' %} data-hdc-living-scene="{{ living_scene }}" data-hdc-active-room="{{ active_room(page) | trim }}"{% endif %}{% if hdc_room_scene %} data-hdc-room-scene="{{ hdc_room_scene }}"{% endif %}{% if m.abp_color %} style="--abp-cat: {{ m.abp_color }}; --abp-cat-ink: {{ m.abp_color_ink }}"{% endif %}>
+    {% include "partials/incident-notice.html" %}
     {% if config.extra.hdc_cinematic_review | string == '1' and not page.is_homepage %}
       {% if route == 'welcome/' %}
         {{ page.content }}

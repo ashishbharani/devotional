@@ -1,0 +1,12 @@
+{# Opt in with hdc_incident_notice: {route: 'tools/example/', date: '2026-01-01', message: 'Plain text.'} in the affected page only. Remove when resolved. #}
+{% set notice = (page.meta or {}).get('hdc_incident_notice') %}
+{% if not page.is_homepage and page.url and notice is mapping and notice.get('route') == page.url %}
+  {% set stamp = notice.get('date') %}
+  {% set message = notice.get('message') %}
+  {% if stamp is string and stamp|length == 10 and stamp[4] == '-' and stamp[7] == '-' and (stamp|replace('-', ''))|length == 8 and (stamp|replace('-', '')).isdigit() and stamp[0:4]|int > 0 and 1 <= stamp[5:7]|int <= 12 and 1 <= stamp[8:10]|int <= 31 and message is string and message|trim and message|length <= 300 %}
+    <aside class="admonition warning" data-hdc-incident-notice aria-label="Service notice">
+      <p class="admonition-title">Service notice · <time datetime="{{ stamp|e }}">{{ stamp|e }}</time></p>
+      <p>{{ message|e }}</p>
+    </aside>
+  {% endif %}
+{% endif %}
