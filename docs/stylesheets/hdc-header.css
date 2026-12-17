@@ -221,3 +221,11 @@ html.abp-hc .abp-navigation { background: var(--abp-paper); color: var(--abp-ink
   }
   html[lang="en"] .hdc-header .md-header__topic:first-child { overflow-wrap:normal; }
 }
+
+/* At the narrowest default-size layout, give the longest room name a wider
+   track without shrinking type or changing enlarged-text dock layouts. */
+@media screen and (min-width:320px) and (max-width:350px){
+ html:not(.abp-text-1,.abp-text-2,.abp-text-3) .hdc-bottom-navigation.ll-mobile-rooms{
+  grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(54px,1.24fr) minmax(44px,1fr);
+ }
+}
