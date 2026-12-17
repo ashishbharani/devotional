@@ -76,9 +76,55 @@
   });
   mode.addEventListener("change", render);
   document.addEventListener("abp-languagechange", render);
-  if ("serviceWorker" in navigator) window.addEventListener("load", () => {
-    navigator.serviceWorker.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("Divine Hindu Cosmos offline support could not start", error));
-  }, { once: true });
+  if ("serviceWorker" in navigator) {
+    const workers = navigator.serviceWorker;
+    let controller = workers.controller, notice = null;
+    const showUpdate = () => {
+      if (notice?.isConnected) return;
+      notice = document.createElement("aside");
+      notice.id = "hdc-update-notice";
+      notice.setAttribute("aria-label", "Site update");
+      Object.assign(notice.style, {position:"fixed", top:"max(4rem, env(safe-area-inset-top))", insetInlineEnd:"max(0.75rem, env(safe-area-inset-right))",
+        maxInlineSize:"min(22rem, calc(100% - 1.5rem))", zIndex:"30", padding:"0.75rem", border:"1px solid currentColor",
+        borderRadius:"0.5rem", background:"var(--md-default-bg-color, Canvas)", color:"var(--md-default-fg-color, CanvasText)"});
+      const status = document.createElement("p");
+      status.setAttribute("role", "status");
+      status.style.margin = "0 0 0.25rem";
+      const reload = document.createElement("button"), later = document.createElement("button");
+      for (const button of [reload, later]) {
+        button.type = "button";
+        button.className = "md-button";
+        button.style.minBlockSize = "44px";
+      }
+      reload.textContent = "Reload this page";
+      later.textContent = "Not now";
+      const refresh = () => {
+        reload.disabled = !navigator.onLine;
+        status.textContent = navigator.onLine
+          ? "Site update available. Save any unfinished edits before reloading."
+          : "Site update available. You can reload once you are back online.";
+      };
+      reload.addEventListener("click", () => { if (navigator.onLine) location.reload(); });
+      later.addEventListener("click", () => {
+        notice.remove();
+        window.removeEventListener("online", refresh);
+        window.removeEventListener("offline", refresh);
+      });
+      window.addEventListener("online", refresh);
+      window.addEventListener("offline", refresh);
+      notice.append(status, reload, later);
+      document.body.append(notice);
+      refresh();
+    };
+    workers.addEventListener("controllerchange", () => {
+      const next = workers.controller, previous = controller;
+      controller = next;
+      if (previous && next && previous !== next) showUpdate();
+    });
+    window.addEventListener("load", () => {
+      workers.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("Divine Hindu Cosmos offline support could not start", error));
+    }, { once: true });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
   if (window.document$?.subscribe) window.document$.subscribe(render);

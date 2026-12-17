@@ -33,6 +33,7 @@ try{
  await page.goto(base+'reader/bhagavad-gita/chapter-2/');await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await page.reload();
+ assert.equal(await page.locator('#hdc-update-notice').count(),0,'no update prompt on initial control');
  await page.waitForFunction(async url=>Boolean(await caches.match(url)),base+'reader/bhagavad-gita/chapter-2/');
  const cacheText=()=>page.evaluate(async url=>(await caches.match(url))?.text(),base+'stylesheets/practice.css');
  const bundleText=()=>page.evaluate(async url=>(await caches.match(url))?.text(),base+bundled);
@@ -56,6 +57,7 @@ try{
  await context.setOffline(true);await page.reload();await page.locator('[data-reader-options] > summary').click();await page.locator('[data-reader-query]').fill('2.47');
  assert.equal(await page.locator('[data-reader-passage]:visible').count(),1,'old reader shell remains interactive offline');
  await context.setOffline(false);phase='current';
+ const priorTabOrigin=await page.evaluate(()=>performance.timeOrigin);
  await page.evaluate(async()=>{
   const registration=await navigator.serviceWorker.getRegistration();
   await new Promise(async(resolve,reject)=>{
@@ -64,6 +66,17 @@ try{
    try{await registration.update();}catch(error){clearTimeout(timer);reject(error);}
   });
  });
+ const updateNotice=page.getByRole('complementary',{name:'Site update'});
+ await updateNotice.waitFor();
+ assert.equal(await page.evaluate(()=>performance.timeOrigin),priorTabOrigin,'worker replacement never reloads a live tab automatically');
+ assert.equal(await page.locator('[data-reader-query]').inputValue(),'2.47','current reader controls remain untouched until the visitor chooses to reload');
+ await context.setOffline(true);
+ await page.waitForFunction(()=>document.querySelector('#hdc-update-notice button')?.disabled);
+ await context.setOffline(false);
+ await page.waitForFunction(()=>document.querySelector('#hdc-update-notice button')?.disabled===false);
+ await Promise.all([page.waitForEvent('domcontentloaded'),updateNotice.getByRole('button',{name:'Reload this page'}).click()]);
+ assert.notEqual(await page.evaluate(()=>performance.timeOrigin),priorTabOrigin,'only the explicit action reloads the document');
+ assert.equal(await page.locator('#hdc-update-notice').count(),0,'updated document does not keep a stale prompt');
  evidence.cachesAfterUpdate=await page.evaluate(async url=>Promise.all((await caches.keys()).map(async name=>({name,oldCss:(await (await caches.open(name)).match(url))?await (await (await caches.open(name)).match(url)).text():null}))),base+'stylesheets/practice.css');
  evidence.cachesAfterUpdate=evidence.cachesAfterUpdate.map(c=>({name:c.name,hasOldCss:c.oldCss?.includes(marker),hasCss:c.oldCss!==null}));
  assert.ok(evidence.cachesAfterUpdate.every(c=>!c.name.includes(oldVersion)),'activation retires old caches');
