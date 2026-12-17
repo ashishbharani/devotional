@@ -7,8 +7,9 @@ import {chromium} from 'playwright';
 
 // Separate limits are deliberate: static reading should not inherit WASM allowances.
 // KiB and ms are lab budgets, not a promise of real-world Core Web Vitals.
+// Darshan is a distinct room at #darshan; bare Home intentionally hides this scene.
 const families = [
-  {name:'art', page:'', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000},
+  {name:'art', page:'#darshan', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000},
   {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
   {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
