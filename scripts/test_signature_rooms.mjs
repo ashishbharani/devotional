@@ -94,6 +94,18 @@ try{
           active:[...document.querySelectorAll('nav [aria-current]')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
      });
      matrix.push({route:route||'Home',width,mode,...sample});
+     assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
+     if(route==='tools/'&&width<=540){
+       const intro=p.locator('.dhc-tools-intro');
+       const title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       const description=await intro.locator('p').first().boundingBox();
+       const updates=await intro.getByRole('link',{name:/what.s new on divine hindu cosmos/i}).boundingBox();
+       assert(title&&description&&updates,'Tools intro title, description and updates link must be visible');
+       assert(description.y>=title.y+title.height-1&&updates.y>=description.y+description.height-1,
+         'Narrow Tools intro follows reading order without competing text columns');
+       assert(Math.abs(title.x-description.x)<2&&Math.abs(title.x-updates.x)<2&&updates.height>=44,
+         'Narrow Tools intro aligns text and preserves a 44px updates target');
+     }
      if(route.startsWith('legal/'))assert(await p.locator('[data-legal-policy-body] h1').count());
      if(route==='reader/bhagavad-gita/chapter-2/')assert(await p.locator('#gita-2-47').count());
      assert.deepEqual(failures,[],route);
