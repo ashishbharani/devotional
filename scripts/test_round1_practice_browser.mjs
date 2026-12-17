@@ -39,11 +39,31 @@ try{
   assert(await p.getByRole('link',{name:'Read the complete Hanuman Chalisa'}).isVisible());
   assert.equal(await p.getByRole('heading',{name:'2 minutes: Pause at Darshan'}).count(),0);
   assert.match(await p.locator('#practice-time-status').textContent(),/15 minutes/);
-  await p.goto(base+'tools/todays-practice/#five-minutes');
+  const fiveMinuteUrl=base+'tools/todays-practice/#five-minutes';
+  // Exercise the actual same-document transition from the 15-minute selection.
+  await p.evaluate(expected => {
+   window.__practiceFiveMinuteHashSettled=false;
+   const confirmHash=event=>{
+    if(event.newURL!==expected)return;
+    removeEventListener('hashchange',confirmHash);
+    window.__practiceFiveMinuteHashSettled=true;
+   };
+   addEventListener('hashchange',confirmHash);
+  },fiveMinuteUrl);
+  await p.goto(fiveMinuteUrl);
+  await p.waitForFunction(()=>window.__practiceFiveMinuteHashSettled===true);
+  assert.equal(await duration.inputValue(),'five-minutes');
+  assert(await p.getByRole('link',{name:'Read Bhagavad Gita 2.47'}).isVisible());
+
+  // A separate full navigation exercises the public deep link as a fresh load.
+  await p.goto('about:blank');
+  await p.goto(fiveMinuteUrl);
+  await duration.waitFor({state:'visible'});
   assert.equal(await duration.inputValue(),'five-minutes');
   assert(await p.getByRole('link',{name:'Read Bhagavad Gita 2.47'}).isVisible());
   await duration.focus();
-  await p.keyboard.press('Home');
+  assert(await duration.evaluate(el=>document.activeElement===el),'duration is focused before Home');
+  await duration.press('Home');
   assert.equal(await duration.inputValue(),'two-minutes');
   // Wait for the actual content switch, not just the native select value.
   const twoMinuteHeading=p.getByRole('heading',{name:'2 minutes: Pause at Darshan'});
