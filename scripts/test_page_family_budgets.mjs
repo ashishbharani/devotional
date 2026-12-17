@@ -69,7 +69,7 @@ try {
         const catalogue=page.waitForResponse(r=>metadata(r.url())&&r.ok(),{timeout:30000});
         await page.getByRole('button',{name:'Search full catalogue',exact:true}).click();
         await catalogue;
-        assert.equal(new URL(page.url()).searchParams.get('w'),'Hanuman Chalisa','first search preserves the typed query');
+        await page.waitForURL(url=>url.pathname===new URL('find/',base).pathname&&url.searchParams.get('w')==='Hanuman Chalisa',{timeout:15000});
       }
       if(f.name==='art'){
         const part='assets/living-light/1a4c877e0e4094ea.webp';
