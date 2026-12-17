@@ -43,8 +43,9 @@ try {
     await page.goto(base + 'journeys/');
     await page.getByRole('textbox', {name: 'Routine name'}).fill('Evening reading');
     await page.getByRole('combobox', {name: 'Duration'}).selectOption('10');
-    await page.getByRole('button', {name: 'Save as new routine'}).click();
+    await page.getByRole('button', {name: 'Save as new routine'}).dblclick();
     await page.getByText('Routine library saved in this browser only.', {exact: false}).waitFor();
+    assert.deepEqual((await page.evaluate(()=>globalThis.hdcSavedRoutines())).map(row=>row.name), ['Evening reading'], 'Rapid repeat save creates only one named routine');
     await page.goto(base + 'tools/my-devotional-routine/');
     await page.getByRole('checkbox', {name: 'Read a scripture passage'}).check();
     await page.getByRole('button', {name: 'Save routine', exact: true}).click();

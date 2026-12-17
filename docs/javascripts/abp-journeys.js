@@ -137,6 +137,7 @@
     const result=library.write({...library.get(),routines:rows});routines=result.value.routines;
     status.textContent=result.persisted?'Routine library saved in this browser only. Journal notes are not included.':'Routine library storage unavailable. These routine changes remain for this visit only.';
     renderLibrary(selected);
+    return true;
    }catch(_){status.textContent='Routine library changed or could not be saved. Existing data and this draft have been kept.';}
   }
   if(q('[data-routine-library]')){
@@ -145,13 +146,17 @@
    renderLibrary(requestedRoutine);
    if(requestedRoutine&&q('[data-routine-library]').value){applyRoutine();q('#saved-routine').scrollIntoView({block:'start'});}
    on('[data-routine-library]','change',applyRoutine);
+   let lastRoutineSave=null;
    on('[data-routine-library-save]','click',()=>{
     const rows=latestLibrary(),name=q('[data-routine-name]').value.trim().slice(0,120),minutes=Number(q('[data-routine-minutes]').value);if(!rows)return;
     if(!name){status.textContent='Enter a routine name before saving to the library.';return;}
     if(![5,10,20].includes(minutes))return;
+    const draft={name,minutes,...(draftReferences.length?{references:draftReferences}:{})};
+    const fingerprint=JSON.stringify(draft), now=performance.now();
+    if(lastRoutineSave?.fingerprint===fingerprint&&now-lastRoutineSave.at<560&&rows.some(row=>row.id===lastRoutineSave.id))return;
     if(rows.length>=10){status.textContent='The routine library holds ten routines. Remove one before adding another.';return;}
     const id=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    saveLibrary([...rows,{id,name,minutes,...(draftReferences.length?{references:draftReferences}:{})}],id);
+    if(saveLibrary([...rows,{id,...draft}],id))lastRoutineSave={fingerprint,at:now,id};
    });
    on('[data-routine-library-remove]','click',()=>{const rows=latestLibrary(),id=q('[data-routine-library]').value;if(rows&&id)saveLibrary(rows.filter(r=>r.id!==id));});
   }
