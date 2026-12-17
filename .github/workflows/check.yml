@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build the site (strict)
+  base:
+    name: Strict base site and browser checks
     # Browser dependencies are tested on this Playwright-supported image.
     runs-on: ubuntu-24.04
     env:
@@ -307,6 +307,35 @@ jobs:
         with:
           name: panchang-browser-screenshots
           path: work/panchang-browser
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "### ❌ Website validation failed"
+            echo "Open the first failing step above for its exact error. This excerpt is from the build log; browser and data tests have their own step logs."
+            echo '```'
+            grep -E "WARNING|ERROR" build.log || tail -n 20 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+
+  living-light:
+    name: Approved Living Light build and browser checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
       - name: Build the approved Living Light site and verify real route handoffs
         env:
           SITE_URL: https://ashishbharani.github.io/devotional/
@@ -354,6 +383,19 @@ jobs:
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_living_motion_tools.mjs
           node scripts/test_dhc_practice_companions.mjs
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: echo 'The website did not pass this check. Open the failed step above for the build or test output.' >> "$GITHUB_STEP_SUMMARY"
+
+  disabled-production:
+    name: Unfinished features stay disabled by default
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
       - name: Verify default production keeps unfinished practice features disabled
         env:
           HDC_PRACTICE_PREVIEW: ''
@@ -365,12 +407,33 @@ jobs:
       - name: Explain problems in plain language
         if: failure()
         shell: bash
-        run: |
-          {
-            echo "### ❌ Website validation failed"
-            echo "Open the first failing step above for its exact error. This excerpt is from the build log; browser and data tests have their own step logs."
-            echo '```'
-            grep -E "WARNING|ERROR" build.log || tail -n 20 build.log
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'The website did not pass this check. Open the failed step above for the build or test output.' >> "$GITHUB_STEP_SUMMARY"
 
+  build:
+    name: Build the site (strict)
+    runs-on: ubuntu-24.04
+    needs: [base, living-light, disabled-production]
+    if: ${{ always() }}
+    steps:
+      - name: Require every validation lane to pass
+        shell: bash
+        env:
+          BASE_RESULT: ${{ needs.base.result }}
+          LIVING_LIGHT_RESULT: ${{ needs.living-light.result }}
+          DISABLED_RESULT: ${{ needs.disabled-production.result }}
+        run: |
+          all_pass() {
+            [[ "$1" == success && "$2" == success && "$3" == success ]]
+          }
+          # Verify success, plus each lane failing, being cancelled, or being skipped.
+          all_pass success success success
+          for result in failure cancelled skipped; do
+            if all_pass "$result" success success || all_pass success "$result" success || all_pass success success "$result"; then
+              echo "::error::The aggregate incorrectly accepted a non-success result."
+              exit 1
+            fi
+          done
+          if ! all_pass "$BASE_RESULT" "$LIVING_LIGHT_RESULT" "$DISABLED_RESULT"; then
+            echo "::error::Strict results: base=$BASE_RESULT, Living Light=$LIVING_LIGHT_RESULT, disabled production=$DISABLED_RESULT"
+            exit 1
+          fi
