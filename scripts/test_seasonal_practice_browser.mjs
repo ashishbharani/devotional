@@ -61,12 +61,25 @@ try {
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
         const heading = article.locator("h2" + expected);
         assert.equal(await heading.getAttribute("tabindex"), "-1");
-        const focusedTarget = await heading.evaluate(el => ({
-          focused: el === document.activeElement, active: document.activeElement?.tagName,
-          id: document.activeElement?.id,
-        }));
-        assert.equal(focusedTarget.focused, true,
-          `Enter reached ${expected} but focus did not move to its heading at ${width}px (JS ${javaScriptEnabled}): ${JSON.stringify(focusedTarget)}`);
+        // Resolve the current target and focus together inside the page. An
+        // element handle resolved before a DOM swap can be a stale heading.
+        try {
+          await page.waitForFunction(id => {
+            const active = document.activeElement;
+            const targets = document.querySelectorAll("main article h2#" + CSS.escape(id));
+            return targets.length === 1 && active === targets[0] && active.isConnected
+              && active.getAttribute("tabindex") === "-1" && location.hash === "#" + id;
+          }, id, {timeout:4000});
+        } catch (error) {
+          const actual = await page.evaluate(id => {
+            const active = document.activeElement;
+            return {active: active?.outerHTML.slice(0, 180), connected: active?.isConnected,
+              targets: document.querySelectorAll("main article h2#" + CSS.escape(id)).length,
+              hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin};
+          }, id);
+          throw Error(`Enter reached ${expected} but focus did not settle on its heading at ${width}px (JS ${javaScriptEnabled}): ${JSON.stringify(actual)}`, {cause:error});
+        }
+        assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
       };
       for (const id of ["shishira","vasanta","grishma","varsha","sharada","hemanta"]) {
         await checkSeasonJump(nav.getByRole("link", {name:new RegExp(`^${id} ·`, "i")}), id);
