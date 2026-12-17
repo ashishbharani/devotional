@@ -357,6 +357,7 @@ jobs:
           node scripts/test_reader_listen_only.mjs
           node scripts/test_recording_shelf_browser.mjs
           node scripts/test_offline_shelf_browser.mjs
+          node scripts/test_saved_shelf_browser.mjs
           node scripts/test_reader_repeat_passage.mjs
           node scripts/test_reader_recite_along.mjs
           node scripts/test_reader_sleep_timer.mjs
