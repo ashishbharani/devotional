@@ -10,7 +10,7 @@ import {chromium} from 'playwright';
 const families = [
   {name:'art', page:'', visible:'.udhc-hero-art img', kib:2250, requests:140, readyMs:12000},
   {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
-  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'#gita-2-47', kib:1550, requests:125, readyMs:10000},
+  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
 ];
 const socket=createServer();
@@ -44,7 +44,8 @@ try {
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)failed.push(r.status()+' '+new URL(r.url()).pathname);});
       const start=performance.now();
-      await page.goto(base+f.page,{waitUntil:'domcontentloaded'});
+      const response=await page.goto(base+f.page,{waitUntil:'domcontentloaded'});
+      assert.equal(response?.status(),200,`expected compiled ${f.name} page at ${f.page || '/'}`);
       const surface=f.name==='calculator'?page.getByRole('table',{name:/Navagraha positions/}):page.locator(f.visible).first();
       await surface.waitFor({timeout:30000});
       if(f.name==='art')await page.locator(f.visible).first().evaluate(image=>image.decode());
