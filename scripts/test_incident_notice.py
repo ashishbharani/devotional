@@ -25,8 +25,15 @@ assert not shows(None)
 assert not shows({key: fixture}, url=route + "child/")
 assert not shows({key: fixture}, home=True)
 assert not shows({key: "invalid"})
-for stamp in (None, "", "2026-99-99", "2026-AB-CD", "2026-1-01"):
+for stamp in (
+    None, "", "2026-99-99", "2026-AB-CD", "2026-1-01", "0000-01-01",
+    "2026-02-29", "2024-02-30", "1900-02-29", "2100-02-29", "2026-04-31",
+    "2026-01-00", "2026-0--01", "２０２６-01-01", "2026-٠١-01",
+    "2026-01-0²",
+):
     assert not shows({key: dict(fixture, date=stamp)})
+for stamp in ("2024-02-29", "2000-02-29", "2400-02-29", "2026-02-28", "2026-04-30"):
+    assert f'datetime="{stamp}"' in render(meta={key: dict(fixture, date=stamp)})
 for msg in (None, " ", "x" * 301):
     assert not shows({key: dict(fixture, message=msg)})
 assert 'include "partials/incident-notice.html"' in (root / "theme/main.html").read_text()

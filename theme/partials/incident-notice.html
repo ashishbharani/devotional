@@ -3,7 +3,23 @@
 {% if not page.is_homepage and page.url and notice is mapping and notice.get('route') == page.url %}
   {% set stamp = notice.get('date') %}
   {% set message = notice.get('message') %}
-  {% if stamp is string and stamp|length == 10 and stamp[4] == '-' and stamp[7] == '-' and (stamp|replace('-', ''))|length == 8 and (stamp|replace('-', '')).isdigit() and stamp[0:4]|int > 0 and 1 <= stamp[5:7]|int <= 12 and 1 <= stamp[8:10]|int <= 31 and message is string and message|trim and message|length <= 300 %}
+  {% set valid_date = false %}
+  {% if stamp is string and stamp|length == 10 and stamp[4] == '-' and stamp[7] == '-' %}
+    {% set digits = stamp[0:4] ~ stamp[5:7] ~ stamp[8:10] %}
+    {% set check = namespace(ascii=true) %}
+    {% for char in digits %}
+      {% if char not in '0123456789' %}{% set check.ascii = false %}{% endif %}
+    {% endfor %}
+    {% if check.ascii %}
+      {% set year = stamp[0:4]|int %}
+      {% set month = stamp[5:7]|int %}
+      {% set day = stamp[8:10]|int %}
+      {% set leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) %}
+      {% set month_days = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] %}
+      {% set valid_date = year > 0 and 1 <= month <= 12 and 1 <= day <= month_days[month - 1] %}
+    {% endif %}
+  {% endif %}
+  {% if valid_date and message is string and message|trim and message|length <= 300 %}
     <aside class="admonition warning" data-hdc-incident-notice aria-label="Service notice">
       <p class="admonition-title">Service notice · <time datetime="{{ stamp|e }}">{{ stamp|e }}</time></p>
       <p>{{ message|e }}</p>
