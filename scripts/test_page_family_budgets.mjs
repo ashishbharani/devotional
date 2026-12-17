@@ -59,7 +59,35 @@ try {
       if(f.name==='search')await surface.focus();
       const readinessMs=Math.round(performance.now()-start);
       await page.waitForLoadState('networkidle',{timeout:30000});
-      results.push({family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,errors,failed,resources:resources.sort((a,b)=>b.bytes-a.bytes)});
+      const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
+        errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
+      if(f.name==='art'){
+        const part='assets/living-light/1a4c877e0e4094ea.webp';
+        const asset=new URL(part,base).href;
+        assert.ok(![...local.values()].includes(asset),'cold Darshan does not request the hidden Library artwork');
+        const requested=page.waitForResponse(r=>r.url()===asset && r.status()===200);
+        await page.goto(base+'#library');
+        const manuscript=page.locator('#library img[src="'+part+'"]');
+        await manuscript.scrollIntoViewIfNeeded();
+        await manuscript.waitFor({state:'visible'});
+        await requested;
+        assert.deepEqual(await manuscript.evaluate(async image=>{
+          await image.decode();
+          return [image.currentSrc,image.naturalWidth,image.naturalHeight];
+        }),[asset,1536,1024],'Library still shows the same decoded manuscript');
+        await page.goBack();
+        await surface.waitFor({state:'visible'});
+        const fallback=await browser.newContext({javaScriptEnabled:false});
+        try{
+          const guest=await fallback.newPage();
+          await guest.goto(base);
+          const library=guest.locator('noscript a[href="./library/"]').first();
+          await library.waitFor({state:'visible'});
+          await library.click();
+          assert.equal(guest.url(),base+'library/','no-script Library still opens the standalone destination');
+        }finally{await fallback.close();}
+      }
+      results.push(receipt);
     } catch (error) {
       results.push({family:f.name,budget:f,measurementError:String(error)});
     } finally { await context.close(); }
