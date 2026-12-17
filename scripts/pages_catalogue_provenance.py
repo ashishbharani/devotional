@@ -37,16 +37,22 @@ def compare_catalogue_in_tar(site, archive):
         return len(seen), hashlib.file_digest(payload, "sha256").hexdigest()
 
 
-def github_metadata(artifact_id):
+def github_metadata(receipt):
     repo = os.environ["GITHUB_REPOSITORY"]
-    request = Request(f'{os.environ["GITHUB_API_URL"]}/repos/{repo}/actions/artifacts/{artifact_id}',
+    run_id, name = receipt["run_id"], receipt["artifact_name"]
+    request = Request(f'{os.environ["GITHUB_API_URL"]}/repos/{repo}/actions/runs/{run_id}/artifacts?name={name}',
                       headers={"Authorization": f'Bearer {os.environ["GH_TOKEN"]}',
                                "Accept": "application/vnd.github+json",
                                "X-GitHub-Api-Version": "2022-11-28"})
     for wait in (1, 2, 4, 8, 0):
         try:
             with urlopen(request, timeout=10) as response:
-                return json.load(response)
+                candidates = json.load(response)
+                if candidates.get('total_count') == 1 and len(candidates.get('artifacts', [])) == 1:
+                    return candidates['artifacts'][0]
+                if candidates.get('total_count') != 0 or not wait:
+                    raise ValueError('expected exactly one named Pages artifact in this run')
+                time.sleep(wait)
         except HTTPError as exc:
             if exc.code not in (404, 429, 502, 503) or not wait:
                 raise
@@ -95,7 +101,7 @@ def main():
         receipt = parse_receipt(args.receipt)
         if receipt["artifact_name"] != os.environ["EXPECTED_ARTIFACT_NAME"]:
             raise ValueError("deployment input differs from uploaded Pages artifact")
-        attestation = bind_metadata(receipt, github_metadata(receipt["artifact_id"]))
+        attestation = bind_metadata(receipt, github_metadata(receipt))
         print(json.dumps(attestation, sort_keys=True))
 
 
