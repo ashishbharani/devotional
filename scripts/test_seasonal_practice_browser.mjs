@@ -38,8 +38,18 @@ try {
         assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
         await jump.focus();
         assert.equal(await jump.evaluate(el => document.activeElement === el), true,
-          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled})`);
+          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled}); ${JSON.stringify(await jump.evaluate(el => ({ active: document.activeElement?.outerHTML.slice(0, 180), connected: el.isConnected, hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin })))}`);
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
+        // When scripts are enabled, wait for the browser's fragment event, not
+        // just the URL mutation, before focusing the next control.
+        if (javaScriptEnabled) await page.evaluate(hash => {
+          window.__seasonJumpCompleted = false;
+          window.addEventListener("hashchange", function onJump(event) {
+            if (new URL(event.newURL).hash !== hash) return;
+            window.removeEventListener("hashchange", onJump);
+            window.__seasonJumpCompleted = true;
+          });
+        }, expected);
         await page.keyboard.press("Enter");
         try {
           // A same-document fragment jump has no new page load to wait for.
@@ -47,6 +57,7 @@ try {
         } catch (error) {
           throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}`, {cause:error});
         }
+        if (javaScriptEnabled) await page.waitForFunction(() => window.__seasonJumpCompleted === true, null, {timeout:4000});
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
       };
       for (const id of ["shishira","vasanta","grishma","varsha","sharada","hemanta"]) {
