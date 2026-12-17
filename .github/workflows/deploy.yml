@@ -133,6 +133,8 @@ jobs:
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_dhc_practice_companions.mjs
+      - name: Check the final Pages payload for nonpublic records and assets
+        run: python scripts/check_public_boundary.py site
       - name: Capture exact release witnesses
         run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"
       - name: Upload same-run verification evidence
