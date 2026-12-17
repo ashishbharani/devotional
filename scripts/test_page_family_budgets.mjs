@@ -1,0 +1,108 @@
+// Controlled guest performance budgets. Run against the same strict output used for release.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {createServer} from 'node:net';
+import {chromium} from 'playwright';
+
+// Separate limits are deliberate: static reading should not inherit WASM allowances.
+// KiB and ms are lab budgets, not a promise of real-world Core Web Vitals.
+// Darshan is a distinct room at #darshan; bare Home intentionally hides this scene.
+const families = [
+  {name:'art', page:'#darshan', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000},
+  {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
+  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
+  {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
+];
+const socket=createServer();
+await new Promise(resolve=>socket.listen(0,'127.0.0.1',resolve));
+const port=socket.address().port;
+await new Promise(resolve=>socket.close(resolve));
+const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{
+  env:{...process.env,HDC_PREVIEW_PORT:String(port),HDC_PREVIEW_GZIP:'1'},stdio:['ignore','pipe','inherit']
+});
+const base='http://127.0.0.1:'+port+'/devotional/';
+const origin=new URL(base).origin;
+let browser;
+const results=[];
+try {
+  await Promise.race([once(server.stdout,'data'),once(server,'exit').then(([code])=>{throw Error('preview exited '+code);})]);
+  browser=await chromium.launch();
+  for(const f of families){
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
+    try{
+      await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+      const page=await context.newPage();
+      const session=await context.newCDPSession(page);
+      await session.send('Network.enable');
+      await session.send('Network.setCacheDisabled',{cacheDisabled:true});
+      await session.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:200000,uploadThroughput:93750});
+      await session.send('Emulation.setCPUThrottlingRate',{rate:4});
+      const local=new Map(),failed=[],errors=[],resources=[];
+      let transferBytes=0,completedRequests=0;
+      session.on('Network.requestWillBeSent',e=>{if(e.request.url.startsWith(origin+'/'))local.set(e.requestId,e.request.url);});
+      session.on('Network.loadingFinished',e=>{if(local.has(e.requestId)){transferBytes+=e.encodedDataLength;completedRequests++;resources.push({path:new URL(local.get(e.requestId)).pathname,bytes:e.encodedDataLength});}});
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)failed.push(r.status()+' '+new URL(r.url()).pathname);});
+      const start=performance.now();
+      const response=await page.goto(base+f.page,{waitUntil:'domcontentloaded'});
+      assert.equal(response?.status(),200,`expected compiled ${f.name} page at ${f.page || '/'}`);
+      const surface=f.name==='calculator'?page.getByRole('table',{name:/Navagraha positions/}):page.locator(f.visible).first();
+      await surface.waitFor({timeout:30000});
+      if(f.name==='art'){
+        const dimensions=await surface.evaluate(async image=>{
+          await image.decode();
+          return [image.naturalWidth,image.naturalHeight];
+        });
+        assert.deepEqual(dimensions,[1672,941],'decoded approved Ganesha hero artwork');
+      }
+      if(f.name==='search')await surface.focus();
+      const readinessMs=Math.round(performance.now()-start);
+      await page.waitForLoadState('networkidle',{timeout:30000});
+      const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
+        errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
+      if(f.name==='art'){
+        const part='assets/living-light/1a4c877e0e4094ea.webp';
+        const asset=new URL(part,base).href;
+        assert.ok(![...local.values()].includes(asset),'cold Darshan does not request the hidden Library artwork');
+        const requested=page.waitForResponse(r=>r.url()===asset && r.status()===200);
+        await page.goto(base+'#library');
+        const manuscript=page.locator('#library img[src="'+part+'"]');
+        await manuscript.scrollIntoViewIfNeeded();
+        await manuscript.waitFor({state:'visible'});
+        await requested;
+        assert.deepEqual(await manuscript.evaluate(async image=>{
+          await image.decode();
+          return [image.currentSrc,image.naturalWidth,image.naturalHeight];
+        }),[asset,1536,1024],'Library still shows the same decoded manuscript');
+        await page.goBack();
+        await surface.waitFor({state:'visible'});
+        const fallback=await browser.newContext({javaScriptEnabled:false});
+        try{
+          const guest=await fallback.newPage();
+          await guest.goto(base);
+          const library=guest.locator('noscript a[href="./library/"]').first();
+          await library.waitFor({state:'visible'});
+          await library.click();
+          assert.equal(guest.url(),base+'library/','no-script Library still opens the standalone destination');
+        }finally{await fallback.close();}
+      }
+      results.push(receipt);
+    } catch (error) {
+      results.push({family:f.name,budget:f,measurementError:String(error)});
+    } finally { await context.close(); }
+  }
+  console.log(JSON.stringify(results,null,2));
+  const violations=[];
+  for(const r of results){
+    if(r.measurementError){ violations.push(r.family+': '+r.measurementError); continue; }
+    for(const [metric,value,limit] of [['wire bytes',r.bytes,r.budget.kib*1024],['requests',r.requests,r.budget.requests],['ready ms',r.readinessMs,r.budget.readyMs]]){
+      if(!Number.isFinite(value)||value<=0||value>limit)violations.push(r.family+' '+metric+': '+value+' (maximum '+limit+')');
+    }
+    for(const error of [...r.errors,...r.failed])violations.push(r.family+': '+error);
+  }
+  assert.deepEqual(violations,[],'per-family guest budgets exceeded');
+}finally{
+  if(browser)await browser.close();
+  server.kill();
+}
