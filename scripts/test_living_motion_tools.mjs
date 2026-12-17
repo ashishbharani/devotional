@@ -27,6 +27,23 @@ try {
   await phone.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
   await phone.waitForFunction(()=>document.querySelector("[data-living-arrival]"));
   assert.equal(await phone.locator("#diya").isVisible(),true);
+  await phone.locator("#offer-flowers").tap();
+  assert.ok(await phone.locator(".petal-layer .petal").count());
+  await phone.evaluate(()=>{
+    Object.defineProperty(document,"hidden",{configurable:true,get:()=>true});
+    document.dispatchEvent(new Event("visibilitychange"));
+    delete document.hidden;
+  });
+  assert.equal(await phone.locator(".petal-layer .petal").count(),0,"Backgrounding cancels the current flower animation");
+  assert.equal((await phone.locator("#diya-status").innerText()).trim(),"Flower offering made.");
+  await phone.locator("#offer-flowers").tap();
+  assert.ok(await phone.locator(".petal-layer .petal").count(),"A deliberate new offering still animates");
+  await phone.evaluate(()=>{location.hash="#library";});
+  await phone.locator("#library").waitFor();
+  assert.equal(await phone.locator(".petal-layer .petal").count(),0,"Leaving Darshan cancels the active flower animation");
+  await phone.evaluate(()=>{location.hash="#darshan";});
+  await phone.locator("#offer-flowers").waitFor();
+  assert.equal(await phone.locator(".petal-layer .petal").count(),0,"Returning does not replay the interrupted effect");
   await phone.locator("#screen-comfort").tap();
   await phone.locator("#motion").tap();
   assert.equal(await phone.locator("html[data-still]").count(),1);
