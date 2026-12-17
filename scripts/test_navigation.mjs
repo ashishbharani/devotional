@@ -277,8 +277,20 @@ try {
   for (const width of [320, 1440]) {
     await page.setViewportSize({width, height: 900});
     await page.locator('.abp-pager').scrollIntoViewIfNeeded();
-    for (const control of await page.locator('.abp-pager .abp-btn').all()) {
-      assert.ok((await control.boundingBox()).height >= 44);
+    // Material may swap the content while an in-place pager link is settling.
+    // Measure the four current controls together after the viewport layout.
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const metrics = await page.locator('.abp-pager[data-sections] .abp-btn').evaluateAll(nodes => nodes.map(node => ({
+      label: node.textContent.trim(), className: node.className, height: node.getBoundingClientRect().height,
+      minimum: getComputedStyle(node).minHeight, connected: node.isConnected,
+    })));
+    assert.equal(metrics.length, 4, `Four section-pager controls expected at ${width}px: ${JSON.stringify(metrics)}`);
+    for (const control of metrics) {
+      assert.ok(control.connected && control.height >= 44,
+        `Section pager requires a 44px target at ${width}px (${page.url()}): ${JSON.stringify(control)}`);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (shots) await page.screenshot({path:path.join(shots, `section-pager-${width}.png`)});
