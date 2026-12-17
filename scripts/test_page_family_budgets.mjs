@@ -10,7 +10,7 @@ import {chromium} from 'playwright';
 const families = [
   {name:'art', page:'', visible:'.udhc-hero-art img', kib:2250, requests:140, readyMs:12000},
   {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
-  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'main h1', kib:1550, requests:125, readyMs:10000},
+  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'#gita-2-47', kib:1550, requests:125, readyMs:10000},
   {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
 ];
 const socket=createServer();
@@ -52,11 +52,14 @@ try {
       const readinessMs=Math.round(performance.now()-start);
       await page.waitForLoadState('networkidle',{timeout:30000});
       results.push({family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,errors,failed});
+    } catch (error) {
+      results.push({family:f.name,budget:f,measurementError:String(error)});
     } finally { await context.close(); }
   }
   console.log(JSON.stringify(results,null,2));
   const violations=[];
   for(const r of results){
+    if(r.measurementError){ violations.push(r.family+': '+r.measurementError); continue; }
     for(const [metric,value,limit] of [['wire bytes',r.bytes,r.budget.kib*1024],['requests',r.requests,r.budget.requests],['ready ms',r.readinessMs,r.budget.readyMs]]){
       if(!Number.isFinite(value)||value<=0||value>limit)violations.push(r.family+' '+metric+': '+value+' (maximum '+limit+')');
     }
