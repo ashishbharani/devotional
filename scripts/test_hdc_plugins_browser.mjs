@@ -75,6 +75,34 @@ try {
   await page.locator('label[title="Switch to light (parchment) mode"]').click();
   await page.reload();
   assert.equal(await page.locator('body').getAttribute('data-md-color-scheme'),'abp-light');
+  if(width<=390) {
+    await page.goto(base+'tools/indian-ephemeris/');
+    const table=page.getByRole('table',{name:/Navagraha positions/});
+    await table.waitFor({timeout:60000});
+    assert.equal(await table.getByRole('columnheader',{name:'Position within Rashi',exact:true}).count(),1);
+    for(const mobileWidth of [320,390]){
+     await page.setViewportSize({width:mobileWidth,height:1000});
+     const metrics=await table.evaluate(el=>{
+       const port=el.closest('.eph-scroll');
+       const row=el.tBodies[0].rows[0], bounds=row.getBoundingClientRect();
+       const cells=[...row.cells].slice(1).map((cell,i)=>{
+         const label=cell.querySelector('.eph-cell-label'), box=cell.getBoundingClientRect();
+         return {label:label?.textContent,header:el.tHead.rows[0].cells[i+1].textContent,
+           labelVisible:label?.getBoundingClientRect().height>0,
+           value:[...cell.childNodes].some(n=>n!==label&&n.textContent.trim()),
+           fits:box.left>=bounds.left&&box.right<=bounds.right+1&&box.right<=innerWidth};
+       });
+       return {overflow:port.scrollWidth-port.clientWidth,cells};
+     });
+     assert.ok(metrics.overflow<=1,'instant results need no sideways scroll');
+     assert.equal(metrics.cells.length,11);
+     for(const cell of metrics.cells){
+       assert.equal(cell.label,cell.header,'each value repeats its own column heading');
+       assert.ok(cell.labelVisible&&cell.value&&cell.fits,JSON.stringify(cell));
+     }
+     console.log(`PASS Ephemeris mobile labels and value containment at ${mobileWidth}px`);
+    }
+  }
   if(width===1440) {
     await page.goto(base+'date-converter/');
     await page.waitForFunction(()=>Boolean(document.querySelector('[data-panchang-view="converter"]')?._panchangSettings));
@@ -84,6 +112,7 @@ try {
     assert.ok(await page.locator('[data-converter-output]').isVisible(),'existing converter produces output');
     await page.goto(base+'tools/indian-ephemeris/');
     await page.waitForFunction(()=>document.querySelector('.eph [data-status]')?.textContent.startsWith('Calculation complete.'),null,{timeout:60000});
+    assert.equal(await page.locator('.eph-cell-label').first().isVisible(),false,'desktop uses the table header, not duplicate labels');
     const coordinates=await page.locator('.eph [name="latitude"],.eph [name="longitude"],.eph [name="timezone"]').evaluateAll(fields=>fields.map(f=>f.value));
     assert.equal(coordinates.length,3);
     await page.locator('.eph [data-mode="date"]').click();
@@ -95,6 +124,7 @@ try {
     await page.locator('.eph [data-calculate]').click();
     await page.waitForFunction(()=>document.querySelector('.eph [data-status]')?.textContent.startsWith('Monthly calculation complete.'),null,{timeout:60000});
     assert.ok(await page.locator('.eph [data-results]').isVisible(),'existing monthly ephemeris produces output');
+    assert.equal(await page.locator('.eph-month .eph-cell-label').count(),0,'monthly comparison keeps its existing table');
     assert.deepEqual(await page.locator('.eph [name="latitude"],.eph [name="longitude"],.eph [name="timezone"]').evaluateAll(fields=>fields.map(f=>f.value)),coordinates,'all three Ephemeris modes retain the same coordinates/timezone');
   }
   for(const route of ['library/','foreword/']) {
