@@ -5,7 +5,7 @@ description: Find devotional works, read scripture, check local Panchang and use
 
 # Site tools
 
-<div class="abp-sacred-intro" markdown="1">
+<div class="abp-sacred-intro dhc-tools-intro" markdown="1">
 
 ## Choose a tool
 

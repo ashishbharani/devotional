@@ -39,9 +39,10 @@ const routes=[
 ];
 const shots=process.env.HDC_SHOTS;
 if(shots)mkdirSync(shots,{recursive:true});
+const matrix=[];
 try{
  let visits=0;
- for(const [width,mode] of [[320,'soft'],[390,'dark'],[390,'soft'],[1440,'dark']]){
+ for(const [width,mode] of [[320,'soft'],[320,'dark'],[768,'soft'],[768,'dark'],[1440,'soft'],[1440,'dark']]){
    const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});
    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
    await p.addInitScript(value=>{try{localStorage.setItem('dhc-blend-display',value)}catch{}},mode);
@@ -56,11 +57,11 @@ try{
      if(scene){
        const actual=await p.locator('[data-hdc-living-scene]').getAttribute('data-hdc-living-scene');
        assert.equal(actual,scene,route);
-       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),/24, 54, 91/,route);
+       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/24, 54, 91/,route);
        if(width<500){
          const dock=p.locator('.hdc-bottom-navigation');
          await dock.waitFor();
-         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),/20, 45, 73/,route);
+         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/20, 45, 73/,route);
          for(const a of await dock.locator('a,button').all()){
            const b=await a.boundingBox();
            assert(b?.width>=44&&b?.height>=44,`${route} dock ${JSON.stringify(b)}`);
@@ -74,11 +75,42 @@ try{
        assert(await hero.locator('.sig-room-seal svg').count());
        assert.equal(await hero.locator('.sig-room-seal').evaluate(e=>getComputedStyle(e).animationName),'none');
      }
+     const sample=await p.locator('h1:visible').first().evaluate(h=>{
+       const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height};};
+       const style=e=>{const s=getComputedStyle(e);return {fontSize:s.fontSize,lineHeight:s.lineHeight,
+          overflowWrap:s.overflowWrap,color:s.color,background:s.backgroundColor,backgroundImage:s.backgroundImage,
+          borderWidth:s.borderTopWidth,borderStyle:s.borderTopStyle,borderColor:s.borderTopColor,
+          borderRadius:s.borderTopLeftRadius,objectFit:s.objectFit};};
+       const ancestors=[];for(let e=h.parentElement;e&&ancestors.length<8;e=e.parentElement)ancestors.push(e);
+       const clippedBox=ancestors.find(e=>['clip','hidden'].includes(getComputedStyle(e).overflowX));
+       const surface=document.querySelector('.sc-room-rail,.ll-tools-grid,[data-hdc-living-scene] .md-content,.temple-shot');
+       const art=surface?.querySelector('img,.sc-rail-art');
+       const range=document.createRange();range.selectNodeContents(h);
+       const fragments=[...range.getClientRects()].map(({left,right})=>({left,right}));
+       return {title:h.innerText, heading:{...rect(h),...style(h)}, viewport:innerWidth,
+          clippedBox:clippedBox?rect(clippedBox):null, outsideViewport:fragments.some(r=>r.left< -1||r.right>innerWidth+1),
+          surface:surface?{...rect(surface),...style(surface)}:null,
+          artwork:art?{...rect(art),...style(art),width:art.naturalWidth||null,height:art.naturalHeight||null}:null,
+          active:[...document.querySelectorAll('nav [aria-current]')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
+     });
+     matrix.push({route:route||'Home',width,mode,...sample});
+     assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
+     if(route==='tools/'&&width<=540){
+       const intro=p.locator('.dhc-tools-intro');
+       const title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       const description=await intro.locator('p').first().boundingBox();
+       const updates=await intro.getByRole('link',{name:/what.s new on divine hindu cosmos/i}).boundingBox();
+       assert(title&&description&&updates,'Tools intro title, description and updates link must be visible');
+       assert(description.y>=title.y+title.height-1&&updates.y>=description.y+description.height-1,
+         'Narrow Tools intro follows reading order without competing text columns');
+       assert(Math.abs(title.x-description.x)<2&&Math.abs(title.x-updates.x)<2&&updates.height>=44,
+         'Narrow Tools intro aligns text and preserves a 44px updates target');
+     }
      if(route.startsWith('legal/'))assert(await p.locator('[data-legal-policy-body] h1').count());
      if(route==='reader/bhagavad-gita/chapter-2/')assert(await p.locator('#gita-2-47').count());
      assert.deepEqual(failures,[],route);
      visits++;
-     if(shots&&width===390&&mode==='soft'&&['','find/','library/','reader/','panchang/','tools/','legal/'].includes(route)){
+     if(shots&&width===320&&mode==='soft'&&['','find/','library/','reader/','panchang/','tools/','legal/'].includes(route)){
        await p.screenshot({path:resolve(shots,(route.replaceAll('/','')||'darshan')+'.png'),animations:'disabled'});
      }
    }
@@ -95,4 +127,7 @@ try{
  }
  await forced.close();
  console.log('PASS',visits,'page visits; common header and touch-size dock, individual gateway art, policy body and original verse anchor, no overflow or page errors; forced colors passed on three gateways');
-}finally{await browser.close();server.close();}
+}finally{
+ if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
+ await browser.close();server.close();
+}
