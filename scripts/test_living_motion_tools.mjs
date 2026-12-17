@@ -236,5 +236,32 @@ try {
   await phone.waitForTimeout(650);
   assert(await phone.locator("[data-converter-output]").isHidden(),"An abandoned search must not re-open results");
   await phone.close();
+  const narrow=await browser.newPage({viewport:{width:320,height:844},hasTouch:true,isMobile:true,serviceWorkers:"block",reducedMotion:"reduce"});
+  await narrow.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await narrow.goto(base+"panchang/");
+  const dock=narrow.locator(".hdc-bottom-navigation.ll-mobile-rooms");
+  await dock.waitFor();
+  await narrow.evaluate(()=>document.fonts.ready);
+  const geometry=await dock.evaluate(nav=>{
+    const links=[...nav.querySelectorAll("a[data-living-room]")], active=nav.querySelector('[data-living-room="panchang"][aria-current]');
+    const shape=link=>{
+      const label=link.querySelector("span:last-child"), range=document.createRange(); range.selectNodeContents(label);
+      const box=link.getBoundingClientRect(), rects=[...range.getClientRects()];
+      return {name:label.textContent.trim(), width:box.width,height:box.height,
+        lines:new Set(rects.filter(r=>r.width>0).map(r=>r.top)).size,
+        contained:rects.every(r=>r.left>=box.left-0.1&&r.right<=box.right+0.1)};
+    };
+    if(!active)throw Error("Panchang is not marked current");
+    const after=links.map(shape), original=nav.style.gridTemplateColumns;
+    nav.style.gridTemplateColumns="repeat(6,minmax(0,1fr))";
+    const equalTracks=shape(active);
+    nav.style.gridTemplateColumns=original;
+    return {after,equalTracks,font:getComputedStyle(active.querySelector("span:last-child")).font};
+  });
+  assert.equal(geometry.after.length,6);
+  assert(geometry.after.every(r=>r.width>=44&&r.height>=44&&r.lines===1&&r.contained),JSON.stringify(geometry));
+  console.log("PASS 320px named room targets and unbroken Panchang label: "+JSON.stringify(geometry));
+  await dock.screenshot({path:"work/panchang-dock-320.png"});
+  await narrow.close();
   console.log("PASS finite site-wide light, persistent pause, Android-sized Tools grouping and reverse-to-forward Date Converter");
 }finally{await browser.close();server.close();}

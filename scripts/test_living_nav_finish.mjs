@@ -21,6 +21,30 @@ await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+"/devotional/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 
+const parentRoutes=[
+ ["date-converter/","panchang"],
+ ["tools/indian-ephemeris/","panchang"],
+ ["tools/offline-shelf/","tools"],
+ ["tools/seasonal-practice/","tools"],
+];
+async function checkToolParents(p){
+ for(const [route,room] of parentRoutes){
+  assert((await p.goto(base+route)).ok(),route);
+  const content=p.locator('.abp-page[data-hdc-active-room]');
+  assert.equal(await content.getAttribute("data-hdc-active-room"),room,route+" primary room");
+  const local=p.getByRole("navigation",{name:"Tool navigation",exact:true});
+  assert(await local.isVisible(),route+" local navigation is missing");
+  assert((await local.locator('[aria-current="page"]').innerText()).trim(),route+" current title");
+  const tools=local.getByRole("link",{name:"All tools",exact:true});
+  assert.equal(await tools.evaluate(a=>a.href),base+"tools/",route+" Tools directory");
+  const back=local.getByRole("link",{name:"Back to Panchang",exact:true});
+  assert.equal(await back.count(),room==="panchang"?1:0,route+" calendar-only parent");
+  const control=room==="panchang"?back:tools;
+  assert(await control.isVisible(),route+" named parent is not visible");
+  await control.press("Enter");
+  await p.waitForURL(base+(room==="panchang"?"panchang/":"tools/"));
+ }
+}
 try{
  for(const width of [320,390,1440]){
   const p=await browser.newPage({viewport:{width,height:850},deviceScaleFactor:1.5,serviceWorkers:"block"});
@@ -72,6 +96,7 @@ try{
     await p.screenshot({path:process.env.HDC_NAV_EVIDENCE+"/"+route.slice(0,-1)+".jpg",type:"jpeg",quality:89});
    }
   }
+  if(width===320||width===1440)await checkToolParents(p);
   if(width<=390){
    const followups=[["find/?w=Hanuman+Chalisa","#abp-q"],["panchang/",".hdc-panchang-glance"]];
    for(const [route,selector] of followups){
@@ -161,6 +186,8 @@ try{
  await p.goto(base);
  await p.locator(".taskbar .tabs").getByRole("link",{name:"Darshan",exact:true}).click();
  assert(await p.locator("#darshan").isVisible(),"Darshan CSS fallback should still be visible");
+ await checkToolParents(p);
  await noScript.close();
+ console.log("PASS named direct-entry tool parents and current titles at phone and desktop widths, including no JavaScript");
  console.log("PASS all 7 route families, shared emblem, browser icon and blue Tools/menu controls at 320/390/1440, both modes");
 }finally{await browser.close();server.close();}

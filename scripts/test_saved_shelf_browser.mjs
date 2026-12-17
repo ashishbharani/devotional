@@ -52,14 +52,28 @@ try {
     await page.getByText('Routine saved.', {exact: true}).waitFor();
     await page.goto(base + ganesha);
     const favourite = page.locator('.abp-favourite').first();
+    assert.equal(await favourite.locator('span').innerText(), '♡', 'Unsaved favourite uses an outline, not colour alone');
     await favourite.click();
     await page.waitForFunction(() => document.querySelector('.abp-favourite')?.getAttribute('aria-pressed') === 'true');
+    assert.equal(await favourite.locator('span').innerText(), '♥', 'Saved favourite uses a filled heart, not colour alone');
     await page.goto(base + 'favourites/');
     const savedTitle = await page.locator('#abp-favourites-list li a.abp-work-title').innerText();
     await page.getByRole('link', {name: 'Open your Personal Saved Shelf'}).click();
     await page.waitForURL(base + path);
     await page.evaluate(s => document.body.setAttribute('data-md-color-scheme', s), scheme);
     const shelf = page.locator('[data-saved-shelf]');
+    const roomRail = page.locator(hasTouch ? '.hdc-bottom-navigation.ll-mobile-rooms' : '.ll-primary-rail');
+    const coreLinks = roomRail.locator('a[data-living-room]');
+    assert.equal(await coreLinks.count(), 6);
+    assert(await coreLinks.evaluateAll(links => links.every(link => [...link.children].some(label =>
+      label.tagName === 'SPAN' && !label.classList.contains('hdc-icon') &&
+      Boolean(label.textContent.trim()) && label.getClientRects().length && getComputedStyle(label).visibility !== 'hidden'
+    ))), 'Every room icon is paired with a visible word');
+    const currentRoom = roomRail.locator('a[aria-current="location"]');
+    assert.equal(await currentRoom.count(), 1);
+    assert.equal(await currentRoom.getAttribute('data-living-room'), 'tools');
+    assert(await currentRoom.evaluate(el => getComputedStyle(el).textDecorationLine.includes('underline')),
+      'The active room is underlined, not signalled by colour alone');
     assert.equal(await page.locator('main h1').count(), 1);
     assert.deepEqual(await shelf.getByRole('heading', {level: 2}).allTextContents(), ['Reader bookmarks', 'Devotional routines', 'Favourite works']);
     const bookmarkedLinks = shelf.locator('[data-shelf-bookmarks] a');
@@ -99,6 +113,11 @@ try {
     await page.waitForURL(url => url.pathname.endsWith('/journeys/') && url.hash.startsWith('#routine='));
     assert.equal(await page.getByRole('textbox', {name: 'Routine name'}).inputValue(), 'Evening reading');
     assert.equal(await page.getByRole('combobox', {name: 'Duration'}).inputValue(), '10');
+    await page.goto(base + '404.html');
+    assert(await page.getByRole('heading', {name: 'Page not found', exact: true}).isVisible());
+    assert(await page.getByRole('button', {name: 'Find a work', exact: true}).isVisible());
+    assert(await page.getByRole('link', {name: 'Browse devotional categories', exact: true}).isVisible());
+    console.log(`PASS ${width}px ${scheme}: visible icon words, underlined active room, favourite shape and labelled error recovery`);
     assert(external.every(url => !url.includes('firebase')), 'guest shelf does not restore a cloud account');
     assert.deepEqual(errors, []);
     await context.close();
