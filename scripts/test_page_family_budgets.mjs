@@ -64,12 +64,25 @@ try {
       if(f.name==='search'){
         const metadata=url=>/\/assets\/(works-index|universal-search)\.json$/.test(new URL(url).pathname);
         assert.ok(![...local.values()].some(metadata),'idle Find does not download the deep catalogue');
+        const typedAt=performance.now();
         await surface.pressSequentially('Hanuman Chalisa');
         assert.equal(await surface.inputValue(),'Hanuman Chalisa','cold guest Find accepts keyboard input');
-        const catalogue=page.waitForResponse(r=>metadata(r.url())&&r.ok(),{timeout:30000});
+        receipt.firstTypingMs=Math.round(performance.now()-typedAt);
+        // Keep the cold load and useful keyboard input throttled. The full
+        // catalogue is fetched only after explicit action; its transfer is
+        // functionally checked here, not charged to the initial budget.
+        const catalogues=['works-index.json','universal-search.json'].map(name=>
+          page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/assets/'+name),{timeout:30000}));
+        const requested=page.waitForEvent('request',{predicate:r=>metadata(r.url()),timeout:30000});
         await page.getByRole('button',{name:'Search full catalogue',exact:true}).click();
-        await catalogue;
-        await page.waitForURL(url=>url.pathname===new URL('find/',base).pathname&&url.searchParams.get('w')==='Hanuman Chalisa',{timeout:15000});
+        await requested;
+        await session.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+        for(const response of await Promise.all(catalogues)){
+          assert.equal(response.status(),200,new URL(response.url()).pathname);
+          assert.equal(await response.finished(),null,'catalogue response body finished');
+        }
+        await page.waitForURL(url=>url.pathname===new URL('find/',base).pathname&&url.searchParams.get('w')==='Hanuman Chalisa',{timeout:30000});
+        assert.equal(await page.getByRole('button',{name:'Retry search',exact:true}).isVisible(),false,'full catalogue completed without retry');
       }
       if(f.name==='art'){
         const part='assets/living-light/1a4c877e0e4094ea.webp';
