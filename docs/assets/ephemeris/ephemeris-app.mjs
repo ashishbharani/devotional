@@ -89,7 +89,7 @@ function markup() {
           <button class="abp-btn" type="button" data-share>Copy Share Link</button>
           <label class="eph-check"><input type="checkbox" data-share-location> Include coordinates in share link</label>
         </div>
-        <p class="eph-hint">Scroll the table horizontally to see all columns. Values are displayed by truncating seconds or minutes; exported raw numbers retain engine precision.</p>
+        <p class="eph-hint"><span class="eph-hint-scroll">Scroll the table horizontally to see all columns.</span><span class="eph-hint-cards">Each planet has its own labelled card.</span> Values are displayed by truncating seconds or minutes; exported raw numbers retain engine precision.</p>
         <div class="eph-scroll" tabindex="0" role="region" aria-label="Planetary positions table" data-table></div>
         <div data-lagna></div>
         <div data-events></div>
@@ -110,17 +110,19 @@ function markup() {
   </div>`;
 }
 
+const INSTANT_COLUMNS = ["Graha", "Symbol", "Longitude (0°–360°)", "Rashi / Sign", "Position within Rashi", "Nakshatra / Progress", "Pada", "Speed", "Motion", "Latitude", "Distance (AU)", "Tropical longitude"];
+
 function detailedTable(result, precision) {
-  const render = (planet) => `<tr><th scope="row">${escape(planet.name)}<small lang="hi">${escape(planet.hindi)}</small></th>
-    <td aria-label="${escape(planet.name)} symbol">${escape(planet.symbol)}</td>
-    <td>${formatAngle(planet.longitude, precision)}</td><td>${escape(planet.rashi.name)}<small>${escape(planet.rashi.hindi)} · ${escape(planet.rashi.english)}</small></td>
-    <td>${formatAngle(planet.degreeInRashi, precision, 30)}</td><td>${escape(planet.nakshatra || "Not applicable")}<small>${planet.nakshatra ? `${formatAngle(planet.nakshatraProgress, precision)} into Nakshatra` : "Tropical comparison"}</small></td>
-    <td>${planet.pada ?? "—"}</td><td>${planet.speed.toFixed(6)}°/day</td><td>${escape(planet.motion)}</td>
-    <td>${numberText(planet.latitude)}°</td><td>${["rahu", "ketu"].includes(planet.key) ? "Orbital node; N/A" : numberText(planet.distance, 8)}</td>
-    <td>${formatAngle(planet.tropicalLongitude, precision)}</td></tr>`;
-  return `<table class="eph-table"><caption>${result.sidereal ? "Sidereal" : "Tropical"} Navagraha positions · ${escape(result.ayanamsha)} · ${escape(result.observerMode)} · ${result.nodeMode} node</caption>
-    <thead><tr>${["Graha", "Symbol", "Longitude (0°–360°)", "Rashi / Sign", "Position within Rashi", "Nakshatra / Progress", "Pada", "Speed", "Motion", "Latitude", "Distance (AU)", "Tropical longitude"].map((label) => `<th scope="col">${label}</th>`).join("")}</tr></thead>
-    <tbody>${result.planets.map(render).join("")}${result.modern.length ? `<tr class="eph-separator"><th scope="row" colspan="12">Optional modern planets (outside Navagraha)</th></tr>${result.modern.map(render).join("")}` : ""}</tbody></table>`;
+  const render = (planet) => `<tr role="row"><th scope="row" role="rowheader">${escape(planet.name)}<small lang="hi">${escape(planet.hindi)}</small></th>
+    <td role="cell" aria-label="${escape(planet.name)} symbol"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[1]}</span>${escape(planet.symbol)}</td>
+    <td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[2]}</span>${formatAngle(planet.longitude, precision)}</td><td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[3]}</span>${escape(planet.rashi.name)}<small>${escape(planet.rashi.hindi)} · ${escape(planet.rashi.english)}</small></td>
+    <td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[4]}</span>${formatAngle(planet.degreeInRashi, precision, 30)}</td><td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[5]}</span>${escape(planet.nakshatra || "Not applicable")}<small>${planet.nakshatra ? `${formatAngle(planet.nakshatraProgress, precision)} into Nakshatra` : "Tropical comparison"}</small></td>
+    <td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[6]}</span>${planet.pada ?? "—"}</td><td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[7]}</span>${planet.speed.toFixed(6)}°/day</td><td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[8]}</span>${escape(planet.motion)}</td>
+    <td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[9]}</span>${numberText(planet.latitude)}°</td><td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[10]}</span>${["rahu", "ketu"].includes(planet.key) ? "Orbital node; N/A" : numberText(planet.distance, 8)}</td>
+    <td role="cell"><span class="eph-cell-label" aria-hidden="true">${INSTANT_COLUMNS[11]}</span>${formatAngle(planet.tropicalLongitude, precision)}</td></tr>`;
+  return `<table class="eph-table eph-table--instant" role="table"><caption>${result.sidereal ? "Sidereal" : "Tropical"} Navagraha positions · ${escape(result.ayanamsha)} · ${escape(result.observerMode)} · ${result.nodeMode} node</caption>
+    <thead role="rowgroup"><tr role="row">${INSTANT_COLUMNS.map((label) => `<th scope="col" role="columnheader">${label}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${result.planets.map(render).join("")}${result.modern.length ? `<tr class="eph-separator" role="row"><th scope="row" role="rowheader" colspan="12">Optional modern planets (outside Navagraha)</th></tr>${result.modern.map(render).join("")}` : ""}</tbody></table>`;
 }
 
 function monthlyTable(model, detailed, precision) {
@@ -280,6 +282,7 @@ export function initializeEphemeris(root) {
       ${c.warning ? `<p class="eph-warning">${escape(c.warning)}</p>` : ""}
       ${r.observerMode === "topocentric" ? "<p>Planets: topocentric · Rahu/Ketu: geocentric orbital nodes.</p>" : ""}
       ${!r.sidereal ? "<p>Tropical / Sayana comparison: Nakshatra and Pada are not assigned.</p>" : ""}`;
+    get("[data-results]").dataset.ephemerisView = snapshot.mode === "month" ? "month" : "instant";
     get("[data-table]").innerHTML = snapshot.mode === "month" ? monthlyTable(snapshot, control("detailed").checked, precision) : detailedTable(r, precision);
     get("[data-details]").innerHTML = `${snapshot.mode === "month" ? "<p>First daily sample shown below. Every date’s UTC instant, offset and numerical ayanamsha are recorded in the monthly CSV.</p>" : ""}${details(rows[0])}`;
     get("[data-lagna]").innerHTML = r.lagna ? `<section><h2>Lagna / Ascendant</h2><p>Lagna is location- and time-dependent. ${escape(activeLocation.name)} · ${r.settings.latitude}°, ${r.settings.longitude}°.</p>

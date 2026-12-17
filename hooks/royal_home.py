@@ -84,6 +84,7 @@ def hero(practice_preview=False):
         '<div class="hdc-threshold__utility"><a class="udhc-about-link hdc-home-assist" href="ask-library/">Ask the Library</a>'
         '<button hidden type="button" class="hdc-threshold__motion" data-hdc-motion data-motion-state="idle">'
         '<span aria-hidden="true" class="hdc-threshold__play"></span><span data-hdc-motion-label>Replay scene</span></button></div>'
+        '<p data-room-resume="home" hidden></p>'
         '</div><div class="udhc-guardians" aria-label="Devotional illustrations">'
         f'<figure>{deity_portrait("GANESHA", css="udhc-guardian-portrait")}<figcaption lang="sa">॥ श्री गणेशाय नमः ॥</figcaption></figure>'
         f'<figure>{deity_portrait("SHIVA / MAHESH", css="udhc-guardian-portrait")}<figcaption>ॐ नमः शिवाय</figcaption></figure>'
