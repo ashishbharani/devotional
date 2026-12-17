@@ -19,12 +19,14 @@ function contract(s) {
     deploy.includes("    if: github.ref == 'refs/heads/main'\n") &&
     deploy.includes("    needs: [base-grade, build]\n") &&
     verify.includes("    needs: deploy\n") &&
+    deploy.includes('artifact_name: ${{ needs.build.outputs.pages_artifact_name }}') &&
+    ordered(deploy, ['pages_catalogue_provenance.py preflight', 'actions/deploy-pages@v4']) &&
     verify.includes("pages_release_smoke.py verify --commit") &&
     [base, final].every(j => j.includes('ref: ${{ github.sha }}') && !j.includes('continue-on-error:')) &&
     base.includes('node scripts/test_feedback_browser.mjs') &&
     !base.includes('upload-pages-artifact') && !base.includes('pages_release_smoke.py capture') &&
     ordered(final, ['scripts/test_protected_catalogue_links.py', 'scripts/check_public_boundary.py site',
-      'pages_release_smoke.py capture', 'name: pages-release-witnesses-', 'actions/upload-pages-artifact@v3']);
+      'pages_release_smoke.py capture', 'actions/upload-pages-artifact@v3', 'pages_catalogue_provenance.py record', 'name: pages-release-witnesses-']);
 }
 const mutations = [
   ['cancel-in-progress: false', 'cancel-in-progress: true'],
@@ -37,6 +39,9 @@ const mutations = [
   ['scripts/check_public_boundary.py site', 'scripts/disabled.py site'],
   ['pages_release_smoke.py capture', 'pages_release_smoke.py disabled'],
   ['actions/upload-pages-artifact@v3', 'actions/upload-artifact@v4'],
+  ['pages_catalogue_provenance.py record', 'pages_catalogue_provenance.py bypass'],
+  ['pages_catalogue_provenance.py preflight', 'pages_catalogue_provenance.py bypass'],
+  ['artifact_name: ${{ needs.build.outputs.pages_artifact_name }}', 'artifact_name: github-pages'],
 ];
 const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
 assert(contract(workflow), 'Pages must serialize releases, require both exact-commit lanes, and upload guarded, verifiable files.');

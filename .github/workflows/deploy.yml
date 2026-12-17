@@ -94,6 +94,8 @@ jobs:
         run: node scripts/test_feedback_browser.mjs
 
   build:
+    outputs:
+      pages_artifact_name: ${{ steps.package-name.outputs.name }}
     # Browser dependencies are tested on this Playwright-supported image.
     runs-on: ubuntu-24.04
     steps:
@@ -160,27 +162,60 @@ jobs:
         run: python scripts/check_public_boundary.py site
       - name: Capture exact release witnesses
         run: python scripts/pages_release_smoke.py capture --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-witnesses.json"
+      - name: Name this exact Pages package
+        id: package-name
+        run: echo "name=github-pages-${GITHUB_SHA}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        id: pages-package
+        with:
+          name: ${{ steps.package-name.outputs.name }}
+          path: site
+      - name: Bind checked catalogue files to the uploaded Pages tar
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.pages-package.outputs.artifact_id }}
+          PAGES_ARTIFACT_NAME: ${{ steps.package-name.outputs.name }}
+        run: |
+          python scripts/pages_catalogue_provenance.py record "${RUNNER_TEMP}/pages-catalogue-receipt.json" --site site --tar "${RUNNER_TEMP}/artifact.tar"
       - name: Upload same-run verification evidence
         uses: actions/upload-artifact@v4
         with:
           name: pages-release-witnesses-${{ github.sha }}
-          path: ${{ runner.temp }}/pages-release-witnesses.json
+          path: |
+            ${{ runner.temp }}/pages-release-witnesses.json
+            ${{ runner.temp }}/pages-catalogue-receipt.json
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
 
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: [base-grade, build]
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-release-witnesses-${{ github.sha }}
+          path: ${{ runner.temp }}/pages-release-evidence
+      - name: Confirm GitHub artifact identity before deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_NAME: ${{ needs.build.outputs.pages_artifact_name }}
+        run: python scripts/pages_catalogue_provenance.py preflight "${RUNNER_TEMP}/pages-release-evidence/pages-catalogue-receipt.json"
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact_name }}
 
 
 
