@@ -11,6 +11,12 @@ function select(focus=false){
  const view=selected.hash.slice(1);root.dataset.roomActive=view;
  let next=null;
  document.querySelectorAll('[data-room]').forEach(v=>{v.hidden=v.dataset.room!==view;if(!v.hidden)next=v;});
+ if(view==='library'&&next){
+  const artwork=next.querySelector('template[data-library-art]');
+  if(artwork)artwork.replaceWith(artwork.content.cloneNode(true));
+  const gallery=next.querySelector('.gallery');
+  if(gallery)addSceneWash(gallery);
+ }
  if(focus&&currentRoom!==view){window.scrollTo(0,0);next?.querySelector('h1')?.focus({preventScroll:true});}
  currentRoom=view;if(selected!==home)move(selected);
 }
@@ -465,10 +471,14 @@ quietButton.onclick=()=>{
  localWrite('dhc-preview-quiet-reader',on?'yes':'no');
 };
 
-document.querySelectorAll('.gallery').forEach(scene=>{
+function addSceneWash(scene){
+ if(scene.querySelector('.scene-wash'))return;
  const art=scene.querySelector('.feature-art img');if(!art)return;
  const wash=document.createElement('span');wash.className='scene-wash';wash.setAttribute('aria-hidden','true');
  wash.style.setProperty('--echo','url("'+art.src+'")');scene.prepend(wash);
+}
+document.querySelectorAll('.gallery').forEach(scene=>{
+ if(!scene.closest('[data-room="library"]'))addSceneWash(scene);
 });
 
 // The optional guide points to the real offering controls, never starts one.
