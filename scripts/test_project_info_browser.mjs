@@ -50,8 +50,10 @@ try {
       await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
       // Exercise the hash/DOM race even on fast local machines: ordinary full
       // navigations are untouched; only Material's background fetch is delayed.
+      let disclaimerFetches = 0;
       await page.route(base + 'disclaimer/', async request => {
         if (request.request().resourceType() === 'fetch') {
+          disclaimerFetches += 1;
           await new Promise(resolve => setTimeout(resolve, 200));
         }
         await request.continue();
@@ -75,24 +77,39 @@ try {
           assert.match(operative, /Effective 1 December 2026/i);
           assert.doesNotMatch(operative, /SHA-256|canonical text|deployment checklist|Version 3\.1|legal architecture|draft-rule caution/i);
           await page.locator('.abp-info-contents summary').click();
-          // A hash and its target can be visible in the OLD document while
-          // Material is still fetching/replacing the instant-navigation DOM.
-          // Observe the next document emission before testing footer focus;
-          // otherwise removing the focused old footer resets focus to <body>.
+          // Same-route hash navigation may be native. Material only owes a
+          // replacement emission when it actually fetches this document.
+          const fetchesBefore = disclaimerFetches;
           await page.evaluate(() => {
-            window.__projectHashNavigationReady = false;
+            const state = window.__projectNavigation = {
+              emissions: 0, timeOrigin: performance.timeOrigin, started: false,
+            };
+            const nativeFetch = window.fetch;
+            window.fetch = function(input, ...args) {
+              const requested = new URL(input instanceof Request ? input.url : input, location.href);
+              if (requested.origin === location.origin && requested.pathname === location.pathname)
+                state.started = true;
+              return Reflect.apply(nativeFetch, this, [input, ...args]);
+            };
+            state.restore = () => { window.fetch = nativeFetch; };
             let armed = false;
-            const subscription = window.document$.subscribe(() => {
-              if (!armed) return; // ignore the replay of the current document
-              window.__projectHashNavigationReady = true;
-              subscription.unsubscribe();
+            window.document$.subscribe(() => {
+              if (armed) window.__projectNavigation.emissions += 1;
             });
-            armed = true;
+            armed = true; // Ignore the current document's synchronous replay.
           });
           await page.locator('.abp-info-contents a[href$="#clause-70"]').click();
-          assert.match(page.url(), /#clause-70$/);
-          await page.waitForFunction(() => window.__projectHashNavigationReady === true);
-          // Instant navigation may replace the initial DOM after the hash changes.
+          await page.waitForURL(url => url.hash === '#clause-70');
+          const started = await page.evaluate(() => new Promise(resolve => {
+            // Observe the first rendering turn after the click's microtasks.
+            requestAnimationFrame(() => resolve(window.__projectNavigation.started));
+          }));
+          if (started || disclaimerFetches > fetchesBefore) {
+            await page.waitForFunction(() => window.__projectNavigation.emissions > 0);
+          }
+          await page.evaluate(() => window.__projectNavigation.restore());
+          assert.ok(await page.evaluate(() => performance.timeOrigin === window.__projectNavigation.timeOrigin),
+            'a same-page clause jump must not reload the document');
           await page.waitForFunction(() => {
             const target = document.getElementById('clause-70');
             const header = document.querySelector('.abp-navigation-shell');

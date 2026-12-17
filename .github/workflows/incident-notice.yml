@@ -1,0 +1,17 @@
+name: Check targeted incident notices
+on:
+  pull_request:
+    paths:
+      - 'theme/main.html'
+      - 'theme/partials/incident-notice.html'
+      - 'scripts/test_incident_notice.py'
+      - '.github/workflows/incident-notice.yml'
+permissions:
+  contents: read
+jobs:
+  notice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run python scripts/test_incident_notice.py

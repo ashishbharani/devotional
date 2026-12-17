@@ -59,6 +59,14 @@ try {
         }
         if (javaScriptEnabled) await page.waitForFunction(() => window.__seasonJumpCompleted === true, null, {timeout:4000});
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
+        const heading = article.locator("h2" + expected);
+        assert.equal(await heading.getAttribute("tabindex"), "-1");
+        const focusedTarget = await heading.evaluate(el => ({
+          focused: el === document.activeElement, active: document.activeElement?.tagName,
+          id: document.activeElement?.id,
+        }));
+        assert.equal(focusedTarget.focused, true,
+          `Enter reached ${expected} but focus did not move to its heading at ${width}px (JS ${javaScriptEnabled}): ${JSON.stringify(focusedTarget)}`);
       };
       for (const id of ["shishira","vasanta","grishma","varsha","sharada","hemanta"]) {
         await checkSeasonJump(nav.getByRole("link", {name:new RegExp(`^${id} ·`, "i")}), id);
