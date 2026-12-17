@@ -1,0 +1,39 @@
+name: Page family guest budgets
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/test_page_family_budgets.mjs'
+      - '.github/workflows/page-family-budgets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  budgets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Build strict production profile
+        run: uv run mkdocs build --strict
+      - name: Verify cold guest browser wire budgets
+        shell: bash
+        run: node scripts/test_page_family_budgets.mjs | tee guest-budgets.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: page-family-guest-budgets
+          path: guest-budgets.txt
