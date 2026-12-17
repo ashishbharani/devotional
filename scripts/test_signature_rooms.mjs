@@ -39,9 +39,9 @@ const routes=[
 ];
 const shots=process.env.HDC_SHOTS;
 if(shots)mkdirSync(shots,{recursive:true});
+const matrix=[];
 try{
  let visits=0;
- const matrix=[];
  for(const [width,mode] of [[320,'soft'],[320,'dark'],[768,'soft'],[768,'dark'],[1440,'soft'],[1440,'dark']]){
    const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});
    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -57,11 +57,11 @@ try{
      if(scene){
        const actual=await p.locator('[data-hdc-living-scene]').getAttribute('data-hdc-living-scene');
        assert.equal(actual,scene,route);
-       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),/24, 54, 91/,route);
+       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/24, 54, 91/,route);
        if(width<500){
          const dock=p.locator('.hdc-bottom-navigation');
          await dock.waitFor();
-         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),/20, 45, 73/,route);
+         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/20, 45, 73/,route);
          for(const a of await dock.locator('a,button').all()){
            const b=await a.boundingBox();
            assert(b?.width>=44&&b?.height>=44,`${route} dock ${JSON.stringify(b)}`);
@@ -114,6 +114,8 @@ try{
    assert(await forced.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
  await forced.close();
- if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
  console.log('PASS',visits,'page visits; common header and touch-size dock, individual gateway art, policy body and original verse anchor, no overflow or page errors; forced colors passed on three gateways');
-}finally{await browser.close();server.close();}
+}finally{
+ if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
+ await browser.close();server.close();
+}
