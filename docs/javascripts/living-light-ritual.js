@@ -225,12 +225,18 @@ const stopMotionShower=()=>{
  if(root.matches('[data-still],[data-gentle-motion]')&&offeringActive){stopShower();words.textContent='Flower offering made.';}
 };
 new MutationObserver(stopMotionShower).observe(root,{attributeFilter:['data-still','data-gentle-motion']});
-window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#darshan'&&petals.childElementCount){stopShower();words.textContent='Choose Offer flowers to make a flower offering.';}});
+function finishOffscreenOffering(){
+ if(!offeringActive)return;
+ stopShower();
+ words.textContent='Flower offering made.';
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishOffscreenOffering();});
+window.addEventListener('hashchange',()=>{if(currentRoom!=='darshan')finishOffscreenOffering();});
 ring.hidden=false;
 const offerButton=document.getElementById('offer-flowers');
 offerButton.hidden=false;
 offerButton.onclick=()=>{
- const show=!root.matches('[data-still],[data-gentle-motion]');
+ const show=!document.hidden&&currentRoom==='darshan'&&!root.matches('[data-still],[data-gentle-motion]');
  if(show){revealShrine();shower();}
  words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
