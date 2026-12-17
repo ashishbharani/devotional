@@ -22,42 +22,42 @@ Explore readings, songs and observances through the six traditional *ṛtus*, or
 
 </nav>
 
-## Shishira: Late winter { #shishira }
+## Shishira: Late winter { #shishira tabindex="-1" }
 
 **Around mid-January to mid-March.** Explore two distinct traditions around harvest and the turn of the year. Compare their songs and stories rather than assuming that they follow the same ritual calendar.
 
 - [Makar Sankranti and Uttarayan](../../categories/07-festivals-vratas-jayantis-and-observances/makar-sankranti-uttarayan/)
 - [Pongal in the Tamil tradition](../../categories/07-festivals-vratas-jayantis-and-observances/pongal-thai-pongal/)
 
-## Vasanta: Spring { #vasanta }
+## Vasanta: Spring { #vasanta tabindex="-1" }
 
 **Around mid-March to mid-May.** Read the stories behind spring gatherings, then choose one regional version to read or sing together.
 
 - [Holi and Dol Yatra](../../categories/07-festivals-vratas-jayantis-and-observances/holi-dol-yatra/) · [Holi background from Incredible India](https://www.incredibleindia.gov.in/en/festivals-and-events/holi)
 - [Rama Navami](../../categories/07-festivals-vratas-jayantis-and-observances/rama-navami/)
 
-## Grishma: Summer { #grishma }
+## Grishma: Summer { #grishma tabindex="-1" }
 
 **Around mid-May to mid-July.** Explore how a shrine gathering differs from a home observance. For a visit, follow the shrine’s own notices on dates and access.
 
 - [Ambubachi Mela](../../categories/07-festivals-vratas-jayantis-and-observances/ambubachi-mela/) · [Assam Tourism’s Kamakhya guide](https://assamtourism.gov.in/Kamakhya-Temple.php)
 - [Jagannath Rath Yatra](../../categories/07-festivals-vratas-jayantis-and-observances/jagannath-rath-yatra/)
 
-## Varsha: Rainy season { #varsha }
+## Varsha: Rainy season { #varsha tabindex="-1" }
 
 **Around mid-July to mid-September.** Start with an evening story or a short recitation. Public celebrations and household traditions can differ, even when the name is shared.
 
 - [Krishna Janmashtami](../../categories/07-festivals-vratas-jayantis-and-observances/krishna-janmashtami/)
 - [Ganesh Chaturthi and Vinayaka Chavithi](../../categories/07-festivals-vratas-jayantis-and-observances/ganesh-chaturthi-vinayaka-chavithi/)
 
-## Sharada: Autumn { #sharada }
+## Sharada: Autumn { #sharada tabindex="-1" }
 
 **Around mid-September to mid-November.** Explore the songs, stories and offerings associated with autumn observances. The collections include traditions that are related without being identical.
 
 - [Navaratri and Durga Puja](../../categories/07-festivals-vratas-jayantis-and-observances/navaratri-durga-puja/)
 - [Diwali and Deepavali observances](../../categories/07-festivals-vratas-jayantis-and-observances/diwali-deepavali-cycle/)
 
-## Hemanta: Early winter { #hemanta }
+## Hemanta: Early winter { #hemanta tabindex="-1" }
 
 **Around mid-November to mid-January.** Try a longer reading or an evening recitation. The Haryana source explains how Gita Jayanti is determined in the Kurukshetra tradition.
 
@@ -73,7 +73,7 @@ Choose one recording for a quiet visit or to share with family. External recordi
 - **Autumn · Durga Puja:** [Open Belur Math's Navami Matri Sangeet (external publisher video page)](https://media.belurmath.org/matri-sangeet-navami-durga-puja-2019-5383/). Songs to the Divine Mother recorded at Belur Math on 7 October 2019, not a live stream.
 - **Early winter · Gita Jayanti:** [Open Bhagavad Gita Chapter 1 in Sacred Reader](../../reader/bhagavad-gita/chapter-1/index.md) and select **Listen**. Sanskrit recitation; playback is chapter-level, not synchronized to individual verses.
 
-## Festival journeys { #festival-journeys }
+## Festival journeys { #festival-journeys tabindex="-1" }
 
 Read the story and compare how families observe each festival. These examples describe specific traditions, not rules for all households. For a date or time for your city, use the [Daily Panchang and published puja time references](../../panchang/). A story, prepared activity, or recurring date is not a local muhurta.
 
