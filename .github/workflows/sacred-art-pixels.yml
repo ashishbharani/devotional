@@ -1,0 +1,50 @@
+name: Sacred artwork and title pixels
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/test_sacred_art_pixels.mjs'
+      - '.github/workflows/sacred-art-pixels.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pixels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Build strict production profile
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+        run: |
+          uv run mkdocs build --strict
+          python scripts/install_living_light.py site
+      - name: Measure rendered artwork and heading contrast
+        shell: bash
+        run: node scripts/test_sacred_art_pixels.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-art-pixels
+          path: sacred-art-pixels.json
