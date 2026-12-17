@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 const root=path.resolve('site'),worker=await readFile('site/sw.js','utf8');
 const bundled=JSON.parse(await readFile('site/assets/stylesheet-bundle.json','utf8')).bundle;
 const version=worker.match(/const VERSION = "([^"]+)";/)?.[1];assert.ok(version);
-const oldVersion='qa-previous-release',marker='/* QA previous release CSS */';let phase='old';
+const oldVersion='qa-previous-release',marker='html{--qa-release-shell: previous;}';let phase='old';
 const oldWorker=worker.replace(`const VERSION = "${version}";`,`const VERSION = "${oldVersion}";`);
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.xml':'application/xml','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.wasm':'application/wasm','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{try{
@@ -38,8 +38,8 @@ try{
  const bundleText=()=>page.evaluate(async url=>(await caches.match(url))?.text(),base+bundled);
  assert.ok((await cacheText()).includes(marker),'old release actually cached before update');
  assert.ok((await bundleText()).includes(marker),'old release has the actual linked CSS bundle');
- const saved={'abp-japa-state-v1':'{"count":108}','hdc-reader-v1':'{"bookmark":true}','hdc-journey-state-v1':'{"name":"Saved routine","minutes":10,"journal":"","sessions":[]}'};
- await page.evaluate(async data=>{for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);await caches.open('unrelated-qa-cache');},saved);
+ const saved={'dhc-ritual-audio':'muted','qa-unrelated-storage':'unrelated fixture','abp-japa-state-v1':'{"count":108}','hdc-reader-v1':'{"bookmark":true}','hdc-journey-state-v1':'{"name":"Saved routine","minutes":10,"journal":"","sessions":[]}'};
+ await page.evaluate(async data=>{for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);await (await caches.open('unrelated-qa-cache')).put('/qa-untouched',new Response('unrelated cache fixture'));},saved);
  // A failed precache must not evict the working release or its offline view.
  phase='broken';
  const state=await page.evaluate(async()=>{
@@ -80,6 +80,30 @@ try{
  assert.match(await page.locator('.md-search-result').textContent(),/Ganesha/i,'built-in Material search produces real offline results');
  await page.keyboard.press('Escape');
  assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(saved)),saved,'legacy Japa, reader and journey state survive failed and successful updates');
+ // Re-publish the previous bytes locally; real registration and CacheStorage drive rollback.
+ const shellToken=()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--qa-release-shell').trim());
+ assert.equal(await shellToken(),'','previous linked CSS is not rendered by the newer offline shell');
+ await context.setOffline(false);phase='old';
+ await page.evaluate(async()=>{
+  const registration=await navigator.serviceWorker.getRegistration();
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error('Rollback activation timed out')),20000);
+   registration.addEventListener('updatefound',()=>{const next=registration.installing;next.addEventListener('statechange',()=>{
+    if(next.state==='activated'){clearTimeout(timer);resolve();}else if(next.state==='redundant'){clearTimeout(timer);reject(new Error('Rollback worker rejected'));}
+   });},{once:true});
+   registration.update().catch(error=>{clearTimeout(timer);reject(error);});
+  });
+ });
+ evidence.cachesAfterRollback=await page.evaluate(()=>caches.keys());
+ assert.ok(evidence.cachesAfterRollback.includes(`udhc-shell-${oldVersion}`),'rollback installs the previous worker shell');
+ assert.ok(evidence.cachesAfterRollback.every(name=>!name.endsWith(version)),'rollback retires the newer release caches');
+ assert.ok((await bundleText()).includes(marker),'rollback restores the previous linked bundle');
+ await context.setOffline(true);await page.reload();
+ await page.getByRole('heading',{name:'Sacred Reader',exact:true}).waitFor();
+ assert.equal(await shellToken(),'previous','offline render applies the restored old shell style');
+ assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(saved)),saved,'rollback preserves exact bookmark, preference, routine and unrelated local bytes');
+ assert.equal(await page.evaluate(async()=> (await (await caches.open('unrelated-qa-cache')).match('/qa-untouched')).text()),'unrelated cache fixture');
+ evidence.rollback='previous offline shell restored; unrelated cache and app data preserved';
  evidence.errors=errors;evidence.failedRequests=failedRequests;assert.deepEqual(errors,[]);await context.close();evidence.result='PASS';
- console.log('PASS failed update retains offline shell; successful version transition replaces CSS, retires old caches, preserves unrelated cache and saved state');
+ console.log('PASS failed update retains offline shell; successful version transition replaces CSS, then rolls back the offline interface while preserving saved and unrelated data');
 }finally{await writeFile('work/pwa-upgrade/report.json',JSON.stringify(evidence,null,2));await browser.close();await new Promise(r=>server.close(r));}
