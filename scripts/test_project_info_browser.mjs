@@ -81,7 +81,17 @@ try {
           // replacement emission when it actually fetches this document.
           const fetchesBefore = disclaimerFetches;
           await page.evaluate(() => {
-            window.__projectNavigation = { emissions: 0, timeOrigin: performance.timeOrigin };
+            const state = window.__projectNavigation = {
+              emissions: 0, timeOrigin: performance.timeOrigin, started: false,
+            };
+            const nativeFetch = window.fetch;
+            window.fetch = function(input, ...args) {
+              const requested = new URL(input instanceof Request ? input.url : input, location.href);
+              if (requested.origin === location.origin && requested.pathname === location.pathname)
+                state.started = true;
+              return Reflect.apply(nativeFetch, this, [input, ...args]);
+            };
+            state.restore = () => { window.fetch = nativeFetch; };
             let armed = false;
             window.document$.subscribe(() => {
               if (armed) window.__projectNavigation.emissions += 1;
@@ -90,9 +100,14 @@ try {
           });
           await page.locator('.abp-info-contents a[href$="#clause-70"]').click();
           await page.waitForURL(url => url.hash === '#clause-70');
-          if (disclaimerFetches > fetchesBefore) {
+          const started = await page.evaluate(() => new Promise(resolve => {
+            // Observe the first rendering turn after the click's microtasks.
+            requestAnimationFrame(() => resolve(window.__projectNavigation.started));
+          }));
+          if (started || disclaimerFetches > fetchesBefore) {
             await page.waitForFunction(() => window.__projectNavigation.emissions > 0);
           }
+          await page.evaluate(() => window.__projectNavigation.restore());
           assert.ok(await page.evaluate(() => performance.timeOrigin === window.__projectNavigation.timeOrigin),
             'a same-page clause jump must not reload the document');
           await page.waitForFunction(() => {
