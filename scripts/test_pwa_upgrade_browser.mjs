@@ -56,7 +56,14 @@ try{
  assert.ok((await bundleText()).includes(marker),'failed bundle precache keeps the working linked CSS');
  await context.setOffline(true);await page.reload();await page.locator('[data-reader-options] > summary').click();await page.locator('[data-reader-query]').fill('2.47');
  assert.equal(await page.locator('[data-reader-passage]:visible').count(),1,'old reader shell remains interactive offline');
- await context.setOffline(false);phase='current';
+ await context.setOffline(false);
+ // The calculator migration remains protected; this candidate must not silently
+ // replace that separate behavior with the Reader-only voluntary flow.
+ const calculator=await context.newPage();
+ await calculator.goto(base+'panchang/');
+ await calculator.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+ const oldCalculatorOrigin=await calculator.evaluate(()=>performance.timeOrigin);
+ phase='current';
  const priorTabOrigin=await page.evaluate(()=>performance.timeOrigin);
  await page.evaluate(async()=>{
   const registration=await navigator.serviceWorker.getRegistration();
@@ -66,6 +73,9 @@ try{
    try{await registration.update();}catch(error){clearTimeout(timer);reject(error);}
   });
  });
+ await calculator.waitForFunction(previous=>performance.timeOrigin!==previous,oldCalculatorOrigin);
+ assert.equal(await calculator.locator('#hdc-update-notice').count(),0,'protected calculator migration does not show a misleading voluntary offer');
+ await calculator.close();
  const updateNotice=page.getByRole('complementary',{name:'Site update'});
  await updateNotice.waitFor();
  assert.equal(await page.evaluate(()=>performance.timeOrigin),priorTabOrigin,'worker replacement never reloads a live tab automatically');

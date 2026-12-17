@@ -119,7 +119,11 @@
     workers.addEventListener("controllerchange", () => {
       const next = workers.controller, previous = controller;
       controller = next;
-      if (previous && next && previous !== next) showUpdate();
+      // These routes still have a separate version-sensitive calculator
+      // migration in the worker. Do not promise a voluntary reload there.
+      const route = location.pathname.slice(root.pathname.length);
+      const calculatorMigration = ["", "panchang/", "hindu-calendar/", "date-converter/"].includes(route);
+      if (previous && next && previous !== next && !calculatorMigration) showUpdate();
     });
     window.addEventListener("load", () => {
       workers.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("Divine Hindu Cosmos offline support could not start", error));
