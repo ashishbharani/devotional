@@ -1,0 +1,69 @@
+// Controlled guest performance budgets. Run against the same strict output used for release.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {createServer} from 'node:net';
+import {chromium} from 'playwright';
+
+// Separate limits are deliberate: static reading should not inherit WASM allowances.
+// KiB and ms are lab budgets, not a promise of real-world Core Web Vitals.
+const families = [
+  {name:'art', page:'', visible:'.udhc-hero-art img', kib:2250, requests:140, readyMs:12000},
+  {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
+  {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'main h1', kib:1550, requests:125, readyMs:10000},
+  {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
+];
+const socket=createServer();
+await new Promise(resolve=>socket.listen(0,'127.0.0.1',resolve));
+const port=socket.address().port;
+await new Promise(resolve=>socket.close(resolve));
+const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{
+  env:{...process.env,HDC_PREVIEW_PORT:String(port),HDC_PREVIEW_GZIP:'1'},stdio:['ignore','pipe','inherit']
+});
+const base='http://127.0.0.1:'+port+'/devotional/';
+const origin=new URL(base).origin;
+let browser;
+const results=[];
+try {
+  await Promise.race([once(server.stdout,'data'),once(server,'exit').then(([code])=>{throw Error('preview exited '+code);})]);
+  browser=await chromium.launch();
+  for(const f of families){
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
+    try{
+      await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+      const page=await context.newPage();
+      const session=await context.newCDPSession(page);
+      await session.send('Network.enable');
+      await session.send('Network.setCacheDisabled',{cacheDisabled:true});
+      await session.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:200000,uploadThroughput:93750});
+      await session.send('Emulation.setCPUThrottlingRate',{rate:4});
+      const local=new Map(),failed=[],errors=[];
+      let transferBytes=0,completedRequests=0;
+      session.on('Network.requestWillBeSent',e=>{if(e.request.url.startsWith(origin+'/'))local.set(e.requestId,e.request.url);});
+      session.on('Network.loadingFinished',e=>{if(local.has(e.requestId)){transferBytes+=e.encodedDataLength;completedRequests++;}});
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)failed.push(r.status()+' '+new URL(r.url()).pathname);});
+      const start=performance.now();
+      await page.goto(base+f.page,{waitUntil:'domcontentloaded'});
+      const surface=f.name==='calculator'?page.getByRole('table',{name:/Navagraha positions/}):page.locator(f.visible).first();
+      await surface.waitFor({timeout:30000});
+      if(f.name==='art')await page.locator(f.visible).first().evaluate(image=>image.decode());
+      if(f.name==='search')await surface.focus();
+      const readinessMs=Math.round(performance.now()-start);
+      await page.waitForLoadState('networkidle',{timeout:30000});
+      results.push({family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,errors,failed});
+    } finally { await context.close(); }
+  }
+  console.log(JSON.stringify(results,null,2));
+  const violations=[];
+  for(const r of results){
+    for(const [metric,value,limit] of [['wire bytes',r.bytes,r.budget.kib*1024],['requests',r.requests,r.budget.requests],['ready ms',r.readinessMs,r.budget.readyMs]]){
+      if(!Number.isFinite(value)||value<=0||value>limit)violations.push(r.family+' '+metric+': '+value+' (maximum '+limit+')');
+    }
+    for(const error of [...r.errors,...r.failed])violations.push(r.family+': '+error);
+  }
+  assert.deepEqual(violations,[],'per-family guest budgets exceeded');
+}finally{
+  if(browser)await browser.close();
+  server.kill();
+}
