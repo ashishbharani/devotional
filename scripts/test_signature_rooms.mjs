@@ -196,7 +196,7 @@ try{
              for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry]','[data-panchang-compare]']){
                assert.equal(await noJs.locator(selector).evaluate(el=>getComputedStyle(el).display),'none',`No-script fallback must not reserve space: ${selector}`);
              }
-             const summary=noJs.locator('[data-hdc-panchang-settings] summary');
+             const summary=noJs.locator('[data-hdc-panchang-settings] > summary');
              await summary.focus();
              await summary.press('Enter');
              assert.equal(await noJs.locator('[data-hdc-panchang-settings]').evaluate(el=>el.open),true);
