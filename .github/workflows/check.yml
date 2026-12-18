@@ -135,6 +135,68 @@ jobs:
         run: uv run python scripts/test_discovery_paths.py
       - name: Test local journeys, canonical discovery and public sharing
         run: node scripts/test_journey_discovery_browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-discovery-screenshots
+          path: work/journey-discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-darshan-screenshots
+          path: work/daily-darshan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: royal-homepage-screenshots
+          path: work/royal-homepage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panchang-browser-screenshots
+          path: work/panchang-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: base-translation-and-legal-audit
+          path: |
+            work/translation-coverage.json
+            work/translation-summary.md
+            work/legal-125-review.json
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "### ❌ Website validation failed"
+            echo "Open the first failing step above for its exact error. This excerpt is from the build log; browser and data tests have their own step logs."
+            echo '```'
+            grep -E "WARNING|ERROR" build.log || tail -n 20 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  base-continuity:
+    name: Parallel reading, offline and design checks
+    # Browser dependencies are tested on this Playwright-supported image.
+    runs-on: ubuntu-24.04
+    env:
+      HDC_PRACTICE_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Build MkDocs site (every warning fails the check)
+        run: uv run mkdocs build --strict 2>&1 | tee build.log
+        shell: bash
       - name: Test reading continuation, cross-tab state and shareable filters
         run: node scripts/test_continuation_browser.mjs
       - name: Test all preview local-store compatibility and recovery
@@ -188,11 +250,6 @@ jobs:
         with:
           name: release-qa-lab-evidence
           path: work/release-qa
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: journey-discovery-screenshots
-          path: work/journey-discovery
       - name: Test retired Sanctuary absence and source-attributed Sacred Reader
         run: node scripts/test_practice_browser.mjs
       - name: Test extensible Reader passages, legacy progress and unavailable content
@@ -205,6 +262,9 @@ jobs:
           uv run python scripts/test_reader_translation_drafts.py
           uv run python scripts/audit_reader_translations.py --output work/reader-translation-coverage.json
           uv run python scripts/test_multilingual_release_readiness.py
+          # Recreate report inputs in this fresh runner rather than depend on another lane.
+          uv run python scripts/audit_hosted_translations.py --output work/translation-coverage.json
+          uv run python scripts/audit_legal_translation_review.py --output work/legal-125-review.json
           uv run python scripts/multilingual_release_readiness.py --output work/multilingual-release-readiness.md
           node scripts/test_reader_books_browser.mjs
           node scripts/test_reader_translations_browser.mjs
@@ -223,11 +283,6 @@ jobs:
         with:
           name: sanctuary-reader-screenshots
           path: work/practice
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: daily-darshan-screenshots
-          path: work/daily-darshan
       - name: Test shared sacred design on every page type
         run: node scripts/test_sacred_site.mjs
       - name: Verify existing HDC plugins, legacy data and restored offline styles
@@ -274,10 +329,7 @@ jobs:
           name: translation-picker-screenshots
           path: |
             work/translation-browser
-            work/translation-coverage.json
-            work/translation-summary.md
             work/reader-translation-coverage.json
-            work/legal-125-review.json
             work/multilingual-release-readiness.md
             work/prose-translation
       - uses: actions/upload-artifact@v4
@@ -290,11 +342,6 @@ jobs:
         with:
           name: sacred-site-screenshots
           path: work/sacred-site
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: royal-homepage-screenshots
-          path: work/royal-homepage
       - name: Test feedback UI, context, accessibility and mocked submissions
         run: node scripts/test_feedback_browser.mjs
         env:
@@ -304,11 +351,6 @@ jobs:
         with:
           name: feedback-browser-screenshots
           path: work/feedback-browser
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: panchang-browser-screenshots
-          path: work/panchang-browser
       - name: Explain problems in plain language
         if: failure()
         shell: bash
@@ -415,28 +457,33 @@ jobs:
   build:
     name: Build the site (strict)
     runs-on: ubuntu-24.04
-    needs: [base, living-light, disabled-production]
+    needs: [base, base-continuity, living-light, disabled-production]
     if: ${{ always() }}
     steps:
       - name: Require every validation lane to pass
         shell: bash
         env:
           BASE_RESULT: ${{ needs.base.result }}
+          CONTINUITY_RESULT: ${{ needs.base-continuity.result }}
           LIVING_LIGHT_RESULT: ${{ needs.living-light.result }}
           DISABLED_RESULT: ${{ needs.disabled-production.result }}
         run: |
           all_pass() {
-            [[ "$1" == success && "$2" == success && "$3" == success ]]
+            [[ "$#" == 4 ]] || return 1
+            for lane in "$@"; do [[ "$lane" == success ]] || return 1; done
           }
-          # Verify success, plus each lane failing, being cancelled, or being skipped.
-          all_pass success success success
+          all_pass success success success success
           for result in failure cancelled skipped; do
-            if all_pass "$result" success success || all_pass success "$result" success || all_pass success success "$result"; then
-              echo "::error::The aggregate incorrectly accepted a non-success result."
-              exit 1
-            fi
+            for lane in 0 1 2 3; do
+              status=(success success success success)
+              status[$lane]="$result"
+              if all_pass "${status[@]}"; then
+                echo "::error::The aggregate incorrectly accepted a non-success result."
+                exit 1
+              fi
+            done
           done
-          if ! all_pass "$BASE_RESULT" "$LIVING_LIGHT_RESULT" "$DISABLED_RESULT"; then
-            echo "::error::Strict results: base=$BASE_RESULT, Living Light=$LIVING_LIGHT_RESULT, disabled production=$DISABLED_RESULT"
+          if ! all_pass "$BASE_RESULT" "$CONTINUITY_RESULT" "$LIVING_LIGHT_RESULT" "$DISABLED_RESULT"; then
+            echo "::error::Strict results: base=$BASE_RESULT, continuity=$CONTINUITY_RESULT, Living Light=$LIVING_LIGHT_RESULT, disabled production=$DISABLED_RESULT"
             exit 1
           fi
