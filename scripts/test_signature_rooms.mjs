@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
 const build = resolve(process.env.HDC_SITE_DIR || "site");
-const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
+const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
 const server = createServer((req, res) => {
@@ -125,6 +125,11 @@ try{
      const r=await p.goto(base+route,{waitUntil:'load'});
      assert.equal(r.status(),200,route);
      await p.locator('h1:visible').first().waitFor();
+     if(process.env.HDC_VISUAL_MATRIX && route==='panchang/' && width===768){
+       const status=p.locator('[data-panchang-view="full"] [data-panchang-status]');
+       await status.filter({hasText:'Panchang calculated for the selected date and location.'}).waitFor({timeout:15000});
+       assert.equal(await status.getAttribute('data-state'),'ready','Tablet diagnostic must observe successful calculation');
+     }
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${mode} ${width} ${route} overflow`);
      if(scene){
        const actual=await p.locator('[data-hdc-living-scene]').getAttribute('data-hdc-living-scene');
