@@ -83,6 +83,41 @@ try{
          largestEntries:[...shifts].sort((a,b)=>b.value-a.value).slice(0,5).map(s=>({...s,ms:Math.round(s.ms)}))};
      };
    });
+   if (width === 768 && process.env.HDC_VISUAL_MATRIX) await p.addInitScript(() => {
+     if (!location.pathname.endsWith('/panchang/')) return;
+     const snapshots=[];
+     const selectors=[
+       '.hdc-panchang-orientation','[data-panchang-change-city]','[data-panchang-status]',
+       '.hdc-panchang-glance','.abp-panchang__daynav','[data-feedback-context-entry]',
+       '.hdc-panchang-crosslinks','[data-hdc-panchang-settings]','[data-panchang-compare]',
+       '.abp-panchang__timings'
+     ];
+     let last='';
+     const sample=()=>{
+       const root=document.querySelector('[data-panchang-view="full"]');
+       if(!root || snapshots.length>=90)return;
+       const fields=Object.fromEntries(selectors.map(selector=>{
+         const element=root.querySelector(selector);
+         if(!element)return [selector,null];
+         const box=element.getBoundingClientRect();
+         return [selector,{y:Math.round(box.top+scrollY),height:Math.round(box.height),hidden:element.hidden}];
+       }));
+       const state={phase:root.dataset.panchangReady??null,fields};
+       const current=JSON.stringify(state);
+       if(current!==last){last=current;snapshots.push({ms:Math.round(performance.now()),...state});}
+     };
+     let pending=false;
+     const queue=()=>{
+       if(pending)return;
+       pending=true;
+       requestAnimationFrame(()=>{pending=false;sample();});
+     };
+     const watch=new MutationObserver(queue);
+     watch.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,
+       attributeFilter:['hidden','data-panchang-ready','class','style','open']});
+     addEventListener('load',queue,{once:true});
+     window.__hdcPanchangLayoutTimeline=()=>{sample();return snapshots;};
+   });
    const failures=[];
    p.on('pageerror',e=>failures.push(e.stack||e.message));
    for(const [route,scene] of routes){
@@ -133,6 +168,10 @@ try{
      if(process.env.HDC_VISUAL_MATRIX){
        sample.layoutShift=await p.evaluate(()=>window.__hdcVisualShiftSummary?.()??null);
        assert(sample.layoutShift,'Chromium must expose the layout-shift observer for this diagnostic');
+       if(width===768&&route==='panchang/') {
+         sample.panchangTimeline=await p.evaluate(()=>window.__hdcPanchangLayoutTimeline?.()??[]);
+         assert(sample.panchangTimeline.length,'Tablet Panchang timeline must record layout states');
+       }
      }
      matrix.push({route:route||'Home',width,mode,...sample});
      assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
