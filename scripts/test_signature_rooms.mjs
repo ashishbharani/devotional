@@ -179,6 +179,7 @@ try{
          const initial=sample.panchangTimeline.find(state=>state.phase===null);
          const final=sample.panchangTimeline.at(-1);
          assert(initial && final.phase==='ready','Capture tablet Panchang before initialization and after calculation');
+         console.log('Tablet Panchang layout states',mode,JSON.stringify({initial,final,scripting:await p.evaluate(()=>matchMedia('(scripting: enabled)').matches)}));
          for(const selector of ['.hdc-panchang-glance','.hdc-panchang-crosslinks','[data-hdc-panchang-settings]']){
            const distance=Math.abs(initial.fields[selector].y-final.fields[selector].y);
            assert(distance<=4,`${mode} tablet Panchang ${selector} moved ${distance}px during startup`);
