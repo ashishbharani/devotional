@@ -84,7 +84,7 @@ try{
   if(process.argv.includes('--observe-existing-gap')){
     await calculator.waitForFunction(previous=>performance.timeOrigin!==previous,calculatorOrigin);
     assert.equal(await meta(calculator),'B','legacy protected calculation route was automatically reloaded');
-    assert.deepEqual(after,['B','B'],'negative fixture must expose A document consuming B assets after restart');
+    assert.deepEqual(after,['A','B'],'negative fixture shows A CSS mixed with B calculator assets after restart');
     assert.equal(report.afterWorkerRestart.oldCacheRetained,false);
     report.scope='Intentional negative observation of current worker, not a passing compatibility gate.';
   }else{
