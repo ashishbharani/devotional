@@ -110,13 +110,25 @@ try {
           await page.evaluate(() => window.__projectNavigation.restore());
           assert.ok(await page.evaluate(() => performance.timeOrigin === window.__projectNavigation.timeOrigin),
             'a same-page clause jump must not reload the document');
-          await page.waitForFunction(() => {
-            const target = document.getElementById('clause-70');
-            const header = document.querySelector('.abp-navigation-shell');
-            if (!target) return false;
-            const box = target.getBoundingClientRect();
-            return box.height > 0 && box.top >= (header?.getBoundingClientRect().bottom || 100) && box.top < innerHeight;
-          });
+          try {
+            await page.waitForFunction(() => {
+              const target = document.getElementById('clause-70');
+              const header = document.querySelector('.abp-navigation-shell');
+              if (!target) return false;
+              const box = target.getBoundingClientRect();
+              return box.height > 0 && box.top >= (header?.getBoundingClientRect().bottom || 100) && box.top < innerHeight;
+            });
+          } catch(error) {
+            const state=await page.evaluate(()=>{
+              const target=document.getElementById('clause-70'), header=document.querySelector('.abp-navigation-shell');
+              const box=target?.getBoundingClientRect(), bar=header?.getBoundingClientRect();
+              return {hash:location.hash, scrollY, viewport:[innerWidth,innerHeight],
+                target:box&&{top:box.top,height:box.height}, headerBottom:bar?.bottom,
+                margin:target&&getComputedStyle(target).scrollMarginTop,
+                active:document.activeElement?.id, materialEvents:window.__projectNavigation?.emissions};
+            });
+            throw Error('Clause 70 remained outside its required unobscured viewport: '+JSON.stringify(state),{cause:error});
+          }
           assert.match(await page.locator('.abp-project-info').innerText(), /divinehinducosmos@gmail\.com/);
         }
         if (route === 'about' || route === 'contribution') {
