@@ -51,7 +51,18 @@ try{
      const shifts=[];
      const capture=entries=>{
        for(const e of entries){
-         if(!e.hadRecentInput)shifts.push({ms:e.startTime,value:e.value});
+         if(e.hadRecentInput)continue;
+         const rect=({x,y,width,height})=>({x,y,width,height});
+         const sources=Array.from(e.sources??[],s=>{
+           const node=s.node;
+           const element=node?.nodeType===Node.ELEMENT_NODE?node:node?.parentElement;
+           return {tag:element?.localName??null,id:element?.id||null,
+             classes:element?.getAttribute('class')??null,
+             parentTag:element?.parentElement?.localName??null,
+             parentId:element?.parentElement?.id||null,
+             previous:rect(s.previousRect),current:rect(s.currentRect)};
+         });
+         shifts.push({ms:e.startTime,value:e.value,sources});
        }
      };
      const observer=new PerformanceObserver(list=>capture(list.getEntries()));
@@ -68,7 +79,8 @@ try{
          peak=Math.max(peak,sum);
        }
        return {peakSessionWindow:peak,entries:shifts.length,
-         lastShiftMs:shifts.length?Math.round(last):null,observedThroughMs:Math.round(performance.now())};
+         lastShiftMs:shifts.length?Math.round(last):null,observedThroughMs:Math.round(performance.now()),
+         largestEntries:[...shifts].sort((a,b)=>b.value-a.value).slice(0,5).map(s=>({...s,ms:Math.round(s.ms)}))};
      };
    });
    const failures=[];
