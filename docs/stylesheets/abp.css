@@ -1375,12 +1375,12 @@ html:not(.abp-hc) .md-typeset :is(
    Hidden actions remain invisible and unfocusable. Without scripting, keep the normal layout. */
 @media (scripting: enabled) and (min-width: 720px) and (max-width: 820px) {
   .abp-panchang--page [data-panchang-change-city][hidden] {
-    display: inline-flex;
+    display: inline-flex !important;
     visibility: hidden;
   }
   .abp-panchang--page [data-feedback-context-entry][hidden],
   .abp-panchang--page [data-panchang-compare][hidden] {
-    display: block;
+    display: block !important;
     visibility: hidden;
   }
 }
