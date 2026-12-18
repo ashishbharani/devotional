@@ -46,6 +46,31 @@ try{
    const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});
    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
    await p.addInitScript(value=>{try{localStorage.setItem('dhc-blend-display',value)}catch{}},mode);
+   if(process.env.HDC_VISUAL_MATRIX)await p.addInitScript(()=>{
+     if(!PerformanceObserver.supportedEntryTypes.includes('layout-shift'))return;
+     const shifts=[];
+     const capture=entries=>{
+       for(const e of entries){
+         if(!e.hadRecentInput)shifts.push({ms:e.startTime,value:e.value});
+       }
+     };
+     const observer=new PerformanceObserver(list=>capture(list.getEntries()));
+     observer.observe({type:'layout-shift',buffered:true});
+     window.__hdcVisualShiftSummary=()=>{
+       capture(observer.takeRecords());
+       let first=0,last=0,sum=0,peak=0;
+       for(const shift of shifts){
+         if(!sum||shift.ms-last>=1000||shift.ms-first>=5000){
+           first=shift.ms;sum=0;
+         }
+         sum+=shift.value;
+         last=shift.ms;
+         peak=Math.max(peak,sum);
+       }
+       return {peakSessionWindow:peak,entries:shifts.length,
+         lastShiftMs:shifts.length?Math.round(last):null,observedThroughMs:Math.round(performance.now())};
+     };
+   });
    const failures=[];
    p.on('pageerror',e=>failures.push(e.stack||e.message));
    for(const [route,scene] of routes){
@@ -93,6 +118,10 @@ try{
           artwork:art?{...rect(art),...style(art),width:art.naturalWidth||null,height:art.naturalHeight||null}:null,
           active:[...document.querySelectorAll('nav [aria-current]')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
      });
+     if(process.env.HDC_VISUAL_MATRIX){
+       sample.layoutShift=await p.evaluate(()=>window.__hdcVisualShiftSummary?.()??null);
+       assert(sample.layoutShift,'Chromium must expose the layout-shift observer for this diagnostic');
+     }
      matrix.push({route:route||'Home',width,mode,...sample});
      assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
      if(route==='tools/'&&width<=540){
@@ -128,6 +157,6 @@ try{
  await forced.close();
  console.log('PASS',visits,'page visits; common header and touch-size dock, individual gateway art, policy body and original verse anchor, no overflow or page errors; forced colors passed on three gateways');
 }finally{
- if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
+ if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Layout shifts are an early, remote-blocked sample, not a full session or slow-font test. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
  await browser.close();server.close();
 }
