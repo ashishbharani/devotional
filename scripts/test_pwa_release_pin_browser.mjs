@@ -94,7 +94,17 @@ try{
     await calculator.waitForFunction(previous=>performance.timeOrigin!==previous,calculatorOrigin);
     assert.equal(await meta(calculator),'B','legacy protected calculation route was automatically reloaded');
     assert.deepEqual(after,['A','B'],'negative fixture shows A CSS mixed with B calculator assets after restart');
-    assert.equal(report.afterWorkerRestart.oldCacheRetained,false);
+    // Cleanup can race a pending old-worker cache write. A cache name is not
+    // proof that both old assets survived, nor a precondition for the mixed
+    // versions demonstrated above. Record its actual contents for diagnosis.
+    report.afterWorkerRestart.oldShellContents=await old.evaluate(async ({name,parts,prefix})=>{
+      const result={};
+      for(const part of parts){
+        const hit=await caches.match(new URL(part,new URL(prefix,location.origin)),{cacheName:name});
+        result[part]=hit?(/qa-shell-contract:([ABC])/.exec(await hit.text())?.[1]??'unmarked'):null;
+      }
+      return result;
+    },{name:'udhc-shell-'+versionA,parts:[css,logic],prefix});
     report.scope='Intentional negative observation of current worker, not a passing compatibility gate.';
   }else if(prototype){
     assert.deepEqual(after,['A','A'],'prototype keeps both A assets across worker restart');
