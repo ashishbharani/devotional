@@ -114,9 +114,23 @@ try{
     assert.equal(await meta(calculator),'B','legacy protected calculator safeguard remains unchanged');
     stage='C';
     await activate();
+    // controllerchange can arrive from the generated worker's clients.claim()
+    // while the separate prototype activation cleanup is still running.
+    await old.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+    const retainedAfterActivation=(await old.evaluate(()=>caches.keys()))
+      .filter(k=>k.startsWith('qa-release-shell-')).sort();
+    assert.deepEqual(retainedAfterActivation,['qa-release-shell-B','qa-release-shell-C'],
+      'completed C activation must evict A before testing restart');
     await cdp.send('ServiceWorker.stopAllWorkers');
-    const denied=await old.evaluate(async name=>(await fetch(new URL(name,new URL('/devotional/',location.origin)))).status,logic);
-    assert.equal(denied,409,'evicted A clients fail closed instead of consuming C');
+    const denial=await old.evaluate(async name=>{
+      const response=await fetch(new URL(name,new URL('/devotional/',location.origin)));
+      return {status:response.status,
+        marker:/qa-shell-contract:([ABC])/.exec(await response.text())?.[1]??null,
+        controller:navigator.serviceWorker.controller?.state,
+        retained:(await caches.keys()).filter(k=>k.startsWith('qa-release-shell-')).sort()};
+    },logic);
+    const denied=denial.status;
+    assert.equal(denied,409,`evicted A clients fail closed instead of consuming C: ${JSON.stringify(denial)}`);
     assert.deepEqual(await markers(fresh),['B','B'],'B retains its matching deps during the C rollout');
     const latest=await ctx.newPage();
     await latest.goto(base+'reader/');
