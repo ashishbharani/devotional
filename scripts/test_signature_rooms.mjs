@@ -176,6 +176,31 @@ try{
        if(width===768&&route==='panchang/') {
          sample.panchangTimeline=await p.evaluate(()=>window.__hdcPanchangLayoutTimeline?.()??[]);
          assert(sample.panchangTimeline.length,'Tablet Panchang timeline must record layout states');
+         const initial=sample.panchangTimeline.find(state=>state.phase===null);
+         const final=sample.panchangTimeline.at(-1);
+         assert(initial && final.phase==='ready','Capture tablet Panchang before initialization and after calculation');
+         for(const selector of ['.hdc-panchang-glance','.hdc-panchang-crosslinks','[data-hdc-panchang-settings]']){
+           const distance=Math.abs(initial.fields[selector].y-final.fields[selector].y);
+           assert(distance<=4,`${mode} tablet Panchang ${selector} moved ${distance}px during startup`);
+         }
+         for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry] button']){
+           const button=p.locator(selector);
+           assert(await button.isVisible() && (await button.boundingBox()).height>=44,`Preserve tablet action: ${selector}`);
+         }
+         if(mode==='soft'){
+           const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:920}});
+           try{
+             await noJs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+             assert.equal((await noJs.goto(base+route)).status(),200);
+             for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry]','[data-panchang-compare]']){
+               assert.equal(await noJs.locator(selector).evaluate(el=>getComputedStyle(el).display),'none',`No-script fallback must not reserve space: ${selector}`);
+             }
+             const summary=noJs.locator('[data-hdc-panchang-settings] summary');
+             await summary.focus();
+             await summary.press('Enter');
+             assert.equal(await noJs.locator('[data-hdc-panchang-settings]').evaluate(el=>el.open),true);
+           }finally{await noJs.close();}
+         }
        }
      }
      matrix.push({route:route||'Home',width,mode,...sample});
