@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/pwa-release-pin-probe.yml'
       - 'scripts/test_pwa_release_pin_browser.mjs'
+      - 'scripts/pwa_release_pin_prototype.js'
   workflow_dispatch:
 
 permissions:
@@ -43,3 +44,4 @@ jobs:
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
           node scripts/test_pwa_release_pin_browser.mjs --observe-existing-gap
+          node scripts/test_pwa_release_pin_browser.mjs --prototype-reader-pin

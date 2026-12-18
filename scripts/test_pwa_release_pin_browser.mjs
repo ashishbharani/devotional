@@ -12,6 +12,8 @@ const versionB=/const VERSION = "([^"]+)";/.exec(worker)?.[1];
 assert.ok(versionB,'release worker must declare a generated version');
 const versionA='qa-incompatible-shell-a';
 let stage='A';
+const prototype=process.argv.includes('--prototype-reader-pin');
+const pinSource=prototype?await readFile(new URL('./pwa_release_pin_prototype.js',import.meta.url),'utf8'):'';
 const css='stylesheets/practice.css', logic='assets/panchang/panchang-app.mjs';
 const types={html:'text/html',json:'application/json',mjs:'text/javascript',js:'text/javascript',
   css:'text/css',wasm:'application/wasm',xml:'application/xml',webmanifest:'application/manifest+json',
@@ -25,13 +27,17 @@ const server=createServer(async(req,res)=>{
     assert.ok(file===site||file.startsWith(site+path.sep));
     if((await stat(file)).isDirectory()){file=path.join(file,'index.html');relative=path.relative(site,file);}
     let body=await readFile(file);
-    if(relative==='sw.js'&&stage==='A')body=worker.replace(`const VERSION = "${versionB}";`,`const VERSION = "${versionA}";`);
+    if(relative==='sw.js'){
+      const selected={A:versionA,B:versionB,C:'qa-incompatible-shell-c'}[stage];
+      body=worker.replace(`const VERSION = "${versionB}";`,`const VERSION = "${selected}";`);
+      if(prototype)body=`const qaRelease=${JSON.stringify(stage)};\n${pinSource}\n${body}`;
+    }
     if(relative===css||relative===logic)body=Buffer.concat([body,Buffer.from(`\n/* qa-shell-contract:${stage} */\n`)]);
     if(relative==='reader/index.html'||relative==='panchang/index.html'){
       body=body.toString().replace('</head>',`<meta name="qa-shell-contract" content="${stage}"></head>`);
     }
     const kind=types[path.extname(file).slice(1)]||'application/octet-stream';
-    res.writeHead(200,{'Content-Type':kind,'Cache-Control':'no-store'}).end(body);
+    res.writeHead(200,{'Content-Type':kind,'Cache-Control':'no-store','X-QA-Release':stage}).end(body);
   }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -46,7 +52,7 @@ try{
   const markers=page=>page.evaluate(async names=>Promise.all(names.map(async name=>{
     const r=await fetch(new URL(name, new URL('/devotional/',location.origin)));
     if(!r.ok)throw new Error(`Fixture request failed: ${name} ${r.status}`);
-    return /qa-shell-contract:([AB])/.exec(await r.text())?.[1];
+    return /qa-shell-contract:([ABC])/.exec(await r.text())?.[1];
   })),[css,logic]);
   await old.goto(base+'reader/');
   await controlled(old);
@@ -59,13 +65,16 @@ try{
   const oldOrigin=await old.evaluate(()=>performance.timeOrigin);
   const calculatorOrigin=await calculator.evaluate(()=>performance.timeOrigin);
   await old.evaluate(()=>sessionStorage.setItem('qa-unsaved-sentinel','fixture only'));
+  const activate=async()=>{
+    await old.evaluate(async()=>{
+      const reg=await navigator.serviceWorker.getRegistration();
+      const activation=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+      await reg.update();
+      await activation;
+    });
+  };
   stage='B';
-  await old.evaluate(async()=>{
-    const reg=await navigator.serviceWorker.getRegistration();
-    const activation=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
-    await reg.update();
-    await activation;
-  });
+  await activate();
   await old.waitForFunction(async version=>(await caches.keys()).includes('udhc-shell-'+version),versionB);
   assert.equal(await meta(old),'A','old Reader document must remain available before explicit reload');
   assert.equal(await old.evaluate(()=>performance.timeOrigin),oldOrigin,'old Reader document did not reload');
@@ -87,6 +96,26 @@ try{
     assert.deepEqual(after,['A','B'],'negative fixture shows A CSS mixed with B calculator assets after restart');
     assert.equal(report.afterWorkerRestart.oldCacheRetained,false);
     report.scope='Intentional negative observation of current worker, not a passing compatibility gate.';
+  }else if(prototype){
+    assert.deepEqual(after,['A','A'],'prototype keeps both A assets across worker restart');
+    assert.ok(cacheNames.includes('qa-release-shell-A'));
+    assert.ok(cacheNames.includes('qa-release-shell-B'));
+    await calculator.waitForFunction(previous=>performance.timeOrigin!==previous,calculatorOrigin);
+    assert.equal(await meta(calculator),'B','legacy protected calculator safeguard remains unchanged');
+    stage='C';
+    await activate();
+    await cdp.send('ServiceWorker.stopAllWorkers');
+    const denied=await old.evaluate(async name=>(await fetch(new URL(name,new URL('/devotional/',location.origin)))).status,logic);
+    assert.equal(denied,409,'evicted A clients fail closed instead of consuming C');
+    assert.deepEqual(await markers(fresh),['B','B'],'B retains its matching deps during the C rollout');
+    const latest=await ctx.newPage();
+    await latest.goto(base+'reader/');
+    assert.equal(await meta(latest),'C');
+    assert.deepEqual(await markers(latest),['C','C']);
+    assert.deepEqual((await old.evaluate(()=>caches.keys())).filter(k=>k.startsWith('qa-release-shell-')).sort(),
+      ['qa-release-shell-B','qa-release-shell-C'],'retention is capped at current and previous');
+    report.prototype={AAssetsAfterBRestart:after, evictedAStatusAfterC:denied, BAssetsAfterC:await markers(fresh),
+      scope:'Fixture-only Reader two-path pin. Protected calculator still follows the deployed migration.'};
   }else{
     assert.deepEqual(after,['A','A'],'open A document must retain A critical dependencies even after worker restart');
     assert.equal(report.afterWorkerRestart.oldCacheRetained,true,'protected A cache must remain while A tab is open');
