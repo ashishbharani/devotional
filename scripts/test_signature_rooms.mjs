@@ -1,4 +1,6 @@
-/* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
+/* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies.
+ * The production release matrix also checks tablet startup before and after Panchang calculation.
+ */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
