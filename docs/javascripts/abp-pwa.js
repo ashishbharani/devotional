@@ -95,9 +95,12 @@
         notice.className = "hdc-reader-update";
         notice.setAttribute("aria-label", "Sacred Reader update");
         status = document.createElement("p");
+        status.id = "hdc-reader-update-status";
         status.setAttribute("role", "status");
+        notice.setAttribute("aria-describedby", status.id);
         refresh = document.createElement("button");
         refresh.className = "md-button";
+        refresh.setAttribute("aria-describedby", status.id);
         refresh.type = "button";
         refresh.textContent = "Reload Sacred Reader";
         refresh.addEventListener("click", () => {
@@ -147,6 +150,14 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       renderReaderUpdate();
+      if (notice?.isConnected && !notice.hidden) {
+        // Only move focus for a deliberate navigation we just blocked,
+        // never when a background release arrives while someone is reading.
+        const destination = refresh.disabled ? notice : refresh;
+        if (destination === notice) notice.tabIndex = -1;
+        destination.focus({preventScroll: true});
+        notice.scrollIntoView({block: "center", behavior: "instant"});
+      }
     }, true);
     if (window.document$?.subscribe) window.document$.subscribe(renderReaderUpdate);
     checkReaderVersion();
