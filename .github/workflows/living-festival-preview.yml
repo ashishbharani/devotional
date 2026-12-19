@@ -51,6 +51,7 @@ jobs:
     env:
       HDC_PRACTICE_PREVIEW: '1'
       HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
       HDC_SEASON_RELEASE_CHECK: '1'
     steps:
       - uses: actions/checkout@v4

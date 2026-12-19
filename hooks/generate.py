@@ -24,6 +24,7 @@ import json
 import re
 from collections import OrderedDict
 from pathlib import Path
+from importlib.resources import files as resource_files
 from urllib.parse import quote_plus, urlsplit
 
 import csv
@@ -42,6 +43,7 @@ from hooks.royal_home import hero, discovery, closing, daily_darshan, home_desti
 from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
+from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
 from hooks.find_forms import form_panel  # noqa: E402
@@ -57,6 +59,7 @@ SITE_NAME = ""  # populated from the canonical site_name in mkdocs.yml
 PRACTICE_PREVIEW = False  # no partial public launch; explicitly enabled in staging only
 LIVING_FESTIVAL_PREVIEW = False  # V2 includes both development and public release modes
 LIVING_FESTIVAL_RELEASE = False
+MATERIAL_SEARCH_VARIANT = None
 EDITABLE = {
     "title": "title", "language": "language", "form": "form", "tier": "tier",
     "singer": "singer", "preferred singer": "singer", "recitation": "singer",
@@ -1545,6 +1548,11 @@ def works_index(d) -> str:
 
 def on_config(config, **kw):
     global SITE_NAME, PRACTICE_PREVIEW, LIVING_FESTIVAL_PREVIEW, LIVING_FESTIVAL_RELEASE
+    global MATERIAL_SEARCH_VARIANT
+    MATERIAL_SEARCH_VARIANT = None
+    if os.environ.get("HDC_LAZY_MATERIAL_SEARCH") == "1":
+        material_source = resource_files("material").joinpath("templates", material_search_loading.UPSTREAM)
+        MATERIAL_SEARCH_VARIANT = material_search_loading.prepare(material_source.read_bytes())
     SITE_NAME = config["site_name"]
     PRACTICE_PREVIEW = os.environ.get("HDC_PRACTICE_PREVIEW") == "1"
     config["extra"]["hdc_practice_preview"] = PRACTICE_PREVIEW
@@ -2136,9 +2144,17 @@ def on_files(files, config, **kw):
 # --------------------------------------------------------------------------- PWA shell
 
 
+def on_post_page(output, **kw):
+    if MATERIAL_SEARCH_VARIANT is None:
+        return output
+    return material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
+
+
 def on_post_build(config, **kw):
     """Publish a versioned shell; preview adds bounded Material search helpers."""
     site = Path(config["site_dir"])
+    if MATERIAL_SEARCH_VARIANT is not None:
+        material_search_loading.publish(site, MATERIAL_SEARCH_VARIANT)
     if LIVING_FESTIVAL_RELEASE:
         policy_path = site / "assets" / "festivals" / "living-policy.json"
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
@@ -2183,8 +2199,8 @@ def on_post_build(config, **kw):
             # Shelf links use document navigation so the existing worker can open this shell entry offline.
             shell.append("tools/offline-shelf/")
         shell.append("stylesheets/living-festivals.css" if LIVING_FESTIVAL_PREVIEW else "stylesheets/festivals.css")
-        # Material requests these even on an offline shell page. Keep its
-        # built-in text search and instant-navigation bootstrap available;
+        # Keep Material text search and instant navigation available for the
+        # offline shell, even if the first search happens after going offline;
         # the larger universal-search payload pair remains on demand.
         shell.extend(["sitemap.xml", "assets/i18n.json", "search/search_index.json"])
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "javascripts" / "workers").glob("search.*.min.js")))
@@ -2244,7 +2260,10 @@ def on_post_build(config, **kw):
             target = target / "index.html"
         if target.is_file():
             signature.update(target.read_bytes())
-    worker = tpl.replace("__UDHC_VERSION__", signature.hexdigest()[:12])
+    version = signature.hexdigest()[:12]
+    from scripts.reader_release import stamp as stamp_reader_release
+    stamp_reader_release(site, version)
+    worker = tpl.replace("__UDHC_VERSION__", version)
     worker = worker.replace("__UDHC_SHELL__", json.dumps(shell, separators=(",", ":")))
     worker = worker.replace("__UDHC_READER_BOOKS__", reader_cache_routes)
     (site / "sw.js").write_text(worker, encoding="utf-8")

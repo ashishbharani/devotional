@@ -76,6 +76,81 @@
   });
   mode.addEventListener("change", render);
   document.addEventListener("abp-languagechange", render);
+  // Keep a direct-open Reader document on its own markup until the visitor
+  // chooses to reload. An instant chapter swap must not silently introduce
+  // new-release content into this old document. This is not asset pinning.
+  const readerRelease = document.querySelector('meta[name="hdc-reader-release"]')?.content;
+  if (/^[0-9a-f]{12}$/.test(readerRelease) && "serviceWorker" in navigator && window.MessageChannel) {
+    const serviceWorker = navigator.serviceWorker;
+    let stale = false, notice, status, refresh, sequence = 0;
+    const readerRoute = url => url.origin === root.origin &&
+      url.pathname.startsWith(new URL("reader/", root).pathname);
+    function renderReaderUpdate() {
+      const active = readerRoute(new URL(location.href));
+      if (!active) { if (notice) notice.hidden = true; return; }
+      if (!notice && stale) {
+        const article = document.querySelector("article.md-content__inner, main");
+        if (!article) return;
+        notice = document.createElement("aside");
+        notice.className = "hdc-reader-update";
+        notice.setAttribute("aria-label", "Sacred Reader update");
+        status = document.createElement("p");
+        status.setAttribute("role", "status");
+        refresh = document.createElement("button");
+        refresh.className = "md-button";
+        refresh.type = "button";
+        refresh.textContent = "Reload Sacred Reader";
+        refresh.addEventListener("click", () => {
+          if (navigator.onLine && stale) location.reload();
+        });
+        notice.append(status, refresh);
+        article.prepend(notice);
+      }
+      if (!notice) return;
+      const article = document.querySelector("article.md-content__inner, main");
+      if (!notice.isConnected && article) article.prepend(notice);
+      notice.hidden = !stale;
+      refresh.disabled = !navigator.onLine;
+      status.textContent = navigator.onLine
+        ? "A different Reader version is active. Reload when you’re ready to open another chapter."
+        : "This chapter is still available. Reconnect before reloading Sacred Reader.";
+    }
+    function checkReaderVersion() {
+      const current = serviceWorker.controller, request = ++sequence;
+      if (!current) return;
+      const channel = new MessageChannel();
+      const finish = data => {
+        clearTimeout(timeout);
+        channel.port1.close();
+        if (request !== sequence || serviceWorker.controller !== current) return;
+        if (data?.type === "hdc-reader-version" && /^[0-9a-f]{12}$/.test(data.version)) {
+          stale = data.version !== readerRelease;
+        }
+        renderReaderUpdate();
+      };
+      const timeout = setTimeout(finish, 1500);
+      channel.port1.onmessage = event => finish(event.data);
+      try { current.postMessage({ type: "hdc-reader-version" }, [channel.port2]); }
+      catch (_) { finish(); }
+    }
+    serviceWorker.addEventListener("controllerchange", checkReaderVersion);
+    window.addEventListener("pageshow", checkReaderVersion);
+    window.addEventListener("online", renderReaderUpdate);
+    window.addEventListener("offline", renderReaderUpdate);
+    window.addEventListener("click", event => {
+      if (!stale || !readerRoute(new URL(location.href)) ||
+          event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.("a[href]");
+      if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      const from = new URL(location.href), to = new URL(link.href);
+      if (!readerRoute(to) || (from.pathname === to.pathname && from.search === to.search)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      renderReaderUpdate();
+    }, true);
+    if (window.document$?.subscribe) window.document$.subscribe(renderReaderUpdate);
+    checkReaderVersion();
+  }
   if ("serviceWorker" in navigator) window.addEventListener("load", () => {
     navigator.serviceWorker.register(new URL("sw.js", root), { scope: root.pathname }).catch(error => console.warn("Divine Hindu Cosmos offline support could not start", error));
   }, { once: true });

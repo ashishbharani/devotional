@@ -229,6 +229,56 @@ try{
    }
    await p.close();
  }
+ // Delay the actual Recitation enhancement so the recording links paint before filters are ready.
+ for(const width of [320,768,1440]){
+   const recitation=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block'});
+   let release, entered=false;
+   const hold=new Promise(resolve=>{release=resolve;});
+   const studio=base+'tools/recitation-studio/';
+   try{
+     await recitation.route('**/*',async r=>{
+       if(!r.request().url().startsWith(base))return r.abort();
+       if(r.request().url()===base+'javascripts/recording-shelf.js'){entered=true;await hold;}
+       return r.continue();
+     });
+     assert.equal((await recitation.goto(studio,{waitUntil:'commit'})).status(),200);
+     const shelf=recitation.locator('#dhc-recording-shelf');
+     const filters=shelf.locator('[data-recording-filters]');
+     const first=shelf.locator('[data-recording] a').first();
+     const heading=recitation.locator('#find-a-recording');
+     const linkPosition=()=>first.evaluate((el,selector)=>{
+       const a=el.getBoundingClientRect(), h=document.querySelector(selector).getBoundingClientRect();
+       return {x:a.x-h.x,y:a.y-h.y};
+     },'#find-a-recording');
+     await first.waitFor({state:'visible'});
+     await recitation.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0);
+     assert(entered,'Recording enhancement must still be withheld before measuring');
+     assert.equal(await filters.isVisible(),false);
+     const before=await linkPosition();
+     release();
+     await filters.waitFor({state:'visible'});
+     const status=shelf.locator('[data-recording-status]');
+     assert.equal(await status.innerText(),'3 reviewed recordings');
+     const after=await linkPosition();
+     for(const axis of ['x','y'])assert(Math.abs(before[axis]-after[axis])<=1,
+       `Recitation ${width}px recording link shifted by ${after[axis]-before[axis]}px on ${axis}`);
+     const language=filters.getByRole('combobox',{name:'Language'});
+     assert((await language.boundingBox()).height>=44);
+     await language.selectOption('sa');
+     assert.equal(await status.innerText(),'1 reviewed recording');
+     assert.equal(await shelf.locator('[data-recording="recite"] a').isVisible(),true);
+   }finally{release();await recitation.close();}
+   const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:920},serviceWorkers:'block'});
+   try{
+     await noJs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+     assert.equal((await noJs.goto(studio)).status(),200);
+     const shelf=noJs.locator('#dhc-recording-shelf');
+     assert.equal(await shelf.locator('[data-recording-filters]').evaluate(el=>getComputedStyle(el).display),'none');
+     const links=shelf.locator('[data-recording] a');
+     assert.equal(await links.count(),3);
+     for(const link of await links.all())assert(await link.isVisible());
+   }finally{await noJs.close();}
+ }
  const forced=await browser.newPage({viewport:{width:390,height:920},forcedColors:'active',reducedMotion:'reduce',serviceWorkers:'block'});
  await forced.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for(const route of ['find/','library/','panchang/']){

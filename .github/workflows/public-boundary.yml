@@ -32,6 +32,7 @@ jobs:
           SITE_URL: https://ashishbharani.github.io/devotional/
           HDC_PRACTICE_PREVIEW: '1'
           HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
           HDC_CINEMATIC_REVIEW: '1'
           HDC_READER_ADDITIONS: '1'
           HDC_ROUND1_PREVIEW: '1'

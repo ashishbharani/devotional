@@ -38,6 +38,14 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+// Read-only capability for an open Reader document. The value is part of
+// these worker bytes, not a memory variable that changes on worker restart.
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "hdc-reader-version" || !event.ports?.length || !event.source?.url) return;
+  if (!inScope(new URL(event.source.url))) return;
+  event.ports[0].postMessage({ type: "hdc-reader-version", version: VERSION });
+});
+
 let warnedCacheWrite = false;
 async function remember(request, response) {
   if (response && response.ok && response.type === "basic") {
