@@ -35,6 +35,11 @@ try{
    const expected=width<1200?['Home','Find','Library','Reader','Panchang','Tools']:labels;
    assert.equal(await nav.count(),1,route+' exactly one visible primary navigation');
    assert.deepEqual(await nav.locator('a').allTextContents().then(xs=>xs.map(x=>x.trim())),expected,route);
+   for(const word of expected){
+    const destination=nav.getByRole('link',{name:word,exact:true});
+    assert.ok(await destination.locator('.hdc-icon').isVisible() &&
+      await destination.getByText(word,{exact:true}).isVisible(),route+' '+word+' pairs a visible icon and word');
+   }
    assert.equal(await p.locator('#abp-navigation').isVisible(),false,route+' directory closed by default');
    assert.equal(await p.locator('nav.hdc-core-journey[aria-label="Explore Divine Hindu Cosmos"]').count(),0,route+' repeated core strip');
    assert.equal(await p.locator('.md-header__inner :is(.ll-header-sign-in,.abp-account-btn):visible').count(),1,route+' single header account control');
@@ -58,8 +63,24 @@ try{
   await p.goto(root+'tools/puja-companion/');
   await p.getByRole('navigation',{name:'Tool navigation'}).getByRole('link',{name:'All tools'}).click();
   await p.waitForURL(root+'tools/');
-  const toggle=p.getByRole('button',{name:'Open navigation',exact:true});
-  await toggle.click();
+  const toggle=p.getByRole('button',{name:'Open menu',exact:true});
+  const menuLabel=toggle.locator('.abp-menu-toggle-word');
+  const menuIcon=toggle.locator('.abp-menu-toggle-icon');
+  assert.equal(await menuLabel.innerText(),'Open menu');
+  assert.ok(await menuLabel.isVisible() && await menuIcon.isVisible(),'visible action words accompany the menu icon');
+  assert.equal(await menuIcon.getAttribute('aria-hidden'),'true','assistive technology hears the words, not the icon');
+  const [hit,word,icon]=await Promise.all([toggle,menuLabel,menuIcon].map(el=>el.boundingBox()));
+  assert.ok(hit.height>=44 && hit.width>=44,'menu keeps a 44px touch target');
+  for(const part of [word,icon]){
+   assert.ok(part.x>=hit.x-.5 && part.y>=hit.y-.5 &&
+     part.x+part.width<=hit.x+hit.width+.5 && part.y+part.height<=hit.y+hit.height+.5,`menu content stays in its target at ${width}px: ${JSON.stringify({hit,part})}`);
+  }
+  if(width<1200){
+   const logo=await p.locator('.hdc-header .md-logo').boundingBox();
+   if(logo) assert.ok(hit.x+hit.width<=logo.x+.5 || hit.y+hit.height<=logo.y+.5,'compact menu does not overlap a visible Home logo');
+  }
+  await toggle.focus();
+  await p.keyboard.press('Enter');
   await p.locator('#abp-navigation').getByRole('link',{name:'Darshan',exact:true}).waitFor();
   assert.ok(await p.locator('#abp-navigation .abp-navigation__item').first().isVisible());
   await p.keyboard.press('Escape');

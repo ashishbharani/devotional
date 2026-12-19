@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import {readFile, stat} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {resolve, extname, sep} from 'node:path';
+import {chromium} from 'playwright';
+
+const root = resolve('site');
+const types = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'text/xml','.wasm':'application/wasm'};
+const server = createServer(async (req, res) => {
+  try {
+    const path = decodeURIComponent(new URL(req.url, 'http://local.test').pathname);
+    if (!path.startsWith('/devotional/')) throw new Error('Wrong prefix');
+    let file = resolve(root, path.slice('/devotional/'.length));
+    if (file !== root && !file.startsWith(root + sep)) throw new Error('Outside site');
+    if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
+    let payload = await readFile(file);
+    if (file === resolve(root, 'sitemap.xml')) {
+      payload = payload.toString().replaceAll('https://ashishbharani.github.io/devotional/', base);
+    }
+    res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream'});
+    res.end(payload);
+  } catch {
+    res.writeHead(404); res.end();
+  }
+});
+await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+const base = 'http://127.0.0.1:' + server.address().port + '/devotional/';
+const index = '/devotional/search/search_index.json';
+const large = new Set([index,'/devotional/assets/works-index.json','/devotional/assets/universal-search.json']);
+const browser = await chromium.launch(process.env.HDC_CHROMIUM_EXECUTABLE ? {executablePath:process.env.HDC_CHROMIUM_EXECUTABLE,args:['--no-sandbox']} : {});
+async function context(options = {}, blockCatalogue = false) {
+  const c = await browser.newContext({viewport:{width:390,height:844},...options});
+  await c.route('**/*', r => {
+    const url = new URL(r.request().url());
+    if (url.origin !== new URL(base).origin || (blockCatalogue && large.has(url.pathname) && url.pathname !== index)) return r.abort();
+    return r.continue();
+  });
+  return c;
+}
+async function query(page) {
+  await page.locator('label[for="__search"]:visible').first().click();
+  await page.locator('[data-md-component="search-query"]').pressSequentially('panchang',{delay:50});
+  await page.getByRole('link',{name:'Search the catalogue for “panchang”',exact:true}).waitFor();
+  const results = page.locator('[data-md-component="search-result"]');
+  const result = results.locator('a[href*="h=panchang"]').first();
+  await result.waitFor({timeout:20000});
+  return result;
+}
+try {
+  const guest = await context({serviceWorkers:'block'});
+  const page = await guest.newPage();
+  const requests = [];
+  page.on('request', r=>requests.push(new URL(r.url()).pathname));
+  await page.goto(base+'find/', {waitUntil:'load'});
+  assert.match(await page.locator('script[src*="bundle.hdc-lazy-"]').getAttribute('src'), /bundle[.]hdc-lazy-[0-9a-f]{16}[.]min[.]js$/);
+  await page.waitForTimeout(1400);
+  assert.equal(requests.filter(p=>large.has(p)).length, 0, 'idle cold page requested a search index');
+  const first = await query(page);
+  assert.equal(requests.filter(p=>p===index).length,1);
+  const highlightURL = new URL(await first.getAttribute('href'),page.url());
+  await page.goto(highlightURL.href);
+  await page.locator('[data-md-component="content"] mark').first().waitFor({timeout:15000});
+  await guest.close();
+  console.log('PASS: cold request boundary, deliberate first query and direct highlighted result');
+
+  const installed = await context({},true);
+  const offline = await installed.newPage();
+  await offline.goto(base+'reader/');
+  await offline.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout:60000});
+  assert.equal(await offline.evaluate(async p => !!(await caches.match(new URL(p,location.origin))),index),true);
+  await installed.setOffline(true);
+  await offline.reload();
+  assert.equal(await offline.evaluate(() => !navigator.onLine && !!navigator.serviceWorker.controller),true);
+  await query(offline);
+  await installed.close();
+  console.log('PASS: first header search in an offline page controlled by the installed worker');
+
+  const instant = await context({serviceWorkers:'block',viewport:{width:768,height:900}},true);
+  const chapter = await instant.newPage();
+  await chapter.goto(base+'reader/bhagavad-gita/chapter-1/');
+  await chapter.waitForFunction(() => !!window.document$ && performance.getEntriesByType('resource')
+    .some(entry => entry.name.endsWith('/sitemap.xml') && entry.responseEnd > 0));
+  const before = await chapter.evaluate(() => performance.timeOrigin);
+  await chapter.getByRole('link',{name:/Next reading page/i}).first().click();
+  await chapter.waitForURL('**/reader/bhagavad-gita/chapter-2/');
+  await chapter.locator('#gita-2-47').waitFor({state:'attached'});
+  assert.equal(await chapter.evaluate(()=>performance.timeOrigin),before);
+  await query(chapter);
+  await instant.close();
+  console.log('PASS: first native query after Material instant Reader navigation (optional deep suggestions isolated)');
+
+  const noJS = await context({serviceWorkers:'block',javaScriptEnabled:false});
+  const fallback = await noJS.newPage();
+  await fallback.goto(base+'find/');
+  await fallback.getByRole('heading',{level:1}).waitFor();
+  await fallback.locator('a[href*="master-index"]').first().waitFor({state:'attached'});
+  await noJS.close();
+  console.log('PASS: no-JavaScript Find heading and master index fallback');
+} finally {
+  await browser.close();
+  server.close();
+}
