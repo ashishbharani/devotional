@@ -1369,3 +1369,18 @@ html:not(.abp-hc) .md-typeset :is(
   }
   .md-typeset .abp-jumpbox > summary { min-block-size: 44px; }
 }
+
+
+/* Keep tablet Panchang actions from moving already visible controls while they initialize.
+   Hidden actions remain invisible and unfocusable. Without scripting, keep the normal layout. */
+@media (scripting: enabled) and (min-width: 720px) and (max-width: 820px) {
+  .abp-panchang--page [data-panchang-change-city][hidden] {
+    display: inline-flex !important;
+    visibility: hidden;
+  }
+  .abp-panchang--page [data-feedback-context-entry][hidden],
+  .abp-panchang--page [data-panchang-compare][hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+}

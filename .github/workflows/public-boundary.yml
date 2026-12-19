@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   public-boundary:
@@ -40,3 +41,24 @@ jobs:
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
       - run: python scripts/check_public_boundary.py site
+      - name: Make a small protected-path package for the native artifact probe
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-probe/categories/example" "$RUNNER_TEMP/pages-probe/assets"
+          printf '%s\n' '<p>fixture only</p>' > "$RUNNER_TEMP/pages-probe/categories/example/index.html"
+          printf '%s\n' '{"works":[]}' > "$RUNNER_TEMP/pages-probe/assets/works-index.json"
+      - uses: actions/upload-pages-artifact@v3
+        id: pages-probe
+        with:
+          name: github-pages-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-probe
+      - name: Exercise native tar receipt and Actions archive metadata without deploying
+        env:
+          # PR run APIs report source head SHA; production push SHA is the site commit.
+          PROBE_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages-probe.outputs.artifact_id }}
+        run: |
+          export PAGES_ARTIFACT_NAME="github-pages-${PROBE_SOURCE_SHA}-${GITHUB_RUN_ATTEMPT}"
+          export EXPECTED_ARTIFACT_NAME="$PAGES_ARTIFACT_NAME"
+          GITHUB_SHA="$PROBE_SOURCE_SHA" python scripts/pages_catalogue_provenance.py record "$RUNNER_TEMP/pages-probe-receipt.json" --site "$RUNNER_TEMP/pages-probe" --tar "$RUNNER_TEMP/artifact.tar"
+          GITHUB_SHA="$PROBE_SOURCE_SHA" python scripts/pages_catalogue_provenance.py preflight "$RUNNER_TEMP/pages-probe-receipt.json"

@@ -1,4 +1,6 @@
-/* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
+/* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies.
+ * The production release matrix also checks tablet startup before and after Panchang calculation.
+ */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
@@ -8,7 +10,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
 const build = resolve(process.env.HDC_SITE_DIR || "site");
-const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
+const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
 const server = createServer((req, res) => {
@@ -39,12 +41,85 @@ const routes=[
 ];
 const shots=process.env.HDC_SHOTS;
 if(shots)mkdirSync(shots,{recursive:true});
+const matrix=[];
 try{
  let visits=0;
- for(const [width,mode] of [[320,'soft'],[390,'dark'],[390,'soft'],[1440,'dark']]){
+ for(const [width,mode] of [[320,'soft'],[320,'dark'],[768,'soft'],[768,'dark'],[1440,'soft'],[1440,'dark']]){
    const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});
    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
    await p.addInitScript(value=>{try{localStorage.setItem('dhc-blend-display',value)}catch{}},mode);
+   if(process.env.HDC_VISUAL_MATRIX)await p.addInitScript(()=>{
+     if(!PerformanceObserver.supportedEntryTypes.includes('layout-shift'))return;
+     const shifts=[];
+     const capture=entries=>{
+       for(const e of entries){
+         if(e.hadRecentInput)continue;
+         const rect=({x,y,width,height})=>({x,y,width,height});
+         const sources=Array.from(e.sources??[],s=>{
+           const node=s.node;
+           const element=node?.nodeType===Node.ELEMENT_NODE?node:node?.parentElement;
+           return {tag:element?.localName??null,id:element?.id||null,
+             classes:element?.getAttribute('class')??null,
+             parentTag:element?.parentElement?.localName??null,
+             parentId:element?.parentElement?.id||null,
+             previous:rect(s.previousRect),current:rect(s.currentRect)};
+         });
+         shifts.push({ms:e.startTime,value:e.value,sources});
+       }
+     };
+     const observer=new PerformanceObserver(list=>capture(list.getEntries()));
+     observer.observe({type:'layout-shift',buffered:true});
+     window.__hdcVisualShiftSummary=()=>{
+       capture(observer.takeRecords());
+       let first=0,last=0,sum=0,peak=0;
+       for(const shift of shifts){
+         if(!sum||shift.ms-last>=1000||shift.ms-first>=5000){
+           first=shift.ms;sum=0;
+         }
+         sum+=shift.value;
+         last=shift.ms;
+         peak=Math.max(peak,sum);
+       }
+       return {peakSessionWindow:peak,entries:shifts.length,
+         lastShiftMs:shifts.length?Math.round(last):null,observedThroughMs:Math.round(performance.now()),
+         largestEntries:[...shifts].sort((a,b)=>b.value-a.value).slice(0,5).map(s=>({...s,ms:Math.round(s.ms)}))};
+     };
+   });
+   if (width === 768 && process.env.HDC_VISUAL_MATRIX) await p.addInitScript(() => {
+     if (!location.pathname.endsWith('/panchang/')) return;
+     const snapshots=[];
+     const selectors=[
+       '.hdc-panchang-orientation','[data-panchang-change-city]','[data-panchang-status]',
+       '.hdc-panchang-glance','.abp-panchang__daynav','[data-feedback-context-entry]',
+       '.hdc-panchang-crosslinks','[data-hdc-panchang-settings]','[data-panchang-compare]',
+       '.abp-panchang__timings'
+     ];
+     let last='';
+     const sample=()=>{
+       const root=document.querySelector('[data-panchang-view="full"]');
+       if(!root || snapshots.length>=90)return;
+       const fields=Object.fromEntries(selectors.map(selector=>{
+         const element=root.querySelector(selector);
+         if(!element)return [selector,null];
+         const box=element.getBoundingClientRect();
+         return [selector,{y:Math.round(box.top+scrollY),height:Math.round(box.height),hidden:element.hidden}];
+       }));
+       const state={phase:root.dataset.panchangReady??null,fields};
+       const current=JSON.stringify(state);
+       if(current!==last){last=current;snapshots.push({ms:Math.round(performance.now()),...state});}
+     };
+     let pending=false;
+     const queue=()=>{
+       if(pending)return;
+       pending=true;
+       requestAnimationFrame(()=>{pending=false;sample();});
+     };
+     const watch=new MutationObserver(queue);
+     watch.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,
+       attributeFilter:['hidden','data-panchang-ready','class','style','open']});
+     addEventListener('load',queue,{once:true});
+     window.__hdcPanchangLayoutTimeline=()=>{sample();return snapshots;};
+   });
    const failures=[];
    p.on('pageerror',e=>failures.push(e.stack||e.message));
    for(const [route,scene] of routes){
@@ -52,15 +127,20 @@ try{
      const r=await p.goto(base+route,{waitUntil:'load'});
      assert.equal(r.status(),200,route);
      await p.locator('h1:visible').first().waitFor();
+     if(process.env.HDC_VISUAL_MATRIX && route==='panchang/' && width===768){
+       const status=p.locator('[data-panchang-view="full"] [data-panchang-status]');
+       await status.filter({hasText:'Panchang calculated for the selected date and location.'}).waitFor({timeout:15000});
+       assert.equal(await status.getAttribute('data-state'),'ready','Tablet diagnostic must observe successful calculation');
+     }
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${mode} ${width} ${route} overflow`);
      if(scene){
        const actual=await p.locator('[data-hdc-living-scene]').getAttribute('data-hdc-living-scene');
        assert.equal(actual,scene,route);
-       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),/24, 54, 91/,route);
+       assert.match(await p.locator('.hdc-header').evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/24, 54, 91/,route);
        if(width<500){
          const dock=p.locator('.hdc-bottom-navigation');
          await dock.waitFor();
-         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),/20, 45, 73/,route);
+         assert.match(await dock.evaluate(e=>getComputedStyle(e).backgroundImage),mode==='soft'?/25, 47, 76.*46, 77, 112.*19, 39, 68/:/20, 45, 73/,route);
          for(const a of await dock.locator('a,button').all()){
            const b=await a.boundingBox();
            assert(b?.width>=44&&b?.height>=44,`${route} dock ${JSON.stringify(b)}`);
@@ -74,11 +154,76 @@ try{
        assert(await hero.locator('.sig-room-seal svg').count());
        assert.equal(await hero.locator('.sig-room-seal').evaluate(e=>getComputedStyle(e).animationName),'none');
      }
+     const sample=await p.locator('h1:visible').first().evaluate(h=>{
+       const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height};};
+       const style=e=>{const s=getComputedStyle(e);return {fontSize:s.fontSize,lineHeight:s.lineHeight,
+          overflowWrap:s.overflowWrap,color:s.color,background:s.backgroundColor,backgroundImage:s.backgroundImage,
+          borderWidth:s.borderTopWidth,borderStyle:s.borderTopStyle,borderColor:s.borderTopColor,
+          borderRadius:s.borderTopLeftRadius,objectFit:s.objectFit};};
+       const ancestors=[];for(let e=h.parentElement;e&&ancestors.length<8;e=e.parentElement)ancestors.push(e);
+       const clippedBox=ancestors.find(e=>['clip','hidden'].includes(getComputedStyle(e).overflowX));
+       const surface=document.querySelector('.sc-room-rail,.ll-tools-grid,[data-hdc-living-scene] .md-content,.temple-shot');
+       const art=surface?.querySelector('img,.sc-rail-art');
+       const range=document.createRange();range.selectNodeContents(h);
+       const fragments=[...range.getClientRects()].map(({left,right})=>({left,right}));
+       return {title:h.innerText, heading:{...rect(h),...style(h)}, viewport:innerWidth,
+          clippedBox:clippedBox?rect(clippedBox):null, outsideViewport:fragments.some(r=>r.left< -1||r.right>innerWidth+1),
+          surface:surface?{...rect(surface),...style(surface)}:null,
+          artwork:art?{...rect(art),...style(art),width:art.naturalWidth||null,height:art.naturalHeight||null}:null,
+          active:[...document.querySelectorAll('nav [aria-current]')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
+     });
+     if(process.env.HDC_VISUAL_MATRIX){
+       sample.layoutShift=await p.evaluate(()=>window.__hdcVisualShiftSummary?.()??null);
+       assert(sample.layoutShift,'Chromium must expose the layout-shift observer for this diagnostic');
+       if(width===768&&route==='panchang/') {
+         sample.panchangTimeline=await p.evaluate(()=>window.__hdcPanchangLayoutTimeline?.()??[]);
+         assert(sample.panchangTimeline.length,'Tablet Panchang timeline must record layout states');
+         const initial=sample.panchangTimeline.find(state=>state.phase===null);
+         const final=sample.panchangTimeline.at(-1);
+         assert(initial && final.phase==='ready','Capture tablet Panchang before initialization and after calculation');
+         console.log('Tablet Panchang layout states',mode,JSON.stringify({initial,final,scripting:await p.evaluate(()=>matchMedia('(scripting: enabled)').matches)}));
+         for(const selector of ['.hdc-panchang-glance','.hdc-panchang-crosslinks','[data-hdc-panchang-settings]']){
+           const distance=Math.abs(initial.fields[selector].y-final.fields[selector].y);
+           assert(distance<=4,`${mode} tablet Panchang ${selector} moved ${distance}px during startup`);
+         }
+         for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry] button']){
+           const button=p.locator(selector);
+           assert(await button.isVisible() && (await button.boundingBox()).height>=44,`Preserve tablet action: ${selector}`);
+         }
+         if(mode==='soft'){
+           const noJs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:920}});
+           try{
+             await noJs.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+             assert.equal((await noJs.goto(base+route)).status(),200);
+             for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry]','[data-panchang-compare]']){
+               assert.equal(await noJs.locator(selector).evaluate(el=>getComputedStyle(el).display),'none',`No-script fallback must not reserve space: ${selector}`);
+             }
+             const summary=noJs.locator('[data-hdc-panchang-settings] > summary');
+             await summary.focus();
+             await summary.press('Enter');
+             assert.equal(await noJs.locator('[data-hdc-panchang-settings]').evaluate(el=>el.open),true);
+           }finally{await noJs.close();}
+         }
+       }
+     }
+     matrix.push({route:route||'Home',width,mode,...sample});
+     assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
+     if(route==='tools/'&&width<=540){
+       const intro=p.locator('.dhc-tools-intro');
+       const title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       const description=await intro.locator('p').first().boundingBox();
+       const updates=await intro.getByRole('link',{name:/what.s new on divine hindu cosmos/i}).boundingBox();
+       assert(title&&description&&updates,'Tools intro title, description and updates link must be visible');
+       assert(description.y>=title.y+title.height-1&&updates.y>=description.y+description.height-1,
+         'Narrow Tools intro follows reading order without competing text columns');
+       assert(Math.abs(title.x-description.x)<2&&Math.abs(title.x-updates.x)<2&&updates.height>=44,
+         'Narrow Tools intro aligns text and preserves a 44px updates target');
+     }
      if(route.startsWith('legal/'))assert(await p.locator('[data-legal-policy-body] h1').count());
      if(route==='reader/bhagavad-gita/chapter-2/')assert(await p.locator('#gita-2-47').count());
      assert.deepEqual(failures,[],route);
      visits++;
-     if(shots&&width===390&&mode==='soft'&&['','find/','library/','reader/','panchang/','tools/','legal/'].includes(route)){
+     if(shots&&width===320&&mode==='soft'&&['','find/','library/','reader/','panchang/','tools/','legal/'].includes(route)){
        await p.screenshot({path:resolve(shots,(route.replaceAll('/','')||'darshan')+'.png'),animations:'disabled'});
      }
    }
@@ -95,4 +240,7 @@ try{
  }
  await forced.close();
  console.log('PASS',visits,'page visits; common header and touch-size dock, individual gateway art, policy body and original verse anchor, no overflow or page errors; forced colors passed on three gateways');
-}finally{await browser.close();server.close();}
+}finally{
+ if(process.env.HDC_VISUAL_MATRIX) (await import('node:fs')).writeFileSync(process.env.HDC_VISUAL_MATRIX,JSON.stringify({scope:'Computed route/viewport properties. Layout shifts are an early, remote-blocked sample, not a full session or slow-font test. Backgrounds are not pixel-contrast samples, and browser simulation is not a human or physical-device check.',samples:matrix},null,2));
+ await browser.close();server.close();
+}
