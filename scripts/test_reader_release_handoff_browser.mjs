@@ -97,10 +97,18 @@ try {
  assert.notEqual(nextBoot,firstBoot,'Chromium really restarted the active worker after termination');
  assert.equal((await workerValue('hdc-reader-version')).version,next);
  await notice.waitFor({state:'visible'});
- const previous=page.getByRole('link',{name:/Previous reading page/}).first();
+ const previous=page.getByRole('link',{name:/Previous reading page/}).last();
  const staleRequests=[];
  page.on('request', request=>{if(request.url()===reader+'chapter-1/')staleRequests.push(request.url());});
- await previous.click();
+ await previous.scrollIntoViewIfNeeded();
+ await previous.press('Enter');
+ const reloadControl=notice.getByRole('button',{name:'Reload Sacred Reader'});
+ const noticeInViewport=()=>notice.evaluate(e=>{
+  const {top,bottom}=e.getBoundingClientRect();
+  return top>=0 && bottom<=window.innerHeight;
+ });
+ assert.equal(await reloadControl.evaluate(e=>e===document.activeElement),true,'blocked keyboard action focuses the reload control');
+ assert.equal(await noticeInViewport(),true,'blocked keyboard action reveals the update notice');
  // Observe the previous chapter link through Material's asynchronous window.
  await page.waitForTimeout(250);
  assert.deepEqual(staleRequests,[],'stale chapter link issues no automatic navigation request');
@@ -110,6 +118,12 @@ try {
  await context.setOffline(true);
  await page.getByRole('button',{name:'Reload Sacred Reader'}).waitFor({state:'visible'});
  await page.waitForFunction(()=>document.querySelector('.hdc-reader-update button').disabled);
+ await previous.scrollIntoViewIfNeeded();
+ await previous.press('Enter');
+ assert.equal(await notice.evaluate(e=>e===document.activeElement),true,'offline keyboard action focuses the explanation, not the disabled button');
+ assert.equal(await noticeInViewport(),true);
+ assert.deepEqual(staleRequests,[],'offline blocked chapter link still issues no navigation');
+ assert.equal(await page.evaluate(()=>performance.timeOrigin),chapterTime);
  await context.setOffline(false);
  await page.waitForFunction(()=>!document.querySelector('.hdc-reader-update button').disabled);
  await page.getByRole('button',{name:'Reload Sacred Reader'}).click();

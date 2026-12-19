@@ -6,7 +6,9 @@ import {chromium} from 'playwright';
 
 const root = resolve('site');
 const types = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'text/xml','.wasm':'application/wasm'};
+let rejectOrigin = false;
 const server = createServer(async (req, res) => {
+  if (rejectOrigin) { req.socket.destroy(); return; }
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://local.test').pathname);
     if (!path.startsWith('/devotional/')) throw new Error('Wrong prefix');
@@ -17,7 +19,7 @@ const server = createServer(async (req, res) => {
     if (file === resolve(root, 'sitemap.xml')) {
       payload = payload.toString().replaceAll('https://ashishbharani.github.io/devotional/', base);
     }
-    res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream'});
+    res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream', 'Cache-Control':'no-store'});
     res.end(payload);
   } catch {
     res.writeHead(404); res.end();
@@ -69,9 +71,21 @@ try {
   await offline.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout:60000});
   assert.equal(await offline.evaluate(async p => !!(await caches.match(new URL(p,location.origin))),index),true);
   await installed.setOffline(true);
-  await offline.reload();
-  assert.equal(await offline.evaluate(() => !navigator.onLine && !!navigator.serviceWorker.controller),true);
-  await query(offline);
+  assert.equal(await offline.evaluate(() => navigator.onLine), false, 'emulation put the original document offline');
+  // Some Chromium releases reset navigator.onLine in the new renderer on
+  // reload even though Playwright's context still reports offline. Close the
+  // origin transport as well, so neither the document nor the first query
+  // can be satisfied by the server or the HTTP cache.
+  rejectOrigin = true;
+  try {
+    await assert.rejects(installed.request.get(base+'?qa-origin-probe=offline', {timeout:3000,maxRetries:0}), /socket hang up|ECONNRESET/);
+    const reload = await offline.reload();
+    assert.ok(reload?.ok() && reload.fromServiceWorker(), 'offline reload must come from the service worker');
+    assert.equal(await offline.evaluate(() => !!navigator.serviceWorker.controller), true);
+    await query(offline);
+  } finally {
+    rejectOrigin = false;
+  }
   await installed.close();
   console.log('PASS: first header search in an offline page controlled by the installed worker');
 
