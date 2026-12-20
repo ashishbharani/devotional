@@ -329,7 +329,10 @@ jobs:
           name: translation-picker-screenshots
           path: |
             work/translation-browser
+            work/translation-coverage.json
+            work/translation-summary.md
             work/reader-translation-coverage.json
+            work/legal-125-review.json
             work/multilingual-release-readiness.md
             work/prose-translation
       - uses: actions/upload-artifact@v4
