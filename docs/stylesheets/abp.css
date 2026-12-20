@@ -303,7 +303,8 @@ body { background: var(--abp-paper); }
   padding-top: 1rem;
   border-top: .5px solid color-mix(in srgb, var(--abp-gold) 60%, transparent);
 }
-.md-typeset .abp-pager .abp-btn { min-height: 44px; font-size: .8rem; }
+/* Leave 1px above the measured 44px target for subpixel rounding. */
+.md-typeset .abp-pager .abp-btn { min-height: 45px; font-size: .8rem; }
 .abp-section-anchor { display: block; scroll-margin-top: 8rem; }
 .md-typeset .abp-btn, .abp-btn {
   display: inline-flex; align-items: center; justify-content: center;
