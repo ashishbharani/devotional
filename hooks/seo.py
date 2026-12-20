@@ -67,6 +67,12 @@ def on_env(env, *, config, files):
             reserved.add(title)
         if title != base[src]:
             page.meta["hdc_document_title"] = title
+    for page in pages:
+        if not page.is_homepage and not noindex(page.meta) and not page.meta.get("description"):
+            title = page.title or ""
+            category = page.meta.get("abp_category")
+            if category and title:
+                page.meta["hdc_search_description"] = f"Browse {title} in {category} on {brand}."
     return env
 
 
