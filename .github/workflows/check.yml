@@ -264,6 +264,7 @@ jobs:
           uv run python scripts/test_multilingual_release_readiness.py
           # Recreate report inputs in this fresh runner rather than depend on another lane.
           uv run python scripts/audit_hosted_translations.py --output work/translation-coverage.json
+          uv run python scripts/render_translation_progress.py --audit work/translation-coverage.json --output work/translation-summary.md
           uv run python scripts/audit_legal_translation_review.py --output work/legal-125-review.json
           uv run python scripts/multilingual_release_readiness.py --output work/multilingual-release-readiness.md
           node scripts/test_reader_books_browser.mjs
