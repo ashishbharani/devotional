@@ -139,6 +139,11 @@ def install(site):
         navigation_index.write_text(json.dumps(navigation, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     fallback.write_text(alias, encoding="utf-8")
     root.write_text(new, encoding="utf-8")
+    if __package__:
+        from scripts.reader_release import stamp as stamp_reader_release
+    else:
+        from reader_release import stamp as stamp_reader_release
+    stamp_reader_release(site, render_key)
     sw.write_text(before, encoding="utf-8")
     print(f"Installed the approved literal HTML homepage; {len(assets)} exact artworks, {len(root_links)} checked local targets, new tools directory, legacy homepage excluded")
 

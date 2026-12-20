@@ -1384,3 +1384,24 @@ html:not(.abp-hc) .md-typeset :is(
     visibility: hidden;
   }
 }
+
+/* Reserve the Recitation filters and status before the enhancement runs.
+   Hidden controls cannot receive focus. Without JavaScript, the list is unchanged. */
+@media (scripting: enabled) {
+  #dhc-recording-shelf [data-recording-filters] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    margin-block: .9rem;
+  }
+  #dhc-recording-shelf [data-recording-filters][hidden] { visibility: hidden; }
+  #dhc-recording-shelf [data-recording-status] { min-block-size: 1lh; }
+}
+
+/* An open Reader document can keep reading while an update waits. */
+.hdc-reader-update:not([hidden]) {
+  margin-block: 0 1rem;
+}
+.hdc-reader-update button {
+  min-height: 44px;
+}
