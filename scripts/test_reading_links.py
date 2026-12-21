@@ -41,10 +41,18 @@ shelf_links = [a["href"] for a in rendered_links if "data-book-action" not in a]
 assert shelf_links == [f"#library-shelf-{i}" for i in range(1, 11)]
 assert all(f'id="{href[1:]}"' in rendered for href in shelf_links)
 expected = []
+SANSKRIT_TITLE = "Shvetashvatara Upanishad"
+SANSKRIT_SOURCE = "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zvetAzvataropaniSad.htm"
+SANSKRIT_ACTIONS = {"english", "find_text", "find_hindi", "listen", "sanskrit"}
 for b in books:
     override = LIBRARY_READERS.get(b["title"], {})
     urls = {**b["links"], **{k: v for k, v in override.items() if k != "note"}}
-    assert len(urls) == 4 and urls.keys() <= LIBRARY_BUTTONS.keys()
+    assert urls.keys() <= LIBRARY_BUTTONS.keys()
+    if b["title"] == SANSKRIT_TITLE:
+        assert urls.keys() == SANSKRIT_ACTIONS
+        assert urls["sanskrit"] == SANSKRIT_SOURCE
+    else:
+        assert len(urls) == 4, b["title"]
     expected.extend(urls[k] for k in LIBRARY_BUTTONS if k in urls)
     for k, url in urls.items():
         if k.startswith("find_"):
@@ -53,6 +61,10 @@ for b in books:
     assert urls["listen"] == b["links"]["listen"]
     if b in existing and b["title"] != "Valmiki Ramayana":
         assert urls["hindi"] == b["links"]["hindi"] and urls["open"] == b["links"]["open"]
+assert len(links) == 321
+sanskrit = [a for a in links if a["href"] == SANSKRIT_SOURCE]
+assert len(sanskrit) == 1 and sanskrit[0]["data-book-action"] == "sanskrit"
+assert SANSKRIT_TITLE in sanskrit[0]["aria-label"]
 assert [a["href"] for a in links] == expected
 for a in links:
     key, kind = a["data-book-action"], a["data-book-link-kind"]
@@ -93,4 +105,4 @@ for a in Links(hub).links:
 home = (ROOT / "site/index.html").read_text(encoding="utf-8")
 assert 'href="vrat-katha-parayan/"' in home
 assert (ROOT / "site/vrat-katha-parayan/index.html").is_file()
-print("PASS: 80 books / 320 links agree on both hosts; all language overrides, unchanged Listen/Hindi/Open, immutable source, no iframe, and every hub destination exists")
+print("PASS: 80 books / 321 links agree on both hosts; all language overrides, unchanged Listen/Hindi/Open, immutable source, no iframe, and every hub destination exists")
