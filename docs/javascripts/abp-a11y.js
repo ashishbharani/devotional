@@ -181,6 +181,30 @@
     page.setAttribute("tabindex", "-1");
   }
 
+  /* Keep Material's native reset and search lifecycle; add a visible, tabbable action. */
+  function enhanceSearchClear(search) {
+    const form = search?.querySelector(".md-search__form");
+    const query = form?.querySelector(".md-search__input");
+    const clear = form?.querySelector('.md-search__options button[type="reset"]');
+    if (!query || !clear) return;
+    if (!clear.hasAttribute("data-abp-search-clear")) {
+      const words = document.createElement("span");
+      words.className = "abp-search-clear-label";
+      words.textContent = clear.getAttribute("aria-label") || clear.title || "Clear";
+      clear.append(words);
+      clear.querySelector("svg")?.setAttribute("aria-hidden", "true");
+      clear.setAttribute("data-abp-search-clear", "");
+      const sync = () => {
+        clear.tabIndex = query.value.length ? 0 : -1;
+      };
+      query.addEventListener("input", sync);
+      query.addEventListener("focus", sync);
+      form.addEventListener("reset", () => requestAnimationFrame(sync));
+      clear.addEventListener("click", () => query.focus({ preventScroll: true }));
+    }
+    clear.tabIndex = query.value.length ? 0 : -1;
+  }
+
   /* label widgets Material leaves unnamed; hide the decorative loading bar from assistive tech */
   function fixMaterial() {
     const search = document.querySelector(".md-search");
@@ -188,6 +212,7 @@
       search.setAttribute("aria-label", t("search"));
       search.setAttribute("data-i18n-aria", "search");
     }
+    enhanceSearchClear(search);
     document.querySelectorAll(".md-logo img, .md-header__button.md-logo img").forEach((i) => i.setAttribute("alt", ""));
     const drawer = document.querySelector('label.md-header__button[for="__drawer"]');
     if (drawer && !drawer.querySelector(".abp-sr")) drawer.insertAdjacentHTML("beforeend", `<span class="abp-sr" data-i18n="menu">${t("menu")}</span>`);

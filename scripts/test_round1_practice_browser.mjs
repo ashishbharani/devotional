@@ -19,6 +19,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port+'/devotional/';
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 try{
+ await checkGalleryReturn();
  for(const width of [320,390,1440]){
   const c=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
   await c.route('**/*', r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -382,3 +383,62 @@ try{
  await exportContext.close();
  await rotating.close();
 }finally{await browser.close();server.close();}
+
+
+async function checkGalleryReturn() {
+  const gallery = 'tools/art-gallery/';
+  // Maa Durga has the paired Original/New viewer; Shantadurga is an
+  // added-only, far-down entry. Direct detail entry has no list referrer.
+  const cases = [
+    ['durga', 'Maa Durga', true],
+    ['shantadurga', 'Shantadurga', false],
+  ];
+  for (const [width, javaScriptEnabled] of [[320, false], [390, true], [1440, true]]) {
+    const context = await browser.newContext({
+      viewport: {width, height: 900}, javaScriptEnabled, serviceWorkers: 'block', reducedMotion: 'reduce',
+    });
+    try {
+      await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      for (const [slug, name, paired] of cases) {
+        const page = await context.newPage();
+        const detail = base + gallery + slug + '/';
+        const fragment = '#gallery-card-' + slug;
+        if (slug === 'durga') {
+          await page.goto(base + gallery);
+          await page.getByRole('link', {name: 'View ' + name, exact: true}).press('Enter');
+        } else {
+          await page.goto(detail);
+          assert.equal(await page.evaluate(() => document.referrer), '');
+        }
+        await page.getByRole('heading', {name, level: 1, exact: true}).waitFor();
+        assert.equal(new URL(page.url()).pathname, new URL(detail).pathname);
+        if (paired && javaScriptEnabled) {
+          const chooser = page.getByLabel('Artwork to inspect');
+          assert.deepEqual(await chooser.locator('option').allTextContents(), ['Original artwork', 'New artwork']);
+          await chooser.selectOption('additional');
+          assert.match(await page.locator('[data-art-image]').getAttribute('src'), /deity-gallery\/durga-1254\.webp$/);
+        } else if (paired) {
+          assert.equal(await page.locator('figure.dhc-art-view').count(), 2);
+        } else {
+          assert.equal(await page.locator('[data-art-edition]').count(), 0);
+        }
+        const back = page.getByRole('link', {name: 'Back to Devotional Art Gallery', exact: true});
+        assert.equal(await back.evaluate(a => a.href), base + gallery + fragment);
+        await back.press('Enter');
+        await page.waitForURL(base + gallery + fragment);
+        const card = page.locator(fragment);
+        await card.waitFor({state: 'visible'});
+        assert.equal(await card.count(), 1);
+        await page.waitForFunction(selector => {
+          const card = document.querySelector(selector);
+          const top = card?.getBoundingClientRect().top;
+          const header = document.querySelector('.abp-navigation-shell')?.getBoundingClientRect().bottom ?? 0;
+          return card?.matches(':target') && document.activeElement === card && top >= header - 2 && top < innerHeight / 2;
+        }, fragment, {timeout: 8000});
+        assert.match(await card.getByRole('link', {name: 'View ' + name, exact: true}).getAttribute('href'), new RegExp(slug + '/$'));
+        await page.close();
+      }
+      console.log(`PASS #105 scoped gallery return ${width}px (${javaScriptEnabled ? 'JS' : 'no JS'}): paired keyboard path and direct-entry single both restore the exact visible card and focus`);
+    } finally { await context.close(); }
+  }
+}
