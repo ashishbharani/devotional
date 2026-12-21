@@ -1,0 +1,28 @@
+{% set route = page.url or '' %}
+{% set robots = (page.meta.robots or '') | lower %}
+{% set public_rooms = ('about/', 'foreword/', 'find/', 'ask-library/', 'a-z/', 'explore/', 'master-index/', 'library/', 'tools/', 'panchang/', 'hindu-calendar/', 'date-converter/', 'site-updates/', 'catalogue-updates/', 'disclaimer/') %}
+{% set public_tools = ('tools/indian-ephemeris/', 'tools/install-help/', 'tools/online-darshan/', 'tools/recitation-studio/', 'tools/rights-and-credits/', 'tools/sacred-rivers-ghats/', 'tools/seasonal-practice/', 'tools/temple-directory/', 'tools/temple-soundscape/', 'tools/panchang-learning/') %}
+{% set canonical = page.canonical_url or '' %}
+{% if canonical == 'https://ashishbharani.github.io/devotional/' ~ route
+      and 'noindex' not in robots and 'none' not in robots
+      and (route in public_rooms or route in public_tools or route.startswith(('categories/', 'works/', 'guides/', 'legal/', 'tools/art-gallery/'))) %}
+{% set share_title = page.title or config.site_name %}
+<section class="hdc-share-kit" aria-label="Share this public page" data-public-share-kit>
+  <div class="hdc-share-kit__actions" hidden data-share-actions>
+    <button type="button" data-share-native hidden>Share</button>
+    <button type="button" data-share-copy>Copy link</button>
+  </div>
+  <details data-share-options>
+    <summary>Share kit</summary>
+    <p>Copy the public link or caption, or save artwork to share in an app. The cards are for the site, not the individual page. Nothing is posted automatically.</p>
+    <label>Public link <input data-share-url type="url" readonly value="{{ canonical | e }}"></label>
+    <label>Ready-to-copy caption <textarea data-share-caption rows="3" readonly>{{ share_title | e }} · Divine Hindu Cosmos&#10;{{ canonical | e }}</textarea></label>
+    <button type="button" data-share-copy-caption hidden>Copy caption</button>
+    <div class="hdc-share-kit__actions">
+      <a href="{{ 'assets/images/hdc-growth/share-square.jpg' | url }}" download="devotional-square.jpg">Download square card</a>
+      <a href="{{ 'assets/images/hdc-growth/share-vertical.jpg' | url }}" download="devotional-story.jpg">Download vertical card</a>
+    </div>
+  </details>
+  <p data-share-status role="status" aria-atomic="true"></p>
+</section>
+{% endif %}
