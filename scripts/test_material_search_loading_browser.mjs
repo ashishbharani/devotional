@@ -65,6 +65,31 @@ try {
   await guest.close();
   console.log('PASS: cold request boundary, deliberate first query and direct highlighted result');
 
+  // Exercise the actual Material overlay and native toggle, not a mocked Escape.
+  for (const width of [320,390,1440]) {
+    const focusContext = await context({serviceWorkers:'block',viewport:{width,height:900},hasTouch:width<500},true);
+    try {
+      const focusPage = await focusContext.newPage();
+      await focusPage.goto(base+'find/',{waitUntil:'load'});
+      const opener = focusPage.locator('label.md-header__button[for="__search"]');
+      const queryBox = focusPage.locator('.md-search__input');
+      const mobile = await opener.isVisible();
+      const previous = mobile ? opener : focusPage.locator('.md-header__inner a.md-logo').first();
+      for (const gesture of (mobile ? ['Enter','tap','Space'] : ['click','click'])) {
+        if (gesture === 'tap') await opener.tap();
+        else if (mobile) await opener.press(gesture);
+        else { await previous.focus(); await queryBox.click(); }
+        await queryBox.fill('gita');
+        await focusPage.waitForFunction(() => document.getElementById('__search').checked);
+        await queryBox.press('Escape');
+        await focusPage.waitForFunction(() => !document.getElementById('__search').checked);
+        await focusPage.locator(':focus').and(previous).waitFor({state:'attached',timeout:4000});
+        assert.equal(await queryBox.inputValue(),'gita');
+      }
+    } finally { await focusContext.close(); }
+  }
+  console.log('PASS: Escape preserves query and restores exact keyboard focus at phone and desktop widths');
+
   const installed = await context({},true);
   const offline = await installed.newPage();
   await offline.goto(base+'reader/');
@@ -114,3 +139,4 @@ try {
   await browser.close();
   server.close();
 }
+

@@ -164,6 +164,48 @@
     }
   });
 
+  /* Return keyboard focus after an Escape dismissal, without reopening Material search. */
+  const searchOpenerSelector = 'label.md-header__button[for="__search"]';
+  let searchOpener = null;
+  let lastOutsideSearch = null;
+  document.addEventListener("focusin", (event) => {
+    if (!document.querySelector(".md-search")?.contains(event.target)) lastOutsideSearch = event.target;
+  });
+  document.addEventListener("click", (event) => {
+    const opener = event.target.closest?.(searchOpenerSelector);
+    if (opener) searchOpener = opener;
+    else if (event.target.closest?.('label[for="__search"]') ||
+        !document.querySelector(".md-search")?.contains(event.target)) searchOpener = null;
+  }, true);
+  document.addEventListener("change", (event) => {
+    if (event.target.id === "__search" && !event.target.checked) searchOpener = null;
+  });
+  document.addEventListener("keydown", (event) => {
+    const opener = event.target.closest?.(searchOpenerSelector);
+    if (opener && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      if (!event.repeat) opener.click();
+      return;
+    }
+    if (event.key !== "Escape" || event.isComposing || event.repeat) return;
+    const toggle = document.getElementById("__search");
+    const search = document.querySelector(".md-search");
+    if (!toggle?.checked || !search) return;
+    const preferred = searchOpener;
+    const previous = lastOutsideSearch;
+    searchOpener = null;
+    requestAnimationFrame(() => {
+      if (!toggle.isConnected || toggle.checked || !search.isConnected) return;
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== root && !search.contains(active)) return;
+      const visible = (element) => element?.isConnected && element.getClientRects().length &&
+        getComputedStyle(element).visibility === "visible" && !element.closest("[inert],[hidden]");
+      const destination = [preferred, previous, document.querySelector(".md-content h1")]
+        .find((element) => visible(element) && !search.contains(element));
+      destination?.focus({ preventScroll: true });
+    });
+  }, true);
+
   /* 2.4.1: make sure every page has a working "Skip to content" link */
   function ensureSkipLink() {
     const page = document.querySelector(".abp-page");
@@ -211,6 +253,13 @@
     if (search && !search.getAttribute("aria-label")) {
       search.setAttribute("aria-label", t("search"));
       search.setAttribute("data-i18n-aria", "search");
+    }
+    const searchOpenerLabel = document.querySelector(searchOpenerSelector);
+    if (searchOpenerLabel) {
+      searchOpenerLabel.tabIndex = 0;
+      searchOpenerLabel.setAttribute("role", "button");
+      searchOpenerLabel.setAttribute("aria-label", t("search"));
+      searchOpenerLabel.setAttribute("data-i18n-aria", "search");
     }
     enhanceSearchClear(search);
     document.querySelectorAll(".md-logo img, .md-header__button.md-logo img").forEach((i) => i.setAttribute("alt", ""));
