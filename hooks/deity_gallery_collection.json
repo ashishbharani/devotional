@@ -1,0 +1,902 @@
+[
+  {
+    "catalogue": "11-rudras-collective",
+    "gallery": "11-rudras-collective",
+    "title": "11 Rudras - Collective",
+    "original": null
+  },
+  {
+    "catalogue": "12-adityas-collective-devotional-works",
+    "gallery": "12-adityas-collective-devotional-works",
+    "title": "12 Adityas - Collective Devotional Works",
+    "original": null
+  },
+  {
+    "catalogue": "33-vedic-devatas-collective",
+    "gallery": "33-vedic-devatas-collective",
+    "title": "33 Vedic Devatas - Collective",
+    "original": null
+  },
+  {
+    "catalogue": "8-vasus-collective",
+    "gallery": "8-vasus-collective",
+    "title": "8 Vasus - Collective",
+    "original": null
+  },
+  {
+    "catalogue": "agni",
+    "gallery": "agni",
+    "title": "Agni",
+    "original": null
+  },
+  {
+    "catalogue": "annapurna",
+    "gallery": "annapurna",
+    "title": "Annapurna",
+    "original": [
+      "annapurna",
+      "Maa Annapurna"
+    ]
+  },
+  {
+    "catalogue": "ardhanarishvara",
+    "gallery": "ardhanarishvara",
+    "title": "Ardhanarishvara",
+    "original": [
+      "ardhanarishvara",
+      "Ardhanarishvara, unified Shiva and Parvati form"
+    ]
+  },
+  {
+    "catalogue": "arunachaleshvara",
+    "gallery": "arunachaleshvara",
+    "title": "Arunachaleshvara",
+    "original": null
+  },
+  {
+    "catalogue": "ashtamatrika",
+    "gallery": "ashtamatrika",
+    "title": "Ashtamatrika",
+    "original": null
+  },
+  {
+    "catalogue": "ashvins-nasatyas-two-ashvins",
+    "gallery": "ashvins-nasatyas-two-ashvins",
+    "title": "Ashvins / Nasatyas - Two Ashvins",
+    "original": null
+  },
+  {
+    "catalogue": "ayyanar-aiyanar",
+    "gallery": "ayyanar-aiyanar",
+    "title": "Ayyanar / Aiyanar",
+    "original": null
+  },
+  {
+    "catalogue": "ayyappa",
+    "gallery": "ayyappa",
+    "title": "Ayyappa",
+    "original": [
+      "ayyappa",
+      "Lord Ayyappa, yogic form"
+    ]
+  },
+  {
+    "catalogue": "baba-ramdevji-ramdev-pir",
+    "gallery": "baba-ramdevji-ramdev-pir",
+    "title": "Baba Ramdevji / Ramdev Pir",
+    "original": null
+  },
+  {
+    "catalogue": "bagalamukhi",
+    "gallery": "bagalamukhi",
+    "title": "Bagalamukhi",
+    "original": [
+      "bagalamukhi",
+      "Maa Bagalamukhi"
+    ]
+  },
+  {
+    "catalogue": "bahuchara-mata",
+    "gallery": "bahuchara-mata",
+    "title": "Bahuchara Mata",
+    "original": null
+  },
+  {
+    "catalogue": "bala-tripurasundari",
+    "gallery": "bala-tripurasundari",
+    "title": "Bala Tripurasundari",
+    "original": [
+      "bala-tripurasundari",
+      "Maa Bala Tripurasundari"
+    ]
+  },
+  {
+    "catalogue": "balarama-balabhadra",
+    "gallery": "balarama-balabhadra",
+    "title": "Balarama / Balabhadra",
+    "original": null
+  },
+  {
+    "catalogue": "bhadrakali",
+    "gallery": "bhadrakali",
+    "title": "Bhadrakali",
+    "original": null
+  },
+  {
+    "catalogue": "bhairava",
+    "gallery": "bhairava",
+    "title": "Bhairava",
+    "original": [
+      "bhairava",
+      "Lord Kalabhairava"
+    ]
+  },
+  {
+    "catalogue": "bhuvaneshwari",
+    "gallery": "bhuvaneshwari",
+    "title": "Bhuvaneshwari",
+    "original": [
+      "bhuvaneshwari",
+      "Maa Bhuvaneshwari"
+    ]
+  },
+  {
+    "catalogue": "brahma",
+    "gallery": "brahma",
+    "title": "Brahma",
+    "original": [
+      "brahma",
+      "Lord Brahma, four-visible-head illustrative form"
+    ]
+  },
+  {
+    "catalogue": "brahmaputra",
+    "gallery": "brahmaputra",
+    "title": "Brahmaputra",
+    "original": null
+  },
+  {
+    "catalogue": "brihaspati-guru",
+    "gallery": "brihaspati-guru",
+    "title": "Brihaspati / Guru",
+    "original": [
+      "brihaspati",
+      "Lord Brihaspati"
+    ]
+  },
+  {
+    "catalogue": "budha",
+    "gallery": "budha",
+    "title": "Budha",
+    "original": [
+      "budha",
+      "Lord Budha"
+    ]
+  },
+  {
+    "catalogue": "chamunda-chamundeshwari",
+    "gallery": "chamunda-chamundeshwari",
+    "title": "Chamunda / Chamundeshwari",
+    "original": null
+  },
+  {
+    "catalogue": "chandra",
+    "gallery": "chandra",
+    "title": "Chandra",
+    "original": [
+      "chandra",
+      "Lord Chandra"
+    ]
+  },
+  {
+    "catalogue": "chinnamasta",
+    "gallery": "chinnamasta",
+    "title": "Chinnamasta",
+    "original": null
+  },
+  {
+    "catalogue": "dakshinamurti",
+    "gallery": "dakshinamurti",
+    "title": "Dakshinamurti",
+    "original": [
+      "dakshinamurti",
+      "Lord Dakshinamurti"
+    ]
+  },
+  {
+    "catalogue": "dashavatara",
+    "gallery": "dashavatara",
+    "title": "Dashavatara",
+    "original": null
+  },
+  {
+    "catalogue": "dattatreya",
+    "gallery": "dattatreya",
+    "title": "Dattatreya",
+    "original": [
+      "dattatreya",
+      "Lord Dattatreya"
+    ]
+  },
+  {
+    "catalogue": "devnarayan",
+    "gallery": "devnarayan",
+    "title": "Devnarayan",
+    "original": null
+  },
+  {
+    "catalogue": "dhanvantari",
+    "gallery": "dhanvantari",
+    "title": "Dhanvantari",
+    "original": [
+      "dhanvantari",
+      "Lord Dhanvantari"
+    ]
+  },
+  {
+    "catalogue": "dhumavati",
+    "gallery": "dhumavati",
+    "title": "Dhumavati",
+    "original": null
+  },
+  {
+    "catalogue": "draupadi-amman",
+    "gallery": "draupadi-amman",
+    "title": "Draupadi Amman",
+    "original": null
+  },
+  {
+    "catalogue": "durga",
+    "gallery": "durga",
+    "title": "Durga",
+    "original": [
+      "durga",
+      "Maa Durga"
+    ]
+  },
+  {
+    "catalogue": "ganga",
+    "gallery": "ganga",
+    "title": "Ganga",
+    "original": null
+  },
+  {
+    "catalogue": "garuda",
+    "gallery": "garuda",
+    "title": "Garuda",
+    "original": null
+  },
+  {
+    "catalogue": "gayatri",
+    "gallery": "gayatri",
+    "title": "Gayatri",
+    "original": [
+      "gayatri",
+      "Maa Gayatri, five-faced form"
+    ]
+  },
+  {
+    "catalogue": "godavari",
+    "gallery": "godavari",
+    "title": "Godavari",
+    "original": null
+  },
+  {
+    "catalogue": "gogaji-jaharveer",
+    "gallery": "gogaji-jaharveer",
+    "title": "Gogaji / Jaharveer",
+    "original": null
+  },
+  {
+    "catalogue": "golu-devta-kumaoni-regional-deity",
+    "gallery": "golu-devta-kumaoni-regional-deity",
+    "title": "Golu Devta · Kumaoni Regional Deity",
+    "original": null
+  },
+  {
+    "catalogue": "guruvayurappan",
+    "gallery": "guruvayurappan",
+    "title": "Guruvayurappan",
+    "original": null
+  },
+  {
+    "catalogue": "hanuman",
+    "gallery": "hanuman",
+    "title": "Hanuman",
+    "original": [
+      "hanuman",
+      "Lord Hanuman"
+    ]
+  },
+  {
+    "catalogue": "hayagriva",
+    "gallery": "hayagriva",
+    "title": "Hayagriva",
+    "original": [
+      "hayagriva",
+      "Lord Hayagriva"
+    ]
+  },
+  {
+    "catalogue": "hinglaj-mata",
+    "gallery": "hinglaj-mata",
+    "title": "Hinglaj Mata",
+    "original": null
+  },
+  {
+    "catalogue": "indra",
+    "gallery": "indra",
+    "title": "Indra",
+    "original": null
+  },
+  {
+    "catalogue": "jagannath",
+    "gallery": "jagannath",
+    "title": "Jagannath",
+    "original": null
+  },
+  {
+    "catalogue": "jhulelal-uderolal",
+    "gallery": "jhulelal-uderolal",
+    "title": "Jhulelal / Uderolal",
+    "original": null
+  },
+  {
+    "catalogue": "jwala-jwalamukhi-devi",
+    "gallery": "jwala-jwalamukhi-devi",
+    "title": "Jwala / Jwalamukhi Devi",
+    "original": null
+  },
+  {
+    "catalogue": "kali",
+    "gallery": "kali",
+    "title": "Kali",
+    "original": [
+      "kali",
+      "Maa Kali"
+    ]
+  },
+  {
+    "catalogue": "kamakhya-devi",
+    "gallery": "kamakhya-devi",
+    "title": "Kamakhya Devi",
+    "original": null
+  },
+  {
+    "catalogue": "kamakshi",
+    "gallery": "kamakshi",
+    "title": "Kamakshi",
+    "original": [
+      "kamakshi",
+      "Maa Kamakshi of Kanchipuram"
+    ]
+  },
+  {
+    "catalogue": "kamala-kamalatmika",
+    "gallery": "kamala-kamalatmika",
+    "title": "Kamala / Kamalatmika",
+    "original": [
+      "kamala",
+      "Maa Kamala"
+    ]
+  },
+  {
+    "catalogue": "kanyakumari-devi",
+    "gallery": "kanyakumari-devi",
+    "title": "Kanyakumari Devi",
+    "original": null
+  },
+  {
+    "catalogue": "karni-mata",
+    "gallery": "karni-mata",
+    "title": "Karni Mata",
+    "original": null
+  },
+  {
+    "catalogue": "kartikeya-murugan",
+    "gallery": "kartikeya-murugan",
+    "title": "Kartikeya / Murugan",
+    "original": [
+      "murugan",
+      "Lord Murugan, single-faced Vel-bearing form"
+    ]
+  },
+  {
+    "catalogue": "kaveri",
+    "gallery": "kaveri",
+    "title": "Kaveri",
+    "original": null
+  },
+  {
+    "catalogue": "ketu",
+    "gallery": "ketu",
+    "title": "Ketu",
+    "original": [
+      "ketu",
+      "Ketu, serpent-tailed form"
+    ]
+  },
+  {
+    "catalogue": "khodiyar-mata",
+    "gallery": "khodiyar-mata",
+    "title": "Khodiyar Mata",
+    "original": null
+  },
+  {
+    "catalogue": "krishna",
+    "gallery": "krishna",
+    "title": "Krishna",
+    "original": [
+      "krishna",
+      "Lord Krishna"
+    ]
+  },
+  {
+    "catalogue": "kubera",
+    "gallery": "kubera",
+    "title": "Kubera",
+    "original": [
+      "kubera",
+      "Lord Kubera"
+    ]
+  },
+  {
+    "catalogue": "lakshmi",
+    "gallery": "lakshmi",
+    "title": "Lakshmi",
+    "original": [
+      "lakshmi",
+      "Maa Lakshmi"
+    ]
+  },
+  {
+    "catalogue": "lalita-tripurasundari",
+    "gallery": "lalita-tripurasundari",
+    "title": "Lalita Tripurasundari",
+    "original": [
+      "lalita",
+      "Maa Lalita Tripurasundari"
+    ]
+  },
+  {
+    "catalogue": "mahalasa-narayani",
+    "gallery": "mahalasa-narayani",
+    "title": "Mahalasa Narayani",
+    "original": null
+  },
+  {
+    "catalogue": "mangala",
+    "gallery": "mangala",
+    "title": "Mangala",
+    "original": [
+      "mangala",
+      "Lord Mangala"
+    ]
+  },
+  {
+    "catalogue": "mansa-manasa-devi",
+    "gallery": "mansa-manasa-devi",
+    "title": "Mansa / Manasa Devi",
+    "original": null
+  },
+  {
+    "catalogue": "mariamman-karumariamman",
+    "gallery": "mariamman-karumariamman",
+    "title": "Mariamman / Karumariamman",
+    "original": null
+  },
+  {
+    "catalogue": "meenakshi",
+    "gallery": "meenakshi",
+    "title": "Meenakshi",
+    "original": [
+      "meenakshi",
+      "Maa Meenakshi of Madurai"
+    ]
+  },
+  {
+    "catalogue": "mookambika",
+    "gallery": "mookambika",
+    "title": "Mookambika",
+    "original": [
+      "mookambika",
+      "Maa Mookambika of Kollur"
+    ]
+  },
+  {
+    "catalogue": "muthappan-parassinikkadavu-muthappan",
+    "gallery": "muthappan-parassinikkadavu-muthappan",
+    "title": "Muthappan / Parassinikkadavu Muthappan",
+    "original": null
+  },
+  {
+    "catalogue": "nagapooshani-amman-nainativu",
+    "gallery": "nagapooshani-amman-nainativu",
+    "title": "Nagapooshani Amman · Nainativu",
+    "original": null
+  },
+  {
+    "catalogue": "narasimha",
+    "gallery": "narasimha",
+    "title": "Narasimha",
+    "original": [
+      "narasimha",
+      "Lord Yoga Narasimha"
+    ]
+  },
+  {
+    "catalogue": "narmada",
+    "gallery": "narmada",
+    "title": "Narmada",
+    "original": null
+  },
+  {
+    "catalogue": "nataraja",
+    "gallery": "nataraja",
+    "title": "Nataraja",
+    "original": [
+      "nataraja",
+      "Lord Shiva Nataraja"
+    ]
+  },
+  {
+    "catalogue": "navagraha",
+    "gallery": "navagraha",
+    "title": "Navagraha",
+    "original": [
+      "navagraha",
+      "the nine Navagraha deities, illustrative grouping"
+    ]
+  },
+  {
+    "catalogue": "pabuji-rathore-rajasthan-folk-deity",
+    "gallery": "pabuji-rathore-rajasthan-folk-deity",
+    "title": "Pabuji Rathore / Rajasthan Folk Deity",
+    "original": null
+  },
+  {
+    "catalogue": "panchdevata",
+    "gallery": "panchdevata",
+    "title": "Panchdevata",
+    "original": null
+  },
+  {
+    "catalogue": "parashurama",
+    "gallery": "parashurama",
+    "title": "Parashurama",
+    "original": [
+      "parashurama",
+      "Lord Parashurama"
+    ]
+  },
+  {
+    "catalogue": "parvati",
+    "gallery": "parvati",
+    "title": "Parvati",
+    "original": [
+      "parvati",
+      "Maa Parvati"
+    ]
+  },
+  {
+    "catalogue": "pratyangira",
+    "gallery": "pratyangira",
+    "title": "Pratyangira",
+    "original": [
+      "pratyangira",
+      "Maa Pratyangira, lion-faced goddess"
+    ]
+  },
+  {
+    "catalogue": "radha",
+    "gallery": "radha",
+    "title": "Radha",
+    "original": [
+      "radha",
+      "Shri Radha"
+    ]
+  },
+  {
+    "catalogue": "rahu",
+    "gallery": "rahu",
+    "title": "Rahu",
+    "original": [
+      "rahu",
+      "Rahu, head-only form"
+    ]
+  },
+  {
+    "catalogue": "rama",
+    "gallery": "rama",
+    "title": "Rama",
+    "original": [
+      "rama",
+      "Lord Rama"
+    ]
+  },
+  {
+    "catalogue": "ranganatha-rangaraja",
+    "gallery": "ranganatha-rangaraja",
+    "title": "Ranganatha / Rangaraja",
+    "original": null
+  },
+  {
+    "catalogue": "ratri",
+    "gallery": "ratri",
+    "title": "Ratri",
+    "original": null
+  },
+  {
+    "catalogue": "renuka-yellamma",
+    "gallery": "renuka-yellamma",
+    "title": "Renuka / Yellamma",
+    "original": [
+      "renuka-yellamma",
+      "Maa Renuka, Yellamma maternal interpretation"
+    ]
+  },
+  {
+    "catalogue": "sai-baba",
+    "gallery": "sai-baba",
+    "title": "Sai Baba",
+    "original": [
+      "sai-baba",
+      "Shirdi Sai Baba"
+    ]
+  },
+  {
+    "catalogue": "santoshi-mata",
+    "gallery": "santoshi-mata",
+    "title": "Santoshi Mata",
+    "original": null
+  },
+  {
+    "catalogue": "saraswati",
+    "gallery": "saraswati",
+    "title": "Saraswati",
+    "original": [
+      "saraswati",
+      "Maa Saraswati"
+    ]
+  },
+  {
+    "catalogue": "saraswati-river",
+    "gallery": "saraswati-river",
+    "title": "Saraswati River",
+    "original": null
+  },
+  {
+    "catalogue": "savitri",
+    "gallery": "savitri",
+    "title": "Savitri",
+    "original": null
+  },
+  {
+    "catalogue": "shakambhari",
+    "gallery": "shakambhari",
+    "title": "Shakambhari",
+    "original": null
+  },
+  {
+    "catalogue": "shani",
+    "gallery": "shani",
+    "title": "Shani",
+    "original": [
+      "shani",
+      "Lord Shani"
+    ]
+  },
+  {
+    "catalogue": "shantadurga",
+    "gallery": "shantadurga",
+    "title": "Shantadurga",
+    "original": null
+  },
+  {
+    "catalogue": "sharabha-sharabheshwara",
+    "gallery": "sharabha-sharabheshwara",
+    "title": "Sharabha / Sharabheshwara",
+    "original": null
+  },
+  {
+    "catalogue": "shashthi-chhathi-maiya",
+    "gallery": "shashthi-chhathi-maiya",
+    "title": "Shashthi / Chhathi Maiya",
+    "original": null
+  },
+  {
+    "catalogue": "sheetala-shitala-mata",
+    "gallery": "sheetala-shitala-mata",
+    "title": "Sheetala / Shitala Mata",
+    "original": null
+  },
+  {
+    "catalogue": "shipra-kshipra",
+    "gallery": "shipra-kshipra",
+    "title": "Shipra / Kshipra",
+    "original": null
+  },
+  {
+    "catalogue": "shiva-mahesh",
+    "gallery": "shiva",
+    "title": "Shiva / Mahesh",
+    "original": [
+      "shiva",
+      "Lord Shiva"
+    ]
+  },
+  {
+    "catalogue": "shukra",
+    "gallery": "shukra",
+    "title": "Shukra",
+    "original": [
+      "shukra",
+      "Lord Shukra"
+    ]
+  },
+  {
+    "catalogue": "shyamala-matangi",
+    "gallery": "shyamala-matangi",
+    "title": "Shyamala / Matangi",
+    "original": [
+      "shyamala-matangi",
+      "Maa Raja Shyamala, Raja Matangi form"
+    ]
+  },
+  {
+    "catalogue": "sindhu",
+    "gallery": "sindhu",
+    "title": "Sindhu",
+    "original": null
+  },
+  {
+    "catalogue": "sita",
+    "gallery": "sita",
+    "title": "Sita",
+    "original": [
+      "sita",
+      "Maa Sita"
+    ]
+  },
+  {
+    "catalogue": "sudarshana",
+    "gallery": "sudarshana",
+    "title": "Sudarshana",
+    "original": null
+  },
+  {
+    "catalogue": "surya",
+    "gallery": "surya",
+    "title": "Surya",
+    "original": [
+      "surya",
+      "Lord Surya"
+    ]
+  },
+  {
+    "catalogue": "tara",
+    "gallery": "tara",
+    "title": "Tara",
+    "original": null
+  },
+  {
+    "catalogue": "tejaji",
+    "gallery": "tejaji",
+    "title": "Tejaji",
+    "original": null
+  },
+  {
+    "catalogue": "tripura-bhairavi",
+    "gallery": "tripura-bhairavi",
+    "title": "Tripura Bhairavi",
+    "original": null
+  },
+  {
+    "catalogue": "tulasi",
+    "gallery": "tulasi",
+    "title": "Tulasi",
+    "original": [
+      "tulasi",
+      "Devi Tulasi, Vrinda"
+    ]
+  },
+  {
+    "catalogue": "tulja-bhavani",
+    "gallery": "tulja-bhavani",
+    "title": "Tulja Bhavani",
+    "original": null
+  },
+  {
+    "catalogue": "vaishno-devi",
+    "gallery": "vaishno-devi",
+    "title": "Vaishno Devi",
+    "original": null
+  },
+  {
+    "catalogue": "varaha",
+    "gallery": "varaha",
+    "title": "Varaha",
+    "original": null
+  },
+  {
+    "catalogue": "varahi",
+    "gallery": "varahi",
+    "title": "Varahi",
+    "original": [
+      "varahi",
+      "Maa Varahi, boar-headed goddess"
+    ]
+  },
+  {
+    "catalogue": "varuna",
+    "gallery": "varuna",
+    "title": "Varuna",
+    "original": null
+  },
+  {
+    "catalogue": "vayu",
+    "gallery": "vayu",
+    "title": "Vayu",
+    "original": null
+  },
+  {
+    "catalogue": "veerabhadra",
+    "gallery": "veerabhadra",
+    "title": "Veerabhadra",
+    "original": [
+      "veerabhadra",
+      "Lord Veerabhadra"
+    ]
+  },
+  {
+    "catalogue": "venkateshwara-balaji-srinivasa",
+    "gallery": "venkateshwara-balaji-srinivasa",
+    "title": "Venkateshwara / Balaji / Srinivasa",
+    "original": [
+      "venkateswara",
+      "Lord Venkateswara of Tirumala"
+    ]
+  },
+  {
+    "catalogue": "vindhyavasini",
+    "gallery": "vindhyavasini",
+    "title": "Vindhyavasini",
+    "original": null
+  },
+  {
+    "catalogue": "vishnu",
+    "gallery": "vishnu",
+    "title": "Vishnu",
+    "original": [
+      "vishnu",
+      "Lord Vishnu"
+    ]
+  },
+  {
+    "catalogue": "vishwakarma",
+    "gallery": "vishwakarma",
+    "title": "Vishwakarma",
+    "original": null
+  },
+  {
+    "catalogue": "vitthal-pandurang",
+    "gallery": "vitthal-pandurang",
+    "title": "Vitthal / Pandurang",
+    "original": [
+      "vitthala",
+      "Lord Vitthala of Pandharpur"
+    ]
+  },
+  {
+    "catalogue": "yama",
+    "gallery": "yama",
+    "title": "Yama",
+    "original": null
+  },
+  {
+    "catalogue": "yamuna",
+    "gallery": "yamuna",
+    "title": "Yamuna",
+    "original": null
+  }
+]
