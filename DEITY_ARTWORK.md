@@ -94,3 +94,7 @@ is available alongside both existing approved gallery images. The dedicated
 Venkateshwara / Balaji / Srinivasa profile features the lifelike one.
 It is not a reproduction of the Tirumala idol or a claim about its mudra.
 Existing Original and New options, links and filenames are retained.
+
+## 21 December 2026: seventeen additional approved portraits
+
+The 17 numbered review-sheet portraits are approved for Category 1 profiles and the gallery. Katyayani is assigned only to the Navadurga entry shown in that review; the standalone entry is unchanged. The new profiles use responsive WebP copies of the exact approved portraits. Existing gallery editions, Darshan, catalogue identities, scripture provenance and recording links are unchanged.

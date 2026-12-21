@@ -1,4 +1,4 @@
-"""Verify the nine reviewed artwork variants do not become an inferred mapping."""
+"""Verify the reviewed artwork variants do not become an inferred mapping."""
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +13,23 @@ NEW = (
     "goda-devi-andal", "bhudevi-bhumi", "ekadanta-ganapati", "mahaganapati",
     "padmanabha", "lakshmi-hayagriva", "lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms",
     "varadaraja-vishnu",
+    "khandoba-malhari-martanda",
+    "matsya-avatara",
+    "kurma-avatara",
+    "vamana-avatara",
+    "navadurga-shailaputri",
+    "navadurga-brahmacharini",
+    "navadurga-chandraghanta",
+    "navadurga-kushmanda",
+    "navadurga-skandamata",
+    "navadurga-katyayani",
+    "navadurga-kalaratri",
+    "navadurga-mahagauri",
+    "navadurga-siddhidatri",
+    "mayureshvara-ganapati",
+    "padmavati-thayar-tiruchanur",
+    "ranganayaki-thayar-srirangam",
+    "rukmini",
 )
 VENK = "venkateshwara-balaji-srinivasa"
 VARIANT = VENK + "-lifelike-2026-12-21"
@@ -38,7 +55,7 @@ class ApprovedGallery(unittest.TestCase):
             for width in (256, 640, 1254):
                 self.assertTrue((ROOT / f"docs/assets/images/deity-gallery/{selected}-{width}.webp").is_file())
         self.assertIsNone(category_profile(CATEGORY_1_PROFILE_PREFIX + "venkateshwara-vishnu-vishnu-lakshmi-and-forms/"))
-        self.assertIsNone(category_profile(CATEGORY_1_PROFILE_PREFIX + "navadurga-kalaratri/"))
+        self.assertIsNone(category_profile(CATEGORY_1_PROFILE_PREFIX + "katyayani/"))
         detail = generated[f"tools/art-gallery/{VENK}/index.md"]
         self.assertEqual(detail.count("<figure"), 3)
         self.assertIn('/deities/venkateswara-1254.webp', detail)
