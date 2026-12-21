@@ -4,6 +4,7 @@ This is a release-boundary check, not a general personal-data detector.
 Do not print matched contents or names from payloads in public logs.
 """
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import sys
@@ -15,23 +16,144 @@ NONPUBLIC = {"review", "planning", "work", "private", "drafts", "reviewer-data",
 # Exempt only its generated HTML, not the directory or any sibling.
 PUBLIC_REVIEW_PAGES = {"reader/review/gita-2-47/index.html"}
 PRIVATE_FIELDS = {"reviewername", "revieweremail", "revieweridentity",
-                  "reviewercontact", "accountuid", "accountemail", "privateaccountid"}
-FIELD_SCOPE = {".json", ".jsonl", ".ndjson"}
-REVIEW_TYPES = {".json", ".jsonl", ".ndjson", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".svg", ".pdf"}
+                  "reviewercontact", "revieweruid", "reviewerid",
+                  "accountuid", "accountemail", "accountid", "accountname",
+                  "privateaccountid"}
+IDENTITY_CONTAINERS = {"reviewer", "reviewers", "account", "accounts", "privateaccount"}
+IDENTITY_MEMBERS = {"name", "fullname", "displayname", "email", "uid", "id",
+                    "identity", "contact"}
+DRAFT_FLAGS = {"draft", "isdraft", "draftrecord", "isdraftrecord"}
+DRAFT_STATUS = {"status", "state", "publicationstatus", "publicationstate",
+                "editorialstatus", "releasestatus", "recordstatus"}
+DRAFT_VALUES = {"draft", "unpublished", "inreview", "pendingreview"}
+DRAFT_TRUE = {"true", "yes", "1", "draft"}
+METADATA_FIELDS = PRIVATE_FIELDS | DRAFT_FLAGS | DRAFT_STATUS | {"reviewer", "reviewers"}
+FIELD_SCOPE = {".json", ".jsonl", ".ndjson", ".webmanifest"}
+REVIEW_TYPES = FIELD_SCOPE | {".png", ".jpg", ".jpeg", ".webp", ".avif", ".svg", ".pdf"}
+JSON_SCRIPT_LIMIT = 16 * 1024 * 1024
+PRIVATE_FINDING = "nonempty private identity field"
+# These exact live interface dictionaries are explicitly labelled partial by the
+# existing language UI. The legacy status is frozen as a byte-level exception:
+# changing the pack requires a publication decision, not a directory waiver.
+LEGACY_PARTIAL_LOCALES = {
+    'assets/translations/bn.json': '00dcaf80b5736f39e5ae02af908c6ea7ea34a16c151bd8fa5af5638e9b7517e8',
+    'assets/translations/gu.json': '8ace77c0b8548bc3f486445bdc6b2a304d635c124d21d3d4f775e2bacb1c8fd9',
+    'assets/translations/hi.json': '7540adf92d535afc59ba5370ee063236499a6b7824bfc8842734c5e09eb87897',
+    'assets/translations/kn.json': 'b18288854c8d6ff1810feed8699a0aa039321e08e93cd279fa5f023114898d0c',
+    'assets/translations/ml.json': 'f77ecc0c9a6884eed360a702c10b4af3869ab3f2c882f0a5a2904c1f465c52db',
+    'assets/translations/mr.json': '3d3c99704845858d11a6245d5031048aed5e2c8b8a5ac251fc55487ea8863417',
+    'assets/translations/pa.json': 'a353fbe0b9d890a2a3bc5c77d7c372665c16ac743faee6aa4be5f401b6332fbe',
+    'assets/translations/ta.json': 'f16227328de2a3ac1652861e0e228413b9dec12f6b4eb971c84b22e258568d43',
+    'assets/translations/te.json': '1a6c04b15d9b2a18dc69d0514f41e0c6775494c503c861f53b56374048653ebc',
+}
+
+# Role-only attributions already published in the sourced festival/Reader data.
+# Real names, contact details and other text are not covered by these exceptions.
+ANONYMOUS_REVIEW_ROLES = {
+    "Codex source review", "Codex source verification",
+    "Repository owner (explicit content-scope approval in Codex chat)",
+    "Independent reviewer (name withheld at their request)",
+}
+DRAFT_FINDING = "draft publication record"
 
 
-def payload_has_private_fields(record):
-    if isinstance(record, list):
-        return any(payload_has_private_fields(item) for item in record)
-    if not isinstance(record, dict):
-        return False
-    for key, val in record.items():
-        normalized = "".join(char for char in key.casefold() if char.isascii() and char.isalnum())
-        if normalized in PRIVATE_FIELDS and val not in ("", None, [], {}):
-            return True
-        if payload_has_private_fields(val):
-            return True
-    return False
+def normalize(key):
+    return "".join(char for char in key.casefold() if char.isascii() and char.isalnum())
+
+
+def has_value(value):
+    if isinstance(value, str):
+        return bool(value.strip())
+    return value not in (None, [], {})
+
+
+def distinct_fields(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError("duplicate declared metadata key")
+        record[key] = value
+    return record
+
+
+def parse_records(raw):
+    return json.loads(raw, object_pairs_hook=distinct_fields)
+
+
+def metadata_findings(record):
+    findings = set()
+    pending = [(record, False)]
+    while pending:
+        value, identity = pending.pop()
+        if isinstance(value, list):
+            pending.extend((item, identity) for item in value)
+        elif isinstance(value, dict):
+            for raw, item in value.items():
+                key = normalize(raw)
+                if ((key in PRIVATE_FIELDS or identity and key in IDENTITY_MEMBERS)
+                        and has_value(item)):
+                    findings.add(PRIVATE_FINDING)
+                if key in {"reviewer", "reviewers"}:
+                    names = item if isinstance(item, list) else [item]
+                    if any(isinstance(name, str) and name.strip()
+                           and name not in ANONYMOUS_REVIEW_ROLES for name in names):
+                        findings.add(PRIVATE_FINDING)
+                if key in DRAFT_FLAGS and (item is True or type(item) is int and item == 1
+                                            or isinstance(item, str) and normalize(item) in DRAFT_TRUE):
+                    findings.add(DRAFT_FINDING)
+                if key in DRAFT_STATUS and isinstance(item, str) and normalize(item) in DRAFT_VALUES:
+                    findings.add(DRAFT_FINDING)
+                if isinstance(item, (dict, list)):
+                    pending.append((item, identity or key in IDENTITY_CONTAINERS))
+    return findings
+
+
+class EmbeddedMetadata(HTMLParser):
+    """Inspect declared JSON and explicit metadata, never page prose or ordinary JS."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.findings = set()
+        self.json_script = None
+        self.json_script_size = 0
+
+    def handle_starttag(self, tag, attrs):
+        metadata = {key: value for key, value in attrs if value is not None}
+        if tag == "meta":
+            for key in ("name", "property", "itemprop"):
+                if metadata.get(key):
+                    self.inspect_field(metadata[key], metadata.get("content"))
+        for key, value in attrs:
+            if key.startswith("data-") and value is not None:
+                self.inspect_field(key[5:], value)
+        if tag == "script" and "src" not in metadata:
+            mime = metadata.get("type", "").partition(";")[0].strip().lower()
+            if mime == "application/json" or mime.startswith("application/") and mime.endswith("+json"):
+                self.json_script = []
+                self.json_script_size = 0
+
+    def inspect_field(self, key, value):
+        normalized = normalize(key)
+        if normalized in METADATA_FIELDS:
+            self.findings.update(metadata_findings({normalized: value}))
+
+    def handle_data(self, data):
+        if self.json_script is not None:
+            self.json_script_size += len(data)
+            if self.json_script_size > JSON_SCRIPT_LIMIT:
+                raise ValueError("oversized declared HTML metadata")
+            self.json_script.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.json_script is not None:
+            raw = "".join(self.json_script)
+            self.json_script = None
+            self.findings.update(metadata_findings(parse_records(raw)))
+
+    def close(self):
+        super().close()
+        if self.json_script is not None:
+            raise ValueError("unclosed declared HTML metadata")
 
 
 def audit(site, repo):
@@ -70,16 +192,38 @@ def audit(site, repo):
             findings["nonpublic directory"] = findings.get("nonpublic directory", 0) + 1
         size = path.stat().st_size
         candidates = hashes_by_size.get(size)
-        raw = path.read_bytes() if candidates or suffix in FIELD_SCOPE else None
+        raw = path.read_bytes() if candidates or suffix in FIELD_SCOPE or suffix in {".html", ".htm"} else None
         if candidates and hashlib.sha256(raw).digest() in candidates:
             findings["known restricted source bytes"] = findings.get("known restricted source bytes", 0) + 1
+        file_findings = set()
         if suffix in FIELD_SCOPE:
-            if suffix == ".json":
-                records = [json.loads(raw)]
+            if suffix in {".json", ".webmanifest"}:
+                records = [parse_records(raw)]
             else:
-                records = (json.loads(line) for line in raw.splitlines() if line.strip())
-            if any(payload_has_private_fields(obj) for obj in records):
-                findings["nonempty private identity field"] = findings.get("nonempty private identity field", 0) + 1
+                records = (parse_records(line) for line in raw.splitlines() if line.strip())
+            for record in records:
+                legacy = (LEGACY_PARTIAL_LOCALES.get(rel.as_posix())
+                          == hashlib.sha256(raw).hexdigest()
+                          if rel.as_posix() in LEGACY_PARTIAL_LOCALES else False)
+                if legacy:
+                    # Only the exact pre-existing string-only dictionary is text,
+                    # not a nested structured record; do not suppress any new key.
+                    if not (isinstance(record, dict)
+                            and set(record) == {"language", "status", "translations"}
+                            and record["status"] == "draft"
+                            and record["language"] == rel.stem
+                            and isinstance(record["translations"], dict)
+                            and all(isinstance(v, str) for v in record["translations"].values())):
+                        raise ValueError("inconsistent grandfathered locale metadata")
+                    continue
+                file_findings.update(metadata_findings(record))
+        elif suffix in {".html", ".htm"}:
+            page = EmbeddedMetadata()
+            page.feed(raw.decode("utf-8"))
+            page.close()
+            file_findings = page.findings
+        for issue in file_findings:
+            findings[issue] = findings.get(issue, 0) + 1
     return findings
 
 
@@ -117,6 +261,66 @@ def self_test():
                                     "known restricted source bytes": 1}
         (site / "alias.html").symlink_to(site / "index.html")
         assert audit(site, root)["symlink"] == 1
+
+        (site / "alias.html").unlink()
+        (site / "renamed.png").unlink()
+        (site / "leak.json").unlink()
+        (site / "drafts" / "entry.html").unlink()
+        (site / "reader-edition.html").write_text(
+            '<p>Historical information concerning a draft.</p>'
+            '<meta name="author" content="Public attribution">'
+            '<script>const state = {draft:true};</script>'
+            '<script type="application/ld+json">{"author":{"name":"Public author"},'
+            '"publicationStatus":"published","draft":false,"reviewerName":" "}</script>',
+            encoding="utf-8",
+        )
+        assert audit(site, root) == {}
+        (site / "reader-edition.html").write_text(
+            '<script type="application/json;charset=utf-8">{"records":[{'
+            r'"reviewer\u004eame":"Synthetic","publicationStatus":"in-review"}]}</script>'
+            '<meta name="author" content="Public attribution">',
+            encoding="utf-8",
+        )
+        (site / "reader-edition.json").write_text(
+            '{"draft":true,"account":{"displayName":"Synthetic"}}', encoding="utf-8",
+        )
+        (site / "explicit-metadata.htm").write_text(
+            '<meta property="reviewer-email" content="test@example.invalid">'
+            '<div data-is-draft="true"></div>', encoding="utf-8",
+        )
+        assert audit(site, root) == {PRIVATE_FINDING: 3, DRAFT_FINDING: 3}
+        assert not metadata_findings({"reviewer": "Codex source verification"})
+        assert metadata_findings({"reviewer": "Synthetic Reviewer"}) == {PRIVATE_FINDING}
+        path = site / "assets" / "translations" / "hi.json"
+        path.parent.mkdir(parents=True)
+        path.write_text('{"language":"hi","status":"draft","translations":{"Account Name":"Public UI label"}}')
+        assert audit(site, root) == {PRIVATE_FINDING: 4, DRAFT_FINDING: 4}
+        key = path.relative_to(site).as_posix()
+        previous = LEGACY_PARTIAL_LOCALES[key]
+        try:
+            LEGACY_PARTIAL_LOCALES[key] = hashlib.sha256(path.read_bytes()).hexdigest()
+            assert audit(site, root) == {PRIVATE_FINDING: 3, DRAFT_FINDING: 3}
+            path.write_text('{"language":"hi","status":"draft","translations":{"Account Name":"Changed"}}')
+            assert audit(site, root) == {PRIVATE_FINDING: 4, DRAFT_FINDING: 4}
+        finally:
+            LEGACY_PARTIAL_LOCALES[key] = previous
+        path.unlink()
+        (site / "broken.html").write_text('<script type="application/json">{invalid}</script>')
+        try:
+            audit(site, root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Malformed declared JSON must fail release")
+        (site / "broken.html").write_text(
+            '<script type="application/json">{"reviewerName":"Synthetic","reviewerName":null}</script>'
+        )
+        try:
+            audit(site, root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Duplicate declared JSON keys must fail release")
 
 
 def main():

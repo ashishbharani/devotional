@@ -29,6 +29,13 @@
 }
 .dhc-art-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; }
 .md-typeset .dhc-art-grid figure { margin:0; max-width:none; }
+.dhc-art-return-target {
+  scroll-margin-block-start: calc(var(--hdc-header-space, 8rem) + .75rem);
+}
+.dhc-art-return-target:target {
+  outline: 2px solid var(--abp-focus);
+  outline-offset: 3px;
+}
 .dhc-art-grid img,.dhc-art-view img { display:block; width:100%; height:auto; object-fit:contain; }
 .md-typeset .dhc-art-view { max-width: min(100%, 42rem); margin-inline:auto; }
 .dhc-art-stage { overflow:auto; max-block-size: min(60dvh, 32rem); }

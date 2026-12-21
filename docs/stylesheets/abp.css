@@ -995,6 +995,21 @@ html { scroll-padding-top: 3.4rem; }
 .md-skip:focus { outline: 3px solid var(--abp-focus); box-shadow: 0 0 0 6px var(--abp-focus-halo); }
 /* 2.5.8: Material's search "Clear" button is 18px — enlarge its hit area */
 .md-search__options > button.md-search__icon { min-width: 24px; min-height: 24px; display: inline-grid; place-items: center; }
+/* Visible Clear beside its icon; the search field reserves room for both. */
+.md-search__form:has([data-abp-search-clear]) { --abp-clear-width: max(3.9em, 48px); }
+.md-search__form:has([data-abp-search-clear]) .md-search__input {
+  padding-inline-end: calc(var(--abp-clear-width) + 8px);
+}
+.md-search__options > button[data-abp-search-clear] {
+  display: inline-flex; align-items: center; justify-content: center; gap: .2em;
+  width: auto; min-width: var(--abp-clear-width); padding-inline: .22em;
+  font: 700 12px/1 var(--abp-sans); white-space: nowrap;
+}
+.md-search__options > button[data-abp-search-clear] > svg { width: 16px; height: 16px; flex: 0 0 auto; }
+@media (any-pointer: coarse) {
+  .md-search__options > button[data-abp-search-clear] { min-height: 44px; }
+}
+
 /* 2.5.8: every work link is at least 24px tall, even in compact single-line rows */
 @media (pointer: fine) { .md-typeset .abp-table .w a { min-height: 24px; align-items: center; } }
 .md-typeset .abp-table .w a { align-items: center; }

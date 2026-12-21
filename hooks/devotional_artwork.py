@@ -28,6 +28,18 @@ SELECTION = (
 )
 
 
+def _gallery_card_id(slug):
+    return f"gallery-card-{slug}"
+
+
+def _gallery_card_open(slug):
+    return f'<figure id="{_gallery_card_id(slug)}" class="dhc-art-return-target" tabindex="-1">'
+
+
+def _gallery_back_link(slug):
+    return f"[Back to Devotional Art Gallery](../index.md#{_gallery_card_id(slug)})"
+
+
 def _existing_pages():
     gallery = [
         "# Devotional Art Gallery",
@@ -42,13 +54,13 @@ def _existing_pages():
             thumb = f"../../assets/images/deities/{slug}-640.webp"
             full = f"../../../assets/images/deities/{slug}-1254.webp"
             gallery.append(
-                f'<figure><img src="{thumb}" alt="Devotional illustration of {name}" '
+                f'{_gallery_card_open(slug)}<img src="{thumb}" alt="Devotional illustration of {name}" '
                 f'width="640" height="640" loading="lazy" decoding="async">'
                 f'<figcaption><a class="abp-btn" href="{slug}/">View {name}</a><p>{caption}</p></figcaption></figure>'
             )
             views.append((f"tools/art-gallery/{slug}/index.md", title, f"""# {title}
 
-[Back to Devotional Art Gallery](../index.md)
+{_gallery_back_link(slug)}
 
 <figure class="dhc-art-view">
 <img src="{full}" width="1254" height="1254" decoding="async" alt="Devotional illustration of {name}">
@@ -165,7 +177,7 @@ def _subject_link(entry):
 def _new_subject(entry):
     title = escape(entry["title"], quote=True)
     original = entry["original"]
-    sections = [f"# {title}", "[Back to Devotional Art Gallery](../index.md)"]
+    sections = [f"# {title}", _gallery_back_link(entry["gallery"])]
     if original:
         slug, label = original
         label = escape(label, quote=True)
@@ -193,7 +205,7 @@ def pages():
     for entry in extra:
         title_attr = escape(entry["title"], quote=True)
         additional_index.append(
-            f'<figure><img src="../../assets/images/deity-gallery/{entry["catalogue"]}-256.webp" '
+            f'{_gallery_card_open(entry["gallery"])}<img src="../../assets/images/deity-gallery/{entry["catalogue"]}-256.webp" '
             f'alt="Devotional illustration of {title_attr}" width="256" height="256" '
             f'loading="lazy" decoding="async"><figcaption><a class="abp-btn" '
             f'href="{entry["gallery"]}/">View {title_attr}</a></figcaption></figure>'

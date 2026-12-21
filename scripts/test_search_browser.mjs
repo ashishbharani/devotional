@@ -108,6 +108,44 @@ try {
     await context.close();
     console.log(`PASS universal search browser: ${width}px ${scheme}, worker, aliases, native script, history, pagination, suggestions, safe links`);
   }
+  // The shared header action must remain visible, useful, and reachable by keyboard.
+  for (const width of [320, 768, 1440]) for (const scheme of ['abp-light', 'abp-dark']) {
+    const touch = width < 1000;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 }, hasTouch: touch, isMobile: touch,
+      serviceWorkers: 'block', reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(base + 'find/');
+    await page.locator('body').evaluate((el, value) => el.setAttribute('data-md-color-scheme', value), scheme);
+    const query = page.locator('.md-search__input');
+    const clear = page.locator('[data-abp-search-clear]');
+    if (width < 1000) await page.locator('.md-header__button[for="__search"]').click();
+    await query.fill('hanuman');
+    await page.waitForFunction(() => document.querySelector('[data-abp-search-clear]')?.tabIndex === 0);
+    assert.equal(await clear.innerText(), 'Clear');
+    const target = await clear.boundingBox();
+    const field = await query.boundingBox();
+    assert.ok(target && field && target.width >= 44 && target.height >= (touch ? 44 : 24));
+    assert.ok(target.x >= 0 && target.x + target.width <= width);
+    assert.ok(await query.evaluate(el => parseFloat(getComputedStyle(el).paddingInlineEnd)) >= target.width,
+      'the query reserves enough room for the Clear label');
+    await query.press('Tab');
+    assert.ok(await clear.evaluate(el => el === document.activeElement));
+    assert.notEqual(await clear.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+    if (screenshots && scheme === 'abp-light' && width !== 768) {
+      await page.screenshot({ path: path.join(screenshots, `header-search-clear-${width}.png`) });
+    }
+    await clear.press('Enter');
+    await page.waitForFunction(() => {
+      const query = document.querySelector('.md-search__input');
+      const clear = document.querySelector('[data-abp-search-clear]');
+      return query.value === '' && document.activeElement === query && clear.tabIndex === -1;
+    });
+    assert.equal(new URL(page.url()).pathname, '/devotional/find/');
+    await context.close();
+    console.log(`PASS header Clear: ${width}px ${scheme}, visible text, keyboard reset, focus and target size`);
+  }
   // The ownership guard is only for same-page query history, not a normal
   // transition from Find to another document and Back.
   {

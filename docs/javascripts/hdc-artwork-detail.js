@@ -1,6 +1,19 @@
 (() => {
   'use strict';
+  function restoreGalleryCard() {
+    // Keep the ordinary same-origin fragment usable without script. The
+    // Material in-place swap can scroll without focusing the incoming card.
+    const id = /^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    const card = id && document.getElementById(id);
+    if (!card?.matches('.dhc-art-grid > .dhc-art-return-target')) return;
+    requestAnimationFrame(() => {
+      if (!card.isConnected || location.hash !== '#' + id) return;
+      card.focus({preventScroll: true});
+      card.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+    });
+  }
   function init() {
+    restoreGalleryCard();
     const root = document.querySelector('[data-art-detail]');
     if (!root || !root.hidden) return;
     const scale = root.querySelector('[data-art-scale]');
@@ -54,6 +67,7 @@
     });
     root.hidden = false;
   }
+  window.addEventListener('hashchange', restoreGalleryCard);
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else document.addEventListener('DOMContentLoaded', init, {once: true});
 })();
