@@ -15,6 +15,23 @@ _OWNER_GENERATED = {
     "goda-devi-andal", "bhudevi-bhumi", "ekadanta-ganapati", "mahaganapati",
     "padmanabha", "lakshmi-hayagriva", "lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms",
     "varadaraja-vishnu",
+    "khandoba-malhari-martanda",
+    "matsya-avatara",
+    "kurma-avatara",
+    "vamana-avatara",
+    "navadurga-shailaputri",
+    "navadurga-brahmacharini",
+    "navadurga-chandraghanta",
+    "navadurga-kushmanda",
+    "navadurga-skandamata",
+    "navadurga-katyayani",
+    "navadurga-kalaratri",
+    "navadurga-mahagauri",
+    "navadurga-siddhidatri",
+    "mayureshvara-ganapati",
+    "padmavati-thayar-tiruchanur",
+    "ranganayaki-thayar-srirangam",
+    "rukmini",
 }
 _ART_CREDIT = ("Owner-approved AI-generated devotional illustration. An artistic interpretation, not a "
                "photograph or certified reproduction of a temple idol. Check the site's terms before reuse.")
