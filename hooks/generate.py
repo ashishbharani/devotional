@@ -42,6 +42,7 @@ from scripts.search_index import build_search  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan, home_destinations  # noqa: E402
 from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
+from hooks.devotional_artwork import category_profile, category_profile_thumbnail  # noqa: E402
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
@@ -1039,6 +1040,20 @@ def page_home(d, contributions_enabled=False):
     )
 
 
+def category_group_portrait(c, g):
+    """Keep new gallery assets confined to the Category 1 listing and profiles."""
+    if c["num"] != 1:
+        return ""
+    profile = category_profile(g["url"]) if round1_preview_enabled() else None
+    if not profile:
+        return deity_portrait(g["name"], c["url"])
+    width = category_profile_thumbnail(profile)
+    asset = posixpath.relpath(f'assets/images/deity-gallery/{profile["catalogue"]}-{width}.webp', c["url"])
+    # The linked heading already names the deity.
+    return (f'<img class="abp-deity-portrait" src="{asset}" width="{width}" height="{width}" '
+            'loading="lazy" decoding="async" alt="">')
+
+
 def page_category(c):
     out = [titlebar(f"{c['num']}. {c['title']}", "Sections and deity subsections", "abp-titlebar--cat")]
     out.append(
@@ -1055,7 +1070,7 @@ def page_category(c):
         parts = f' · {len(g["parts"])} pages' if len(g["parts"]) > 1 else ""
         out.append(
             f'<section class="abp-group"><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
-            + (deity_portrait(g["name"], c["url"]) if c["num"] == 1 else "")
+            + category_group_portrait(c, g)
             + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} works{parts}</small></a></h2>'
             f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
         )
@@ -1149,6 +1164,11 @@ def page_group(c, g, part):
         f'<div class="abp-groupbar" markdown="0"><h2 data-transliterate-ui>{esc(g["name"])}</h2><p>{info}</p></div>\n'
     )
     out.append('<p class="abp-catalogue-card-note" markdown="0">Blank fields are omitted from compact cards.</p>')
+    profile = category_profile(g["url"]) if c["num"] == 1 and round1_preview_enabled() else None
+    if profile:
+        gallery = rel(part["url"], f'tools/art-gallery/{profile["gallery"]}/')
+        out.append(f'<p class="abp-gallery-link" markdown="0"><a class="abp-btn" href="{gallery}">'
+                   f'View {esc(profile["title"])} artwork gallery</a></p>')
     out.append(part_nav(g, part))
     if len(g["forms"]) > 1:
         here = {f["name"] for f in part["forms"]}
@@ -2059,7 +2079,13 @@ def on_files(files, config, **kw):
         if p.get("cat", {}).get("num") == 1 and "group" in p:
             approved = approved_portrait(p["group"]["name"])
             portrait = portraits.get(p["group"]["name"])
-            if approved:
+            profile = category_profile(p["group"]["url"]) if round1_preview_enabled() else None
+            if profile:
+                asset = f'assets/images/deity-gallery/{profile["catalogue"]}'
+                meta["abp_portrait"] = f"{asset}-640.webp"
+                meta["abp_portrait_large"] = f"{asset}-1254.webp"
+                meta["abp_portrait_name"] = profile["title"]
+            elif approved:
                 meta["abp_portrait"] = f"assets/images/deities/{approved[0]}-640.webp"
                 meta["abp_portrait_large"] = f"assets/images/deities/{approved[0]}-1254.webp"
                 meta["abp_portrait_name"] = approved[1]
