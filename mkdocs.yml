@@ -54,6 +54,7 @@ extra_css:
   - stylesheets/deity-art.css
   - stylesheets/hdc-header.css
   - stylesheets/practice.css
+  - stylesheets/hdc-share-kit.css
   - stylesheets/festivals.css
 extra_javascript:
   - javascripts/universal-search.js
@@ -88,6 +89,7 @@ extra_javascript:
   - javascripts/abp-festivals.js
   - javascripts/abp-discovery.js
   - javascripts/abp-sharing.js
+  - javascripts/hdc-share-kit.js
   - javascripts/abp-section-shortcuts.js
 
 plugins:
