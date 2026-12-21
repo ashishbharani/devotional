@@ -86,6 +86,40 @@ try{
   assert((await p.locator('img[src*="/images/deities/hanuman-640.webp"]').count())>0);
   assert.equal(await p.locator('img[src*="deity-gallery"]').count(),0);
   console.log('PASS Category 1 Durga profile, gallery jump, Ganesha gallery and unchanged Explore at '+width+'px');
+  const decemberSubjects = [
+   'goda-devi-andal','bhudevi-bhumi','ekadanta-ganapati','mahaganapati','padmanabha',
+   'lakshmi-hayagriva','lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms','varadaraja-vishnu',
+  ];
+  const venk = 'venkateshwara-balaji-srinivasa';
+  const featured = venk+'-lifelike-2026-12-21';
+  await p.goto(base+category1);
+  for (const slug of [...decemberSubjects,venk]) {
+   const asset = slug===venk?featured:slug;
+   const listing = p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/'+asset+'-256.webp"]')});
+   assert.equal(await listing.count(),1);
+  }
+  if(width===320||width===1440){
+   for(const slug of decemberSubjects) {
+    await p.goto(base+'tools/art-gallery/'+slug+'/');
+    const figure=p.locator('figure.dhc-art-view');
+    assert.equal(await figure.count(),1);
+    await figure.locator('img').scrollIntoViewIfNeeded();
+    await p.waitForFunction(()=>(document.querySelector('figure.dhc-art-view img')?.naturalWidth||0)>0);
+    assert.match(await figure.textContent(),/Owner-approved AI-generated devotional illustration/);
+   }
+  }
+  await p.goto(base+category1+venk+'/');
+  assert.match(await p.locator('.abp-sacred-intro .abp-deity-portrait').getAttribute('src'),new RegExp(featured+'-640[.]webp$'));
+  await p.goto(base+'tools/art-gallery/'+venk+'/');
+  assert.equal(await p.locator('figure.dhc-art-view').count(),3);
+  const venkChooser=p.getByLabel('Artwork to inspect');
+  assert.deepEqual(await venkChooser.locator('option').allTextContents(),['Original artwork','New artwork','Lifelike artwork']);
+  for(const [edition,asset] of [['original','deities/venkateswara'],['additional','deity-gallery/'+venk],['featured','deity-gallery/'+featured]]){
+   await venkChooser.selectOption(edition);
+   await p.waitForFunction(asset=>{const img=document.querySelector('[data-art-image]');return img?.getAttribute('src')?.endsWith('/'+asset+'-1254.webp') && img.complete && img.naturalWidth>0;},asset);
+  }
+  console.log('PASS December owner-approved portraits, original and featured gallery scope at '+width+'px');
+
 
   await p.goto(base+'tools/');
   await p.getByRole('link',{name:'First Visit',exact:true}).click();

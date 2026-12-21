@@ -864,7 +864,8 @@
     "original": [
       "venkateswara",
       "Lord Venkateswara of Tirumala"
-    ]
+    ],
+    "featured": "venkateshwara-balaji-srinivasa-lifelike-2026-12-21"
   },
   {
     "catalogue": "vindhyavasini",
@@ -907,5 +908,61 @@
     "gallery": "yamuna",
     "title": "Yamuna",
     "original": null
+  },
+  {
+    "catalogue": "bhudevi-bhumi",
+    "gallery": "bhudevi-bhumi",
+    "title": "Bhudevi",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "ekadanta-ganapati",
+    "gallery": "ekadanta-ganapati",
+    "title": "Ekadanta Ganapati",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "goda-devi-andal",
+    "gallery": "goda-devi-andal",
+    "title": "Andal",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "lakshmi-hayagriva",
+    "gallery": "lakshmi-hayagriva",
+    "title": "Lakshmi Hayagriva",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms",
+    "gallery": "lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms",
+    "title": "Lakshmi Narasimha",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "mahaganapati",
+    "gallery": "mahaganapati",
+    "title": "Mahaganapati",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "padmanabha",
+    "gallery": "padmanabha",
+    "title": "Padmanabha",
+    "original": null,
+    "owner_generated": true
+  },
+  {
+    "catalogue": "varadaraja-vishnu",
+    "gallery": "varadaraja-vishnu",
+    "title": "Varadaraja Perumal",
+    "original": null,
+    "owner_generated": true
   }
 ]
