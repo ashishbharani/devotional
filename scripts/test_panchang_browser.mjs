@@ -545,7 +545,11 @@ try {
   assert.equal(await scopedPage.locator("[data-panchang-setting=convention]").innerText(),"Purnimanta");
   await route("panchang").click();
   await scopedPage.waitForURL("**/panchang/?date=2026-01-10");
+  await expectSharedSettings("full");
   await ready(scopedPage);
+  // Calculation readiness may precede the orientation summary repaint.
+  await scopedPage.waitForFunction(() => /Mumbai[\s\S]*Purnimanta/.test(
+    document.querySelector(".hdc-panchang-orientation")?.innerText ?? ""), null, { timeout: 10000 });
   assert.match(await scopedPage.locator(".hdc-panchang-orientation").innerText(),/Mumbai[\s\S]*Purnimanta/);
   assert.deepEqual([...new URL(scopedPage.url()).searchParams.keys()],["date"]);
   await scoped.close();
