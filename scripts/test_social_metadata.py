@@ -44,11 +44,14 @@ for path in site.rglob('*.html'):
     assert m['twitter:description'] == m['og:description'], path
     image = urlsplit(m['og:image'])
     assert image.scheme == 'https' and image.netloc, path
-    assert image.path.endswith('/devotional/assets/images/hdc-brand/icon-512.png'), path
+    wide = path.relative_to(site).as_posix() == 'site-updates/index.html'
+    asset = 'assets/images/hdc-growth/site-updates.jpg' if wide else 'assets/images/hdc-brand/icon-512.png'
+    assert image.path == '/devotional/' + asset, path
+    assert m['twitter:card'] == ('summary_large_image' if wide else 'summary'), path
     assert m['twitter:image'] == m['og:image'], path
     assert m['og:image:alt'] == m['twitter:image:alt'], path
-    assert m['og:image:width'] == m['og:image:height'] == '512', path
-    assert (site / 'assets/images/hdc-brand/icon-512.png').is_file()
+    assert (m['og:image:width'], m['og:image:height']) == (('1200', '630') if wide else ('512', '512')), path
+    assert (site / asset).is_file()
     assert len(head.canonical) <= 1, path
     if head.canonical:
         assert m['og:url'] == head.canonical[0], path
