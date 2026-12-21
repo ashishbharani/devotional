@@ -20,6 +20,7 @@ const base='http://127.0.0.1:'+server.address().port+'/devotional/';
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 try{
  await checkGalleryReturn();
+ await checkGalleryHistory();
  for(const width of [320,390,1440]){
   const c=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
   await c.route('**/*', r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -475,4 +476,67 @@ async function checkGalleryReturn() {
       console.log(`PASS #105 scoped gallery return ${width}px (${javaScriptEnabled ? 'JS' : 'no JS'}): paired keyboard path and direct-entry single both restore the exact visible card and focus`);
     } finally { await context.close(); }
   }
+}
+
+async function checkGalleryHistory() {
+  const gallery = base + 'tools/art-gallery/';
+  // Test real browser history, not merely the authored return link.
+  await Promise.all([320, 390, 1440].map(async width => {
+    const context = await browser.newContext({
+      viewport: {width, height: 900}, serviceWorkers: 'block',
+      reducedMotion: 'reduce', hasTouch: width < 500,
+    });
+    try {
+      await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      const page = await context.newPage();
+      await page.goto(gallery);
+      const onGallery = url => url.pathname === new URL(gallery).pathname;
+      const visibleCard = id => {
+        const card = document.getElementById(id);
+        if (!card || document.activeElement !== card) return false;
+        const top = card.getBoundingClientRect().top;
+        const header = document.querySelector('.abp-navigation-shell')?.getBoundingClientRect().bottom ?? 0;
+        return top >= header - 2 && top < innerHeight * .8;
+      };
+      const confirmReturn = async id => {
+        await page.waitForURL(onGallery);
+        await page.waitForFunction(visibleCard, id, {timeout: 15000});
+        // Sample again after Material's scroll handling and lazy layout.
+        await page.waitForTimeout(1000);
+        assert(await page.evaluate(visibleCard, id), 'returned card must retain visible focus');
+      };
+      for (const [slug, name] of [['shantadurga', 'Shantadurga'], ['durga', 'Maa Durga']]) {
+        const id = 'gallery-card-' + slug;
+        const heading = page.getByRole('heading', {name, exact: true, level: 1});
+        const link = page.locator('#' + id).getByRole('link', {name: 'View ' + name, exact: true});
+        await link.scrollIntoViewIfNeeded();
+        const before = await page.evaluate(() => history.length);
+        if (slug === 'shantadurga') await link.press('Enter');
+        else if (width < 500) await link.tap();
+        else await link.click();
+        await heading.waitFor();
+        assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
+        const after = await page.evaluate(() => history.length);
+        assert(after <= before + 1, 'return fragment must not create extra history entries');
+        if (slug === 'shantadurga') assert.equal(after, before + 1);
+        await page.goBack();
+        await confirmReturn(id);
+        await page.goForward();
+        await heading.waitFor();
+        assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
+        await page.goBack();
+        await confirmReturn(id);
+        if (slug === 'shantadurga') {
+          // A visitor scrolling away must not be pulled back by settling.
+          const y = await page.evaluate(() => scrollY);
+          await page.mouse.move(width / 2, 800);
+          await page.mouse.wheel(0, -600);
+          await page.waitForFunction(y => scrollY < y - 300, y);
+          await page.waitForTimeout(1200);
+          assert(await page.evaluate(y => scrollY < y - 300, y));
+        }
+      }
+      console.log('PASS #105 real Back/Forward retains exact artwork and respects visitor scroll at ' + width + 'px');
+    } finally { await context.close(); }
+  }));
 }

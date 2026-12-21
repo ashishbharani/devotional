@@ -10,8 +10,78 @@
       if (!card.isConnected || location.hash !== '#' + id) return;
       card.focus({preventScroll: true});
       card.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+
+      // Images, fonts and Material's history scroll may settle after the
+      // in-place swap. Keep the focused return card visible only while
+      // settling, and cease immediately on any new interaction.
+      const path = location.pathname;
+      const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+      let stopped = false, observer, timeout;
+      const checks = [];
+      const stop = () => {
+        if (stopped) return;
+        stopped = true;
+        observer?.disconnect();
+        checks.forEach(clearTimeout);
+        clearTimeout(timeout);
+        events.forEach(type => window.removeEventListener(type, stop, true));
+        window.removeEventListener('popstate', stop, true);
+      };
+      const keepVisible = () => {
+        if (stopped) return;
+        if (!card.isConnected || location.pathname !== path ||
+            document.activeElement !== card) return stop();
+        const box = card.getBoundingClientRect();
+        const header = document.querySelector('.abp-navigation-shell')
+          ?.getBoundingClientRect().bottom ?? 0;
+        if (box.top < header - 2 || box.top >= innerHeight * .8) {
+          card.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+        }
+      };
+      events.forEach(type => window.addEventListener(type, stop, {capture: true, passive: true}));
+      window.addEventListener('popstate', stop, true);
+      if ('ResizeObserver' in window) {
+        observer = new ResizeObserver(keepVisible);
+        observer.observe(card.parentElement);
+        observer.observe(document.documentElement);
+      }
+      for (const delay of [100, 350, 1000, 2200, 4000, 6000, 8000, 10000]) checks.push(setTimeout(keepVisible, delay));
+      timeout = setTimeout(stop, 10500);
     });
   }
+  // Material's heading tracking can replace the saved fragment after a
+  // return. When history brings an open artwork back to its own gallery,
+  // recover the exact card from the artwork's authored return link before
+  // Material reads the new location. No extra history entry is created.
+  window.addEventListener('popstate', () => {
+    const link = Array.from(document.querySelectorAll('.md-content__inner a[href*="#gallery-card-"]'))
+      .find(anchor => /^#gallery-card-[a-z0-9-]+$/.test(anchor.hash) &&
+        anchor.origin === location.origin && anchor.pathname === location.pathname);
+    if (link && !/^#gallery-card-[a-z0-9-]+$/.test(location.hash)) {
+      try { history.replaceState(history.state, '', link.hash); } catch (_) { /* native Back */ }
+    }
+  }, true);
+  // Give the existing gallery history entry the card's fragment before a
+  // same-tab detail navigation. Material restores the old URL on browser Back;
+  // the fragment lets the existing return handler restore the right card.
+  document.addEventListener('click', event => {
+    if (event.button !== 0 || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') ||
+        (link.target && link.target !== '_self')) return;
+    const card = link.closest('.dhc-art-grid > .dhc-art-return-target');
+    const slug = /^gallery-card-([a-z0-9-]+)$/.exec(card?.id || '')?.[1];
+    if (!slug) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin ||
+        url.pathname !== location.pathname.replace(/\/?$/, '/') + slug + '/') return;
+    try {
+      history.replaceState(history.state, '', '#' + card.id);
+    } catch (_) {
+      // A denied history update must not interfere with opening the artwork.
+    }
+  }, true);
   function init() {
     restoreGalleryCard();
     const root = document.querySelector('[data-art-detail]');
@@ -71,3 +141,4 @@
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else document.addEventListener('DOMContentLoaded', init, {once: true});
 })();
+
