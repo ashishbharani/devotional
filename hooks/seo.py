@@ -1,5 +1,10 @@
 """Metadata-only title differentiation and an indexable-only sitemap."""
 from collections import Counter
+from pathlib import Path
+import json
+from xml.etree import ElementTree as ET
+
+from hooks.growth import ALTERNATES, CARD, SITE_UPDATES, alternates, generated_resources
 import re
 
 
@@ -73,7 +78,26 @@ def on_env(env, *, config, files):
             category = page.meta.get("abp_category")
             if category and title:
                 page.meta["hdc_search_description"] = f"Browse {title} in {category} on {brand}."
+    public = {page.url: page.meta.get("hdc_author_language") for page in pages
+              if page.canonical_url and not noindex(page.meta)}
+    variants = alternates(json.loads(ALTERNATES.read_text(encoding="utf-8")), public)
+    for page in pages:
+        if page.url in variants:
+            page.meta["hdc_language_editions"] = variants[page.url]
+        if page.url == SITE_UPDATES and not noindex(page.meta):
+            page.meta["hdc_social_card"] = CARD
     return env
+
+
+def on_post_build(*, config):
+    site = Path(config["site_dir"])
+    base = str(config["site_url"])
+    locs = ET.parse(site / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+    publish_feed = any(loc.text == base + SITE_UPDATES for loc in locs)
+    for path, content in generated_resources(base, publish_feed=publish_feed).items():
+        target = site / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
 
 
 def on_template_context(context, *, template_name, config):

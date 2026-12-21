@@ -8,7 +8,9 @@
 {% set social_description = (page.meta and (page.meta.description or page.meta.hdc_search_description)) or (('Explore the existing devotional catalogue: ' ~ page.title ~ ' — ' ~ page.meta.abp_category) if config.extra.hdc_practice_preview and page.meta and page.meta.abp_category else config.site_description) %}
 {# Approved square artwork, absolute URL for crawlers (including nested routes). #}
 {% set living_brand = config.extra.hdc_cinematic_review | string == '1' %}
-{% set social_image = config.site_url ~ ('assets/living-light/31adb186ec68cff4.png' if living_brand else 'assets/images/hdc-brand/icon-512.png') %}
+{% set wide_card = page.meta and page.meta.hdc_social_card %}
+{% set social_alt = "Divine Hindu Cosmos: What’s new" if wide_card else "Divine Hindu Cosmos temple gateway emblem" %}
+{% set social_image = config.site_url ~ (wide_card or ('assets/living-light/31adb186ec68cff4.png' if living_brand else 'assets/images/hdc-brand/icon-512.png')) %}
 
 {% block htmltitle %}
   <title>{{ document_title | e }}</title>
@@ -38,15 +40,21 @@
   <meta property="og:title" content="{{ document_title | e }}">
   <meta property="og:description" content="{{ social_description | e }}">
   <meta property="og:image" content="{{ social_image }}">
-  <meta property="og:image:width" content="{{ 256 if living_brand else 512 }}">
-  <meta property="og:image:height" content="{{ 256 if living_brand else 512 }}">
-  <meta property="og:image:alt" content="Divine Hindu Cosmos temple gateway emblem">
+  <meta property="og:image:width" content="{{ 1200 if wide_card else (256 if living_brand else 512) }}">
+  <meta property="og:image:height" content="{{ 630 if wide_card else (256 if living_brand else 512) }}">
+  <meta property="og:image:alt" content="{{ social_alt | e }}">
   {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if wide_card else 'summary' }}">
   <meta name="twitter:title" content="{{ document_title | e }}">
   <meta name="twitter:description" content="{{ social_description | e }}">
   <meta name="twitter:image" content="{{ social_image }}">
-  <meta name="twitter:image:alt" content="Divine Hindu Cosmos temple gateway emblem">
+  <meta name="twitter:image:alt" content="{{ social_alt | e }}">
+  {% if wide_card %}<link rel="alternate" type="application/rss+xml" title="Divine Hindu Cosmos site updates" href="{{ config.site_url ~ 'feed.xml' }}">{% endif %}
+  {% if page.meta and page.meta.hdc_language_editions %}
+  {% for lang, route in page.meta.hdc_language_editions.items() %}
+  <link rel="alternate" hreflang="{{ lang | e }}" href="{{ (config.site_url ~ route) | e }}">
+  {% endfor %}
+  {% endif %}
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   {% if config.extra.hdc_cinematic_review | string == '1' %}
   <link rel="icon" href="{{ 'assets/living-light/31adb186ec68cff4.png' | url }}" sizes="256x256" type="image/png">
