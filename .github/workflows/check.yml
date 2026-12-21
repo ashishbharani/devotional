@@ -57,6 +57,9 @@ jobs:
           uv run python scripts/test_practice_release_gate.py enabled
           uv run python scripts/test_stylesheet_bundle.py
           uv run python scripts/test_seo_structure.py enabled
+          uv run python scripts/test_growth_metadata.py
+          uv run python scripts/test_growth_discovery.py
+          uv run python scripts/test_growth_diagnostics.py
           uv run python scripts/test_section_pager.py
           uv run python scripts/test_legacy_catalogue.py
           uv run python scripts/test_catalogue_country.py
@@ -397,6 +400,8 @@ jobs:
           HDC_ROUND3_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
+          uv run python scripts/test_growth_discovery.py
+          uv run python scripts/test_growth_diagnostics.py
           python scripts/install_living_light.py site
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
