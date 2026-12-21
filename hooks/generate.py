@@ -544,6 +544,7 @@ def page_legend(d):
         for n, h, t in items
     )
     return titlebar("Legend — Publication Method", f"Guide · {len(items)} notes", "abp-titlebar--sand") + (
+        '<p><a class="abp-btn" data-editorial-primary href="../master-index/">Browse the devotional catalogue</a></p>\n\n'
         f'<div class="abp-cards" markdown="0">\n{cards}\n</div>\n'
     )
 
@@ -555,6 +556,7 @@ def page_rules(d):
         for n, h, t in items
     )
     return titlebar("Final Reconciliation Rules Applied", f"Rules 1–{len(items)}", "abp-titlebar--sage") + (
+        '<p><a class="abp-btn" data-editorial-primary href="../legend/">Read the publication legend</a></p>\n\n'
         f'<div class="abp-cards" markdown="0">\n{cards}\n</div>\n'
     )
 

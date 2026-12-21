@@ -69,7 +69,104 @@ if (process.env.PANCHANG_BASELINE) {
   await new Promise((resolve) => server.close(resolve));
   process.exit(0);
 }
+async function testEngineDependencyRecovery() {
+  // Engine/module failure must yield an honest message rather than stale data.
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const page = await context.newPage();
+  const abortEngine = route => route.abort();
+  await context.route("**/panchang-engine.mjs", abortEngine);
+  await page.goto(`${base}panchang/?date=2026-10-03`);
+  await page.waitForFunction(() => document.querySelector("[data-panchang-status]")?.dataset.state === "error", null, { timeout: 60000 });
+  assert.equal(await page.locator("[data-panchang-tithis] li").count(), 0);
+  const origin = await page.evaluate(() => performance.timeOrigin);
+  await context.unroute("**/panchang-engine.mjs", abortEngine);
+  await page.getByRole("button", { name: "Retry calculation", exact: true }).press("Enter");
+  await ready(page);
+  assert.equal(await page.evaluate(() => performance.timeOrigin), origin);
+  assert.ok(await page.locator("[data-panchang-tithis] li").count() > 0);
+  await context.close();
+  console.log("PASS failed engine dependency leaves no stale tithis and restarts the worker in place");
+}
+
+async function testBoundedBootRetry() {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  try {
+    const page = await context.newPage();
+    let imports = 0;
+    await page.route("**/assets/panchang/panchang-app.mjs*", (route) => {
+      imports++;
+      return route.fulfill({ status: 503 });
+    });
+    await page.goto(base + "hindu-calendar/?date=2026-10-03");
+    const origin = await page.evaluate(() => performance.timeOrigin);
+    await page.getByRole("button", { name: "Retry Panchang", exact: true }).press("Enter");
+    await page.waitForFunction(() => document.querySelector("[data-panchang-status]")?.dataset.state === "error"
+      && !document.querySelector("[data-panchang-boot-retry]"));
+    assert.equal(imports, 2, "a permanent import failure attempts no unbounded retry");
+    assert.equal(await page.evaluate(() => performance.timeOrigin), origin);
+    console.log("PASS permanent entry failure stops after one explicit local attempt without page navigation");
+  } finally {
+    await context.close();
+  }
+}
+
+async function testSectionRecovery() {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  try {
+    const page = await context.newPage();
+    let entryRequests = 0;
+    let workerRequests = 0;
+    await page.route("**/assets/panchang/panchang-app.mjs*", (route) => {
+      entryRequests += 1;
+      return entryRequests === 1 ? route.fulfill({ status: 503 }) : route.continue();
+    });
+    await context.route("**/assets/panchang/panchang-worker.mjs", (route) => {
+      workerRequests += 1;
+      return workerRequests === 1 ? route.fulfill({ status: 503 }) : route.continue();
+    });
+    await page.goto(base + "panchang/?date=2026-10-03");
+    const view = page.locator('[data-panchang-view="full"]');
+    const settings = view.locator("[data-hdc-panchang-settings]");
+    const url = page.url(), timeOrigin = await page.evaluate(() => performance.timeOrigin);
+    const bootRetry = view.getByRole("button", { name: "Retry Panchang", exact: true });
+    await bootRetry.waitFor();
+    await view.locator("[data-panchang-change-city]").click();
+    assert.equal(await settings.evaluate((node) => node.open), true);
+    await bootRetry.press("Enter");
+    const calculationRetry = view.getByRole("button", { name: "Retry calculation", exact: true });
+    await calculationRetry.waitFor();
+    assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-03");
+    assert.equal(await settings.evaluate((node) => node.open), true);
+    await calculationRetry.press("Enter");
+    await ready(page);
+    assert.equal(page.url(), url);
+    assert.equal(await page.evaluate(() => performance.timeOrigin), timeOrigin, "Retry must not reload the document");
+    assert.equal(await settings.evaluate((node) => node.open), true, "Retry preserves the open settings panel");
+    assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-03");
+    assert.match(await view.locator('[data-panchang-field="sunrise"]').first().innerText(), /\d+:\d{2}/);
+    assert.equal(await view.locator("[data-panchang-status] button").count(), 0);
+    assert.equal(entryRequests, 2, "one initial entry import and one local retry");
+    assert.equal(workerRequests, 2, "one initial worker and one local replacement");
+    await view.locator('[data-date-shift="1"]').click();
+    await page.waitForURL(/date=2026-10-04$/);
+    await ready(page);
+    assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-04",
+      "after both retries, the date shift is still installed once");
+    console.log("Panchang section recovery: entry HTTP 503 then worker HTTP 503 recovered in the same document; controls and date navigation retained.");
+  } finally {
+    await context.close();
+  }
+}
+
 try {
+  if (process.env.PANCHANG_RECOVERY_ONLY) {
+    await testSectionRecovery();
+    await testEngineDependencyRecovery();
+    await testBoundedBootRetry();
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    process.exit(0);
+  }
   if (process.env.PANCHANG_FESTIVAL_LIST_ONLY) {
     for (const width of [320, 768, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
@@ -155,6 +252,9 @@ try {
     await new Promise((resolve) => server.close(resolve));
     process.exit(0);
   }
+  await testSectionRecovery();
+  await testEngineDependencyRecovery();
+  await testBoundedBootRetry();
   for (const width of brandWidths) {
     const context = await browser.newContext({ viewport: { width, height: 950 }, reducedMotion: "reduce", serviceWorkers: "block" });
     const page = await context.newPage();
@@ -450,16 +550,6 @@ try {
   assert.deepEqual([...new URL(scopedPage.url()).searchParams.keys()],["date"]);
   await scoped.close();
   console.log("PASS daily/monthly/converter links preserve civil date and shared Mumbai / Purnimanta context without adding location data to the URL");
-  // Engine/module failure must yield an honest message rather than stale data.
-  const context = await browser.newContext({ serviceWorkers: "block" });
-  const page = await context.newPage();
-  await page.route("**/panchang-engine.mjs", (route) => route.abort());
-  await page.goto(`${base}panchang/?date=2026-10-03`);
-  await page.waitForFunction(() => document.querySelector("[data-panchang-status]")?.dataset.state === "error", null, { timeout: 60000 });
-  assert.match(await page.locator("[data-panchang-status]").innerText(), /Please refresh and try again/);
-  assert.equal(await page.locator("[data-panchang-tithis] li").count(), 0);
-  await context.close();
-  console.log("PASS initialization failure is clear and contains no stale tithis");
   // Denied geolocation retains the actual chosen city, never fabricated data.
   const denied = await browser.newContext({ serviceWorkers: "block" });
   const deniedPage = await denied.newPage();
@@ -629,6 +719,11 @@ try {
   assert.equal(await offlinePage.locator("[data-panchang-muhurtas] dt").count(), 4);
   assert.deepEqual(await moonText(offlinePage), ["11:27 PM", "01:09 PM"]);
   assert.ok(await offlinePage.evaluate(async () => (await (await fetch("../assets/panchang/panchang-engine.mjs")).text()).includes("export const astronomy")), "offline engine is new, not obsolete");
+  assert.ok(await offlinePage.evaluate(async () => {
+    const canonical = "../assets/panchang/panchang-app.mjs";
+    const [a, b] = await Promise.all([fetch(canonical), fetch(canonical + "?hdc-panchang-retry=1")]);
+    return a.ok && b.ok && (await a.text()) === (await b.text());
+  }), "retry URL reuses the exact precached application release, even offline");
   await offline.close();
   console.log(`Browser regression suite passed: ${brandWidths.length} branding widths, ${passed} Panchang viewport groups, initialization failure, denied location, themes and real PWA migration/offline calculation`);
 } finally {

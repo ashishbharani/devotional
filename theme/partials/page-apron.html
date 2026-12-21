@@ -24,6 +24,7 @@
       </aside>
     {% endif %}
     {% include "partials/subject-guide-feature.html" %}
+    {% include "partials/editorial-context.html" %}
     {{ page.content }}
     {% if config.extra.hdc_living_festival_preview and page.url == "panchang/" %}{% include "partials/festival-puja.html" %}{% endif %}
     {% if tool_first and not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}

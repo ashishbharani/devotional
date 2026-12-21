@@ -954,6 +954,18 @@ html.abp-hc .md-header { background: var(--md-primary-fg-color); border-bottom-c
 .abp-language-grid :is(button, a):hover { background: color-mix(in srgb, var(--abp-row) 75%, var(--abp-gold)); }
 .abp-language-grid button[aria-current="true"] { border-color: var(--abp-maroon); background: var(--abp-maroon); color: #fff; }
 [data-md-color-scheme="abp-dark"] .abp-language-grid button[aria-current="true"] { color: #1d1611; }
+/* Keep language selection visible when high-contrast mode flattens colours. */
+.abp-language-grid button::after {
+  content: "";
+  flex: 0 0 .55rem;
+  block-size: .30rem;
+  box-sizing: border-box;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-.09rem) rotate(-45deg);
+  visibility: hidden;
+}
+.abp-language-grid button[aria-current="true"]::after { visibility: visible; }
 .abp-language-grid small { font-size: .52rem; font-weight: 500; opacity: .8; }
 .abp-work-original {
   display: block; margin-top: .16rem; color: var(--abp-ink-3);

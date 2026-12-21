@@ -9,6 +9,8 @@ hide:
 
 The same work can be read, sung or recited. A category label describes one useful way to find it; it does not always tell you what a particular performance will sound like or how a community uses it.
 
+<p><a class="abp-btn" data-editorial-primary href="../../categories/10-devotional-literary-forms-and-genres/">Browse works by devotional form</a></p>
+
 ## Five labels you may encounter
 
 | Form | What the label helps you find |
