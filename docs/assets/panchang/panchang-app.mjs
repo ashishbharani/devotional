@@ -368,7 +368,7 @@ async function renderFull(root, state, isCurrent = () => true) {
   renderDevotionalLinks(root, result, root._siteRoot);
   const url = new URL(location.href);
   url.searchParams.set("date", selected);
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  history.replaceState(history.state, "", url);
 }
 
 async function renderCalendar(root, state, isCurrent = () => true) {
@@ -385,7 +385,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   scopeContext(root, state, selected);
   const url = new URL(location.href);
   url.searchParams.set("date", selected);
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  history.replaceState(history.state, "", url);
   setStatus(root, "Calculating the monthly Hindu calendar…", "loading");
   const grid = root.querySelector("[data-calendar-grid]");
   grid.replaceChildren();
@@ -645,7 +645,7 @@ function setupCalendarNavigation(root, refresh) {
     const now = localDateParts(today, root._panchangSettings.location.timezone);
     const url = new URL(location.href);
     url.searchParams.set("date", partsDate(today, root._panchangSettings.location.timezone));
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    history.replaceState(history.state, "", url);
     month.value = now.month;
     year.value = now.year;
     refresh();
@@ -675,39 +675,18 @@ function setupConverter(root, state) {
   const convert = (operation) => {
     const run = root._converterGeneration = (root._converterGeneration || 0) + 1;
     const current = () => root.isConnected && run === root._converterGeneration;
-    operation(root, { ...state, location: { ...state.location } }, current).catch((error) => {
-      if (current()) fail(root, error, () => convert(operation));
-    });
+    operation(root, { ...state, location: { ...state.location } }, current).catch((error) => { if (current()) fail(root, error); });
   };
   root.querySelector("[data-convert-gregorian-button]").addEventListener("click", () => convert(convertGregorian));
   root.querySelector("[data-convert-hindu-button]").addEventListener("click", () => convert(convertHindu));
   updateMode();
 }
 
-function fail(root, error, retryCalculation) {
+function fail(root, error) {
   console.error("Panchang calculation failed", error);
   root.querySelectorAll("[data-panchang-field]").forEach((element) => { element.textContent = "Not available"; });
   root.querySelectorAll("[data-panchang-tithis], [data-panchang-muhurtas], [data-panchang-details], [data-panchang-additional], [data-calendar-grid]").forEach((element) => element.replaceChildren());
-  const output = root.querySelector("[data-converter-output]");
-  if (output) output.hidden = true;
-  setStatus(root, "Panchanga calculation could not be loaded.", "error");
-  const status = root.querySelector("[data-panchang-status]");
-  if (!status) return;
-  const retry = document.createElement("button");
-  retry.type = "button";
-  retry.className = "abp-btn";
-  retry.textContent = "Retry calculation";
-  retry.addEventListener("click", () => {
-    if (!root.isConnected) return;
-    const ownedFocus = document.activeElement === retry;
-    retry.disabled = true;
-    retryCalculation();
-    if (ownedFocus) {
-      status.tabIndex = -1;
-      status.focus({ preventScroll: true });
-    }
-  }, { once: true });
-  status.append(" ", retry);
+  setStatus(root, "Panchanga calculation could not be loaded. Please refresh and try again.", "error");
 }
 
 export function initializePanchang(root, { siteRoot }) {
@@ -736,7 +715,7 @@ export function initializePanchang(root, { siteRoot }) {
       }
       if (run !== generation) return;
     } catch (error) {
-      if (root.isConnected && run === generation) fail(root, error, refresh);
+      if (run === generation) fail(root, error);
     }
   };
   populateLocationControl(root, root._panchangSettings, refresh);
@@ -763,10 +742,8 @@ export function initializePanchang(root, { siteRoot }) {
   observer.observe(document.body, { childList: true, subtree: true });
   if (view === "full") setupFullNavigation(root, refresh);
   if (view === "calendar") setupCalendarNavigation(root, refresh);
-  if (view === "converter") {
-    setupConverter(root, root._panchangSettings);
-    setStatus(root, "Choose a date to convert.");
-  } else refresh();
+  if (view === "converter") setupConverter(root, root._panchangSettings);
+  if (view !== "converter") refresh();
   if (view === "summary") {
     let shownDate = localDateKey(new Date(), root._panchangSettings.location.timezone);
     const checkToday = () => {

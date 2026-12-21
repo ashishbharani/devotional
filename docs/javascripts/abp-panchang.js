@@ -23,75 +23,8 @@
     link.replaceWith(button);
   }
 
-  // All views in a document share one import. A browser can memoize a failed
-  // module URL, so an explicit retry uses one bounded, deterministic variant.
-  let appRequest;
-  let retryUsed = false;
-  function loadApp(retry = false) {
-    if (retry && !retryUsed) {
-      retryUsed = true;
-      const url = new URL(moduleUrl);
-      url.searchParams.set("hdc-panchang-retry", "1");
-      appRequest = import(url.href);
-    }
-    return appRequest ??= import(moduleUrl);
-  }
-
-  function showBootError(root, retryable) {
-    root.dataset.panchangReady = "error";
-    const status = root.querySelector("[data-panchang-status]");
-    if (!status) return;
-    status.dataset.state = "error";
-    status.textContent = "Panchanga calculation could not be loaded.";
-    if (!retryable) return;
-    const retry = document.createElement("button");
-    retry.type = "button";
-    retry.className = "abp-btn";
-    retry.textContent = "Retry Panchang";
-    retry.addEventListener("click", () => {
-      if (!root.isConnected) return;
-      const failedRoots = [...document.querySelectorAll('[data-panchang-ready="error"]')]
-        .filter(view => view.querySelector("[data-panchang-status] button[data-panchang-boot-retry]"));
-      for (const view of failedRoots) {
-        view.dataset.panchangReady = "loading";
-        const notice = view.querySelector("[data-panchang-status]");
-        const ownedFocus = notice.contains(document.activeElement);
-        notice.textContent = "Loading Panchang…";
-        notice.dataset.state = "loading";
-        if (ownedFocus) {
-          notice.tabIndex = -1;
-          notice.focus({ preventScroll: true });
-        }
-      }
-      initializeViews(failedRoots, loadApp(true));
-    }, { once: true });
-    retry.dataset.panchangBootRetry = "";
-    status.append(" ", retry);
-  }
-
-  async function initializeViews(roots, request) {
-    let app;
-    try { app = await request; }
-    catch (error) {
-      console.error("Panchang failed to load", error);
-      roots.filter(root => root.isConnected).forEach(root => showBootError(root, !retryUsed));
-      return;
-    }
-    for (const root of roots) {
-      if (!root.isConnected) continue;
-      try {
-        app.initializePanchang(root, { siteRoot });
-      } catch (error) {
-        // A mount exception can occur after listeners have been registered;
-        // do not blindly install a second copy of them on this same root.
-        console.error("Panchang failed to initialize", error);
-        showBootError(root, false);
-      }
-    }
-  }
-
-  function initialize() {
-    const roots = [...document.querySelectorAll("[data-panchang-view]:not([data-panchang-ready])")];
+  async function initialize() {
+    const roots = document.querySelectorAll("[data-panchang-view]:not([data-panchang-ready])");
     if (!roots.length) return;
     roots.forEach(root => {
       root.dataset.panchangReady = "loading";
@@ -110,7 +43,25 @@
         changeCity.hidden = false;
       }
     });
-    initializeViews(roots, loadApp());
+    try {
+      const app = await import(moduleUrl);
+      roots.forEach((root) => app.initializePanchang(root, { siteRoot }));
+    } catch (error) {
+      console.error("Panchang failed to initialize", error);
+      roots.forEach((root) => {
+        root.dataset.panchangReady = "error";
+        const status = root.querySelector("[data-panchang-status]");
+        if (status) {
+          status.textContent = "Panchanga calculation could not be loaded. Please refresh and try again.";
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "abp-btn";
+          retry.textContent = "Retry";
+          retry.addEventListener("click", () => location.reload(), { once: true });
+          status.append(" ", retry);
+        }
+      });
+    }
   }
 
   if (window.document$?.subscribe) window.document$.subscribe(initialize);

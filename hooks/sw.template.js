@@ -132,20 +132,7 @@ self.addEventListener("fetch", (event) => {
     // Calculation modules are one versioned, precached set. Mixing a new
     // adapter with an old engine during background revalidation is unsafe.
     if (url.pathname.includes("/assets/panchang/")) {
-      // The explicit loader retry uses a distinct module-map key, not a
-      // different release. If this worker controls the page, retain its
-      // original version-matched app bytes for the retry URL as well.
-      const loadRetry = url.pathname.endsWith("/assets/panchang/panchang-app.mjs")
-        && url.search === "?hdc-panchang-retry=1";
-      const original = loadRetry ? new URL(url.pathname, url.origin) : null;
-      event.respondWith(caches.open(SHELL_CACHE).then(async (cache) => {
-        const cached = await cache.match(original?.href ?? request);
-        if (!cached) return fetch(request);
-        if (!loadRetry) return cached;
-        // Keep the retry request's own module identity rather than returning
-        // a cached response whose URL points at the failed original key.
-        return new Response(cached.body, {status: cached.status, headers: cached.headers});
-      }));
+      event.respondWith(caches.open(SHELL_CACHE).then(async (cache) => (await cache.match(request)) || fetch(request)));
       return;
     }
     event.respondWith(staleWhileRevalidate(request));
