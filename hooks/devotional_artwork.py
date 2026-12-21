@@ -1,6 +1,7 @@
 """Gallery of portraits with explicit owner approval in DEITY_ARTWORK.md."""
 import json
 import re
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 
@@ -77,9 +78,12 @@ def _artwork_collection():
     catalogue_slugs = set()
     for entry in values:
         gallery, catalogue = entry["gallery"], entry["catalogue"]
-        if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
-               or slug == "ganesha" for slug in (gallery, catalogue)):
-            raise ValueError("Invalid or protected gallery slug")
+        if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in (gallery, catalogue)):
+            raise ValueError("Invalid gallery slug")
+        if "ganesha" in (gallery, catalogue) and (gallery, catalogue, entry["original"]) != (
+            "ganesha", "ganesha", list(APPROVED["GANESHA"])
+        ):
+            raise ValueError("The new Ganesha rendition must keep its exact original gallery mapping")
         if gallery in gallery_slugs or catalogue in catalogue_slugs:
             raise ValueError("Duplicate gallery or Category 1 destination")
         gallery_slugs.add(gallery)
@@ -89,14 +93,67 @@ def _artwork_collection():
     return values
 
 
+CATEGORY_1_PROFILE_PREFIX = "categories/01-deities-sub-deities-and-divine-forms/"
+
+
+@lru_cache(maxsize=1)
+def _category_profiles():
+    return {f'{CATEGORY_1_PROFILE_PREFIX}{row["catalogue"]}/': row
+            for row in _artwork_collection()}
+
+
+def category_profile(group_url):
+    """Return only the already-reviewed match for an exact Category 1 route."""
+    return _category_profiles().get(group_url)
+
+
+_LEGACY_GALLERY_SLUGS = {APPROVED[name][0] for _, works in SELECTION for name, _ in works}
+
+
+def category_profile_thumbnail(entry):
+    """Use the existing lightweight gallery thumbnail where one was shipped."""
+    return 640 if entry["gallery"] in _LEGACY_GALLERY_SLUGS else 256
+
+
+_ADDITIONAL_ARTWORK_JUMP = (
+    '<p class="dhc-art-jump"><a class="abp-btn" href="#additional-gallery-artwork">'
+    'Jump to the additional artwork</a></p>'
+)
+
+
 def _additional_figure(entry, *, has_original):
     root = f'../../../assets/images/deity-gallery/{entry["catalogue"]}'
     title = escape(entry["title"], quote=True)
     kind = "Additional artwork" if has_original else "Devotional artwork"
-    return f"""<figure class="dhc-art-view" data-gallery-edition="additional">
+    jump_target = ' id="additional-gallery-artwork" tabindex="-1"' if has_original else ""
+    return f"""<figure{jump_target} class="dhc-art-view" data-gallery-edition="additional">
   <img src="{root}-640.webp" srcset="{root}-640.webp 640w, {root}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {title}">
   <figcaption>{kind} of {title}. Selected for display on Divine Hindu Cosmos. <a href="{root}-1254.webp">Open full-size artwork of {title}</a></figcaption>
 </figure>"""
+
+
+def _original_artwork_source(entry):
+    slug, label = entry["original"]
+    return f"../../../assets/images/deities/{slug}-1254.webp", escape(label, quote=True)
+
+
+def _paired_artwork_detail(entry):
+    original, original_label = _original_artwork_source(entry)
+    added = f'../../../assets/images/deity-gallery/{entry["catalogue"]}-1254.webp'
+    added_label = escape(entry["title"], quote=True)
+    return f"""<section class="hdc-practice dhc-art-detail" aria-labelledby="art-detail-heading" data-art-detail hidden>
+<h2 id="art-detail-heading">Artwork detail</h2>
+<p id="art-detail-help">Choose the original or additional artwork, then a zoom level. Swipe within the artwork or focus it and use the arrow keys to pan.</p>
+<label>Artwork to inspect <select data-art-edition>
+  <option value="original" data-art-src="{original}" data-art-alt="Detail of the original devotional illustration of {original_label}">Original artwork</option>
+  <option value="additional" data-art-src="{added}" data-art-alt="Detail of the additional devotional illustration of {added_label}">New artwork</option>
+</select></label>
+<label>Artwork zoom <select data-art-scale><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+<div class="dhc-art-stage" style="aspect-ratio:1" role="region" aria-label="Pannable artwork" aria-describedby="art-detail-help" tabindex="0">
+<img data-art-image width="1254" height="1254" decoding="async" loading="lazy" alt="Detail of the original devotional illustration of {original_label}">
+</div>
+<p data-art-status role="status"></p>
+</section>"""
 
 
 def _subject_link(entry):
@@ -112,12 +169,15 @@ def _new_subject(entry):
     if original:
         slug, label = original
         label = escape(label, quote=True)
+        sections.append(_ADDITIONAL_ARTWORK_JUMP)
         sections.append(f'''<figure class="dhc-art-view" data-gallery-edition="original">
   <img src="../../../assets/images/deities/{slug}-640.webp" srcset="../../../assets/images/deities/{slug}-640.webp 640w, ../../../assets/images/deities/{slug}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {label}">
   <figcaption>Original gallery artwork. <a href="../../../assets/images/deities/{slug}-1254.webp">Open full-size original artwork of {label}</a></figcaption>
 </figure>''')
     sections.extend((_additional_figure(entry, has_original=bool(original)), _subject_link(entry),
                      "[Read the Disclaimer &amp; Terms of Access](../../../disclaimer.md)"))
+    if original:
+        sections.append(_paired_artwork_detail(entry))
     return f'tools/art-gallery/{entry["gallery"]}/index.md', entry["title"], "\n\n".join(sections)
 
 
@@ -143,6 +203,13 @@ def pages():
     for path, title, body in existing:
         entry = by_gallery.get(path.split("/")[-2])
         if entry:
+            original = '<figure class="dhc-art-view">'
+            body = body.replace(original, _ADDITIONAL_ARTWORK_JUMP + "\n\n" + original, 1)
+            href, label = _original_artwork_source(entry)
+            fallback = f' <a href="{href}">Open full-size original artwork of {label}</a>'
+            body = body.replace("</figcaption>", fallback + "</figcaption>", 1)
+            detail = '<section class="hdc-practice dhc-art-detail"'
+            body = body.split(detail, 1)[0] + _paired_artwork_detail(entry) + "\n"
             boundary = "</figure>"
             body = body.replace(boundary, boundary + "\n\n" + _additional_figure(entry, has_original=True)
                                 + "\n\n" + _subject_link(entry), 1)
