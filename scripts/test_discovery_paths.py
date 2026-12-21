@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import sys
 import json
+from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -88,3 +89,38 @@ for image in portraits:
     assert (site / image['src'].removeprefix('../')).is_file()
 assert '<!-- HDC_DISCOVERY_PATHS -->' not in html
 print(f'PASS five complete canonical pathways, four approved portraits, two exact work landings and {checked} existing links')
+
+
+# Context is visible without script and deliberately outside the primary nav.
+# Test the exact template in the base CI lane as well as built link targets.
+context = Environment(loader=FileSystemLoader(ROOT / "theme"), autoescape=True).get_template(
+    "partials/editorial-context.html"
+)
+context_config = {"extra": {"navigation_base": "/devotional/"}}
+guide_parent = "/devotional/explore/#collection-reading-guides"
+assert "collection-reading-guides" in page.ids
+for md in sorted((ROOT / "docs" / "guides").rglob("*.md")):
+    rel = md.relative_to(ROOT / "docs")
+    route = str(rel.parent if rel.name == "index.md" else rel.with_suffix("")) + "/"
+    html = context.render(route=route, config=context_config)
+    assert Page(html).links == [guide_parent], route
+    assert "Collection guide" in html and "<nav" not in html, route
+for route in ("rules/", "legend/"):
+    html = context.render(route=route, config=context_config)
+    assert Page(html).links == ["/devotional/about/"] and "Publication method" in html, route
+    assert "<nav" not in html
+for route in ("", "welcome/", "404.html", "offline/", "tools/", "reader/bhagavad-gita/chapter-1/"):
+    assert not context.render(route=route, config=context_config).strip(), route
+
+sources = (
+    ("rules/", generate.page_rules(data), "../legend/", "Read the publication legend"),
+    ("legend/", generate.page_legend(data), "../master-index/", "Browse the devotional catalogue"),
+    ("guides/devotional-forms/", (ROOT / "docs/guides/devotional-forms.md").read_text(encoding="utf-8"),
+     "../../categories/10-devotional-literary-forms-and-genres/", "Browse works by devotional form"),
+)
+for route, source, href, label in sources:
+    marker = f'<a class="abp-btn" data-editorial-primary href="{href}">{label}</a>'
+    assert source.count(marker) == 1, route
+    destination = urlsplit(urljoin("https://example.test/devotional/" + route, href)).path
+    assert (site / destination.removeprefix("/devotional/") / "index.html").is_file(), route
+print("PASS editorial context for all Guides and Rules/Legend, three exact contextual actions, neutral recovery and unchanged primary navigation")

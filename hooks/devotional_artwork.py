@@ -91,7 +91,7 @@ def _existing_pages():
 {_gallery_back_link(slug)}
 
 <figure class="dhc-art-view">
-<img src="{full}" width="1254" height="1254" decoding="async" alt="Devotional illustration of {name}">
+<img src="{full}" srcset="../../../assets/images/deities/{slug}-640.webp 640w, {full} 1254w" sizes="(max-width: 700px) calc(100vw - 48px), 1254px" width="1254" height="1254" decoding="async" alt="Devotional illustration of {name}">
 <figcaption>{caption} Digital illustration created with an image generation tool. Ashish Bharani approved this version for display on Divine Hindu Cosmos. Check the site's terms before reuse.</figcaption>
 </figure>
 

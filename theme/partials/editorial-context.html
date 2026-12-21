@@ -1,0 +1,5 @@
+{% if route.startswith('guides/') %}
+  <p class="ll-room-back" data-editorial-context><a href="{{ config.extra.navigation_base }}explore/#collection-reading-guides">Explore the collection</a><span>Collection guide</span></p>
+{% elif route in ['rules/', 'legend/'] %}
+  <p class="ll-room-back" data-editorial-context><a href="{{ config.extra.navigation_base }}about/">About Divine Hindu Cosmos</a><span>Publication method</span></p>
+{% endif %}
