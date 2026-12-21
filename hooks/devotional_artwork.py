@@ -8,6 +8,17 @@ from pathlib import Path
 from hooks.deity_art import APPROVED
 
 
+_LIFELIKE_VARIANTS = {
+    "venkateshwara-balaji-srinivasa": "venkateshwara-balaji-srinivasa-lifelike-2026-12-21",
+}
+_OWNER_GENERATED = {
+    "goda-devi-andal", "bhudevi-bhumi", "ekadanta-ganapati", "mahaganapati",
+    "padmanabha", "lakshmi-hayagriva", "lakshmi-narasimha-vishnu-vishnu-lakshmi-and-forms",
+    "varadaraja-vishnu",
+}
+_ART_CREDIT = ("Owner-approved AI-generated devotional illustration. An artistic interpretation, not a "
+               "photograph or certified reproduction of a temple idol. Check the site's terms before reuse.")
+
 SELECTION = (
     ("Devi", (
         ("DURGA", "Full-colour portrait of Maa Durga."),
@@ -100,6 +111,12 @@ def _artwork_collection():
             raise ValueError("Duplicate gallery or Category 1 destination")
         gallery_slugs.add(gallery)
         catalogue_slugs.add(catalogue)
+        if "featured" in entry and (not entry["original"] or gallery != catalogue
+                                    or entry["featured"] != _LIFELIKE_VARIANTS.get(catalogue)):
+            raise ValueError("Unknown featured artwork variant")
+        if "owner_generated" in entry and (entry["owner_generated"] is not True
+                                           or catalogue not in _OWNER_GENERATED or entry["original"]):
+            raise ValueError("Unknown owner-generated artwork")
         if entry["original"] and tuple(entry["original"]) not in APPROVED.values():
             raise ValueError("Unknown original artwork")
     return values
@@ -122,9 +139,14 @@ def category_profile(group_url):
 _LEGACY_GALLERY_SLUGS = {APPROVED[name][0] for _, works in SELECTION for name, _ in works}
 
 
+def category_profile_asset(entry):
+    """Use a separately approved featured variant without replacing existing files."""
+    return entry.get("featured", entry["catalogue"])
+
+
 def category_profile_thumbnail(entry):
     """Use the existing lightweight gallery thumbnail where one was shipped."""
-    return 640 if entry["gallery"] in _LEGACY_GALLERY_SLUGS else 256
+    return 640 if entry["gallery"] in _LEGACY_GALLERY_SLUGS and "featured" not in entry else 256
 
 
 _ADDITIONAL_ARTWORK_JUMP = (
@@ -138,9 +160,19 @@ def _additional_figure(entry, *, has_original):
     title = escape(entry["title"], quote=True)
     kind = "Additional artwork" if has_original else "Devotional artwork"
     jump_target = ' id="additional-gallery-artwork" tabindex="-1"' if has_original else ""
+    credit = _ART_CREDIT if entry.get("owner_generated") else "Selected for display on Divine Hindu Cosmos."
     return f"""<figure{jump_target} class="dhc-art-view" data-gallery-edition="additional">
   <img src="{root}-640.webp" srcset="{root}-640.webp 640w, {root}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {title}">
-  <figcaption>{kind} of {title}. Selected for display on Divine Hindu Cosmos. <a href="{root}-1254.webp">Open full-size artwork of {title}</a></figcaption>
+  <figcaption>{kind} of {title}. {credit} <a href="{root}-1254.webp">Open full-size artwork of {title}</a></figcaption>
+</figure>"""
+
+
+def _featured_figure(entry):
+    root = f'../../../assets/images/deity-gallery/{entry["featured"]}'
+    title = escape(entry["title"], quote=True)
+    return f"""<figure class="dhc-art-view" data-gallery-edition="featured">
+  <img src="{root}-640.webp" srcset="{root}-640.webp 640w, {root}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Lifelike devotional illustration of {title}">
+  <figcaption>Lifelike artwork of {title}. {_ART_CREDIT} The raised blessing palm is an artistic variant. <a href="{root}-1254.webp">Open full-size lifelike artwork of {title}</a></figcaption>
 </figure>"""
 
 
@@ -153,12 +185,19 @@ def _paired_artwork_detail(entry):
     original, original_label = _original_artwork_source(entry)
     added = f'../../../assets/images/deity-gallery/{entry["catalogue"]}-1254.webp'
     added_label = escape(entry["title"], quote=True)
+    variant_option = ""
+    choose_help = "Choose the original or additional artwork"
+    if "featured" in entry:
+        choose_help = "Choose the original, new, or lifelike artwork"
+        featured = f'../../../assets/images/deity-gallery/{entry["featured"]}-1254.webp'
+        variant_option = (f'\n  <option value="featured" data-art-src="{featured}" '
+                          f'data-art-alt="Detail of the lifelike devotional illustration of {added_label}">Lifelike artwork</option>')
     return f"""<section class="hdc-practice dhc-art-detail" aria-labelledby="art-detail-heading" data-art-detail hidden>
 <h2 id="art-detail-heading">Artwork detail</h2>
-<p id="art-detail-help">Choose the original or additional artwork, then a zoom level. Swipe within the artwork or focus it and use the arrow keys to pan.</p>
+<p id="art-detail-help">{choose_help}, then a zoom level. Swipe within the artwork or focus it and use the arrow keys to pan.</p>
 <label>Artwork to inspect <select data-art-edition>
   <option value="original" data-art-src="{original}" data-art-alt="Detail of the original devotional illustration of {original_label}">Original artwork</option>
-  <option value="additional" data-art-src="{added}" data-art-alt="Detail of the additional devotional illustration of {added_label}">New artwork</option>
+  <option value="additional" data-art-src="{added}" data-art-alt="Detail of the additional devotional illustration of {added_label}">New artwork</option>{variant_option}
 </select></label>
 <label>Artwork zoom <select data-art-scale><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label>
 <div class="dhc-art-stage" style="aspect-ratio:1" role="region" aria-label="Pannable artwork" aria-describedby="art-detail-help" tabindex="0">
@@ -186,8 +225,10 @@ def _new_subject(entry):
   <img src="../../../assets/images/deities/{slug}-640.webp" srcset="../../../assets/images/deities/{slug}-640.webp 640w, ../../../assets/images/deities/{slug}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {label}">
   <figcaption>Original gallery artwork. <a href="../../../assets/images/deities/{slug}-1254.webp">Open full-size original artwork of {label}</a></figcaption>
 </figure>''')
-    sections.extend((_additional_figure(entry, has_original=bool(original)), _subject_link(entry),
-                     "[Read the Disclaimer &amp; Terms of Access](../../../disclaimer.md)"))
+    sections.append(_additional_figure(entry, has_original=bool(original)))
+    if "featured" in entry:
+        sections.append(_featured_figure(entry))
+    sections.extend((_subject_link(entry), "[Read the Disclaimer &amp; Terms of Access](../../../disclaimer.md)"))
     if original:
         sections.append(_paired_artwork_detail(entry))
     return f'tools/art-gallery/{entry["gallery"]}/index.md', entry["title"], "\n\n".join(sections)
@@ -205,7 +246,7 @@ def pages():
     for entry in extra:
         title_attr = escape(entry["title"], quote=True)
         additional_index.append(
-            f'{_gallery_card_open(entry["gallery"])}<img src="../../assets/images/deity-gallery/{entry["catalogue"]}-256.webp" '
+            f'{_gallery_card_open(entry["gallery"])}<img src="../../assets/images/deity-gallery/{category_profile_asset(entry)}-256.webp" '
             f'alt="Devotional illustration of {title_attr}" width="256" height="256" '
             f'loading="lazy" decoding="async"><figcaption><a class="abp-btn" '
             f'href="{entry["gallery"]}/">View {title_attr}</a></figcaption></figure>'

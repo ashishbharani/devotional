@@ -78,3 +78,19 @@ data, canonical IDs, URLs and all astronomy remain unchanged.
 
 Checks: strict MkDocs build, `python scripts/test_deity_art.py`, site smoke audit,
 homepage hook test and responsive homepage/browser checks.
+
+## 21 December 2026: nine individually approved portraits
+
+Only the reviewed versions of Andal, Bhudevi, Ekadanta Ganapati, Mahaganapati,
+Padmanabha, Lakshmi Hayagriva, Lakshmi Narasimha, Varadaraja Perumal and
+Venkateshwara are included in this release. Each new source is an original,
+owner-approved AI-generated illustration and is published only as responsive
+WebP copies, not the private review PNG or archive. Mapping is by exact
+Category 1 identity. No work IDs, catalogued recordings or Darshan artwork
+were changed.
+
+Venkateshwara's new lifelike interpretation with a raised blessing palm
+is available alongside both existing approved gallery images. The dedicated
+Venkateshwara / Balaji / Srinivasa profile features the lifelike one.
+It is not a reproduction of the Tirumala idol or a claim about its mudra.
+Existing Original and New options, links and filenames are retained.

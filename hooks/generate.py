@@ -42,7 +42,7 @@ from scripts.search_index import build_search  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan, home_destinations  # noqa: E402
 from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
-from hooks.devotional_artwork import category_profile, category_profile_thumbnail  # noqa: E402
+from hooks.devotional_artwork import category_profile, category_profile_asset, category_profile_thumbnail  # noqa: E402
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
@@ -1048,7 +1048,7 @@ def category_group_portrait(c, g):
     if not profile:
         return deity_portrait(g["name"], c["url"])
     width = category_profile_thumbnail(profile)
-    asset = posixpath.relpath(f'assets/images/deity-gallery/{profile["catalogue"]}-{width}.webp', c["url"])
+    asset = posixpath.relpath(f'assets/images/deity-gallery/{category_profile_asset(profile)}-{width}.webp', c["url"])
     # The linked heading already names the deity.
     return (f'<img class="abp-deity-portrait" src="{asset}" width="{width}" height="{width}" '
             'loading="lazy" decoding="async" alt="">')
@@ -2081,7 +2081,7 @@ def on_files(files, config, **kw):
             portrait = portraits.get(p["group"]["name"])
             profile = category_profile(p["group"]["url"]) if round1_preview_enabled() else None
             if profile:
-                asset = f'assets/images/deity-gallery/{profile["catalogue"]}'
+                asset = f'assets/images/deity-gallery/{category_profile_asset(profile)}'
                 meta["abp_portrait"] = f"{asset}-640.webp"
                 meta["abp_portrait_large"] = f"{asset}-1254.webp"
                 meta["abp_portrait_name"] = profile["title"]
