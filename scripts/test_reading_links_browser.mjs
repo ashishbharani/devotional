@@ -12,6 +12,9 @@ const books=existing.concat(edition.shelves.flatMap(s=>s.books));
 const labels={open:'EXTERNAL EDITION',english:'ENGLISH',hindi:'HINDI',sanskrit:'SANSKRIT',
  find_english:'FIND EN',find_hindi:'FIND HI',find_text:'FIND TEXT',listen:'FIND RECORDINGS'};
 const native=new Map([['Bhagavad Gita','bhagavad-gita'],['Valmiki Ramayana','valmiki-ramayana'],['Ramcharitmanas','ramcharitmanas'],['Mahabharata','mahabharata']]);
+const sanskritTitle='Shvetashvatara Upanishad';
+const sanskritSource='https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zvetAzvataropaniSad.htm';
+const sanskritActions=['english','find_text','find_hindi','listen','sanskrit'];
 const sampled=new Set(['Chandogya Upanishad','Adhyatma Ramayanam Kilippattu','Garga Samhita','Padma Samhita']);
 const server=createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
@@ -44,7 +47,10 @@ try {
    for(const b of books) {
     const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:b.title,exact:true})});
     assert.equal(await card.count(),1);
-    assert.equal(await card.locator('[data-book-action]').count(),4);
+    const actions=await card.locator('[data-book-action]').evaluateAll(links=>links.map(link=>link.dataset.bookAction).sort());
+    const expectedActions=b.title===sanskritTitle?sanskritActions:Object.keys(b.links);
+    assert.equal(expectedActions.length,b.title===sanskritTitle?5:4,b.title);
+    assert.deepEqual(actions,[...expectedActions].sort(),b.title);
     const readHere=card.locator('[data-book-reader]');
     assert.equal(await readHere.count(),native.has(b.title)?1:0);
     if(native.has(b.title)) {
@@ -54,10 +60,10 @@ try {
       assert.equal((await page.request.get(dest.href)).status(),200);
     }
     const override=readers[b.title]||{};
-    for(const key of Object.keys(b.links)) {
+    for(const key of expectedActions) {
      const link=card.locator(`[data-book-action="${key}"]`);
      assert.equal((await link.locator('span').textContent()).trim(),labels[key]);
-     const expected=override[key]||b.links[key];
+     const expected=b.title===sanskritTitle&&key==='sanskrit'?sanskritSource:override[key]||b.links[key];
      assert.equal(await link.getAttribute('href'),expected);
      assert.equal(await link.getAttribute('target'),'_blank');
      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
@@ -73,7 +79,7 @@ try {
       assert.ok((await link.getAttribute('aria-label')).startsWith(visible+': '),
        'The spoken name must begin with the visible FIND label');
      }
-     if((existing.includes(b)&&key==='english')||sampled.has(b.title)) {
+     if((existing.includes(b)&&key==='english')||sampled.has(b.title)||(b.title===sanskritTitle&&key==='sanskrit')) {
       const pending=page.waitForEvent('popup');await link.click();const popup=await pending;
       await popup.waitForLoadState();assert.equal(popup.url(),new URL(expected).href);await popup.close();
       const box=await link.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);
@@ -84,7 +90,7 @@ try {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    const card=page.locator('.abp-book').filter({has:page.getByRole('heading',{name:'Valmiki Ramayana',exact:true})});
    await card.screenshot({path:`${shots}/${route?'library':'home'}-${width}.png`});
-   console.log(`PASS ${route||'home'} ${width}px: 80 books, 320 correct links, safe sampled popups, Listen/Hindi preserved, no iframe or overflow`);
+   console.log(`PASS ${route||'home'} ${width}px: 80 books, 321 correct links, safe sampled popups, Listen/Hindi preserved, no iframe or overflow`);
   }
   await page.goto(base);
   await page.locator('.udhc-category').filter({hasText:'Vrat Katha & Parayan'}).click();
