@@ -36,7 +36,47 @@ try {
         javaScriptEnabled, serviceWorkers: "block",
       });
       await page.route("**/*", request => request.request().url().startsWith(base) ? request.continue() : request.abort());
+      if (javaScriptEnabled) {
+        assert((await page.goto(base)).ok());
+        await page.locator('nav[aria-label="Main navigation"] a[data-room-link="find"]').click();
+        await page.waitForURL(base + "#find");
+        const homeDirect = page.locator("#find [data-find-direct-catalogue]");
+        assert.equal(await homeDirect.count(), 1, "Home Find chamber has a direct primary catalogue route");
+        const homeBox = await homeDirect.boundingBox();
+        const oldDeck = await page.locator('#find .feature-links a[href="./master-index/"]').boundingBox();
+        assert(homeBox && homeBox.height >= 44 && homeBox.y < oldDeck.y,
+          "Find chamber catalogue target is the primary action before the lower deck");
+        await homeDirect.click();
+        await page.waitForURL(base + "master-index/");
+        assert.match(await page.locator("h1").textContent(), /Devotional Works/i);
+      }
       assert((await page.goto(base + "find/")).ok());
+      const direct = page.locator("[data-find-direct-catalogue]");
+      assert.equal(await direct.count(), 1, "Find has one direct complete-catalogue destination");
+      const href = await direct.getAttribute("href");
+      assert(href, "Direct catalogue action has a real link");
+      assert.equal(new URL(href, page.url()).href, base + "master-index/",
+        "Runtime-normalized or relative href must resolve to the exact catalogue destination");
+      assert.match(await direct.textContent(), /Devotional Works.*All categories/is);
+      const directBox = await direct.boundingBox();
+      const searchBox = await page.locator("#abp-q").boundingBox();
+      assert(directBox && directBox.height >= 44 && directBox.y + directBox.height <= searchBox.y,
+        "Direct catalogue action is visible before search and meets touch target");
+      assert(directBox.x >= 0 && directBox.x + directBox.width <= width + 1,
+        "Direct catalogue action fits the viewport");
+      const previousFindURL = page.url();
+      assert.equal(new URL(previousFindURL).pathname, new URL(base + "find/").pathname);
+      await direct.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(base + "master-index/");
+      assert.match(await page.locator("h1").textContent(), /Devotional Works/i);
+      // Material restores same-site history asynchronously. Follow the real Back
+      // action until its exact route and Find controls have been restored.
+      await page.goBack();
+      await page.waitForURL(previousFindURL, { timeout: 15000 });
+      await direct.waitFor({ state: "visible", timeout: 15000 });
+      await page.locator("#abp-q").waitFor({ state: "visible", timeout: 15000 });
+      assert.equal(page.url(), previousFindURL, "Back returns to the exact previous Find URL");
       const browse = page.locator(".hdc-find-browse");
       const summary = browse.locator(":scope > summary");
       assert.equal(await summary.textContent(), "Browse without typing");

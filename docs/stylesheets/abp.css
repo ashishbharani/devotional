@@ -1433,3 +1433,14 @@ html:not(.abp-hc) .md-typeset :is(
 .hdc-reader-update button {
   min-height: 44px;
 }
+
+/* Keep the complete devotional catalogue one visible, keyboard-accessible action from Find. */
+.hdc-find-direct { margin: .65rem 0 .9rem; }
+.md-typeset .hdc-find-direct > .abp-btn {
+  display: flex; flex-direction: column; gap: .12rem; align-items: center;
+  min-height: 48px; width: 100%; max-width: 26rem; padding: .45rem .75rem;
+  font-size: .72rem; letter-spacing: normal; text-transform: none;
+  text-align: center; white-space: normal; overflow-wrap: anywhere;
+}
+.hdc-find-direct > .abp-btn strong { font-size: .88rem; }
+.hdc-find-direct > .abp-btn > span { font-weight: 600; font-size: .64rem; }

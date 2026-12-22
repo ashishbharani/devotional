@@ -1358,6 +1358,11 @@ def page_find(d, compact, quick_revision):
     ) if PRACTICE_PREVIEW else ""
 
     return titlebar("Find a Work", "Search titles, names and traditions", "abp-titlebar--slate") + (
+        '<nav class="hdc-find-direct" aria-label="Browse the devotional collection" markdown="0">'
+        '<a class="abp-btn" href="../master-index/" data-find-direct-catalogue>'
+        '<strong data-i18n="index">Devotional Works</strong>'
+        f'<span><span data-i18n="allCategories">All categories</span> ({len(d["categories"])})</span>'
+        '</a></nav>\n'
         f'<div class="abp-finder" markdown="0" data-index="../assets/works-index.json" data-reader-routes="{reader_routes}" '
         f'data-quick-search="{quick}" data-work-identity="{encoded_identity}">\n'
         '<div class="abp-finder__controls">'
