@@ -2243,6 +2243,9 @@ def on_post_build(config, **kw):
                  if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-practice-loader.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
                  and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
+    # Generate the bounded UI-only retry graph before hashing/precaching.
+    from scripts.panchang_retry_graph import publish as publish_panchang_retry_graph
+    publish_panchang_retry_graph(site)
     shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "panchang").glob("*.mjs")))
     shell.extend(path.relative_to(site).as_posix() for pattern in (
         "assets/stylesheets/main.*.min.css", "assets/stylesheets/palette.*.min.css",

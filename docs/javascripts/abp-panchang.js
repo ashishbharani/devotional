@@ -24,15 +24,14 @@
   }
 
   // All views in a document share one import. A browser can memoize a failed
-  // module URL, so an explicit retry uses one bounded, deterministic variant.
+  // module URL (including static dependencies), so retry uses one bounded,
+  // release-matched alternate UI graph generated during the site build.
   let appRequest;
   let retryUsed = false;
   function loadApp(retry = false) {
     if (retry && !retryUsed) {
       retryUsed = true;
-      const url = new URL(moduleUrl);
-      url.searchParams.set("hdc-panchang-retry", "1");
-      appRequest = import(url.href);
+      appRequest = import(new URL("./panchang-app.retry.mjs", moduleUrl).href);
     }
     return appRequest ??= import(moduleUrl);
   }
