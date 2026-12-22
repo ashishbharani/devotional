@@ -20,6 +20,9 @@ const base='http://127.0.0.1:'+server.address().port+'/devotional/';
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 try{
  await checkGalleryReturn();
+ await checkGalleryHistory();
+ await checkGalleryHeadingRace();
+ await checkGalleryDocumentHistory();
  for(const width of [320,390,1440]){
   const c=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
   await c.route('**/*', r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -475,4 +478,149 @@ async function checkGalleryReturn() {
       console.log(`PASS #105 scoped gallery return ${width}px (${javaScriptEnabled ? 'JS' : 'no JS'}): paired keyboard path and direct-entry single both restore the exact visible card and focus`);
     } finally { await context.close(); }
   }
+}
+
+async function checkGalleryHistory() {
+  const gallery = base + 'tools/art-gallery/';
+  // Test real browser history, not merely the authored return link.
+  await Promise.all([320, 390, 1440].map(async width => {
+    const context = await browser.newContext({
+      viewport: {width, height: 900}, serviceWorkers: 'block',
+      reducedMotion: 'reduce', hasTouch: width < 500,
+    });
+    try {
+      await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      const page = await context.newPage();
+      await page.goto(gallery);
+      const onGallery = url => url.pathname === new URL(gallery).pathname;
+      const visibleCard = id => {
+        const card = document.getElementById(id);
+        if (!card || document.activeElement !== card) return false;
+        const top = card.getBoundingClientRect().top;
+        const header = document.querySelector('.abp-navigation-shell')?.getBoundingClientRect().bottom ?? 0;
+        return top >= header - 2 && top < innerHeight * .8;
+      };
+      const confirmReturn = async (id, stage) => {
+        await page.waitForURL(onGallery);
+        try {
+          await page.waitForFunction(visibleCard, id, {timeout: 15000});
+        } catch (error) {
+          const state = await page.evaluate(id => {
+            const card = document.getElementById(id);
+            return {hash: location.hash, focus: document.activeElement?.id || document.activeElement?.tagName,
+              cardTop: card?.getBoundingClientRect().top, scrollY, historyLength: history.length};
+          }, id);
+          console.error('Gallery return diagnostic', {width, id, stage, ...state});
+          throw error;
+        }
+        // Sample again after Material's scroll handling and lazy layout.
+        await page.waitForTimeout(1000);
+        assert(await page.evaluate(visibleCard, id), 'returned card must retain visible focus');
+      };
+      for (const [slug, name] of [['shantadurga', 'Shantadurga'], ['durga', 'Maa Durga']]) {
+        const id = 'gallery-card-' + slug;
+        const heading = page.getByRole('heading', {name, exact: true, level: 1});
+        const link = page.locator('#' + id).getByRole('link', {name: 'View ' + name, exact: true});
+        await link.scrollIntoViewIfNeeded();
+        const before = await page.evaluate(() => history.length);
+        if (slug === 'shantadurga') await link.press('Enter');
+        else if (width < 500) await link.tap();
+        else await link.click();
+        await heading.waitFor();
+        assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
+        const after = await page.evaluate(() => history.length);
+        assert(after <= before + 1, 'return fragment must not create extra history entries');
+        if (slug === 'shantadurga') assert.equal(after, before + 1);
+        await page.goBack();
+        await confirmReturn(id, 'first Back');
+        await page.goForward();
+        await heading.waitFor();
+        assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
+        await page.goBack();
+        await confirmReturn(id, 'second Back');
+        if (slug === 'shantadurga') {
+          // A visitor scrolling away must not be pulled back by settling.
+          const y = await page.evaluate(() => scrollY);
+          await page.mouse.move(width / 2, 800);
+          await page.mouse.wheel(0, -600);
+          await page.waitForFunction(y => scrollY < y - 300, y);
+          await page.waitForTimeout(1200);
+          assert(await page.evaluate(y => scrollY < y - 300, y));
+        }
+      }
+      console.log('PASS #105 real Back/Forward retains exact artwork and respects visitor scroll at ' + width + 'px');
+    } finally { await context.close(); }
+  }));
+}
+
+
+
+async function checkGalleryHeadingRace() {
+  const context = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+  try {
+    const gallery = base + 'tools/art-gallery/';
+    const detail = gallery + 'shantadurga/';
+    const page = await context.newPage();
+    // Capture the exact site's generated runtime, without depending on whether
+    // Chromium chooses a document navigation or an in-place history swap.
+    await context.route(detail, route => route.fulfill({contentType:'text/html',body:
+      '<!doctype html><main class="md-content__inner"><a href="'+gallery+'#gallery-card-shantadurga">Return</a></main>' +
+      '<script>window.document$={subscribe(fn){window.__renderArtwork=fn;fn()}};</script>' +
+      '<script src="'+base+'javascripts/hdc-artwork-detail.js"></script>'}));
+    await page.goto(detail);
+    const evidence=await page.evaluate(gallery => {
+      // Browser popstate to the gallery still has the outgoing detail DOM.
+      history.replaceState(history.state,'',gallery+'#more-category-1-artwork');
+      window.dispatchEvent(new PopStateEvent('popstate',{state:history.state}));
+      const recovered=location.hash;
+      // The heading tracker rewrites that recovered fragment before render.
+      history.replaceState(history.state,'','#more-category-1-artwork');
+      document.querySelector('main').innerHTML='<div style="height:1500px"></div><div class="dhc-art-grid"><article id="gallery-card-shantadurga" class="dhc-art-return-target" tabindex="-1" style="height:300px">Artwork</article></div><div style="height:1000px"></div>';
+      const length=history.length;
+      window.__renderArtwork();
+      return {recovered,length};
+    },gallery);
+    assert.equal(evidence.recovered,'#gallery-card-shantadurga','outgoing detail restores exact return fragment');
+    await page.waitForFunction(()=>{
+      const card=document.getElementById('gallery-card-shantadurga');
+      return card===document.activeElement && card.getBoundingClientRect().top>=-2 && card.getBoundingClientRect().top<innerHeight*.8;
+    },undefined,{timeout:5000});
+    assert.equal(await page.evaluate(()=>history.length),evidence.length,'no extra history entries');
+    assert.equal(await page.evaluate(()=>location.hash),'#more-category-1-artwork','race must actually rewrite the fragment');
+    console.log('PASS #105 deterministic in-place heading rewrite restores the exact card');
+  } finally { await context.close(); }
+}
+
+
+async function checkGalleryDocumentHistory() {
+  const context = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+  try {
+    const gallery=base+'tools/art-gallery/', detail=gallery+'durga/', id='gallery-card-durga';
+    const runtime='<script src="'+base+'javascripts/hdc-artwork-detail.js"></script>';
+    // Native full-document history, with a heading tracker deliberately
+    // erasing the gallery fragment before leaving. No Material SPA involved.
+    await context.route(gallery,route=>route.fulfill({contentType:'text/html',body:
+      '<!doctype html><main class="md-content__inner"><div style="height:1200px"></div><div class="dhc-art-grid"><article id="'+id+'" class="dhc-art-return-target" tabindex="-1" style="height:300px"><a href="'+detail+'">Artwork</a></article></div><div style="height:1000px"></div></main>'+
+      runtime+'<script>document.body.addEventListener("click",()=>history.replaceState(history.state,"",location.pathname));</script>'}));
+    await context.route(detail,route=>route.fulfill({contentType:'text/html',body:
+      '<!doctype html><main class="md-content__inner"><a href="'+gallery+'#'+id+'">Return to artwork</a><a href="'+gallery+'">Open gallery normally</a></main>'+runtime}));
+    const page=await context.newPage();
+    await page.goto(gallery);
+    await page.getByRole('link',{name:'Artwork',exact:true}).click();
+    await page.waitForURL(detail);
+    await page.goBack();
+    await page.waitForURL(url=>url.pathname===new URL(gallery).pathname);
+    await page.waitForFunction(id=>{
+      const card=document.getElementById(id);
+      return card===document.activeElement && card.getBoundingClientRect().top>=-2 && card.getBoundingClientRect().top<innerHeight*.8;
+    },id,{timeout:5000});
+    await page.goForward();
+    await page.waitForURL(detail);
+    // A fresh, deliberate visit without a return fragment must NOT restore.
+    await page.getByRole('link',{name:'Open gallery normally'}).click();
+    await page.waitForURL(gallery);
+    assert.equal(await page.evaluate(()=>document.activeElement===document.body),true);
+    assert.equal(await page.evaluate(()=>location.hash),'');
+    console.log('PASS #105 native document Back restores erased fragment; new gallery visit remains unfocused');
+  } finally { await context.close(); }
 }
