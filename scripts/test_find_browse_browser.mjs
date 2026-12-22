@@ -68,8 +68,13 @@ try {
       await page.keyboard.press("Enter");
       await page.waitForURL(base + "master-index/");
       assert.match(await page.locator("h1").textContent(), /Devotional Works/i);
+      // Material restores same-site history asynchronously. Follow the real Back
+      // action until its exact route and Find controls have been restored.
       await page.goBack();
-      assert(page.url().endsWith("/find/"));
+      await page.waitForURL(base + "find/");
+      await direct.waitFor({ state: "visible" });
+      await page.locator("#abp-q").waitFor({ state: "visible" });
+      assert.equal(page.url(), base + "find/", "Back returns to the same Find route");
       const browse = page.locator(".hdc-find-browse");
       const summary = browse.locator(":scope > summary");
       assert.equal(await summary.textContent(), "Browse without typing");
