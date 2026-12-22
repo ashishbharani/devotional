@@ -64,6 +64,8 @@ try {
         "Direct catalogue action is visible before search and meets touch target");
       assert(directBox.x >= 0 && directBox.x + directBox.width <= width + 1,
         "Direct catalogue action fits the viewport");
+      const previousFindURL = page.url();
+      assert.equal(new URL(previousFindURL).pathname, new URL(base + "find/").pathname);
       await direct.focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(base + "master-index/");
@@ -71,10 +73,10 @@ try {
       // Material restores same-site history asynchronously. Follow the real Back
       // action until its exact route and Find controls have been restored.
       await page.goBack();
-      await page.waitForURL(base + "find/");
-      await direct.waitFor({ state: "visible" });
-      await page.locator("#abp-q").waitFor({ state: "visible" });
-      assert.equal(page.url(), base + "find/", "Back returns to the same Find route");
+      await page.waitForURL(previousFindURL, { timeout: 15000 });
+      await direct.waitFor({ state: "visible", timeout: 15000 });
+      await page.locator("#abp-q").waitFor({ state: "visible", timeout: 15000 });
+      assert.equal(page.url(), previousFindURL, "Back returns to the exact previous Find URL");
       const browse = page.locator(".hdc-find-browse");
       const summary = browse.locator(":scope > summary");
       assert.equal(await summary.textContent(), "Browse without typing");
