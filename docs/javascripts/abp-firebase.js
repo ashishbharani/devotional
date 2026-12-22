@@ -68,15 +68,29 @@
     return authApi.signOut(auth);
   }
 
-  async function readFavourites(uid) {
-    const { db, dbApi } = await services();
-    const snapshot = await dbApi.getDocs(dbApi.collection(db, "users", uid, "favourites"));
+  function requireOwner(auth, uid, stillCurrent) {
+    if (auth.currentUser?.uid !== uid || !stillCurrent()) {
+      throw Object.assign(Error("Favourite account session changed."), { code: "abp/session-changed" });
+    }
+  }
+
+  async function readFavourites(uid, stillCurrent = () => true) {
+    const { db, dbApi, auth } = await services();
+    requireOwner(auth, uid, stillCurrent);
+    // getDocs may return an incomplete/stale offline cache. Only an actual
+    // server response may authorize membership reconciliation and deletion.
+    const snapshot = await dbApi.getDocsFromServer(dbApi.collection(db, "users", uid, "favourites"));
+    requireOwner(auth, uid, stillCurrent);
+    if (snapshot.metadata?.fromCache || snapshot.metadata?.hasPendingWrites) {
+      throw Object.assign(Error("Favourite membership is not yet server-confirmed."), { code: "abp/unconfirmed-favourites" });
+    }
     return snapshot.docs.map((item) => ({ ...item.data(), id: item.id }));
   }
 
-  async function writeFavourites(uid, operations) {
-    const { db, dbApi } = await services();
+  async function writeFavourites(uid, operations, stillCurrent = () => true) {
+    const { db, dbApi, auth } = await services();
     for (let start = 0; start < operations.length; start += 400) {
+      requireOwner(auth, uid, stillCurrent);
       const batch = dbApi.writeBatch(db);
       operations.slice(start, start + 400).forEach((operation) => {
         const ref = dbApi.doc(db, "users", uid, "favourites", operation.id);
