@@ -85,6 +85,7 @@ jobs:
         run: |
           node scripts/test_universal_search.mjs
           node scripts/test_search_transport.mjs
+          uv run python scripts/test_category_taxonomy.py
       - name: Test universal search on phones, tablets and desktops
         run: node scripts/test_search_browser.mjs
       - name: Verify guest privacy and exact Reader citations in browser
@@ -138,6 +139,10 @@ jobs:
           node scripts/test_post_audit_accessibility_browser.mjs
           node scripts/test_translation_labels_round2_browser.mjs
           node scripts/test_search_transport_browser.mjs
+          node scripts/test_compact_header_words_browser.mjs
+          node scripts/test_dynamic_translation_browser.mjs
+          node scripts/test_favourites_links_browser.mjs
+          node scripts/test_category_taxonomy_browser.mjs
           node scripts/test_round1_practice_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
           node scripts/test_reader_listen_only.mjs

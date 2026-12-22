@@ -10,6 +10,9 @@
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]
   ));
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
+  const formatUi = (key, fallback, args = {}) => window.abpI18n?.formatMessage?.(key, args) ??
+    fallback.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_, name) =>
+      typeof args[name] === "number" ? args[name].toLocaleString("en") : String(args[name] ?? ""));
   // Every asynchronous read, render and provider submission belongs to one
   // verified session, not merely to a UID (which can sign out and back in).
   let session = null;
@@ -343,12 +346,60 @@
     if (!panel) {
       panel = document.createElement("section");
       panel.id = "abp-favourites-review";
-      panel.lang = "en";
       root.querySelector("#abp-favourites-list").before(panel);
     }
-    panel.innerHTML = '<h2>Review older unsynchronized favourites</h2>' +
-      '<p>An earlier version may have saved these entries from another device’s old cache. Restore a favourite only if you still want it. Discard removes only its uncertain local copy; it does not delete anything on your account.</p><ul>' +
-      [...review.values()].map(record => `<li>${esc(record.title)} <button type="button" class="abp-btn" data-review-restore="${esc(record.id)}" aria-label="Restore favourite: ${esc(record.title)}">Restore favourite</button> <button type="button" class="abp-btn" data-review-discard="${esc(record.id)}" aria-label="Discard local copy: ${esc(record.title)}">Discard local copy</button></li>`).join("") + "</ul>";
+    panel.lang = window.abpI18n?.messageLanguage?.("favouritesReviewHeading") || "en";
+    const heading = formatUi("favouritesReviewHeading", "Review older unsynchronized favourites");
+    const explanation = formatUi("favouritesReviewExplanation", "An earlier version may have saved these entries from another device’s old cache. Restore a favourite only if you still want it. Discard removes only its uncertain local copy; it does not delete anything on your account.");
+    const restore = formatUi("favouritesRestore", "Restore favourite");
+    const discard = formatUi("favouritesDiscard", "Discard local copy");
+    panel.innerHTML = `<h2>${esc(heading)}</h2><p>${esc(explanation)}</p><ul>` +
+      [...review.values()].map(record => {
+        const args = {title: record.title};
+        // This title is an original catalogue record, not translated UI.
+        const restoreLabel = formatUi("favouritesRestoreLabel", "Restore favourite: {title}", args);
+        const discardLabel = formatUi("favouritesDiscardLabel", "Discard local copy: {title}", args);
+        return `<li><span translate="no" lang="">${esc(record.title)}</span> <button type="button" class="abp-btn" data-review-restore="${esc(record.id)}" aria-label="${esc(restoreLabel)}">${esc(restore)}</button> <button type="button" class="abp-btn" data-review-discard="${esc(record.id)}" aria-label="${esc(discardLabel)}">${esc(discard)}</button></li>`;
+      }).join("") + "</ul>";
+  }
+
+  // Stored favourites can come from an earlier browser or a provider record.
+  // Escaping HTML alone cannot constrain the navigation protocol or destination.
+  function catalogueHref(value) {
+    const base = window.abpSiteRoot;
+    const fallback = new URL("find/", base).href;
+    try {
+      const url = new URL(value, base);
+      if (url.origin !== base.origin || url.protocol !== base.protocol ||
+          url.username || url.password || url.search || !url.pathname.startsWith(base.pathname)) return fallback;
+      const path = url.pathname.slice(base.pathname.length);
+      // Published catalogue directories, their legacy index.html links and
+      // numbered parts. No encoded path separators, sibling apps or redirects.
+      if (!/^categories\/[a-z0-9-]+(?:\/[a-z0-9-]+(?:\/part-[1-9]\d*)?)?(?:\/(?:index\.html)?)?$/i.test(path)) return fallback;
+      if (url.hash && !/^[a-z0-9_-]+$/i.test(decodeURIComponent(url.hash.slice(1)))) return fallback;
+      return url.href;
+    } catch (_) { return fallback; }
+  }
+
+  const youtubeHosts = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"]);
+  const videoId = /^[A-Za-z0-9_-]{11}$/;
+  function listenHref(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || url.port || url.username || url.password) return null;
+      const path = url.pathname.replace(/\/$/, "");
+      // Short links, direct recordings and search/playlist/channel pages only.
+      // In particular YouTube's redirect and attribution endpoints are not
+      // recording links; a trusted hostname alone is not sufficient.
+      if (url.hostname === "youtu.be") return videoId.test(path.slice(1)) ? url.href : null;
+      if (!youtubeHosts.has(url.hostname)) return null;
+      if (path === "/results" && url.searchParams.get("search_query")) return url.href;
+      if (path === "/watch" && videoId.test(url.searchParams.get("v") || "")) return url.href;
+      if (path === "/playlist" && /^[A-Za-z0-9_-]+$/.test(url.searchParams.get("list") || "")) return url.href;
+      if (/^\/(?:shorts|live|embed|v)\/[A-Za-z0-9_-]{11}$/.test(path)) return url.href;
+      if (/^\/(?:channel\/[A-Za-z0-9_-]+|c\/[A-Za-z0-9_.-]+|user\/[A-Za-z0-9_.-]+|@[A-Za-z0-9_.-]+)(?:\/(?:videos|playlists|streams|shorts|featured))?$/.test(path)) return url.href;
+      return null;
+    } catch (_) { return null; }
   }
 
   function optionValues(records, field) {
@@ -378,14 +429,22 @@
       ["category", "language", "form"].every((field) => !controls[field].value || record[field] === controls[field].value));
     const list = root.querySelector("#abp-favourites-list");
     list.innerHTML = shown.map((record) => {
-      const location = new URL(record.location, window.abpSiteRoot).href;
+      const location = catalogueHref(record.location);
+      const recording = listenHref(record.youtube);
+      const recordingLink = recording
+        ? `<a class="abp-btn" href="${esc(recording)}" target="_blank" rel="noopener">${esc(t("listen"))}</a>`
+        : `<a class="abp-btn" href="${esc(new URL("find/", window.abpSiteRoot).href)}">${esc(t("find"))}</a>`;
       return `<li><div><a class="abp-work-title" data-work-location="${esc(location)}" href="${esc(location)}">${esc(record.title)}</a>` +
         `<small>${esc([record.category, record.group, record.language, record.form, record.tier].filter(Boolean).join(" · "))}</small></div>` +
-        `<div class="abp-favourites-page__actions"><a class="abp-btn" href="${esc(record.youtube)}" target="_blank" rel="noopener">${esc(t("listen"))}</a>` +
+        `<div class="abp-favourites-page__actions">${recordingLink}` +
         buttonHTML(record) + `</div></li>`;
     }).join("");
     window.abpI18n?.translate(root);
-    root.querySelector("#abp-favourites-status").textContent = scopeReady
+    const status = root.querySelector("#abp-favourites-status");
+    if (window.abpI18n?.setMessageText) {
+      if (scopeReady) window.abpI18n.setMessageText(status, "favouritesCount", {total: shown.length});
+      else window.abpI18n.setMessageText(status, "loading");
+    } else status.textContent = scopeReady
       ? `${shown.length.toLocaleString()} ${t("favourites")}` : t("loading");
     const empty = root.querySelector("#abp-favourites-empty");
     if (empty) empty.hidden = !scopeReady || shown.length > 0;
@@ -454,7 +513,7 @@
       return snapshot && isCurrent(token) ? [...snapshot.list.values()] : null;
     });
   }
-  window.abpFavourites = { buttonHTML, paintButtons, renderPage, savedWorks };
+  window.abpFavourites = { buttonHTML, paintButtons, renderPage, savedWorks, catalogueHref, listenHref };
   if (window.document$?.subscribe) window.document$.subscribe(initPage);
   else document.addEventListener("DOMContentLoaded", initPage);
 })();

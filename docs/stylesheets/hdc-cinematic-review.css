@@ -1579,3 +1579,41 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
 html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-settings :is(input,textarea)::placeholder{
  color:var(--abp-ink-3);opacity:1;
 }
+/* Utility text must stay legible when a visitor enlarges text or selects a
+   longer interface language. Reflow the utility row, not the typography.
+   The directory remains at the trailing edge of the title. */
+@media(max-width:959px){
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3, .abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner,
+ html:not([lang="en"]) .abp-navigation-shell--living .hdc-header .md-header__inner{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(20%,4.5rem)),1fr));
+  align-items:stretch;gap:4px 0;padding-inline:4px;position:relative;
+ }
+ html[lang="en"]:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(20%,3.4rem)),1fr));
+ }
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-logo,
+ html:not([lang="en"]) .abp-navigation-shell--living .hdc-header .md-logo{
+  position:absolute;inset:4px auto auto 4px;
+ }
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__title,
+ html:not([lang="en"]) .abp-navigation-shell--living .hdc-header .md-header__title{
+  grid-row:1;grid-column:1/-1;min-height:44px;display:flex;align-items:center;margin:0;padding-inline-end:48px;
+ }
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option,.hdc-install-header,label.md-header__button[for="__search"],.abp-account,.ll-header-sign-in),
+ html:not([lang="en"]) .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option,.hdc-install-header,label.md-header__button[for="__search"],.abp-account,.ll-header-sign-in){
+  grid-row:auto;width:100%;min-width:44px;max-width:none;min-height:64px;align-self:stretch;
+ }
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]),
+ html:not([lang="en"]) .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]){min-height:64px}
+}
+
+@media(min-width:381px) and (max-width:959px){
+ html:not(.abp-text-2,.abp-text-3):is([lang]:not([lang="en"]),.abp-text-1,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__title{padding-inline-start:52px}
+}
+/* Large touch displays still need the same 44px minimum as phone controls;
+   retain desktop mouse layout and typography. */
+@media(min-width:1200px) and (min-height:600px) and (any-pointer:coarse){
+ .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option label:not([hidden])){
+  min-inline-size:44px;min-block-size:44px;
+ }
+}

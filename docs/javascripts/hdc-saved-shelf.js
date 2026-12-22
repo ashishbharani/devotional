@@ -32,12 +32,17 @@
   }
 
   function favouriteLink(path) {
+    // Reuse the same guarded navigation as Favourites. Keep the legacy guard
+    // if a previously cached application script has not yet refreshed.
+    if (typeof globalThis.abpFavourites?.catalogueHref === "function") {
+      return globalThis.abpFavourites.catalogueHref(path);
+    }
     try {
       const url = new URL(path, base);
       if (url.origin === base.origin && !url.username && !url.password &&
           url.pathname.startsWith(base.pathname + 'categories/')) return url.href;
-    } catch (_) { /* The work can still be found on the Favourites page. */ }
-    return null;
+    } catch (_) { /* An invalid record still has a safe discovery route. */ }
+    return new URL('find/', base).href;
   }
 
   function init() {

@@ -5,6 +5,13 @@ on:
     paths:
       - 'scripts/test_page_family_budgets.mjs'
       - '.github/workflows/page-family-budgets.yml'
+      - 'docs/assets/i18n.json'
+      - 'docs/javascripts/abp-i18n.js'
+      - 'docs/javascripts/abp.js'
+      - 'docs/javascripts/abp-a11y.js'
+      - 'docs/javascripts/abp-favourites.js'
+      - 'docs/javascripts/hdc-saved-shelf.js'
+      - 'docs/stylesheets/hdc-cinematic-review.css'
   workflow_dispatch:
 
 permissions:
