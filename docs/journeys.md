@@ -23,7 +23,11 @@ Optional, local-first tools for your own practice. No account is required. No sp
 <h2 id="saved-routine">Your optional routine</h2>
 <p>Save up to ten named routines in this browser. The routine library stores names, durations and explicitly selected work or passage references, separately from your active routine and private journal. Up to ten references per routine can be saved; completion is self-reported, not a measure of spiritual progress.</p>
 <label>Saved routine <select data-routine-library><option value="">Choose a saved routine</option></select></label>
-<div class="hdc-practice-controls"><button type="button" data-routine-library-save>Save as new routine</button><button type="button" data-routine-library-remove disabled>Remove selected saved routine</button></div>
+<div class="hdc-practice-controls"><button type="button" data-routine-library-save>Save as new routine</button><button type="button" data-routine-library-remove aria-controls="journey-routine-remove-confirmation" aria-expanded="false" disabled>Remove selected saved routine</button></div>
+<div class="hdc-practice-details" id="journey-routine-remove-confirmation" data-journey-erase-panel="routine" role="group" aria-label="Confirm removal of the selected saved routine" hidden>
+<p data-journey-erase-description>Remove only the selected saved routine from this browser? Your active routine, draft, notes and practice log will be kept.</p>
+<div class="hdc-practice-controls"><button type="button" data-journey-erase-cancel>Keep saved routine</button><button type="button" data-journey-erase-confirm>Confirm removal</button></div>
+</div>
 <label>Routine name <input type="text" maxlength="120" data-routine-name></label>
 <label>Duration <select data-routine-minutes><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option></select></label>
 <p><a data-routine-start href="../reader/">Open Sacred Reader for this routine</a></p>
@@ -39,7 +43,11 @@ Optional, local-first tools for your own practice. No account is required. No sp
 <p>Notes are plain text, NOT encrypted, and are accessible to anyone using this browser profile. They are never synchronized to Firebase by this tool. Avoid sensitive personal information on shared devices. Clearing browser data removes them.</p>
 <label><input type="checkbox" data-journal-consent>Store my notes in this browser. Uncheck and Save to remove previously saved notes.</label>
 <label>My notes (maximum 5,000 characters)<textarea data-journal maxlength="5000" rows="7" autocomplete="off" translate="no"></textarea></label>
-<div class="hdc-practice-controls"><button type="button" data-journey-save>Save routine and note preference</button><button type="button" data-journal-clear>Erase saved journal only</button></div>
+<div class="hdc-practice-controls"><button type="button" data-journey-save>Save routine and note preference</button><button type="button" data-journal-clear aria-controls="journey-journal-erase-confirmation" aria-expanded="false">Erase saved journal only</button></div>
+<div class="hdc-practice-details" id="journey-journal-erase-confirmation" data-journey-erase-panel="journal" role="group" aria-label="Confirm erasure of the saved journal" hidden>
+<p>Erase only the saved journal in this browser? Your routine and practice log will be kept. A different unsaved note stays in the editor with storage consent unchecked.</p>
+<div class="hdc-practice-controls"><button type="button" data-journey-erase-cancel>Keep saved journal</button><button type="button" data-journey-erase-confirm>Confirm journal erasure</button></div>
+</div>
 <p data-journey-status role="status" aria-live="polite"></p>
 <button type="button" data-journey-load hidden>Load saved changes (replace this draft)</button>
 <h2>My practice log</h2>

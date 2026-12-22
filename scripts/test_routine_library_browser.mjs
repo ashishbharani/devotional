@@ -4,7 +4,7 @@ import {mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'4346'},stdio:['ignore','pipe','inherit']});
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject);});
-const browser=await chromium.launch(),base='http://127.0.0.1:4346/devotional/',key='hdc-journey-state-v1',libraryKey='hdc-journey-routines-v1';
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined}),base='http://127.0.0.1:4346/devotional/',key='hdc-journey-state-v1',libraryKey='hdc-journey-routines-v1';
 const legacy={name:'Legacy routine',minutes:10,journal:'Private synthetic note',sessions:[{at:'2026-11-01T10:00:00Z',minutes:5},{at:'2026-11-01T11:00:00Z',minutes:10}]};
 await mkdir('work/routine-library',{recursive:true});
 try{
@@ -32,7 +32,14 @@ try{
   assert.equal(await page.locator('[data-routine-name]').inputValue(),'Evening routine');
   assert.equal(await page.locator('[data-routine-minutes]').inputValue(),'20');assert.match(await page.locator('[data-routine-start]').getAttribute('href'),/reader\/$/);
   assert.equal(await page.locator('[data-journal]').inputValue(),legacy.journal);
-  await page.locator('[data-routine-library-remove]').click();assert.equal(await page.locator('[data-routine-library] option').count(),3);
+  const removePanel=page.locator('[data-journey-erase-panel="routine"]');
+  await page.locator('[data-routine-library-remove]').click();await removePanel.waitFor();
+  assert.equal(await page.locator('[data-routine-library] option').count(),4,'first click cannot remove a routine');
+  assert.match(await removePanel.textContent(),/Evening routine/);
+  assert.equal(await removePanel.locator('[data-journey-erase-cancel]').evaluate(el=>el===document.activeElement),true);
+  await removePanel.getByRole('button',{name:'Keep saved routine'}).click();
+  assert.equal(await page.locator('[data-routine-library] option').count(),4);
+  await page.locator('[data-routine-library-remove]').click();await removePanel.getByRole('button',{name:'Confirm removal'}).click();assert.equal(await page.locator('[data-routine-library] option').count(),3);
   assert.equal(await page.locator('[data-routine-name]').inputValue(),'Evening routine','removing a library entry keeps the active draft');
   await page.locator('[data-routine-name]').fill('Unsaved draft');await page.locator('[data-journal]').fill('Unsent synthetic draft');
   const other=await context.newPage();await other.goto(base+'journeys/');
