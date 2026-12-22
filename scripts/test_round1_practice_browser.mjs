@@ -21,6 +21,7 @@ const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||unde
 try{
  await checkGalleryReturn();
  await checkGalleryHistory();
+ await checkGalleryHeadingRace();
  for(const width of [320,390,1440]){
   const c=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
   await c.route('**/*', r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -534,22 +535,9 @@ async function checkGalleryHistory() {
         await page.goForward();
         await heading.waitFor();
         assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
-        if (slug === 'shantadurga') {
-          // Reproduce a heading tracker replacing the fragment between
-          // popstate and the incoming render (observed in Material history).
-          await page.evaluate(path => {
-            window.addEventListener('popstate', () => {
-              if (location.pathname === path) {
-                history.replaceState(history.state, '', '#more-category-1-artwork');
-                window.__galleryHeadingRewrite = (window.__galleryHeadingRewrite || 0) + 1;
-              }
-            }, {once: true});
-          }, new URL(gallery).pathname);
-        }
         await page.goBack();
         await confirmReturn(id, 'second Back');
         if (slug === 'shantadurga') {
-          assert.equal(await page.evaluate(() => window.__galleryHeadingRewrite || 0), 1);
           // A visitor scrolling away must not be pulled back by settling.
           const y = await page.evaluate(() => scrollY);
           await page.mouse.move(width / 2, 800);
@@ -564,3 +552,40 @@ async function checkGalleryHistory() {
   }));
 }
 
+
+
+async function checkGalleryHeadingRace() {
+  const context = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+  try {
+    const gallery = base + 'tools/art-gallery/';
+    const detail = gallery + 'shantadurga/';
+    const page = await context.newPage();
+    // Capture the exact site's generated runtime, without depending on whether
+    // Chromium chooses a document navigation or an in-place history swap.
+    await context.route(detail, route => route.fulfill({contentType:'text/html',body:
+      '<!doctype html><main class="md-content__inner"><a href="'+gallery+'#gallery-card-shantadurga">Return</a></main>' +
+      '<script>window.document$={subscribe(fn){window.__renderArtwork=fn;fn()}};</script>' +
+      '<script src="'+base+'javascripts/hdc-artwork-detail.js"></script>'}));
+    await page.goto(detail);
+    const evidence=await page.evaluate(gallery => {
+      // Browser popstate to the gallery still has the outgoing detail DOM.
+      history.replaceState(history.state,'',gallery+'#more-category-1-artwork');
+      window.dispatchEvent(new PopStateEvent('popstate',{state:history.state}));
+      const recovered=location.hash;
+      // The heading tracker rewrites that recovered fragment before render.
+      history.replaceState(history.state,'','#more-category-1-artwork');
+      document.querySelector('main').innerHTML='<div style="height:1500px"></div><div class="dhc-art-grid"><article id="gallery-card-shantadurga" class="dhc-art-return-target" tabindex="-1" style="height:300px">Artwork</article></div><div style="height:1000px"></div>';
+      const length=history.length;
+      window.__renderArtwork();
+      return {recovered,length};
+    },gallery);
+    assert.equal(evidence.recovered,'#gallery-card-shantadurga','outgoing detail restores exact return fragment');
+    await page.waitForFunction(()=>{
+      const card=document.getElementById('gallery-card-shantadurga');
+      return card===document.activeElement && card.getBoundingClientRect().top>=-2 && card.getBoundingClientRect().top<innerHeight*.8;
+    },undefined,{timeout:5000});
+    assert.equal(await page.evaluate(()=>history.length),evidence.length,'no extra history entries');
+    assert.equal(await page.evaluate(()=>location.hash),'#more-category-1-artwork','race must actually rewrite the fragment');
+    console.log('PASS #105 deterministic in-place heading rewrite restores the exact card');
+  } finally { await context.close(); }
+}
