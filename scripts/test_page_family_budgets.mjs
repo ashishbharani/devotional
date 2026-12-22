@@ -62,6 +62,8 @@ try {
       const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
         errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
       if(f.name==='search'){
+        const sharedCss=receipt.resources.filter(r=>/\/stylesheets\/hdc-preview-[a-f0-9]{16}\.css$/.test(r.path));
+        assert.equal(sharedCss.length,1,'cold guest requests the stable shared stylesheet exactly once');
         const metadata=url=>/\/assets\/(works-index|universal-search)\.json$/.test(new URL(url).pathname);
         assert.ok(![...local.values()].some(metadata),'idle Find does not download the deep catalogue');
         const typedAt=performance.now();
@@ -88,6 +90,9 @@ try {
         const part='assets/living-light/1a4c877e0e4094ea.webp';
         const asset=new URL(part,base).href;
         assert.ok(![...local.values()].includes(asset),'cold Darshan does not request the hidden Library artwork');
+        const hiddenMasters=['cba36562bab55481.webp','dhc-reader-lamp-room.webp','9c861220c8d146bc.webp'];
+        assert.ok(![...local.values()].some(url=>hiddenMasters.some(name=>url.endsWith('/'+name))),'cold Darshan relies on uncropped atlas derivatives instead of hidden full masters');
+
         const requested=page.waitForResponse(r=>r.url()===asset && r.status()===200);
         await page.goto(base+'#library');
         const manuscript=page.locator('#library img[src="'+part+'"]');

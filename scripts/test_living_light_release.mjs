@@ -220,3 +220,8 @@ try {
 }
 
 await import('./test_disclosure_theme_browser.mjs');
+
+// The same literal release gate also witnesses responsive atlas and offline images.
+await import("./test_living_light_atlas_browser.mjs");
+
+await import("./test_purpose_first_browser.mjs");

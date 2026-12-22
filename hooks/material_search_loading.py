@@ -12,6 +12,10 @@ PATCHES = (
     # Subscribe to the shared index only after a non-empty highlight parameter.
     (b'z([t,r.pipe(Q(we()),g(o=>!!o.searchParams.get("h")))])',
      b'r.pipe(Q(we()),g(o=>!!o.searchParams.get("h")),b(n=>t.pipe(m(o=>[o,n]))))'),
+    # Origin-local root paths survive instant pushState. Reassigning a loaded
+    # stylesheet's href would otherwise request the same shared CSS twice.
+    (b't[r]=t[r];break}}return $(e)}function bs(e)',
+     b'if(!(r==="href"&&t instanceof HTMLLinkElement&&t.rel==="stylesheet"&&o.startsWith("/")))t[r]=t[r];break}}return $(e)}function bs(e)'),
 )
 SITE_SCRIPT = re.compile(
     r'(<script src="[^"<>]*?assets/javascripts/)bundle[.]d7400e89[.]min[.]js("></script>)'

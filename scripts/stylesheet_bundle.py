@@ -79,10 +79,10 @@ def publish_bundle(site, site_path='/'):
         if [name for _, name in links] != names:
             raise ValueError('Unexpected stylesheet cascade: ' + target.relative_to(site).as_posix())
         first = links[0][0].start()
-        # Material's 404 uses root-absolute assets: preserve those semantics when
-        # the error document is served at an arbitrary missing nested address.
-        absolute = re.search(r'href=[\'"]/', links[0][0].group())
-        href = site_path + bundle if absolute else posixpath.relpath(bundle, directory)
+        # Stable origin-local root paths survive instant pushState without
+        # reassigning the already loaded shared stylesheet; also valid in the
+        # nested 404 document and controlled PWA offline pages.
+        href = site_path + bundle
         replacements = {match.start(): (match.end(), '<link rel="stylesheet" href="' + href + '">' if match.start() == first else '') for match, _ in links}
         for start, (end, replacement) in sorted(replacements.items(), reverse=True):
             text = text[:start] + replacement + text[end:]

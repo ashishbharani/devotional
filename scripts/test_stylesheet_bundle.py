@@ -28,7 +28,9 @@ with tempfile.TemporaryDirectory(dir=temp_root) as directory:
     assert 'href="/devotional/' + bundle + '"' in (root / '404.html').read_text(encoding='utf-8')
     assert (root / bundle).read_text(encoding='utf-8') == 'a{color:red}\na{color:gold}'
     assert 'https://example.org/font.css' in (root / 'index.html').read_text(encoding='utf-8')
-    assert [name for _, name in local_styles((root / 'nested/index.html').read_text(encoding='utf-8'), 'nested')] == [bundle]
+    for target in ('index.html','nested/index.html','404.html'):
+        assert 'href="/devotional/' + bundle + '"' in (root / target).read_text(encoding='utf-8')
+    assert [name for _, name in local_styles((root / 'nested/index.html').read_text(encoding='utf-8'), 'nested', '/devotional/')] == [bundle]
     assert (root / 'stylesheets/a.css').read_text(encoding='utf-8') == 'a{color:red}'
     manifest = json.loads((root / 'assets/stylesheet-bundle.json').read_text(encoding='utf-8'))
     assert [item['path'] for item in manifest['sources']] == ['stylesheets/a.css', 'stylesheets/b.css']

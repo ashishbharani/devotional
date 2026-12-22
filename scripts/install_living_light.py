@@ -132,10 +132,41 @@ def install(site):
         raise ValueError("Missing or incompatible chamber lettering stylesheet")
     if lettering_css not in shell:
         shell.append(lettering_css)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode()).hexdigest()[:12]
-    for url in re.findall(r'<figure class="temple-shot"><img src="([^"]+)"', new):
-        if url in assets and url not in shell:
-            shell.append(url)
+    # Atlas derivatives remain separate from the immutable artwork masters.
+    atlas_script = "javascripts/living-light-atlas.js"
+    atlas_bytes = (site / atlas_script).read_bytes()
+    atlas_paths = sorted(set(re.findall(r'assets/images/dhc-atlas-(?:find|reader|panchang)-(?:320|480|640)-[0-9a-f]{16}\.webp', atlas_bytes.decode())))
+    expected_pairs = {(room, str(width)) for room in ("find", "reader", "panchang") for width in (320, 480, 640)}
+    if atlas_script not in root_links or len(atlas_paths) != 9 or {(Path(path).stem.split("-")[2], Path(path).stem.split("-")[3]) for path in atlas_paths} != expected_pairs:
+        raise ValueError("Missing responsive atlas contract")
+    atlas_payload = []
+    for path in atlas_paths:
+        data = (site / path).read_bytes()
+        if sha256(data).hexdigest()[:16] != Path(path).stem.rsplit("-", 1)[-1] or len(data) > 128 * 1024:
+            raise ValueError("Unrecognized responsive atlas derivative: " + path)
+        atlas_payload.append(data)
+    if sum(map(len, atlas_payload)) > 420 * 1024:
+        raise ValueError("Atlas image variants exceed the offline shell budget")
+    for path in [atlas_script, *atlas_paths]:
+        if path not in shell:
+            shell.append(path)
+    # The original room art and emblem were meant to survive a first offline
+    # session. Match the exact approved paths, not an HTML attribute-order regex.
+    # The full Library manuscript stays demand-only as required.
+    offline_art = (
+        "assets/living-light/31adb186ec68cff4.png",
+        "assets/living-light/c143acafc1a27244.webp",
+        "assets/living-light/cba36562bab55481.webp",
+        "assets/living-light/9c861220c8d146bc.webp",
+    )
+    if not all(path in assets and path in root_links for path in offline_art):
+        raise ValueError("Missing approved offline emblem or room artwork")
+    if sum((site / path).stat().st_size for path in offline_art) > 1536 * 1024:
+        raise ValueError("Approved offline room artwork exceeds shell budget")
+    for path in offline_art:
+        if path not in shell:
+            shell.append(path)
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     # Retire archived editorial PDFs from the release artifact only. The
