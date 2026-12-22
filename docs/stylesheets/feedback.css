@@ -12,6 +12,13 @@
 }
 /* Keep the last footer controls reachable above the fixed action. */
 body:has(.abp-feedback-float) { padding-bottom: calc(76px * var(--abp-scale, 1) + env(safe-area-inset-bottom, 0px)); }
+/* Reserve the fixed feedback action in native keyboard scrolling as well.
+ * The phone layout below 761px is static; the tablet dock is additive. */
+@media screen and (min-width: 761px) {
+  html:has(.abp-feedback-float) {
+    scroll-padding-bottom: calc(var(--hdc-bottom-space, 0px) + 76px * var(--abp-scale, 1) + env(safe-area-inset-bottom, 0px));
+  }
+}
 body:has(dialog[open]) .abp-feedback-float { visibility: hidden; }
 .abp-feedback-report {
   display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
