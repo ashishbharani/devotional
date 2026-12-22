@@ -1534,3 +1534,48 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset [data-reader-verse-index
  }
 }
 html:has(meta[name="hdc-cinematic-review"]) .md-typeset [data-reader-index-status]{grid-column:1/-1;}
+
+/* Room disclosures: replace only the confirmed Material-default surfaces.
+   Leave the Help chooser, Reader picker, search recovery and error states alone. */
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+ details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+ details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+ .hdc-share-kit>details
+){
+ color:var(--abp-ink);background-color:var(--abp-paper);border-color:var(--abp-ink-3);
+}
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+ details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+ details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+ .hdc-share-kit>details
+)>summary{
+ color:var(--abp-ink);background-color:var(--abp-paper-2);border-color:var(--abp-ink-3);
+ min-block-size:44px;
+}
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+ details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+ details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+ .hdc-share-kit>details
+)>summary::after{background-color:currentColor}
+@media(forced-colors:active){
+ html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+  details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+  details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+  .hdc-share-kit>details
+ ),html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+  details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+  details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+  .hdc-share-kit>details
+ )>summary{color:CanvasText;background-color:Canvas;border-color:CanvasText}
+}
+@media(forced-colors:active){
+ html:has(meta[name="hdc-cinematic-review"]) .md-typeset :is(
+  details.hdc-finder-filters,details.abp-search-assist[data-recent-finds],
+  details#reader-first-line,details.hdc-panchang-settings,details.abp-location-manual,
+  .hdc-share-kit>details
+ )>summary::after{forced-color-adjust:none;background-color:CanvasText}
+}
+/* The calendar's actual empty-input hints must remain readable on the room fill. */
+html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-settings :is(input,textarea)::placeholder{
+ color:var(--abp-ink-3);opacity:1;
+}

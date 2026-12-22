@@ -218,3 +218,5 @@ try {
   await browser.close();
   server.close();
 }
+
+await import('./test_disclosure_theme_browser.mjs');
