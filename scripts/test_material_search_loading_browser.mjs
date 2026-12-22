@@ -57,6 +57,27 @@ try {
   assert.match(await page.locator('script[src*="bundle.hdc-lazy-"]').getAttribute('src'), /bundle[.]hdc-lazy-[0-9a-f]{16}[.]min[.]js$/);
   await page.waitForTimeout(1400);
   assert.equal(requests.filter(p=>large.has(p)).length, 0, 'idle cold page requested a search index');
+  const sheets = requests.filter(p=>/\/stylesheets\/hdc-preview-[0-9a-f]{16}\.css$/.test(p));
+  assert.equal(sheets.length,1,'cold Material startup must not fetch the same bundled stylesheet twice');
+  const sharedSheet = page.locator('link[rel="stylesheet"][href*="hdc-preview-"]');
+  const originalHref=await sharedSheet.getAttribute('href');
+  assert.ok(originalHref.startsWith('/devotional/stylesheets/'),'root-relative address is stable across nested navigation');
+  // Exercise actual instant navigation (not a fresh document) and the real
+  // Back action. The shared stylesheet must stay mounted and requested once.
+  await page.evaluate(()=>{ window.__hdcSharedSheetWitness = 'same document'; });
+  const libraryNav=page.locator('.hdc-bottom-navigation a[href$="/library/"]');
+  assert.ok(await libraryNav.isVisible(),'visible mobile Library navigation');
+  await libraryNav.click();
+  await page.waitForURL(base+'library/');
+  await page.locator('#hdc-library-query').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>window.__hdcSharedSheetWitness),'same document');
+  assert.equal(await sharedSheet.getAttribute('href'),originalHref);
+  await page.goBack();await page.waitForURL(base+'find/');
+  await page.locator('#abp-q').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>window.__hdcSharedSheetWitness),'same document');
+  assert.equal(requests.filter(p=>/\/stylesheets\/hdc-preview-[0-9a-f]{16}\.css$/.test(p)).length,1,'instant Library/Back does not reload the shared stylesheet');
+
+
   const first = await query(page);
   assert.equal(requests.filter(p=>p===index).length,1);
   const highlightURL = new URL(await first.getAttribute('href'),page.url());
