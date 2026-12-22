@@ -9,6 +9,8 @@ hide:
 
 Start here if you know the name of a temple or shrine. The catalogue groups devotional works by place. A work connected to a shrine might be a hymn, a pilgrimage song, or a prayer associated with the deity. A recording search is not a listing from the temple.
 
+<p><a class="abp-btn" data-editorial-primary href="../../categories/04-temples-shakti-peethas-and-sacred-shrines/">Browse Temples, Shakti Peethas &amp; Sacred Shrines</a></p>
+
 ## What to look for
 
 - **Place and name.** The same deity can be worshipped at many sites. Use the shrine name and region to distinguish similarly named entries.
@@ -35,7 +37,6 @@ Not all temples include these spaces in this order or use the same names. For a 
 
 ## Continue exploring
 
-- [Browse Temples, Shakti Peethas & Sacred Shrines](../categories/04-temples-shakti-peethas-and-sacred-shrines/index.md)
 - [Find devotional works by temple name](../find.md?w=temple)
 - [Read about sacred places and pilgrimage](sacred-geography.md)
 

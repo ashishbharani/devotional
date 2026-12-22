@@ -9,6 +9,8 @@ hide:
 
 A familiar festival name can point to several practices. A family may keep an observance at home, while a temple marks it with its own schedule and a town holds a public celebration. This guide helps you find the kind of record you need without treating one community’s custom as the rule for everyone.
 
+<p><a class="abp-btn" data-editorial-primary href="../../categories/07-festivals-vratas-jayantis-and-observances/">Browse festivals, vratas and observances</a></p>
+
 ## What kind of observance is it?
 
 | Term | What to look for |
@@ -31,6 +33,6 @@ These labels can overlap. Ganesh Chaturthi, for example, celebrates Ganesha’s 
 1. **For a temple visit**, use the temple’s notice for that year and location. It is the source for opening hours, entry and the order of public events.
 2. **For home worship**, begin with your family or community tradition. Use the [Divine Hindu Cosmos Panchang](../panchang.md) to check the chosen location and calendar details. Pay attention to the local date: a tithi can begin or end partway through a civil day.
 3. **For a civic holiday**, check the relevant holiday notice separately. The day a school or office closes is not a puja window.
-4. **For further reading or listening**, [return to the Festivals, Vratas, Jayantis & Observances catalogue](../categories/07-festivals-vratas-jayantis-and-observances/index.md) or [find a work by title](../find.md). A recording search helps you discover performances; it does not verify dates or instructions.
+4. **For further reading or listening**, use the festival catalogue linked above or [find a work by title](../find.md). A recording search helps you discover performances; it does not verify dates or instructions.
 
 The courtyard artwork is an imagined scene. It does not depict any of the three documented observances above.

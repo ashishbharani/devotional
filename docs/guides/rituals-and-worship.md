@@ -9,6 +9,8 @@ hide:
 
 Two entries can use the same word without describing the same activity. An aarti sung at home and an offering made during a temple service both express devotion, but their setting and sequence may differ. Start by asking **who performs it, where, and on what occasion**.
 
+<p><a class="abp-btn" data-editorial-primary href="../../categories/08-rituals-worship-samskaras-and-liturgical-procedures/">Browse rituals, worship and life-cycle rites</a></p>
+
 ## Three settings to tell apart
 
 | Setting | An example and its source | How to use that information |
@@ -23,7 +25,7 @@ Two entries can use the same word without describing the same activity. An aarti
 2. **Check what the record actually contains.** A chant, a recording search and a written procedure are different things. A performance can help you learn the sound, but it does not establish the sequence of a ceremony.
 3. **Choose a source for your next step.** [Open the Puja Companion](../tools/puja-companion/index.md) for one clearly labelled example of Shri Ganesha home worship. For a temple liturgy or a family rite, ask the institution or officiant who actually leads it.
 
-[Return to Rituals, Worship, Samskaras & Liturgical Procedures](../categories/08-rituals-worship-samskaras-and-liturgical-procedures/index.md). The category artwork is an imagined still life, not an inventory of required objects or a depiction of a particular ceremony.
+The category artwork is an imagined still life, not an inventory of required objects or a depiction of a particular ceremony.
 
 ## When two families do it differently
 
