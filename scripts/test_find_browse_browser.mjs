@@ -53,7 +53,10 @@ try {
       assert((await page.goto(base + "find/")).ok());
       const direct = page.locator("[data-find-direct-catalogue]");
       assert.equal(await direct.count(), 1, "Find has one direct complete-catalogue destination");
-      assert.equal(await direct.getAttribute("href"), "../master-index/");
+      const href = await direct.getAttribute("href");
+      assert(href, "Direct catalogue action has a real link");
+      assert.equal(new URL(href, page.url()).href, base + "master-index/",
+        "Runtime-normalized or relative href must resolve to the exact catalogue destination");
       assert.match(await direct.textContent(), /Devotional Works.*All categories/is);
       const directBox = await direct.boundingBox();
       const searchBox = await page.locator("#abp-q").boundingBox();
