@@ -28,7 +28,8 @@ for asset in ('javascripts/abp-local-state.js', 'stylesheets/practice.css',
     if asset.startswith('stylesheets/'):
         assert (asset in [item['path'] for item in bundled['sources']]) == enabled, asset
     else:
-        assert (asset in home) == enabled, asset
+        expected_asset = Path(asset).name if asset in ('javascripts/abp-local-state.js', 'javascripts/abp-practice-loader.js') else asset
+        assert (expected_asset in home) == enabled, asset
     assert (asset in worker) == enabled, asset
 # The small loader is included in practice profiles. The larger controllers
 # must not become eager Home dependencies, but must remain in the offline shell.
@@ -38,15 +39,36 @@ deferred = {
 }
 loader_path = 'javascripts/abp-practice-loader.js'
 assert (loader_path in shell) == enabled, loader_path
+graph = json.loads(re.search(r'^const PRACTICE_GRAPH = (.+);', worker, re.MULTILINE).group(1))
+assert bool(graph) == enabled
 if enabled:
-    loader = (site / loader_path).read_text(encoding='utf-8')
+    import base64
+    from hashlib import sha256
+    names = {'abp-local-state.js', 'abp-practice-loader.js', 'abp-practice.js', 'abp-journeys.js'}
+    assert {Path(item).name for item in graph} == names
+    directories = {str(Path(item).parent) for item in graph}
+    assert len(directories) == 1
+    directory = directories.pop()
+    assert re.fullmatch(r'javascripts/practice-[0-9a-f]{64}', directory)
+    for asset, integrity in graph.items():
+        assert asset in shell
+        assert integrity == 'sha256-' + base64.b64encode(sha256((site / asset).read_bytes()).digest()).decode('ascii')
+        assert (site / asset).read_bytes() == (site / 'javascripts' / Path(asset).name).read_bytes()
+    for name in ('abp-local-state.js', 'abp-practice-loader.js'):
+        path = directory + '/' + name
+        assert f'{path}" integrity="{graph[path]}"' in home
+        assert f'javascripts/{name}"' not in home
+    loader = (site / directory / 'abp-practice-loader.js').read_text(encoding='utf-8')
 for asset, (route, marker) in deferred.items():
     assert asset not in home, f'Controller loaded eagerly on Home: {asset}'
     assert (asset in shell) == enabled, f'Offline controller gate: {asset}'
     if enabled:
         assert (site / asset).is_file(), asset
         rendered = (site / route / 'index.html').read_text(encoding='utf-8')
-        assert loader_path in rendered and marker in rendered, route
+        path = directory + '/abp-practice-loader.js'
+        assert f'{path}" integrity="{graph[path]}"' in rendered and marker in rendered, route
+        assert f'data-hdc-practice-graph="{Path(directory).name}"' in rendered, route
+        assert f'javascripts/{Path(loader_path).name}"' not in rendered, route
         assert asset not in rendered, f'Controller loaded eagerly on {route}: {asset}'
         assert f"path:'{Path(asset).name}'" in loader and f'[{marker}]' in loader, asset
 sources = [item['path'] for item in bundled['sources']]

@@ -239,6 +239,7 @@ jobs:
           node scripts/test_preview_transport.mjs
           node scripts/test_pwa_release_browser.mjs
           node scripts/test_pwa_upgrade_browser.mjs
+          node scripts/test_practice_graph_browser.mjs
       - name: Audit shared design tokens, enhanced reading and keyboard contrast
         run: node scripts/test_design_system_browser.mjs
       - uses: actions/upload-artifact@v4

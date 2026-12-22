@@ -156,6 +156,7 @@ jobs:
           node scripts/test_living_shell_continuity.mjs
           node scripts/test_material_search_loading_browser.mjs
           node scripts/test_reader_release_handoff_browser.mjs
+          node scripts/test_practice_graph_browser.mjs
           python scripts/check_living_shell_coverage.py site
           uv run python scripts/test_reader_additions.py enabled
           node scripts/test_reader_additions_browser.mjs

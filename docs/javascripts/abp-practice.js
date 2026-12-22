@@ -5,7 +5,9 @@
   const optional=(value,key,test)=>!Object.hasOwn(value,key)||test(value[key]);
   const sanctuary=globalThis.hdcLocalState?.create({key:'hdc-sanctuary-v1',defaults:{effects:false},validate:value=>!Object.hasOwn(value,'schema')&&optional(value,'effects',v=>typeof v==='boolean')});
   const reader=globalThis.hdcLocalState?.createReader();
-  const siteRoot = new URL('../', document.currentScript.src);
+  const controllerUrl = new URL(document.currentScript.src);
+  const qualified = /^practice-[0-9a-f]{64}$/.test(controllerUrl.pathname.split('/').at(-2));
+  const siteRoot = new URL(qualified ? '../../' : '../', controllerUrl);
   const readerTitles = {
     'bhagavad-gita': 'Bhagavad Gita', 'ramcharitmanas': 'Ramcharitmanas',
     'mahabharata': 'Mahabharata', 'valmiki-ramayana': 'Valmiki Ramayana',
@@ -568,6 +570,8 @@
   }
 
   function init() {
+    const marker = document.querySelector('[data-reader], [data-sanctuary], [data-reader-hub-resume], [data-reader-verse-index], [data-reader-level-guide], [data-recording-shelf-audio]');
+    if (globalThis.hdcPracticeVersionCompatible?.(marker) === false) { cleanup(); return; }
     initReadingLevels();
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
