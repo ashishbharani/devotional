@@ -48,10 +48,15 @@ try{
   await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});});
   await page.locator('[data-reader-share]').click();
   assert.equal(await page.locator('[data-reader-link] input').inputValue(),base+'reader/ramcharitmanas/chapter-7/part-6/#manas-7-130');
+  const beforeClear=await page.evaluate(()=>localStorage.getItem('hdc-reader-v1'));
+  page.once('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/this page, and all Reader reading history/);assert.match(dialog.message(),/Other pages' progress, text size, spacing, private notes and offline downloads/);await dialog.dismiss();});
+  await page.locator('[data-reader-clear]').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('hdc-reader-v1')),beforeClear,'Cancel keeps the exact saved Reader record');
+  page.once('dialog',dialog=>dialog.accept());
   await page.locator('[data-reader-clear]').click();
   state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   assert.equal(state.read,true);assert.equal(state.bookmark,true);assert.equal(state.passages['gita-13-35'].read,true,'page-scoped clear retains other chapters');
-  assert.equal(state.passages['manas-7-130'].read,false);
+  assert.equal(state.passages['manas-7-130'].read,false);assert.deepEqual(state.history,[]);assert.deepEqual(state.unknown,{keep:true});
   await page.screenshot({path:`work/reader-books/manas-${width}-${theme}.png`,fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no page overflow');
   assert.equal(await page.locator('.hdc-verse:not([translate="no"])').count(),0);

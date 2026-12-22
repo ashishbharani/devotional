@@ -36,7 +36,16 @@ try{
   assert.equal(await home.locator('[data-reader-link] input').inputValue(),base+'reader/bhagavad-gita/chapter-2/#gita-2-47','public passage sharing excludes all query parameters');
   await home.evaluate(t=>document.body.setAttribute('data-md-color-scheme',t),theme);
   await home.screenshot({path:`work/continuation/reader-${width}.png`});
+  const beforeClear=await other.evaluate(()=>localStorage.getItem('hdc-reader-v1'));
+  await other.bringToFront();
+  other.once('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/all Reader reading history/);await dialog.dismiss();});
   await other.locator('[data-reader-clear]').click();
+  assert.equal(await other.evaluate(()=>localStorage.getItem('hdc-reader-v1')),beforeClear,'cancel preserves the exact shared record');
+  assert.equal(await home.evaluate(()=>localStorage.getItem('hdc-reader-v1')),beforeClear,'cancel leaves the other tab unchanged');
+  assert.equal(await home.locator('[data-bookmark]').getAttribute('aria-pressed'),'true');
+  other.once('dialog',dialog=>dialog.accept());
+  await other.locator('[data-reader-clear]').click();
+  await home.bringToFront();
   await home.waitForFunction(()=>document.querySelector('[data-bookmark]').getAttribute('aria-pressed')==='false');
   assert.equal(await home.locator('[data-reader-size]').inputValue(),'1.5','clearing progress preserves typography');
   await home.goto(base);assert.equal(await home.locator('[data-daily-reader]').isVisible(),false);
