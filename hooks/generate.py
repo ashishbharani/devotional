@@ -2155,6 +2155,12 @@ def on_files(files, config, **kw):
             # first-install Material index; the chapter hub stays searchable,
             # and each reading page retains its original-text search control.
             files.append(File.generated(config, src, content=front_matter(title=title, hide=["toc"], search={"exclude": True}) + body))
+        from hooks.reader_study import PAGE as study_page, TITLE as study_title, page as study_body
+        # Explicit owner-approved public study edition. This is separate from
+        # reviewed translation packs, the search index and the installation shell.
+        files.append(File.generated(config, study_page + "index.md", content=front_matter(
+            title=study_title, hide=["toc"], search={"exclude": True}, robots="noindex,follow"
+        ) + "\n" + study_body()))
         for source in [*sorted(reader_data.iterdir()), *addition_assets()]:
             if source.is_file() and source.suffix in {".json", ".txt"}:
                 files.append(File.generated(config, "assets/reader-books/" + source.name, content=source.read_bytes()))

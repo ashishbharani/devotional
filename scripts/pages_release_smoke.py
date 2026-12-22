@@ -24,6 +24,7 @@ HTML_WITNESSES = {
     "reader/source-explorer/": ("reader-source-list", "source-hanuman-chalisa"),
     "tools/recording-shelf/": ("recording-shelf-start",),
     "reader/bhagavad-gita/chapter-1/": ("gita-1-1",),
+    "reader/bhagavad-gita/chapter-1-study/": ("study-gita-1-1", "study-gita-1-47"),
     "explore/": ("featured-devotion", "documented-pathways"),
     "ask-library/": ("ask-library-request",),
     "library/": ("hdc-library-query",),
@@ -41,6 +42,8 @@ HTML_WITNESSES = {
     HANUMAN: ("work-HDL2-CWID-25F980F2BD34A2107382",),
 }
 REQUIRED_LINKS = (
+    ("reader/bhagavad-gita/chapter-1/", "reader/bhagavad-gita/chapter-1-study/"),
+    ("reader/bhagavad-gita/chapter-1-study/", "reader/bhagavad-gita/chapter-1/"),
     ("tools/", "site-updates/"),
     ("site-updates/", "find/#browse-without-typing"),
     ("site-updates/", "reader/source-explorer/"),

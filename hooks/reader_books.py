@@ -697,6 +697,10 @@ def render(book, page, all_pages, meanings=None):
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            '<p>Original text · Select a passage to bookmark or mark read.</p>',
            f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts]
+    if book["id"] == "bhagavad-gita" and chapter["number"] == 1:
+        from hooks.reader_study import PAGE as study_page
+        link = relative(study_page.rstrip("/"))
+        out.insert(3, f'<p class="hdc-reader-credit"><a href="{esc(link)}">English and Hindi study translations — provisional, not independently reviewed</a></p>')
     # Keep the first original passage in reading order before optional tools.
     chapter_tools = [listen, controls(bool(export_markup)), parallel_controls, export_markup,
                      offline_gita_link(book, page, relative),
