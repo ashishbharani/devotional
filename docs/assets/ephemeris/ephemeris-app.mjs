@@ -89,7 +89,7 @@ function markup() {
           <button class="abp-btn" type="button" data-share>Copy Share Link</button>
           <label class="eph-check"><input type="checkbox" data-share-location> Include coordinates in share link</label>
         </div>
-        <p class="eph-hint"><span class="eph-hint-scroll">Scroll the table horizontally to see all columns.</span><span class="eph-hint-cards">Each planet has its own labelled card.</span> Values are displayed by truncating seconds or minutes; exported raw numbers retain engine precision.</p>
+        <p class="eph-hint"><span class="eph-hint-scroll">Scroll the table horizontally to see all columns.</span><span class="eph-hint-cards">Each planet has its own labelled card.</span><span class="eph-hint-days">Each date has labelled planetary positions.</span> Values are displayed by truncating seconds or minutes; exported raw numbers retain engine precision.</p>
         <div class="eph-scroll" tabindex="0" role="region" aria-label="Planetary positions table" data-table></div>
         <div data-lagna></div>
         <div data-events></div>
@@ -127,9 +127,9 @@ function detailedTable(result, precision) {
 
 function monthlyTable(model, detailed, precision) {
   const bodies = [...model.rows[0].result.planets, ...model.rows[0].result.modern];
-  return `<table class="eph-table eph-month"><caption>Daily planetary positions · ${escape(model.referenceTime)} · ${escape(model.timezone)}. Full raw values and UTC instants are included in CSV.</caption>
-    <thead><tr><th scope="col">Local date</th>${bodies.map((p) => `<th scope="col">${escape(p.name)}</th>`).join("")}</tr></thead>
-    <tbody>${model.rows.map(({ date, result }) => `<tr><th scope="row">${date}</th>${[...result.planets, ...result.modern].map((p) => `<td>${p.rashi.abbreviation} ${formatAngle(p.degreeInRashi, precision, 30)} ${p.speed < 0 ? "℞" : ""}${detailed ? `<small>${escape(p.nakshatra || "Tropical")} · Pada ${p.pada ?? "—"}<br>${p.speed.toFixed(6)}°/day · ${escape(p.motion)}</small>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<table class="eph-table eph-month" role="table"><caption>Daily planetary positions · ${escape(model.referenceTime)} · ${escape(model.timezone)}. Full raw values and UTC instants are included in CSV.</caption>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Local date</th>${bodies.map((p) => `<th scope="col" role="columnheader">${escape(p.name)}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${model.rows.map(({ date, result }) => `<tr role="row"><th scope="row" role="rowheader">${date}</th>${[...result.planets, ...result.modern].map((p) => `<td role="cell"><span class="eph-cell-label" aria-hidden="true">${escape(p.name)}</span>${p.rashi.abbreviation} ${formatAngle(p.degreeInRashi, precision, 30)} ${p.speed < 0 ? "℞" : ""}${detailed ? `<small>${escape(p.nakshatra || "Tropical")} · Pada ${p.pada ?? "—"}<br>${p.speed.toFixed(6)}°/day · ${escape(p.motion)}</small>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
 export function initializeEphemeris(root) {
