@@ -498,9 +498,19 @@ async function checkGalleryHistory() {
         const header = document.querySelector('.abp-navigation-shell')?.getBoundingClientRect().bottom ?? 0;
         return top >= header - 2 && top < innerHeight * .8;
       };
-      const confirmReturn = async id => {
+      const confirmReturn = async (id, stage) => {
         await page.waitForURL(onGallery);
-        await page.waitForFunction(visibleCard, id, {timeout: 15000});
+        try {
+          await page.waitForFunction(visibleCard, id, {timeout: 15000});
+        } catch (error) {
+          const state = await page.evaluate(id => {
+            const card = document.getElementById(id);
+            return {hash: location.hash, focus: document.activeElement?.id || document.activeElement?.tagName,
+              cardTop: card?.getBoundingClientRect().top, scrollY, historyLength: history.length};
+          }, id);
+          console.error('Gallery return diagnostic', {width, id, stage, ...state});
+          throw error;
+        }
         // Sample again after Material's scroll handling and lazy layout.
         await page.waitForTimeout(1000);
         assert(await page.evaluate(visibleCard, id), 'returned card must retain visible focus');
@@ -520,13 +530,26 @@ async function checkGalleryHistory() {
         assert(after <= before + 1, 'return fragment must not create extra history entries');
         if (slug === 'shantadurga') assert.equal(after, before + 1);
         await page.goBack();
-        await confirmReturn(id);
+        await confirmReturn(id, 'first Back');
         await page.goForward();
         await heading.waitFor();
         assert.equal(new URL(page.url()).pathname, new URL(gallery + slug + '/').pathname);
-        await page.goBack();
-        await confirmReturn(id);
         if (slug === 'shantadurga') {
+          // Reproduce a heading tracker replacing the fragment between
+          // popstate and the incoming render (observed in Material history).
+          await page.evaluate(path => {
+            window.addEventListener('popstate', () => {
+              if (location.pathname === path) {
+                history.replaceState(history.state, '', '#more-category-1-artwork');
+                window.__galleryHeadingRewrite = (window.__galleryHeadingRewrite || 0) + 1;
+              }
+            }, {once: true});
+          }, new URL(gallery).pathname);
+        }
+        await page.goBack();
+        await confirmReturn(id, 'second Back');
+        if (slug === 'shantadurga') {
+          assert.equal(await page.evaluate(() => window.__galleryHeadingRewrite || 0), 1);
           // A visitor scrolling away must not be pulled back by settling.
           const y = await page.evaluate(() => scrollY);
           await page.mouse.move(width / 2, 800);
@@ -540,3 +563,4 @@ async function checkGalleryHistory() {
     } finally { await context.close(); }
   }));
 }
+

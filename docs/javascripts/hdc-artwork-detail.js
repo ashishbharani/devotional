@@ -1,20 +1,31 @@
 (() => {
   'use strict';
+  let pendingHistoryReturn = null;
+  const cancelPendingHistory = () => { pendingHistoryReturn = null; };
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+    window.addEventListener(type, cancelPendingHistory, {capture: true, passive: true});
+  }
   function restoreGalleryCard() {
     // Keep the ordinary same-origin fragment usable without script. The
     // Material in-place swap can scroll without focusing the incoming card.
-    const id = /^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    const path = location.pathname;
+    if (pendingHistoryReturn && pendingHistoryReturn.path !== path) cancelPendingHistory();
+    const returning = pendingHistoryReturn;
+    const id = returning?.id || /^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
     const card = id && document.getElementById(id);
     if (!card?.matches('.dhc-art-grid > .dhc-art-return-target')) return;
     requestAnimationFrame(() => {
-      if (!card.isConnected || location.hash !== '#' + id) return;
+      if (!card.isConnected || location.pathname !== path ||
+          (returning ? pendingHistoryReturn !== returning : location.hash !== '#' + id)) return;
+      // Heading tracking may have rewritten the fragment between the history
+      // event and this render. The pending card is bound to this exact path.
+      if (returning) cancelPendingHistory();
       card.focus({preventScroll: true});
       card.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
 
       // Images, fonts and Material's history scroll may settle after the
       // in-place swap. Keep the focused return card visible only while
       // settling, and cease immediately on any new interaction.
-      const path = location.pathname;
       const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
       let stopped = false, observer, timeout;
       const checks = [];
@@ -54,11 +65,16 @@
   // recover the exact card from the artwork's authored return link before
   // Material reads the new location. No extra history entry is created.
   window.addEventListener('popstate', () => {
+    cancelPendingHistory();
     const link = Array.from(document.querySelectorAll('.md-content__inner a[href*="#gallery-card-"]'))
       .find(anchor => /^#gallery-card-[a-z0-9-]+$/.test(anchor.hash) &&
         anchor.origin === location.origin && anchor.pathname === location.pathname);
-    if (link && !/^#gallery-card-[a-z0-9-]+$/.test(location.hash)) {
-      try { history.replaceState(history.state, '', link.hash); } catch (_) { /* native Back */ }
+    if (link) {
+      const hash = /^#gallery-card-[a-z0-9-]+$/.test(location.hash) ? location.hash : link.hash;
+      pendingHistoryReturn = {path: location.pathname, id: hash.slice(1)};
+      if (location.hash !== hash) {
+        try { history.replaceState(history.state, '', hash); } catch (_) { /* native Back */ }
+      }
     }
   }, true);
   // Give the existing gallery history entry the card's fragment before a
