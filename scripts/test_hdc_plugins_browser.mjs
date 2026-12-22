@@ -124,7 +124,24 @@ try {
     await page.locator('.eph [data-calculate]').click();
     await page.waitForFunction(()=>document.querySelector('.eph [data-status]')?.textContent.startsWith('Monthly calculation complete.'),null,{timeout:60000});
     assert.ok(await page.locator('.eph [data-results]').isVisible(),'existing monthly ephemeris produces output');
-    assert.equal(await page.locator('.eph-month .eph-cell-label').count(),0,'monthly comparison keeps its existing table');
+    // Monthly values now carry a phone-only label. Desktop still presents the
+    // original wide comparison with its visible native column headers.
+    const monthly = await page.locator('.eph-month').evaluate(table => {
+      const headers = [...table.tHead.rows[0].cells];
+      const rows = [...table.tBodies[0].rows];
+      const cells = rows.flatMap(row => [...row.cells].slice(1).map((cell, index) => {
+        const label = cell.querySelector('.eph-cell-label');
+        return { matches: label?.textContent === headers[index + 1].textContent,
+          hidden: label?.getBoundingClientRect().height === 0,
+          value: [...cell.childNodes].some(node => node !== label && node.textContent.trim()) };
+      }));
+      return { rows: rows.length, columns: headers.length, display: getComputedStyle(table).display,
+        headersVisible: headers.every(header => header.getBoundingClientRect().height > 0),
+        allLabelsHidden: cells.every(cell => cell.matches && cell.hidden && cell.value) };
+    });
+    assert.equal(monthly.rows,31);
+    assert.ok(monthly.columns>=10&&monthly.display==='table'&&monthly.headersVisible&&monthly.allLabelsHidden,
+      'desktop monthly comparison remains a native table, with phone-only labels hidden: '+JSON.stringify(monthly));
     assert.deepEqual(await page.locator('.eph [name="latitude"],.eph [name="longitude"],.eph [name="timezone"]').evaluateAll(fields=>fields.map(f=>f.value)),coordinates,'all three Ephemeris modes retain the same coordinates/timezone');
   }
   for(const route of ['library/','foreword/']) {
