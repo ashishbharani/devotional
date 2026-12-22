@@ -17,8 +17,8 @@
  };
  function init(){
   const root=document.querySelector('[data-journey]');
-  // Material and pageshow can both announce the same document. Do not abort
-  // an in-flight search or reset a user's draft on a duplicate notification.
+  if(globalThis.hdcPracticeVersionCompatible?.(root||document.querySelector('[data-saved-shelf]'))===false){cleanup();return;}
+  // Duplicate notifications must preserve drafts and searches.
   if(root&&root===activeRoot)return;
   cleanup();activeRoot=root;if(!root)return;
   const controller=new AbortController(),q=s=>root.querySelector(s);let dayTimer;
@@ -52,7 +52,7 @@
    catch(_){status.textContent='Saved journey changed or is unavailable. Existing saved data and your draft have been kept.';return null;}
   }
   const on=(s,e,f)=>q(s).addEventListener(e,f,{signal:controller.signal});
-  // Confirm the same raw record; write() rechecks it.
+  // Confirm the raw record; write() rechecks.
   const eraseSlots={
    routine:{record:library,key:routineKey,opener:'[data-routine-library-remove]',fallback:'[data-routine-library]'},
    journal:{record:journey,key,opener:'[data-journal-clear]',fallback:'[data-journal]'}

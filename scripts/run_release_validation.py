@@ -67,7 +67,7 @@ STEPS = [
   ('section-shortcuts','test_section_shortcuts_browser'),
   ('festivals','test_festival_browser'),('journeys','test_journey_discovery_browser'),
   ('design-system','test_design_system_browser'),('pwa-upgrade','test_pwa_upgrade_browser'),
-  ('pwa-release','test_pwa_release_browser')]],
+  ('pwa-release','test_pwa_release_browser'),('practice-graph','test_practice_graph_browser')]],
 ]
 PROTECTED = ['data/collection.json','data/corrections.csv','data/additions.csv','data/search-registry.json',
  'docs/assets/panchang/astronomy.mjs','docs/assets/panchang/panchang-adapter.mjs',

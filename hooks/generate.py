@@ -2204,9 +2204,12 @@ def on_post_build(config, **kw):
     publish_shrine_maskable(site)
     publish_backed_shrine(site)
     bundle = None
+    practice_graph = {}
     if PRACTICE_PREVIEW:
         from scripts.stylesheet_bundle import publish_bundle
         bundle = publish_bundle(site, urlsplit(config['site_url']).path)
+        from scripts.practice_release import publish as publish_practice_graph
+        practice_graph = publish_practice_graph(site)
     tpl = (ROOT / "hooks" / "sw.template.js").read_text(encoding="utf-8")
     shell = [
         "", "offline/", "favourites/", "manifest.webmanifest", "stylesheets/abp.css", "stylesheets/feedback.css", "stylesheets/project-info.css", "stylesheets/search.css",
@@ -2242,6 +2245,7 @@ def on_post_build(config, **kw):
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
                  if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-practice-loader.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
                  and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
+    shell.extend(practice_graph)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
     # Generate the bounded UI-only retry graph before hashing/precaching.
     from scripts.panchang_retry_graph import publish as publish_panchang_retry_graph
@@ -2302,4 +2306,5 @@ def on_post_build(config, **kw):
     worker = tpl.replace("__UDHC_VERSION__", version)
     worker = worker.replace("__UDHC_SHELL__", json.dumps(shell, separators=(",", ":")))
     worker = worker.replace("__UDHC_READER_BOOKS__", reader_cache_routes)
+    worker = worker.replace("__HDC_PRACTICE_GRAPH__", json.dumps(practice_graph, separators=(",", ":")))
     (site / "sw.js").write_text(worker, encoding="utf-8")

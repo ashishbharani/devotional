@@ -4,6 +4,8 @@ const VERSION = "__UDHC_VERSION__";
 const SHELL_CACHE = `udhc-shell-${VERSION}`;
 const RUNTIME_CACHE = `udhc-runtime-${VERSION}`;
 const SHELL = __UDHC_SHELL__;
+const PRACTICE_GRAPH = __HDC_PRACTICE_GRAPH__;
+const GRAPH_CACHE = "hdc-immutable-practice-graphs-v1";
 const READER_BOOKS = new Set(__UDHC_READER_BOOKS__);
 const scopeUrl = new URL(self.registration.scope);
 const inScope = (url) => url.origin === scopeUrl.origin && url.pathname.startsWith(scopeUrl.pathname);
@@ -11,7 +13,25 @@ const shellUrls = () => SHELL.map((path) => new URL(path, scopeUrl).href);
 
 self.addEventListener("install", (event) => {
   // Never seed a new translation/engine version with still-fresh old HTTP-cache assets.
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(shellUrls().map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    await cache.addAll(shellUrls().map((url) => new Request(url, {
+      cache: "reload", integrity: PRACTICE_GRAPH[new URL(url).pathname.slice(scopeUrl.pathname.length)] || ""
+    })));
+    // Preserve exact immutable versions for already-open tabs, including
+    // after activation and rollback. Never store user records here.
+    if (Object.keys(PRACTICE_GRAPH).length) {
+      try {
+        const retained = await caches.open(GRAPH_CACHE);
+        for (const path of Object.keys(PRACTICE_GRAPH)) {
+          const url = new URL(path, scopeUrl).href;
+          const response = await cache.match(url);
+          if (response) await retained.put(url, response);
+        }
+      } catch (_) { console.warn("HDC could not retain old practice assets; current shell is intact."); }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -84,10 +104,62 @@ async function staleWhileRevalidate(request) {
   return cached || (await network) || Response.error();
 }
 
+const graphInflight = new Map();
+const GRAPH_MEMBERS = ["abp-local-state.js", "abp-practice-loader.js", "abp-practice.js", "abp-journeys.js"];
+async function verifyUnknownGraph(directory) {
+  const expected = directory.split("/").at(-1).slice("practice-".length);
+  const entries = await Promise.all(GRAPH_MEMBERS.map(async (name) => {
+    const url = new URL(directory + "/" + name, scopeUrl).href;
+    const response = await fetch(url, {cache: "reload", credentials: "same-origin"});
+    if (!response.ok || response.type !== "basic") throw Error("Practice graph unavailable");
+    const bytes = await response.clone().arrayBuffer();
+    if (bytes.byteLength > 256 * 1024) throw Error("Practice graph member exceeds budget");
+    return {name, url, response, hash: new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))};
+  }));
+  const encoded = entries.map(({name,hash}) => [new TextEncoder().encode(name), new Uint8Array([0]), hash]).flat();
+  const joined = new Uint8Array(encoded.reduce((total, item) => total + item.length, 0));
+  let offset = 0;
+  for (const item of encoded) { joined.set(item, offset); offset += item.length; }
+  const actual = [...new Uint8Array(await crypto.subtle.digest("SHA-256", joined))].map(n => n.toString(16).padStart(2,"0")).join("");
+  if (actual !== expected) throw Error("Practice graph integrity mismatch");
+  try {
+    const retained = await caches.open(GRAPH_CACHE);
+    for (const entry of entries) await retained.put(entry.url, entry.response.clone());
+  } catch (_) { /* online verified responses remain available */ }
+  return new Map(entries.map(entry => [entry.url, entry.response]));
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || !inScope(url)) return;
+  const path = url.pathname.slice(scopeUrl.pathname.length);
+  if (!url.search && /^javascripts\/practice-[0-9a-f]{64}\/abp-(?:local-state|practice-loader|practice|journeys)\.js$/.test(path)) {
+    event.respondWith((async () => {
+      try {
+        const cached = await (await caches.open(GRAPH_CACHE)).match(request)
+          || await (await caches.open(SHELL_CACHE)).match(request);
+        if (cached) return cached;
+      } catch (_) { /* safe online fallback */ }
+      // A server may have already moved to a later graph. Never substitute
+      // an unqualified script or accept a response with no integrity proof.
+      const integrity = PRACTICE_GRAPH[path] || request.integrity;
+      if (integrity) return fetch(request, {cache: "reload", integrity}).catch(() => Response.error());
+      // Chromium may omit the script integrity field from the FetchEvent.
+      // For an unfamiliar release, authenticate the complete graph against its
+      // content-addressed directory before returning any member.
+      const directory = path.slice(0,path.lastIndexOf("/"));
+      if (!graphInflight.has(directory)) {
+        const pending = verifyUnknownGraph(directory).finally(() => graphInflight.delete(directory));
+        graphInflight.set(directory,pending);
+      }
+      try {
+        const graph = await graphInflight.get(directory);
+        return graph.get(url.href)?.clone() || Response.error();
+      } catch (_) { return Response.error(); }
+    })());
+    return;
+  }
   // Full-text locale packs are optional, versioned with the site, and fetched
   // only when selected. Revalidate online; reuse that version's pack offline.
   if (url.pathname.includes("/assets/translations/") || url.pathname.includes("/assets/reader-translations/")) {
