@@ -77,11 +77,17 @@ try{
   }
   if(width<1200){
    const logo=await p.locator('.hdc-header .md-logo').boundingBox();
-   if(logo) assert.ok(hit.x+hit.width<=logo.x+.5 || hit.y+hit.height<=logo.y+.5,'compact menu does not overlap a visible Home logo');
+   assert.ok(hit.x>=width/2 && hit.x+hit.width<=width+.5,'compact menu is on the right edge');
+   if(logo) assert.ok(logo.x+logo.width<=hit.x+.5 || hit.y+hit.height<=logo.y+.5,'compact menu does not overlap a visible Home logo');
+   for(const control of await p.locator('.hdc-header .md-header__inner :is(a,button,label):visible').all()){
+    const box=await control.boundingBox();
+    if(box) assert.ok(box.x+box.width<=hit.x+.5 || box.y+box.height<=hit.y+.5 || box.y>=hit.y+hit.height-.5,'compact menu does not overlap primary header controls');
+   }
   }
   await toggle.focus();
   await p.keyboard.press('Enter');
   await p.locator('#abp-navigation').getByRole('link',{name:'Darshan',exact:true}).waitFor();
+  if(width<1200){const drawer=await p.locator('#abp-navigation').boundingBox();assert.ok(Math.abs(drawer.x+drawer.width-width)<=1,'compact directory opens against the right edge');}
   assert.ok(await p.locator('#abp-navigation .abp-navigation__item').first().isVisible());
   await p.keyboard.press('Escape');
   assert.equal(await p.locator('#abp-navigation').isVisible(),false);
@@ -97,6 +103,19 @@ try{
   await ctx.close();
   console.log(`PASS ${width}px shared rail, active destinations, direct Tools, return and optional sign-in`);
  }
+ // Real short landscape uses the same compact breakpoint with a coarse pointer.
+ const landscape=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
+ await landscape.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
+ await landscape.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+ const lp=await landscape.newPage();await lp.goto(root+'tools/');
+ const lt=lp.getByRole('button',{name:'Open menu',exact:true});await lt.waitFor();
+ const lb=await lt.boundingBox();assert.ok(lb.x>=422&&lb.x+lb.width<=844.5&&lb.width>=44&&lb.height>=44);
+ await lt.focus();await lp.keyboard.press('Enter');
+ const ld=await lp.locator('#abp-navigation').boundingBox();assert.ok(Math.abs(ld.x+ld.width-844)<=1);
+ await lp.keyboard.press('Escape');assert.ok(await lt.evaluate(el=>document.activeElement===el));
+ assert.ok(await lp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await landscape.close();
+ console.log('PASS short landscape compact menu and focus return');
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
  const p=await ctx.newPage();
  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
