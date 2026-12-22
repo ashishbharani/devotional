@@ -35,6 +35,18 @@ try {
     await p.goto(base,{waitUntil:"domcontentloaded"});
     assert(await p.locator("html[data-living-light-home]").isVisible());
     assert(await p.locator("#ghat-home-title").isVisible());
+    // All sanctuary doors have one intact, consistently proportioned thumbnail.
+    const tiles=p.locator('.atlas-tile .atlas-thumb');
+    assert.equal(await tiles.count(),5);
+    for(const tile of await tiles.all()){
+      await tile.scrollIntoViewIfNeeded();
+      assert.equal(await tile.locator('img').count(),1);
+      assert(await tile.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0&&getComputedStyle(img).objectFit==='contain';}));
+      assert(await tile.evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs(r.width/r.height-16/9)<.04;}),`Consistent complete atlas thumbnail at ${width}px`);
+    }
+    const libraryThumb=p.locator('.atlas-library .atlas-thumb img');
+    assert.deepEqual(await libraryThumb.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[480,320]);
+    assert.match(await libraryThumb.getAttribute('src'),/dhc-library-atlas-cd4788ae874d7b78[.]webp$/);
     await p.getByRole("link",{name:"Enter Darshan",exact:true}).click();
     await p.locator("#darshan").waitFor({state:"visible"});
     assert.match(await p.locator(".temple-copy>p").nth(1).innerText(),/Take a quiet moment with Shri Ganesha/);
@@ -55,6 +67,11 @@ try {
         await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,key);
         assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),"#"+key);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" "+mode+" "+key);
+        if(['find','library','panchang'].includes(key)){
+          const eyebrow=p.locator('#'+key+' .gal-copy > .eyebrow');
+          assert(await eyebrow.evaluate(el=>{const s=getComputedStyle(el);return s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.textShadow==='none';}),`Readable chamber lettering ${width}/${mode}/${key}`);
+          if(key==='panchang'&&mode==='soft')assert(await p.locator('#panchang .gal-copy > .archive-mark').evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'),`Readable calendar subtitle ${width}`);
+        }
       }
       const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
       assert.equal(await tools.getAttribute("href"),"./tools/");
@@ -65,8 +82,33 @@ try {
       await p.keyboard.press("Enter");
       await p.waitForURL(base+"tools/");
       assert(await p.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());
+      const toolsQuality=await p.evaluate(()=>{
+        const box=e=>e.getBoundingClientRect();
+        const intro=document.querySelector('.dhc-tools-intro');
+        const heading=intro.querySelector('h2'),copy=intro.querySelector('p'),update=intro.querySelector('a');
+        const summary=document.querySelector('#help-me-choose > summary');
+        const st=getComputedStyle(summary),rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+        const h=box(heading),c=box(copy),u=box(update),a=box(summary),fg=lum(st.color),bg=lum(st.backgroundColor);
+        return {h:h.toJSON(),c:c.toJSON(),u:u.toJSON(),a:a.toJSON(),contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05),background:st.backgroundColor,copyFont:getComputedStyle(copy).fontWeight};
+      });
+      assert(toolsQuality.c.y>=toolsQuality.h.y+toolsQuality.h.height-1,`Tools copy below heading ${width}/${mode}`);
+      assert(Math.abs(toolsQuality.h.x-toolsQuality.c.x)<2,`Tools title and copy aligned ${width}/${mode}`);
+      if(width<980)assert(toolsQuality.u.y>=toolsQuality.c.y+toolsQuality.c.height-1,`Small Tools update follows copy ${width}/${mode}`);
+      else assert(toolsQuality.u.x>=toolsQuality.c.x+toolsQuality.c.width-1,`Desktop Tools update occupies separate column ${mode}`);
+      assert(toolsQuality.u.height>=44&&toolsQuality.a.height>=44&&toolsQuality.contrast>=4.5,`Tools links and disclosure usable ${width}/${mode}: ${JSON.stringify(toolsQuality)}`);
+      assert.notEqual(toolsQuality.background,'rgb(255, 255, 255)','No bright white disclosure in either theme');
+      assert.equal(toolsQuality.copyFont,'400','Guidance prose does not compete with its heading');
+      assert(await p.locator('#help-me-choose > summary').evaluate(e=>parseFloat(getComputedStyle(e).borderTopLeftRadius)>0),'Closed Help corners are aligned with the card');
+      assert(await p.locator('#dhc-tools-query').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16),'Tools search input is comfortably readable');
+      assert(await p.locator('#dhc-tools-query+button').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16),'Tools search button is comfortably readable');
+      const help=p.locator('#help-me-choose');await help.locator('summary').focus();await p.keyboard.press('Enter');assert.equal(await help.evaluate(e=>e.open),true);await p.keyboard.press('Enter');assert.equal(await help.evaluate(e=>e.open),false);
       await p.goto(base,{waitUntil:"domcontentloaded"});
     }
+    await p.goto(base+'find/');
+    const findInput=p.locator('#abp-q');assert.equal(await findInput.evaluate(e=>e.matches(':invalid')),false);assert.notEqual(await findInput.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(121, 13, 32)','Pristine Find field uses the approved neutral palette');
+    await p.goto(base+'reader/');const verseIndex=p.locator('[data-reader-verse-index]');await verseIndex.waitFor({state:'visible'});
+    for(const control of await verseIndex.locator('select,button').all())assert(await control.evaluate(e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().height>=44&&parseFloat(s.fontSize)>=16;}),`Verse picker has readable touch targets at ${width}px`);
+    await verseIndex.locator('[data-reader-index-group]').selectOption('gita-2-1');await verseIndex.locator('[data-reader-index-passage]').selectOption('47');await verseIndex.locator('button').click();await p.waitForURL(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');
     await p.goto(base+"reader/bhagavad-gita/chapter-1/",{waitUntil:"domcontentloaded"});
     const firstVerse=p.locator("#gita-1-1 .hdc-verse");
     assert.match(await firstVerse.textContent(),/धर्मक्षेत्रे/);
@@ -86,6 +128,7 @@ try {
   const noJs = await browser.newPage({viewport:{width:320,height:740},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
   await noJs.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
   await noJs.goto(base,{waitUntil:"domcontentloaded"});
+  const noScriptThumb=noJs.locator('.atlas-library .atlas-thumb img');await noScriptThumb.scrollIntoViewIfNeeded();assert.equal(await noScriptThumb.evaluate(async img=>{await img.decode();return img.naturalWidth;}),480,'Library tile works without JS');
   await noJs.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true}).tap();
   await noJs.waitForURL(base+"tools/");
   assert(await noJs.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());

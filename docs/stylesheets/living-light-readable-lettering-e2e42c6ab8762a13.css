@@ -1,0 +1,20 @@
+/* Readable chamber lettering over the existing artwork. Keep the etched gold
+   marks decorative and preserve the approved scene dimensions and artwork. */
+html:not([data-clear]) :is(#find,#library,#panchang) .gal-copy>.eyebrow{
+ width:fit-content;max-width:100%;background:var(--scene);
+ box-shadow:0 0 0 .23em var(--scene);border-radius:.18rem;text-shadow:none;
+}
+@media(min-width:861px){
+ html[data-light]:not([data-clear]) :is(#find,#library,#panchang) .gallery.panorama::after{
+  background:linear-gradient(90deg,var(--scene) 5%,rgba(var(--scene-rgb),.99) 30%,rgba(var(--scene-rgb),.96) 43%,rgba(var(--scene-rgb),.80) 48%,rgba(var(--scene-rgb),.30) 54%,transparent 64%);
+ }
+}
+@media(min-width:861px){
+ html:not([data-light],[data-clear]) #library .gallery.panorama::after{
+  background:linear-gradient(90deg,var(--scene) 5%,rgba(var(--scene-rgb),.99) 23%,rgba(var(--scene-rgb),.96) 38%,rgba(var(--scene-rgb),.78) 45%,rgba(var(--scene-rgb),.30) 51%,transparent 60%);
+ }
+}
+html[data-light]:not([data-clear]) #panchang .gal-copy>.archive-mark{
+ width:fit-content;max-width:100%;background:var(--scene);box-shadow:0 0 0 .23em var(--scene);border-radius:.18rem;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
