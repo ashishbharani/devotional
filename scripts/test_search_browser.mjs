@@ -101,6 +101,17 @@ try {
     assert.equal((await context.request.get(await link.getAttribute('href'))).status(), 200);
     assert.equal(indexes.length, 2, 'indexes loaded once across queries');
     if (screenshots) await page.screenshot({ path: path.join(screenshots, `find-${scheme}-${width}.png`), fullPage: true });
+    if (width===320 && scheme==='abp-light') {
+      // Use real Find controls on the already-loaded full index, not raw engine calls.
+      for (const [query,deity] of [['श्री कृष्ण','Krishna'],['శ్రీకృష్ణ','Krishna'],['ಶ್ರೀ ಕೃಷ್ಣ','Krishna'],['শ্রী কৃষ্ণ','Krishna'],['கிருஷ்ணா','Krishna'],['ഹനുമാൻ','Hanuman']]) {
+        await input.fill(query);
+        await input.press('Enter');
+        await page.waitForFunction(({query,deity}) => new URL(location.href).searchParams.get('w')===query && document.querySelector('#abp-search-identities')?.textContent.includes(deity) && document.querySelectorAll('#abp-results tr').length>0, {query,deity},{timeout:30000});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),query);
+      }
+      assert.equal(indexes.length,2,'regional queries reuse the same catalogue assets');
+      console.log('PASS audit regional identity searches through the mobile finder');
+    }
     await input.fill('<script>alert("xss")</script>'); await input.press('Enter');
     await page.waitForTimeout(250);
     assert.equal(await page.locator('#abp-results script').count(), 0);

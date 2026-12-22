@@ -6,6 +6,7 @@ export function normalize(value) {
 }
 export const tokens = value => normalize(value).match(/[\p{L}\p{M}\p{N}]+/gu) || [];
 const phrase = value => tokens(value).join(' ');
+const devotionalHonorifics = ['shri','shree','sri','श्री','শ্রী','શ્રી','శ్రీ','ಶ್ರೀ','ஸ்ரீ','ஶ்ரீ','ശ്രീ','ਸ੍ਰੀ','ਸ਼੍ਰੀ'].map(phrase);
 const union = lists => new Set(lists.flatMap(list => [...list]));
 const intersection = (a, b) => new Set([...a].filter(value => b.has(value)));
 const broadRelations = new Set(['FORM_OF', 'REGIONAL_FORM_OF', 'MANIFESTATION_OF', 'AVATAR_OF', 'WORSHIPPED_AS']);
@@ -31,6 +32,7 @@ export class SearchEngine {
     this.entities = new Map(index.entities.map(e => [e.id, e]));
     this.nodes = new Map(index.nodes.map(n => [n.id, n]));
     this.nodeNames = index.nodes.map(n => phrase(n.name));
+    this.groupKeys = compact.places.map(place => phrase(place[2].split(' › ',1)[0]));
     this.recordedLanguages = compact.langs.map(phrase);
     this.recordedForms = compact.forms.map(phrase);
     this.formMatches = new Map(index.forms.map(form => {
@@ -88,6 +90,20 @@ export class SearchEngine {
 
   resolve(query) {
     const words = tokens(query), consumed = new Set(), matches = [];
+    // Only interpret a stand-alone devotional identity. Exact works, registered whole aliases,
+    // and queries with additional words keep the ordinary matching/constraint path.
+    const whole = words.join(' ');
+    if (!this.titleRows.has(whole) && !this.aliases.has(whole)) {
+      const prefix = devotionalHonorifics.find(name => whole.startsWith(name + ' ') || (!/^[a-z]+$/.test(name) && !whole.includes(' ') && whole.startsWith(name)));
+      if (prefix) {
+        const remainder = whole.slice(prefix.length).trim();
+        const aliases = this.aliases.get(remainder) || [];
+        const identities = aliases.filter(item => item.entity && ['verified','canonical'].includes(item.status));
+        if (identities.length && !aliases.some(item => item.work || item.form || item.languageFilter || (item.entity && !['verified','canonical'].includes(item.status)))) {
+          return { matches: identities.map(item => ({ ...item, corrected: false, input: remainder })), residual: [], words: tokens(remainder) };
+        }
+      }
+    }
     // Longest phrases first: "Shyam Baba" is not the unqualified name "Shyam".
     for (let length = Math.min(8, words.length); length >= 1; length--) {
       for (let start = 0; start + length <= words.length; start++) {
@@ -216,6 +232,12 @@ export class SearchEngine {
     const formNames = parsed.matches.filter(m => m.form).map(m => phrase(m.form));
     if (filters.form) formNames.push(phrase(filters.form));
     const languages = parsed.matches.filter(m => m.languageFilter).map(m => phrase(m.languageFilter));
+    // For identity-only discovery, prefer the existing curated devotional section
+    // to incidental title mentions without changing candidate records or relations.
+    const deityOnly = ids.length > 0 && parsed.matches.length > 0 && !parsed.residual.length && parsed.matches.every(m => m.entity);
+    const curatedGroups = identityIds => new Set([...identityIds].flatMap(id => this.entities.get(id)?.groups || []).map(phrase));
+    const primaryGroups = deityOnly ? curatedGroups(ids) : new Set();
+    const childGroups = deityOnly ? curatedGroups(childIds) : new Set();
     let candidates = workMatches.size ? workMatches : ids.length ? union([direct, parent, child]) : nodeMatches.length ? nodeRows : null;
     for (let i = 0; i < parsed.residual.length; i++) {
       const set = this.wordRows(parsed.residual[i], i === parsed.residual.length - 1);
@@ -259,8 +281,11 @@ export class SearchEngine {
         title.replace(/^(?:(?:shri|shree|sri|श्री) )+/, '') === full;
       const variant = titleMatch && !exact && !honorific &&
         /^(?:screen rendition|film rendition|commentary|explained)(?: |$)/.test(title.slice(title.indexOf(full) + full.length).trim());
-      const score = exact ? 1500 : honorific ? 1450 : variant ? 1120 : workMatches.has(index) ? 1400 : titleMatch ? 1200 : direct.has(index) ? 900 : child.has(index) ? 600 : parent.has(index) ? 300 : 500;
-      const reason = exact ? 'Exact work title' : honorific ? 'Work title with honorific' : variant ? 'Adaptation or commentary' : workMatches.has(index) ? 'Verified alternative work title' : titleMatch ? 'Work title match' : direct.has(index)
+      const group = deityOnly ? this.groupKeys[work[5]] : '';
+      const primaryGroup = deityOnly && direct.has(index) && primaryGroups.has(group);
+      const relatedGroup = deityOnly && child.has(index) && childGroups.has(group);
+      const score = exact ? 1500 : honorific ? 1450 : primaryGroup ? 1350 : relatedGroup ? 1300 : variant ? 1120 : workMatches.has(index) ? 1400 : titleMatch ? 1200 : direct.has(index) ? 900 : child.has(index) ? 600 : parent.has(index) ? 300 : 500;
+      const reason = exact ? 'Exact work title' : honorific ? 'Work title with honorific' : primaryGroup ? 'Recorded devotional section for this deity' : relatedGroup ? 'Recorded devotional section for a verified related form' : variant ? 'Adaptation or commentary' : workMatches.has(index) ? 'Verified alternative work title' : titleMatch ? 'Work title match' : direct.has(index)
         ? `Matched through alternate name: ${identities.map(e => e.matched).join(' / ')}`
         : parent.has(index) ? `Broader related deity: ${[...parentIds].map(id => this.entities.get(id).name).join(' / ')}`
         : child.has(index) ? 'Verified related devotional form' : nodeRows.has(index) ? 'Canonical section match' : 'Title, hierarchy or recorded metadata match';
