@@ -80,7 +80,9 @@ jobs:
       - name: Test owner-approved deity artwork and exact identity mappings
         run: uv run python scripts/test_deity_art.py
       - name: Test universal search coverage, graph and multilingual ranking
-        run: node scripts/test_universal_search.mjs
+        run: |
+          node scripts/test_universal_search.mjs
+          node scripts/test_search_transport.mjs
       - name: Test universal search on phones, tablets and desktops
         run: node scripts/test_search_browser.mjs
         env:
@@ -409,6 +411,9 @@ jobs:
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
+          node scripts/test_post_audit_accessibility_browser.mjs
+          node scripts/test_translation_labels_round2_browser.mjs
+          node scripts/test_search_transport_browser.mjs
           node scripts/test_round1_practice_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
           node scripts/test_reader_listen_only.mjs

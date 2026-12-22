@@ -48,5 +48,16 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+/* The legal table stays a native table, with one labelled horizontal scroll
+   region reachable by keyboard even before the theme's scripts load. */
+.md-typeset .abp-policy-table-scroll {
+  max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain;
+}
+.md-typeset .abp-policy-table-scroll .md-typeset__scrollwrap {
+  overflow: visible; margin-inline: 0;
+}
+.md-typeset .abp-policy-table-scroll:focus-visible {
+  outline: 3px solid var(--abp-focus); outline-offset: 2px;
+}
 html.abp-hc .abp-project-info,
 html.abp-hc .abp-project-footer { color: var(--abp-ink); }

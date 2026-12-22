@@ -37,7 +37,7 @@ try {
     // Check metadata on the final literal Home, not the superseded MkDocs homepage.
     const canonical="https://ashishbharani.github.io/devotional/";
     const title="Divine Hindu Cosmos";
-    const description="Divine Hindu Cosmos: sacred texts, devotional works and your local Hindu calendar.";
+    const description="Sacred texts, devotional works and local Hindu calendar.";
     const image=canonical+"assets/living-light/31adb186ec68cff4.png";
     const alt="Divine Hindu Cosmos temple gateway emblem";
     assert.equal(await p.title(),title);
@@ -48,6 +48,7 @@ try {
       ['property','og:type','website'],['property','og:site_name',title],['property','og:title',title],
       ['property','og:description',description],['property','og:url',canonical],['property','og:image',image],
       ['property','og:image:width','256'],['property','og:image:height','256'],['property','og:image:alt',alt],
+      ['name','referrer','strict-origin-when-cross-origin'],['http-equiv','Content-Security-Policy',"base-uri 'self'; object-src 'none'"],
       ['name','description',description],['name','twitter:card','summary'],['name','twitter:title',title],
       ['name','twitter:description',description],['name','twitter:image',image],['name','twitter:image:alt',alt]
     ]){

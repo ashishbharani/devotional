@@ -28,7 +28,7 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
 const base = 'http://127.0.0.1:' + server.address().port + '/devotional/';
 const index = '/devotional/search/search_index.json';
-const large = new Set([index,'/devotional/assets/works-index.json','/devotional/assets/universal-search.json']);
+const large = new Set([index,'/devotional/assets/works-index.json','/devotional/assets/universal-search.json','/devotional/assets/universal-search-lite.json']);
 const browser = await chromium.launch(process.env.HDC_CHROMIUM_EXECUTABLE ? {executablePath:process.env.HDC_CHROMIUM_EXECUTABLE,args:['--no-sandbox']} : {});
 async function context(options = {}, blockCatalogue = false) {
   const c = await browser.newContext({viewport:{width:390,height:844},...options});

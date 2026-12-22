@@ -53,6 +53,8 @@ A material change to recipients, data categories, purposes, account features or 
 
 ## 9. Processing choices at a glance
 
+<div class="abp-policy-table-scroll" role="region" aria-labelledby="9-processing-choices-at-a-glance" tabindex="0" markdown="1">
+
 | Feature | Personal data and purpose | Choice and retention |
 | --- | --- | --- |
 | Public access | Network/request metadata for delivery and security | Necessary for connecting; provider-controlled records subject to applicable retention |
@@ -62,6 +64,8 @@ A material change to recipients, data categories, purposes, account features or 
 | Location | Named city, timezone, temporary coordinates and typed query for calendar results | Manual location, deny or revoke permission; saved city may persist; search logs follow provider practices |
 | Feedback and complaints | Message, optional contact, page/link identifiers and supporting details | Submit voluntarily; retained while needed for response, compliance or claims |
 | Legal/security records | Relevant notice, verification, incident or transaction records | Retained for legal duties or proportionate lawful necessity; restricted disclosure |
+
+</div>
 
 ## 10. Rights requests and nomination
 

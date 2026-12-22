@@ -204,3 +204,20 @@ def build_search(catalogue, compact, registry_path):
                      "identitiesResearched": len(entities), "verifiedAliases": len([a for a in aliases if a["status"] == "verified"]),
                      "researchLimit": registry["research_limit"]},
     }
+
+def lite_search_transport(index):
+    """Omit losslessly derivable row postings from the interactive transport.
+
+    The original index and catalogue remain public and unchanged.  A digest
+    binds reconstructed arrays to the canonical generator output; encode
+    sort keys as UTF-16 to match JavaScript ordering even for astral text.
+    """
+    ordered = lambda entries: sorted(entries.items(), key=lambda item: item[0].encode("utf-16-be"))
+    arrays = [ordered(index["postings"]), ordered(index["nodePostings"]), [n["works"] for n in index["nodes"]]]
+    digest = sha256(json.dumps(arrays, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    return {
+        **{key: value for key, value in index.items() if key not in {"postings", "nodePostings", "nodes"}},
+        "nodes": [{key: value for key, value in n.items() if key != "works"} for n in index["nodes"]],
+        "transportVersion": 1,
+        "rebuildDigest": digest,
+    }

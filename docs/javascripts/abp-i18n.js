@@ -82,12 +82,51 @@
     return pending;
   }
   const plainText = new WeakMap(), originalAttributes = new WeakMap();
+  // The selected interface language is not a claim that every source passage
+  // has been translated. Keep authored language attributes intact and label
+  // recognizable English fallback and translated UI text at element scope.
+  const runtimeLanguages = new WeakMap();
+  const labelRuntimeLanguage = (node, language) => {
+    const previous = runtimeLanguages.get(node);
+    const attribute = node.getAttribute("lang");
+    // Never overwrite author-specified tags, or changes made by a component.
+    if (attribute !== null && previous !== attribute) {
+      runtimeLanguages.delete(node);
+      return;
+    }
+    if (!language || current === "en") {
+      if (previous && previous === attribute) node.removeAttribute("lang");
+      runtimeLanguages.delete(node);
+      return;
+    }
+    if (attribute !== language) node.setAttribute("lang", language);
+    runtimeLanguages.set(node, language);
+  };
+  function labelKeyLanguage(node, key) {
+    const translated = locales[current]?.strings[key];
+    const original = locales.en?.strings[key] || FALLBACK[key] || key;
+    labelRuntimeLanguage(node, current !== "en" && translated && translated !== original ? current : "en");
+  }
   const normalized = (value) => value.replace(/\s+/g, " ").trim().toLocaleLowerCase("en");
+  const latinSource = (value) => /[A-Za-z]{2}/.test(value) && !/[^\p{Script=Latin}\p{N}\p{P}\p{S}\p{M}\s]/u.test(value);
   const setText = (node, value) => { if (node.textContent !== value) node.textContent = value; };
   // Explicit data-i18n UI keys still apply; implicit phrases must respect source/private boundaries.
   const protectedText = 'script,style,noscript,svg,code,pre,input,textarea,option:not([value]),[contenteditable],.abp-work-title,.abp-work-original,[data-transliterate-ui],[data-category-name],.abp-account,#abp-account-summary,#abp-favourites-list,[lang="sa"],[translate="no"],.notranslate,.abp-language-grid,.abp-language-btn';
   function translatePlainText(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const elementLanguages = new Map(), authoredCache = new WeakMap();
+    function authoredLanguage(element) {
+      if (!element || element === document.documentElement) return null;
+      if (authoredCache.has(element)) return authoredCache.get(element);
+      const own = element.getAttribute("lang");
+      const language = own !== null && own !== runtimeLanguages.get(element) ? own : authoredLanguage(element.parentElement);
+      authoredCache.set(element, language);
+      return language;
+    }
+    const noteLanguage = (element, language) => {
+      if (!elementLanguages.has(element)) elementLanguages.set(element, new Set());
+      elementLanguages.get(element).add(language);
+    };
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
@@ -95,6 +134,19 @@
       const previous = plainText.get(node);
       const source = previous && node.nodeValue === previous.rendered ? previous.source : node.nodeValue;
       const entry = phraseFor(source);
+      // A known translation can inherit the selected language; an untranslated
+      // English source phrase must not be announced as Tamil, Hindi, etc.
+      // Do not guess the language of original non-Latin text, sacred names,
+      // authored-language elements, or protected/private input.
+      const authored = current !== "en" ? authoredLanguage(parent) : null;
+      if (current === "en" && runtimeLanguages.has(parent)) noteLanguage(parent, null);
+      else if (current !== "en" && source.trim() && (!authored || authored === "en")) {
+        const translated = current !== "en" && entry && normalized(entry) !== normalized(source);
+        const englishSource = latinSource(source);
+        if (translated || englishSource && (entry || previous || parent.closest("main"))) {
+          noteLanguage(parent, translated ? current : "en");
+        } else if (/\p{L}/u.test(source)) noteLanguage(parent, null);
+      }
       if (!entry && !previous) continue;
       const value = current === "en" ? source : source.match(/^\s*/)[0] + (entry || source.trim()) + source.match(/\s*$/)[0];
       if (node.nodeValue !== value) node.nodeValue = value;
@@ -111,6 +163,20 @@
         const previous = saved[attribute];
         const source = previous && value === previous.rendered ? previous.source : value;
         const entry = phraseFor(source);
+        // An attribute-only accessible name (e.g. input or image) also needs
+        // the correct language. The aria-label takes precedence over other
+        // hints, and entered input values are never read or changed.
+        if (!element.textContent.trim() && attribute !== "title" &&
+            (attribute === "aria-label" || !element.hasAttribute("aria-label"))) {
+          const authored = authoredLanguage(element);
+          if (current === "en" && runtimeLanguages.has(element)) noteLanguage(element, null);
+          else if (current !== "en" && (!authored || authored === "en")) {
+            const translated = entry && normalized(entry) !== normalized(source);
+            if (translated || latinSource(source) && (entry || previous || element.closest("main"))) {
+              noteLanguage(element, translated ? current : "en");
+            }
+          }
+        }
         if (!entry && !previous) continue;
         const rendered = current === "en" ? source : entry || source;
         if (value !== rendered) element.setAttribute(attribute, rendered);
@@ -118,6 +184,11 @@
       }
       originalAttributes.set(element, saved);
     });
+    for (const [element, languages] of elementLanguages) {
+      // Mixed direct text cannot truthfully have one language; leave it alone
+      // rather than insert wrapper markup into controls or change the source.
+      labelRuntimeLanguage(element, languages.size === 1 ? [...languages][0] : null);
+    }
   }
   let current = store.get() || "en";
   if (!order.includes(current)) current = "en";
@@ -209,15 +280,35 @@
       if (key) node.setAttribute("data-i18n", key);
     });
     root.querySelectorAll("[data-i18n]").forEach((node) => {
-      const value = t(node.getAttribute("data-i18n"));
-      if (value) setText(node, value);
+      const key = node.getAttribute("data-i18n");
+      const value = t(key);
+      if (value) {
+        setText(node, value);
+        labelKeyLanguage(node, key);
+      }
     });
-    root.querySelectorAll("[data-i18n-aria]").forEach((node) => node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria"))));
+    root.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-aria");
+      node.setAttribute("aria-label", t(key));
+      if (!node.textContent.trim()) labelKeyLanguage(node, key);
+    });
     root.querySelectorAll("[data-i18n-title]").forEach((node) => node.setAttribute("title", t(node.getAttribute("data-i18n-title"))));
-    root.querySelectorAll("[data-i18n-placeholder]").forEach((node) => node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder"))));
+    root.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-placeholder");
+      node.setAttribute("placeholder", t(key));
+      if (!node.textContent.trim() && !node.hasAttribute("aria-label")) labelKeyLanguage(node, key);
+    });
     root.querySelectorAll("[data-i18n-label]").forEach((node) => node.setAttribute("data-label", t(node.getAttribute("data-i18n-label"))));
-    root.querySelectorAll("[data-i18n-value]").forEach((node) => { setText(node, t(node.getAttribute("data-i18n-value"))); });
-    root.querySelectorAll("[data-i18n-all]").forEach((node) => { setText(node, `${t("all")} ${t(node.getAttribute("data-i18n-all"))}`); });
+    root.querySelectorAll("[data-i18n-value]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-value");
+      setText(node, t(key));
+      labelKeyLanguage(node, key);
+    });
+    root.querySelectorAll("[data-i18n-all]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-all");
+      setText(node, `${t("all")} ${t(key)}`);
+      labelKeyLanguage(node, key);
+    });
     root.querySelectorAll("[data-category-name]").forEach((node) => {
       const number = Number(node.getAttribute("data-category-name"));
       const translated = categoryNames[current]?.[number - 1];
