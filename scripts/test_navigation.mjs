@@ -375,29 +375,53 @@ async function checkCatalogueWorkControls() {
       if (dark) await page.locator("body").evaluate(el => el.setAttribute("data-md-color-scheme", "abp-dark"));
       const rows = page.locator("tbody tr[data-work-id]");
       assert.ok(await rows.count() > 15);
+      if (javaScriptEnabled) await rows.first().locator("th.w > .abp-feedback-report").waitFor();
       const metrics = await rows.evaluateAll(nodes => nodes.slice(0, 15).map(row => {
         const link = row.querySelector("th.w > a");
         const save = row.querySelector("th.w > .abp-favourite");
         const source = row.querySelector("th.w > details > summary");
+        const reporter = row.querySelector("th.w > .abp-feedback-report");
         const box = el => {const r = el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height};};
-        return {link:box(link),save:box(save),source:box(source),id:row.dataset.workId,href:link.href};
+        return {link:box(link),save:box(save),source:box(source),reporter:reporter?box(reporter):null,id:row.dataset.workId,href:link.href};
       }));
       const overlaps = (a,b) => Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x) > .1
         && Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y) > .1;
       for (const row of metrics) {
         const minimum = touch ? 44 : 24;
-        for (const box of [row.link,row.save,row.source]) {
+        const controls = [row.link,row.save,row.source,...(row.reporter?[row.reporter]:[])];
+        for (const box of controls) {
           assert.ok(box.width >= minimum-.01 && box.height >= minimum-.01,
             `Work control target too small at ${width}px: ${JSON.stringify(row)}`);
           assert.ok(box.x >= 0 && box.x+box.width <= width+1);
         }
-        assert.ok(!overlaps(row.link,row.save) && !overlaps(row.link,row.source) && !overlaps(row.save,row.source),
-          `Work controls overlap at ${width}px: ${JSON.stringify(row)}`);
+        for (let i=0;i<controls.length;i++) for (let j=i+1;j<controls.length;j++) {
+          assert.ok(!overlaps(controls[i],controls[j]),
+            `Work controls overlap at ${width}px: ${JSON.stringify(row)}`);
+        }
         assert.match(row.href,/^https:\/\/www\.youtube\.com\/results\?/);
       }
       // Stress long unbroken Indic + Latin title on the actual row without
       // changing the catalogue source or its protected link.
       const first = rows.first(), title = first.locator(".abp-work-title");
+      if (touch && javaScriptEnabled) {
+        // Reproduce late insertion by temporarily detaching/reinserting the
+        // actual reporter. Its neighbour must not jump beneath a tap.
+        const geometry = await first.evaluate(row => {
+          const link=row.querySelector("th.w > a"), save=row.querySelector("th.w > .abp-favourite");
+          const reporter=row.querySelector("th.w > .abp-feedback-report"), source=row.querySelector("th.w > details > summary");
+          const read=()=>[link,save,source].map(el=>{
+            const r=el.getBoundingClientRect(), parent=row.getBoundingClientRect();
+            return [r.x-parent.x,r.y-parent.y,r.width,r.height];
+          });
+          reporter.remove();
+          const without=read();
+          link.after(reporter);
+          const withReport=read();
+          return {without,withReport};
+        });
+        assert.deepEqual(geometry.withReport,geometry.without,
+          `Late report control moved an existing target at ${width}px`);
+      }
       const original = await title.textContent();
       const href = await first.locator("th.w > a").getAttribute("href");
       await title.evaluate(el => {el.textContent = "श्रीगणेशमङ्गलस्तोत्रमहागणपतिगणनाथस्तवनसंग्रहLongUnbrokenDevotionalWorkTitle";});

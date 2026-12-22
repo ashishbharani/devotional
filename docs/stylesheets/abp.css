@@ -1070,13 +1070,15 @@ html { scroll-padding-top: 3.4rem; }
 @media (pointer: coarse) {
   .md-typeset .abp-table .w > .abp-favourite { width: 44px; height: 44px; }
 }
-/* In the existing compact cards, reserve a separate column for the save
-   button. Let Latin and Indic titles wrap without touching that target. */
+/* In compact cards, keep the full title width, then reserve an action
+   row for link reporting and saving. The reporter is added after load;
+   explicit grid rows prevent that insertion from moving the save target. */
 @media screen and (max-width: 60em) {
-  .md-typeset .abp-table tbody th.w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .15rem .35rem; }
-  .md-typeset .abp-table .w > a { min-inline-size: 0; }
-  .md-typeset .abp-table .w > .abp-favourite { float: none; margin-inline-start: 0; }
-  .md-typeset .abp-table .w > .abp-work-evidence { grid-column: 1 / -1; }
+  .md-typeset table.abp-table tbody tr > th.w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .15rem .35rem; }
+  .md-typeset .abp-table .w > a { min-inline-size: 0; grid-column: 1 / -1; grid-row: 1; }
+  .md-typeset .abp-table .w > .abp-feedback-report { grid-column: 1; grid-row: 2; justify-self: start; margin: 0; }
+  .md-typeset .abp-table .w > .abp-favourite { float: none; margin-inline-start: 0; grid-column: 2; grid-row: 2; justify-self: end; }
+  .md-typeset .abp-table .w > .abp-work-evidence { grid-column: 1 / -1; grid-row: 3; }
 }
 .md-typeset .abp-directory__results li { display: flex; align-items: stretch; gap: .35rem; }
 .md-typeset .abp-directory__results li > a { flex: 1; min-width: 0; }
