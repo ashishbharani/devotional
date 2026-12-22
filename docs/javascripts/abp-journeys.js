@@ -52,6 +52,54 @@
    catch(_){status.textContent='Saved journey changed or is unavailable. Existing saved data and your draft have been kept.';return null;}
   }
   const on=(s,e,f)=>q(s).addEventListener(e,f,{signal:controller.signal});
+  // Confirm the same raw record; write() rechecks it.
+  const eraseSlots={
+   routine:{record:library,key:routineKey,opener:'[data-routine-library-remove]',fallback:'[data-routine-library]'},
+   journal:{record:journey,key,opener:'[data-journal-clear]',fallback:'[data-journal]'}
+  };
+  const erasePanel=kind=>q('[data-journey-erase-panel="'+kind+'"]');
+  for(const kind of Object.keys(eraseSlots)){const panel=erasePanel(kind);if(panel)panel.hidden=true;q(eraseSlots[kind].opener)?.setAttribute('aria-expanded','false');}
+  const snapshotForErase=slot=>{
+   if(!slot.record||slot.record.dirty)throw Error();
+   const raw=localStorage.getItem(slot.key),value=slot.record.get();
+   if(localStorage.getItem(slot.key)!==raw||slot.record.dirty)throw Error();
+   return {raw,value};
+  };
+  function finishErase(kind,restoreFocus=true){
+   const slot=eraseSlots[kind],panel=erasePanel(kind);if(!slot.pending)return;
+   slot.pending=null;panel.hidden=true;
+   const opener=q(slot.opener);opener.setAttribute('aria-expanded','false');
+   if(restoreFocus)(opener.disabled?q(slot.fallback):opener).focus();
+  }
+  function askErase(kind,details){
+   const slot=eraseSlots[kind],panel=erasePanel(kind);
+   if(!panel){status.textContent='Reload before erasing saved data.';return;}
+   if(slot.pending){panel.querySelector('[data-journey-erase-cancel]').focus();return;}
+   try{const snapshot=snapshotForErase(slot);
+    const target=details(snapshot.value);if(!target)return;
+    finishErase(kind==='routine'?'journal':'routine',false);
+    slot.pending={raw:snapshot.raw,...target};panel.hidden=false;q(slot.opener).setAttribute('aria-expanded','true');
+    panel.querySelector('[data-journey-erase-cancel]').focus();
+   }catch(_){status.textContent='Nothing was erased or removed. Saved data unavailable.';}
+  }
+  function verifiedErase(kind){
+   const slot=eraseSlots[kind],pending=slot.pending;if(!pending||pending.stale)throw Error();
+   const actual=snapshotForErase(slot);
+   if(actual.raw!==pending.raw)throw Error();
+   return {pending,value:actual.value};
+  }
+  function wireErase(kind,confirm){
+   const panel=erasePanel(kind);if(!panel)return;
+   const cancel=()=>{finishErase(kind);status.textContent='Cancelled. Nothing changed.';};
+   panel.querySelector('[data-journey-erase-cancel]').addEventListener('click',cancel,{signal:controller.signal});
+   panel.querySelector('[data-journey-erase-confirm]').addEventListener('click',()=>{
+    if(!eraseSlots[kind].pending)return;
+    try{confirm(verifiedErase(kind));}catch(_){status.textContent='Nothing was erased or removed. Data or draft changed.';}
+    finally{finishErase(kind);}
+   },{signal:controller.signal});
+   panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();cancel();}},{signal:controller.signal});
+  }
+
   const referencesList=q('[data-routine-references]'),referenceStatus=q('[data-routine-reference-status]');
   let source,sourcePromise,referenceRun=0,searchRun=0;
   const previousWorks=new Map(),previousRequests=new Map();
@@ -145,7 +193,7 @@
    const requestedRoutine=new URLSearchParams(location.hash.slice(1)).get('routine');
    renderLibrary(requestedRoutine);
    if(requestedRoutine&&q('[data-routine-library]').value){applyRoutine();q('#saved-routine').scrollIntoView({block:'start'});}
-   on('[data-routine-library]','change',applyRoutine);
+   on('[data-routine-library]','change',()=>{finishErase('routine',false);applyRoutine();});
    let lastRoutineSave=null;
    on('[data-routine-library-save]','click',()=>{
     const rows=latestLibrary(),name=q('[data-routine-name]').value.trim().slice(0,120),minutes=Number(q('[data-routine-minutes]').value);if(!rows)return;
@@ -158,10 +206,34 @@
     const id=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
     if(saveLibrary([...rows,{id,...draft}],id))lastRoutineSave={fingerprint,at:now,id};
    });
-   on('[data-routine-library-remove]','click',()=>{const rows=latestLibrary(),id=q('[data-routine-library]').value;if(rows&&id)saveLibrary(rows.filter(r=>r.id!==id));});
+   on('[data-routine-library-remove]','click',()=>askErase('routine',value=>{
+    const id=q('[data-routine-library]').value,selected=value.routines.find(row=>row.id===id);
+    if(!selected){status.textContent='No selected saved routine. Nothing removed.';return null;}
+    erasePanel('routine').querySelector('[data-journey-erase-description]').textContent='Remove only “'+selected.name+'” from the saved library? Your draft, active routine, journal and log stay.';
+    return {id};
+   }));
+   wireErase('routine',({pending,value})=>{
+    if(q('[data-routine-library]').value!==pending.id||!value.routines.some(row=>row.id===pending.id))throw Error();
+    const result=library.write({...value,routines:value.routines.filter(row=>row.id!==pending.id)},{allowVisitOnly:false});
+    if(!result.persisted){status.textContent='Saved routine could not be removed. Draft and data kept.';return;}
+    routines=result.value.routines;renderLibrary();status.textContent='Saved routine removed. Other data and drafts kept.';
+   });
   }
   on('[data-journey-save]','click',()=>{const current=latest();if(!current)return;const result=save({...current,name:q('[data-routine-name]').value,minutes:Number(q('[data-routine-minutes]').value),journal:q('[data-journal-consent]').checked?q('[data-journal]').value:'',...(referencesDirty?{references:draftReferences}:{})});if(result)setReferences(result.value.references||[],false);});
-  on('[data-journal-clear]','click',()=>{const current=latest();if(!current||!save({...current,journal:''}))return;q('[data-journal]').value='';q('[data-journal-consent]').checked=false;});
+  const journalDraft=()=>({note:q('[data-journal]').value,consent:q('[data-journal-consent]').checked});
+  on('[data-journal-clear]','click',()=>askErase('journal',value=>{
+   if(!value.journal){status.textContent='No saved journal. Draft kept.';return null;}
+   return {draft:journalDraft()};
+  }));
+  wireErase('journal',({pending,value})=>{
+   const draft=journalDraft();if(draft.note!==pending.draft.note||draft.consent!==pending.draft.consent)throw Error();
+   const result=journey.write({...value,journal:''},{allowVisitOnly:false});
+   if(!result.persisted){status.textContent='Saved journal could not be erased. Draft and data kept.';return;}
+   const keepDraft=draft.note!==value.journal;state=result.value;sessionOnly=false;summary();
+   if(!keepDraft)q('[data-journal]').value='';
+   q('[data-journal-consent]').checked=false;
+   status.textContent=keepDraft?'Saved journal erased. Draft kept; consent unchecked.':'Saved journal erased. Other data kept.';
+  });
   on('[data-session-record]','click',()=>{const current=latest(),minutes=Number(q('[data-routine-minutes]').value);if(current&&[5,10,20].includes(minutes))save({...current,sessions:[...current.sessions,{at:new Date().toISOString(),minutes,...(current.references?.length?{references:current.references.map(({type,id,done})=>({type,id,done:done===true}))}:{})}]});});
   if(q('[data-journey-load]'))on('[data-journey-load]','click',()=>{
    try{
@@ -171,7 +243,7 @@
     const rawJourney=localStorage.getItem(key),rawLibrary=localStorage.getItem(routineKey);
     // Probe using each record's validator without mutating its current visit-only state.
     journey.check(rawJourney);library.check(rawLibrary);
-    state=journey.reload(rawJourney);routines=library.reload(rawLibrary).routines;sessionOnly=false;setReferences(state.references||[],false);
+    for(const kind of Object.keys(eraseSlots))finishErase(kind,false);state=journey.reload(rawJourney);routines=library.reload(rawLibrary).routines;sessionOnly=false;setReferences(state.references||[],false);
     q('[data-routine-name]').value=state.name;q('[data-routine-minutes]').value=state.minutes;q('[data-journal]').value=state.journal;q('[data-journal-consent]').checked=Boolean(state.journal);
     renderLibrary();start();summary();q('[data-journey-load]').hidden=true;status.textContent='Saved changes loaded. The previous draft has been replaced.';
    }catch(_){status.textContent='Saved changes could not be loaded. Your current draft has been kept.';}
@@ -190,7 +262,7 @@
    });
   }
   window.addEventListener('storage',event=>{
-   if([key,routineKey,null].includes(event.key)){if(event.key===key||event.key===null)journey?.changed();if(event.key===routineKey||event.key===null)library?.changed();status.textContent='Journey changed in another tab. Reload to load it; your current draft has been kept. Or choose Load saved changes to replace this draft.';if(q('[data-journey-load]'))q('[data-journey-load]').hidden=false;}
+   if([key,routineKey,null].includes(event.key)){for(const slot of Object.values(eraseSlots))if(slot.pending&&(event.key===slot.key||event.key===null))slot.pending.stale=true;if(event.key===key||event.key===null)journey?.changed();if(event.key===routineKey||event.key===null)library?.changed();status.textContent='Journey changed in another tab. Reload to load it; your current draft has been kept. Or choose Load saved changes to replace this draft.';if(q('[data-journey-load]'))q('[data-journey-load]').hidden=false;}
    if(['abp-japa-state-v1','hdc-reader-v1',null].includes(event.key))summary();
   },{signal:controller.signal});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root.isConnected)summary();},{signal:controller.signal});
