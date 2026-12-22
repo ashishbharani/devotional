@@ -23,7 +23,7 @@
     try { worker.postMessage({ ...message, id }); }
     catch (error) { stopWorker(error); }
   });
-  async function fetchPair(cache) {
+  async function fetchPair(cache, indexName) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 55000);
     const json = async name => {
@@ -33,7 +33,7 @@
       return { value: JSON.parse(raw), raw };
     };
     try {
-      const [works, index] = await Promise.all([json('works-index.json'), json('universal-search.json')]);
+      const [works, index] = await Promise.all([json('works-index.json'), json(indexName)]);
       if (!crypto.subtle) throw new Error('Search integrity verification requires HTTPS');
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(works.raw));
       const actual = [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -43,45 +43,59 @@
       controller.abort();
     }
   }
+  async function matchingPair(indexName) {
+    // A release may briefly mix old/new cached responses. Reload once and
+    // never combine different canonical catalogue identities.
+    const pair = await fetchPair('default', indexName) || await fetchPair('reload', indexName);
+    if (!pair) throw new Error('Search assets are from different versions; retry shortly');
+    return pair;
+  }
+  async function prepare(pair) {
+    const {compact, index} = pair;
+    let enginePromise;
+    const localEngine = () => {
+      if (!enginePromise) enginePromise = Promise.all([
+        import(new URL('javascripts/search-core.mjs', base)),
+        import(new URL('javascripts/search-transport.mjs', base)),
+      ]).then(async ([{SearchEngine}, {expandSearchIndex}]) => new SearchEngine(compact, await expandSearchIndex(compact,index)))
+        .catch(error => { enginePromise = null; throw error; });
+      return enginePromise;
+    };
+    const fallbackSearch = async (query, filters) => (await localEngine()).search(query, filters);
+    if (typeof Worker !== 'undefined') {
+      try {
+        const active = worker = new Worker(new URL('javascripts/search-worker.mjs', base), { type: 'module' });
+        active.onmessage = ({ data }) => {
+          if (worker !== active) return;
+          const request = pending.get(data?.id);
+          if (!request) return;
+          pending.delete(data.id);
+          clearTimeout(request.timer);
+          data.error ? request.reject(new Error(data.error)) : request.resolve(data.result);
+        };
+        active.onerror = active.onmessageerror = () => {
+          if (worker === active) stopWorker(new Error('Search worker could not respond'));
+        };
+        await call({ type: 'init', compact, index });
+      } catch (error) { stopWorker(error); }
+    }
+    // Validate the reconstruction before reporting readiness even when a
+    // worker cannot start. The full canonical pair is a bounded compatibility
+    // fallback for corrupt or unavailable compact transports.
+    if (!worker) await localEngine();
+    const search = async (query, filters) => {
+      if (worker) {
+        try { return await call({ type: 'search', query, filters }); }
+        catch { /* Keep the typed request and finish with the local engine. */ }
+      }
+      return fallbackSearch(query, filters);
+    };
+    return {compact,index,search,base};
+  }
   async function load() {
     if (!loading) loading = (async () => {
-      // A release can briefly mix old and new cached responses. Retry both
-      // together once, but never search against an unmatched catalogue.
-      const pair = await fetchPair('default') || await fetchPair('reload');
-      if (!pair) throw new Error('Search assets are from different versions; retry shortly');
-      const {compact, index} = pair;
-      let enginePromise;
-      const fallbackSearch = async (query, filters) => {
-        if (!enginePromise) enginePromise = import(new URL('javascripts/search-core.mjs', base))
-          .then(({SearchEngine}) => new SearchEngine(compact, index))
-          .catch(error => { enginePromise = null; throw error; });
-        return (await enginePromise).search(query, filters);
-      };
-      if (typeof Worker !== 'undefined') {
-        try {
-          const active = worker = new Worker(new URL('javascripts/search-worker.mjs', base), { type: 'module' });
-          active.onmessage = ({ data }) => {
-            if (worker !== active) return;
-            const request = pending.get(data?.id);
-            if (!request) return;
-            pending.delete(data.id);
-            clearTimeout(request.timer);
-            data.error ? request.reject(new Error(data.error)) : request.resolve(data.result);
-          };
-          active.onerror = active.onmessageerror = () => {
-            if (worker === active) stopWorker(new Error('Search worker could not respond'));
-          };
-          await call({ type: 'init', compact, index });
-        } catch (error) { stopWorker(error); }
-      }
-      const search = async (query, filters) => {
-        if (worker) {
-          try { return await call({ type: 'search', query, filters }); }
-          catch { /* Keep the typed request and finish with the local engine. */ }
-        }
-        return fallbackSearch(query, filters);
-      };
-      return { compact, index, search, base };
+      try { return await prepare(await matchingPair('universal-search-lite.json')); }
+      catch (_) { return prepare(await matchingPair('universal-search.json')); }
     })().catch(error => { loading = null; throw error; });
     return loading;
   }

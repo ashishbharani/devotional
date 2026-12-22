@@ -420,6 +420,76 @@
           "status": "verified",
           "confidence": 0.95,
           "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "કૃષ્ણ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/gujarati/chalisa/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "શ્રી કૃષ્ણ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/gujarati/chalisa/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "શ્રીકૃષ્ણ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/gujarati/ashtaka/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "கிருஷ்ண",
+          "type": "TRANSLITERATION",
+          "language": "ta",
+          "script": "Taml",
+          "source": "https://sssbalvikas.in/ta/courses/group-i/govinda-krishna-vittale-bhajan-ta/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ਕ੍ਰਿਸ਼ਨ",
+          "type": "TRANSLITERATION",
+          "language": "pa",
+          "script": "Guru",
+          "source": "https://punjabipedia.org/topic.aspx?txt=%E0%A8%95%E0%A9%8D%E0%A8%B0%E0%A8%BF%E0%A8%B6%E0%A8%A8",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ",
+          "type": "TRANSLITERATION",
+          "language": "pa",
+          "script": "Guru",
+          "source": "https://punjabipedia.org/topic.aspx?txt=%E0%A8%95%E0%A9%8D%E0%A8%B0%E0%A8%BF%E0%A8%B6%E0%A8%A8",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ਸ਼੍ਰੀ ਕ੍ਰਿਸ਼ਨ",
+          "type": "TRANSLITERATION",
+          "language": "pa",
+          "script": "Guru",
+          "source": "https://punjabipedia.org/topic.aspx?txt=%E0%A8%95%E0%A9%8D%E0%A8%B0%E0%A8%BF%E0%A8%B6%E0%A8%A8",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
         }
       ]
     },
@@ -856,6 +926,36 @@
           "status": "verified",
           "confidence": 0.95,
           "scope": "devotional identity"
+        },
+        {
+          "text": "ગણેશ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/gujarati/ganesha/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "શ્રીગણેશ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/gujarati/ganesha/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "શ્રી ગણેશ",
+          "type": "TRANSLITERATION",
+          "language": "gu",
+          "script": "Gujr",
+          "source": "https://sanskritdocuments.org/doc_ganesha/gaurikRitaMherambastotram-gu.pdf#page=2",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
         }
       ]
     },
@@ -1354,6 +1454,36 @@
           "status": "verified",
           "confidence": 0.95,
           "scope": "devotional identity"
+        },
+        {
+          "text": "Maa Durga",
+          "type": "DEVOTIONAL_TITLE",
+          "language": "hi",
+          "script": "Latn",
+          "source": "https://www.pmindia.gov.in/hi/news_updates/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A7%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%A8%E0%A5%87-%E0%A4%B2%E0%A5%8B%E0%A4%97%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A5%8B-15/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "माँ दुर्गा",
+          "type": "DEVOTIONAL_TITLE",
+          "language": "hi",
+          "script": "Deva",
+          "source": "https://www.pmindia.gov.in/hi/news_updates/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A7%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%A8%E0%A5%87-%E0%A4%B2%E0%A5%8B%E0%A4%97%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A5%8B-15/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "मां दुर्गा",
+          "type": "DEVOTIONAL_TITLE",
+          "language": "hi",
+          "script": "Deva",
+          "source": "https://www.pmindia.gov.in/hi/news_updates/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A7%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%A8%E0%A5%87-%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A4%BE-%E0%A4%95/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
         }
       ]
     },
@@ -1506,9 +1636,13 @@
       "aliases": [
         "Mantram",
         "मंत्र",
-        "मन्त्र"
+        "मन्त्र",
+        "ਮੰਤਰ"
       ],
-      "source": "https://sanskritdocuments.org/sanskrit/index.php"
+      "source": "https://sanskritdocuments.org/sanskrit/index.php",
+      "alias_sources": {
+        "ਮੰਤਰ": "https://punjabipedia.org/topic.aspx?txt=%E0%A8%AE%E0%A9%B0%E0%A8%A4%E0%A8%B0"
+      }
     },
     {
       "name": "Mahamantra",
@@ -1624,9 +1758,17 @@
       "name": "Bhajan",
       "aliases": [
         "Bhajana",
-        "भजन"
+        "भजन",
+        "ಭಜನೆ",
+        "பஜனை",
+        "ਭਜਨ"
       ],
-      "source": "https://sanskritdocuments.org/sanskrit/index.php"
+      "source": "https://sanskritdocuments.org/sanskrit/index.php",
+      "alias_sources": {
+        "ಭಜನೆ": "https://sssbalvikas.in/kn/courses/group-i/govinda-krishna-vittale-bhajan-kn/",
+        "பஜனை": "https://sssbalvikas.in/ta/courses/group-i/govinda-krishna-vittale-bhajan-ta/",
+        "ਭਜਨ": "https://punjabipedia.org/topic.aspx?txt=%E0%A8%AD%E0%A8%9C%E0%A8%A8"
+      }
     },
     {
       "name": "Kirtan",
@@ -2067,6 +2209,54 @@
       ],
       "source": "https://sanskritdocuments.org/kannada/sahasranama/",
       "scope": "Search title alias for Sanskrit catalogue entries with this exact title and form. Not proof that entries are the same edition or recording."
+    },
+    {
+      "title": "Om Namah Shivaya",
+      "form": "MANTRA",
+      "names": [
+        "ॐ नमः शिवाय",
+        "ओम नमः शिवाय"
+      ],
+      "source": "https://isha.sadhguru.org/mahashivratri/hi/shiva/om-namah-shivaya-in-hindi/",
+      "scope": "Search title transliteration for exact recorded catalogue title and form group only; separate languages, editions and recordings remain separate records."
+    },
+    {
+      "title": "Om Namah Shivaya",
+      "form": "BHAJAN",
+      "names": [
+        "ॐ नमः शिवाय",
+        "ओम नमः शिवाय"
+      ],
+      "source": "https://isha.sadhguru.org/mahashivratri/hi/shiva/om-namah-shivaya-in-hindi/",
+      "scope": "Search title transliteration for exact recorded catalogue title and form group only; separate languages, editions and recordings remain separate records."
+    },
+    {
+      "title": "Om Namah Shivaya",
+      "form": "UNDETERMINED DEVOTIONAL SONG",
+      "names": [
+        "ॐ नमः शिवाय",
+        "ओम नमः शिवाय"
+      ],
+      "source": "https://isha.sadhguru.org/mahashivratri/hi/shiva/om-namah-shivaya-in-hindi/",
+      "scope": "Search title transliteration for exact recorded catalogue title and form group only; separate languages, editions and recordings remain separate records."
+    },
+    {
+      "title": "Namah Shivaya",
+      "form": "UNDETERMINED DEVOTIONAL SONG",
+      "names": [
+        "नमः शिवाय"
+      ],
+      "source": "https://isha.sadhguru.org/mahashivratri/hi/shiva/om-namah-shivaya-in-hindi/",
+      "scope": "Search title transliteration for exact recorded catalogue title and form group only; separate languages, editions and recordings remain separate records."
+    },
+    {
+      "title": "Jai Shri Ram",
+      "form": "MEDIA SONGS",
+      "names": [
+        "जय श्री राम"
+      ],
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210194&lang=1&reg=3",
+      "scope": "Search title transliteration for exact recorded catalogue title and form group only; separate languages, editions and recordings remain separate records."
     }
   ],
   "proposed": [

@@ -234,3 +234,33 @@ assert.equal(engine.search('श्री हनुमान',{language:-1}).hits
 assert.equal(engine.search('శ్రీ zzqqxxauditabsentword').hits.length,0);
 assert.ok(engine.search('శ్రీ కృష్ణ',{country:'unverified'}).hits.every(h=>engine.countryCodes(compact.works[h.index]).length===0));
 console.log('PASS audit regional honorific aliases, ambiguity, filters and recorded devotional section priority');
+
+// Second post-release search audit: compound honorifics and curated relevance.
+for (const [query, id, group] of [['શ્રી ગણેશ','ganesha','GANESHA'],['શ્રી કૃષ્ણ','krishna','KRISHNA'],['ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ','krishna','KRISHNA'],['माँ दुर्गा','durga','DURGA'],['मां दुर्गा','durga','DURGA'],['Maa Durga','durga','DURGA']]) {
+  const r=engine.search(query); assert.ok(r.hits.length && r.identities.some(e=>e.id==='deity:'+id),query);
+  assert.deepEqual(r.parsed.residual,[],query);assert.ok(r.hits.slice(0,5).some(h=>auditGroup(h.index)===group),query);
+  assert.equal(engine.search(query+' zzqqxxauditabsentword').hits.length,0,query);
+}
+const caseIds = q => engine.search(q).hits.map(h=>compact.works[h.index][6]).sort();
+for (const query of ['Shri Krishna bhajan','Sri Krishna bhajan','कृष्ण भजन','श्री कृष्ण भजन','ಶ್ರೀ ಕೃಷ್ಣ ಭಜನೆ','ಕೃಷ್ಣ ಭಜನೆ','கிருஷ்ண பஜனை','ਸ੍ਰੀ ਕ੍ਰਿਸ਼ਨ ਭਜਨ','శ్రీ కృష్ణ భజన','কৃষ্ণ ভজন']) {
+  const r=engine.search(query);assert.deepEqual(r.parsed.residual,[],query);assert.ok(r.parsed.forms.includes('bhajan'),query);assert.equal(auditGroup(r.hits[0].index),'KRISHNA',query);
+  assert.deepEqual(caseIds(query),caseIds('Krishna bhajan'),query+': identical IDs independent of script/honorific');
+  assert.equal(engine.search(query+' zzqqxxauditabsentword').hits.length,0);
+}
+for (const query of ['Sri Krishna devotional works','prayers for Shri Krishna','prayers for Sri Krishna']) assert.deepEqual(caseIds(query),caseIds('Krishna'),query);
+for (const [query,group] of [['Shiva kavach','SHIVA / MAHESH'],['Ganesh aarti','GANESHA'],['Krishna kavach','KRISHNA'],['Durga stotra','DURGA']]) {
+  const r=engine.search(query), p=r.hits.find(h=>auditGroup(h.index)===group&&h.reason==='Recorded devotional section for this deity');
+  assert.ok(r.hits.length,query);assert.ok(r.hits.slice(0,5).some(h=>auditGroup(h.index)===group),query);
+  if (p) assert.ok(r.hits.every(h=>h.reason!=='Work title match'||h.score<p.score),query+': primary curated subject above incidental mentions');
+  for (const i of engine.titleRows.get(tokens(query).join(' '))||[])assert.ok(r.hits.some(h=>h.index===i&&h.score===1500),query+': all exact titles preserved');
+}
+for(const [query,title] of [['ॐ नमः शिवाय','Om Namah Shivaya'],['ओम नमः शिवाय','Om Namah Shivaya'],['नमः शिवाय','Namah Shivaya'],['जय श्री राम','Jai Shri Ram']]) {
+  const r=engine.search(query), expected=engine.titleRows.get(tokens(title).join(' '));assert.ok(expected.length&&r.hits.length,query);
+  assert.deepEqual(r.hits.map(h=>h.index).sort((a,b)=>a-b),[...expected].sort((a,b)=>a-b),query+': all exact recorded title IDs, no guessed editions');
+  assert.ok(r.hits.every(h=>h.reason==='Verified alternative work title'&&h.score===1400),query);
+  assert.equal(engine.search(query,{language:-1}).hits.length,0,query+': unavailable language never broadens');
+}
+const compoundHindi=engine.search('find Shri Krishna bhajans in Hindi',{category:1,country:'IN'}); assert.ok(compoundHindi.hits.length);assert.ok(compoundHindi.hits.every(h=>auditGroup(h.index)&&compact.places[compact.works[h.index][5]][1]===1&&engine.countryCodes(compact.works[h.index]).includes('IN')&&tokens(compact.langs[compact.works[h.index][2]]).includes('hindi')));
+assert.ok(engine.search('Sri Balaji bhajan').identities.length>1,'honorific compound preserves ambiguity');
+assert.equal(engine.search('Sri zzqqxxauditabsentword bhajan').hits.length,0);
+console.log('PASS second-audit compound and multilingual search, exact work title aliases, subject relevance and constrained IDs');

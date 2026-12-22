@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.check_i18n import audit_catalogue  # noqa: E402
-from scripts.search_index import build_search  # noqa: E402
+from scripts.search_index import build_search, lite_search_transport  # noqa: E402
 from hooks.royal_home import hero, discovery, closing, daily_darshan, home_destinations  # noqa: E402
 from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
@@ -961,7 +961,7 @@ def page_hindu_calendar(d):
         '<button type="button" class="abp-btn" data-month-next>Next Month →</button></div>'
         + panchang_status()
         + f'<div class="abp-panchang-calendar__weekdays" aria-hidden="true">{weekdays}</div>'
-        '<div class="abp-panchang-calendar__grid" data-calendar-grid aria-label="Hindu monthly calendar"></div>'
+        '<div class="abp-panchang-calendar__grid" data-calendar-grid role="group" aria-label="Hindu monthly calendar"></div>'
         '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p>'
         '<h2 id="monthly-calendar-location" tabindex="-1">Location and calendar settings</h2>'
         + panchang_location_controls("calendar")
@@ -2165,7 +2165,7 @@ def on_files(files, config, **kw):
     _discovery_filters = discovery_filters(compact_data) if PRACTICE_PREVIEW else ""
     search = build_search(d, compact_data, ROOT / "data" / "search-registry.json")
     graph = search.pop("edges")
-    for name, value in (("universal-search.json", search), ("identity-graph.json", graph)):
+    for name, value in (("universal-search.json", search), ("universal-search-lite.json", lite_search_transport(search)), ("identity-graph.json", graph)):
         files.append(File.generated(config, "assets/" + name, content=json.dumps(value, ensure_ascii=False, separators=(",", ":"))))
     if not files.get_file_from_path("offline.md"):
         offline_meta = {"title": "You are offline", "hide": ["navigation", "toc"]}
@@ -2279,7 +2279,7 @@ def on_post_build(config, **kw):
         for target in sorted((site / "assets" / "reader-translations").rglob("*.json")):
             signature.update(target.relative_to(site).as_posix().encode())
             signature.update(target.read_bytes())
-    for name in ("works-index.json", "universal-search.json", *(("section-shortcuts.json",) if PRACTICE_PREVIEW else ())):
+    for name in ("works-index.json", "universal-search.json", "universal-search-lite.json", *(("section-shortcuts.json",) if PRACTICE_PREVIEW else ())):
         signature.update((site / "assets" / name).read_bytes())
     for target in sorted((site / "assets" / "legacy-work-refs").glob("*.json")):
         signature.update(target.read_bytes())

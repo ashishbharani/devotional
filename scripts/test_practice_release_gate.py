@@ -104,7 +104,7 @@ assert 'assets/i18n.json' in shell, 'PR56 base interface dictionary is available
 for code in ('hi', 'mr', 'gu', 'bn', 'pa', 'te', 'kn', 'ml', 'ta'):
     assert f'assets/translations/{code}.json' not in shell, 'full language packs remain selected-language, on-demand assets'
 assert any(asset.startswith('assets/javascripts/workers/search.') for asset in shell) == enabled
-assert 'assets/works-index.json' not in shell and 'assets/universal-search.json' not in shell, 'large universal payload pair remains on demand'
+assert 'assets/works-index.json' not in shell and 'assets/universal-search.json' not in shell and 'assets/universal-search-lite.json' not in shell, 'large universal payload pair remains on demand'
 assert 'data-panchang-view="summary"' in home, 'existing Daily Darshan must remain'
 japa = (site / 'japa-counter/index.html').read_text(encoding='utf-8')
 assert ('data-japa-history-enabled' in japa) == enabled

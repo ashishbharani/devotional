@@ -31,7 +31,7 @@ try {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const page = await context.newPage(), errors = [], indexes = [];
     page.on('pageerror', e => errors.push(e.message));
-    page.on('request', r => { if (/assets\/(works-index|universal-search)\.json$/.test(r.url())) indexes.push(r.url()); });
+    page.on('request', r => { if (/assets\/(works-index|universal-search(?:-lite)?)\.json$/.test(r.url())) indexes.push(r.url()); });
     await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
     await page.goto(base + 'find/?w=bake+bihari');
     await page.locator('body').evaluate((el, value) => el.setAttribute('data-md-color-scheme', value), scheme);
@@ -182,7 +182,7 @@ try {
     await context.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
     const page = await context.newPage(), full = [], lightweight = new Set();
     page.on('request', r => {
-      if (/assets\/(works-index|universal-search)\.json$/.test(r.url())) full.push(r.url());
+      if (/assets\/(works-index|universal-search(?:-lite)?)\.json$/.test(r.url())) full.push(r.url());
       const key = new URL(r.url()).pathname;
       if (/\/(?:assets\/exact-find\/[0-9a-f]{16}\/[0-9a-f]{2}|search\/search_index)\.json$/.test(key)) lightweight.add(key.slice('/devotional/'.length));
     });

@@ -307,11 +307,13 @@ html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-th
 .hdc-panchang-orientation .abp-panchang__selected-date { margin:.4rem 0 .15rem; }
 .hdc-panchang-orientation .abp-panchang__note { margin:.2rem 0 .7rem; }
 .hdc-panchang-glance {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem;
+  display:flex; flex-wrap:wrap; gap:.5rem;
   margin:.8rem 0; font-family:var(--abp-sans);
 }
 .hdc-panchang-glance > div {
-  min-width:0; padding:.55rem; background:var(--abp-paper-2);
+  /* Wrap by available space and current text size, not viewport alone.
+     Stretch remaining cards to fill their row without reordering labels. */
+  flex:1 1 7rem; min-inline-size:min(100%,7rem); padding:.55rem; background:var(--abp-paper-2);
   border:1px solid var(--abp-gold); border-radius:10px;
 }
 .hdc-panchang-glance dt { font-size:.65rem; color:var(--abp-ink-3); }
@@ -324,10 +326,6 @@ html.abp-still .hdc-threshold[data-hdc-cinematic] :is(.udhc-hero-art img,.hdc-th
 .hdc-panchang-compare__grid select { background:var(--abp-row); color:var(--abp-ink); border:1px solid currentColor; border-radius:.35rem; padding:.3rem; font:inherit; }
 .hdc-panchang-compare__grid :is(select,button):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .hdc-panchang-compare__grid > article { align-self:stretch; padding:.65rem; border-radius:.4rem; background:var(--abp-row); }
-@media (max-width:370px) {
-  .hdc-panchang-glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .hdc-panchang-glance > div:last-child { grid-column:1/-1; }
-}
 
 /* Results and the first book, not their filters, lead the mobile journey. */
 .md-typeset .abp-finder .abp-finder__controls { grid-template-columns:minmax(0,1fr); margin-block-end:.3rem; }

@@ -450,6 +450,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       const unavailable = document.createElement("span");
       unavailable.className = "abp-panchang-calendar__day is-unavailable";
       unavailable.textContent = String(day);
+      unavailable.setAttribute("role", "group");
       unavailable.setAttribute("aria-label", `${longDate(value, state.location)} unavailable: ${result.warnings.join(" ")}`);
       grid.append(unavailable);
     }

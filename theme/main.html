@@ -19,6 +19,8 @@
 {#- Mobile-first head: notch-aware viewport, normal browser icons, per-scheme browser chrome colour -#}
 {% block site_meta %}
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="{{ social_description | e }}">
   <meta name="author" content="{{ config.site_author }}">

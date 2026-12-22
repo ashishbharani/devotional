@@ -28,6 +28,62 @@ def context_for(page, categories):
     return "Site reference"
 
 
+
+# These describe the existing visible content, not any promised outcomes or
+# unreviewed editions. Keep authored descriptions unless they are the old
+# shared legal-policy placeholder.
+LEGAL_PLACEHOLDER = "Current operative policy of Divine Hindu Cosmos."
+LEGAL_DESCRIPTIONS = {
+    "legal/browser.md": "Browser data, local storage, location and sharing: see how Divine Hindu Cosmos uses device records and how to manage or erase them.",
+    "legal/copyright.md": "Copyright, licensing and rights-holder policy: attribution, permitted access, permissions and the process for reporting claimed infringement.",
+    "legal/disclaimer.md": "Read the devotional and Panchang disclaimer, including religious context, accuracy limits, external sources and non-professional-advice guidance.",
+    "legal/editorial.md": "Editorial standards for Divine Hindu Cosmos: source provenance, translation and reading tools, AI use, cultural context and correction procedures.",
+    "legal/grievance.md": "How to submit a grievance to Divine Hindu Cosmos, what information to provide and how routing, review, decisions and further remedies work.",
+    "legal/privacy.md": "Divine Hindu Cosmos privacy policy: data categories, sign-in, processing choices, retention, deletion, rights requests and contact procedures.",
+    "legal/security.md": "Security and accessibility policy: availability, responsible vulnerability reporting, incident response, inclusion and assistance.",
+    "legal/terms.md": "Terms of use and acceptable use: permitted access, account and local-data responsibilities, submissions, service limitations and user rights.",
+}
+ROOT_DESCRIPTIONS = {
+    "offline.md": "Offline access to Divine Hindu Cosmos: open saved or previously cached devotional pages, or reconnect to reach resources that are not on your device.",
+    "panchang.md": "Explore the daily Hindu Panchang for your chosen date and location, including sunrise, tithi, nakshatra, timings and supported observances.",
+    "hindu-calendar.md": "Browse the Hindu monthly calendar with tithi and supported observances by civil month; choose a date to open its daily Panchang.",
+    "date-converter.md": "Convert between Gregorian and Hindu lunar dates by location and calendar convention, including Vikram Samvat, masa, paksha and tithi.",
+    "legend.md": "Read the publication legend explaining how devotional collection entries are presented, then browse the catalogue.",
+    "rules.md": "Read the reconciliation rules applied in compiling the devotional catalogue and consult the publication legend.",
+    "library.md": "Browse the Scriptures and Books Library, with links to source editions and clearly distinguished text or recording searches.",
+    "vrat-katha-parayan.md": "Browse Vrat Katha and Parayan within the devotional reference, with its catalogue entries and navigation.",
+    "master-index.md": "Find devotional works by category, deity, tradition or form in the Divine Hindu Cosmos catalogue.",
+    "find.md": "Search the devotional catalogue by work title, deity, tradition, form or language and open matching entries and source links.",
+    "ask-library.md": "Use Ask Library to find existing devotional catalogue entries and their recorded references; it does not invent missing works.",
+    "a-z.md": "Browse the alphabetical index of devotional works and named subjects in the Divine Hindu Cosmos catalogue.",
+    "japa-counter.md": "Use the Japa Counter to keep track of devotional repetitions and manage your practice count.",
+    "favourites.md": "Open saved devotional works and manage the favourites list, including optional account synchronization.",
+    "tools/indian-ephemeris/index.md": "Calculate planetary positions for the current instant, a chosen date and time or monthly samples, with timezone and ayanamsha settings.",
+    "tools/feedback/index.md": "Suggest a devotional work, report a correction or describe a technical problem to help improve Divine Hindu Cosmos.",
+    "tools/art-gallery/index.md": "Browse devotional illustrations in the artwork gallery, opening each subject to view its artwork and associated details.",
+    "reader/verse-index/index.md": "Choose a scripture, chapter and passage in the Sacred Reader verse index; numbering follows the hosted edition.",
+}
+
+
+def content_description(page, brand):
+    src = page.file.src_uri
+    title = page.meta.get("hdc_document_title") or page.title
+    if src in ROOT_DESCRIPTIONS:
+        return ROOT_DESCRIPTIONS[src]
+    if page.meta.get("abp_category") and title:
+        return f"Browse {title} in {page.meta['abp_category']} on {brand}."
+    parts = src.split("/")
+    if parts[0] == "reader" and len(parts) >= 3 and title:
+        if len(parts) > 3 and parts[2].startswith("chapter-"):
+            return f"Read {title} in Sacred Reader, with the hosted original-language text, edition attribution and passage navigation."
+        if len(parts) == 3 and parts[2] == "index.md":
+            return f"Explore {title} in Sacred Reader. Choose a reading section and consult the hosted edition details."
+    if src.startswith("tools/art-gallery/") and title:
+        return f"View {title} in the devotional artwork gallery, with the illustration, artwork details and reuse information."
+    # Do not invent page-specific features for an unfamiliar new route.
+    # The sitemap metadata regression will detect an unhandled generic route.
+    return None
+
 def on_env(env, *, config, files):
     """Leave page.title, headings, breadcrumbs and canonical URLs unchanged."""
     pages = [file.page for file in files.documentation_pages() if file.page is not None]
@@ -73,11 +129,16 @@ def on_env(env, *, config, files):
         if title != base[src]:
             page.meta["hdc_document_title"] = title
     for page in pages:
-        if not page.is_homepage and not noindex(page.meta) and not page.meta.get("description"):
-            title = page.title or ""
-            category = page.meta.get("abp_category")
-            if category and title:
-                page.meta["hdc_search_description"] = f"Browse {title} in {category} on {brand}."
+        if page.is_homepage or noindex(page.meta):
+            continue
+        src = page.file.src_uri
+        description = page.meta.get("description")
+        if description == LEGAL_PLACEHOLDER and src in LEGAL_DESCRIPTIONS:
+            page.meta["description"] = LEGAL_DESCRIPTIONS[src]
+        elif not description:
+            generated_description = content_description(page, brand)
+            if generated_description:
+                page.meta["hdc_search_description"] = generated_description
     public = {page.url: page.meta.get("hdc_author_language") for page in pages
               if page.canonical_url and not noindex(page.meta)}
     variants = alternates(json.loads(ALTERNATES.read_text(encoding="utf-8")), public)
@@ -94,6 +155,10 @@ def on_post_build(*, config):
     base = str(config["site_url"])
     locs = ET.parse(site / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
     publish_feed = any(loc.text == base + SITE_UPDATES for loc in locs)
+    # Project-subdirectory robots.txt is an advisory sitemap pointer only.
+    # Crawlers read governing robots rules from the origin root, which is not
+    # controlled by this project Pages deployment. Do not add block rules.
+    (site / "robots.txt").write_text(f"Sitemap: {base}sitemap.xml\n", encoding="utf-8")
     for path, content in generated_resources(base, publish_feed=publish_feed).items():
         target = site / path
         target.parent.mkdir(parents=True, exist_ok=True)

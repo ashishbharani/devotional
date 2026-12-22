@@ -1,5 +1,6 @@
 """Verify canonical/indexable output invariants on the actual site build."""
 import gzip
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -13,15 +14,33 @@ NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 class Head(HTMLParser):
     def __init__(self, text):
         super().__init__()
-        self.meta, self.links = {}, []
+        self.meta, self.links, self.structured, self.title = {}, [], [], ""
+        self.in_title, self.in_jsonld = False, False
         self.feed(text.partition("</head>")[0])
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
         if tag == "meta":
-            self.meta.setdefault(attrs.get("name", attrs.get("property")), []).append(attrs.get("content", ""))
+            self.meta.setdefault(attrs.get("name", attrs.get("property", attrs.get("http-equiv"))), []).append(attrs.get("content", ""))
         if tag == "link":
             self.links.append(attrs)
+        if tag == "title":
+            self.in_title = True
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.in_jsonld = True
+            self.structured.append("")
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_jsonld:
+            self.structured[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "script":
+            self.in_jsonld = False
 
 
 def indexed_paths(site):
@@ -39,6 +58,7 @@ def indexed_paths(site):
 
 def main():
     count = 0
+    seen = {}
     for url, path in indexed_paths(Path("site")):
         head = Head(path.read_text(encoding="utf-8"))
         robots = re.split(r"[\s,]+", " ".join(head.meta.get("robots", [])).casefold())
@@ -48,10 +68,33 @@ def main():
         canonical = [v.get("href") for v in head.links if v.get("rel") == "canonical"]
         assert canonical == [url], (path, canonical, url)
         assert head.meta["og:description"] == head.meta["twitter:description"] == descriptions, path
+        description = descriptions[0]
+        assert description != "Current operative policy of Divine Hindu Cosmos.", path
+        if url != BASE:
+            assert not description.startswith("A Pan-India Multilingual Devotional Reference"), path
+        normalized = " ".join(description.split()).casefold()
+        assert normalized not in seen, (description, seen.get(normalized), path)
+        seen[normalized] = path
+        assert head.meta["referrer"] == ["strict-origin-when-cross-origin"], path
+        assert head.meta["Content-Security-Policy"] == ["base-uri 'self'; object-src 'none'"], path
+        assert head.meta["og:title"] == head.meta["twitter:title"] == [head.title], path
+        entries = [json.loads(value) for value in head.structured]
+        webpages = [entry for entry in entries if entry.get("@type") == "WebPage"]
+        assert len(webpages) == 1, path
+        assert webpages[0]["name"] == head.title and webpages[0]["url"] == url, path
+        if "description" in webpages[0]:
+            assert webpages[0]["description"] == description, path
         count += 1
+    assert (Path("site") / "robots.txt").read_text(encoding="utf-8") == f"Sitemap: {BASE}sitemap.xml\n"
+    # The intentionally narrow CSP does not constrain script, styles, workers,
+    # audio, images, forms or connects. Prove no released document depends on
+    # an embedded legacy object or an alternate URL base.
+    legacy_markup = re.compile(r"<(?:base|object|embed)(?:[\s/>])", re.IGNORECASE)
+    for path in Path("site").rglob("*.html"):
+        assert not legacy_markup.search(path.read_text(encoding="utf-8")), path
     sample = Path("site/categories/01-deities-sub-deities-and-divine-forms/agni/index.html")
     assert "Browse AGNI" in Head(sample.read_text(encoding="utf-8")).meta["description"][0]
-    print(f"PASS Growth technical SEO: {count} sitemap routes, exact canonical and description metadata")
+    print(f"PASS Growth technical SEO: {count} sitemap routes, exact canonical, title, unique descriptions, social and WebPage metadata")
 
 
 if __name__ == "__main__":

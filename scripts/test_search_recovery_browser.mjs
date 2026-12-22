@@ -8,7 +8,7 @@ try {
  await context.route('**/*',async route=>{
   const url=route.request().url();
   if(!url.startsWith(base))return route.abort();
-  if(url.endsWith('/assets/universal-search.json')&&++indexRequests===1)
+  if(url.endsWith('/assets/universal-search-lite.json')&&++indexRequests===1)
     return route.fulfill({json:{compactDigest:'stale index test'}});
   return route.continue();
  });
@@ -40,7 +40,7 @@ try {
   await c.route('**/*',route=>{
    const url=route.request().url();
    if(!url.startsWith(base))return route.abort();
-   if(disconnected && /\/(works-index|universal-search)\.json$/.test(url))return route.abort();
+   if(disconnected && /\/(works-index|universal-search(?:-lite)?)\.json$/.test(url))return route.abort();
    return route.continue();
   });
   await c.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>!window.__fixtureOffline,configurable:true}));
@@ -87,7 +87,7 @@ try {
   await serverContext.route('**/*',route=>{
    const url=route.request().url();
    if(!url.startsWith(base)) return route.abort();
-   if(unavailable && url.endsWith('/assets/universal-search.json')) {
+   if(unavailable && /\/assets\/universal-search(?:-lite)?\.json$/.test(url)) {
     failures++;
     return route.fulfill({status:503,body:'Temporarily unavailable'});
    }
