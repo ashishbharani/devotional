@@ -688,6 +688,51 @@ try {
   assert.deepEqual(syncErrors, []);
   await unified.close();
   console.log("PASS unified city: homepage, daily, monthly, ephemeris, persistence, cross-tab and manual/share privacy");
+  // Monthly ephemeris: enlarged phone text must keep every value tied
+  // to its planet and date without sticky columns consuming the viewport.
+  await Promise.all([320, 390, 1440].map(async (width) => {
+    const context = await browser.newContext({ viewport: { width, height: 950 }, reducedMotion: "reduce", serviceWorkers: "block" });
+    try {
+      await context.addInitScript(() => localStorage.setItem("abp-a11y", JSON.stringify({ text: 3, motion: true })));
+      const page = await context.newPage();
+      await page.goto(base + "tools/indian-ephemeris/");
+      await page.locator(".eph-table--instant").waitFor({ timeout: 60000 });
+      await page.getByRole("tab", { name: "Monthly Ephemeris" }).click();
+      await page.locator("[role=tab][aria-selected=true]").filter({ hasText: "Monthly Ephemeris" }).waitFor();
+      await page.locator("input[name=month]").fill("2026-12");
+      await page.getByRole("button", { name: "Generate Month" }).click();
+      await page.locator(".eph-month").waitFor({ timeout: 60000 });
+      for (const detailed of [false, true]) {
+        if (detailed) await page.locator("input[name=detailed]").check();
+        const result = await page.evaluate(() => {
+          const table = document.querySelector(".eph-month"), region = table.closest(".eph-scroll");
+          const headers = [...table.tHead.rows[0].cells].map((cell) => cell.textContent);
+          const bounds = region.getBoundingClientRect();
+          const cells = [...table.tBodies[0].rows].flatMap((row) => [...row.cells].slice(1).map((cell, index) => {
+            const label = cell.querySelector(".eph-cell-label"), box = cell.getBoundingClientRect(), labelBox = label?.getBoundingClientRect();
+            return { match: label?.textContent === headers[index + 1], visible: Boolean(labelBox?.width && labelBox?.height),
+              fits: cell.scrollWidth <= cell.clientWidth + 1 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
+              semantic: cell.getAttribute("role") === "cell" && label?.getAttribute("aria-hidden") === "true" };
+          }));
+          return { rows: table.tBodies[0].rows.length, count: cells.length, matching: cells.every((cell) => cell.match && cell.semantic),
+            visible: cells.every((cell) => cell.visible), hidden: cells.every((cell) => !cell.visible), fit: cells.every((cell) => cell.fits),
+            noOverflow: region.scrollWidth <= region.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+            display: getComputedStyle(table).display, hint: document.querySelector(".eph-hint:has(.eph-hint-days)").innerText };
+        });
+        assert.equal(result.rows, 31);
+        assert.ok(result.count >= 279 && result.matching, JSON.stringify(result));
+        if (width < 600) {
+          assert.ok(result.visible && result.fit && result.noOverflow, JSON.stringify(result));
+          assert.match(result.hint, /Each date has labelled planetary positions/);
+        } else {
+          assert.equal(result.display, "table");
+          assert.ok(result.hidden);
+          assert.match(result.hint, /Scroll the table horizontally/);
+        }
+      }
+      console.log(`PASS monthly ephemeris ${width}px: every date and planet, standard and detailed mobile labels or desktop comparison`);
+    } finally { await context.close(); }
+  }));
   await testLocationWorkflow(browser, base);
 
   // Simulate an already-installed older deployment, then update the real SW.
