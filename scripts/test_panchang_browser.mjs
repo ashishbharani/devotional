@@ -88,12 +88,131 @@ async function testEngineDependencyRecovery() {
   console.log("PASS failed engine dependency leaves no stale tithis and restarts the worker in place");
 }
 
+async function testUIImportGraphRecovery() {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  try {
+    const page = await context.newPage();
+    let failedDependency = 0;
+    const alternateRequests = new Set();
+    page.on("request", request => {
+      const name = new URL(request.url()).pathname.split("/").pop();
+      if (/\.retry(?:-fallback)?\.mjs$/.test(name)) alternateRequests.add(name);
+    });
+    await page.route("**/assets/panchang/settings.mjs", (route) => {
+      failedDependency++;
+      return failedDependency === 1 ? route.fulfill({ status: 503 }) : route.continue();
+    });
+    await page.goto(base + "panchang/?date=2026-10-03");
+    const view = page.locator('[data-panchang-view="full"]');
+    const origin = await page.evaluate(() => performance.timeOrigin);
+    const retry = view.getByRole("button", { name: "Retry Panchang", exact: true });
+    await retry.waitFor();
+    await view.locator("[data-panchang-change-city]").click();
+    assert.equal(await view.locator("[data-hdc-panchang-settings]").evaluate(node => node.open), true);
+    await retry.press("Enter");
+    await page.waitForFunction(() => {
+      const status = document.querySelector("[data-panchang-status]");
+      return status?.dataset.state === "ready" || status?.dataset.state === "error";
+    }, null, {timeout: 60000});
+    assert.equal(await view.locator("[data-panchang-status]").getAttribute("data-state"), "ready", "the failed static dependency needs a new module identity");
+    assert.equal(await page.evaluate(() => performance.timeOrigin), origin);
+    assert.equal(await view.locator("[data-hdc-panchang-settings]").evaluate(node => node.open), true);
+    assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-03");
+    assert.match(await view.locator('[data-panchang-field="sunrise"]').first().innerText(), /\d+:\d{2}/);
+    assert.equal(failedDependency, 1);
+    assert.deepEqual([...alternateRequests].sort(), [
+      "calendar-export", "date-time", "festival-links", "festival-list", "festival-rules",
+      "location-controls", "panchang-app", "panchang-client", "panchang-display", "settings",
+    ].map(name => name + ".retry.mjs").concat("settings.retry-fallback.mjs").sort());
+    console.log("PASS static UI dependency failure recovers using the bounded alternate UI graph in place");
+  } finally {
+    await context.close();
+  }
+}
+
+async function testSharedSessionSettingsRecovery() {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  try {
+    const page = await context.newPage();
+    await page.route("**/assets/panchang/location-controls.mjs", route => route.fulfill({status: 503}));
+    await page.goto(base + "panchang/?date=2026-10-03");
+    const view = page.locator('[data-panchang-view="full"]');
+    const retry = view.getByRole("button", {name: "Retry Panchang", exact: true});
+    await retry.waitFor();
+    const saved = await page.evaluate(async () => {
+      // An earlier ephemeris view can have a session-only setting in the
+      // canonical module even if a separate Panchang dependency failed.
+      const settings = await import("../assets/panchang/settings.mjs");
+      const before = localStorage.getItem(settings.STORAGE_KEY);
+      settings.saveSettings({location: {...settings.DEFAULT_LOCATION, name:"Synthetic session location", id:"synthetic-session"}, convention:"purnimanta"}, {persist:false});
+      return before;
+    });
+    await retry.press("Enter");
+    await ready(page);
+    assert.match(await view.locator('[data-panchang-field="location"]').innerText(), /Synthetic session location/);
+    assert.equal(await view.locator("[data-panchang-setting=convention]").innerText(), "Purnimanta");
+    assert.equal(await page.evaluate(() => localStorage.getItem("abp-panchang-settings-v1")), saved);
+    console.log("PASS alternate settings graph reuses canonical session-only state without persisting it");
+  } finally {
+    await context.close();
+  }
+}
+
+async function testCachedUIImportGraphRecovery() {
+  const context = await browser.newContext({ serviceWorkers: "allow" });
+  try {
+    const page = await context.newPage();
+    const url = base + "panchang/?date=2026-10-03";
+    await page.goto(url);
+    await ready(page);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await page.reload();
+    await ready(page);
+    // Set a synthetic city and calendar convention through the ordinary UI.
+    const view = page.locator('[data-panchang-view="full"]');
+    await view.locator("[data-panchang-change-city]").click();
+    await view.locator("[data-panchang-location]").fill("Mumbai, Maharashtra");
+    await page.waitForFunction(() => /Mumbai/.test(document.querySelector('[data-panchang-field="location"]')?.textContent));
+    await view.locator("[data-panchang-convention]").selectOption("purnimanta");
+    await ready(page);
+    const before = await view.locator('[data-panchang-field="sunrise"]').first().innerText();
+    const saved = await page.evaluate(() => localStorage.getItem("abp-panchang-settings-v1"));
+    // Simulate corruption of one *original* shell module. The alternate
+    // graph must be available in the same versioned shell without network.
+    const removed = await page.evaluate(async () => {
+      const shell = (await caches.keys()).find(name => name.startsWith("udhc-shell-"));
+      const cache = await caches.open(shell);
+      const original = new URL("../assets/panchang/settings.mjs", location.href).href;
+      const alternate = new URL("../assets/panchang/settings.retry.mjs", location.href).href;
+      return { deleted: await cache.delete(original), alternate: !!(await cache.match(alternate)) };
+    });
+    assert.deepEqual(removed, { deleted: true, alternate: true });
+    await context.setOffline(true);
+    await page.reload();
+    const origin = await page.evaluate(() => performance.timeOrigin);
+    const retry = view.getByRole("button", { name: "Retry Panchang", exact: true });
+    await retry.waitFor();
+    await retry.press("Enter");
+    await ready(page);
+    assert.equal(await page.evaluate(() => performance.timeOrigin), origin);
+    assert.equal(await page.evaluate(() => localStorage.getItem("abp-panchang-settings-v1")), saved);
+    assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-03");
+    assert.match(await view.locator('[data-panchang-field="location"]').innerText(), /Mumbai/);
+    assert.equal(await view.locator("[data-panchang-setting=convention]").innerText(), "Purnimanta");
+    assert.equal(await view.locator('[data-panchang-field="sunrise"]').first().innerText(), before);
+    console.log("PASS cached UI graph recovery offline preserves city, convention and identical sunrise");
+  } finally {
+    await context.close();
+  }
+}
+
 async function testBoundedBootRetry() {
   const context = await browser.newContext({ serviceWorkers: "block" });
   try {
     const page = await context.newPage();
     let imports = 0;
-    await page.route("**/assets/panchang/panchang-app.mjs*", (route) => {
+    await page.route(/\/assets\/panchang\/panchang-app(?:\.retry)?\.mjs(?:\?.*)?$/, (route) => {
       imports++;
       return route.fulfill({ status: 503 });
     });
@@ -116,7 +235,7 @@ async function testSectionRecovery() {
     const page = await context.newPage();
     let entryRequests = 0;
     let workerRequests = 0;
-    await page.route("**/assets/panchang/panchang-app.mjs*", (route) => {
+    await page.route(/\/assets\/panchang\/panchang-app(?:\.retry)?\.mjs(?:\?.*)?$/, (route) => {
       entryRequests += 1;
       return entryRequests === 1 ? route.fulfill({ status: 503 }) : route.continue();
     });
@@ -159,7 +278,18 @@ async function testSectionRecovery() {
 }
 
 try {
+  if (process.env.PANCHANG_GRAPH_ONLY) {
+    await testUIImportGraphRecovery();
+    await testSharedSessionSettingsRecovery();
+    await testCachedUIImportGraphRecovery();
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    process.exit(0);
+  }
   if (process.env.PANCHANG_RECOVERY_ONLY) {
+    await testUIImportGraphRecovery();
+    await testSharedSessionSettingsRecovery();
+    await testCachedUIImportGraphRecovery();
     await testSectionRecovery();
     await testEngineDependencyRecovery();
     await testBoundedBootRetry();
@@ -252,6 +382,9 @@ try {
     await new Promise((resolve) => server.close(resolve));
     process.exit(0);
   }
+  await testUIImportGraphRecovery();
+  await testSharedSessionSettingsRecovery();
+  await testCachedUIImportGraphRecovery();
   await testSectionRecovery();
   await testEngineDependencyRecovery();
   await testBoundedBootRetry();
