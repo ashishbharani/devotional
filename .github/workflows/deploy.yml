@@ -38,7 +38,9 @@ jobs:
         with:
           enable-cache: true
       - name: Test guest privacy and explicit account restoration
-        run: node --test scripts/test_firebase_guest_boundary.mjs
+        run: |
+          node --test scripts/test_firebase_guest_boundary.mjs
+          node scripts/test_favourites_sync_browser.mjs
       - name: Test Panchang calculations and reference fixtures
         run: node scripts/test_panchang.mjs
       - name: Test ephemeris timezone boundaries and native Swiss golden fixtures

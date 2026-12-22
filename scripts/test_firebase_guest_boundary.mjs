@@ -11,17 +11,21 @@ const key = "udhc-last-favourite-scope";
 const ready = () => new Promise(resolve => setImmediate(resolve));
 
 function app(mode, { storageError = false, error = false } = {}) {
-  const loaded = [], events = [];
+  const loaded = [], events = [], calls = [];
+  const fixture = { metadata: {}, beforeRead: null, afterCommit: null };
   const user = { uid: "fixture-user" };
   const window = {
     abpFirebaseConfig: { apiKey: "fixture-key", authDomain: "fixture.invalid", projectId: "fixture", appId: "fixture" },
     localStorage: { getItem(name) { assert.equal(name, key); if (storageError) throw Error("blocked"); return mode; } },
   };
-  const auth = {};
+  const auth = { currentUser: null };
   let authListener;
   const authMock = {
     getAuth: () => auth, setPersistence: async () => {}, browserLocalPersistence: {},
-    onAuthStateChanged: (_auth, cb) => { authListener = cb; queueMicrotask(() => cb(mode === "fixture-user" ? user : null)); },
+    onAuthStateChanged: (_auth, cb) => {
+      authListener = next => { auth.currentUser = next; cb(next); };
+      queueMicrotask(() => authListener(mode === "fixture-user" ? user : null));
+    },
     GoogleAuthProvider: class { setCustomParameters(value) { assert.equal(value.prompt, "select_account"); } },
     signInWithPopup: async () => { authListener(user); return { user }; },
     signOut: async () => authListener(null),
@@ -31,11 +35,26 @@ function app(mode, { storageError = false, error = false } = {}) {
     if (error) throw Error("network fixture");
     if (url.endsWith("firebase-app.js")) return { initializeApp: () => ({}) };
     if (url.endsWith("firebase-auth.js")) return authMock;
-    return { getFirestore: () => ({}) };
+    return {
+      getFirestore: () => ({}),
+      collection: (_db, ...path) => path,
+      doc: (_db, ...path) => path,
+      getDocs: async () => { throw Error("untrusted cache read"); },
+      getDocsFromServer: async path => {
+        calls.push(["read", path]);
+        if (fixture.beforeRead) await fixture.beforeRead();
+        return { docs: [{ id: "synthetic-work", data: () => ({ title: "Synthetic" }) }], metadata: fixture.metadata };
+      },
+      writeBatch: () => ({
+        set: (path, record) => calls.push(["set", path, record.id]),
+        delete: path => calls.push(["delete", path]),
+        commit: async () => { calls.push(["commit"]); if (fixture.afterCommit) fixture.afterCommit(); },
+      }),
+    };
   };
   runInNewContext(src, { window, document: { dispatchEvent: () => {} }, CustomEvent: class {}, queueMicrotask, mockImport });
   window.abpFirebase.observe(state => events.push(state));
-  return { loaded, events, api: window.abpFirebase, user };
+  return { loaded, events, calls, fixture, api: window.abpFirebase, user };
 }
 
 test("fresh guest account control is ready without third-party SDKs", async () => {
@@ -87,4 +106,36 @@ test("provider failure restores the explicit retry path", async () => {
   assert.match(state.events.at(-1).error.message, /network fixture/);
   await assert.rejects(state.api.signIn(), /network fixture/);
   assert.equal(state.loaded.length, 6);
+});
+
+test("membership reconciliation requires a current authenticated UID and authoritative server response", async () => {
+  const state = app("fixture-user");
+  await ready();
+  await assert.rejects(state.api.readFavourites("different-account"), /session changed/);
+  assert.equal(state.calls.length, 0);
+  const results = await state.api.readFavourites(state.user.uid);
+  assert.equal(results[0].id, "synthetic-work");
+  assert.deepEqual(state.calls[0], ["read", ["users", "fixture-user", "favourites"]]);
+  state.fixture.metadata = { fromCache: true };
+  await assert.rejects(state.api.readFavourites(state.user.uid), /not yet server-confirmed/);
+  state.fixture.metadata = { hasPendingWrites: true };
+  await assert.rejects(state.api.readFavourites(state.user.uid), /not yet server-confirmed/);
+  state.fixture.metadata = {};
+  state.fixture.beforeRead = () => state.api.signOut();
+  await assert.rejects(state.api.readFavourites(state.user.uid), /session changed/);
+});
+
+test("each provider write batch checks account and captured session before dispatch", async () => {
+  const state = app("fixture-user");
+  await ready();
+  const operation = {id:"synthetic",action:"set",record:{id:"synthetic",title:"Synthetic"}};
+  await assert.rejects(state.api.writeFavourites("different-account", [operation]), /session changed/);
+  await assert.rejects(state.api.writeFavourites(state.user.uid, [operation], () => false), /session changed/);
+  assert.equal(state.calls.length, 0);
+  let current = true;
+  state.fixture.afterCommit = () => { current = false; };
+  const operations = Array.from({length:401}, (_,i) => ({...operation,id:`synthetic-${i}`}));
+  await assert.rejects(state.api.writeFavourites(state.user.uid,operations,()=>current), /session changed/);
+  assert.equal(state.calls.filter(x=>x[0]==="set").length,400);
+  assert.equal(state.calls.filter(x=>x[0]==="commit").length,1);
 });

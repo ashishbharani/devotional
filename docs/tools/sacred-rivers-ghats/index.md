@@ -19,7 +19,7 @@ A ghat is a set of steps or a landing at the water. The same river can have many
 
 **Ganga · Uttar Pradesh.** This is a different stop on the same riverfront. The Ministry of Tourism highlights Dashashwamedh for its Ganga Aarti. Check locally for the day’s time and arrangements; this guide does not infer them from festival dates.
 
-[Official Ganga ghats guide and images](https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/varanasi/ganga-ghats.html) · [Find Dashashwamedh Ghat on the map](https://www.openstreetmap.org/search?query=Dashashwamedh%20Ghat%2C%20Varanasi)
+[Official Dashashwamedh Ghat guide and images](https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/dashashwamedh-ghat) · [Find Dashashwamedh Ghat on the map](https://www.openstreetmap.org/search?query=Dashashwamedh%20Ghat%2C%20Varanasi)
 
 ## Har ki Pauri, Haridwar
 

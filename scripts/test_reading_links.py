@@ -44,6 +44,30 @@ expected = []
 SANSKRIT_TITLE = "Shvetashvatara Upanishad"
 SANSKRIT_SOURCE = "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zvetAzvataropaniSad.htm"
 SANSKRIT_ACTIONS = {"english", "find_text", "find_hindi", "listen", "sanskrit"}
+# Verified 2026-12-22 migration of the same source, not a general host rewrite.
+# The former BharatKosha provider explicitly identifies itself as SarvaKosh.
+# Garuda's equivalent edition starts on page 1 (Gita Press book 1189).
+# Keep the literal title/old path/new path pairs independent of production overrides.
+SARVAKOSH_MIGRATIONS = {
+    "Valmiki Ramayana": ("shrimad-valmiki-ramayana-gita-press", "shrimad-valmiki-ramayana-gita-press"),
+    "Ramcharitmanas": ("shri-ramcharitmanas-gita-press", "shri-ramcharitmanas-gita-press"),
+    "Mahabharata": ("mahabharat-by-gita-press-vol-1", "mahabharat-by-gita-press-vol-1"),
+    "Srimad Bhagavata Purana": ("shrimad-bhagavata-puran-gita-press", "shrimad-bhagavata-puran-gita-press"),
+    "Rig Veda": ("rigveda-samhita-hindi", "rigveda-samhita-hindi"),
+    "Yajur Veda": ("yajurveda-samhita-hindi", "yajurveda-samhita-hindi"),
+    "Sama Veda": ("samaveda-samhita-hindi", "samaveda-samhita-hindi"),
+    "Atharva Veda": ("atharvaveda-samhita-hindi", "atharvaveda-samhita-hindi"),
+    "Garuda Purana": ("garuda-puran-gita-press", "garuda-puran-gita-press/1"),
+    "Narada Purana": ("narada-puran-gita-press", "narada-puran-gita-press"),
+    "Agni Purana": ("agni-puran-gita-press", "agni-puran-gita-press"),
+    "Skanda Purana": ("skanda-puran-gita-press", "skanda-puran-gita-press"),
+    "Ganesha Purana": ("ganesha-purana-gita-press", "ganesha-purana-gita-press"),
+    "Patanjali Yoga Sutras": ("patanjali-yoga-darshan-gita-press", "patanjali-yoga-darshan-gita-press"),
+    "Brahma Sutras": ("brahma-sutra-shankara-bhashya-gita-press", "brahma-sutra-shankara-bhashya-gita-press"),
+    "Sankhya Aphorisms": ("sankhya-darshan-hindi", "sankhya-darshan-hindi"),
+}
+assert len(SARVAKOSH_MIGRATIONS) == 16
+migration_actions = set()
 for b in books:
     override = LIBRARY_READERS.get(b["title"], {})
     urls = {**b["links"], **{k: v for k, v in override.items() if k != "note"}}
@@ -59,8 +83,30 @@ for b in books:
             parsed = urlsplit(url)
             assert (parsed.scheme, parsed.hostname, parsed.path) == ("https", "www.google.com", "/search")
     assert urls["listen"] == b["links"]["listen"]
-    if b in existing and b["title"] != "Valmiki Ramayana":
-        assert urls["hindi"] == b["links"]["hindi"] and urls["open"] == b["links"]["open"]
+    if b in existing:
+        title = b["title"]
+        if title in SARVAKOSH_MIGRATIONS:
+            old_path, new_path = SARVAKOSH_MIGRATIONS[title]
+            old_url = "https://bharatkosha.org/hi/granth/" + old_path
+            new_url = "https://sarvakosh.com/hi/granth/" + new_path
+            if title == "Valmiki Ramayana":
+                # This title already used a distinct override before migration.
+                assert b["links"]["hindi"] == "https://www.valmiki.iitk.ac.in/"
+                assert urls["open"] == urls["english"] == "https://www.valmikiramayan.net/"
+                assert old_url == "https://bharatkosha.org/hi/granth/shrimad-valmiki-ramayana-gita-press"
+                keys = ("hindi",)
+            else:
+                keys = ("hindi", "open")
+                assert all(b["links"][k] == old_url for k in keys), title
+            for k in keys:
+                assert override[k] == urls[k] == new_url, (title, k)
+                migration_actions.add((title, k))
+        else:
+            assert urls["hindi"] == b["links"]["hindi"] and urls["open"] == b["links"]["open"], title
+assert len(migration_actions) == 31
+assert {title for title, _ in migration_actions} == set(SARVAKOSH_MIGRATIONS)
+assert {(b["title"], k) for b in books for k, url in LIBRARY_READERS.get(b["title"], {}).items()
+         if isinstance(url, str) and url.startswith("https://sarvakosh.com/")} == migration_actions
 assert len(links) == 321
 sanskrit = [a for a in links if a["href"] == SANSKRIT_SOURCE]
 assert len(sanskrit) == 1 and sanskrit[0]["data-book-action"] == "sanskrit"
@@ -105,4 +151,4 @@ for a in Links(hub).links:
 home = (ROOT / "site/index.html").read_text(encoding="utf-8")
 assert 'href="vrat-katha-parayan/"' in home
 assert (ROOT / "site/vrat-katha-parayan/index.html").is_file()
-print("PASS: 80 books / 321 links agree on both hosts; all language overrides, unchanged Listen/Hindi/Open, immutable source, no iframe, and every hub destination exists")
+print("PASS: 80 books / 321 links agree on both hosts; all language overrides, unchanged Listen and unmigrated Hindi/Open, exact 31 migrated actions, immutable source, no iframe, and every hub destination exists")
