@@ -40,14 +40,20 @@ try{
   assert.equal(await page.locator('main h1').count(),1);
   await checkContrast(page);
   await page.screenshot({path:`work/practice/reader-${width}-${theme}.png`,fullPage:true});
+  const beforeClear=await page.evaluate(()=>localStorage.getItem('hdc-reader-v1'));
+  page.once('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');assert.match(dialog.message(),/this page, and all Reader reading history/);assert.match(dialog.message(),/Other pages' progress, text size, spacing, private notes and offline downloads/);await dialog.dismiss();});
+  await page.locator('[data-reader-clear]').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('hdc-reader-v1')),beforeClear,'Cancel keeps the exact saved Reader record');
+  page.once('dialog',dialog=>dialog.accept());
   await page.locator('[data-reader-clear]').click();assert.equal(await page.locator('[data-read]').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('[data-reader-size]').inputValue(),'1.5');assert.equal(await page.locator('[data-reader-spacing]').inputValue(),'2.2');
   assert.deepEqual(errors,[]);await context.close();console.log(`PASS reader / retired Sanctuary ${width}px ${theme}`);
  }
  const context=await browser.newContext({serviceWorkers:'block'}),page=await context.newPage();
  await page.addInitScript(()=>{localStorage.setItem('abp-japa-state-v1','{"count":54}');localStorage.setItem('hdc-reader-v1','malformed');});
  await page.goto(base+'reader/bhagavad-gita/chapter-2/#gita-2-47');assert.equal(await page.locator('[data-read]').getAttribute('aria-pressed'),'false');
  await page.locator('[data-reader-options] > summary').click();
- await page.locator('[data-reader-clear]').click();assert.equal(await page.evaluate(()=>localStorage.getItem('abp-japa-state-v1')),'{"count":54}');
+ page.once('dialog',dialog=>dialog.accept());await page.locator('[data-reader-clear]').click();assert.equal(await page.evaluate(()=>localStorage.getItem('abp-japa-state-v1')),'{"count":54}');
  assert.equal(await page.evaluate(()=>localStorage.getItem('hdc-reader-v1')),'malformed','clear must not silently replace an unreadable record');
  await page.evaluate(()=>localStorage.setItem('hdc-reader-v1','{}'));
  await page.evaluate(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith('hdc-'))throw new Error('blocked');return set.call(this,k,v);};});

@@ -724,7 +724,10 @@
         if(target.origin===location.origin&&target.pathname===location.pathname)revealPassage(target.hash.slice(1));
       },{signal:controller.signal});
       window.addEventListener('hashchange',()=>revealPassage(location.hash.slice(1)),{signal:controller.signal});
-      on('[data-reader-clear]','click',()=>persist(value=>({...value,...(byId.has(primary)?{bookmark:false,read:false}:{}),history:[],passages:{...value.passages,...Object.fromEntries(passages.map(p=>[p.id,{...value.passages?.[p.id],bookmark:false,read:false}]))}})));
+      on('[data-reader-clear]','click',()=>{
+        if(!window.confirm("Clear the bookmarks and read marks on this page, and all Reader reading history on this device? Other pages' progress, text size, spacing, private notes and offline downloads will be kept."))return;
+        persist(value=>({...value,...(byId.has(primary)?{bookmark:false,read:false}:{}),history:[],passages:{...value.passages,...Object.fromEntries(passages.map(p=>[p.id,{...value.passages?.[p.id],bookmark:false,read:false}]))}}));
+      });
       function selectedExport() {
         const meta=q('[data-reader-edition-export]');
         const original=active?.querySelector(':scope > .hdc-verse');
