@@ -15,6 +15,15 @@
   // smaller batches on phones keep the DOM light; "Show more" appends the next batch
   const BATCH = () => (window.matchMedia("(max-width: 37.5em)").matches ? 60 : 200);
   const t = (key) => (window.abpI18n ? window.abpI18n.t(key) : key);
+  // Keep an English fallback for a reader whose older cached language
+  // runtime does not yet understand these named message templates.
+  const formatUi = (key, fallback, args = {}) => window.abpI18n?.formatMessage?.(key, args) ??
+    fallback.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_, name) =>
+      typeof args[name] === "number" ? args[name].toLocaleString("en") : String(args[name] ?? ""));
+  function displayUi(node, key, fallback, args = {}) {
+    if (window.abpI18n?.setMessageText) window.abpI18n.setMessageText(node, key, args);
+    else node.textContent = formatUi(key, fallback, args);
+  }
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,7 +72,7 @@
         if (offeredForms.has(name)) continue;
         offeredForms.add(name);
         const old = [...form.options].find(option => option.value === name && option.dataset.unavailable);
-        if (old) { delete old.dataset.unavailable; delete old.dataset.requested; old.textContent = name; }
+        if (old) { delete old.dataset.unavailable; delete old.dataset.requested; old.removeAttribute("lang"); old.textContent = name; }
         else form.add(new Option(name, name));
       }
     }
@@ -270,10 +279,13 @@
           }
         });
       }
-      if (hits.length) status.textContent = quickMode
-        ? `${hits.length.toLocaleString()} exact ${hits.length === 1 ? 'result' : 'results'} · ${shown.toLocaleString()} ${t("shown")}`
-        : `${hits.length.toLocaleString()} ${t("works")} · ${shown.toLocaleString()} ${t("shown")}`;
-      more.textContent = `${t("showMore")} (${(hits.length - shown).toLocaleString()})`;
+      if (hits.length) {
+        const args = {total: hits.length, shown};
+        if (quickMode) displayUi(status, hits.length === 1 ? "findExactOne" : "findExactMany",
+          hits.length === 1 ? "{total} exact result · {shown} shown" : "{total} exact results · {shown} shown", args);
+        else displayUi(status, "findResultCount", "{total} works · {shown} shown", args);
+      }
+      displayUi(more, "findMore", "Show more ({remaining})", {remaining: hits.length - shown});
     }
 
     function searchURL(name, id = '') {
@@ -285,13 +297,17 @@
     function group(id, title, rows) {
       $(id).innerHTML = rows.length ? `<h2>${esc(title)}</h2><ul class="abp-search-grid">${rows.join('')}</ul>` : '';
     }
+    function updateUnavailableLabel(option) {
+      option.textContent = formatUi("findUnknownFilter", "Unavailable filter: {label}", {label: option.dataset.requested || option.value});
+      option.lang = window.abpI18n?.messageLanguage?.("findUnknownFilter") || "en";
+    }
     function selectValue(select, value, label = value) {
       let option = [...select.options].find(o => o.value === value);
       if (!option && value) {
         option = document.createElement('option'); option.value = value;
         option.dataset.unavailable = '1'; select.append(option);
       }
-      if (option?.dataset.unavailable) { option.textContent = `Unavailable filter: ${label}`; option.dataset.requested = label; }
+      if (option?.dataset.unavailable) { option.dataset.requested = label; updateUnavailableLabel(option); }
       select.value = value;
     }
     function restore() {
@@ -339,11 +355,11 @@
       if (!recovery) return;
       const choices = $('abp-recovery-filters');
       choices.replaceChildren();
-      const append = (label, remove) => {
+      const append = (key, fallback, args, remove) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'abp-btn';
-        button.textContent = 'Remove ' + label;
+        displayUi(button, key, fallback, args);
         button.addEventListener('click', () => {
           clearTimeout(timer);
           remove();
@@ -354,10 +370,13 @@
         choices.append(button);
       };
       for (const [select, label] of [[cat, 'category'], [lang, 'language'], [country, 'country'], [form, 'form']]) {
-        if (select.value) append(label + ': ' + (select.selectedOptions[0]?.textContent || select.value), () => { select.value = ''; });
+        if (select.value) append("findRemoveFilter", "Remove {label}: {value}", {
+          label: window.abpI18n?.language && window.abpI18n.language !== "en" ? t(label) : label,
+          value: select.selectedOptions[0]?.textContent || select.value
+        }, () => { select.value = ''; });
       }
-      if (legacyTier) append('old tier filter', () => { legacyTier = ''; });
-      if (identity) append('identity filter', () => { identity = ''; });
+      if (legacyTier) append("findRemoveOldTier", "Remove old tier filter", {}, () => { legacyTier = ''; });
+      if (identity) append("findRemoveIdentity", "Remove identity filter", {}, () => { identity = ''; });
       clearFilters.hidden = !choices.childElementCount;
       recovery.hidden = false;
     }
@@ -382,13 +401,14 @@
       retry.hidden = true; retryExact = false;
       if (!query && !hasFilter && !forceFull) {
         clearResults();
-        status.textContent = `${quick.total.toLocaleString()} ${t("works")} · Enter a title or choose a filter.`;
+        displayUi(status, "findReady", "{total} works · Enter a title or choose a filter.", {total: quick.total});
         setURL(historyMode, filters, previousScroll);
         return;
       }
       if (!hasFilter && !forceFull && (known || !service)) {
         clearResults();
-        status.textContent = known ? 'Original reference available. Looking up exact entries…' : 'Looking up exact catalogue titles…';
+        if (known) displayUi(status, "findOriginalLookup", "Original reference available. Looking up exact entries…");
+        else displayUi(status, "findExactLookup", "Looking up exact catalogue titles…");
         let exact = [], quickUnavailable = false;
         try {
           const key = known?.key || normalized(query);
@@ -396,11 +416,10 @@
         } catch { quickUnavailable = true; }
         if (current !== sequence || !root.isConnected) return;
         if (quickUnavailable && (known || !explicit)) {
-          status.textContent = navigator.onLine
-            ? 'Exact-title lookup is unavailable. Retry it or choose Search full catalogue.'
-            : 'You’re offline and this exact-title index is unavailable. Reconnect and retry. Your search is still here.';
+          if (navigator.onLine) displayUi(status, "findExactUnavailable", "Exact-title lookup is unavailable. Retry it or choose Search full catalogue.");
+          else displayUi(status, "findExactOffline", "You’re offline and this exact-title index is unavailable. Reconnect and retry. Your search is still here.");
           retryExact = true;
-          retry.textContent = 'Retry exact-title lookup';
+          displayUi(retry, "findRetryExact", "Retry exact-title lookup");
           retry.hidden = false;
           setURL(historyMode, filters, previousScroll);
           return;
@@ -418,19 +437,19 @@
           quickRows = exact;
           hits = groupWorkHits(exact.map((_, index) => ({ index, reason: 'Exact catalogue title' })), exact, known);
           if (hits.length) renderMore();
-          else status.textContent = 'See the original reference above. Search the full catalogue for other editions and variants.';
+          else displayUi(status, "findOriginalOther", "See the original reference above. Search the full catalogue for other editions and variants.");
           setURL(historyMode, filters, previousScroll);
           return;
         }
         if (!explicit) {
-          status.textContent = 'No exact title found. Press Search for related works and other spellings.';
+          displayUi(status, "findNoExact", "No exact title found. Press Search for related works and other spellings.");
           setURL(historyMode, filters, previousScroll);
           return;
         }
       }
       quickMode = false;
       clearResults();
-      status.textContent = t('loading');
+      displayUi(status, "loading", "Loading…");
       let result;
       try {
         const active = service || await window.abpSearch.load();
@@ -443,9 +462,10 @@
         result = await service.search(query, { ...filters, nodeLimit });
       } catch {
         if (current === sequence && root.isConnected) {
-          status.textContent = navigator.onLine ? t('errorIndex') : 'You’re offline. Reconnect and retry. Your search is still here.';
+          if (navigator.onLine) displayUi(status, "errorIndex", "Could not load the works index.");
+          else displayUi(status, "findFullOffline", "You’re offline. Reconnect and retry. Your search is still here.");
           setURL(historyMode, filters, previousScroll);
-          retry.textContent = 'Retry search';
+          displayUi(retry, "findRetry", "Retry search");
           retry.hidden = false;
         }
         return;
@@ -462,7 +482,7 @@
       if (result.nodeCount > result.nodes.length) {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'abp-btn';
-        button.textContent = `Show more sections (${result.nodeCount - result.nodes.length})`;
+        displayUi(button, "findSectionsMore", "Show more sections ({remaining})", {remaining: result.nodeCount - result.nodes.length});
         button.addEventListener('click', () => { nodeLimit += 30; run(false); });
         $('abp-search-hierarchy').append(button);
       }
@@ -505,11 +525,11 @@
       }
       setURL(historyMode, filters, previousScroll);
       if (!q.value.trim() && ![cat.value, lang.value, country.value, legacyTier, form.value, identity].some(Boolean)) {
-        status.textContent = `${data.works.length.toLocaleString()} ${t("works")} · ${t("search")}`;
+        displayUi(status, "findSearchReady", "{total} works · Search", {total: data.works.length});
         more.hidden = true;
         return;
       }
-      status.textContent = `${hits.length.toLocaleString()} ${t("works")}`;
+      displayUi(status, "findCountOnly", "{total} works", {total: hits.length});
       renderMore();
       if (!hits.length) offerFilterRemoval();
     }
@@ -561,7 +581,14 @@
     const debounced = () => { identity = ''; literal = false; nodeLimit = 30; forceFull = false; clearTimeout(timer); timer = setTimeout(() => run('replace'), 140); };
     q.addEventListener("input", debounced);
     [cat, lang, country, form].forEach((el) => el.addEventListener("change", () => { clearTimeout(timer); run('push'); }));
-    document.addEventListener("abp-languagechange", () => { if (root.isConnected) { updateCountryLabels(); run(false, explicitlyRequested); } });
+    document.addEventListener("abp-languagechange", () => {
+      if (!root.isConnected) return;
+      updateCountryLabels();
+      for (const select of [cat, lang, country, form]) {
+        for (const option of select.querySelectorAll("[data-unavailable]")) updateUnavailableLabel(option);
+      }
+      run(false, explicitlyRequested);
+    });
     window.abpFindHistory = event => {
       if (!root.isConnected) return;
       const next = new URL(location.href), before = searchLocation;

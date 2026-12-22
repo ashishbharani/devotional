@@ -113,10 +113,21 @@
     dlg.querySelector("[data-reset]").addEventListener("click", () => {
       saveChanges({text: 0, ...Object.fromEntries(SWITCHES.map(key => [key, false]))});
     });
-    dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     const opener = document.activeElement;
-    dlg.addEventListener("close", () => { dlg.remove(); if (opener && opener.focus) opener.focus(); });
+    // A native dialog close event is queued after the opener can regain focus.
+    // Remove the closed panel synchronously for user actions, so a quick Enter
+    // cannot hit openPanel's existing-dialog guard. The queued close event
+    // remains a fallback and must not steal focus from a newly opened panel.
+    const finishClose = () => {
+      if (!dlg.isConnected) return;
+      dlg.remove();
+      if (opener && opener.focus) opener.focus();
+    };
+    const closePanel = () => { dlg.close(); finishClose(); };
+    dlg.querySelector("[data-close]").addEventListener("click", closePanel);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) closePanel(); });
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); closePanel(); });
+    dlg.addEventListener("close", finishClose);
     document.body.appendChild(dlg);
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     const first = dlg.querySelector('input[name="abp-size"]:checked');

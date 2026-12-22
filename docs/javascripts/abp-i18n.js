@@ -33,6 +33,34 @@
     networkError: "A network error occurred.", sessionExpired: "Your session expired. Please sign in again.",
     signInFailed: "Sign-in could not be completed.", signOutFailed: "Sign-out could not be completed.", signedOut: "You have signed out.",
     titleTransliterationNote: "Sacred work names use script transliteration. The original title remains available underneath.",
+    findReady: "{total} works · Enter a title or choose a filter.",
+    findExactOne: "{total} exact result · {shown} shown",
+    findExactMany: "{total} exact results · {shown} shown",
+    findResultCount: "{total} works · {shown} shown",
+    findCountOnly: "{total} works",
+    findSearchReady: "{total} works · Search",
+    findMore: "Show more ({remaining})",
+    findSectionsMore: "Show more sections ({remaining})",
+    findUnknownFilter: "Unavailable filter: {label}",
+    findRemoveFilter: "Remove {label}: {value}",
+    findRemoveOldTier: "Remove old tier filter",
+    findRemoveIdentity: "Remove identity filter",
+    findExactLookup: "Looking up exact catalogue titles…",
+    findOriginalLookup: "Original reference available. Looking up exact entries…",
+    findExactUnavailable: "Exact-title lookup is unavailable. Retry it or choose Search full catalogue.",
+    findExactOffline: "You’re offline and this exact-title index is unavailable. Reconnect and retry. Your search is still here.",
+    findRetryExact: "Retry exact-title lookup",
+    findRetry: "Retry search",
+    findFullOffline: "You’re offline. Reconnect and retry. Your search is still here.",
+    findOriginalOther: "See the original reference above. Search the full catalogue for other editions and variants.",
+    findNoExact: "No exact title found. Press Search for related works and other spellings.",
+    favouritesReviewHeading: "Review older unsynchronized favourites",
+    favouritesReviewExplanation: "An earlier version may have saved these entries from another device’s old cache. Restore a favourite only if you still want it. Discard removes only its uncertain local copy; it does not delete anything on your account.",
+    favouritesRestore: "Restore favourite",
+    favouritesDiscard: "Discard local copy",
+    favouritesRestoreLabel: "Restore favourite: {title}",
+    favouritesDiscardLabel: "Discard local copy: {title}",
+    favouritesCount: "{total} favourites",
   };
   const script = document.querySelector('script[src*="javascripts/abp-i18n.js"]');
   const rootUrl = script ? new URL("../", script.src) : new URL("./", location.href);
@@ -81,7 +109,7 @@
     contentLoads.set(code, pending);
     return pending;
   }
-  const plainText = new WeakMap(), originalAttributes = new WeakMap();
+  const plainText = new WeakMap(), originalAttributes = new WeakMap(), messageBindings = new WeakMap();
   // The selected interface language is not a claim that every source passage
   // has been translated. Keep authored language attributes intact and label
   // recognizable English fallback and translated UI text at element scope.
@@ -111,8 +139,15 @@
   const latinSource = (value) => /[A-Za-z]{2}/.test(value) && !/[^\p{Script=Latin}\p{N}\p{P}\p{S}\p{M}\s]/u.test(value);
   const setText = (node, value) => { if (node.textContent !== value) node.textContent = value; };
   // Explicit data-i18n UI keys still apply; implicit phrases must respect source/private boundaries.
-  const protectedText = 'script,style,noscript,svg,code,pre,input,textarea,option:not([value]),[contenteditable],.abp-work-title,.abp-work-original,[data-transliterate-ui],[data-category-name],.abp-account,#abp-account-summary,#abp-favourites-list,[lang="sa"],[translate="no"],.notranslate,.abp-language-grid,.abp-language-btn';
+  const protectedText = 'script,style,noscript,svg,code,pre,input,textarea,option:not([value]),[contenteditable],.abp-work-title,.abp-work-original,[data-transliterate-ui],[data-category-name],.abp-account,#abp-account-summary,#abp-favourites-list,[lang="sa"],[translate="no"],.notranslate,.abp-language-grid,.abp-language-btn,[data-i18n-message],#abp-cat option[value]:not([value=""])';
+  let implicitTranslationTouched = false;
   function translatePlainText(root) {
+    // English is the authored source. No implicit text or attribute can
+    // require restoration until this document has actually translated once.
+    // Keep the original restoration path after any non-English pass, even
+    // for detached nodes that a later component may reinsert.
+    if (current === "en" && !implicitTranslationTouched) return;
+    if (current !== "en") implicitTranslationTouched = true;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const elementLanguages = new Map(), authoredCache = new WeakMap();
     function authoredLanguage(element) {
@@ -194,6 +229,36 @@
   if (!order.includes(current)) current = "en";
 
   const t = (key) => locales[current]?.strings[key] || locales.en?.strings[key] || FALLBACK[key] || key;
+  // Dynamic UI sentences are translated with named parameters rather than
+  // matching arbitrarily many rendered counts. Keep query/title data in
+  // memory, not in translation markers, and never interpret values as HTML.
+  function messageLanguage(key) {
+    const translated = locales[current]?.strings[key];
+    const original = locales.en?.strings[key] || FALLBACK[key] || key;
+    return current !== "en" && translated && translated !== original ? current : "en";
+  }
+  function formatMessage(key, parameters = {}) {
+    const language = messageLanguage(key);
+    return t(key).replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (token, name) => {
+      if (!Object.hasOwn(parameters, name)) return token;
+      const value = parameters[name];
+      if (typeof value === "number" && Number.isFinite(value)) return new Intl.NumberFormat(language).format(value);
+      return String(value ?? "");
+    });
+  }
+  function updateMessage(node, binding) {
+    setText(node, formatMessage(binding.key, binding.parameters));
+    labelRuntimeLanguage(node, messageLanguage(binding.key));
+  }
+  function setMessageText(node, key, parameters = {}) {
+    const binding = {key, parameters: {...parameters}};
+    messageBindings.set(node, binding);
+    node.removeAttribute("data-i18n");
+    node.removeAttribute("data-i18n-value");
+    node.removeAttribute("data-i18n-all");
+    node.setAttribute("data-i18n-message", key);
+    updateMessage(node, binding);
+  }
 
   const ready = fetch(catalogueUrl.href)
     .then((response) => {
@@ -320,9 +385,23 @@
         node.title = current === "en" ? "" : `${t("original")}: ${original}`;
       } else transliterateText(node);
     });
+    // Find's category options use canonical numeric values. Localize only
+    // the displayed label, retaining exact authored English on restoration.
+    root.querySelectorAll('#abp-cat option[value]:not([value=""])').forEach((node) => {
+      const number = Number(node.value);
+      const original = originalText.get(node) || node.textContent;
+      originalText.set(node, original);
+      const translated = current !== "en" && categoryNames[current]?.[number - 1];
+      setText(node, translated ? `${number}. ${translated}` : original);
+      labelRuntimeLanguage(node, translated ? current : "en");
+    });
     root.querySelectorAll("[data-transliterate-ui]").forEach((node) => transliterateText(node));
     translateWorkTitles(root);
     translatePlainText(root);
+    root.querySelectorAll("[data-i18n-message]").forEach(node => {
+      const binding = messageBindings.get(node);
+      if (binding) updateMessage(node, binding);
+    });
   }
 
   function applyLanguage(code) {
@@ -435,7 +514,7 @@
     }
   }
 
-  window.abpI18n = { t, translate, applyLanguage, ready, get language() { return current; }, get languageReady() { return languageReady; }, get locales() { return locales; } };
+  window.abpI18n = { t, formatMessage, setMessageText, messageLanguage, translate, applyLanguage, ready, get language() { return current; }, get languageReady() { return languageReady; }, get locales() { return locales; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage);
   else initPage();
   if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(initPage);

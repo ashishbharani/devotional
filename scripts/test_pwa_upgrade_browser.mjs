@@ -30,6 +30,43 @@ try{
  const failedRequests=[];page.on('requestfailed',r=>failedRequests.push({phase,type:r.resourceType(),url:r.url(),error:r.failure()?.errorText}));
  page.on('pageerror',e=>errors.push({phase,url:page.url(),message:e.message,stack:e.stack}));
  await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+ // A browser can begin or finish the update during navigation/reconnect,
+ // before updatefound is observed. For successful upgrades/rollback, require
+ // the expected activated controlling worker and retired cache state itself.
+ // The 20s deadline is unchanged; the failed precache test still requires
+ // an observed redundant installation and every downstream assertion remains.
+ const observeActivation=async(expected,label)=>page.evaluate(async({expected,label})=>{
+  const registration=await navigator.serviceWorker.getRegistration();
+  if(!registration)throw new Error(label+': no worker registration');
+  const end=performance.now()+20000;
+  let updateError=null,observedVersion=null;
+  registration.update().catch(error=>{updateError=String(error);});
+  const probe=worker=>new Promise(resolve=>{
+   const channel=new MessageChannel(),timeout=Math.max(0,Math.min(200,end-performance.now()));
+   const done=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
+   const timer=setTimeout(()=>done(null),timeout);
+   channel.port1.onmessage=event=>done(event.data?.version||null);
+   try{worker.postMessage({type:'hdc-reader-version'},[channel.port2]);}catch(_){done(null);}
+  });
+  while(performance.now()<end){
+   const controller=navigator.serviceWorker.controller;
+   if(controller?.state==='activated'&&registration.active?.state==='activated'){
+    observedVersion=await probe(controller);
+    if(observedVersion===expected){
+     const names=await caches.keys();
+     if(names.includes('udhc-shell-'+expected)&&names.every(name=>
+        !name.startsWith('udhc-')||name==='udhc-shell-'+expected||name==='udhc-runtime-'+expected)){
+      return {version:observedVersion,caches:names};
+     }
+    }
+   }
+   await new Promise(resolve=>setTimeout(resolve,Math.max(0,Math.min(50,end-performance.now()))));
+  }
+  const names=await caches.keys();
+  throw new Error(label+' timed out; controller='+observedVersion+'; installing='+registration.installing?.state+
+    '; waiting='+registration.waiting?.state+'; active='+registration.active?.state+'; caches='+JSON.stringify(names)+
+    '; updateError='+updateError);
+ },{expected,label});
  await page.goto(base+'reader/bhagavad-gita/chapter-2/');await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await page.reload();
@@ -55,15 +92,8 @@ try{
  assert.ok((await bundleText()).includes(marker),'failed bundle precache keeps the working linked CSS');
  await context.setOffline(true);await page.reload();await page.locator('[data-reader-options] > summary').click();await page.locator('[data-reader-query]').fill('2.47');
  assert.equal(await page.locator('[data-reader-passage]:visible').count(),1,'old reader shell remains interactive offline');
- await context.setOffline(false);phase='current';
- await page.evaluate(async()=>{
-  const registration=await navigator.serviceWorker.getRegistration();
-  await new Promise(async(resolve,reject)=>{
-   const timer=setTimeout(()=>reject(new Error('Successful activation timed out')),20000);
-   registration.addEventListener('updatefound',()=>{const next=registration.installing;next.addEventListener('statechange',()=>{if(next.state==='activated'){clearTimeout(timer);resolve();}else if(next.state==='redundant'){clearTimeout(timer);reject(new Error('Restored update unexpectedly rejected'));}});},{once:true});
-   try{await registration.update();}catch(error){clearTimeout(timer);reject(error);}
-  });
- });
+ phase='current';await context.setOffline(false);
+ evidence.activation=await observeActivation(version,'Successful activation');
  evidence.cachesAfterUpdate=await page.evaluate(async url=>Promise.all((await caches.keys()).map(async name=>({name,oldCss:(await (await caches.open(name)).match(url))?await (await (await caches.open(name)).match(url)).text():null}))),base+'stylesheets/practice.css');
  evidence.cachesAfterUpdate=evidence.cachesAfterUpdate.map(c=>({name:c.name,hasOldCss:c.oldCss?.includes(marker),hasCss:c.oldCss!==null}));
  assert.ok(evidence.cachesAfterUpdate.every(c=>!c.name.includes(oldVersion)),'activation retires old caches');
@@ -83,17 +113,8 @@ try{
  // Re-publish the previous bytes locally; real registration and CacheStorage drive rollback.
  const shellToken=()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--qa-release-shell').trim());
  assert.equal(await shellToken(),'','previous linked CSS is not rendered by the newer offline shell');
- await context.setOffline(false);phase='old';
- await page.evaluate(async()=>{
-  const registration=await navigator.serviceWorker.getRegistration();
-  await new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>reject(new Error('Rollback activation timed out')),20000);
-   registration.addEventListener('updatefound',()=>{const next=registration.installing;next.addEventListener('statechange',()=>{
-    if(next.state==='activated'){clearTimeout(timer);resolve();}else if(next.state==='redundant'){clearTimeout(timer);reject(new Error('Rollback worker rejected'));}
-   });},{once:true});
-   registration.update().catch(error=>{clearTimeout(timer);reject(error);});
-  });
- });
+ phase='old';await context.setOffline(false);
+ evidence.rollbackActivation=await observeActivation(oldVersion,'Rollback activation');
  evidence.cachesAfterRollback=await page.evaluate(()=>caches.keys());
  assert.ok(evidence.cachesAfterRollback.includes(`udhc-shell-${oldVersion}`),'rollback installs the previous worker shell');
  assert.ok(evidence.cachesAfterRollback.every(name=>!name.endsWith(version)),'rollback retires the newer release caches');

@@ -92,16 +92,29 @@ def audit_catalogue(path: Path) -> tuple[list[str], list[str]]:
                 seen.add(normalized)
             report.append(f"{label} full-text pack: {len(pack['translations'])} registered units; status {pack.get('status', 'unreviewed')} (NOT completeness)")
 
+    canonical = json.loads((Path(__file__).resolve().parent.parent / "data" / "collection.json").read_text(encoding="utf-8"))["categories"]
+    category_count = len(canonical)
+    if [category["num"] for category in canonical] != list(range(1, category_count + 1)):
+        errors.append("canonical category numbers must be contiguous and ordered")
     category_names = data.get("categoryNames", {})
+    if not isinstance(category_names, dict):
+        errors.append("categoryNames must be a dictionary")
+        category_names = {}
+    if set(category_names) != set(LANGUAGES) - {"en"}:
+        errors.append("categoryNames must provide exactly the nine target language lists")
     for code, label in LANGUAGES.items():
-        count = len([value for value in category_names.get(code, []) if isinstance(value, str) and value.strip()])
-        report.append(f"Category-name translations — {label}: {count}/42 (other names use safe script transliteration)")
-        if count not in (0, 42):
-            errors.append(f"{label}: category-name translation list must contain either 0 or 42 entries (found {count})")
+        if code == "en":
+            report.append(f"Category names — {label}: {category_count}/{category_count} canonical source labels")
+            continue
+        names = category_names.get(code, [])
+        if not isinstance(names, list):
+            errors.append(f"{label}: category-name translations must be a list")
+            names = []
+        valid = [value.strip() for value in names if isinstance(value, str) and value.strip()]
+        report.append(f"Category-name translations — {label}: {len(valid)}/{category_count} (registered labels, not linguistic certification)")
+        if len(names) != category_count or len(valid) != category_count or len(set(valid)) != category_count:
+            errors.append(f"{label}: category-name translation list must contain {category_count} distinct nonempty entries")
 
-    # Completeness of a dictionary is not completeness of a rendered website.
-    # Report missing dedicated category-name translations without failing the
-    # entire website build before those translations have been supplied.
     report.append(
         "Scope warning — this checks registered keys and category names only; "
         "page prose, generated sections, dynamic tool output, and linguistic "
