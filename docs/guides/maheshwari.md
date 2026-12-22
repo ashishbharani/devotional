@@ -9,6 +9,8 @@ hide:
 
 The catalogue has a named Maheshwari section in both **Communities** and **Regional, Folk & Lok Devotional Traditions**. These are two ways to find the same subject, not two different communities.
 
+<p><a class="abp-btn" data-editorial-primary href="../../find/?w=Maheshwari">Find Maheshwari devotional works</a></p>
+
 <figure class="dhc-subject-art"><img src="../../assets/images/dhc-maheshwari-uma-mahesh.webp" width="1600" height="900" alt="Shiva and Parvati together at a candlelit shrine in an imagined sandstone courtyard." loading="lazy"><figcaption>An illustration of Uma–Mahesh inspired by Mahesh Navami. The courtyard is fictional.</figcaption></figure>
 
 ## Mahesh Navami and Uma–Mahesh
@@ -32,6 +34,5 @@ Browse the forms listed under the Maheshwari heading, then follow the search lin
 
 ## Continue exploring
 
-- [Find Maheshwari devotional works](../find.md?w=Maheshwari)
 - [Browse all devotional categories](../master-index.md)
 - [Akhil Bharatvarshiya Maheshwari Mahasabha: about the community](https://www.maheshwarimahasabha.org/about-the-maheshwari-samaj/)

@@ -9,6 +9,8 @@ hide:
 
 This catalogue includes teachers, saints, poets and figures remembered through several traditions. The terms overlap: a teacher may also be remembered for verse, and a poet’s songs may live in both written collections and community performance. Start with what you are looking for: a life story, a text, or a rendition.
 
+<p><a class="abp-btn" data-editorial-primary href="../../categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/">Browse saints, teachers and bhakti poets</a></p>
+
 ## What can each source tell you?
 
 | Source | What it can show | What it does not settle by itself |
@@ -27,7 +29,7 @@ This catalogue includes teachers, saints, poets and figures remembered through s
 
 When saving a verse or rendition, record the first line, the credited poet or tradition, and the name of the edition or performer. If the source gives an attribution rather than a confirmed authorship claim, keep that distinction in your notes. The artwork is an imagined listening room, not a portrait or a historical reconstruction.
 
-[Return to Saints, Gurus, Acharyas, Siddhas & Bhakti Poets](../categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/index.md) or [find a work by title](../find.md).
+Use the saints and poets catalogue linked above or [find a work by title](../find.md).
 
 ## Composer and saint profiles
 

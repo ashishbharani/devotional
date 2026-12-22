@@ -9,6 +9,8 @@ hide:
 
 Start here when you know the title of a work or the name of a collection, such as the Bhagavad Gita, the Upanishads, or an Āgama corpus. A listing in this category helps you discover material. It does not claim that every work in that collection is hosted here, or that all editions agree.
 
+<p><a class="abp-btn" data-editorial-primary href="../../reader/">Open the complete list of hosted Sacred Reader editions</a></p>
+
 ## What exactly am I opening?
 
 | Label | What it means when you use this site |
@@ -29,7 +31,6 @@ Start here when you know the title of a work or the name of a collection, such a
 - [Explore two illustrated Bhagavata Purana folios](manuscript-folios/index.md) with full images, museum credits and separate Sanskrit reading links.
 
 - [Browse Scriptures, Textual Corpora & Canonical Sources](../categories/05-scriptures-textual-corpora-and-canonical-sources/index.md)
-- [Open the complete list of hosted Sacred Reader editions](../reader/index.md)
 - [Find a devotional work by title](../find.md)
 - [Browse the IGNCA manuscript catalogue](https://ignca.gov.in/online-digital-resources/manuscripts/)
 
