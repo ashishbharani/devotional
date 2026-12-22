@@ -8,7 +8,8 @@ await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no
 const base='http://127.0.0.1:4393/devotional/';
 try{
  for(const width of [320,1440]){
-  const p=await b.newPage({viewport:{width,height:850},serviceWorkers:'block'});
+  const context=await b.newContext({viewport:{width,height:850},hasTouch:width===320,serviceWorkers:'block'});
+  const p=await context.newPage();
   await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base+'find/?w=Hanuman%20Chalisa',{waitUntil:'domcontentloaded'});
   const panel=p.locator('[data-recent-finds]'), open=()=>panel.locator('summary').click();
@@ -42,14 +43,58 @@ try{
   await p.locator('#work-'+expectedId).waitFor({state:'attached'});
   await p.goto(base+'find/');
   await panel.waitFor();await open();
-  await panel.getByRole('button',{name:'Clear recent finds'}).press('Enter');
+  const clear=panel.getByRole('button',{name:'Clear recent finds',exact:true});
+  const confirmation=panel.getByRole('group',{name:'Confirm clearing recent finds'});
+  const cancel=confirmation.getByRole('button',{name:'Cancel'}), erase=confirmation.getByRole('button',{name:'Clear this list'});
+  const raw=()=>p.evaluate(()=>localStorage.getItem('dhc.recent-finds.v1'));
+  const before=await raw();
+  await p.evaluate(()=>localStorage.setItem('qa-unrelated','keep this synthetic setting'));
+  await clear.press('Enter');
+  assert.equal(await raw(),before,'opening confirmation never clears');
+  assert.match(await confirmation.innerText(),/Saved works and other settings are kept/);
+  assert.ok(await cancel.evaluate(x=>document.activeElement===x),'safe Cancel focused');
+  await p.keyboard.press('Escape');
+  assert.equal(await confirmation.isVisible(),false);
+  assert.equal(await raw(),before);
+  assert.ok(await clear.evaluate(x=>document.activeElement===x));
+  if(width===320)await clear.tap();else await clear.click();
+  if(width===320)await cancel.tap();else await cancel.click();
+  assert.equal(await raw(),before,'explicit cancellation retains exact list');
+  // A second browser tab records a distinct actual canonical result during confirmation.
+  await clear.click();
+  const other=await p.context().newPage();
+  await other.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await other.goto(base+'find/?w=Hanuman%20Chalisa',{waitUntil:'domcontentloaded'});
+  const otherRows=other.locator('#abp-results tr[data-recent-id]');
+  await otherRows.first().waitFor();
+  const newLink=other.locator('#abp-results tr[data-recent-id]:not([data-recent-id="'+expectedId+'"]) td.where a').first();
+  await newLink.click();
+  await other.waitForURL('**/categories/**');
+  const latest=await raw();
+  assert.equal(JSON.parse(latest).items.length,2);
+  await erase.click();
+  assert.equal(await raw(),latest,'stale confirmation cannot erase newly recorded history');
+  assert.match(await panel.locator('[role="status"]').innerText(),/Nothing was cleared/);
+  assert.equal(await rec.count(),2);
+  await clear.click();
+  if(width===320)await erase.tap();else await erase.press('Enter');
+  assert.deepEqual(JSON.parse(await raw()),{enabled:true,items:[]});
   assert.equal(await rec.count(),0);
   assert.ok(await box.evaluate(x=>document.activeElement===x));
-  await box.uncheck();
-  assert.equal(await p.evaluate(()=>localStorage.getItem('dhc.recent-finds.v1')),null);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('qa-unrelated')),'keep this synthetic setting');
+  // Refill through actual result, then opt out from the other tab while a confirm is open.
+  await p.goto(base+'find/?w=Hanuman%20Chalisa');await panel.waitFor();await hrefs.first().click();await p.waitForURL('**/categories/**');
+  await p.goto(base+'find/');await panel.waitFor();await open();await clear.click();
+  await other.goto(base+'find/');const otherPanel=other.locator('[data-recent-finds]');await otherPanel.waitFor();await otherPanel.locator('summary').click();
+  await otherPanel.getByRole('checkbox',{name:'Keep recent finds on this device'}).uncheck();
+  assert.equal(await raw(),null,'explicit opt-out immediately clears without confirmation');
+  await erase.click();
+  assert.equal(await raw(),null,'stale confirmation cannot reactivate opt-out');
+  assert.equal(await box.isChecked(),false);
+  await other.close();
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await p.close();
-  console.log(`PASS ${width}px opt-in, actual canonical opening, Back, reload, clear focus and opt-out`);
+  await context.close();
+  console.log(`PASS ${width}px opt-in, actual canonical opening, Back, reload, clear cancellation, cross-tab updates, safe focus and opt-out`);
  }
  const ctx=await b.newContext({javaScriptEnabled:false});
  const p=await ctx.newPage();await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await p.goto(base+'find/');
