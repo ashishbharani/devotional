@@ -67,6 +67,40 @@ function updateSound(){soundButton.setAttribute('aria-pressed',String(sound));}
 soundButton.hidden=false;updateSound();
 soundButton.onclick=()=>{sound=!sound;try{localStorage.setItem('dhc-ritual-audio',sound?'enabled':'muted');}catch{}updateSound();if(!sound)stopBellAudio();};
 const shrine=document.querySelector('#darshan');
+const shrineArtwork=shrine.querySelector('.temple-shot');
+function shrineArtworkVisible(){
+ if(document.hidden||currentRoom!=='darshan')return false;
+ const box=shrineArtwork.getBoundingClientRect();
+ return box.width>0&&box.height>0&&box.bottom>0&&box.right>0&&box.top<innerHeight&&box.left<innerWidth;
+}
+// A deliberate mobile offering can reveal the artwork from controls just below it.
+// Defer only that one requested visual until the scene is visible, never replay on return.
+const pendingShrineGraphics=new Map();
+function cancelPendingShrineGraphic(kind){
+ const request=pendingShrineGraphics.get(kind);
+ if(!request)return;
+ clearTimeout(request.timer);
+ pendingShrineGraphics.delete(kind);
+}
+function cancelPendingShrineGraphics(){
+ for(const kind of pendingShrineGraphics.keys())cancelPendingShrineGraphic(kind);
+}
+function requestShrineGraphic(kind,start){
+ cancelPendingShrineGraphic(kind);
+ if(document.hidden||currentRoom!=='darshan')return false;
+ if(shrineArtworkVisible()){start();revealShrine();return true;}
+ if(innerWidth>760)return false;
+ const request={start,expires:performance.now()+900,timer:setTimeout(()=>cancelPendingShrineGraphic(kind),900)};
+ pendingShrineGraphics.set(kind,request);
+ revealShrine();return false;
+}
+function startPendingShrineGraphics(){
+ if(!shrineArtworkVisible())return;
+ for(const [kind,request] of pendingShrineGraphics){
+  cancelPendingShrineGraphic(kind);
+  if(performance.now()<=request.expires)request.start();
+ }
+}
 const lampPairs=[...shrine.querySelectorAll('.wick-flame')].map(el=>[el,el.previousElementSibling]);
 const lampStops=[0, 530, 1030, 1490, 1940, 2360, 2850, 3300, 3690, 4120, 4310, 4435, 4560, 4685, 4810, 4935, 5060, 5185, 5310, 5435, 5560, 5685, 5810, 5935];
 let lampTimers=[];
@@ -222,7 +256,7 @@ function shower(){
  },showerDuration);
 }
 const stopMotionShower=()=>{
- if(root.matches('[data-still],[data-gentle-motion]')&&offeringActive){stopShower();words.textContent='Flower offering made.';}
+ if(root.matches('[data-still],[data-gentle-motion]')){cancelPendingShrineGraphic('flowers');if(offeringActive){stopShower();words.textContent='Flower offering made.';}}
 };
 new MutationObserver(stopMotionShower).observe(root,{attributeFilter:['data-still','data-gentle-motion']});
 function finishOffscreenOffering(){
@@ -230,24 +264,26 @@ function finishOffscreenOffering(){
  stopShower();
  words.textContent='Flower offering made.';
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)finishOffscreenOffering();});
-window.addEventListener('hashchange',()=>{if(currentRoom!=='darshan')finishOffscreenOffering();});
 ring.hidden=false;
 const offerButton=document.getElementById('offer-flowers');
 offerButton.hidden=false;
 let latestFlowerStart=-Infinity;
 offerButton.onclick=()=>{
  const now=performance.now();
- if(offeringActive&&now-latestFlowerStart<560)return;
- const show=!document.hidden&&currentRoom==='darshan'&&!root.matches('[data-still],[data-gentle-motion]');
- if(show){latestFlowerStart=now;revealShrine();shower();}
- words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
+ if((offeringActive||pendingShrineGraphics.has('flowers'))&&now-latestFlowerStart<560)return;
+ latestFlowerStart=now;
+ const begin=()=>{
+  if(root.matches('[data-still],[data-gentle-motion]'))return;
+  shower();words.textContent='A 15-second flower offering falls around the shrine.';
+ };
+ const shown=!root.matches('[data-still],[data-gentle-motion]')&&requestShrineGraphic('flowers',begin);
+ if(!shown)words.textContent=root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
- const show=!root.hasAttribute('data-still');
- if(show){ringOriginalBell();revealShrine();}
- if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':'The bell offering is made. Sound and motion are off.';
+ const begin=()=>{ringOriginalBell();if(!sound&&!offeringActive&&!root.hasAttribute('data-still'))words.textContent='The bells sway. Sound is off.';};
+ const show=!root.hasAttribute('data-still')&&requestShrineGraphic('bell',begin);
+ if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':root.hasAttribute('data-still')?'The bell offering is made. Sound and motion are off.':'The bell offering is made. Sound is off.';
  if(sound)ringChime();
 };
 
@@ -325,7 +361,7 @@ function stopOriginalBell(){
 }
 function ringOriginalBell(){
  stopOriginalBell();
- if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still"))return;
+ if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still")||!shrineArtworkVisible())return;
  const backdrop=prepareCleanPlate();
  const started=performance.now();
  function advance(now){
@@ -354,9 +390,43 @@ function ringOriginalBell(){
  }
  swingFrame=requestAnimationFrame(advance);
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopOriginalBell();});
+// When the shrine leaves the viewport, the transient effects are complete:
+// retain the user's offering status and don't restart merely on return.
+// The explicitly requested audible bell is deliberately independent.
+let shrineOffscreenTimer=0;
+function stopShrineGraphics(){
+ clearTimeout(shrineOffscreenTimer);shrineOffscreenTimer=0;
+ finishOffscreenOffering();stopOriginalBell();
+}
+function stopOffscreenShrineEffects(){
+ if(document.hidden||currentRoom!=='darshan'){
+  cancelPendingShrineGraphics();stopShrineGraphics();return;
+ }
+ if(shrineArtworkVisible()){
+  clearTimeout(shrineOffscreenTimer);shrineOffscreenTimer=0;
+  startPendingShrineGraphics();return;
+ }
+ // Tap/scroll-to-control and the existing smooth reveal may briefly cross the
+ // viewport edge. Confirm sustained absence once, not on every animation frame.
+ if(!shrineOffscreenTimer&&(swingFrame||offeringActive)){
+  shrineOffscreenTimer=setTimeout(()=>{
+   shrineOffscreenTimer=0;
+   if(!shrineArtworkVisible())stopShrineGraphics();
+  },120);
+ }
+}
+if('IntersectionObserver' in window){
+ const shrineVisibility=new IntersectionObserver(stopOffscreenShrineEffects);
+ shrineVisibility.observe(shrineArtwork);
+}else{
+ window.addEventListener('scroll',stopOffscreenShrineEffects,{passive:true});
+ window.addEventListener('resize',stopOffscreenShrineEffects,{passive:true});
+}
+document.addEventListener('visibilitychange',stopOffscreenShrineEffects);
+window.addEventListener('hashchange',stopOffscreenShrineEffects);
+window.addEventListener('pagehide',()=>{cancelPendingShrineGraphics();stopShrineGraphics();});
 new MutationObserver(()=>{
- if(root.hasAttribute('data-still'))stopOriginalBell();
+ if(root.hasAttribute('data-still')){cancelPendingShrineGraphic('bell');stopOriginalBell();}
 }).observe(root,{attributeFilter:['data-still']});
 window.addEventListener('hashchange',()=>{
  if(location.hash&&location.hash!=='#darshan'){stopOriginalBell();stopBellAudio();}

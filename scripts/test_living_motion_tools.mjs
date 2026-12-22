@@ -22,6 +22,127 @@ const base="http://127.0.0.1:"+server.address().port+"/devotional/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 
 try {
+  // A real gesture can scroll beyond the shrine during both effects. Only
+  // transient graphics stop; audible bells retain their independent lifecycle.
+  for(const width of [390,1440]){
+    const page=await browser.newPage({viewport:{width,height:width===390?760:850},hasTouch:width===390,serviceWorkers:"block",reducedMotion:"no-preference"});
+    try{
+      await page.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      const errors=[];page.on("pageerror",error=>errors.push(error.message));
+      await page.goto(base+"#darshan");
+      await page.locator("#shrine-plate").evaluate(image=>image.decode());
+      const ring=page.locator("#temple-bell"),offer=page.locator("#offer-flowers");
+      const click=async locator=>{
+        if(width!==390)return locator.click();
+        if(locator!==ring&&locator!==offer)return locator.tap();
+        // Genuine touchscreen coordinates: locator.tap auto-scrolls even an
+        // already-visible target, unlike a real touch on that visible button.
+        const box=await locator.boundingBox();
+        assert(box&&box.y>=0&&box.y+box.height<=760);
+        const x=box.x+box.width/2,y=box.y+box.height/2;
+        assert(await locator.evaluate((el,{x,y})=>el.contains(document.elementFromPoint(x,y)),{x,y}));
+        await page.touchscreen.tap(x,y);
+      };
+      const stableReveal=async()=>{
+        await page.waitForFunction(()=>shrineArtworkVisible());
+        // Wait for the existing explicitly requested mobile reveal to settle
+        // before a second touch; don't ask Playwright to scroll a target.
+        await page.evaluate(()=>new Promise((resolve,reject)=>{
+          let last=scrollY,steady=0;const started=performance.now();
+          function tick(){if(Math.abs(scrollY-last)<.5)steady++;else steady=0;last=scrollY;if(steady>=8)resolve();else if(performance.now()-started>1800)reject(Error("Mobile reveal did not settle"));else requestAnimationFrame(tick);}
+          requestAnimationFrame(tick);
+        }));
+      };
+      const effectsRunning=()=>page.waitForFunction(()=>document.querySelector("#original-bell").dataset.swing?.split(",").length===4&&document.querySelectorAll(".petal-layer .petal").length>0);
+      const effectsStopped=()=>page.waitForFunction(()=>swingFrame===0&&!document.querySelector("#original-bell").dataset.swing&&!offeringActive&&!document.querySelectorAll(".petal-layer .petal").length);
+      if(width===390){
+        // Exercise the real phone control immediately below the invisible shrine.
+        await page.evaluate(()=>scrollTo({top:scrollY+shrineArtwork.getBoundingClientRect().bottom+12,behavior:"instant"}));
+        await page.waitForFunction(()=>!shrineArtworkVisible()&&document.querySelector("#temple-bell").getBoundingClientRect().top>0);
+      }
+      await click(ring);
+      if(width===390)await stableReveal();
+      await click(offer);await effectsRunning();
+      assert.equal(await page.locator(".petal-layer").evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+      assert.equal(await page.locator("#original-bell").evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+      const generation=await page.evaluate(()=>audioGeneration);
+      await page.evaluate(()=>{
+        const witness=window.__dhcOffscreenWitness={offAt:null,stoppedAt:null};
+        const started=performance.now();
+        function tick(now){
+          if(!shrineArtworkVisible()&&witness.offAt===null)witness.offAt=now;
+          if(witness.offAt!==null&&swingFrame===0&&!offeringActive&&!document.querySelector(".petal")){
+            witness.stoppedAt=now;return;
+          }
+          if(now-started<1800)requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      await page.mouse.wheel(0,1800);
+      await page.waitForFunction(()=>document.querySelector("#shrine-plate").getBoundingClientRect().bottom<0);
+      // A bounded grace interval accommodates the existing smooth reveal and
+      // browser scroll settling, never a complete 8/15-second hidden animation.
+      await page.waitForFunction(()=>swingFrame===0&&!offeringActive&&!document.querySelector(".petal"),null,{timeout:1200});
+      await effectsStopped();
+      await page.waitForFunction(()=>window.__dhcOffscreenWitness.stoppedAt!==null);
+      const latency=await page.evaluate(()=>window.__dhcOffscreenWitness.stoppedAt-window.__dhcOffscreenWitness.offAt);
+      assert(latency<=350,"Offscreen graphics must stop promptly; observed "+latency+" ms");
+      console.log("Measured graphics stop after leaving viewport:",width,Math.round(latency),"ms");
+      assert.equal(await page.locator("#diya-status").innerText(),"Flower offering made.");
+      assert.equal(await page.evaluate(()=>audioGeneration),generation,"Scrolling never stops deliberate audio");
+      const offset=await page.evaluate(()=>scrollY);
+      await page.waitForTimeout(1100);
+      assert.equal(await page.evaluate(()=>scrollY),offset,"No decorative timer pulls the visitor back");
+      if(width===390){
+        // A second deliberate offering, independently initiated from below
+        // the shrine, may reveal again. No previous bell animation is replayed.
+        await page.evaluate(()=>scrollTo({top:scrollY+shrineArtwork.getBoundingClientRect().bottom+12,behavior:"instant"}));
+        await page.waitForFunction(()=>!shrineArtworkVisible());
+        await click(offer);await stableReveal();
+        await page.waitForFunction(()=>offeringActive&&document.querySelectorAll(".petal-layer .petal").length>0);
+        assert.equal(await page.evaluate(()=>swingFrame),0);
+        await page.mouse.wheel(0,1800);await effectsStopped();
+      }
+      await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
+      await page.waitForFunction(()=>document.querySelector("#shrine-plate").getBoundingClientRect().bottom>0);
+      await effectsStopped();
+      await page.waitForTimeout(1100);
+      await effectsStopped();
+      await click(ring);await click(offer);await effectsRunning();
+      const visibleGeneration=await page.evaluate(()=>audioGeneration);
+      await page.evaluate(()=>{
+        Object.defineProperty(document,"hidden",{configurable:true,get:()=>true});
+        try{document.dispatchEvent(new Event("visibilitychange"));}
+        finally{delete document.hidden;}
+      });
+      await effectsStopped();
+      assert.equal(await page.evaluate(()=>audioGeneration),visibleGeneration,"Synthetic background signal cancels visuals, not requested audio");
+      await page.waitForFunction(()=>performance.now()-latestRing>=560);
+      await click(ring);await click(offer);await effectsRunning();
+      await click(page.locator('.tabs a[href="#find"]'));
+      await page.locator("#udhc-query").click();
+      await page.locator("#udhc-query").pressSequentially("Hanuman Chalisa",{delay:20});
+      assert.equal(await page.locator("#udhc-query").inputValue(),"Hanuman Chalisa");
+      assert.equal(await page.locator("#udhc-query").evaluate(el=>el===document.activeElement),true);
+      await effectsStopped();
+      await page.locator("#udhc-query").press("Enter");
+      await page.waitForURL(url=>url.pathname.endsWith("/find/")&&url.searchParams.get("w")==="Hanuman Chalisa");
+      await page.goto(base+"#darshan");
+      await page.locator("#shrine-plate").evaluate(image=>image.decode());
+      // A document transition may restore a deep catalogue scroll offset.
+      // Make the ritual artwork visibly present before initiating a new effect.
+      await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
+      await page.waitForFunction(()=>shrineArtworkVisible());
+      await click(ring);await click(offer);
+      try{await effectsRunning();}catch(error){
+        throw Error("Ritual link fixture "+width+" "+JSON.stringify(await page.evaluate(()=>({visible:shrineArtworkVisible(),offset:scrollY,frame:swingFrame,offeringActive,room:currentRoom,hidden:document.hidden,status:document.querySelector("#diya-status").textContent})))+" "+error.message);
+      }
+      await click(page.locator('#darshan a').filter({hasText:"Ganesha prayers"}));
+      await page.waitForURL(url=>url.pathname.endsWith("/categories/01-deities-sub-deities-and-divine-forms/ganesha/"));
+      assert.deepEqual(errors,[]);
+      console.log("PASS ritual offscreen/hidden graphics, scroll, intentional audio lifecycle and search at",width);
+    }finally{await page.close();}
+  }
   const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
   for (const p of [phone]) await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await phone.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
