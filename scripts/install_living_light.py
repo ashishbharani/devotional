@@ -118,7 +118,21 @@ def install(site):
         shell.append(welcome_asset)
     if reader_asset not in shell:
         shell.append(reader_asset)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + before.encode() + json.dumps(assets, sort_keys=True).encode()).hexdigest()[:12]
+    # A lightweight, uncropped derivative of the approved manuscript. Do not
+    # precache the full-size Library picture for the cold Darshan route.
+    library_thumb = "assets/images/dhc-library-atlas-cd4788ae874d7b78.webp"
+    thumb_bytes = (site / library_thumb).read_bytes()
+    if library_thumb not in root_links or sha256(thumb_bytes).hexdigest()[:16] != Path(library_thumb).stem.rsplit("-", 1)[-1] or len(thumb_bytes) > 48 * 1024:
+        raise ValueError("Missing or incompatible lightweight Library atlas artwork")
+    if library_thumb not in shell:
+        shell.append(library_thumb)
+    lettering_css = "stylesheets/living-light-readable-lettering-e2e42c6ab8762a13.css"
+    lettering_bytes = (site / lettering_css).read_bytes()
+    if lettering_css not in root_links or sha256(lettering_bytes).hexdigest()[:16] != Path(lettering_css).stem.rsplit("-", 1)[-1]:
+        raise ValueError("Missing or incompatible chamber lettering stylesheet")
+    if lettering_css not in shell:
+        shell.append(lettering_css)
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode()).hexdigest()[:12]
     for url in re.findall(r'<figure class="temple-shot"><img src="([^"]+)"', new):
         if url in assets and url not in shell:
             shell.append(url)
