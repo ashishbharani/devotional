@@ -126,6 +126,7 @@ class EmbeddedMetadata(HTMLParser):
         for key, value in attrs:
             if key.startswith("data-") and value is not None:
                 self.inspect_field(key[5:], value)
+                self.inspect_json_attribute(key[5:], value)
         if tag == "script" and "src" not in metadata:
             mime = metadata.get("type", "").partition(";")[0].strip().lower()
             if mime == "application/json" or mime.startswith("application/") and mime.endswith("+json"):
@@ -136,6 +137,39 @@ class EmbeddedMetadata(HTMLParser):
         normalized = normalize(key)
         if normalized in METADATA_FIELDS:
             self.findings.update(metadata_findings({normalized: value}))
+
+    def inspect_json_attribute(self, key, value):
+        """Inspect structured data-* values, including nested identity containers.
+
+        Attribute text may be a CSS selector or a human-readable string. Only
+        JSON objects/arrays are in scope; unmistakably JSON-shaped malformed
+        metadata and duplicate declared keys fail closed.
+        """
+        raw = value.lstrip()
+        if not raw.startswith(("{", "[")):
+            return
+        first = raw[0]
+        body = raw[1:].lstrip()
+        following = body[:1]
+        declared = (normalize(key).endswith("json")
+                    or first == "{" and following in ('"', "}")
+                    or first == "[" and (following in ('"', "{", "[", "]", "-")
+                                         or following.isdigit()
+                                         or any(body.startswith(v) and
+                                                body[len(v):].lstrip()[:1] in (",", "]")
+                                                for v in ("true", "false", "null"))))
+        if len(raw) > JSON_SCRIPT_LIMIT:
+            raise ValueError("oversized HTML attribute metadata")
+        try:
+            record = parse_records(raw)
+        except json.JSONDecodeError:
+            if declared:
+                raise ValueError("malformed declared HTML attribute metadata") from None
+            return
+        if isinstance(record, (dict, list)):
+            # The outer attribute can itself name an identity container,
+            # e.g. data-account='{"email": "..."}'.
+            self.findings.update(metadata_findings({normalize(key): record}))
 
     def handle_data(self, data):
         if self.json_script is not None:
@@ -305,6 +339,56 @@ def self_test():
         finally:
             LEGACY_PARTIAL_LOCALES[key] = previous
         path.unlink()
+        # Generated Find and Reader surfaces place JSON directly in data-*
+        # attributes. These fixtures use synthetic records, never actual identities.
+        embedded = site / "structured-attributes.html"
+        embedded.write_text(
+            '<div data-record=\'{"records":[{"reviewerName":"Synthetic","draft":true}]}\'></div>'
+            '<div data-account=\'{"email":"fixture@example.invalid"}\'></div>'
+            '<div data-selector="[data-reading]"></div>',
+            encoding="utf-8",
+        )
+        assert audit(site, root) == {PRIVATE_FINDING: 4, DRAFT_FINDING: 4}
+        embedded.write_text('<div data-account=\'{"email":"fixture@example.invalid"}\'></div>',
+                            encoding="utf-8")
+        assert audit(site, root) == {PRIVATE_FINDING: 4, DRAFT_FINDING: 3}
+        embedded.write_text('<div data-batch=\'[{"publicationState":"draft"}]\'></div>',
+                            encoding="utf-8")
+        assert audit(site, root) == {PRIVATE_FINDING: 3, DRAFT_FINDING: 4}
+        embedded.write_text(
+            '<div data-record=\'{"author":{"name":"Public attribution"},'
+            '"reviewer":"Codex source verification","draft":false}\'></div>'
+            '<div data-list=\'["Public label",{"publicationStatus":"published"}]\'></div>'
+            '<div data-selector="[data-reading]"></div>',
+            encoding="utf-8",
+        )
+        assert audit(site, root) == {PRIVATE_FINDING: 3, DRAFT_FINDING: 3}
+        embedded.write_text(
+            '<div data-record="{&quot;reviewerName&quot;:&quot;Synthetic&quot;,'
+            '&quot;reviewerName&quot;:null}"></div>', encoding="utf-8"
+        )
+        try:
+            audit(site, root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Duplicate JSON attribute keys must fail release")
+        embedded.write_text('<div data-record=\'{"reviewerName":\'></div>', encoding="utf-8")
+        try:
+            audit(site, root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Malformed declared JSON attribute must fail release")
+        embedded.write_text('<div data-record=\'[1,{"reviewerName":\'></div>', encoding="utf-8")
+        try:
+            audit(site, root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Malformed JSON numeric-leading array must fail release")
+        embedded.unlink()
+
         (site / "broken.html").write_text('<script type="application/json">{invalid}</script>')
         try:
             audit(site, root)
