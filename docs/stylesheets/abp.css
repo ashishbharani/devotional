@@ -598,7 +598,7 @@ button.abp-btn { cursor: pointer; }
   .abp-group__forms, .abp-jump { gap: .45rem; }
   .md-typeset a.abp-catbar { min-height: 56px; }
   .md-typeset a.abp-group__bar { min-height: 48px; align-items: center; }
-  .md-typeset .abp-table .w a { min-height: 32px; align-items: center; }
+  .md-typeset .abp-table .w a { min-height: 44px; align-items: center; }
   .md-typeset .abp-table .w .abp-play { margin-top: 0; }
 }
 
@@ -1063,7 +1063,21 @@ html { scroll-padding-top: 3.4rem; }
   outline: 3px solid var(--abp-focus); outline-offset: 2px; box-shadow: 0 0 0 6px var(--abp-focus-halo);
 }
 .md-typeset .abp-table .w { position: relative; }
-.md-typeset .abp-table .w > .abp-favourite { float: inline-end; margin-block: -.35rem; }
+/* Keep the save control clear of a long title's final line. */
+.md-typeset .abp-table .w > .abp-favourite { float: inline-end; margin-block: 0; }
+.md-typeset .abp-table .w > a { max-inline-size: 100%; }
+.md-typeset .abp-table .w .abp-work-title { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .md-typeset .abp-table .w > .abp-favourite { width: 44px; height: 44px; }
+}
+/* In the existing compact cards, reserve a separate column for the save
+   button. Let Latin and Indic titles wrap without touching that target. */
+@media screen and (max-width: 60em) {
+  .md-typeset .abp-table tbody th.w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .15rem .35rem; }
+  .md-typeset .abp-table .w > a { min-inline-size: 0; }
+  .md-typeset .abp-table .w > .abp-favourite { float: none; margin-inline-start: 0; }
+  .md-typeset .abp-table .w > .abp-work-evidence { grid-column: 1 / -1; }
+}
 .md-typeset .abp-directory__results li { display: flex; align-items: stretch; gap: .35rem; }
 .md-typeset .abp-directory__results li > a { flex: 1; min-width: 0; }
 .md-typeset .abp-directory__results li > .abp-favourite { flex: none; align-self: center; }

@@ -26,10 +26,16 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}/devotional/`;
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.HDC_NAV_CHROME ? {executablePath: process.env.HDC_NAV_CHROME} : {});
 const shots = process.env.NAV_SCREENSHOTS;
 if (shots) await mkdir(shots, { recursive: true });
 try {
+  await checkCatalogueWorkControls();
+  if (process.env.HDC_CATALOGUE_WORK_ONLY === "1") {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+    process.exit(0);
+  }
   await checkCatalogueControls();
   for (const width of [320,360,390,414,768,1024,1280,1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -348,6 +354,72 @@ async function checkCatalogueControls() {
       assert.ok(await page.evaluate(id => !!document.getElementById(id), fragment),
         'keyboard reaches the original exact form anchor');
       console.log(`PASS catalogue controls ${width}px: readable target, palette, Indic wrapping and keyboard handoff (${javaScriptEnabled ? 'JS' : 'no JS'})`);
+    } finally { await context.close(); }
+  }
+}
+
+async function checkCatalogueWorkControls() {
+  const category = "categories/01-deities-sub-deities-and-divine-forms/";
+  for (const [width, touch, dark, javaScriptEnabled] of [
+    [320, true, false, false], [390, true, true, true],
+    [768, true, false, true], [1440, false, false, true]
+  ]) {
+    const context = await browser.newContext({
+      viewport: {width, height: 900}, hasTouch: touch, isMobile: touch,
+      javaScriptEnabled, serviceWorkers: "block", reducedMotion: "reduce"
+    });
+    try {
+      await context.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      const page = await context.newPage();
+      await page.goto(base + category + "ganesha/");
+      if (dark) await page.locator("body").evaluate(el => el.setAttribute("data-md-color-scheme", "abp-dark"));
+      const rows = page.locator("tbody tr[data-work-id]");
+      assert.ok(await rows.count() > 15);
+      const metrics = await rows.evaluateAll(nodes => nodes.slice(0, 15).map(row => {
+        const link = row.querySelector("th.w > a");
+        const save = row.querySelector("th.w > .abp-favourite");
+        const source = row.querySelector("th.w > details > summary");
+        const box = el => {const r = el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height};};
+        return {link:box(link),save:box(save),source:box(source),id:row.dataset.workId,href:link.href};
+      }));
+      const overlaps = (a,b) => Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x) > .1
+        && Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y) > .1;
+      for (const row of metrics) {
+        const minimum = touch ? 44 : 24;
+        for (const box of [row.link,row.save,row.source]) {
+          assert.ok(box.width >= minimum-.01 && box.height >= minimum-.01,
+            `Work control target too small at ${width}px: ${JSON.stringify(row)}`);
+          assert.ok(box.x >= 0 && box.x+box.width <= width+1);
+        }
+        assert.ok(!overlaps(row.link,row.save) && !overlaps(row.link,row.source) && !overlaps(row.save,row.source),
+          `Work controls overlap at ${width}px: ${JSON.stringify(row)}`);
+        assert.match(row.href,/^https:\/\/www\.youtube\.com\/results\?/);
+      }
+      // Stress long unbroken Indic + Latin title on the actual row without
+      // changing the catalogue source or its protected link.
+      const first = rows.first(), title = first.locator(".abp-work-title");
+      const original = await title.textContent();
+      const href = await first.locator("th.w > a").getAttribute("href");
+      await title.evaluate(el => {el.textContent = "श्रीगणेशमङ्गलस्तोत्रमहागणपतिगणनाथस्तवनसंग्रहLongUnbrokenDevotionalWorkTitle";});
+      await first.scrollIntoViewIfNeeded();
+      const fit = await title.evaluate(el => ({
+        text:el.scrollWidth <= el.clientWidth+1, doc:document.documentElement.scrollWidth<=innerWidth+1
+      }));
+      assert.ok(fit.text && fit.doc, `Long mixed-script title clips at ${width}px`);
+      assert.equal(await first.locator("th.w > a").getAttribute("href"),href);
+      await title.evaluate((el,s)=>{el.textContent=s;},original);
+      const evidence = first.locator("th.w > details");
+      await evidence.locator("summary").press("Enter");
+      assert.ok(await evidence.evaluate(el=>el.open));
+      assert.match(await evidence.innerText(),/YouTube search results, not a verified recording/);
+      if (javaScriptEnabled && touch) {
+        const favourite = first.locator("th.w > .abp-favourite");
+        await favourite.tap();
+        await first.locator("th.w > .abp-favourite[aria-pressed=true]").waitFor();
+        await favourite.tap();
+        await first.locator("th.w > .abp-favourite[aria-pressed=false]").waitFor();
+      }
+      console.log(`PASS isolated work, save and source controls at ${width}px (touch ${touch}, JS ${javaScriptEnabled})`);
     } finally { await context.close(); }
   }
 }
