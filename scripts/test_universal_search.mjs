@@ -188,3 +188,49 @@ assert.equal(engine.search('Find me Hanuman prayers in Hindi',{literal:true}).in
 assert.equal(engine.search('',{literal:true}).hits.length,0,'literal mode alone never opens the entire catalogue');
 assert.equal(engine.search('Find me Hanuman prayers in Hindi',{language:-1}).hits.length,0,'explicit unavailable filter does not broaden an interpreted query');
 console.log('PASS 500 bounded grammar cases and actual catalogue intent, ambiguity and constraint checks');
+
+// Post-release audit regressions: exact regional identities, honorific intent and subject relevance.
+const regionalAudit = [['श्री कृष्ण','krishna'],['श्रीकृष्ण','krishna'],['శ్రీ కృష్ణ','krishna'],['శ్రీకృష్ణ','krishna'],['కృష్ణ','krishna'],['ಶ್ರೀ ಕೃಷ್ಣ','krishna'],['ಶ್ರೀಕೃಷ್ಣ','krishna'],['শ্রী কৃষ্ণ','krishna'],['শ্রীকৃষ্ণ','krishna'],['கிருஷ்ணா','krishna'],['ഹനുമാൻ','hanuman']];
+const auditGroup = i => compact.places[compact.works[i][5]][2].split(' › ',1)[0];
+for (const [query,name] of regionalAudit) {
+  const result=engine.search(query);
+  assert.ok(result.identities.some(e=>e.id==='deity:'+name), query+': identity');
+  assert.ok(result.hits.length, query+': nonempty');
+  assert.deepEqual(result.parsed.residual, [], query+': exact regional alias');
+  const groupName=name.toUpperCase();
+  const first=result.hits.find(h=>auditGroup(h.index)===groupName);
+  assert.ok(first && result.hits.indexOf(first)<5,query+': direct group before incidental');
+  const constrained=engine.search(query,{category:1,country:'IN'});
+  assert.ok(constrained.hits.length && constrained.hits.every(h=>compact.places[compact.works[h.index][5]][1]===1 && engine.countryCodes(compact.works[h.index]).includes('IN')),query+': country/category constraints');
+  const selected=constrained.hits.find(h=>auditGroup(h.index)===groupName);
+  assert.ok(selected,query+': primary group under filters');
+  const sample=compact.works[selected.index];
+  const strict=engine.search(query,{category:compact.places[sample[5]][1],country:'IN',language:sample[2],form:compact.forms[sample[3]]});
+  assert.ok(strict.hits.some(h=>compact.works[h.index][6]===sample[6]),query+': chosen exact source ID stays reachable under all filters');
+  assert.ok(strict.hits.every(h=>compact.works[h.index][2]===sample[2] && engine.countryCodes(compact.works[h.index]).includes('IN') && engine.formMatches.get(tokens(compact.forms[sample[3]]).join(' ')).has(compact.works[h.index][3])));
+  assert.equal(engine.search(query+' zzqqxxauditabsentword').hits.length,0,query+': unknown residual not erased');
+}
+for (const [query,group] of [['Krishna','KRISHNA'],['Shiva','SHIVA / MAHESH']]) {
+  const r=engine.search(query);
+  const primary=r.hits.find(h=>auditGroup(h.index)===group);
+  const incidental=r.hits.find(h=>auditGroup(h.index)==='GANESHA' && h.reason==='Work title match');
+  assert.ok(primary && incidental && primary.score>incidental.score,query+': actual direct devotional section outranks incidental Ganesha title');
+  const exactTitle=compact.works[incidental.index][0], exact=engine.search(exactTitle);
+  assert.ok(exact.hits.some(h=>h.index===incidental.index && h.score===1500),'same exact title remains highest priority');
+}
+for (const [query,name] of [['श्री हनुमान','hanuman'],['Sri Ganesh','ganesha'],['श्रीगणेश','ganesha']]) {
+  const result=engine.search(query);
+  assert.ok(result.hits.length,query+': original title or known identity');
+  if(engine.titleRows.has(tokens(query).join(' '))) assert.ok(result.hits.some(h=>h.score===1500),query+': preserve literal title');
+  else assert.ok(result.identities.some(a=>a.id==='deity:'+name),query+': standalone honorific matches a reviewed identity');
+}
+const auditAlias={text:'audit deity alias zq',entity:'deity:hanuman',status:'verified',source:'synthetic test'};
+const honorificFixture=new SearchEngine(compact,{...index,aliases:[...index.aliases,auditAlias,{...auditAlias,text:'audit ambiguous alias zq'},{...auditAlias,text:'audit ambiguous alias zq',entity:'deity:ganesha'}]});
+assert.deepEqual(honorificFixture.search('Sri audit deity alias zq').identities.map(a=>a.id),['deity:hanuman']);
+assert.deepEqual(honorificFixture.search('श्री audit deity alias zq').parsed.residual,[]);
+assert.equal(honorificFixture.search('Sri audit deity alias zq zzznotcatalogue').hits.length,0);
+assert.deepEqual(new Set(honorificFixture.search('Sri audit ambiguous alias zq').identities.map(a=>a.id)),new Set(['deity:hanuman','deity:ganesha']));
+assert.equal(engine.search('श्री हनुमान',{language:-1}).hits.length,0);
+assert.equal(engine.search('శ్రీ zzqqxxauditabsentword').hits.length,0);
+assert.ok(engine.search('శ్రీ కృష్ణ',{country:'unverified'}).hits.every(h=>engine.countryCodes(compact.works[h.index]).length===0));
+console.log('PASS audit regional honorific aliases, ambiguity, filters and recorded devotional section priority');

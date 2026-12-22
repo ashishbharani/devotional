@@ -310,6 +310,116 @@
           "status": "verified",
           "confidence": 0.95,
           "scope": "Krishna devotional context"
+        },
+        {
+          "text": "श्री कृष्ण",
+          "type": "TRANSLITERATION",
+          "language": "hi",
+          "script": "Deva",
+          "source": "https://sanskritdocuments.org/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "శ్రీ కృష్ణ",
+          "type": "TRANSLITERATION",
+          "language": "te",
+          "script": "Telu",
+          "source": "https://sanskritdocuments.org/telugu/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "శ్రీకృష్ణ",
+          "type": "TRANSLITERATION",
+          "language": "te",
+          "script": "Telu",
+          "source": "https://sanskritdocuments.org/telugu/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "కృష్ణ",
+          "type": "TRANSLITERATION",
+          "language": "te",
+          "script": "Telu",
+          "source": "https://sanskritdocuments.org/telugu/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ಶ್ರೀ ಕೃಷ್ಣ",
+          "type": "TRANSLITERATION",
+          "language": "kn",
+          "script": "Knda",
+          "source": "https://sanskritdocuments.org/kannada/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ಶ್ರೀಕೃಷ್ಣ",
+          "type": "TRANSLITERATION",
+          "language": "kn",
+          "script": "Knda",
+          "source": "https://sanskritdocuments.org/kannada/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "ಕೃಷ್ಣ",
+          "type": "TRANSLITERATION",
+          "language": "kn",
+          "script": "Knda",
+          "source": "https://sanskritdocuments.org/kannada/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "শ্রী কৃষ্ণ",
+          "type": "TRANSLITERATION",
+          "language": "bn",
+          "script": "Beng",
+          "source": "https://sanskritdocuments.org/bengali/chalisa/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "শ্রীকৃষ্ণ",
+          "type": "TRANSLITERATION",
+          "language": "bn",
+          "script": "Beng",
+          "source": "https://sanskritdocuments.org/bengali/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "কৃষ্ণ",
+          "type": "TRANSLITERATION",
+          "language": "bn",
+          "script": "Beng",
+          "source": "https://sanskritdocuments.org/bengali/krishna/",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
+        },
+        {
+          "text": "கிருஷ்ணா",
+          "type": "TRANSLITERATION",
+          "language": "ta",
+          "script": "Taml",
+          "source": "https://srikrishnagopikas.com/resource/document/bhajan/njabm-bhajan-book-v1.pdf#page=104",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
         }
       ]
     },
@@ -614,6 +724,16 @@
           "status": "verified",
           "confidence": 0.95,
           "scope": "devotional identity"
+        },
+        {
+          "text": "ഹനുമാൻ",
+          "type": "TRANSLITERATION",
+          "language": "ml",
+          "script": "Mlym",
+          "source": "https://kadavallurpanchayat.lsgkerala.gov.in/en/node/29",
+          "status": "verified",
+          "confidence": 0.95,
+          "scope": "devotional identity; regional spelling or honorific variant"
         }
       ]
     },

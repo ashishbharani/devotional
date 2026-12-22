@@ -33,6 +33,51 @@ try {
     p.on("pageerror", e=>errors.push(e.message));
     await p.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
     await p.goto(base,{waitUntil:"domcontentloaded"});
+    {
+    // Check metadata on the final literal Home, not the superseded MkDocs homepage.
+    const canonical="https://ashishbharani.github.io/devotional/";
+    const title="Divine Hindu Cosmos";
+    const description="Divine Hindu Cosmos: sacred texts, devotional works and your local Hindu calendar.";
+    const image=canonical+"assets/living-light/31adb186ec68cff4.png";
+    const alt="Divine Hindu Cosmos temple gateway emblem";
+    assert.equal(await p.title(),title);
+    const canon=p.locator('head link[rel="canonical"]');
+    assert.equal(await canon.count(),1);
+    assert.equal(await canon.getAttribute('href'),canonical);
+    for(const [attribute,key,value] of [
+      ['property','og:type','website'],['property','og:site_name',title],['property','og:title',title],
+      ['property','og:description',description],['property','og:url',canonical],['property','og:image',image],
+      ['property','og:image:width','256'],['property','og:image:height','256'],['property','og:image:alt',alt],
+      ['name','description',description],['name','twitter:card','summary'],['name','twitter:title',title],
+      ['name','twitter:description',description],['name','twitter:image',image],['name','twitter:image:alt',alt]
+    ]){
+      const tag=p.locator(`head meta[${attribute}="${key}"]`);
+      assert.equal(await tag.count(),1,key);
+      assert.equal(await tag.getAttribute('content'),value,key);
+    }
+    const schema=p.locator('head script[type="application/ld+json"]');
+    assert.equal(await schema.count(),1);
+    assert.deepEqual(JSON.parse(await schema.textContent()),{
+      '@context':'https://schema.org','@type':'WebPage',name:title,url:canonical
+    });
+    const manifest=await p.evaluate(async()=>{
+      const response=await fetch(document.querySelector('link[rel="manifest"]').href);
+      if(!response.ok)throw new Error('Manifest fetch failed');
+      return response.json();
+    });
+    assert.equal(manifest.theme_color,'#aebed1');
+    assert.equal(manifest.background_color,'#e2eaf0');
+    assert.equal(manifest.name,title);
+    assert.equal(manifest.short_name,title);
+    assert.equal(manifest.id,'/devotional/');
+    assert.equal(manifest.start_url,'/devotional/');
+    assert.equal(manifest.scope,'/devotional/');
+    assert.equal(manifest.display,'standalone');
+    assert.deepEqual(manifest.icons,[
+      {src:'assets/images/hdc-brand/pwa-sapphire-192-31adb186-v1.png',sizes:'192x192',type:'image/png'},
+      {src:'assets/images/hdc-brand/pwa-sapphire-512-31adb186-v1.png',sizes:'512x512',type:'image/png'}
+    ]);
+    }
     assert(await p.locator("html[data-living-light-home]").isVisible());
     assert(await p.locator("#ghat-home-title").isVisible());
     // All sanctuary doors have one intact, consistently proportioned thumbnail.
