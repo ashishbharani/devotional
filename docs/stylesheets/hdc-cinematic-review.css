@@ -1385,6 +1385,48 @@ html:has(.abp-navigation-shell--living).abp-navigation-open :is(.abp-feedback-fl
 @media(max-width:350px){
  .abp-navigation-shell--living .hdc-header .md-header__inner{padding-inline:0 48px}
 }
+/* Visible compact utility words supplement their icons, without changing desktop
+   chrome, the native palette/search actions, or literal Home and Darshan. */
+.hdc-compact-utility-label{display:none}
+@media(max-width:1199px),(max-height:599px) and (any-pointer:coarse){
+ .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option label:not([hidden]),.hdc-install-header:not([hidden]),label.md-header__button[for="__search"]:not([hidden])):not([hidden]){
+  flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;
+  min-height:44px;min-width:44px;white-space:normal;text-align:center;
+ }
+ .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option label:not([hidden])){display:flex}
+ .abp-navigation-shell--living .hdc-header label.md-header__button[for="__search"]{text-align:center}
+ .abp-navigation-shell--living .hdc-header :is(.hdc-compact-utility-label,.hdc-install-header .hdc-install-label){
+  display:block;position:static;clip-path:none;width:100%;height:auto;overflow:visible;
+  color:inherit;font:600 calc(12px * var(--abp-scale,1))/1.2 var(--abp-sans);white-space:normal;overflow-wrap:anywhere;text-align:center;
+ }
+ .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option,.hdc-install-header,label.md-header__button[for="__search"]){width:clamp(64px,11vw,100px);flex-shrink:0}
+ .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]){width:100%;}
+ .abp-navigation-shell--living .hdc-header .abp-account-btn{max-width:none}
+ .abp-navigation-shell--living .hdc-header .abp-account-btn>span:last-child{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:center}
+}
+@media(max-width:59.984375em){
+ .abp-navigation-shell--living .hdc-header label.md-header__button[for="__search"]:not([hidden]){display:flex}
+}
+@media(max-width:600px){
+ /* Give the title its own row rather than forcing Indic words into a few pixels.
+    Menu remains upper right. Controls stay in DOM order on the second row. */
+ .abp-navigation-shell--living .hdc-header .md-header__inner{
+  display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));align-items:center;gap:4px 0;padding-inline:4px;
+ }
+ .abp-navigation-shell--living .hdc-header .md-logo{grid-row:1;grid-column:1}
+ .abp-navigation-shell--living .hdc-header .md-header__title{grid-row:1;grid-column:2/-1;margin:0;padding-inline-end:48px}
+ .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option,.hdc-install-header,label.md-header__button[for="__search"],.abp-account,.ll-header-sign-in){
+  grid-row:2;width:100%;min-width:44px;max-width:none;min-height:64px;
+ }
+ .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]){min-height:64px}
+ .abp-navigation-shell--living .hdc-header .abp-account-btn{width:100%;max-width:none;padding-inline:2px}
+ .abp-navigation-shell--living .hdc-header .abp-account-btn>span:last-child{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:center}
+}
+@media(max-width:350px){
+ .abp-navigation-shell--living .hdc-header .md-header__inner{padding-inline:4px}
+ .abp-navigation-shell--living .hdc-header .md-header__title{grid-column:1/-1;min-height:44px;display:flex;align-items:center}
+}
+
 html.abp-hc .abp-navigation-shell--living .ll-header-sign-in,
 html.abp-hc .abp-navigation-shell--living:has(#abp-navigation[data-ready]) .abp-menu-toggle{
  color:CanvasText;background:Canvas;border-color:CanvasText}

@@ -123,6 +123,18 @@
     first && first.focus();
   }
 
+  // Compact controls keep their existing accessible names and native actions.
+  function compactWords(control, key, fallback) {
+    if (!control || !control.closest('.abp-navigation-shell--living') || control.querySelector('.hdc-compact-utility-label')) return;
+    const label = document.createElement('span');
+    label.className = 'hdc-compact-utility-label';
+    label.setAttribute('data-i18n', key);
+    label.setAttribute('aria-hidden', 'true');
+    const translated = t(key);
+    label.textContent = translated === key ? fallback : translated;
+    control.append(label);
+  }
+
   function addButton() {
     const inner = document.querySelector(".md-header__inner");
     if (!inner || inner.querySelector(".abp-a11y-btn")) return;
@@ -138,6 +150,7 @@
     b.addEventListener("click", openPanel);
     const anchor = inner.querySelector(".md-header__option") || inner.querySelector(".md-search") || null;
     inner.insertBefore(b, anchor);
+    compactWords(b, "textSize", "Text size");
     apply(load());
   }
 
@@ -260,7 +273,9 @@
       searchOpenerLabel.setAttribute("role", "button");
       searchOpenerLabel.setAttribute("aria-label", t("search"));
       searchOpenerLabel.setAttribute("data-i18n-aria", "search");
+      compactWords(searchOpenerLabel, "search", "Search");
     }
+    document.querySelectorAll('.md-header__option label[for^="__palette"]').forEach(label => compactWords(label, "displayOptions", "Display options"));
     enhanceSearchClear(search);
     document.querySelectorAll(".md-logo img, .md-header__button.md-logo img").forEach((i) => i.setAttribute("alt", ""));
     const drawer = document.querySelector('label.md-header__button[for="__drawer"]');

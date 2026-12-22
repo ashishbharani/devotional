@@ -116,6 +116,41 @@ try{
  assert.ok(await lp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await landscape.close();
  console.log('PASS short landscape compact menu and focus return');
+ // Each visible utility has readable localized words on touch layouts. The
+ // native control remains the hit target, including at the largest text size.
+ for(const [width,height] of [[320,850],[390,850],[768,850],[844,390]]){
+  const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+  const p=await ctx.newPage();await p.goto(root+'find/');
+  await p.waitForFunction(()=>window.abpI18n?.locales?.hi?.strings?.textSize && document.querySelector('.abp-a11y-btn .hdc-compact-utility-label'));
+  const util=[['.abp-a11y-btn','.hdc-compact-utility-label','textSize'],['.md-header__option label:visible','.hdc-compact-utility-label','displayOptions'],['.hdc-install-header','.hdc-install-label','installApp'],['label.md-header__button[for="__search"]','.hdc-compact-utility-label','search']];
+  for(const scale of [0,3]){
+   await p.evaluate(scale=>{localStorage.setItem('abp-a11y',JSON.stringify({text:scale}));window.dispatchEvent(new Event('pageshow'));},scale);
+   for(const code of ['en','hi','mr','gu','bn','pa','te','kn','ml','ta']){
+    await p.evaluate(code=>window.abpI18n.applyLanguage(code),code);
+    for(const [selector,words,key] of util){
+     const target=p.locator(selector).first(),label=target.locator(words);
+     assert.ok(await target.isVisible()&&await label.isVisible(),`${width} ${code} ${key} visible`);
+     assert.equal(await label.innerText(),await p.evaluate(key=>window.abpI18n.t(key),key));
+     const [hit,part]=await Promise.all([target,label].map(x=>x.boundingBox()));
+     assert.ok(hit.width>=44-.5&&hit.height>=44-.5,`${width} ${code} ${key} target`);
+     assert.ok(part.x>=hit.x-.5&&part.y>=hit.y-.5&&part.x+part.width<=hit.x+hit.width+.5&&part.y+part.height<=hit.y+hit.height+.5,`label inside target ${width}/${code}/${scale}/${key}: ${JSON.stringify({hit,part})}`);
+     assert.ok(await label.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} no clipped label`);
+    }
+    const signIn=p.locator('.md-header__inner .abp-account-btn:visible > span:last-child');
+    assert.ok(await signIn.isVisible()&&await signIn.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} Sign in label remains readable`);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${code} overflow`);
+   }
+  }
+  await p.evaluate(()=>{window.abpI18n.applyLanguage('en');localStorage.setItem('abp-a11y',JSON.stringify({text:0}));window.dispatchEvent(new Event('pageshow'));});
+  await p.locator('.abp-a11y-btn').tap();await p.locator('.abp-a11y-dialog[open]').waitFor();await p.locator('.abp-a11y-dialog [data-close]').tap();
+  const scheme=await p.locator('body').getAttribute('data-md-color-scheme');
+  await p.locator('.md-header__option label:visible').tap();
+  await p.waitForFunction(scheme=>document.body.dataset.mdColorScheme!==scheme,scheme);
+  await p.locator('label.md-header__button[for="__search"]').tap();await p.waitForFunction(()=>document.querySelector('#__search').checked&&document.activeElement===document.querySelector('.md-search__input'));
+  await ctx.close();
+  console.log(`PASS ${width}x${height} all ten compact utility languages, default/largest text and actual touch actions`);
+ }
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
  const p=await ctx.newPage();
  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
