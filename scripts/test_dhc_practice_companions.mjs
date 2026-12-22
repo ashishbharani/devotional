@@ -53,11 +53,45 @@ assert.match(await p.locator("[data-puja-progress]").innerText(),new RegExp("1 o
 await p.locator("[data-puja-start]").click();
 assert.match(await p.locator("[data-puja-title]").innerText(),/Step 1 of 5/);
 assert.equal(await p.evaluate(()=>document.activeElement?.hasAttribute("data-puja-title")),true);
-for(let i=0;i<5;i++)await p.locator("[data-puja-next]").click();
-assert.match(await p.locator("[data-puja-title]").innerText(),/Practice complete/);
-await p.locator("[data-puja-next]").click();
+const next=p.locator("[data-puja-next]"), prev=p.locator("[data-puja-prev]"), stepTitle=p.locator("[data-puja-title]");
+await next.dblclick({delay:40});
+assert.match(await stepTitle.innerText(),/Step 2 of 5/,"rapid double click advances exactly one step");
+assert.equal(await p.evaluate(()=>document.activeElement?.hasAttribute("data-puja-title")),true);
+await p.locator("[data-puja-start]").click();
+assert.match(await stepTitle.innerText(),/Step 2 of 5/,"active start continues rather than resets");
+await prev.focus();await p.keyboard.press("Enter");
+assert.match(await stepTitle.innerText(),/Step 1 of 5/,"Previous works immediately after Next");
+for(let i=0;i<5;i++){
+ await next.focus();await p.keyboard.press("Enter");
+ assert.match(await stepTitle.innerText(),i===4?/Practice complete/:new RegExp("Step "+(i+2)+" of 5"));
+ await p.waitForTimeout(420); // deliberately separate activations, not a double tap
+}
+await next.click();
 assert.equal(await p.evaluate(()=>document.activeElement?.hasAttribute("data-puja-start")),true);
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+// Touch activation uses real browser touch events, not synthetic dispatchEvent.
+for(const width of [320,768]){
+ const touch=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce",serviceWorkers:"block"});
+ try{
+  await touch.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const mobile=await touch.newPage();await mobile.goto(base+"tools/puja-companion/");
+  const start=mobile.locator("[data-puja-start]"),head=mobile.locator("[data-puja-title]"),forward=mobile.locator("[data-puja-next]"),back=mobile.locator("[data-puja-prev]");
+  await start.tap();
+  const twice=async control=>{
+   // Scroll again after heading focus changes the viewport. Locator.tap
+   // still sends real touchscreen input rather than dispatching DOM events.
+   const start=Date.now();
+   await control.tap();await control.tap();
+   assert.ok(Date.now()-start<400,"fixture received two quick touch activations");
+  };
+  await twice(forward);assert.match(await head.innerText(),/Step 2 of 5/);
+  await mobile.waitForTimeout(420);await forward.tap();assert.match(await head.innerText(),/Step 3 of 5/);
+  await twice(back);assert.match(await head.innerText(),/Step 2 of 5/);
+  await mobile.locator("[data-puja-exit]").tap();assert.equal(await mobile.locator("[data-puja-guide]").isVisible(),false);
+  await start.tap();assert.match(await head.innerText(),/Step 1 of 5/);
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await touch.close();}
+}
 await p.goto(base+"reader/companion/",{waitUntil:"domcontentloaded"});
 await p.locator("#sc-query").fill("2:47");
 await p.getByRole("button",{name:"Find passages"}).click();
