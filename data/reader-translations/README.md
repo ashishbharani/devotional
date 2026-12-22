@@ -77,3 +77,11 @@ legal/licence approval and owner approval for each entire edition.
 The established site-text audit separately covers all hosted editorial and
 catalogue text; book translations are in addition to it. The publication
 default-OFF gate for unfinished Reader features remains unchanged.
+
+## Owner-authorized provisional study reading
+
+The separately linked Chapter 1 study edition is an explicitly authorized
+publication of 94 provisional AI-assisted English and Hindi readings, with
+the original Sanskrit witness and interpretive notes. It is not an approved
+translation pack, is excluded from indexing, and never increases reviewed
+translation coverage or changes the original Reader language selector.
