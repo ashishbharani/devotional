@@ -43,6 +43,7 @@ try {
   ['yajnavalkya-smriti','yajnavalkya-1-1','sa-Deva',25],
   ['atharvaveda-paippalada','atharvaveda-paippalada-1-1-1','sa-Latn',25],
   ['adhyatma-ramayanam-kilippattu','adhyatma-ramayanam-kilippattu-1-0-1','ml',25],
+  ['kaivalya-upanishad','kaivalya-adyar-1','sa',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -113,8 +114,9 @@ try {
  assert((await readerHub.goto(base+'reader/')).ok());
  const brahmaHosted=await readerHub.locator('[data-reader-edition="brahma-sutra"]').count()===1;
  await readerHub.close();
- const expectedRetained=brahmaHosted?55:56;
+ const expectedRetained=brahmaHosted?54:55;
  assert(!retained.includes("Adhyatma Ramayanam Kilippattu"));
+ assert(!retained.includes("Kaivalya Upanishad"));
  assert(retained.includes("Atharva Veda"));
  assert.equal(await library.getByRole("link",{name:"Read the distinct Paippalāda recension in Sacred Reader"}).count(),1);
  for(const title of ['Sundara Kanda','Narayaniya (Mahabharata)','Sanatsujatiya','Yajnavalkya Smriti']) assert(!retained.includes(title));
@@ -145,7 +147,7 @@ try {
   await library.goto(base+'reader/');
  }
  const resources=library.locator('[data-reader-library-resources]');
- assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?24:20);
+ assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?28:24);
  assert.ok(await resources.locator('[data-book-action]').evaluateAll(links=>links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getAttribute('aria-description').includes('Internet needed'))));
  for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
   assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);
@@ -192,5 +194,5 @@ try {
   console.log('PASS real installed worker: newly added Reader editions retained after instant HTML fetch without precaching unvisited chapters');
  } finally {await offlineContext.close();}
 
- console.log('PASS seventeen native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
+ console.log('PASS '+tests.length+' native routes and edition credits, 320/390/1440 both modes, Awadhi search/bookmark/citation/resume, and all 43 without JS');
 } finally { await browser.close(); server.close(); }

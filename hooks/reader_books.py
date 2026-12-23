@@ -39,7 +39,11 @@ def addition_metadata():
     level10 = json.loads((ADDITIONS / "edition-sources-level10.json").read_text(encoding="utf-8"))
     if level10["schema"] != 1 or editions.keys() & level10["editions"].keys():
         raise ValueError("Unsupported or duplicate Level 10 edition manifest entries")
-    return {**editions, **level10["editions"]}
+    editions = {**editions, **level10["editions"]}
+    level50 = json.loads((ADDITIONS / "edition-sources-level50.json").read_text(encoding="utf-8"))
+    if level50["schema"] != 1 or editions.keys() & level50["editions"].keys():
+        raise ValueError("Unsupported or duplicate Level 50 edition manifest entries")
+    return {**editions, **level50["editions"]}
 
 
 def addition_assets():
@@ -49,6 +53,7 @@ def addition_assets():
         if verse_index_enabled():
             yield ADDITIONS / "edition-sources-round1.json"
         yield ADDITIONS / "edition-sources-level10.json"
+        yield ADDITIONS / "edition-sources-level50.json"
         yield ADDITIONS / "HANUMAN-MIT.txt"
         for entry in metadata.values():
             yield ADDITIONS / entry["download"]
@@ -103,6 +108,8 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
+    if book["id"] == "kaivalya-upanishad":
+        manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
         license_url = asset + license_url
@@ -110,7 +117,7 @@ def source_credit(book, relative):
                   if projected_sanskrit(book) else '')
     extra = ""
     for item in entry.get("supplementary", []):
-        label = {"apparatus": "Full scholarly apparatus (structured JSON)", "revisions": "Pinned source revisions and contributor histories (JSON)"}[item["role"]]
+        label = {"apparatus": "Full scholarly apparatus (structured JSON)", "revisions": "Pinned source revisions and contributor histories (JSON)", "print-witness": "Historical print source locators and variant references (JSON)"}[item["role"]]
         extra += f'<p><a href="{esc(asset + item["file"])}" download>{esc(label)}</a> · {item["bytes"]:,} bytes · Same reuse terms.</p>'
     if book["id"] == "atharvaveda-paippalada":
         extra += '<p><a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_paippalAdasaMhitA.xml">Original GRETIL TEI XML, including complete edition front matter</a></p>'
@@ -154,9 +161,11 @@ def load_books():
     for slug, edition in addition_metadata().items():
         if (not re.fullmatch(r"[a-z0-9-]+", slug) or edition["download"] != slug + ".json"
                 or not edition["sourceUrl"].startswith("https://")
-                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}.get(edition["license"]) != edition["licenseUrl"]
+                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
                 or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
+        if edition["license"] == "Public domain (historical Sanskrit text)" and slug != "kaivalya-upanishad":
+            raise ValueError("Unapproved historical print witness: " + slug)
         raw = (ADDITIONS / edition["download"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
             raise ValueError("Reader addition text hash changed: " + slug)
@@ -174,7 +183,10 @@ def load_books():
                 ids.append(passage["id"])
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate Reader addition passage IDs: " + slug)
-        from hooks.reader_corpus_level10 import validate
+        if slug == "kaivalya-upanishad":
+            from hooks.reader_corpus_level50 import validate
+        else:
+            from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
         book["edition"] = edition
         books.append(book)
@@ -817,6 +829,9 @@ def render(book, page, all_pages, meanings=None):
             next_link = f' · <a href="#{next_id}">Next passage</a>'
         from hooks.reader_corpus_level10 import passage_credit
         source = passage_credit(book, passage)
+        if book["id"] == "kaivalya-upanishad":
+            from hooks.reader_corpus_level50 import passage_credit as print_credit
+            source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"
             target = next(p["path"] for p in all_pages if any(v["id"] == ref for v in p["passages"]))

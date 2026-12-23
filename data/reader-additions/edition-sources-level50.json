@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-23",
+  "editions": {
+    "kaivalya-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari script",
+      "credit": "A. Mahadeva Sastri (ed.), The Śaiva Upaniṣads, Adyar Library, first edition (1925), unchanged reprint (1950)",
+      "sourceUrl": "https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf",
+      "sourceSha256": "cf97868d6224ae4e8a589a553d76fa2b898d737a296c10db194847c7daf80851",
+      "license": "Public domain (historical Sanskrit text)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "Complete original mūla as printed on pp. 46–57 (PDF pp. 66–77), all 26 groups. Two unnumbered mūla groups identified by the commentary as 21 and 23; the numbering in their headings is editorial, not inserted into Sanskrit. The abbreviated opening peace reference and distinct main-text variants are kept. Only historical original readings are transcribed; no commentary, modern translation, scan reuse or independent scholarly critical-edition claim. Two independent visual readings agreed on all characters; spacing and reading labels adapted. No automatic recitation.",
+      "download": "kaivalya-upanishad.json",
+      "sha256": "a97627ee07ff5b1ccaf7a656eb6e3202cd60a77968a823b0cb04770a3080af90",
+      "displayScript": "source",
+      "supplementary": [
+        {
+          "role": "print-witness",
+          "file": "kaivalya-upanishad-print-witness.json",
+          "sha256": "2289c01c3b3af3cf0b987792121451fb0240933a4d18d5aef5214b6a6bde998e",
+          "bytes": 23576
+        }
+      ]
+    }
+  }
+}

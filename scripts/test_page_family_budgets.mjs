@@ -14,6 +14,7 @@ const families = [
   {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'reader-paippalada', page:'reader/atharvaveda-paippalada/chapter-1/', visible:'article#atharvaveda-paippalada-1-1-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'reader-malayalam', page:'reader/adhyatma-ramayanam-kilippattu/chapter-1/', visible:'article#adhyatma-ramayanam-kilippattu-1-0-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
+  {name:'reader-kaivalya', page:'reader/kaivalya-upanishad/chapter-1/', visible:'article#kaivalya-adyar-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
 ];
 const socket=createServer();
@@ -124,7 +125,7 @@ try {
         }finally{await fallback.close();}
       }
       if(f.name.startsWith('reader')){
-        assert.ok(![...local.values()].some(url=>/\/assets\/reader-books\/(?:atharvaveda-paippalada|adhyatma-ramayanam-kilippattu)[^/]*\.json$/.test(new URL(url).pathname)),
+        assert.ok(![...local.values()].some(url=>/\/assets\/reader-books\/(?:atharvaveda-paippalada|adhyatma-ramayanam-kilippattu|kaivalya-upanishad|edition-sources-level50)[^/]*\.json$/.test(new URL(url).pathname)),
           'Cold Reader page must not request complete corpus or scholarly witness data');
       }
       results.push(receipt);
