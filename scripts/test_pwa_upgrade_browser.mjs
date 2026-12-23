@@ -50,7 +50,11 @@ try{
   });
   while(performance.now()<end){
    const controller=navigator.serviceWorker.controller;
-   if(controller?.state==='activated'&&registration.active?.state==='activated'){
+   // Do not repeatedly message the outgoing controller while the next
+   // worker is installing/waiting; pending message events can keep the old
+   // worker active and interfere with the lifecycle under test.
+   if(!registration.installing&&!registration.waiting&&
+      controller?.state==='activated'&&registration.active?.state==='activated'){
     observedVersion=await probe(controller);
     if(observedVersion===expected){
      const names=await caches.keys();
@@ -63,7 +67,7 @@ try{
    await new Promise(resolve=>setTimeout(resolve,Math.max(0,Math.min(50,end-performance.now()))));
   }
   const names=await caches.keys();
-  throw new Error(label+' timed out; controller='+observedVersion+'; installing='+registration.installing?.state+
+  throw new Error(label+' timed out; lastObservedVersion='+observedVersion+'; controllerState='+navigator.serviceWorker.controller?.state+'; installing='+registration.installing?.state+
     '; waiting='+registration.waiting?.state+'; active='+registration.active?.state+'; caches='+JSON.stringify(names)+
     '; updateError='+updateError);
  },{expected,label});

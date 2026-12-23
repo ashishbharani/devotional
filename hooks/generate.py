@@ -605,7 +605,11 @@ def hosted_library_books():
     from hooks.reader_books import additions_enabled, load_books
     if not additions_enabled():
         return HOSTED_LIBRARY_BOOKS
-    return {**HOSTED_LIBRARY_BOOKS, **{b["title"]: b["id"] for b in load_books() if b.get("edition")}}
+    editions = {b["title"]: b["id"] for b in load_books() if b.get("edition")}
+    # Library catalogues the same complete root text under the plural title.
+    if "brahma-sutra" in editions.values():
+        editions["Brahma Sutras"] = "brahma-sutra"
+    return {**HOSTED_LIBRARY_BOOKS, **editions}
 
 
 # Reversible presentation-only migration. Each slug was independently verified
@@ -616,7 +620,7 @@ READER_MOVED_LIBRARY_SLUGS = frozenset({
     "hanuman-chalisa", "ashtavakra-gita", "patanjali-yoga-sutras", "katha-upanishad",
     "isha-upanishad", "kena-upanishad", "mundaka-upanishad", "aitareya-upanishad",
     "prashna-upanishad", "taittiriya-upanishad", "tiruppavai", "manache-shlok",
-    "gunamala", "hatha-yoga-pradipika", "devi-mahatmya",
+    "gunamala", "hatha-yoga-pradipika", "devi-mahatmya", "brahma-sutra",
 })
 
 
