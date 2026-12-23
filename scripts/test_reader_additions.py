@@ -28,6 +28,7 @@ ADDED = {
  "yamuna-stotraratna":[64],
  "hatha-yoga-pradipika":[70,78,130,114],
  "devi-mahatmya":[78,70,44,38,79,20,26,61,39,27,51,38,17],
+ "yajnavalkya-smriti":[369,307,335],
 }
 if additions_enabled() and os.getenv("HDC_ROUND1_PREVIEW") == "1":
     ADDED["brahma-sutra"] = [32,33,44,29,36,42,52,19,27,40,64,51,19,20,15,22]
@@ -82,8 +83,21 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (2794 if "brahma-sutra" in ADDED else 2249)
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260)
 extra={b["id"]:b for b in books[4:]}
+from hooks.reader_books import embedded_sections
+sections=embedded_sections(books)
+assert [(s["start"],s["end"]) for s in sections]==[
+    ("valmiki-ramayana/chapter-339/","valmiki-ramayana/chapter-406/"),
+    ("mahabharata/chapter-1649/","mahabharata/chapter-1667/"),
+    ("mahabharata/chapter-704/","mahabharata/chapter-708/")]
+yajna=extra["yajnavalkya-smriti"]
+assert meta[yajna["id"]]["sourceSha256"]=="70ae33e3215a7155116110f7f29834bd5b853bb59a78e0e7490e073643eb7a4f"
+assert meta[yajna["id"]]["license"]=="CC BY-NC-SA 4.0"
+assert [v["id"] for v in yajna["chapters"][0]["passages"]][308]=="yajnavalkya-1-308a"
+assert [v["id"] for v in yajna["chapters"][2]["passages"]][283]=="yajnavalkya-3-2831"
+assert "historical Dharmaśāstra text, not current law" in meta[yajna["id"]]["note"]
+assert all(v["text"].endswith("//") for c in yajna["chapters"] for v in c["passages"])
 for chapter in extra["taittiriya-upanishad"]["chapters"][1:]:
     assert chapter["openingNote"].endswith(("śāntiḥ /","śāntiḥ //"))
     assert len(chapter["openingNote"])<500 and "ākāśādikāryam" not in chapter["openingNote"]

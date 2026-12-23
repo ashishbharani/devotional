@@ -51,7 +51,7 @@ try {
     await p.waitForURL(root+route);
     await p.getByRole('heading',{name:'Source Explorer',exact:true}).waitFor();
     const books=p.locator('details[id^="source-"]');
-    assert.equal(await books.count(),22);
+    assert.equal(await books.count(),23);
     const book=p.locator('#source-hanuman-chalisa');
     const title=book.locator('summary');
     await title.focus();
@@ -68,7 +68,7 @@ try {
     await p.waitForURL(root+'reader/');
     const editions=p.locator('[data-reader-edition]');
     const counts=await editions.count();
-    assert.equal(counts,22);
+    assert.equal(counts,23);
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),

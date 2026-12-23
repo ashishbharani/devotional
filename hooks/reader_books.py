@@ -308,7 +308,34 @@ def reading_level_guide():
     return ''.join(out)
 
 
-def hub():
+def embedded_sections(books):
+    """Exact ranges already present in the credited epic editions; no new passage IDs."""
+    specs = (
+        ("Sundara Kanda", "valmiki-ramayana", 339, 406, "Sundara Kanda", "Valmiki Ramayana · all 68 sargas"),
+        ("Narayaniya (Mahabharata)", "mahabharata", 1649, 1667, "Shanti Parva", "Mahabharata · Shanti Parva 321–339 (critical edition)"),
+        ("Sanatsujatiya", "mahabharata", 704, 708, "Udyoga Parva", "Mahabharata · Udyoga Parva 41–45 (critical edition)"),
+    )
+    by_id = {book["id"]: book for book in books}
+    result = []
+    for title, book_id, start, end, group, description in specs:
+        chapter_list = by_id[book_id]["chapters"][start-1:end]
+        if ([chapter["number"] for chapter in chapter_list] != list(range(start,end+1))
+                or any(chapter["group"].split(". ",1)[-1] != group or not chapter["passages"] for chapter in chapter_list)):
+            raise ValueError("Embedded epic section no longer matches source: " + title)
+        # The existing epic import includes each whole sarga/chapter as one stable unit.
+        if book_id == "mahabharata":
+            prefix, first = ("mbh-12-", 321) if group == "Shanti Parva" else ("mbh-5-", 41)
+            expected = [prefix + str(n) for n in range(first,first+len(chapter_list))]
+            if [chapter["passages"][0]["id"] for chapter in chapter_list] != expected:
+                raise ValueError("Embedded Mahabharata boundaries changed: " + title)
+        elif [chapter["title"] for chapter in chapter_list] != [f"Sundara Kanda — Sarga {n}" for n in range(1,69)]:
+            raise ValueError("Embedded Sundara Kanda boundaries changed")
+        result.append({"title":title,"description":description,"start":f"{book_id}/chapter-{start}/",
+                       "end":f"{book_id}/chapter-{end}/","book":book_id+"/"})
+    return result
+
+
+def hub(external_resources=""):
     from hooks.reader_translations import review_inventory
     books = load_books()
     inventory = review_inventory(books)["books"]
@@ -345,8 +372,20 @@ def hub():
         action = "Read complete text" if short else "Choose a chapter →"
         href = slug + ("/chapter-1/" if short else "/")
         out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}<a href="{href}">{action}</a>{legacy}</article>')
+    out.append('</div>')
+    if additions_enabled():
+        out.append('<section aria-label="Complete sections within the epics" data-reader-embedded-sections>'
+                   '<h2>Read complete sections within the epics</h2>'
+                   '<p>Open the existing Sanskrit edition at the precise section. Other editions may number chapters differently.</p><ul>')
+        for item in embedded_sections(books):
+            out.append(f'<li><a href="{html.escape(item["start"])}">{html.escape(item["title"])}</a> · '
+                       f'{html.escape(item["description"])} · <a href="{html.escape(item["end"])}">Last chapter</a> · '
+                       f'<a href="{html.escape(item["book"])}">Full epic contents</a></li>')
+        out.append('</ul></section>')
+    if external_resources:
+        out.append(external_resources)
     out.append(
-        '</div><details id="translation-coverage" class="hdc-practice-details">'
+        '<details id="translation-coverage" class="hdc-practice-details">'
         '<summary>What can I read in another language?</summary>'
         '<p>Changing the site language changes the interface where translations are available. '
         'It does not translate the scripture. Only separately reviewed, source-linked Reader passages count below. '
