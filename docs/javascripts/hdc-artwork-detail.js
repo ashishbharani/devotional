@@ -7,6 +7,19 @@
   const returnKey = 'dhc.artwork.return.v1';
   let memoryReturn = null;
   let initialRender = true;
+  const browseControllers = new WeakMap();
+  let activeBrowse = null;
+  const categoryReturnKey = "dhc.deity.category.return.v1";
+  let memoryCategoryReturn = null, pendingCategoryReturn = null;
+  const categoryPath = path => path.endsWith("/categories/01-deities-sub-deities-and-divine-forms/");
+  function readCategoryReturn() {
+    try { return JSON.parse(sessionStorage.getItem(categoryReturnKey) || "null"); }
+    catch (_) { return memoryCategoryReturn; }
+  }
+  function writeCategoryReturn(value) {
+    memoryCategoryReturn=value;
+    try { if(value) sessionStorage.setItem(categoryReturnKey,JSON.stringify(value)); else sessionStorage.removeItem(categoryReturnKey); } catch (_) {}
+  }
   function readReturn() {
     try { return JSON.parse(sessionStorage.getItem(returnKey) || 'null'); }
     catch (_) { return memoryReturn; }
@@ -56,7 +69,9 @@
     if (!card?.matches('.dhc-art-grid > .dhc-art-return-target')) return;
     if (card.hidden) {
       // A restored card must be reachable even when a bfcache document retained filters.
-      document.querySelector('[data-gallery-reset]')?.click();
+      const controller = browseControllers.get(card.parentElement);
+      if (controller) controller.revealCard(card);
+      else document.querySelector('[data-gallery-reset]')?.click();
     }
     requestAnimationFrame(() => {
       if (!card.isConnected || location.pathname !== path ||
@@ -115,6 +130,11 @@
     // If the browser restored the document before this event, the card is
     // already present; otherwise document$ handles it on the incoming render.
     if (pendingHistoryReturn) restoreGalleryCard();
+    const categoryReturn=readCategoryReturn();
+    if (categoryReturn?.path===location.pathname && categoryPath(location.pathname)) {
+      pendingCategoryReturn=categoryReturn;
+      restoreCategoryCard();
+    }
   }, true);
   // Give the existing gallery history entry the card's fragment before a
   // same-tab detail navigation. Material restores the old URL on browser Back;
@@ -125,6 +145,13 @@
     const link = event.target.closest?.('a[href]');
     if (!link || link.hasAttribute('download') ||
         (link.target && link.target !== '_self')) return;
+    const group = link.closest('[data-deity-grid="category"] > .abp-group');
+    if (group?.id && categoryPath(location.pathname)) {
+      const url=new URL(link.href,location.href);
+      if(url.origin===location.origin && url.pathname.startsWith(location.pathname) && url.pathname!==location.pathname && /^deity-card-[a-z0-9-]+$/.test(group.id)) {
+        writeCategoryReturn({path:location.pathname,detail:url.pathname,id:group.id});
+      }
+    }
     const card = link.closest('.dhc-art-grid > .dhc-art-return-target');
     const slug = /^gallery-card-([a-z0-9-]+)$/.exec(card?.id || '')?.[1];
     if (!slug) return;
@@ -138,35 +165,122 @@
       // A denied history update must not interfere with opening the artwork.
     }
   }, true);
+  function restoreCategoryCard() {
+    const returning=pendingCategoryReturn;
+    if(!returning || returning.path!==location.pathname || !categoryPath(location.pathname) ||
+       !/^deity-card-[a-z0-9-]+$/.test(returning.id||'') || !returning.detail?.startsWith(returning.path)) return;
+    const card=document.getElementById(returning.id), controller=card && browseControllers.get(card.parentElement);
+    if(!controller) return;
+    controller.revealCard(card);
+    pendingCategoryReturn=null;writeCategoryReturn(null);
+    requestAnimationFrame(()=>{
+      if(card.isConnected && location.pathname===returning.path){
+        card.focus({preventScroll:true});card.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+      }
+    });
+  }
   function initGallery() {
-    const panel = document.querySelector('[data-gallery-filter]');
+    if(activeBrowse && !activeBrowse.grid.isConnected){activeBrowse.cleanup();activeBrowse=null;}
+    const panel = document.querySelector('[data-deity-browser]');
     if (!panel || !panel.hidden) return;
+    const mode=panel.dataset.deityBrowser;
+    if(!['gallery','category'].includes(mode)) return;
+    const grid=document.querySelector(`[data-deity-grid="${mode}"]`);
     const search = panel.querySelector('[data-gallery-search]');
     const versions = panel.querySelector('[data-gallery-versions]');
     const reset = panel.querySelector('[data-gallery-reset]');
     const count = panel.querySelector('[data-gallery-count]');
-    const cards = Array.from(document.querySelectorAll('.dhc-art-unified > [data-gallery-name]'));
-    const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const size=panel.querySelector('[data-browse-size]'),view=panel.querySelector('[data-browse-view]');
+    if(!grid || !search || !versions || !reset || !count || !size || !view) return;
+    const cards=Array.from(grid.children).filter(card=>card.hasAttribute('data-gallery-name'));
+    const pagers=Array.from(document.querySelectorAll(`[data-browse-pagination="${mode}"]`));
+    const pageStatus=panel.querySelector('[data-browse-page]');
+    if(!pagers.length || !pageStatus) return;
+    const choices=['10','15','25','30','50'], views=['thumbnails','list'];
+    const prefsKey='dhc.deity.browser.v1.'+mode;
+    let prefs={};
+    try { const obj=JSON.parse(localStorage.getItem(prefsKey)||'{}');if(obj&&typeof obj==='object')prefs=obj; } catch (_) {}
+    const defaultView=()=> mode==='gallery' || matchMedia('(max-width:600px)').matches ? 'thumbnails' : 'list';
+    let chosenView=views.includes(prefs.view)?prefs.view:null;
+    size.value=choices.includes(String(prefs.size))?String(prefs.size):'15';
+    view.value=chosenView||defaultView();
+    const savePrefs=()=>{
+      // Only public display preferences, not search terms or browsing history.
+      try{localStorage.setItem(prefsKey,JSON.stringify({size:Number(size.value),...(chosenView?{view:chosenView}:{})}));}catch(_){}
+    };
+    const normalize = value => String(value||'').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
     const names = cards.map(card => normalize(card.dataset.galleryName));
-    function update() {
-      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
-      let shown = 0, artwork = 0;
-      cards.forEach((card, i) => {
-        const n = Number(card.dataset.galleryVariants);
-        const selected = versions.value === 'all' ||
-          (versions.value === 'multiple' && n > 1) || (versions.value === 'single' && n === 1);
-        card.hidden = !selected || !terms.every(term => names[i].includes(term));
-        if (!card.hidden) { shown++; artwork += n; }
+    let page=0, matched=[];
+    const pageSize=()=>Number(choices.includes(size.value)?size.value:'15');
+    function matching(){
+      const terms=normalize(search.value).split(/\s+/).filter(Boolean);
+      return cards.filter((card,i)=>{
+        const n=Number(card.dataset.galleryVariants);
+        const selected=versions.value==='all'||(versions.value==='multiple'&&n>1)||
+          (versions.value==='single'&&n===1)||(versions.value==='missing'&&n===0);
+        return selected&&terms.every(term=>names[i].includes(term));
       });
-      count.textContent = shown ?
-        `${shown} of ${cards.length} deities · ${artwork} artwork versions` :
-        'No artwork matches. Clear filters or try another name.';
     }
-    search.addEventListener('input', update);
-    versions.addEventListener('change', update);
-    reset.addEventListener('click', () => { search.value = ''; versions.value = 'all'; update(); });
-    panel.hidden = false;
-    update();
+    function render({focus=false}={}){
+      matched=matching();
+      const n=pageSize(), pages=Math.max(1,Math.ceil(matched.length/n));
+      page=Math.min(Math.max(0,page),pages-1);
+      grid.dataset.view=view.value;
+      const visible=new Set(matched.slice(page*n,(page+1)*n));
+      // Only the current page's actual thumbnail gets a source. No-JS uses
+      // native lazy images, list mode avoids new gallery image requests.
+      const showPortraits=mode==='category'||view.value==='thumbnails';
+      cards.forEach(card=>{
+        const show=visible.has(card);card.hidden=!show;
+        const portrait=card.querySelector('img[data-deity-src]');
+        if(portrait){
+          portrait.hidden=!(show&&showPortraits);
+          if(show&&showPortraits&&!portrait.hasAttribute('src')) portrait.setAttribute('src',portrait.dataset.deitySrc);
+        }
+      });
+      const artwork=matched.reduce((sum,card)=>sum+Number(card.dataset.galleryVariants),0);
+      const illustrated=matched.filter(card=>Number(card.dataset.galleryVariants)>0).length;
+      count.textContent=matched.length ?
+        `${matched.length} of ${cards.length} deities · ${mode==='category'?illustrated+' illustrated':artwork+' artwork versions'}` :
+        mode==='gallery'?'No artwork matches. Clear filters or try another name.':'No deities match. Clear filters or try another name.';
+      const range=matched.length?`${page*n+1}–${Math.min((page+1)*n,matched.length)} of ${matched.length} · Page ${page+1} of ${pages}`:'0 deities';
+      for(const pager of pagers){
+        pager.hidden=false;
+        pager.querySelector('[data-browse-page]').textContent=range;
+        pager.querySelector('[data-browse-prev]').disabled=page===0;
+        pager.querySelector('[data-browse-next]').disabled=page>=pages-1;
+      }
+      if(focus){pageStatus.focus({preventScroll:true});panel.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});}
+    }
+    function revealCard(card){
+      if(!cards.includes(card))return false;
+      let choices=matching(), index=choices.indexOf(card);
+      if(index<0){search.value='';versions.value='all';choices=matching();index=choices.indexOf(card);}
+      if(index<0)return false;
+      page=Math.floor(index/pageSize());render();return true;
+    }
+    browseControllers.set(grid,{revealCard});
+    search.addEventListener('input',()=>{page=0;render();});
+    versions.addEventListener('change',()=>{page=0;render();});
+    reset.addEventListener('click',()=>{search.value='';versions.value='all';page=0;render();});
+    size.addEventListener('change',()=>{page=0;savePrefs();render();});
+    view.addEventListener('change',()=>{chosenView=view.value;savePrefs();render();});
+    for(const pager of pagers){
+      pager.querySelector('[data-browse-prev]').addEventListener('click',()=>{page--;render({focus:true});});
+      pager.querySelector('[data-browse-next]').addEventListener('click',()=>{page++;render({focus:true});});
+    }
+    // A default changes with viewport only before the visitor selects a view.
+    const mq=matchMedia('(max-width:600px)');
+    const followWidth=()=>{if(!grid.isConnected){mq.removeEventListener?.('change',followWidth);return;}if(!chosenView){view.value=defaultView();render();}};
+    mq.addEventListener?.('change',followWidth);
+    activeBrowse={grid,cleanup:()=>mq.removeEventListener?.('change',followWidth)};
+    panel.hidden=false;
+    // Reveal a deep-linked card before assigning thumbnail sources to the
+    // default page. A return to page ten should not load page one's artwork.
+    const hash=/^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    const target=hash&&document.getElementById(hash);
+    const categoryTarget=pendingCategoryReturn?.path===location.pathname&&document.getElementById(pendingCategoryReturn.id);
+    if(!(target&&revealCard(target))&&!(categoryTarget&&revealCard(categoryTarget))) render();
   }
   function init() {
     const authored=authoredReturn();
@@ -183,9 +297,14 @@
     } else if (!path.endsWith('/tools/art-gallery/')) {
       writeReturn(null);
     }
+    if(initialRender && performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+      const returning=readCategoryReturn();
+      if(returning?.path===path && categoryPath(path)) pendingCategoryReturn=returning;
+    }
     initialRender=false;
     initGallery();
     restoreGalleryCard();
+    restoreCategoryCard();
     const root = document.querySelector('[data-art-detail]');
     if (!root || !root.hidden) return;
     const scale = root.querySelector('[data-art-scale]');
@@ -241,6 +360,8 @@
   }
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    const categoryReturn=readCategoryReturn();
+    if(categoryReturn?.path===location.pathname && categoryPath(location.pathname)){pendingCategoryReturn=categoryReturn;restoreCategoryCard();}
     const authored=authoredReturn();
     if (authored && authored.detail === location.pathname) writeReturn(authored);
     else if (validReturn(readReturn())) {

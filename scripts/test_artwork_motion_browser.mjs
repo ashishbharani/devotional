@@ -30,14 +30,23 @@ try {
     const rows=JSON.parse(readFileSync(new URL('../hooks/deity_gallery_collection.json', import.meta.url),'utf8'));
     assert.equal(await page.locator('.dhc-art-grid').count(), 1);
     assert.equal(await page.locator('.dhc-art-grid figure').count(), rows.length);
+    await page.locator('[data-gallery-search]').fill('Nataraja');
     await page.getByRole('link', {name: 'View Lord Shiva Nataraja', exact: true}).click();
     await page.getByRole('heading', {name: 'Lord Shiva Nataraja', level: 1}).waitFor();
     const image = page.locator('.dhc-art-view img').first();
     assert.equal(await image.evaluate(async el => {
       await el.decode();
       const box = el.getBoundingClientRect();
-      return el.naturalWidth === 1254 && el.naturalHeight === 1254 &&
-        Math.abs(box.width - box.height) < 1 && ['contain', 'fill'].includes(getComputedStyle(el).objectFit);
+      // Responsive width descriptors density-correct naturalWidth (272 at
+      // 320px in the actual public baseline), not the encoded file size.
+      const expected = /nataraja-(640|1254)\.webp$/.exec(new URL(el.currentSrc).pathname)?.[1];
+      const asset = await createImageBitmap(await (await fetch(el.currentSrc)).blob());
+      const decoded = asset.width === Number(expected) && asset.height === Number(expected);
+      asset.close();
+      const full = el.closest('figure').querySelector('a');
+      return decoded && el.naturalWidth > 0 && el.naturalWidth === el.naturalHeight &&
+        Math.abs(box.width - box.height) < 1 && getComputedStyle(el).objectFit === 'contain' &&
+        new URL(full.href).pathname.endsWith('/assets/images/deities/nataraja-1254.webp');
     }), true);
     assert.match(await page.locator('.dhc-art-view figcaption').first().textContent(), /Ashish Bharani approved/);
     const scale = page.getByLabel('Artwork zoom');
@@ -46,6 +55,13 @@ try {
     const stage = page.getByRole('region', {name: 'Pannable artwork'});
     await stage.focus();
     await page.waitForFunction(() => document.querySelector('[data-art-image]')?.naturalWidth>0);
+    assert(await stage.locator('[data-art-image]').evaluate(async el => {
+      await el.decode();
+      const encoded = await createImageBitmap(await (await fetch(el.currentSrc)).blob());
+      const exact = new URL(el.currentSrc).pathname.endsWith('/assets/images/deities/nataraja-1254.webp') && encoded.width === 1254 && encoded.height === 1254;
+      encoded.close();
+      return exact;
+    }));
     const before = await stage.evaluate(el => el.scrollLeft);
     await page.keyboard.press('ArrowLeft');
     assert((await stage.evaluate(el => el.scrollLeft)) < before);

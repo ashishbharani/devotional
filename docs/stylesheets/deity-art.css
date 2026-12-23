@@ -53,3 +53,71 @@
 .dhc-art-filter > label { display:grid; flex:1 1 12rem; min-width:0; gap:.2rem; }
 .dhc-art-filter > label :is(input,select) { width:100%; min-width:0; }
 .dhc-art-filter > p { flex:1 0 100%; margin:0; }
+
+/* Owner-requested deity browser. Exact artwork stays uncropped in a square
+   thumbnail frame; the same single canonical link opens its complete view.
+   No changes to Darshan, group detail, or full artwork/pan/zoom surfaces. */
+.md-typeset [data-deity-grid] > [hidden],
+.md-typeset [data-deity-grid] img[hidden],
+.md-typeset [data-browse-pagination][hidden],
+.md-typeset [data-deity-browser][hidden] { display:none !important; }
+.dhc-deity-controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem .7rem; align-items:end; scroll-margin-block-start:calc(var(--hdc-header-space,8rem) + .6rem); }
+.dhc-deity-controls > label { min-width:0; display:grid; align-content:start; gap:.2rem; color:var(--abp-ink); }
+.dhc-deity-controls > label :is(input,select), .dhc-deity-controls > button { min-height:44px; min-width:0; width:100%; }
+.dhc-deity-controls .dhc-deity-search { grid-column:span 2; }
+.dhc-deity-controls > p, .dhc-deity-controls .dhc-deity-pagination { grid-column:1/-1; }
+.dhc-deity-controls > p { margin:0!important; }
+.dhc-deity-help { color:var(--abp-ink-2); font-size:.7rem; line-height:1.4; }
+.dhc-deity-pagination { display:grid; grid-template-columns:minmax(44px,max-content) minmax(0,1fr) minmax(44px,max-content); gap:.45rem; align-items:center; margin:.65rem 0; }
+.dhc-deity-pagination > button { min-inline-size:44px; min-block-size:44px; white-space:normal; padding:.35rem .55rem; color:var(--abp-ink); background:var(--abp-paper-2); border:1px solid var(--abp-gold); border-radius:.45rem; }
+.dhc-deity-pagination > button:disabled { opacity:.55; cursor:default; }
+.dhc-deity-pagination > span { min-width:0; line-height:1.4; text-align:center; font-size:.72rem; color:var(--abp-ink); overflow-wrap:anywhere; }
+.dhc-deity-pagination :is(button,[tabindex]):focus-visible, .dhc-deity-controls :is(button,select,input):focus-visible { outline:3px solid var(--abp-focus); outline-offset:2px; }
+.md-typeset .dhc-art-unified > figure { border:1px solid var(--abp-gold); border-radius:.65rem; background:var(--abp-paper-2); padding:.28rem; min-width:0; inline-size:100%; justify-self:stretch; }
+.md-typeset .dhc-art-unified .dhc-deity-tile-link { display:flex; flex-direction:column; align-items:stretch; min-width:0; gap:.35rem; color:var(--abp-ink); text-decoration:none; min-height:44px; }
+.md-typeset .dhc-art-unified .dhc-deity-tile-link img { display:block; inline-size:100%; block-size:auto; aspect-ratio:1; object-fit:contain; object-position:center; background:var(--abp-paper); border-radius:.4rem; }
+.md-typeset .dhc-art-unified .dhc-deity-name { display:block; min-width:0; font-size:calc(.78rem * var(--abp-scale,1)); line-height:1.35; font-weight:650; overflow-wrap:anywhere; text-align:center; }
+.md-typeset .dhc-art-unified figcaption { margin:auto 0 0; color:var(--abp-ink-2); text-align:center; font-style:normal; font-size:calc(.63rem * var(--abp-scale,1)); line-height:1.4; }
+.md-typeset .dhc-art-unified figcaption p { margin:.25rem 0; }
+.md-typeset .dhc-art-unified .dhc-deity-tile-link:hover .dhc-deity-name { text-decoration:underline; }
+.md-typeset [data-deity-grid] a:focus-visible, .md-typeset [data-deity-grid] > [tabindex]:focus-visible { outline:3px solid var(--abp-focus); outline-offset:2px; }
+.md-typeset .dhc-art-unified[data-view="list"] { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+.md-typeset .dhc-art-unified[data-view="list"] > figure { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.5rem; padding:.2rem .65rem; }
+.md-typeset .dhc-art-unified[data-view="list"] .dhc-deity-tile-link { justify-content:center; }
+.md-typeset .dhc-art-unified[data-view="list"] .dhc-deity-name { text-align:start; }
+.md-typeset .dhc-art-unified[data-view="list"] figcaption { margin:0; text-align:end; }
+.md-typeset .dhc-art-unified[data-view="list"] img { display:none!important; }
+/* Keep the existing Category 1 list/complete form links; thumbnail mode is a
+   compact directory, not a separate or inferred artwork catalogue. */
+.md-typeset [data-deity-grid="category"] .dhc-deity-no-art { display:none; }
+.md-typeset [data-deity-grid="category"] > .abp-group { scroll-margin-block-start:calc(var(--hdc-header-space,8rem) + .75rem); min-width:0; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr)); gap:.8rem; }
+/* The legacy list group has outer padding and border. In thumbnail mode
+   the link itself is the complete single card, not a card inside a card. */
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] > .abp-group { padding:0; margin:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] .abp-group__forms { display:none; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] .abp-group__h { margin:0; height:100%; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.3rem; min-width:0; min-height:44px; height:100%; padding:.28rem; text-align:center; border-radius:.65rem; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar > span[data-transliterate-ui] { flex:none; min-width:0; overflow-wrap:anywhere; font-size:calc(.78rem * var(--abp-scale,1)); line-height:1.35; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar > small { margin:auto 0 0!important; color:var(--abp-ink-2); font-size:calc(.63rem * var(--abp-scale,1)); white-space:normal; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] img.abp-deity-portrait { inline-size:100%; block-size:auto; aspect-ratio:1; object-fit:contain; object-position:center; background:var(--abp-paper); flex:none; border-radius:.4rem; }
+.md-typeset [data-deity-grid="category"][data-view="thumbnails"] .dhc-deity-no-art { display:grid; place-items:center; inline-size:100%; aspect-ratio:1; flex:none; border:1px dashed var(--abp-ink-2); border-radius:.4rem; color:var(--abp-ink-2); background:var(--abp-paper); font-size:calc(.65rem * var(--abp-scale,1)); line-height:1.3; padding:.2rem; overflow-wrap:anywhere; }
+@media(max-width:600px){
+ .dhc-deity-controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem .48rem; }
+ .dhc-deity-controls .dhc-deity-search { grid-column:1/-1; }
+ .dhc-deity-controls label { font-size:.7rem; }
+ .dhc-deity-controls > button { min-width:0; }
+ .dhc-deity-pagination { gap:.22rem; }
+ .dhc-deity-pagination > span { font-size:.65rem; }
+ .md-typeset .dhc-art-unified:not([data-view="list"]), .md-typeset [data-deity-grid="category"][data-view="thumbnails"] { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.34rem; }
+ .md-typeset .dhc-art-unified:not([data-view="list"]) > figure, .md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar { padding:.18rem; border-radius:.5rem; }
+ .md-typeset .dhc-art-unified .dhc-deity-name, .md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar > span[data-transliterate-ui] { font-size:calc(.65rem * var(--abp-scale,1)); line-height:1.3; }
+ .md-typeset .dhc-art-unified figcaption, .md-typeset [data-deity-grid="category"][data-view="thumbnails"] a.abp-group__bar > small { font-size:calc(.58rem * var(--abp-scale,1)); line-height:1.3; }
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .md-typeset .dhc-art-unified:not([data-view="list"]),
+ html:is(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .md-typeset [data-deity-grid="category"][data-view="thumbnails"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(forced-colors:active){
+ .md-typeset .dhc-art-unified > figure, .md-typeset [data-deity-grid="category"] .dhc-deity-no-art { border:1px solid CanvasText; background:Canvas; color:CanvasText; }
+ .md-typeset .dhc-art-unified .dhc-deity-tile-link { color:LinkText; }
+ .dhc-deity-pagination > button { border:1px solid ButtonText; color:ButtonText; background:ButtonFace; }
+}

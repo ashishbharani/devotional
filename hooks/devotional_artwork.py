@@ -269,6 +269,48 @@ def _new_subject(entry):
     return f'tools/art-gallery/{entry["gallery"]}/index.md', entry["title"], "\n\n".join(sections)
 
 
+def deity_browse_controls(mode):
+    """One explicit guest-only browser for the two deity directories."""
+    gallery = mode == "gallery"
+    versions = (
+        '<option value="all">All deities</option><option value="multiple">Multiple versions</option>'
+        '<option value="single">One version</option>'
+        + ('' if gallery else '<option value="missing">No artwork yet</option>')
+    )
+    return (
+        f'<div class="hdc-practice dhc-art-filter dhc-deity-controls" data-deity-browser="{mode}"'
+        + (' data-gallery-filter' if gallery else '') + ' hidden>'
+        '<label class="dhc-deity-search">Find a deity <input type="search" data-gallery-search autocomplete="off" '
+        'placeholder="e.g. Vishnu, Durga, Ganesha"></label>'
+        f'<label>{"Artwork versions" if gallery else "Artwork availability"} <select data-gallery-versions>{versions}</select></label>'
+        '<label>Deities per page <select data-browse-size><option value="10">10</option><option value="15" selected>15</option>'
+        '<option value="25">25</option><option value="30">30</option><option value="50">50</option></select></label>'
+        '<label>View <select data-browse-view><option value="thumbnails">Thumbnails</option><option value="list">List</option></select></label>'
+        '<button type="button" data-gallery-reset>Clear filters</button>'
+        '<p data-gallery-count role="status"></p>'
+        + ('' if gallery else '<p class="dhc-deity-help">Thumbnails open each deity’s works. List shows all form links.</p>')
+        + deity_browse_pager(mode, top=True) + '</div>'
+    )
+
+
+def deity_browse_pager(mode, *, top=False):
+    position = "above" if top else "below"
+    return (f'<nav class="dhc-deity-pagination" data-browse-pagination="{mode}" aria-label="Deity pages {position} results"'
+            + ('' if top else ' hidden') + '>'
+            '<button type="button" data-browse-prev>Previous</button>'
+            '<span data-browse-page' + (' role="status" tabindex="-1"' if top else '') + '></span>'
+            '<button type="button" data-browse-next>Next</button></nav>')
+
+
+def defer_deity_thumbnail(markup):
+    """An exact lazy thumbnail for the selected page, with a native no-JS fallback."""
+    # The older portrait helper can supply 1254px srcset candidates. A
+    # directory thumbnail must never request a full-size detail rendition.
+    markup = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', markup)
+    deferred = markup.replace(' src="', ' data-deity-src="', 1).replace('<img ', '<img hidden ', 1)
+    return deferred + '<noscript>' + markup + '</noscript>'
+
+
 def _unified_gallery(collection):
     """One inventory, with original legacy labels and exact return routes."""
     legacy_descriptions = {APPROVED[identity][0]: description
@@ -277,22 +319,13 @@ def _unified_gallery(collection):
     total = sum(map(variants, collection))
     gallery = [
         "# Devotional Art Gallery",
-        f"Explore {len(collection)} illustrated deities and divine forms in one gallery. "
-        f"Browse {total} artwork versions, with full-size views and credits. "
-        "Choose a portrait to inspect its available artwork versions and explore its devotional works.",
-        '<div class="hdc-practice dhc-art-filter" data-gallery-filter hidden>',
-        '<label>Find a deity <input type="search" data-gallery-search autocomplete="off" '
-        'placeholder="e.g. Vishnu, Durga, Ganesha"></label>',
-        '<label>Artwork versions <select data-gallery-versions><option value="all">All deities</option>'
-        '<option value="multiple">Multiple artwork versions</option>'
-        '<option value="single">One artwork version</option></select></label>',
-        '<button type="button" data-gallery-reset>Clear filters</button>',
-        '<p data-gallery-count role="status"></p>',
-        '</div>',
+        f"Explore {len(collection)} illustrated deities and divine forms · {total} artwork versions. "
+        "Open a portrait for its full-size artworks, credits and devotional works.",
+        deity_browse_controls("gallery"),
         '<div id="devi" aria-hidden="true"></div><div id="shiva-and-ganesha" aria-hidden="true"></div>'
         '<div id="vishnu-and-his-avatars" aria-hidden="true"></div>'
         '<div id="more-category-1-artwork" aria-hidden="true"></div>',
-        '<div class="dhc-art-grid dhc-art-unified" markdown="0">',
+        '<div class="dhc-art-grid dhc-art-unified" data-deity-grid="gallery" markdown="0">',
     ]
     for entry in sorted(collection, key=lambda row: row["title"].casefold()):
         slug, catalogue = entry["gallery"], entry["catalogue"]
@@ -310,13 +343,16 @@ def _unified_gallery(collection):
         label_attr = escape(label, quote=True)
         card = _gallery_card_open(slug).replace(
             ' tabindex="-1"', f' data-gallery-name="{search}" data-gallery-variants="{count}" tabindex="-1"')
-        gallery.append(
-            f'{card}<img src="{thumbnail}" alt="Devotional illustration of {label_attr}" '
+        portrait = defer_deity_thumbnail(
+            f'<img src="{thumbnail}" alt="Devotional illustration of {label_attr}" '
             f'width="{size}" height="{size}" loading="lazy" decoding="async">'
-            f'<figcaption><a class="abp-btn" href="{slug}/">View {label_attr}</a>'
-            f'<p>{count} artwork version{"s" if count != 1 else ""}</p></figcaption></figure>'
         )
-    gallery.append("</div>")
+        gallery.append(
+            f'{card}<a class="dhc-deity-tile-link" href="{slug}/" aria-label="View {label_attr}">'
+            + portrait + f'<span class="dhc-deity-name">{label_attr}</span></a>'
+            f'<figcaption><p>{count} <span class="abp-sr">artwork </span>version{"s" if count != 1 else ""}</p></figcaption></figure>'
+        )
+    gallery.extend(("</div>", deity_browse_pager("gallery")))
     return "\n\n".join(gallery)
 
 
