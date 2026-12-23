@@ -120,7 +120,7 @@ def install(site):
     # The isolated approved room gate constructs exactly one loader path
     # from the explicit allowlist; validate its full expression and naming
     # contract instead of requiring now-obsolete individual string literals.
-    room_gate = 'room=!h||h==="#welcome"?"home":h==="#find"?"find":h==="#reader"?"reader":h==="#panchang"?"panchang":null;if(room&&!loaded[room]){loaded[room]=1;const s=document.createElement("script");s.src="javascripts/hdc-"+room+"-hero-loader.js";'
+    room_gate = 'room=!h||h==="#welcome"?"home":h==="#find"?"find":h==="#library"?"library":h==="#reader"?"reader":h==="#panchang"?"panchang":null;if(room&&!loaded[room]){loaded[room]=1;const s=document.createElement("script");s.src="javascripts/hdc-"+room+"-hero-loader.js";'
     if new.count(room_gate) != 1:
         raise ValueError("Missing exact approved scoped hero loader allowlist")
     home_payload = [(site / path).read_bytes() for path in home_runtime]
@@ -148,7 +148,21 @@ def install(site):
     if 'h==="#panchang"?"panchang"' not in new:
         raise ValueError("Missing explicitly scoped Panchang hero gate")
     panchang_payload = [(site / path).read_bytes() for path in panchang_runtime]
-    demand_only = (set(home_runtime) | set(reader_runtime) | set(panchang_runtime)) - {welcome_asset}
+    library_runtime = ("javascripts/hdc-library-hero-loader.js", "javascripts/hdc-library-hero-motion.js", "stylesheets/hdc-library-hero-motion.css")
+    tools_runtime = ("javascripts/hdc-tools-chamber-loader.js", "javascripts/hdc-tools-chamber-motion.js",
+                     "stylesheets/hdc-tools-chamber.css", "assets/images/royal-vedic-chamber.webp",
+                     "assets/images/royal-vedic-chamber-960.webp")
+    library_payload = [(site / path).read_bytes() for path in library_runtime]
+    tools_payload = [(site / path).read_bytes() for path in tools_runtime]
+    frame_css = "stylesheets/hdc-room-frame.css"
+    frame_bytes = (site / frame_css).read_bytes()
+    cohesion_css = "stylesheets/hdc-home-room-cohesion.css"
+    if cohesion_css not in root_links:
+        raise ValueError("Missing approved room cohesion stylesheet")
+    cohesion_bytes = (site / cohesion_css).read_bytes()
+    if cohesion_css not in shell:
+        shell.append(cohesion_css)
+    demand_only = (set(home_runtime) | set(reader_runtime) | set(panchang_runtime) | set(library_runtime) | set(tools_runtime)) - {welcome_asset}
     shell = [path for path in shell if path not in demand_only]
     if reader_asset not in shell:
         shell.append(reader_asset)
@@ -200,7 +214,7 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'

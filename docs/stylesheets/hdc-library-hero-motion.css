@@ -1,0 +1,18 @@
+/* Light belongs to the original artwork, not to the navigation or text. */
+.hdc-library-hero-grade,.hdc-library-hero-flame{
+ position:absolute;inset:var(--library-y,0px) auto auto var(--library-x,0px);
+ width:var(--library-w,0px);height:var(--library-h,0px);pointer-events:none;
+}
+.hdc-library-hero-grade{z-index:0}
+.hdc-library-hero-flame{z-index:1}
+.hdc-library-hero-grade[hidden],.hdc-library-hero-flame[hidden]{display:none!important}
+@media(max-width:860px){
+ html[data-tone] #library .feature-art[data-library-hero]::after{z-index:2}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce),(forced-colors:active),print{
+ .hdc-library-hero-flame{display:none!important}
+}
+@media(prefers-reduced-data:reduce),(forced-colors:active),print{
+ .hdc-library-hero-grade{display:none!important}
+}
+html:is([data-still],[data-clear],[data-reading-focus],.abp-still,.abp-hc) .hdc-library-hero-flame{display:none!important}

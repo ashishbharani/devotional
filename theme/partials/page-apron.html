@@ -1,10 +1,10 @@
 {# Extend site structure without duplicating book text, forms, inputs or table rows. #}
 {% set tool_first = route in ['find/', 'panchang/', 'library/', 'date-converter/'] %}
-{% set gateway = route in ['find/', 'library/', 'panchang/', 'date-converter/'] %}
-<div class="sc-room-layout sc-room-{{ living_scene }}{% if gateway %} sc-room-gateway{% endif %}">
-  {% if gateway and not tool_first %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+{% set gateway = route in ['find/', 'library/', 'panchang/', 'date-converter/', 'tools/'] %}
+<div class="sc-room-layout sc-room-{{ living_scene }}{% if gateway %} sc-room-gateway{% endif %}{% if route == "tools/" %} dhc-tools-family{% endif %}"{% if route in ["find/", "library/", "reader/", "panchang/", "tools/"] %} data-dhc-frame-room="{{ route }}"{% endif %}>
+  {% if gateway and not tool_first and route != "tools/" %}{% include "partials/sanctuary-rail.html" %}{% endif %}
   <div class="sc-room-main" id="sc-main-tools">
-    {% if not tool_first and not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}
+    {% if not tool_first and route != "tools/" and not page.is_homepage and not m.quiet_work_room %}{% include "partials/sacred-intro.html" %}{% endif %}
     {% if m.abp_category %}{% include "partials/abp-breadcrumb.html" %}{% endif %}
     {% if (route.startswith('tools/') and route != 'tools/') or route in ['japa-counter/', 'date-converter/', 'feedback/'] %}
       <nav class="ll-room-back" aria-label="Tool navigation">
@@ -35,5 +35,5 @@
       {% include "partials/abp-pager.html" %}
     {% endif %}
   </div>
-  {% if not gateway or tool_first %}{% include "partials/sanctuary-rail.html" %}{% endif %}
+  {% if not gateway or tool_first or route == "tools/" %}{% include "partials/sanctuary-rail.html" %}{% endif %}
 </div>

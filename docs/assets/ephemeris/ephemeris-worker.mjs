@@ -9,6 +9,9 @@ self.onmessage = ({ data }) => {
     try {
       enginePromise ||= loadEphemerisEngine().catch((error) => { enginePromise = null; throw error; });
       const engine = await enginePromise;
+      // The direct calculator document may warm this same worker before the
+      // UI is initialized. Do not calculate or emit results until an actual job.
+      if (data.type === "warmup") return;
       let result;
       if (data.type === "month") {
         result = calculateMonth(engine, data.request, (done, total) => self.postMessage({ id: data.id, progress: `${done}/${total} days` }));

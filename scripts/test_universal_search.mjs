@@ -154,6 +154,48 @@ for (const query of ["Hanuman Chalisa", "हनुमान चालीसा"]
   const actual = new Set(engine.search(query).hits.map(hit => compact.works[hit.index][6]));
   assert(hanumanOriginals.every(id => actual.has(id)), `original query still reaches the same records: ${query}`);
 }
+// Native spellings are reviewed narrowly: query-language metadata remains
+// separate from the script used to write a title. No canonical rows change.
+const hitIds = result => result.hits.map(h => compact.works[h.index][6]).sort();
+const nativeTamil = "ஹனுமான் சாலிசா", nativeGujarati = "ગુજરાતી આરતી";
+const nativeTamilAliases = index.aliases.filter(a => a.text === nativeTamil && a.status === "verified");
+assert.deepEqual(nativeTamilAliases.map(a => a.work).sort(), hanumanOriginals,
+  "Tamil-script spelling points to only the exact original Awadhi catalogue records");
+assert.ok(nativeTamilAliases.every(a =>
+  a.source === "https://www.astroved.com/articles/hanuman-chalisa-tamil" &&
+  a.scope.includes("not a Tamil translation")));
+assert.deepEqual(hitIds(engine.search(nativeTamil)), hanumanOriginals);
+assert.deepEqual(hitIds(engine.search(nativeGujarati)), hitIds(engine.search("Gujarati Aarti")));
+assert.equal(engine.search(nativeGujarati).hits.length, 129);
+assert.equal(index.forms.find(f => f.name === "Aarti").alias_sources["આરતી"],
+  "https://download.kids.baps.org/Data/Sites/1/Media/DownloadableFile/422Satsang_Vihar_1___Guj.pdf#page=55");
+for (const [native, english] of [
+  ["ગુજરાતી આરતી Krishna", "Gujarati Aarti Krishna"], ["આરતી Gujarati", "Aarti Gujarati"],
+  ["ગુજરાતી આરતી Durga", "Gujarati Aarti Durga"], ["ગુજરાતી આરતી zzqqxx", "Gujarati Aarti zzqqxx"],
+  ["આરતી Balaji", "Aarti Balaji"], ["આરતી Shyam", "Aarti Shyam"],
+  ["ગુજરાતી આરતી Sanskrit", "Gujarati Aarti Sanskrit"],
+]) {
+  const a = engine.search(native), b = engine.search(english);
+  assert.deepEqual(hitIds(a), hitIds(b), native);
+  assert.deepEqual(a.identities.map(i => i.id), b.identities.map(i => i.id), native + ": identity scope");
+  assert.deepEqual(a.parsed.forms, b.parsed.forms);
+  assert.deepEqual(a.parsed.residual, b.parsed.residual);
+}
+for (const query of [
+  "தமிழ் ஹனுமான் சாலிசா", "ஹனுமான் சாலிசா தமிழ்", "Tamil ஹனுமான் சாலிசா",
+  "ஹனுமான் சாலிசா Sanskrit", "ஹனுமான் சாலிசா zzqqxx", "ગુજરાતી આરતી zzqqxx",
+]) assert.equal(engine.search(query).hits.length, 0, query + ": preserve language and residual restrictions");
+for (const filters of [
+  {language:compact.langs.indexOf("Sanskrit")}, {language:compact.langs.indexOf("Tamil")},
+  {language:compact.langs.indexOf("Awadhi")}, {form:"Bhajan"}, {country:"IN"}, {country:"US"},
+  {category:1}, {tier:"A"},
+]) {
+  assert.deepEqual(hitIds(engine.search(nativeTamil, filters)), hitIds(engine.search("હનુમાન ચાલીસા", filters)));
+  assert.deepEqual(hitIds(engine.search(nativeGujarati, filters)), hitIds(engine.search("Gujarati Aarti", filters)));
+}
+assert.equal(engine.search("தமிழ் பஜனை").hits.length, 492);
+assert.equal(engine.search("ગુજરાતી ભજન").hits.length, 500);
+console.log("PASS narrow Gujarati form and Tamil-script Awadhi title recognition, compound/filter/negative controls");
 const fixtureEngine = new SearchEngine(compact, aliasFixture);
 assert.equal(fixtureEngine.search('Devotional work alternative test').hits[0].index, 0, 'work aliases resolve a CWID, not a guessed substring');
 const measurements = [];

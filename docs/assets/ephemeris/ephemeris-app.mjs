@@ -224,7 +224,7 @@ export function initializeEphemeris(root) {
 
   function callWorker(type, request) {
     if (!worker) {
-      worker = new Worker(new URL("./ephemeris-worker.mjs", import.meta.url), { type: "module" });
+      worker = globalThis.hdcEphemerisWarmup?.take() || new Worker(new URL("./ephemeris-worker.mjs", import.meta.url), { type: "module" });
       worker.onmessage = ({ data }) => {
         const task = pending.get(data.id);
         if (!task) return;

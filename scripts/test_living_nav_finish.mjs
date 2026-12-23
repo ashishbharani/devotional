@@ -82,7 +82,11 @@ try{
    }
    if(route==="tools/"){
     assert.equal(await p.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false,"Unwanted circular intro badge remains visible");
-    assert(await p.locator(".abp-sacred-intro").getByText("Explore · Read · Listen · Learn · Devote",{exact:true}).isVisible());
+    const motto=p.locator('.dhc-tools-chamber .dhc-chamber-motto.abp-sr');
+    assert.equal(await p.getByRole('heading',{name:'Royal Vedic Knowledge Chamber',level:1,exact:true}).count(),1,'Approved Tools chamber title');
+    assert.equal(await motto.count(),1,'Original motto preserved once in the approved chamber');
+    assert.equal((await motto.textContent()).trim(),'Explore · Read · Listen · Learn · Devote');
+    assert.equal(await motto.getAttribute('aria-hidden'),null,'Screen-reader motto must remain available');
     assert(await p.locator('nav[aria-label="Site tools"] a').first().evaluate(x=>getComputedStyle(x).backgroundImage.includes("radial-gradient")),"Tools satin finish is missing");
    }
    if(route==="tools/"){

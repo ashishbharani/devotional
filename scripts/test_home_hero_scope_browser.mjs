@@ -31,7 +31,12 @@ try{
  const worker=readFileSync(resolve(build,"sw.js"),"utf8");
  assert(worker.includes('url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")'));
  for(const path of ["#darshan","#library","#reader","#panchang","library/","reader/","panchang/","tools/"]){
-  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>["#reader","#panchang","panchang/"].includes(path)?optional.test(u)&&!u.endsWith("/hero-sky-state.mjs"):optional.test(u)),path+" loaded unrelated Home/Find optional hero");await x.done();
+  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>["#reader","#panchang","panchang/","#library","library/","tools/"].includes(path)?optional.test(u)&&!u.endsWith("/hero-sky-state.mjs"):optional.test(u)),path+" loaded unrelated Home/Find optional hero");
+  const libraryTraffic=x.requests.some(u=>/hdc-library-hero-(?:loader|motion)|hdc-library-hero-motion\.css/.test(u));
+  const toolsTraffic=x.requests.some(u=>/hdc-tools-chamber-(?:loader|motion)|royal-vedic-chamber(?:-960)?\.webp/.test(u));
+  assert(!libraryTraffic||["#library","library/"].includes(path),path+" loaded unrelated Library hero");
+  assert(!toolsTraffic||path==="tools/",path+" loaded unrelated Tools hero");
+  await x.done();
  }
  const x=await page("#welcome",{reducedMotion:"reduce"});
  await x.p.addInitScript(()=>{const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T04:59:00+05:30");window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}}});
@@ -58,10 +63,12 @@ try{
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});
  const wp=await c.newPage();
- await wp.goto(base+"tools/",{waitUntil:"domcontentloaded"});
+ await wp.goto(base+"about/",{waitUntil:"domcontentloaded"});
  await wp.evaluate(()=>navigator.serviceWorker.ready);
  await wp.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const demand=["javascripts/hdc-home-hero-loader.js","javascripts/hdc-home-hero-motion.js","stylesheets/hdc-home-hero-motion.css","assets/panchang/hero-sky-state.mjs","javascripts/hdc-find-hero-loader.js","javascripts/hdc-find-hero-motion.js","stylesheets/hdc-find-hero-motion.css","assets/images/dhc-find-hero-960.webp",...["quiet-ghat","evening-aarti","ghat-puja","ghat-activities"].flatMap(n=>["","-960"].map(v=>"assets/images/royal-home/"+n+v+".webp"))].filter(p=>!p.endsWith("quiet-ghat-960.webp"));
+ // The unrelated About page must not precache any newly approved optional room assets.
+ demand.push("javascripts/hdc-library-hero-loader.js","javascripts/hdc-library-hero-motion.js","stylesheets/hdc-library-hero-motion.css","javascripts/hdc-tools-chamber-loader.js","javascripts/hdc-tools-chamber-motion.js","assets/images/royal-vedic-chamber.webp","assets/images/royal-vedic-chamber-960.webp");
  const cached=async path=>wp.evaluate(async url=>Boolean(await caches.match(url)),base+path);
  for(const path of demand)assert.equal(await cached(path),false,"cold optional cache: "+path);
  assert.equal(await cached("assets/images/royal-home/quiet-ghat-960.webp"),true);

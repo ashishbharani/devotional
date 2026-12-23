@@ -1,0 +1,28 @@
+/* Section headings receive navigation focus, not a button-shaped outline. */
+html:not([data-clear]) #main [data-room] h1[tabindex="-1"]:focus{outline:none}
+html:not([data-clear]) #main [data-room] h1[tabindex="-1"]:focus-visible{position:relative}
+html:not([data-clear]) #main [data-room] h1[tabindex="-1"]:focus-visible::after{content:"";position:absolute;inset-inline-start:-.6rem;inset-block-start:.18em;width:3px;height:.7em;border-radius:2px;background:#e7cba4;pointer-events:none}
+html[data-light]:not([data-clear]) :is(#welcome,#reader,#find,#library,#panchang) h1[tabindex="-1"]:focus-visible::after{background:#70573e}
+/* Short, continuous edge joins; no art filters, cropping or canvas change. */
+html[data-tone]:not([data-clear]) :is(#welcome .ghat-home-frame,#reader .reader-threshold){--room-seam:#122641;--room-ink:#eef4fb;--room-muted:#d5e6fd;background:var(--room-seam)}
+html[data-tone][data-light]:not([data-clear]) :is(#welcome .ghat-home-frame,#reader .reader-threshold){--room-seam:#b4c3d4;--room-ink:#132b47;--room-muted:#28465f;background:var(--room-seam)}
+html[data-tone][data-light]:not([data-clear]) #welcome .ghat-home-copy{background:none}
+html[data-tone]:not([data-clear]) :is(#welcome .ghat-home-copy,#reader .reader-threshold-copy){background:none;color:var(--room-ink)}
+html[data-tone]:not([data-clear]) :is(#welcome .ghat-home-copy,#reader .reader-threshold-copy) :is(h1,p){color:var(--room-ink)}
+html[data-tone]:not([data-clear]) :is(#welcome .ghat-home-copy,#reader .reader-threshold-copy) p:not(.eyebrow){color:var(--room-muted)}
+html[data-tone][data-light]:not([data-clear]) :is(#welcome .ghat-home-copy,#reader .reader-threshold-copy) .eyebrow{color:#594633}
+html[data-tone]:not([data-clear]) #welcome figure{position:relative}
+html[data-tone]:not([data-clear]) #welcome figure::after,html[data-tone]:not([data-clear]) #reader .reader-lamp-scene::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(0deg,var(--room-seam),transparent 16%)}
+@media(min-width:900px){
+ html[data-tone]:not([data-clear]) #welcome .ghat-home-frame figure::after{background:linear-gradient(270deg,var(--room-seam),transparent 17%),linear-gradient(0deg,var(--room-seam),transparent 6% 94%,var(--room-seam))}
+ html[data-tone]:not([data-clear]) #reader .reader-threshold .reader-lamp-scene::before{background:linear-gradient(90deg,var(--room-seam),transparent 14%)}
+}
+@media(min-width:861px){
+ html[data-tone]:not([data-clear]) .gallery.panorama::after{background:linear-gradient(90deg,var(--scene) 0 35%,rgba(var(--scene-rgb),.98) 39%,rgba(var(--scene-rgb),.86) 43%,rgba(var(--scene-rgb),.36) 49%,rgba(var(--scene-rgb),.09) 54%,transparent 58%)}
+}
+@media(max-width:860px){
+ html[data-tone]:not([data-clear]) .gallery.panorama{--overlap:clamp(2rem,11vw,4rem)}
+ html[data-tone]:not([data-clear]) .gallery.panorama .feature-art.panorama-picture::after{background:linear-gradient(180deg,transparent 66%,rgba(var(--scene-rgb),.18) 75%,rgba(var(--scene-rgb),.72) 90%,var(--scene) 100%)}
+ html[data-tone]:not([data-clear]) .gallery.panorama.sky .gal-copy{margin-top:calc(-1 * var(--overlap))}
+}
+@media(forced-colors:active){html:not([data-clear]) #main [data-room] h1[tabindex="-1"]:focus{outline:2px solid Highlight}}
