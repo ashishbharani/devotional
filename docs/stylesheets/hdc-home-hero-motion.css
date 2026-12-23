@@ -1,0 +1,183 @@
+/* Living artwork: lighting follows the painted scene, never moves the source
+   art, its frame, labels or controls. These layers exist only after JS mounts. */
+[data-hero-light="welcome"] { position:relative; }
+.hdc-hero-light {
+ position:absolute; z-index:1; pointer-events:none; overflow:hidden;
+ inset:var(--hero-y,0px) auto auto var(--hero-x,0px);
+ width:var(--hero-w,0px); height:var(--hero-h,0px);
+ contain:strict; isolation:isolate;
+}
+.hdc-hero-light > i {
+ position:absolute; display:block; pointer-events:none; opacity:0;
+ animation-play-state:paused;
+}
+.hdc-hero-light[data-running] > i {animation-play-state:running}
+.hdc-hero-light > i:first-child {animation:dhc-hero-lustre 12s ease-in-out infinite alternate;animation-play-state:paused}
+.hdc-hero-light > i:nth-child(2) {animation:dhc-hero-shimmer 17s ease-in-out infinite alternate;animation-play-state:paused}
+.hdc-hero-light[data-running] > i {animation-play-state:running}
+@keyframes dhc-hero-lustre {
+ 0%,100% {opacity:.24;transform:translate3d(0,0,0)}
+ 34% {opacity:.72;transform:translate3d(1.8%,-1.1%,0)}
+ 68% {opacity:.48;transform:translate3d(-.8%,.6%,0)}
+}
+@keyframes dhc-hero-shimmer {
+ 0%,100% {opacity:.16;transform:translate3d(0,-1%,0)}
+ 45% {opacity:.59;transform:translate3d(1.5%,1%,0)}
+ 76% {opacity:.32;transform:translate3d(-1%,2.8%,0)}
+}
+/* River: warm solar bloom and independent glistening reflection, confined
+   to the water. Nothing in the architecture, people or boats moves. */
+[data-hero-light="welcome"] .hdc-hero-light > i:first-child {
+ inset:10% 0 20% 34%;
+ background:radial-gradient(ellipse 34% 30% at 63.5% 47%,#ffd6a56c,transparent 91%);
+}
+[data-hero-light="welcome"] .hdc-hero-light > i:nth-child(2) {
+ left:64%;right:8%;top:56%;bottom:0;
+ background:repeating-linear-gradient(178deg,transparent 0 7%,#ffe1af78 8.1%,transparent 10% 16%);
+ animation-name:dhc-river-reflection; animation-duration:9.5s;
+ mask-image:radial-gradient(ellipse 38% 74% at 44% 16%,#000 10%,transparent 95%);
+ transform-origin:50% 5%;
+}
+@keyframes dhc-river-reflection {
+ 0%,100% {opacity:.30;transform:translate3d(0,-1%,0)}
+ 32% {opacity:.82;transform:translate3d(2%,3%,0)}
+ 67% {opacity:.53;transform:translate3d(-1%,5%,0)}
+}
+/* Discovery orrery: successive brass highlights and a distant star glint;
+   the instrument stays mechanically and astronomically unchanged. */
+[data-hero-light="find"] .hdc-hero-light > i:first-child {
+ inset:5% 7%; background:radial-gradient(ellipse 46% 22% at 51% 48%,#ffe3a340,transparent 90%),
+ radial-gradient(ellipse 5% 7% at 52% 44%,#fff2bd9c,transparent 93%);
+}
+[data-hero-light="find"] .hdc-hero-light > i:nth-child(2) {
+ inset:0; background:radial-gradient(ellipse 3% 5% at 87% 13%,#f9e3b4b5,transparent 84%),
+ radial-gradient(ellipse 2.1% 4% at 22% 80%,#c6d7ffe8,transparent 82%);
+}
+/* Library: diffuse flame-light at the real diya, warm illumination reaches
+   the gilded page. No text or manuscript moves. */
+[data-hero-light="library"] .hdc-hero-light > i:first-child {
+ inset:0 54% 45% 0;
+ background:radial-gradient(ellipse 25% 22% at 28% 18%,#ffdaa485,transparent 96%),
+ radial-gradient(ellipse 50% 38% at 32% 23%,#ffbd5b56,transparent 90%);
+}
+[data-hero-light="library"] .hdc-hero-light > i:nth-child(2) {
+ inset:7% 8% 20% 8%;background:radial-gradient(ellipse at 25% 24%,#ffce9850,transparent 66%);
+}
+/* Panchang: moonlit haze and restrained bronze sheen. Not a simulated sky. */
+[data-hero-light="panchang"] .hdc-hero-light > i:first-child {
+ inset:0 43% 42% 0;
+ background:radial-gradient(ellipse 24% 24% at 42% 26%,#c2dcff68,transparent 93%),
+ radial-gradient(ellipse 50% 18% at 48% 55%,#a9c5ef40,transparent 92%);
+}
+[data-hero-light="panchang"] .hdc-hero-light > i:nth-child(2) {
+ inset:0 0 15% 35%;background:radial-gradient(ellipse 38% 50% at 62% 45%,#f9db9c46,transparent 90%);
+}
+/* Reader already has an actual wick animation. This ambient illumination is
+   restricted to the opening illustration and never behind a readable verse. */
+[data-hero-light="reader"] .hdc-hero-light > i:first-child {
+ inset:0 36% 28% 0;
+ background:linear-gradient(134deg,#ffecd652,transparent 45%);
+ mask-image:radial-gradient(ellipse at 18% 10%,#000,transparent 85%);
+}
+[data-hero-light="reader"] .hdc-hero-light > i:nth-child(2) {
+ inset:43% 2% 0 58%;background:radial-gradient(ellipse 34% 37% at 50% 56%,#ffd39b60,transparent 86%);
+}
+html[data-gentle-motion] .hdc-hero-light > i:nth-child(2),
+.hdc-hero-light[data-gentle] > i:nth-child(2) {display:none}
+html:is([data-still],[data-clear],[data-reading-focus],.abp-still,.abp-hc) .hdc-hero-light,
+.hdc-hero-light:not([data-running]) {visibility:hidden}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),(prefers-reduced-data:reduce),print {
+ .hdc-hero-light {display:none!important}
+ .hdc-hero-light > i {animation:none!important}
+}
+/* Fine foreground effects are physically placed on the art: a narrow
+   moving specular highlight on the orrery and a small flame at the lamp. */
+[data-hero-light="find"] .hdc-hero-light > i:first-child::after {
+ content:"";position:absolute;inset:0;transform-origin:51% 48%;
+ background:conic-gradient(from 95deg at 51% 48%,transparent 0deg 245deg,#ffe8a682 272deg,transparent 292deg);
+ mask-image:radial-gradient(ellipse 51% 49% at 51% 48%,transparent 54%,#0008 64%,#000 68%,transparent 89%);
+ animation:dhc-hero-brass-pass 13s ease-in-out infinite alternate;animation-play-state:paused;
+}
+@keyframes dhc-hero-brass-pass {
+ 0%,100% {transform:rotate(-12deg);opacity:.28}
+ 45% {transform:rotate(16deg);opacity:.94}
+ 74% {transform:rotate(6deg);opacity:.46}
+}
+[data-hero-light="library"] .hdc-hero-light > i:first-child {
+ animation-name:dhc-hero-lamp-glow;
+}
+[data-hero-light="library"] .hdc-hero-light > i:first-child::after {
+ content:"";position:absolute;left:26.9%;top:3.1%;width:3.4%;height:10.6%;
+ transform-origin:50% 100%;
+ background:radial-gradient(ellipse at 48% 75%,#fff3cbd9 0 15%,#ffd58dba 36%,#e2a45870 65%,transparent 90%);
+ border-radius:70% 25% 56% 48%;
+ animation:dhc-hero-lamp-wick 3.8s ease-in-out infinite;animation-play-state:paused;
+}
+@keyframes dhc-hero-lamp-glow {
+ 0%,100% {opacity:.46}
+ 33% {opacity:.84}
+ 64% {opacity:.61}
+}
+@keyframes dhc-hero-lamp-wick {
+ 0%,100% {transform:scale(.81,1.01) rotate(-4deg);opacity:.76}
+ 27% {transform:scale(.97,.87) rotate(2deg);opacity:.89}
+ 64% {transform:scale(.88,1.08) rotate(-7deg);opacity:1}
+}
+.hdc-hero-light[data-running] > i::after {animation-play-state:running}
+html[data-gentle-motion] .hdc-hero-light > i::after,
+.hdc-hero-light[data-gentle] > i::after {animation:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),(prefers-reduced-data:reduce),print {
+ .hdc-hero-light > i::after {animation:none!important}
+}
+
+/* Detailed cinematic animation: capped and composited within the registered
+   artwork bounds. Gentle mode retains the earlier ambient illumination only. */
+.hdc-scene-motion-canvas {
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+ z-index:2;display:block;
+}
+.hdc-hero-light[data-gentle] .hdc-scene-motion-canvas,
+.hdc-hero-light:not([data-running]) .hdc-scene-motion-canvas {display:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),(prefers-reduced-data:reduce),print {
+ .hdc-scene-motion-canvas {display:none!important}
+}
+.hdc-river-texture-canvas {
+ position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+}
+.hdc-river-texture-canvas[hidden],
+.hdc-hero-light[data-gentle] .hdc-river-texture-canvas,
+.hdc-hero-light:not([data-running]) .hdc-river-texture-canvas {display:none!important}
+/* Panchang uses only original sky texture. No overlay blobs, orbiting
+   decoration, artificial stars or beams are painted into the observatory. */
+[data-hero-light="panchang"] .hdc-hero-light > i {display:none}
+/* Original texture is used for every non-Home scene; no synthetic glints,
+   dust, clouds, orbit beads or rays are drawn over painted artwork. */
+[data-hero-light]:not([data-hero-light="welcome"]) .hdc-hero-light > i {display:none}
+
+/* Calculated phase is independent of motion. A still or reduced-motion user
+   gets the same corrected lunar shape, not the fixed painted crescent. */
+.hdc-moon-phase-canvas {
+ position:absolute;
+ inset:var(--moon-y,0px) auto auto var(--moon-x,0px);
+ width:var(--moon-w,0px);height:var(--moon-h,0px);
+ pointer-events:none;z-index:2;
+}
+.hdc-moon-phase-canvas[hidden] {display:none!important}
+.hdc-moon-phase-note {
+ font-size:.76rem;line-height:1.4;color:inherit;max-width:34rem;margin:.65rem 0 0;
+}
+@media(forced-colors:active){.hdc-moon-phase-canvas {display:none}}
+.hdc-sky-grade-canvas {
+ position:absolute;
+ inset:var(--moon-y,0px) auto auto var(--moon-x,0px);
+ width:var(--moon-w,0px);height:var(--moon-h,0px);
+ pointer-events:none;z-index:0;
+}
+.hdc-sky-grade-canvas[hidden] {display:none!important}
+/* Dawn/sunset retains approved water reflection. It is not painted gold at
+   midday or night when the calculated sun isn't near the horizon. */
+[data-hero-light="welcome"][data-sky-no-glow] .hdc-hero-light > i {display:none}
+@media(forced-colors:active){.hdc-sky-grade-canvas {display:none}}
+#panchang .hdc-moon-phase-note,.sc-rail-content .hdc-moon-phase-note {
+ font-size:.76rem!important;line-height:1.4;letter-spacing:normal;
+}
