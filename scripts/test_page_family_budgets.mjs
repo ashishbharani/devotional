@@ -12,6 +12,8 @@ const families = [
   {name:'art', page:'#darshan', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000},
   {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
   {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
+  {name:'reader-paippalada', page:'reader/atharvaveda-paippalada/chapter-1/', visible:'article#atharvaveda-paippalada-1-1-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
+  {name:'reader-malayalam', page:'reader/adhyatma-ramayanam-kilippattu/chapter-1/', visible:'article#adhyatma-ramayanam-kilippattu-1-0-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'calculator', page:'tools/indian-ephemeris/', visible:'table[aria-label*="Navagraha positions"]', kib:3600, requests:165, readyMs:22000}
 ];
 const socket=createServer();
@@ -120,6 +122,10 @@ try {
           await library.click();
           assert.equal(guest.url(),base+'library/','no-script Library still opens the standalone destination');
         }finally{await fallback.close();}
+      }
+      if(f.name.startsWith('reader')){
+        assert.ok(![...local.values()].some(url=>/\/assets\/reader-books\/(?:atharvaveda-paippalada|adhyatma-ramayanam-kilippattu)[^/]*\.json$/.test(new URL(url).pathname)),
+          'Cold Reader page must not request complete corpus or scholarly witness data');
       }
       results.push(receipt);
     } catch (error) {

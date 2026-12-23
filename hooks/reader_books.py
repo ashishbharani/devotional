@@ -36,7 +36,10 @@ def addition_metadata():
         if extra["schema"] != 1 or editions.keys() & extra["editions"].keys():
             raise ValueError("Unsupported or duplicate Round 1 edition manifest entries")
         editions = {**editions, **extra["editions"]}
-    return editions
+    level10 = json.loads((ADDITIONS / "edition-sources-level10.json").read_text(encoding="utf-8"))
+    if level10["schema"] != 1 or editions.keys() & level10["editions"].keys():
+        raise ValueError("Unsupported or duplicate Level 10 edition manifest entries")
+    return {**editions, **level10["editions"]}
 
 
 def addition_assets():
@@ -45,9 +48,12 @@ def addition_assets():
         yield ADDITIONS / "edition-sources.json"
         if verse_index_enabled():
             yield ADDITIONS / "edition-sources-round1.json"
+        yield ADDITIONS / "edition-sources-level10.json"
         yield ADDITIONS / "HANUMAN-MIT.txt"
         for entry in metadata.values():
             yield ADDITIONS / entry["download"]
+            for item in entry.get("supplementary", []):
+                yield ADDITIONS / item["file"]
 
 
 @cache
@@ -95,22 +101,30 @@ def source_credit(book, relative):
     esc = html.escape
     asset = relative("assets/reader-books").rstrip("/") + "/"
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
+    if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
+        manifest = "edition-sources-level10.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
         license_url = asset + license_url
     adaptation = ('<p>Devanagari display transliterated from the credited source IAST. The edition’s reuse terms apply.</p>'
-                  if roman_sanskrit(book) else '')
+                  if projected_sanskrit(book) else '')
+    extra = ""
+    for item in entry.get("supplementary", []):
+        label = {"apparatus": "Full scholarly apparatus (structured JSON)", "revisions": "Pinned source revisions and contributor histories (JSON)"}[item["role"]]
+        extra += f'<p><a href="{esc(asset + item["file"])}" download>{esc(label)}</a> · {item["bytes"]:,} bytes · Same reuse terms.</p>'
+    if book["id"] == "atharvaveda-paippalada":
+        extra += '<p><a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_paippalAdasaMhitA.xml">Original GRETIL TEI XML, including complete edition front matter</a></p>'
     return (f'<details class="hdc-practice-details hdc-reader-credit"><summary>Edition and reuse</summary>'
             f'<p>{esc(entry["languageLabel"])}. {esc(entry["note"])}</p>'
             + adaptation +
             f'<p><a href="{esc(entry["sourceUrl"])}">{esc(entry["credit"])}</a> · '
             f'<a href="{esc(license_url)}">{esc(entry["license"])}</a> · '
             f'<a href="{esc(asset + entry["download"])}">Edition data</a> · '
-            f'<a href="{esc(asset + manifest)}">Source manifest</a></p></details>')
+            f'<a href="{esc(asset + manifest)}">Source manifest</a></p>' + extra + '</details>')
 
 
 def language_label(book):
-    if roman_sanskrit(book):
+    if projected_sanskrit(book):
         return "Sanskrit in Devanagari with source IAST"
     if book.get("edition"):
         return book["edition"]["languageLabel"]
@@ -119,6 +133,10 @@ def language_label(book):
 
 def roman_sanskrit(book):
     return book.get("language") == "sa-Latn" and bool(book.get("edition"))
+
+
+def projected_sanskrit(book):
+    return roman_sanskrit(book) and book["edition"].get("displayScript", "deva") == "deva"
 
 
 def load_books():
@@ -143,7 +161,7 @@ def load_books():
         if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
             raise ValueError("Reader addition text hash changed: " + slug)
         book = json.loads(raw)
-        if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as"}
+        if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as", "ml"}
                 or not book["chapters"]):
             raise ValueError("Unexpected Reader addition schema: " + slug)
         ids = []
@@ -156,6 +174,8 @@ def load_books():
                 ids.append(passage["id"])
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate Reader addition passage IDs: " + slug)
+        from hooks.reader_corpus_level10 import validate
+        validate(book, edition, ADDITIONS)
         book["edition"] = edition
         books.append(book)
     return books
@@ -407,7 +427,7 @@ def contents(book):
                 '<p>Read the two opening dohas, all 40 chaupais and the closing doha together in the original Awadhi.</p>'
                 '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + credit)
     out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>']
-    if roman_sanskrit(book):
+    if projected_sanskrit(book):
         out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
     out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
@@ -660,7 +680,9 @@ def passage_markup(book, text, reference, language, css, opening=False):
             lines = lines.replace(EDITORIAL, f'<span lang="und-Latn">{EDITORIAL}</span>')
         return f'<p class="{style} notranslate" lang="{esc(lang)}" translate="no"{attributes}>{lines}</p>'
 
-    if not roman_sanskrit(book) or language != "sa-Latn":
+    if book["id"] == "atharvaveda-paippalada" and reference == "atharvaveda-paippalada-20-51-9":
+        return paragraph(text, "en", css, attr + ' data-reader-source-note')
+    if not projected_sanskrit(book) or language != "sa-Latn":
         return paragraph(text, language, css, attr)
     from hooks.reader_iast import project
     rendered, reason = project(text, reference)
@@ -744,9 +766,13 @@ def render(book, page, all_pages, meanings=None):
     chapter_tools = [listen, controls(bool(export_markup)), parallel_controls, export_markup,
                      offline_gita_link(book, page, relative),
                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
-    if original_script:
+    if projected_sanskrit(book):
         out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
                    'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
+    if book["id"] == "atharvaveda-paippalada":
+        out.insert(3, '<p data-reader-script-note>Original source IAST is retained with its Vedic accents and editorial marks. Source numbering is preserved. This research witness is distinct from the Śaunaka recension.</p>')
+    if book["id"] == "adhyatma-ramayanam-kilippattu":
+        out.insert(3, '<p data-reader-script-note>Original Malayalam. Displayed line ranges are section-local reading aids; the source’s own numbering is preserved in the text.</p>')
     if verse_index_enabled():
         ids = {passage["id"] for passage in page["passages"]}
         coverage = [f'{label}: {len(ids & pack["translations"].keys())} of {len(ids)} passages'
@@ -789,7 +815,13 @@ def render(book, page, all_pages, meanings=None):
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
             next_link = f' · <a href="#{next_id}">Next passage</a>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}</article>{meaning_markup(meanings, passage["id"])}')
+        from hooks.reader_corpus_level10 import passage_credit
+        source = passage_credit(book, passage)
+        if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
+            ref = "atharvaveda-paippalada-8-16-8"
+            target = next(p["path"] for p in all_pages if any(v["id"] == ref for v in p["passages"]))
+            source += f'<p class="hdc-reader-credit"><a href="{esc(relative(target.rstrip("/")))}#{ref}">Open the source-referenced passage PS 8.16.8</a></p>'
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}{source}</article>{meaning_markup(meanings, passage["id"])}')
         if passage_index == 0:
             out.extend(chapter_tools)
     if not page["passages"]:

@@ -609,6 +609,8 @@ def hosted_library_books():
     # Library catalogues the same complete root text under the plural title.
     if "brahma-sutra" in editions.values():
         editions["Brahma Sutras"] = "brahma-sutra"
+    if "adhyatma-ramayanam-kilippattu" in editions.values():
+        editions["Adhyatma Ramayanam Kilippattu"] = "adhyatma-ramayanam-kilippattu"
     # These are ranges inside already hosted editions, not separate texts.
     sections = {item["title"]: item["start"].rstrip("/") for item in embedded_sections(load_books())}
     return {**HOSTED_LIBRARY_BOOKS, **editions, **sections}
@@ -624,6 +626,7 @@ READER_MOVED_LIBRARY_SLUGS = frozenset({
     "prashna-upanishad", "taittiriya-upanishad", "tiruppavai", "manache-shlok",
     "gunamala", "hatha-yoga-pradipika", "devi-mahatmya", "brahma-sutra", "yajnavalkya-smriti",
     "valmiki-ramayana/chapter-339", "mahabharata/chapter-1649", "mahabharata/chapter-704",
+    "adhyatma-ramayanam-kilippattu",
 })
 
 
@@ -651,6 +654,8 @@ def reader_library_resources(d, titles):
 def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozenset()):
 
     hosted = hosted_library_books() if reader_base else {}
+    if reader_base == "reader/":  # Keep the existing Home shelf presentation unchanged.
+        hosted = {title: slug for title, slug in hosted.items() if slug != "adhyatma-ramayanam-kilippattu"}
     shelves = [
         (i, shelf, [book for book in shelf["books"] if hosted.get(book["title"]) not in moved])
         for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
@@ -683,6 +688,11 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
                 f'aria-label="Read here: {esc(b["title"])}"><span>Read here</span><small>Original text</small></a>'
                 if reader_base and hosted_slug else ""
             )
+            if (b["title"] == "Atharva Veda" and reader_base == "../reader/"
+                    and "atharvaveda-paippalada" in hosted.values()):
+                hosted_link += ('<p class="abp-book__edition"><a href="../reader/atharvaveda-paippalada/">'
+                                'Read the distinct Paippalāda recension in Sacred Reader</a> · '
+                                'The external editions below are retained separately.</p>')
             cards.append(
                 f'<div class="abp-book"><div class="abp-book__cover" aria-hidden="true" style="--cover:{b["cover"]}">'
                 f'<span>SACRED TEXT</span><i></i></div><h3>{esc(b["title"])}</h3>{hosted_link}'
@@ -1949,7 +1959,7 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_books import hub, additions_enabled
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "[Open your Personal Saved Shelf](../tools/saved-shelf/index.md)" if round1_preview_enabled() else "")
-        titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras"}
+        titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras", "Adhyatma Ramayanam Kilippattu"}
         hosted = hosted_library_books() if additions_enabled() else {}
         moved = {title for title in titles if hosted.get(title) in READER_MOVED_LIBRARY_SLUGS}
         reader_hub_html = hub(reader_library_resources(load(), moved))

@@ -663,7 +663,7 @@
     } else {
       const key='hdc-reader-v1',status=q('[data-reader-status]'),previous=load(reader,status),passages=[...root.querySelectorAll('[data-reader-passage]')];
       const verseSelector=root.hasAttribute('data-reader-roman-original')
-        ? ':scope > .hdc-verse:is([lang="sa-Deva"],[lang="sa-Latn"])' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
+        ? ':scope > .hdc-verse:is([lang="sa-Deva"],[lang="sa-Latn"],[data-reader-source-note][lang="en"])' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
       if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector(verseSelector)?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Reading tools are unavailable for this edition. Use the original text below.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
@@ -745,6 +745,7 @@
         const credits=[meta.querySelector('[data-export-name]').textContent.trim(),
           meta.querySelector('[data-export-license]').textContent.trim(),
           ...[...meta.querySelectorAll('a[href]')].map(a=>a.textContent.trim()+': '+a.href)];
+        credits.push(...[...active.querySelectorAll('[data-reader-passage-source] a[href]')].map(a=>a.textContent.trim()+': '+a.href));
         if (original.lang === 'sa-Deva' && root.hasAttribute('data-reader-roman-original')) {
           credits.push('Script adaptation: Devanagari rendered from this edition’s source IAST.');
         }
