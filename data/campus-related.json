@@ -163,6 +163,60 @@
       "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/mahakaleshwar-temple/",
       "kind": "temple",
       "anchor": ""
+    },
+    "deity:krishna": {
+      "title": "Krishna devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/krishna/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "deity:goda-devi-andal": {
+      "title": "Goda Devi (Andal) devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/goda-devi-andal/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "deity:vishnu": {
+      "title": "Vishnu devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/vishnu/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "reader:bhagavad-gita:gita-11-41": {
+      "title": "Bhagavad Gita · 11.41",
+      "route": "reader/bhagavad-gita/chapter-11/",
+      "kind": "reader",
+      "anchor": "gita-11-41"
+    },
+    "reader:tiruppavai:tiruppavai-1": {
+      "title": "Tiruppavai · opening Tamil poem",
+      "route": "reader/tiruppavai/chapter-1/",
+      "kind": "reader",
+      "anchor": "tiruppavai-1"
+    },
+    "observance:krishna-janmashtami": {
+      "title": "Krishna Janmashtami",
+      "route": "categories/07-festivals-vratas-jayantis-and-observances/krishna-janmashtami/",
+      "kind": "observance",
+      "anchor": ""
+    },
+    "shrine:guruvayur-sri-krishna-temple": {
+      "title": "Guruvayur Sri Krishna Temple",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/guruvayur-sri-krishna-temple/",
+      "kind": "temple",
+      "anchor": ""
+    },
+    "shrine:srivilliputhur-andal-temple": {
+      "title": "Srivilliputhur Andal Temple",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/srivilliputhur-andal-temple/",
+      "kind": "temple",
+      "anchor": ""
+    },
+    "HDL2-CWID-583E6358219532CB68B5": {
+      "title": "Tiruppavai · catalogue p. 2732",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/srivilliputhur-andal-temple/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-583E6358219532CB68B5"
     }
   },
   "edges": [
@@ -414,6 +468,76 @@
       "citation": "Ujjain District · Madhya Pradesh Government",
       "url": "https://ujjain.nic.in/en/tourist-place/shri-mahakaleshwar-temple/",
       "scope": "Ujjain shrine",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:krishna",
+      "target": "reader:bhagavad-gita:gita-11-41",
+      "type": "TEXT_MENTION",
+      "claim": "In this Sanskrit verse Arjuna addresses Krishna directly. No translation or prescribed recitation is implied.",
+      "citation": "Gita electronic source · pinned verse 11.41",
+      "url": "https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/data/verse.json",
+      "scope": "Sanskrit passage",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:krishna",
+      "target": "observance:krishna-janmashtami",
+      "type": "OBSERVANCE",
+      "claim": "India’s tourism ministry describes Janmashtami as the celebration of Krishna’s birth. Regional customs differ; this path does not set a festival date.",
+      "citation": "Incredible India · Ministry of Tourism",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/janmashtami",
+      "scope": "Documented observance",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:krishna",
+      "target": "shrine:guruvayur-sri-krishna-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "Kerala’s Department of Tourism identifies this shrine with Krishna. No temple schedule is inferred.",
+      "citation": "Department of Tourism · Government of Kerala",
+      "url": "https://www.keralatourism.org/temples/thrissur/guruvayoor",
+      "scope": "Kerala shrine tradition",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:goda-devi-andal",
+      "target": "reader:tiruppavai:tiruppavai-1",
+      "type": "TEXT_TRADITION",
+      "claim": "Andal is the composer of this Tamil devotional work; the link leads to its opening poem, not to a hymn addressed to Andal.",
+      "citation": "Tamil Nadu Raj Bhavan · recitation awards address, printed pp. 2–3",
+      "url": "https://tnrajbhavantour.tn.gov.in/tnrb-website-archive/Archives/Website1621/Speeches/2019/Sp190719-2.pdf#page=3",
+      "scope": "Tamil literary tradition",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:vishnu",
+      "target": "reader:tiruppavai:tiruppavai-1",
+      "type": "DEVOTION",
+      "claim": "The opening Tamil poem invokes Narayana in the Tiruppavai tradition. This is the Tamil original, not a supplied translation.",
+      "citation": "Tamil Wikisource · pinned revision 1526476",
+      "url": "https://ta.wikisource.org/w/index.php?oldid=1526476",
+      "scope": "Tamil original",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:goda-devi-andal",
+      "target": "shrine:srivilliputhur-andal-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "Tamil Nadu’s HR&CE department records the temple’s Andal tradition, including her garland offering to the enshrined Vishnu.",
+      "citation": "HR&CE · Government of Tamil Nadu, temple TM035740",
+      "url": "https://hrce.tn.gov.in/hrcehome/history.php?tid=35740",
+      "scope": "Srivilliputhur shrine tradition",
+      "reciprocal": true
+    },
+    {
+      "source": "HDL2-CWID-583E6358219532CB68B5",
+      "target": "reader:tiruppavai:tiruppavai-1",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "This catalogue entry identifies the traditional Tamil Tiruppavai. The linked opening poem is not certification of a particular recording, textual edition or performance.",
+      "citation": "DHC v15 catalogue · exact record HDL2-CWID-583E6358219532CB68B5, p. 2732",
+      "url": "local:categories/04-temples-shakti-peethas-and-sacred-shrines/srivilliputhur-andal-temple/#work-HDL2-CWID-583E6358219532CB68B5",
+      "scope": "Exact traditional Tamil work reference",
       "reciprocal": true
     }
   ]

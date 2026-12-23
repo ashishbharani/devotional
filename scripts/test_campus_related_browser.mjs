@@ -7,7 +7,7 @@ const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{.
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject)});
 const base=`http://127.0.0.1:${port}/devotional/`;
 const browser=await chromium.launch({headless:true,executablePath:process.env.HDC_CHROME||undefined,args:['--no-sandbox']});
-const routes=['categories/01-deities-sub-deities-and-divine-forms/hanuman/','categories/01-deities-sub-deities-and-divine-forms/rama/','categories/01-deities-sub-deities-and-divine-forms/shiva-mahesh/','reader/hanuman-chalisa/chapter-1/','works/hanuman-chalisa/'];
+const routes=['categories/01-deities-sub-deities-and-divine-forms/hanuman/','categories/01-deities-sub-deities-and-divine-forms/rama/','categories/01-deities-sub-deities-and-divine-forms/shiva-mahesh/','reader/hanuman-chalisa/chapter-1/','works/hanuman-chalisa/','categories/01-deities-sub-deities-and-divine-forms/krishna/','categories/01-deities-sub-deities-and-divine-forms/goda-devi-andal/','categories/04-temples-shakti-peethas-and-sacred-shrines/srivilliputhur-andal-temple/'];
 let count=0;
 try {
  for(const width of [320,390,1440])for(const js of [false,true]){
@@ -46,5 +46,5 @@ try {
   assert(ratios.every(x=>x!==null&&x>=4.5),JSON.stringify({width,scheme,ratios}));
   console.log('PASS campus contrast',width,scheme,Math.min(...ratios));await c.close();
  }
- assert.equal(count,30);
+ assert.equal(count,48);
 } finally {await browser.close();server.kill()}
