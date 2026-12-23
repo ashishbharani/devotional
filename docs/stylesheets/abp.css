@@ -1460,3 +1460,17 @@ html:not(.abp-hc) .md-typeset :is(
 }
 .hdc-find-direct > .abp-btn strong { font-size: .88rem; }
 .hdc-find-direct > .abp-btn > span { font-weight: 600; font-size: .64rem; }
+
+/* Citation-backed campus pilot: native disclosure, no script or shared graph download. */
+.md-typeset .hdc-campus-related {margin-block:1rem;overflow-wrap:anywhere}
+.md-typeset details.hdc-campus-related > summary,
+.md-typeset .hdc-campus-related .hdc-campus-target,
+.md-typeset .hdc-campus-related .hdc-campus-source {min-height:44px;display:flex;align-items:center;white-space:normal}
+.md-typeset .hdc-campus-related ul {list-style:none;margin:0;padding:0}
+.md-typeset .hdc-campus-related li {margin:0;padding:0.65rem 0;border-top:1px solid var(--md-default-fg-color--lightest)}
+.md-typeset .hdc-campus-related p {margin:.35rem 0}
+.md-typeset .hdc-campus-related small,.md-typeset .hdc-campus-kind {display:block;color:var(--md-default-fg-color)}
+.md-typeset .hdc-campus-related a {text-decoration:underline;text-underline-offset:.15em}
+.md-typeset .hdc-campus-related :is(a,summary):focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.md-typeset details.hdc-campus-related > summary {font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--abp-ink)}
+.md-typeset details.hdc-campus-related p {color:var(--md-default-fg-color)}

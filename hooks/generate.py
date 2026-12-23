@@ -2249,6 +2249,15 @@ def on_files(files, config, **kw):
 # --------------------------------------------------------------------------- PWA shell
 
 
+def on_page_content(html, page, config, **kw):
+    if PRACTICE_PREVIEW and round1_preview_enabled():
+        from hooks.reader_books import additions_enabled
+        if additions_enabled():
+            from hooks.campus_related import insert
+            return insert(html, url_of(page.file.src_uri))
+    return html
+
+
 def on_post_page(output, **kw):
     if MATERIAL_SEARCH_VARIANT is None:
         return output

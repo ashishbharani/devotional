@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-23",
+  "nodes": {
+    "deity:hanuman": {
+      "title": "Hanuman devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/hanuman/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "deity:rama": {
+      "title": "Rama devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/rama/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "deity:shiva": {
+      "title": "Shiva devotional collection",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/shiva-mahesh/",
+      "kind": "deity",
+      "anchor": ""
+    },
+    "reader:hanuman-chalisa:chalisa-doha-2": {
+      "title": "Hanuman Chalisa · original Awadhi",
+      "route": "reader/hanuman-chalisa/chapter-1/",
+      "kind": "reader",
+      "anchor": "chalisa-doha-2"
+    },
+    "work-room:hanuman-chalisa": {
+      "title": "Hanuman Chalisa · work overview",
+      "route": "works/hanuman-chalisa/",
+      "kind": "room",
+      "anchor": ""
+    },
+    "reader:valmiki-ramayana:valmiki-1-1": {
+      "title": "Valmiki Ramayana · Bala Kanda, Sarga 1",
+      "route": "reader/valmiki-ramayana/chapter-1/",
+      "kind": "reader",
+      "anchor": "valmiki-1-1"
+    },
+    "reader:valmiki-ramayana:valmiki-5-1": {
+      "title": "Valmiki Ramayana · Sundara Kanda, Sarga 1",
+      "route": "reader/valmiki-ramayana/chapter-339/",
+      "kind": "reader",
+      "anchor": "valmiki-5-1"
+    },
+    "reader:adhyatma-ramayanam-kilippattu:adhyatma-ramayanam-kilippattu-1-0-1": {
+      "title": "Adhyatma Ramayanam Kilippattu · Malayalam original",
+      "route": "reader/adhyatma-ramayanam-kilippattu/chapter-1/",
+      "kind": "reader",
+      "anchor": "adhyatma-ramayanam-kilippattu-1-0-1"
+    },
+    "HDL2-CWID-34AE50BDC36CB9F83F8F": {
+      "title": "Hanuman Chalisa · catalogue p. 2278",
+      "route": "categories/02-communities-sub-communities-and-hereditary-devotional-traditions/awadhi-hindu-community/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-34AE50BDC36CB9F83F8F"
+    },
+    "HDL2-CWID-17361F7D3CE7243C2419": {
+      "title": "Hanuman Chalisa · catalogue p. 2115",
+      "route": "categories/02-communities-sub-communities-and-hereditary-devotional-traditions/rajasthani-marwari-maheshwari-community/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-17361F7D3CE7243C2419"
+    },
+    "HDL2-CWID-9DDBB22CA24963503D1B": {
+      "title": "Hanuman Chalisa · catalogue p. 3677",
+      "route": "categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/tulsidas/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-9DDBB22CA24963503D1B"
+    },
+    "HDL2-CWID-25F980F2BD34A2107382": {
+      "title": "Hanuman Chalisa · catalogue p. 1150",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/hanuman/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-25F980F2BD34A2107382"
+    },
+    "HDL2-CWID-D65A025D37D433179D88": {
+      "title": "Hanuman Chalisa · catalogue p. 6377",
+      "route": "categories/11-languages-scripts-and-linguistic-traditions/awadhi/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-D65A025D37D433179D88"
+    },
+    "HDL2-CWID-5DA0C2E7378D94F0E8AF": {
+      "title": "Hanuman Chalisa · catalogue p. 5120",
+      "route": "categories/10-devotional-literary-forms-and-genres/chalisa/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-5DA0C2E7378D94F0E8AF"
+    },
+    "HDL2-CWID-DF04B3C33A3E88C73DAA": {
+      "title": "Hanuman Chalisa · catalogue p. 7168",
+      "route": "categories/12-regional-folk-and-lok-devotional-traditions/awadhi-hindu-community/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-DF04B3C33A3E88C73DAA"
+    },
+    "HDL2-CWID-EF119FB5A4EEC4FE118B": {
+      "title": "Hanuman Chalisa · catalogue p. 6964",
+      "route": "categories/12-regional-folk-and-lok-devotional-traditions/rajasthani-marwari-maheshwari-community/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-EF119FB5A4EEC4FE118B"
+    },
+    "observance:hanuman-jayanti": {
+      "title": "Hanuman Jayanti",
+      "route": "categories/07-festivals-vratas-jayantis-and-observances/hanuman-jayanti/",
+      "kind": "observance",
+      "anchor": ""
+    },
+    "observance:rama-navami": {
+      "title": "Rama Navami",
+      "route": "categories/07-festivals-vratas-jayantis-and-observances/rama-navami/",
+      "kind": "observance",
+      "anchor": ""
+    },
+    "observance:maha-shivaratri": {
+      "title": "Maha Shivaratri",
+      "route": "categories/07-festivals-vratas-jayantis-and-observances/maha-shivaratri/",
+      "kind": "observance",
+      "anchor": ""
+    },
+    "observance:herath-kashmiri-shivaratri": {
+      "title": "Herath · Kashmiri Shivaratri",
+      "route": "categories/07-festivals-vratas-jayantis-and-observances/herath-kashmiri-shivaratri/",
+      "kind": "observance",
+      "anchor": ""
+    },
+    "shrine:bhadrachalam-sri-sita-ramachandraswamy-temple": {
+      "title": "Bhadrachalam · Sri Sita Ramachandraswamy Temple",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/bhadrachalam-sri-sita-ramachandraswamy-temple/",
+      "kind": "temple",
+      "anchor": ""
+    },
+    "shrine:kashi-vishwanath-temple": {
+      "title": "Kashi Vishwanath Temple",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/kashi-vishwanath-temple/",
+      "kind": "temple",
+      "anchor": ""
+    },
+    "shrine:somnath-temple": {
+      "title": "Somnath Temple",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/somnath-temple/",
+      "kind": "temple",
+      "anchor": ""
+    },
+    "deity:mehandipur-balaji": {
+      "title": "Mehandipur Balaji · regional Hanuman form",
+      "route": "https://shribalajimehandipur.org/contact/",
+      "kind": "external",
+      "anchor": ""
+    },
+    "reader:hanuman-chalisa:chalisa-doha-1": {
+      "title": "Hanuman Chalisa · opening doha",
+      "route": "reader/hanuman-chalisa/chapter-1/",
+      "kind": "reader",
+      "anchor": "chalisa-doha-1"
+    },
+    "HDL2-CWID-7E6B2CC87873C8610A79": {
+      "title": "Om Namah Shivaya · catalogue record",
+      "route": "categories/01-deities-sub-deities-and-divine-forms/shiva-mahesh/",
+      "kind": "work",
+      "anchor": "work-HDL2-CWID-7E6B2CC87873C8610A79"
+    },
+    "shrine:mahakaleshwar-temple": {
+      "title": "Mahakaleshwar Temple · Ujjain",
+      "route": "categories/04-temples-shakti-peethas-and-sacred-shrines/mahakaleshwar-temple/",
+      "kind": "temple",
+      "anchor": ""
+    }
+  },
+  "edges": [
+    {
+      "source": "deity:hanuman",
+      "target": "reader:hanuman-chalisa:chalisa-doha-2",
+      "type": "DEVOTION",
+      "claim": "This Awadhi hymn addresses Hanuman; the hosted original does not claim a Hindi translation.",
+      "citation": "Adiyogi Arts · pinned electronic witness",
+      "url": "https://github.com/AdiyogiArts/hanuman-chalisa-json/blob/462e8d077c0c85d6b574aabb80e4d01721e69a4b/hanuman-chalisa.json",
+      "scope": "Original Awadhi hymn",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:hanuman",
+      "target": "reader:valmiki-ramayana:valmiki-5-1",
+      "type": "TEXT_MENTION",
+      "claim": "The opening of Sundara Kanda describes Hanuman undertaking the ocean crossing in Rama’s service.",
+      "citation": "Sanskrit Wikisource · revision 354113",
+      "url": "https://sa.wikisource.org/w/index.php?oldid=354113",
+      "scope": "Sanskrit epic passage",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:rama",
+      "target": "reader:valmiki-ramayana:valmiki-1-1",
+      "type": "TEXT_MENTION",
+      "claim": "Narada describes Rama in the opening sarga, including the name Rama in verse 1.1.8.",
+      "citation": "Sanskrit Wikisource · revision 415571",
+      "url": "https://sa.wikisource.org/w/index.php?oldid=415571",
+      "scope": "Sanskrit epic passage",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:hanuman",
+      "target": "reader:valmiki-ramayana:valmiki-1-1",
+      "type": "TEXT_MENTION",
+      "claim": "The opening synopsis also recounts Rama meeting Hanuman (verse 1.1.58).",
+      "citation": "Sanskrit Wikisource · revision 415571",
+      "url": "https://sa.wikisource.org/w/index.php?oldid=415571",
+      "scope": "Sanskrit epic passage",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:rama",
+      "target": "reader:adhyatma-ramayanam-kilippattu:adhyatma-ramayanam-kilippattu-1-0-1",
+      "type": "TEXT_TRADITION",
+      "claim": "The Malayalam composition by Ezhuthachan is offered as its own original reading tradition, not another textual edition of the Sanskrit Valmiki text.",
+      "citation": "Malayalam Wikisource · pinned witness 237837",
+      "url": "https://ml.wikisource.org/w/index.php?oldid=237837",
+      "scope": "Malayalam literary tradition",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:rama",
+      "target": "reader:hanuman-chalisa:chalisa-doha-1",
+      "type": "TEXT_MENTION",
+      "claim": "The opening doha invokes the glory of Raghubar (Rama); this is a Hanuman hymn, not a Rama scripture.",
+      "citation": "Adiyogi Arts · pinned electronic witness",
+      "url": "https://github.com/AdiyogiArts/hanuman-chalisa-json/blob/462e8d077c0c85d6b574aabb80e4d01721e69a4b/hanuman-chalisa.json",
+      "scope": "Awadhi text mention",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:hanuman",
+      "target": "work-room:hanuman-chalisa",
+      "type": "CATALOGUE_DEVOTION",
+      "claim": "This work overview identifies the original Awadhi Hanuman Chalisa, with catalogue and Reader routes.",
+      "citation": "DHC v15 catalogue · record HDL2-CWID-25F980F2BD34A2107382",
+      "url": "local:works/hanuman-chalisa/",
+      "scope": "Verified catalogue identity",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-34AE50BDC36CB9F83F8F",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 2278",
+      "url": "local:categories/02-communities-sub-communities-and-hereditary-devotional-traditions/awadhi-hindu-community/#work-HDL2-CWID-34AE50BDC36CB9F83F8F",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-17361F7D3CE7243C2419",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 2115",
+      "url": "local:categories/02-communities-sub-communities-and-hereditary-devotional-traditions/rajasthani-marwari-maheshwari-community/#work-HDL2-CWID-17361F7D3CE7243C2419",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-9DDBB22CA24963503D1B",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 3677",
+      "url": "local:categories/06-saints-gurus-acharyas-siddhas-and-bhakti-poets/tulsidas/#work-HDL2-CWID-9DDBB22CA24963503D1B",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-25F980F2BD34A2107382",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 1150",
+      "url": "local:categories/01-deities-sub-deities-and-divine-forms/hanuman/#work-HDL2-CWID-25F980F2BD34A2107382",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-D65A025D37D433179D88",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 6377",
+      "url": "local:categories/11-languages-scripts-and-linguistic-traditions/awadhi/#work-HDL2-CWID-D65A025D37D433179D88",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-5DA0C2E7378D94F0E8AF",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 5120",
+      "url": "local:categories/10-devotional-literary-forms-and-genres/chalisa/#work-HDL2-CWID-5DA0C2E7378D94F0E8AF",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-DF04B3C33A3E88C73DAA",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 7168",
+      "url": "local:categories/12-regional-folk-and-lok-devotional-traditions/awadhi-hindu-community/#work-HDL2-CWID-DF04B3C33A3E88C73DAA",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "work-room:hanuman-chalisa",
+      "target": "HDL2-CWID-EF119FB5A4EEC4FE118B",
+      "type": "SAME_WORK_REFERENCE",
+      "claim": "An independently catalogued reference to the same traditional Awadhi text; this is not a claim of identical recordings.",
+      "citation": "DHC v15 catalogue · p. 6964",
+      "url": "local:categories/12-regional-folk-and-lok-devotional-traditions/rajasthani-marwari-maheshwari-community/#work-HDL2-CWID-EF119FB5A4EEC4FE118B",
+      "scope": "Exact original Awadhi catalogue reference",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:hanuman",
+      "target": "observance:hanuman-jayanti",
+      "type": "OBSERVANCE",
+      "claim": "The Maharashtra State Gazetteers describe a Maruti-temple birth observance. No date is inferred for other regions.",
+      "citation": "Maharashtra State Gazetteers",
+      "url": "https://gazetteers.maharashtra.gov.in/en/communal-life/",
+      "scope": "Maharashtra example",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:rama",
+      "target": "observance:rama-navami",
+      "type": "OBSERVANCE",
+      "claim": "The tourism ministry describes the celebration of Rama’s birth in Ayodhya.",
+      "citation": "Incredible India · Ministry of Tourism",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/ram-navmi-ayodhya",
+      "scope": "Ayodhya example",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:shiva",
+      "target": "observance:maha-shivaratri",
+      "type": "OBSERVANCE",
+      "claim": "The tourism ministry describes Shiva worship and a night vigil; household customs differ.",
+      "citation": "Incredible India · Ministry of Tourism",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/maha-shivratri",
+      "scope": "Documented observance",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:shiva",
+      "target": "observance:herath-kashmiri-shivaratri",
+      "type": "REGIONAL_OBSERVANCE",
+      "claim": "IGNCA describes distinctive Kashmiri Herath observances; this is not a universal Shivaratri procedure.",
+      "citation": "Indira Gandhi National Centre for the Arts",
+      "url": "https://ignca.gov.in/mahasivaratri-in-kashmir/",
+      "scope": "Kashmiri tradition",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:rama",
+      "target": "shrine:bhadrachalam-sri-sita-ramachandraswamy-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "The district’s official portal identifies this shrine as an abode of Rama.",
+      "citation": "Bhadradri Kothagudem District · Telangana Government",
+      "url": "https://kothagudem.telangana.gov.in/tourist-place/sri-seetha-ramachandra-swamy-devasthanam/",
+      "scope": "Telangana shrine",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:shiva",
+      "target": "shrine:kashi-vishwanath-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "The temple’s official portal identifies its dedication to Lord Shiva.",
+      "citation": "Shri Kashi Vishwanath official portal",
+      "url": "https://shrikashivishwanath.org/",
+      "scope": "Varanasi shrine",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:shiva",
+      "target": "shrine:somnath-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "The trust describes Somnath Mahadev as a Jyotirlinga of Shiva.",
+      "citation": "Shree Somnath Trust",
+      "url": "https://somnath.org/jay-somnath",
+      "scope": "Gujarat shrine",
+      "reciprocal": true
+    },
+    {
+      "source": "deity:hanuman",
+      "target": "deity:mehandipur-balaji",
+      "type": "REGIONAL_FORM",
+      "claim": "The official temple trust describes Balaji as Hanuman’s child form at its Rajasthan shrine.",
+      "citation": "Shri Ghata Mehandipur Balaji Temple Trust",
+      "url": "https://shribalajimehandipur.org/contact/",
+      "scope": "Mehandipur temple tradition",
+      "reciprocal": false
+    },
+    {
+      "source": "deity:shiva",
+      "target": "HDL2-CWID-7E6B2CC87873C8610A79",
+      "type": "CATALOGUE_DEVOTION",
+      "claim": "This exact named work is listed under Shiva in the v15 catalogue. The entry points to a recording search, not a verified recording.",
+      "citation": "DHC v15 catalogue · exact record HDL2-CWID-7E6B2CC87873C8610A79",
+      "url": "local:categories/01-deities-sub-deities-and-divine-forms/shiva-mahesh/#work-HDL2-CWID-7E6B2CC87873C8610A79",
+      "scope": "Catalogue association",
+      "reciprocal": false
+    },
+    {
+      "source": "deity:shiva",
+      "target": "shrine:mahakaleshwar-temple",
+      "type": "TEMPLE_DEITY",
+      "claim": "The district government identifies Mahakala as the presiding deity of Ujjain and the temple as a Shiva Jyotirlinga.",
+      "citation": "Ujjain District · Madhya Pradesh Government",
+      "url": "https://ujjain.nic.in/en/tourist-place/shri-mahakaleshwar-temple/",
+      "scope": "Ujjain shrine",
+      "reciprocal": true
+    }
+  ]
+}
