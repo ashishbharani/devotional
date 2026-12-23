@@ -117,10 +117,38 @@ def install(site):
     if welcome_asset not in shell:
         shell.append(welcome_asset)
     home_runtime = ['javascripts/hdc-home-hero-loader.js', 'javascripts/hdc-home-hero-motion.js', 'stylesheets/hdc-home-hero-motion.css', 'assets/panchang/hero-sky-state.mjs', 'javascripts/hdc-find-hero-loader.js', 'javascripts/hdc-find-hero-motion.js', 'stylesheets/hdc-find-hero-motion.css', 'assets/images/dhc-find-hero-960.webp', 'assets/images/royal-home/quiet-ghat.webp', 'assets/images/royal-home/quiet-ghat-960.webp', 'assets/images/royal-home/evening-aarti.webp', 'assets/images/royal-home/evening-aarti-960.webp', 'assets/images/royal-home/ghat-puja.webp', 'assets/images/royal-home/ghat-puja-960.webp', 'assets/images/royal-home/ghat-activities.webp', 'assets/images/royal-home/ghat-activities-960.webp']
-    if not all(path in new for path in ("javascripts/hdc-home-hero-loader.js", "javascripts/hdc-find-hero-loader.js")):
-        raise ValueError("Missing scoped hero loaders")
+    # The isolated approved room gate constructs exactly one loader path
+    # from the explicit allowlist; validate its full expression and naming
+    # contract instead of requiring now-obsolete individual string literals.
+    room_gate = 'room=!h||h==="#welcome"?"home":h==="#find"?"find":h==="#reader"?"reader":h==="#panchang"?"panchang":null;if(room&&!loaded[room]){loaded[room]=1;const s=document.createElement("script");s.src="javascripts/hdc-"+room+"-hero-loader.js";'
+    if new.count(room_gate) != 1:
+        raise ValueError("Missing exact approved scoped hero loader allowlist")
     home_payload = [(site / path).read_bytes() for path in home_runtime]
-    demand_only = set(home_runtime) - {welcome_asset}
+    # Reader artwork is still the immutable native original. The four
+    # canonical Sanskrit passages are a distinct, source-pinned ink layer.
+    manuscript = json.loads((SOURCE.parents[1] / "data/reader-books/manuscript-ink.json").read_text(encoding="utf-8"))
+    corpus = (SOURCE.parents[1] / manuscript["source"]).read_bytes()
+    if sha256(corpus).hexdigest() != manuscript["sourceSha256"]:
+        raise ValueError("Reader manuscript canonical source changed")
+    passages = {item["id"]: item for chapter in json.loads(corpus)["chapters"] for item in chapter["passages"]}
+    if [item["id"] for item in manuscript["passages"]] != [f"gita-2-{n}" for n in range(47, 51)] or any(passages.get(item["id"]) != item for item in manuscript["passages"]):
+        raise ValueError("Reader manuscript verses differ from the verified canonical source")
+    for entry in (manuscript["artwork"], manuscript["ink"]):
+        if sha256((site / entry["path"]).read_bytes()).hexdigest() != entry["sha256"]:
+            raise ValueError("Reader manuscript artwork or ink changed")
+    ink_path = manuscript["ink"]["path"]
+    reader_runtime = ("javascripts/hdc-reader-hero-loader.js", "javascripts/hdc-reader-light.js", "stylesheets/hdc-reader-light.css", ink_path)
+    if ink_path not in root_links or new.count(room_gate) != 1:
+        raise ValueError("Missing scoped Reader artwork loader or static manuscript layer")
+    reader_payload = [(site / path).read_bytes() for path in reader_runtime]
+    # Approved Panchang hero has its own demand-only scoped loader/runtime.
+    # The existing sky wrapper and original immutable native artwork are
+    # already version-pinned by the Home/Find payload and offline graph.
+    panchang_runtime = ("javascripts/hdc-panchang-hero-loader.js", "javascripts/hdc-panchang-hero-motion.js", "stylesheets/hdc-panchang-hero-motion.css")
+    if 'h==="#panchang"?"panchang"' not in new:
+        raise ValueError("Missing explicitly scoped Panchang hero gate")
+    panchang_payload = [(site / path).read_bytes() for path in panchang_runtime]
+    demand_only = (set(home_runtime) | set(reader_runtime) | set(panchang_runtime)) - {welcome_asset}
     shell = [path for path in shell if path not in demand_only]
     if reader_asset not in shell:
         shell.append(reader_asset)
@@ -172,7 +200,7 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'

@@ -1,0 +1,16 @@
+/* Panchang-only stationary observatory layers; no layout or other room changes. */
+[data-hero-light="panchang"]{position:relative}
+[data-hero-light="panchang"] > img{position:relative;z-index:0}
+[data-hero-light="panchang"] > .hdc-hero-light{position:absolute;z-index:2;pointer-events:none;overflow:hidden;inset:var(--hero-y,0px) auto auto var(--hero-x,0px);width:var(--hero-w,0px);height:var(--hero-h,0px);contain:strict;isolation:isolate}
+[data-hero-light="panchang"] > .hdc-hero-light > i{display:none!important}
+[data-hero-light="panchang"] .hdc-scene-motion-canvas,[data-hero-light="panchang"] .hdc-river-texture-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[data-hero-light="panchang"] .hdc-river-texture-canvas[hidden]{display:none!important}
+[data-hero-light="panchang"] .hdc-hero-light:not([data-running]){visibility:hidden}
+[data-hero-light="panchang"] > :is(.hdc-moon-phase-canvas,.hdc-sky-grade-canvas){position:absolute;inset:var(--moon-y,0px) auto auto var(--moon-x,0px);width:var(--moon-w,0px);height:var(--moon-h,0px);pointer-events:none}
+[data-hero-light="panchang"] > .hdc-sky-grade-canvas{z-index:1}
+[data-hero-light="panchang"] > .hdc-moon-phase-canvas{z-index:3}
+[data-hero-light="panchang"] > .hdc-occluding-cloud{z-index:4!important}
+[data-hero-light="panchang"] > canvas[hidden]{display:none!important}
+#panchang .hdc-moon-phase-note,.sc-room-gateway.sc-room-calendar .hdc-moon-phase-note{font-size:.76rem!important;line-height:1.4;max-width:34rem;margin:.65rem 0 0;color:inherit;letter-spacing:normal}
+@media(prefers-reduced-motion:reduce){[data-hero-light="panchang"] > .hdc-hero-light,[data-hero-light="panchang"] > .hdc-occluding-cloud{display:none!important}}
+@media(forced-colors:active){[data-hero-light="panchang"] > canvas,[data-hero-light="panchang"] > .hdc-hero-light{display:none!important}}

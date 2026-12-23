@@ -31,7 +31,7 @@ try{
  const worker=readFileSync(resolve(build,"sw.js"),"utf8");
  assert(worker.includes('url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")'));
  for(const path of ["#darshan","#library","#reader","#panchang","library/","reader/","panchang/","tools/"]){
-  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>optional.test(u)),path+" loaded unrelated optional hero");await x.done();
+  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>["#reader","#panchang","panchang/"].includes(path)?optional.test(u)&&!u.endsWith("/hero-sky-state.mjs"):optional.test(u)),path+" loaded unrelated Home/Find optional hero");await x.done();
  }
  const x=await page("#welcome",{reducedMotion:"reduce"});
  await x.p.addInitScript(()=>{const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T04:59:00+05:30");window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}}});

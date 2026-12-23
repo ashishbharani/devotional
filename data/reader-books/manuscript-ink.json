@@ -1,0 +1,44 @@
+{
+  "source": "data/reader-books/bhagavad-gita.json",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "passages": [
+    {
+      "id": "gita-2-47",
+      "label": "Bhagavad Gita 2.47",
+      "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\n\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।2.47।।"
+    },
+    {
+      "id": "gita-2-48",
+      "label": "Bhagavad Gita 2.48",
+      "text": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।\n\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते।।2.48।।"
+    },
+    {
+      "id": "gita-2-49",
+      "label": "Bhagavad Gita 2.49",
+      "text": "दूरेण ह्यवरं कर्म बुद्धियोगाद्धनञ्जय।\n\nबुद्धौ शरणमन्विच्छ कृपणाः फलहेतवः।।2.49।।"
+    },
+    {
+      "id": "gita-2-50",
+      "label": "Bhagavad Gita 2.50",
+      "text": "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते।\n\nतस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम्।।2.50।।"
+    }
+  ],
+  "artwork": {
+    "path": "assets/images/dhc-reader-lamp-room.webp",
+    "sha256": "e35f74ffe45364c1a89c62f88688915c6b69bdbbaf7a91ffa7512b6a4f9e2ff1",
+    "width": 1672,
+    "height": 941
+  },
+  "ink": {
+    "path": "assets/images/reader-manuscript-ink-1e6e128b92175055.png",
+    "sha256": "1e6e128b92175055afcc9b074075ccb4cf997d0b34473de8abbe2c5a8ca44d7f",
+    "width": 1672,
+    "height": 941,
+    "render": "Exact shaped source text, two verses per page; transparent pigment composited before lighting; no generated text."
+  },
+  "font": {
+    "name": "Eczar Regular",
+    "sha256": "b02912512bc1e8f6d1d2a552ad37b109bdbb93e37529c79a3e3b174abf8c9a3b",
+    "rendering": "RAQM shaped; font binary not redistributed"
+  }
+}
