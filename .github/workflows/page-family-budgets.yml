@@ -14,6 +14,9 @@ on:
       - 'docs/stylesheets/hdc-cinematic-review.css'
       - 'docs/javascripts/hdc-artwork-detail.js'
       - 'docs/stylesheets/deity-art.css'
+      - 'docs/stylesheets/abp.css'
+      - 'hooks/campus_related.py'
+      - 'data/campus-related.json'
   workflow_dispatch:
 
 permissions:

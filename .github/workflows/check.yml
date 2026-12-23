@@ -433,6 +433,8 @@ jobs:
           node scripts/test_round1_practice_browser.mjs
           uv run python scripts/test_deity_browse_markup.py
           node scripts/test_deity_browse_browser.mjs
+          uv run python scripts/test_campus_related.py site
+          node scripts/test_campus_related_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
           node scripts/test_reader_listen_only.mjs
           node scripts/test_recording_shelf_browser.mjs
