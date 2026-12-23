@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 
 const server = spawn(process.execPath, ['scripts/serve_header_preview.mjs'], {
@@ -26,23 +27,25 @@ try {
     await page.goto(base + 'tools/');
     await page.getByRole('link', {name: 'Devotional Art Gallery', exact: true}).click();
     await page.getByRole('heading', {name: 'Devotional Art Gallery', level: 1}).waitFor();
-    assert.equal(await page.locator('.dhc-art-grid figure').count(), 10);
-    assert.deepEqual(await page.locator('article h2:has(+ .dhc-art-grid)').allTextContents(), ['Devi', 'Shiva and Ganesha', 'Vishnu and his avatars']);
+    const rows=JSON.parse(readFileSync(new URL('../hooks/deity_gallery_collection.json', import.meta.url),'utf8'));
+    assert.equal(await page.locator('.dhc-art-grid').count(), 1);
+    assert.equal(await page.locator('.dhc-art-grid figure').count(), rows.length);
     await page.getByRole('link', {name: 'View Lord Shiva Nataraja', exact: true}).click();
     await page.getByRole('heading', {name: 'Lord Shiva Nataraja', level: 1}).waitFor();
-    const image = page.locator('.dhc-art-view img');
+    const image = page.locator('.dhc-art-view img').first();
     assert.equal(await image.evaluate(async el => {
       await el.decode();
       const box = el.getBoundingClientRect();
       return el.naturalWidth === 1254 && el.naturalHeight === 1254 &&
         Math.abs(box.width - box.height) < 1 && ['contain', 'fill'].includes(getComputedStyle(el).objectFit);
     }), true);
-    assert.match(await page.locator('.dhc-art-view figcaption').textContent(), /Ashish Bharani approved/);
+    assert.match(await page.locator('.dhc-art-view figcaption').first().textContent(), /Ashish Bharani approved/);
     const scale = page.getByLabel('Artwork zoom');
     await scale.selectOption('200');
     assert((await scale.boundingBox()).height >= 44);
     const stage = page.getByRole('region', {name: 'Pannable artwork'});
     await stage.focus();
+    await page.waitForFunction(() => document.querySelector('[data-art-image]')?.naturalWidth>0);
     const before = await stage.evaluate(el => el.scrollLeft);
     await page.keyboard.press('ArrowLeft');
     assert((await stage.evaluate(el => el.scrollLeft)) < before);
@@ -57,10 +60,10 @@ try {
   const plain = await context({javaScriptEnabled: false});
   const stillPage = await plain.newPage();
   await stillPage.goto(base + 'tools/art-gallery/nataraja/');
-  assert(await stillPage.locator('.dhc-art-view img').isVisible());
+  assert(await stillPage.locator('.dhc-art-view img').first().isVisible());
   assert(await stillPage.getByRole('link', {name: 'Back to Devotional Art Gallery'}).isVisible());
   await plain.close();
-  console.log('PASS #73, #74, #75: ten credited entries, complete image, keyboard pan, 320px and desktop layout, and no-script full view');
+  console.log('PASS #73, #74, #75: unified credited gallery, complete image, keyboard pan, 320px and desktop layout, and no-script full view');
 
   const motionContext = await context({viewport: {width: 320, height: 880}, reducedMotion: 'no-preference'});
   const home = await motionContext.newPage();

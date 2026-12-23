@@ -105,8 +105,16 @@ try {
  assert((await library.goto(base+'library/')).ok());
  const retained=await library.locator('.abp-book h3').allTextContents();
  const migration=library.locator('[data-library-reader-migration]');
- assert.equal(retained.length,61,'Only 19 previously verified complete editions leave the 80-card Library');
- assert.equal(new Set(retained).size,61);
+ const readerHub=await browser.newPage({viewport:{width:390,height:850},serviceWorkers:'block'});
+ await route(readerHub);
+ assert((await readerHub.goto(base+'reader/')).ok());
+ const brahmaHosted=await readerHub.locator('[data-reader-edition="brahma-sutra"]').count()===1;
+ await readerHub.close();
+ const expectedRetained=brahmaHosted?60:61;
+ assert.equal(retained.includes('Brahma Sutras'),!brahmaHosted);
+ assert(retained.includes('Shankara Brahma Sutra Bhashya'),'Separate commentary is not the hosted root text');
+ assert.equal(retained.length,expectedRetained,'Only verified hosted editions leave the 80-card Library');
+ assert.equal(new Set(retained).size,expectedRetained);
  for(const title of ['Bhagavad Gita','Hanuman Chalisa','Gunamala','Mahabharata','Valmiki Ramayana','Ramcharitmanas','Hatha Yoga Pradipika','Devi Mahatmya'])
   assert(!retained.includes(title),title+' must no longer be a duplicate card');
  for(const title of ['Dnyaneshwari','Srimad Bhagavata Purana'])
@@ -115,13 +123,13 @@ try {
  await library.locator('#hdc-library-query').fill('Dnyaneshwari');
  assert.equal(await library.locator('.abp-book:visible').count(),1);
  await library.locator('[data-library-clear]').click();
- assert.equal(await library.locator('.abp-book:visible').count(),61);
+ assert.equal(await library.locator('.abp-book:visible').count(),expectedRetained);
  await migration.getByRole('link',{name:'Open Sacred Reader'}).click();
  await library.waitForURL(base+'reader/');
  for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
   assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);
  await library.close();
- console.log('PASS migrated duplicates removed, 61 other records retained, search count and Reader handoff correct');
+ console.log('PASS migrated duplicates removed, '+expectedRetained+' other records retained, search count and Reader handoff correct');
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:850}});
  await route(nojs);
  await nojs.goto(base+'reader/hanuman-chalisa/chapter-1/#chalisa-chaupai-40');

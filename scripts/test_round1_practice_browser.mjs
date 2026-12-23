@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {createReadStream, statSync} from 'node:fs';
+import {createReadStream, statSync, readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {resolve, sep, extname} from 'node:path';
 const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
@@ -19,6 +19,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port+'/devotional/';
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 try{
+ await checkUnifiedGallery();
  await checkGalleryReturn();
  await checkGalleryHistory();
  await checkGalleryHeadingRace();
@@ -422,6 +423,69 @@ try{
 }finally{await browser.close();server.close();}
 
 
+async function checkUnifiedGallery() {
+  const rows = JSON.parse(readFileSync(new URL('../hooks/deity_gallery_collection.json', import.meta.url), 'utf8'));
+  const variants = row => 1 + Number(Boolean(row.original)) + Number(Boolean(row.featured));
+  const total = rows.reduce((n, row) => n + variants(row), 0);
+  const multiple = rows.filter(row => variants(row) > 1).length;
+  const gallery = base + 'tools/art-gallery/';
+  for (const [width, javaScriptEnabled] of [[320, false], [320, true], [390, true], [1440, true]]) {
+    const context = await browser.newContext({viewport: {width, height: 900},
+      javaScriptEnabled, serviceWorkers: 'block', reducedMotion: 'reduce'});
+    try {
+      await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      const page = await context.newPage();
+      await page.goto(gallery);
+      const grid = page.locator('.dhc-art-unified');
+      const cards = grid.locator('figure');
+      const panel = page.locator('[data-gallery-filter]');
+      assert.equal(await page.locator('.dhc-art-grid').count(), 1);
+      assert.equal(await cards.count(), rows.length);
+      assert.deepEqual((await cards.evaluateAll(nodes => nodes.map(n => n.id))).sort(),
+        rows.map(row => 'gallery-card-' + row.gallery).sort());
+      assert.equal(await cards.locator('img[loading=lazy]').count(), rows.length);
+      assert.equal(await cards.evaluateAll(nodes => nodes.reduce((sum, n) => sum + Number(n.dataset.galleryVariants), 0)), total);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      if (!javaScriptEnabled) {
+        assert.equal(await panel.isVisible(), false);
+        assert.equal(await cards.filter({visible: true}).count(), rows.length);
+        continue;
+      }
+      await panel.waitFor();
+      const search = panel.locator('[data-gallery-search]');
+      const versions = panel.locator('[data-gallery-versions]');
+      const count = panel.locator('[data-gallery-count]');
+      assert.equal(await count.innerText(), `${rows.length} of ${rows.length} deities · ${total} artwork versions`);
+      assert((await search.boundingBox()).height >= 44);
+      await versions.selectOption('multiple');
+      assert.equal(await cards.filter({visible: true}).count(), multiple);
+      await versions.selectOption('single');
+      assert.equal(await cards.filter({visible: true}).count(), rows.length - multiple);
+      await search.fill('Shantadurga');
+      const shanta = page.locator('#gallery-card-shantadurga');
+      assert.equal(await cards.filter({visible: true}).count(), 1);
+      assert(await shanta.isVisible());
+      await search.fill('not-an-artwork-20261223');
+      assert.match(await count.innerText(), /No artwork matches/);
+      await panel.locator('[data-gallery-reset]').click();
+      assert.equal(await cards.filter({visible: true}).count(), rows.length);
+      await shanta.getByRole('link').click();
+      await page.waitForURL(gallery + 'shantadurga/');
+      const stage = page.locator('.dhc-art-stage');
+      await page.locator('[data-art-scale]').selectOption('200');
+      await stage.focus();
+      await page.waitForFunction(() => document.querySelector('[data-art-image]')?.naturalWidth > 0);
+      assert(await stage.evaluate(el => el.scrollWidth > el.clientWidth));
+      await page.goBack();
+      await page.waitForURL(url => url.pathname === new URL(gallery).pathname);
+      await page.waitForFunction(() => document.activeElement.id === 'gallery-card-shantadurga', {}, {timeout: 15000});
+      await page.goForward();
+      await page.waitForURL(gallery + 'shantadurga/');
+      console.log(`PASS unified artwork inventory, discovery, one-artwork zoom and browser history ${width}px`);
+    } finally { await context.close(); }
+  }
+}
+
 async function checkGalleryReturn() {
   const gallery = 'tools/art-gallery/';
   // Maa Durga has the paired Original/New viewer; Shantadurga is an
@@ -457,7 +521,8 @@ async function checkGalleryReturn() {
         } else if (paired) {
           assert.equal(await page.locator('figure.dhc-art-view').count(), 2);
         } else {
-          assert.equal(await page.locator('[data-art-edition]').count(), 0);
+          assert.equal(await page.locator('[data-art-edition] option').count(), 1);
+          assert.equal(await page.locator('[data-art-edition] option').textContent(), 'Devotional artwork');
         }
         const back = page.getByRole('link', {name: 'Back to Devotional Art Gallery', exact: true});
         assert.equal(await back.evaluate(a => a.href), base + gallery + fragment);

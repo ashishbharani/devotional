@@ -54,6 +54,10 @@
     const id = returning?.id || /^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
     const card = id && document.getElementById(id);
     if (!card?.matches('.dhc-art-grid > .dhc-art-return-target')) return;
+    if (card.hidden) {
+      // A restored card must be reachable even when a bfcache document retained filters.
+      document.querySelector('[data-gallery-reset]')?.click();
+    }
     requestAnimationFrame(() => {
       if (!card.isConnected || location.pathname !== path ||
           (returning ? pendingHistoryReturn !== returning : location.hash !== '#' + id)) return;
@@ -134,6 +138,36 @@
       // A denied history update must not interfere with opening the artwork.
     }
   }, true);
+  function initGallery() {
+    const panel = document.querySelector('[data-gallery-filter]');
+    if (!panel || !panel.hidden) return;
+    const search = panel.querySelector('[data-gallery-search]');
+    const versions = panel.querySelector('[data-gallery-versions]');
+    const reset = panel.querySelector('[data-gallery-reset]');
+    const count = panel.querySelector('[data-gallery-count]');
+    const cards = Array.from(document.querySelectorAll('.dhc-art-unified > [data-gallery-name]'));
+    const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const names = cards.map(card => normalize(card.dataset.galleryName));
+    function update() {
+      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+      let shown = 0, artwork = 0;
+      cards.forEach((card, i) => {
+        const n = Number(card.dataset.galleryVariants);
+        const selected = versions.value === 'all' ||
+          (versions.value === 'multiple' && n > 1) || (versions.value === 'single' && n === 1);
+        card.hidden = !selected || !terms.every(term => names[i].includes(term));
+        if (!card.hidden) { shown++; artwork += n; }
+      });
+      count.textContent = shown ?
+        `${shown} of ${cards.length} deities · ${artwork} artwork versions` :
+        'No artwork matches. Clear filters or try another name.';
+    }
+    search.addEventListener('input', update);
+    versions.addEventListener('change', update);
+    reset.addEventListener('click', () => { search.value = ''; versions.value = 'all'; update(); });
+    panel.hidden = false;
+    update();
+  }
   function init() {
     const authored=authoredReturn();
     const path=location.pathname;
@@ -150,6 +184,7 @@
       writeReturn(null);
     }
     initialRender=false;
+    initGallery();
     restoreGalleryCard();
     const root = document.querySelector('[data-art-detail]');
     if (!root || !root.hidden) return;

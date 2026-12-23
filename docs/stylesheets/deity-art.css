@@ -40,3 +40,16 @@
 .md-typeset .dhc-art-view { max-width: min(100%, 42rem); margin-inline:auto; }
 .dhc-art-stage { overflow:auto; max-block-size: min(60dvh, 32rem); }
 .md-typeset .dhc-art-stage img { display:block; inline-size:var(--art-zoom,100%); max-inline-size:none; block-size:auto; }
+
+/* A single, consistent artwork collection; no external search or image loading. */
+.dhc-art-unified { grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr)); }
+.md-typeset .dhc-art-unified > figure { display:flex; flex-direction:column; min-width:0; }
+.md-typeset .dhc-art-unified > figure[hidden], .dhc-art-filter[hidden] { display:none !important; }
+.md-typeset .dhc-art-unified figure > img { aspect-ratio:1; object-fit:contain; }
+.md-typeset .dhc-art-unified figcaption { margin: .5rem 0 0; display:flex; flex-direction:column; }
+.md-typeset .dhc-art-unified figcaption .abp-btn { min-height:44px; white-space:normal; overflow-wrap:anywhere; text-align:center; }
+.md-typeset .dhc-art-unified figcaption p { margin:.3rem 0; }
+.dhc-art-filter { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; }
+.dhc-art-filter > label { display:grid; flex:1 1 12rem; min-width:0; gap:.2rem; }
+.dhc-art-filter > label :is(input,select) { width:100%; min-width:0; }
+.dhc-art-filter > p { flex:1 0 100%; margin:0; }

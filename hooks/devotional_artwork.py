@@ -224,6 +224,25 @@ def _paired_artwork_detail(entry):
 </section>"""
 
 
+def _single_artwork_detail(entry):
+    source = f'../../../assets/images/deity-gallery/{entry["catalogue"]}-1254.webp'
+    label = escape(entry["title"], quote=True)
+    # Identical native zoom/pan controls; a single option lazily hydrates the
+    # full-size source and avoids duplicate image transport before interaction.
+    return f"""<section class="hdc-practice dhc-art-detail" aria-labelledby="art-detail-heading" data-art-detail hidden>
+<h2 id="art-detail-heading">Artwork detail</h2>
+<p id="art-detail-help">Choose a zoom level, then swipe within the artwork or focus it and use the arrow keys to pan.</p>
+<label>Artwork to inspect <select data-art-edition>
+  <option value="additional" data-art-src="{source}" data-art-alt="Detail of the devotional illustration of {label}">Devotional artwork</option>
+</select></label>
+<label>Artwork zoom <select data-art-scale><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+<div class="dhc-art-stage" style="aspect-ratio:1" role="region" aria-label="Pannable artwork" aria-describedby="art-detail-help" tabindex="0">
+<img data-art-image width="1254" height="1254" decoding="async" loading="lazy" alt="Detail of the devotional illustration of {label}">
+</div>
+<p data-art-status role="status"></p>
+</section>"""
+
+
 def _subject_link(entry):
     title = escape(entry["title"], quote=True)
     route = entry["catalogue"]
@@ -246,30 +265,70 @@ def _new_subject(entry):
     if "featured" in entry:
         sections.append(_featured_figure(entry))
     sections.extend((_subject_link(entry), "[Read the Disclaimer &amp; Terms of Access](../../../disclaimer.md)"))
-    if original:
-        sections.append(_paired_artwork_detail(entry))
+    sections.append(_paired_artwork_detail(entry) if original else _single_artwork_detail(entry))
     return f'tools/art-gallery/{entry["gallery"]}/index.md', entry["title"], "\n\n".join(sections)
+
+
+def _unified_gallery(collection):
+    """One inventory, with original legacy labels and exact return routes."""
+    legacy_descriptions = {APPROVED[identity][0]: description
+                           for _, works in SELECTION for identity, description in works}
+    variants = lambda entry: 1 + bool(entry["original"]) + bool(entry.get("featured"))
+    total = sum(map(variants, collection))
+    gallery = [
+        "# Devotional Art Gallery",
+        f"Explore {len(collection)} illustrated deities and divine forms in one gallery. "
+        f"Browse {total} artwork versions, with full-size views and credits. "
+        "Choose a portrait to inspect its available artwork versions and explore its devotional works.",
+        '<div class="hdc-practice dhc-art-filter" data-gallery-filter hidden>',
+        '<label>Find a deity <input type="search" data-gallery-search autocomplete="off" '
+        'placeholder="e.g. Vishnu, Durga, Ganesha"></label>',
+        '<label>Artwork versions <select data-gallery-versions><option value="all">All deities</option>'
+        '<option value="multiple">Multiple artwork versions</option>'
+        '<option value="single">One artwork version</option></select></label>',
+        '<button type="button" data-gallery-reset>Clear filters</button>',
+        '<p data-gallery-count role="status"></p>',
+        '</div>',
+        '<div id="devi" aria-hidden="true"></div><div id="shiva-and-ganesha" aria-hidden="true"></div>'
+        '<div id="vishnu-and-his-avatars" aria-hidden="true"></div>'
+        '<div id="more-category-1-artwork" aria-hidden="true"></div>',
+        '<div class="dhc-art-grid dhc-art-unified" markdown="0">',
+    ]
+    for entry in sorted(collection, key=lambda row: row["title"].casefold()):
+        slug, catalogue = entry["gallery"], entry["catalogue"]
+        title = entry["title"]
+        # Keep legacy accessible names intact; canonical title, slug and
+        # alternate labels remain searchable. Legacy matches lack a 256px asset.
+        legacy = slug in legacy_descriptions
+        label = entry["original"][1] if legacy else title
+        size = category_profile_thumbnail(entry)
+        thumbnail = f"../../assets/images/deity-gallery/{category_profile_asset(entry)}-{size}.webp"
+        caption = legacy_descriptions.get(slug, "")
+        count = variants(entry)
+        search = escape(" ".join((title, label, catalogue.replace("-", " "),
+                                  slug.replace("-", " "), (entry["original"] or ["", ""])[1], caption)), quote=True)
+        label_attr = escape(label, quote=True)
+        card = _gallery_card_open(slug).replace(
+            ' tabindex="-1"', f' data-gallery-name="{search}" data-gallery-variants="{count}" tabindex="-1"')
+        gallery.append(
+            f'{card}<img src="{thumbnail}" alt="Devotional illustration of {label_attr}" '
+            f'width="{size}" height="{size}" loading="lazy" decoding="async">'
+            f'<figcaption><a class="abp-btn" href="{slug}/">View {label_attr}</a>'
+            f'<p>{count} artwork version{"s" if count != 1 else ""}</p></figcaption></figure>'
+        )
+    gallery.append("</div>")
+    return "\n\n".join(gallery)
 
 
 def pages():
     original_pages = iter(_existing_pages())
-    path, title, index = next(original_pages)
+    path, title, _ = next(original_pages)
     collection = _artwork_collection()
     by_gallery = {entry["gallery"]: entry for entry in collection}
     existing = list(original_pages)
     existing_slugs = {path.split("/")[-2] for path, _, _ in existing}
     extra = [entry for entry in collection if entry["gallery"] not in existing_slugs]
-    additional_index = ["## More Category 1 artwork", '<div class="dhc-art-grid" markdown="0">']
-    for entry in extra:
-        title_attr = escape(entry["title"], quote=True)
-        additional_index.append(
-            f'{_gallery_card_open(entry["gallery"])}<img src="../../assets/images/deity-gallery/{category_profile_asset(entry)}-256.webp" '
-            f'alt="Devotional illustration of {title_attr}" width="256" height="256" '
-            f'loading="lazy" decoding="async"><figcaption><a class="abp-btn" '
-            f'href="{entry["gallery"]}/">View {title_attr}</a></figcaption></figure>'
-        )
-    additional_index.append("</div>")
-    yield path, title, index + "\n\n" + "\n\n".join(additional_index)
+    yield path, title, _unified_gallery(collection)
     for path, title, body in existing:
         entry = by_gallery.get(path.split("/")[-2])
         if entry:
