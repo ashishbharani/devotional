@@ -1,5 +1,6 @@
 /* Responsive thumbnails: witness actual image requests, full approved scenes and offline fallback. */
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile,stat,readdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -18,8 +19,33 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port+'/devotional/';
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const masters={find:'cba36562bab55481.webp',reader:'dhc-reader-lamp-room.webp',panchang:'9c861220c8d146bc.webp'};
-const selectors={find:'#find .feature-art img',reader:'#reader .reader-lamp-scene img',panchang:'#panchang .feature-art img'};
+const selectors={find:'#find .feature-art img',reader:'#reader .reader-lamp-scene img[src="assets/images/dhc-reader-lamp-room.webp"]',panchang:'#panchang .feature-art img'};
 const widths=[[320,2],[390,2],[390,3],[768,2],[1440,1],[1440,2]];
+const inkPath='assets/images/reader-manuscript-ink-1e6e128b92175055.png';
+for(const [asset,sha] of [['assets/images/dhc-reader-lamp-room.webp','e35f74ffe45364c1a89c62f88688915c6b69bdbbaf7a91ffa7512b6a4f9e2ff1'],[inkPath,'1e6e128b92175055afcc9b074075ccb4cf997d0b34473de8abbe2c5a8ca44d7f']]) assert.equal(createHash('sha256').update(await readFile(path.join(site,asset))).digest('hex'),sha,'exact approved Reader artwork bytes: '+asset);
+async function verifyReaderInk(page){
+ const ink=page.locator('#reader .reader-lamp-scene img.hdc-reader-manuscript-ink');
+ assert.equal(await ink.count(),1,'one exact decorative manuscript ink overlay');
+ assert.equal(await ink.getAttribute('src'),inkPath);
+ assert.equal(await ink.getAttribute('alt'),'','decorative ink must not repeat the accessible manuscript description');
+ const bounds=await ink.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect(),art=el.parentElement.querySelector('img:not(.hdc-reader-manuscript-ink)'),a=art.getBoundingClientRect(),css=getComputedStyle(el);return {width:el.naturalWidth,height:el.naturalHeight,position:css.position,pointer:css.pointerEvents,delta:[r.x-a.x,r.y-a.y,r.width-a.width,r.height-a.height]};});
+ assert.deepEqual([bounds.width,bounds.height,bounds.position,bounds.pointer],[1672,941,'absolute','none']);
+ assert.ok(bounds.delta.every(x=>Math.abs(x)<1.5),'static decorative ink preserves base art geometry: '+JSON.stringify(bounds.delta));
+ assert.equal(await page.locator('#reader .reader-lamp-scene').getByRole('img').count(),1,'only the original descriptive hero is exposed as an image');
+}
+// Panchang can atomically replace its original image with a same-size, computed
+// clean sky source after the first decode. Retry only a confirmed source change.
+async function decodeFullHero(hero,room){
+ await hero.scrollIntoViewIfNeeded();
+ assert.ok(await hero.evaluate(async img=>{
+   for(let i=0;i<3;i++){
+     const before=img.src;
+     try{await img.decode();return img.naturalWidth>=1536;}
+     catch(error){if(img.src===before)throw error;}
+   }
+   throw Error('Hero source remained unstable');
+ }), 'decoded full-width original or source-registered illustration: '+room);
+}
 async function exerciseAtlas(page,room,dpr,fallback=false){
  for(const tile of await page.locator('.atlas-tile').all()){
    await tile.scrollIntoViewIfNeeded();
@@ -46,8 +72,9 @@ try{
    assert.equal((await p.goto(base+(room==='welcome'?'':'#'+room))).status(),200);
    await p.waitForFunction(room=>document.documentElement.dataset.roomActive===room,room);
    if(selectors[room]){
-      const hero=p.locator(selectors[room]);await hero.scrollIntoViewIfNeeded();assert.ok(await hero.evaluate(async img=>{await img.decode();return img.naturalWidth>=1536;}));
+      const hero=p.locator(selectors[room]);await decodeFullHero(hero,room);
    }
+   if(room==='reader')await verifyReaderInk(p);
    await exerciseAtlas(p,room,dpr);
    for(const [id,name] of Object.entries(masters)){
      assert.equal(requests.some(r=>r.endsWith('/'+name)),id===room,'full master downloaded only for active room '+id);
@@ -68,7 +95,7 @@ try{
  await offline.setOffline(true);
  for(const room of ['darshan','find','reader','panchang']){
    await p.goto(base+'#'+room);await p.reload();await p.waitForFunction(room=>document.documentElement.dataset.roomActive===room,room);
-   const hero=p.locator(selectors[room]||'#shrine-plate');await hero.scrollIntoViewIfNeeded();assert.ok(await hero.evaluate(async img=>{await img.decode();return img.naturalWidth>=1536;}),'actual offline hero '+room);
+   const hero=p.locator(selectors[room]||'#shrine-plate');await decodeFullHero(hero,'actual offline '+room);
    await exerciseAtlas(p,room,2);
  }
  await offline.close();
