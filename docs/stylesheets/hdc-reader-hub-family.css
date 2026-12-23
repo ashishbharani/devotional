@@ -1,0 +1,102 @@
+/* Reader landing hub only. Existing verse index, shelves, and chapters remain. */
+html:has(meta[name="hdc-cinematic-review"]) .sc-room-layout.sc-reader-hub-layout{grid-template-columns:minmax(0,1fr)}
+.sc-reader-hub-layout .sc-room-main{max-width:none}
+.sc-reader-hub-hero{--hub-scene:#122641;--hub-ink:#eef4fb;--hub-muted:#d5e6fd;--hub-eyebrow:#f7dca7;--metal-top:var(--dhc-frame-top,#e7cba4);--metal-base:var(--dhc-frame-base,#ae8c62);--metal-low:var(--dhc-frame-low,#70573e);--dark-edge:#0c2038;--enamel:#27486b;--ledge:#11253d;--relief-shadow:#0b172b80;min-width:0;margin:.5rem 0 1.35rem}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .sc-reader-hub-hero{--hub-scene:#b4c3d4;--hub-ink:#132b47;--hub-muted:#28465f;--hub-eyebrow:#594633;--dark-edge:#435872;--enamel:#718da9;--ledge:#324c6d;--relief-shadow:#29466449}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-reader-hub-hero .reader-threshold{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:0;overflow:hidden;border:1px solid var(--metal-base);border-radius:clamp(.72rem,1.9vw,1.35rem);background:var(--hub-scene);box-shadow:0 0 0 2px var(--dark-edge),0 0 0 3px var(--metal-low),0 3px 0 3px var(--enamel),0 8px 0 3px var(--dark-edge),0 9px 0 3px var(--metal-low),0 12px 0 3px var(--ledge),0 17px 18px -4px var(--relief-shadow),0 34px 44px -22px var(--relief-shadow);padding:0;min-height:0;margin:0}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy{min-width:0;grid-column:1;grid-row:1;padding:clamp(1.15rem,2.55vw,2.5rem);color:var(--hub-ink);z-index:1}
+.md-typeset .sc-reader-hub-hero h1{font:500 clamp(1.55rem,2.75vw,3rem)/1.06 var(--abp-serif);letter-spacing:-.038em;text-wrap:balance;margin:.4rem 0 .6rem;color:var(--hub-ink)}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy p{color:var(--hub-muted);font-size:max(.81rem,16px);line-height:1.5;margin:.25rem 0 .7rem}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy .sc-rail-kicker{color:var(--hub-eyebrow);font-size:.72rem;font-weight:750;letter-spacing:.07em}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy .reader-hub-art-note{font-size:max(.68rem,14px);margin:.72rem 0 0}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a{min-height:44px;min-width:0;white-space:normal;flex:1 0 min(8.5rem,100%);color:var(--hub-ink);background:color-mix(in srgb,var(--hub-scene),#889cb4 18%);border:1px solid #71849a;border-radius:.5rem;padding:.55rem .7rem}
+.md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a.sc-enter-tool{color:#f5f9ff;background:linear-gradient(151deg,#345d8c,#244b7b);border-color:#6c8db0}
+.sc-reader-hub-hero .reader-hub-art-bay{grid-column:2;grid-row:1;min-width:0;align-self:center;padding:0}
+.sc-reader-hub-hero .reader-lamp-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1672/941;width:100%}
+.sc-reader-hub-hero .reader-lamp-scene>img{display:block;width:100%;height:auto;max-width:none;margin:0;border-radius:0;object-fit:contain}
+.sc-reader-hub-hero .reader-lamp-scene::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,var(--hub-scene),transparent 14%)}
+.sc-reader-hub-hero .reader-wick{position:absolute;pointer-events:none;left:76.2%;top:68.1%;z-index:1;width:1.45%;height:5.6%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff6b6,transparent 70%);opacity:.6}
+.sc-reader-hub-hero .reader-light-controls{margin:1rem 0 .3rem!important}
+#reader-book-catalogue,#reader-verse-index-title{scroll-margin-top:calc(var(--hdc-header-space,140px) + 1rem)}
+@media(max-width:760px){html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .sc-reader-hub-hero .reader-threshold{grid-template-columns:minmax(0,1fr)}.sc-reader-hub-hero .reader-hub-art-bay{grid-column:1;grid-row:1}.md-typeset .sc-reader-hub-hero .reader-threshold-copy{grid-column:1;grid-row:2;padding:.5rem clamp(.9rem,4.1vw,1.4rem) 1.2rem}.md-typeset .sc-reader-hub-hero h1{font-size:clamp(1.55rem,8vw,2.3rem)}.sc-reader-hub-hero .reader-lamp-scene::before{background:linear-gradient(0deg,var(--hub-scene),transparent 16%)}}
+@media(forced-colors:active){.sc-reader-hub-hero .reader-threshold{background:Canvas!important;border:2px solid CanvasText!important;box-shadow:none!important}.sc-reader-hub-hero .reader-threshold-copy :is(h1,p,a){color:CanvasText!important}.sc-reader-hub-hero .reader-lamp-scene::before,.sc-reader-hub-hero .dhc-room-joinery{display:none!important}}
+
+.sc-reader-hub-hero .dhc-room-joinery{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:4;pointer-events:none;--rail:clamp(5px,.68vw,10px);--join:clamp(22px,4.2vw,60px)}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail{position:absolute;z-index:1;overflow:hidden;filter:drop-shadow(0 1px 1px #091424bc)}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(108deg,transparent 0 4px,#d6c8a63b 4px 5px,transparent 5px 9px,#120b214f 9px 10px,transparent 10px 12px);opacity:.45}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail:is(.north,.south){
+ height:var(--rail);left:0;right:0;background:linear-gradient(180deg,var(--metal-top) 0%,var(--metal-base) 14%,var(--metal-low) 24%,var(--dark-edge) 39%,var(--enamel) 49%,var(--dark-edge) 64%,var(--metal-base) 78%,var(--metal-top) 84%,var(--metal-low) 93%,#0b1023 100%);
+}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail.north{top:0}.sc-reader-hub-hero .dhc-room-joinery .j-rail.south{bottom:0;transform:scaleY(-1)}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail:is(.east,.west){width:var(--rail);top:0;bottom:0;background:linear-gradient(90deg,var(--metal-top),var(--metal-low) 26%,var(--dark-edge) 38%,var(--enamel) 57%,var(--metal-top) 83%,#171522 100%)}
+.sc-reader-hub-hero .dhc-room-joinery .j-rail.east{right:0;transform:scaleX(-1)}.sc-reader-hub-hero .dhc-room-joinery .j-rail.west{left:0}
+.sc-reader-hub-hero .dhc-room-joinery .j-corner{position:absolute;width:var(--join);height:var(--join);display:block;z-index:2;filter:drop-shadow(1px 2px 1px #080e1db0)}
+.sc-reader-hub-hero .dhc-room-joinery .j-corner.nw{top:0;left:0}.sc-reader-hub-hero .dhc-room-joinery .j-corner.ne{top:0;right:0;transform:scaleX(-1)}
+.sc-reader-hub-hero .dhc-room-joinery .j-corner.sw{bottom:0;left:0;transform:scaleY(-1)}.sc-reader-hub-hero .dhc-room-joinery .j-corner.se{bottom:0;right:0;transform:scale(-1)}
+
+@media(max-width:760px){.sc-reader-hub-hero .dhc-room-joinery{--join:clamp(21px,9vw,35px);--rail:5px}}
+html.abp-hc .sc-reader-hub-hero .dhc-room-joinery{display:none!important}
+html.abp-hc .sc-reader-hub-hero .reader-threshold{display:block;background:var(--abp-paper,#0b1322);color:var(--abp-ink,#fff);border:2px solid currentColor;box-shadow:none}
+html.abp-hc .sc-reader-hub-hero .reader-hub-art-bay{display:none}
+html.abp-hc .md-typeset .sc-reader-hub-hero .reader-threshold-copy :is(h1,p,a){color:inherit}
+html.abp-hc .md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a{background:none;border:2px solid currentColor}
+/* Match the marked direct-room theme rather than inherited generic gateway ink. */
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy :is(h1,h2){color:var(--hub-ink)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy p{color:var(--hub-muted)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy .sc-rail-kicker{color:var(--hub-eyebrow)}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a{color:var(--hub-ink);background:color-mix(in srgb,var(--hub-scene),#889cb4 18%);border:1px solid #71849a;border-radius:.5rem;min-height:44px;text-decoration:none}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a.sc-enter-tool{color:#f5f9ff;background:linear-gradient(151deg,#345d8c,#244b7b);border-color:#6c8db0}
+html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme] .md-typeset .sc-reader-hub-hero .reader-threshold-copy nav a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+/* Exact shared Reader illumination rules, retained across Material head replacements. */
+/* Decorative lighting only, no changes to the published artwork or reading body. */
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] > img,
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] .hdc-river-texture-canvas {
+ filter:var(--reader-light-filter,none);
+ transition:filter 900ms ease-in-out;
+}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light]::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:var(--reader-light-glaze,transparent);
+ mix-blend-mode:multiply;opacity:1;
+}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] .reader-wick {z-index:3}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light="day"] {
+ --reader-light-filter:brightness(1.12) saturate(.82);
+ --reader-light-glaze:radial-gradient(ellipse at 10% 10%,transparent 20%,rgba(214,226,240,.13) 100%);
+}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light="evening"] {
+ --reader-light-filter:brightness(.98) saturate(1.04);
+ --reader-light-glaze:radial-gradient(ellipse at 4% 12%,rgba(255,217,169,.14),transparent 73%);
+}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light="night"]{
+ --reader-light-filter:brightness(.85) saturate(.74);
+ --reader-light-glaze:radial-gradient(ellipse at 78% 72%,rgba(240,202,158,.20) 0%,rgba(155,171,202,.48) 32%,rgba(75,99,151,.82) 75%,rgba(61,86,140,.88) 100%);
+}
+:is(#reader,.sc-reader-hub-hero) .reader-light-controls {min-width:0; border:none;padding:.3rem 0 .7rem;margin:0;color:inherit}
+:is(#reader,.sc-reader-hub-hero) .reader-light-controls legend{font-size:.78rem;font-weight:650;padding:0;margin:0}
+:is(#reader,.sc-reader-hub-hero) .reader-light-options{display:flex;flex-wrap:wrap;gap:.35rem}
+:is(#reader,.sc-reader-hub-hero) .reader-light-option{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .55rem;cursor:pointer;border:1px solid currentColor;border-radius:.45rem;font-size:.72rem}
+:is(#reader,.sc-reader-hub-hero) .reader-light-option:has(input:checked){outline:2px solid currentColor;outline-offset:1px;font-weight:700}
+:is(#reader,.sc-reader-hub-hero) .reader-light-option:focus-within{outline:2px solid currentColor;outline-offset:2px}
+:is(#reader,.sc-reader-hub-hero) .reader-light-option input{accent-color:#c48a37;margin:0}
+:is(#reader,.sc-reader-hub-hero) .reader-light-status{margin:.15rem 0 0;font-size:.72rem;line-height:1.4}
+html[data-reading-focus] :is(#reader,.sc-reader-hub-hero) .reader-light-controls {display:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),print {
+ :is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] > img,
+ :is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] .hdc-river-texture-canvas {transition:none}
+}
+@media(forced-colors:active),print {
+ :is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] > img,
+ :is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light] .hdc-river-texture-canvas {filter:none}
+ :is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-light]::after{display:none}
+}
+
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-light-canvas,:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-manuscript-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-light-canvas[hidden],:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-manuscript-ink[hidden]{display:none!important}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-manuscript-ink{mix-blend-mode:multiply}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics] > img{filter:none!important}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics]::after{display:none}
+:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics] > .reader-wick,:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics] > .hdc-reader-manuscript-ink{visibility:hidden}
+@media(forced-colors:active),print{:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene .hdc-reader-light-canvas{display:none!important}:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics] > .reader-wick,:is(#reader,.sc-reader-hub-hero) .reader-lamp-scene[data-reader-graphics] > .hdc-reader-manuscript-ink{visibility:visible}}

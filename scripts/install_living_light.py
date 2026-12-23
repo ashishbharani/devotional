@@ -137,7 +137,7 @@ def install(site):
         if sha256((site / entry["path"]).read_bytes()).hexdigest() != entry["sha256"]:
             raise ValueError("Reader manuscript artwork or ink changed")
     ink_path = manuscript["ink"]["path"]
-    reader_runtime = ("javascripts/hdc-reader-hero-loader.js", "javascripts/hdc-reader-light.js", "stylesheets/hdc-reader-light.css", ink_path)
+    reader_runtime = ("javascripts/hdc-reader-hero-loader.js", "javascripts/hdc-reader-light.js", "stylesheets/hdc-reader-light.css", "stylesheets/hdc-reader-hub-family.css", ink_path)
     if ink_path not in root_links or new.count(room_gate) != 1:
         raise ValueError("Missing scoped Reader artwork loader or static manuscript layer")
     reader_payload = [(site / path).read_bytes() for path in reader_runtime]

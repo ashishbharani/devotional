@@ -418,12 +418,14 @@ jobs:
           node scripts/test_panchang_hero_browser.mjs
           node scripts/test_tools_frame_browser.mjs
           node scripts/test_room_cohesion_browser.mjs
+          node scripts/test_reader_hub_family_browser.mjs
           node scripts/test_library_hero_browser.mjs
           node scripts/test_ephemeris_warmup_browser.mjs
           node scripts/test_post_audit_accessibility_browser.mjs
           node scripts/test_translation_labels_round2_browser.mjs
           node scripts/test_search_transport_browser.mjs
           node scripts/test_compact_header_words_browser.mjs
+          node scripts/test_compact_header_stability_browser.mjs
           node scripts/test_dynamic_translation_browser.mjs
           node scripts/test_favourites_links_browser.mjs
           node scripts/test_category_taxonomy_browser.mjs

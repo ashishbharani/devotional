@@ -1952,7 +1952,11 @@ def on_page_markdown(markdown, page, config, **kw):
         titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras"}
         hosted = hosted_library_books() if additions_enabled() else {}
         moved = {title for title in titles if hosted.get(title) in READER_MOVED_LIBRARY_SLUGS}
-        markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub(reader_library_resources(load(), moved)))
+        reader_hub_html = hub(reader_library_resources(load(), moved))
+        if str(config.get("extra", {}).get("hdc_cinematic_review")) == "1" and "reader-verse-index-title" in reader_hub_html:
+            from hooks.reader_hub_chamber import render_reader_hub
+            markdown, reader_hub_html = render_reader_hub(markdown, reader_hub_html)
+        markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", reader_hub_html)
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
     if page.file.src_uri == "tools/saved-shelf/index.md":

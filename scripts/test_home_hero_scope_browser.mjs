@@ -31,7 +31,7 @@ try{
  const worker=readFileSync(resolve(build,"sw.js"),"utf8");
  assert(worker.includes('url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")'));
  for(const path of ["#darshan","#library","#reader","#panchang","library/","reader/","panchang/","tools/"]){
-  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>["#reader","#panchang","panchang/","#library","library/","tools/"].includes(path)?optional.test(u)&&!u.endsWith("/hero-sky-state.mjs"):optional.test(u)),path+" loaded unrelated Home/Find optional hero");
+  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>["#reader","reader/","#panchang","panchang/","#library","library/","tools/"].includes(path)?optional.test(u)&&!u.endsWith("/hero-sky-state.mjs"):optional.test(u)),path+" loaded unrelated Home/Find optional hero");
   const libraryTraffic=x.requests.some(u=>/hdc-library-hero-(?:loader|motion)|hdc-library-hero-motion\.css/.test(u));
   const toolsTraffic=x.requests.some(u=>/hdc-tools-chamber-(?:loader|motion)|royal-vedic-chamber(?:-960)?\.webp/.test(u));
   assert(!libraryTraffic||["#library","library/"].includes(path),path+" loaded unrelated Library hero");

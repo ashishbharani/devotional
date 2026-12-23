@@ -72,9 +72,12 @@
   const il=gl.getUniformLocation(program,"illumination"),time=gl.getUniformLocation(program,"clock"),motion=gl.getUniformLocation(program,"animateFlame");
   return {draw(value,t,move){if(gl.isContextLost())return false;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(il,value);gl.uniform1f(time,t);gl.uniform1f(motion,move?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program)}};
  }
- function mount(){
-  const room=document.querySelector("#reader"),scene=room?.querySelector(".reader-lamp-scene"),header=room?.querySelector(".reader-threshold"),img=scene?.querySelector("img");
+ const directPath=script?.src?new URL("../reader/",script.src).pathname:null;
+ const onDirect=()=>!!directPath&&location.pathname===directPath;
+ function mount(directRoom){
+  const room=directRoom||document.querySelector("#reader"),scene=room?.querySelector(".reader-lamp-scene"),header=room?.querySelector(".reader-threshold"),img=scene?.querySelector("img");
   if(!scene||!header||!img||room.querySelector(".reader-light-controls"))return;
+  const listeners=new AbortController(),signal=listeners.signal;let disposed=false;
   let selected="auto";
   try{const saved=localStorage.getItem(key);if(modes.includes(saved))selected=saved}catch{}
   const controls=document.createElement("fieldset");controls.className="reader-light-controls";
@@ -91,7 +94,7 @@
   const existingInk=scene.querySelector(".hdc-reader-manuscript-ink");const ink=existingInk||document.createElement("img"),canvas=document.createElement("canvas");if(!existingInk){ink.className="hdc-reader-manuscript-ink";ink.alt="";ink.setAttribute("aria-hidden","true");ink.hidden=true;ink.decoding="async";scene.append(ink);}
   canvas.className="hdc-reader-light-canvas";canvas.hidden=true;canvas.setAttribute("aria-hidden","true");scene.append(canvas);
   let loading,stamp=0,timer=0,renderer=null,frame=0,started=null,last=0,visible=false,level=1,target=1,from=1,changedAt=0,slowUntil=0,average=0;
-  const isVisible=()=>!room.hidden&&!document.hidden&&!root.hasAttribute("data-reading-focus")&&visible;
+  const isVisible=()=>!disposed&&room.isConnected&&(!directRoom||onDirect())&&!room.hidden&&!document.hidden&&!root.hasAttribute("data-reading-focus")&&visible;
   const saveData=()=>reducedData.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
   const canDraw=()=>isVisible()&&!forced.matches&&!saveData()&&!root.matches(".abp-hc,[data-clear]");
   const canMove=()=>canDraw()&&!reduce.matches&&!root.matches("[data-still],.abp-still,[data-gentle-motion]")&&(navigator.hardwareConcurrency||8)>2;
@@ -131,9 +134,12 @@
    updateGraphics();
   }
   async function refresh(){
-   const request=++stamp;if(!isVisible())return;
+   const request=++stamp;if(!isVisible()&&!directRoom)return;
+   // Direct controls can be visible while the manuscript is above the viewport.
+   // A manual choice is reflected immediately, while canDraw() still pauses GL.
    if(selected!=="auto"){show(selected,{day:0,evening:1,night:2}[selected],title(selected)+" interior light");return;}
    if(!engineURL||saveData()){show("evening",1,"Auto unavailable with reduced data · Original evening light");return;}
+   if(!isVisible()){const message="Auto · Follows local time when the manuscript is visible";if(status.textContent!==message)status.textContent=message;return;}
    try{
     const m=await(loading??=import(engineURL).catch(e=>{loading=null;throw e}));
     const sky=await m.getLocalSkyState(new Date());if(request!==stamp||selected!=="auto"||!isVisible())return;
@@ -143,13 +149,27 @@
     show(mode,v,"Auto · "+title(mode)+" · "+sky.locationName+" ("+sky.timezone+")");
    }catch{if(request===stamp&&selected==="auto")show("evening",1,"Auto unavailable offline · Original evening light");}
   }
-  function wake(){clearInterval(timer);refresh();updateGraphics();if(isVisible()&&selected==="auto")timer=setInterval(refresh,60000);}
-  controls.addEventListener("change",e=>{if(!modes.includes(e.target.value))return;selected=e.target.value;try{localStorage.setItem(key,selected)}catch{}wake();});
+  function wake(){if(disposed)return;clearInterval(timer);refresh();updateGraphics();if(isVisible()&&selected==="auto")timer=setInterval(refresh,60000);}
+  controls.addEventListener("change",e=>{if(!modes.includes(e.target.value))return;selected=e.target.value;try{localStorage.setItem(key,selected)}catch{}wake();},{signal});
   const observer=new MutationObserver(wake);observer.observe(room,{attributes:true,attributeFilter:["hidden"]});observer.observe(root,{attributes:true,attributeFilter:["data-reading-focus","data-still","data-clear","data-gentle-motion","class"]});
   const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);wake()},{threshold:.05});io.observe(scene);
-  new ResizeObserver(updateGraphics).observe(img);img.addEventListener("load",wake);ink.addEventListener("load",wake);
-  for(const q of [reduce,forced,reducedData])q.addEventListener("change",wake);
-  navigator.connection?.addEventListener("change",wake);document.addEventListener("visibilitychange",wake);window.addEventListener("storage",wake);window.addEventListener("abp:panchang-settings-change",wake);wake();
+  const ro=new ResizeObserver(updateGraphics);ro.observe(img);img.addEventListener("load",wake,{signal});ink.addEventListener("load",wake,{signal});
+  for(const q of [reduce,forced,reducedData])q.addEventListener("change",wake,{signal});
+  navigator.connection?.addEventListener("change",wake,{signal});document.addEventListener("visibilitychange",wake,{signal});window.addEventListener("storage",wake,{signal});window.addEventListener("abp:panchang-settings-change",wake,{signal});wake();
+  return ()=>{if(disposed)return;disposed=true;++stamp;listeners.abort();clearInterval(timer);cleanup();observer.disconnect();io.disconnect();ro.disconnect();if(renderer){renderer.dispose();canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();renderer=null;}canvas.remove();controls.remove();scene.removeAttribute("data-reader-graphics");scene.removeAttribute("data-reader-light");scene.removeAttribute("data-reader-render");};
  }
- document.readyState==="loading"?document.addEventListener("DOMContentLoaded",mount,{once:true}):mount();
+ function start(){
+  if(!onDirect()){mount();return;}
+  // Material instant navigation can replace the hub even for same-page anchors.
+  // One watcher per document, one mounted renderer per connected hero node.
+  // On departure, clean up every previous room resource before finding another.
+  if(window.__dhcReaderDirectMounted)return;window.__dhcReaderDirectMounted=true;
+  let current=null,dispose=null,queued=false;
+  function sync(){queued=false;const next=onDirect()?document.querySelector(".sc-reader-hub-hero"):null;if(next===current&&next?.isConnected)return;if(dispose){dispose();dispose=null;}current=next; if(current?.isConnected)dispose=mount(current);}
+  function schedule(){if(queued)return;queued=true;queueMicrotask(sync);}
+  const lifecycle=new MutationObserver(schedule);lifecycle.observe(document.documentElement,{subtree:true,childList:true});
+  window.document$?.subscribe?.(schedule);window.addEventListener("popstate",schedule);window.addEventListener("hashchange",schedule);window.addEventListener("pageshow",schedule);
+  sync();
+ }
+ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start,{once:true}):start();
 })();

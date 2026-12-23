@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import posixpath
 from urllib.parse import urlsplit
-from stylesheet_bundle import CSS_URL, local_styles, publish_bundle, rebase_css
+from stylesheet_bundle import CSS_URL, READER_HUB_STYLE, local_styles, publish_bundle, rebase_css
 
 assert rebase_css('a{background:url("../images/a.webp?v=2#x")}', 'assets/stylesheets/main.css') == 'a{background:url("../assets/images/a.webp?v=2#x")}'
 for value in ('data:image/svg+xml,%3Csvg%3E', 'https://example.org/a.svg', '/devotional/a.svg', '#mark'):
@@ -35,6 +35,34 @@ with tempfile.TemporaryDirectory(dir=temp_root) as directory:
     manifest = json.loads((root / 'assets/stylesheet-bundle.json').read_text(encoding='utf-8'))
     assert [item['path'] for item in manifest['sources']] == ['stylesheets/a.css', 'stylesheets/b.css']
     assert manifest['sources'][0]['sha256'] == hashlib.sha256(b'a{color:red}').hexdigest()
+    # Only the exact Reader hub route may retain the trailing scoped style.
+    for file in ('index.html', 'nested/index.html', '404.html'):
+        (root / file).write_text(links if file == 'index.html' else links.replace('href="stylesheets/', 'href="../stylesheets/' if file.startswith('nested/') else 'href="/devotional/stylesheets/'), encoding='utf-8')
+    (root / 'reader').mkdir()
+    (root / READER_HUB_STYLE).write_text('.sc-reader-hub-hero{color:gold}', encoding='utf-8')
+    reader_links = links.replace('href="stylesheets/', 'href="../stylesheets/') + '<link rel="stylesheet" href="../' + READER_HUB_STYLE + '">'
+    (root / 'reader/index.html').write_text(reader_links, encoding='utf-8')
+    assert publish_bundle(root, '/devotional/') == bundle
+    assert [name for _, name in local_styles((root / 'reader/index.html').read_text(), 'reader', '/devotional/')] == [bundle, READER_HUB_STYLE]
+    for file in ('index.html', 'nested/index.html', '404.html'):
+        (root / file).write_text(links if file == 'index.html' else links.replace('href="stylesheets/', 'href="../stylesheets/' if file.startswith('nested/') else 'href="/devotional/stylesheets/'), encoding='utf-8')
+    (root / 'reader/index.html').write_text(reader_links, encoding='utf-8')
+    (root / 'nested/index.html').write_text(reader_links, encoding='utf-8')
+    try:
+        publish_bundle(root, '/devotional/')
+        raise AssertionError('Direct Reader style on another page must fail closed')
+    except ValueError as error:
+        assert 'cascade' in str(error)
+    # Wrong name and wrong position cannot become separate route styles.
+    for rejected in (reader_links.replace(READER_HUB_STYLE, 'stylesheets/b.css'), '<link rel="stylesheet" href="../' + READER_HUB_STYLE + '">' + links.replace('href="stylesheets/', 'href="../stylesheets/')):
+        for file in ('index.html', 'nested/index.html', '404.html'):
+            (root / file).write_text(links if file == 'index.html' else links.replace('href="stylesheets/', 'href="../stylesheets/' if file.startswith('nested/') else 'href="/devotional/stylesheets/'), encoding='utf-8')
+        (root / 'reader/index.html').write_text(rejected, encoding='utf-8')
+        try:
+            publish_bundle(root, '/devotional/')
+            raise AssertionError('Wrong reader stylesheet name/order must fail closed')
+        except ValueError as error:
+            assert 'cascade' in str(error)
     (root / 'index.html').write_text(links, encoding='utf-8')
     (root / 'nested/index.html').write_text('<link rel="stylesheet" href="../stylesheets/b.css">', encoding='utf-8')
     try:
@@ -72,5 +100,8 @@ if manifest_file.exists():
             assert not styles and '<style>' in text, target
             assert '<link rel="stylesheet"' not in text and '@import' not in text, target
             continue
-        assert [name for _, name in styles] == [manifest['bundle']], target
+        expected_styles = [manifest['bundle']]
+        if target.relative_to(site).as_posix() == 'reader/index.html' and 'sc-reader-hub-hero' in text:
+            expected_styles.append(READER_HUB_STYLE)
+        assert [name for _, name in styles] == expected_styles, target
 print('PASS stylesheet delivery: original bytes/order, rebased paths, nested links, external fonts, cascade guards and generated audit')
