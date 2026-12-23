@@ -22,11 +22,22 @@
   function reader(root, signal) {
     const save = root.querySelector('[data-save-offline]');
     const status = root.querySelector('[data-offline-save-status]');
-    const url = root.querySelector('a[download]').href;
-    const number = chapters.get(url);
+    if (!save || !status) return;
+    const chapter = save.dataset.offlineChapter;
+    // A previously cached chapter may still contain the former download link.
+    // Accept only the same canonical allowlisted URL, then remove that affordance.
+    const legacy = root.querySelector('a[download]');
+    const legacyNumber = legacy && chapters.get(legacy.href);
+    if (legacyNumber) {
+      legacy.remove();
+      if (chapter === undefined) save.dataset.offlineChapter = String(legacyNumber);
+    }
+    const number = chapter === undefined ? legacyNumber :
+      /^(?:[1-9]|1[0-8])$/.test(chapter) ? Number(chapter) : null;
+    const url = number && chapterAsset(number);
     const size = Number(save.dataset.size);
     const digest = save.dataset.sha256;
-    if (!number || !Number.isInteger(size) || size <= 0 || !/^[a-f0-9]{64}$/.test(digest)) return;
+    if (!number || chapters.get(url) !== number || !Number.isInteger(size) || size <= 0 || !/^[a-f0-9]{64}$/.test(digest)) return;
     save.hidden = false;
     save.addEventListener('click', async () => {
       if (save.disabled) return;

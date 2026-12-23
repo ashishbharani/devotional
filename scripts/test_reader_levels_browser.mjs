@@ -55,14 +55,21 @@ try {
     await shortcuts.getByRole('link',{name:'Jump to edition sources'}).click();
     await page.waitForURL(base+'reader/bhagavad-gita/chapter-2/#reader-edition-sources');
     await page.getByRole('heading',{name:'Edition sources'}).waitFor();
-    const offline=page.getByRole('link',{name:'Download Sanskrit chapter for offline reading'});
-    const declaredSize=Number((await offline.locator('..').textContent()).match(/([0-9,]+) bytes/)[1].replaceAll(',',''));
-    const downloadURL=await offline.evaluate(link=>link.href);
-    assert.equal(downloadURL,base+'assets/reader-offline/bhagavad-gita-chapter-2.txt');
-    const download=await context.request.get(downloadURL);
-    assert.equal(download.status(),200);
-    const bytes=await download.body();
+    const offline=page.locator('[data-offline-save]');
+    assert.equal(await offline.locator('a[download]').count(),0);
+    assert.equal(await page.getByRole('link',{name:/Download Sanskrit chapter/}).count(),0);
+    const save=offline.locator('[data-save-offline]');
+    if(javaScriptEnabled) await save.waitFor({state:'visible'});
+    else assert.equal(await save.isVisible(),false);
+    assert.equal(await save.getAttribute('data-offline-chapter'),'2');
+    const declaredSize=Number(await save.getAttribute('data-size'));
+    const payloadURL=base+'assets/reader-offline/bhagavad-gita-chapter-2.txt';
+    const payload=await context.request.get(payloadURL);
+    assert.equal(payload.status(),200);
+    const bytes=await payload.body();
     assert.equal(bytes.length,declaredSize);
+    const {createHash}=await import('node:crypto');
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), await save.getAttribute('data-sha256'));
     assert.match(bytes.toString('utf8'),/कर्मण्येवाधिकारस्ते/);
     assert.match(bytes.toString('utf8'),/unlicense[.]org/);
     for(const [guide,link,destination] of [

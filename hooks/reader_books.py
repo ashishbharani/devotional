@@ -88,13 +88,11 @@ def offline_gita_link(book, page, relative):
     payload = offline_gita_chapters()[chapter]
     size = len(payload)
     digest = hashlib.sha256(payload).hexdigest()
-    path = relative("assets/reader-offline").rstrip("/") + f"/bhagavad-gita-chapter-{chapter}.txt"
     shelf = relative("tools/offline-shelf")
     return ('<div data-offline-save>'
             f'<p>Sanskrit chapter · Plain text, {size:,} bytes.</p>'
             '<div class="hdc-practice-controls">'
-            f'<button type="button" data-save-offline data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
-            f'<a class="abp-btn" href="{html.escape(path)}" download>Download Sanskrit chapter for offline reading</a>'
+            f'<button type="button" data-save-offline data-offline-chapter="{chapter}" data-size="{size}" data-sha256="{digest}" hidden>Save to Offline Shelf</button>'
             f'<a class="abp-btn" href="{html.escape(shelf)}" target="_self">Open Offline Shelf</a></div>'
             '<p data-offline-save-status role="status"></p></div>')
 

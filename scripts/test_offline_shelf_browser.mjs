@@ -35,7 +35,9 @@ try {
     await page.goto(base + chapter(number));
     const save = page.getByRole('button', {name: 'Save to Offline Shelf', exact: true});
     assert.equal(await cached(page, number), false, 'visiting the chapter does not save its offline text');
-    assert((await page.getByRole('link', {name: 'Download Sanskrit chapter for offline reading'}).getAttribute('download')) === '');
+    assert.equal(await page.getByRole('link', {name: /Download Sanskrit chapter/}).count(), 0);
+    assert.equal(await page.locator('[data-offline-save] a[download]').count(), 0);
+    assert.equal(await save.getAttribute('data-offline-chapter'), String(number));
     await save.click();
     await page.getByText(`Bhagavad Gita chapter ${number} is saved on your Offline Shelf.`).waitFor();
     assert.equal(await cached(page, number), true);
