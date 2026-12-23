@@ -1742,9 +1742,13 @@
         "Arati",
         "Arti",
         "आरती",
-        "आरति"
+        "आरति",
+        "આરતી"
       ],
-      "source": "https://sanskritdocuments.org/sanskrit/index.php"
+      "source": "https://sanskritdocuments.org/sanskrit/index.php",
+      "alias_sources": {
+        "આરતી": "https://download.kids.baps.org/Data/Sites/1/Media/DownloadableFile/422Satsang_Vihar_1___Guj.pdf#page=55"
+      }
     },
     {
       "name": "Chalisa",
@@ -2143,6 +2147,17 @@
       ],
       "source": "https://sanskritdocuments.org/tamil/hindi/",
       "scope": "Title of the same Awadhi text rendered in a different script, not a translation or a merged edition."
+    },
+    {
+      "title": "Hanuman Chalisa",
+      "form": "Chalisa",
+      "edition_language": "Awadhi",
+      "edition_form": "Chalisa",
+      "names": [
+        "ஹனுமான் சாலிசா"
+      ],
+      "source": "https://www.astroved.com/articles/hanuman-chalisa-tamil",
+      "scope": "Tamil-script title spelling used with the transliterated Tulsidas text; discovery of the original Awadhi work only, not a Tamil translation or a merged edition."
     },
     {
       "title": "Aditya Hridayam",

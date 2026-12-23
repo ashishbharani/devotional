@@ -131,16 +131,19 @@ try {
       const toolsQuality=await p.evaluate(()=>{
         const box=e=>e.getBoundingClientRect();
         const intro=document.querySelector('.dhc-tools-intro');
-        const heading=intro.querySelector('h2'),copy=intro.querySelector('p'),update=intro.querySelector('a');
+        const heading=document.querySelector('.dhc-tools-chamber h1'),copy=intro.querySelector('p'),update=intro.querySelector('a'),art=document.querySelector('.dhc-chamber-art-bay');
         const summary=document.querySelector('#help-me-choose > summary');
         const st=getComputedStyle(summary),rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
-        const h=box(heading),c=box(copy),u=box(update),a=box(summary),fg=lum(st.color),bg=lum(st.backgroundColor);
-        return {h:h.toJSON(),c:c.toJSON(),u:u.toJSON(),a:a.toJSON(),contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05),background:st.backgroundColor,copyFont:getComputedStyle(copy).fontWeight};
+        const h=box(heading),c=box(copy),u=box(update),a=box(summary),image=box(art),fg=lum(st.color),bg=lum(st.backgroundColor);
+        return {h:h.toJSON(),c:c.toJSON(),u:u.toJSON(),a:a.toJSON(),image:image.toJSON(),contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05),background:st.backgroundColor,copyFont:getComputedStyle(copy).fontWeight};
       });
       assert(toolsQuality.c.y>=toolsQuality.h.y+toolsQuality.h.height-1,`Tools copy below heading ${width}/${mode}`);
       assert(Math.abs(toolsQuality.h.x-toolsQuality.c.x)<2,`Tools title and copy aligned ${width}/${mode}`);
-      if(width<980)assert(toolsQuality.u.y>=toolsQuality.c.y+toolsQuality.c.height-1,`Small Tools update follows copy ${width}/${mode}`);
-      else assert(toolsQuality.u.x>=toolsQuality.c.x+toolsQuality.c.width-1,`Desktop Tools update occupies separate column ${mode}`);
+      // The approved chamber places its update beside no separate card: the
+      // CTA follows the guidance, and the actual artwork occupies its own bay.
+      assert(toolsQuality.u.y>=toolsQuality.c.y+toolsQuality.c.height-1,`Tools update follows copy ${width}/${mode}`);
+      if(width<761)assert(toolsQuality.image.y+toolsQuality.image.height<=toolsQuality.h.y+1,`Mobile Tools artwork above heading ${width}/${mode}`);
+      else assert(toolsQuality.image.x>=toolsQuality.c.x+toolsQuality.c.width-1,`Desktop Tools artwork to right of copy ${mode}`);
       assert(toolsQuality.u.height>=44&&toolsQuality.a.height>=44&&toolsQuality.contrast>=4.5,`Tools links and disclosure usable ${width}/${mode}: ${JSON.stringify(toolsQuality)}`);
       assert.notEqual(toolsQuality.background,'rgb(255, 255, 255)','No bright white disclosure in either theme');
       assert.equal(toolsQuality.copyFont,'400','Guidance prose does not compete with its heading');

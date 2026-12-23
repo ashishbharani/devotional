@@ -146,6 +146,10 @@ jobs:
           node scripts/test_favourites_links_browser.mjs
           node scripts/test_category_taxonomy_browser.mjs
           node scripts/test_round1_practice_browser.mjs
+          node scripts/test_tools_frame_browser.mjs
+          node scripts/test_room_cohesion_browser.mjs
+          node scripts/test_library_hero_browser.mjs
+          node scripts/test_ephemeris_warmup_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
           node scripts/test_reader_listen_only.mjs
           node scripts/test_recording_shelf_browser.mjs

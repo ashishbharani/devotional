@@ -1928,6 +1928,9 @@ def on_page_markdown(markdown, page, config, **kw):
         markdown = markdown.replace("<!-- HDC_TOOLS_FESTIVAL_APPEARANCE -->",
                                     "- [Festival appearance](#festival-appearance)" if appearance else "")
         markdown = markdown.replace("<!-- HDC_TOOLS_GITA_PICKER -->", gita_picker("../") if PRACTICE_PREVIEW else "")
+        if str(config.get("extra", {}).get("hdc_cinematic_review")) == "1":
+            from hooks.tools_chamber import render_tools_chamber
+            markdown = render_tools_chamber(markdown, online_darshan_preview_enabled(config))
     if page.file.src_uri == "works/hanuman-chalisa/index.md":
         markdown = markdown.replace("<!-- HDC_HANUMAN_CHALISA -->", page_hanuman_chalisa(load()))
     if page.file.src_uri == "catalogue-updates.md":

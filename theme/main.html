@@ -80,8 +80,12 @@
   {% endif %}
   {% if page.url == 'find/' %}<script defer src="{{ 'javascripts/hdc-find-hero-loader.js' | url }}"></script>{% endif %}
   {% if page.url == 'panchang/' %}<script defer src="{{ 'javascripts/hdc-panchang-hero-loader.js' | url }}"></script>{% endif %}
+  {% if page.url == 'library/' %}<script defer src="{{ 'javascripts/hdc-library-hero-loader.js' | url }}"></script>{% endif %}
+  {% if page.url == 'tools/' %}<script defer src="{{ 'javascripts/hdc-tools-chamber-loader.js' | url }}"></script>{% endif %}
   <meta name="hdc-cinematic-review" content="living-light">
   <link rel="stylesheet" href="{{ 'stylesheets/hdc-cinematic-review.css' | url }}">
+  <link rel="stylesheet" href="{{ 'stylesheets/hdc-room-frame.css' | url }}">
+  <link rel="stylesheet" href="{{ 'stylesheets/hdc-tools-chamber.css' | url }}">
   <script defer src="{{ 'javascripts/hdc-cinematic-review.js' | url }}"></script>
   {% endif %}
   <script type="application/ld+json">
@@ -133,6 +137,11 @@
       document.documentElement.dir = "ltr";
     } catch (e) {}
   </script>
+  {# The calculator already auto-calculates on entry: start its single worker
+     while the shared UI scripts load. No speculative download on other routes. #}
+  {% if page and page.url == 'tools/indian-ephemeris/' %}
+  <script async src="{{ 'assets/ephemeris/ephemeris-warmup.js' | url }}"></script>
+  {% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@500;600;700&display=swap">

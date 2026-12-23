@@ -5,7 +5,10 @@
   const styleUrl = new URL("../stylesheets/ephemeris.css", document.currentScript.src);
   async function initialize() {
     const roots = document.querySelectorAll("[data-ephemeris]:not([data-ephemeris-ready])");
-    if (!roots.length) return;
+    if (!roots.length) {
+      if (!document.querySelector("[data-ephemeris]")) window.hdcEphemerisWarmup?.discard();
+      return;
+    }
     if (!document.getElementById("abp-ephemeris-style")) {
       const link = document.createElement("link");
       link.id = "abp-ephemeris-style"; link.rel = "stylesheet"; link.href = styleUrl.href;
