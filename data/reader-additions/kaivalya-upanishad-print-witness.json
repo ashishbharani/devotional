@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "work": "kaivalya-upanishad",
+  "edition": "The Śaiva Upaniṣads, A. Mahadeva Sastri (ed.), Adyar Library, first edition August 1925, unchanged reprint 1950, pp. 46–57",
+  "publisherPreface": "PDF p. 6, dated 17 April 1950, explicitly identifies this printing as reprint of the first edition. Sanskrit title date 1950 on PDF p. 4.",
+  "sourceUrl": "https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf",
+  "originalPdfSha256": "cf97868d6224ae4e8a589a553d76fa2b898d737a296c10db194847c7daf80851",
+  "originalPdfSha1": "3c92a5fd29bfec99e74b9c01195fc00e47eee7c3",
+  "archiveItem": "https://archive.org/details/wg206",
+  "scope": "All large-type mūla groups in the exact edition, 26 groups; two are unnumbered but identified in commentary. No commentary, printed footnote marks, modern translation or new recensional expansion. Line breaks and spaces only adapted; first group includes prefatory narrative. Opening peace citation abbreviated in print, not expanded. Group 26 closes original; subsequent closing relates to commentary, not reproduced. Next Ganapati Upanishad begins p. 58.",
+  "rights": {
+    "status": "Public domain (historical Sanskrit text)",
+    "basis": "Ancient original Sanskrit; editor A. Mahadeva Sastri (d. circa 1926) edited the work in 1925; the actual 1950 prefatory note confirms unchanged reprint. Only the independently transcribed historical text and historical reading variants, not scan images or modern edition additions, are reproduced. No archive redistribution license inferred.",
+    "india": "https://ipindia.gov.in/acts/copyright-act-1957/section-22",
+    "sourceEditorAuthority": "https://onlinebooks.library.upenn.edu/webbin/who/Mahadeva%20Sastri%2C%20Alladi%2C%20-1926%3F",
+    "catalogue": "https://ci.nii.ac.jp/ncid/BA63283650?l=en",
+    "mark": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "transcription": {
+    "pass1Sha256": "7edb046598e7b9912a2eb4bd74aac0bb0a905c22a59a4a30017f7acd543e822f",
+    "pass2Sha256": "1cc215b3d7d0170620462d53dd306a02e2c13218eac09c1945062969410c4ae7",
+    "agreement": "All 26 page locators and all Devanagari characters agreed in two independent visual passes; one spacing difference in group 21 resolved from close source image as चित् सदाहम्. Not an independently published scholarly critical edition.",
+    "group21CloseupSha256": "0ad6c4834fc5fd73713cd0dedc6c162a42d9c6bb759a7549147c1dc97f281986",
+    "group4CloseupSha256": "696bf354c4529c17a5229dda4ef7d37961cc4dbea4301f9f2e10a4c5560fcc65"
+  },
+  "pageWitnesses": {
+    "46": {
+      "pdfPage": 66,
+      "renderSha256": "b466598a0c6c2834b4a3b4a6ff848c326767869f603ab4699385351eeb231c20"
+    },
+    "47": {
+      "pdfPage": 67,
+      "renderSha256": "0692abbd180a21d8b5d176fcf9413e587e692f2383ec7ecc128f264a63f2a905"
+    },
+    "48": {
+      "pdfPage": 68,
+      "renderSha256": "a0c7d4e46748ca8af9ba3d843439f257de4edf497dab2a246d3af4627f7ab1b7"
+    },
+    "49": {
+      "pdfPage": 69,
+      "renderSha256": "db357670503c44e8007e83f5595aa71a729a06416756fc5b2abd37710d0c6413"
+    },
+    "50": {
+      "pdfPage": 70,
+      "renderSha256": "b7245e03374065db087d4cf752c7addad3e14c2c2760ba6b4b7376f0b54dcf1e"
+    },
+    "51": {
+      "pdfPage": 71,
+      "renderSha256": "e673f5b4d020ff03953ee80f9049415731e8e45f4cdd1e0381ec859689714c5f"
+    },
+    "52": {
+      "pdfPage": 72,
+      "renderSha256": "bce266281a2a72f939e9109267b491ef0b3966f14b24e5f67d62aa2324eab19a"
+    },
+    "53": {
+      "pdfPage": 73,
+      "renderSha256": "341fadafaeb0d41198b2a2c22a5fdb6008d760ad4b775d40e11a5ac26df29287"
+    },
+    "54": {
+      "pdfPage": 74,
+      "renderSha256": "d3e17051778db7f893353a7e87dd1146adab61dc63286687b96874e7d599f98f"
+    },
+    "55": {
+      "pdfPage": 75,
+      "renderSha256": "43ffde912b510ea8559e536052e47766a856f4365a4a807b4bb58da7fc4d6dbc"
+    },
+    "56": {
+      "pdfPage": 76,
+      "renderSha256": "f22f57d4a2c04b883b1f218aeaf4ffe4559be02a30853f4977e4bbca47edf133"
+    },
+    "57": {
+      "pdfPage": 77,
+      "renderSha256": "81785c37caf975badaa6160cbbc77cf533187691c0ef347a53c00d8abe2c9e1c"
+    }
+  },
+  "opening": {
+    "text": "सह नाववतु—इति शान्तिः",
+    "printedPage": 46,
+    "pdfPage": 66,
+    "scope": "Abbreviated peace citation as printed; no expanded mantra"
+  },
+  "apparatus": [
+    {
+      "locator": 4,
+      "printedPage": 48,
+      "kind": "commentary variant reference",
+      "reading": "परामृता",
+      "note": "The commentary explicitly notes a variant; main mūla prints परामृतात्."
+    },
+    {
+      "locator": 6,
+      "printedPage": 49,
+      "kind": "footnote",
+      "reading": "तमादि—मु.",
+      "note": "Main mūla reads तदादि."
+    },
+    {
+      "locator": 11,
+      "printedPage": 51,
+      "kind": "footnote",
+      "reading": "ध्यान—अ, अ १, क.",
+      "note": "Main mūla reads ज्ञान."
+    },
+    {
+      "locator": 12,
+      "printedPage": 52,
+      "kind": "footnote",
+      "reading": "स्त्रियन्न—मु.",
+      "note": "Main mūla reads स्त्र्यन्न."
+    },
+    {
+      "locator": 13,
+      "printedPage": 52,
+      "kind": "footnote",
+      "reading": "जीवलो—क.",
+      "note": "Main mūla reads विश्वलोके."
+    },
+    {
+      "locator": 25,
+      "printedPage": 56,
+      "kind": "footnote",
+      "reading": "स वायुपूतो भवति स आत्मपूतो भवति",
+      "note": "Marked additional reading इत्यधिकः—मु.; not in main text."
+    }
+  ],
+  "comparison": {
+    "edition": "Tarkaratna, Calcutta, 1872, pp. 456–464",
+    "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.487245",
+    "pdfSha256": "9f5698e70a127ebf62e87a7adc98c3ed67299b6ca2c3355a083c3923280c9668",
+    "scope": "Independent older historical witness inspected; Calcutta grouping of 24 printed numbered mantras with starred half verses differs from this Adyar 26-group edition. The top of Calcutta p. 464 is obscured, and that text was not reconstructed or imported. Variants noted for orientation, not a systematic manuscript collation.",
+    "distinctReadingExamples": [
+      "Group 1 uses परिसमेत्योवाच and पुरुषमुपैति in Adyar; Calcutta reads उपसमेत्योवाच and पुरुषं याति.",
+      "Group 4 Adyar परामृतात्; Calcutta परामृताः.",
+      "Group 6 Adyar तदादि; Calcutta तमादि.",
+      "Group 13 Adyar विश्वलोके; Calcutta जीव-लोके.",
+      "Group 15 Adyar पृथिवी; Calcutta पृथ्वी.",
+      "Group 20 Adyar विश्वमिदं; Calcutta विश्वमहं.",
+      "Group 25 main Adyar excludes two clauses printed only as variant footnote; Calcutta closing prose has damaged top.",
+      "Group 26 Adyar फलमश्नुते; Calcutta पदमश्नुते."
+    ]
+  },
+  "records": [
+    {
+      "id": "kaivalya-adyar-1",
+      "locator": 1,
+      "printedNumber": 1,
+      "numberBasis": "printed original",
+      "printedPages": [
+        46
+      ],
+      "pdfPages": [
+        66
+      ],
+      "text": "अथाश्वलायनो भगवन्तं परमेष्ठिनं परिसमेत्योवाच—\nअधीहि भगवन् ब्रह्मविद्यां वरिष्ठां सदा सद्भिः सेव्यमानां निगूढाम् ।\nययाऽचिरात् सर्वपापं व्यपोह्य परात् परं पुरुषमुपैति विद्वान् ॥ १ ॥",
+      "textSha256": "2d2cd14fd61dca94711049cd5e8e85f179af1abc0f44a17934edcead4693774d"
+    },
+    {
+      "id": "kaivalya-adyar-2",
+      "locator": 2,
+      "printedNumber": 2,
+      "numberBasis": "printed original",
+      "printedPages": [
+        47
+      ],
+      "pdfPages": [
+        67
+      ],
+      "text": "तस्मै स होवाच पितामहश्च श्रद्धाभक्तिध्यानयोगादवैहि ॥ २ ॥",
+      "textSha256": "3d85e91dff1b0fd009ae4a6d14be87a61f321ba25006667efa05007a7f1685f8"
+    },
+    {
+      "id": "kaivalya-adyar-3",
+      "locator": 3,
+      "printedNumber": 3,
+      "numberBasis": "printed original",
+      "printedPages": [
+        47
+      ],
+      "pdfPages": [
+        67
+      ],
+      "text": "न कर्मणा न प्रजया धनेन त्यागेनैके अमृतत्वमानशुः ।\nपरेण नाकं निहितं गुहायां विभ्राजते यद्यतयो विशन्ति ॥ ३ ॥",
+      "textSha256": "8522d6dc211692b377f7153a48e69ab46deaf1fd1dbd125c293faaf5794395b0"
+    },
+    {
+      "id": "kaivalya-adyar-4",
+      "locator": 4,
+      "printedNumber": 4,
+      "numberBasis": "printed original",
+      "printedPages": [
+        47
+      ],
+      "pdfPages": [
+        67
+      ],
+      "text": "वेदान्तविज्ञानसुनिश्चितार्थाः संन्यासयोगाद्यतयः शुद्धसत्त्वाः ।\nते ब्रह्मलोकेषु परान्तकाले परामृतात् परिमुच्यन्ति सर्वे ॥ ४ ॥",
+      "textSha256": "2d43d3be001a2e6efe4129cb257091255a354836eef84b5efa4f39aa3bf05dcd"
+    },
+    {
+      "id": "kaivalya-adyar-5",
+      "locator": 5,
+      "printedNumber": 5,
+      "numberBasis": "printed original",
+      "printedPages": [
+        49
+      ],
+      "pdfPages": [
+        69
+      ],
+      "text": "विविक्तदेशे च सुखासनस्थः शुचिः समग्रीवशिरःशरीरः ।\nअत्याश्रमस्थः सकलेन्द्रियाणि निरुध्य भक्त्या स्वगुरुं प्रणम्य ।\nहृत्पुण्डरीकं विरजं विशुद्धं विचिन्त्य मध्ये विशदं विशोकम् ॥ ५ ॥",
+      "textSha256": "eb465abfb4752c8b19ea5aa94ae0eae0d93f6f3fb7b76efa5450facf69e8e6f2"
+    },
+    {
+      "id": "kaivalya-adyar-6",
+      "locator": 6,
+      "printedNumber": 6,
+      "numberBasis": "printed original",
+      "printedPages": [
+        49
+      ],
+      "pdfPages": [
+        69
+      ],
+      "text": "अचिन्त्यमव्यक्तमनन्तरूपं शिवं प्रशान्तममृतं ब्रह्मयोनिम् ।\nतदादिमध्यान्तविहीनमेकं विभुं चिदानन्दमरूपमद्भुतम् ॥ ६ ॥",
+      "textSha256": "5c78b84f9887ea5262cbc8ef5fa6859a8aaae9a55f70d4d122e1a46cbca8d32c"
+    },
+    {
+      "id": "kaivalya-adyar-7",
+      "locator": 7,
+      "printedNumber": 7,
+      "numberBasis": "printed original",
+      "printedPages": [
+        49
+      ],
+      "pdfPages": [
+        69
+      ],
+      "text": "उमासहायं परमेश्वरं प्रभुं त्रिलोचनं नीलकण्ठं प्रशान्तम् ।\nध्यात्वा मुनिर्गच्छति भूतयोनिं समस्तसाक्षिं तमसः परस्तात् ॥ ७ ॥",
+      "textSha256": "111d64deb8505dde7d3397bcd546e2a576462cc701aebcc9b4714e3ff6f81ddb"
+    },
+    {
+      "id": "kaivalya-adyar-8",
+      "locator": 8,
+      "printedNumber": 8,
+      "numberBasis": "printed original",
+      "printedPages": [
+        50
+      ],
+      "pdfPages": [
+        70
+      ],
+      "text": "स ब्रह्मा स शिवः सेन्द्रः सोऽक्षरः परमः स्वराट् ।\nस एव विष्णुः स प्राणः स कालोऽग्निः स चन्द्रमाः ॥ ८ ॥",
+      "textSha256": "1c7a3d9a0aa5ba9057213783775d5e9a9f0945bab24b556bb3f02b61104bef83"
+    },
+    {
+      "id": "kaivalya-adyar-9",
+      "locator": 9,
+      "printedNumber": 9,
+      "numberBasis": "printed original",
+      "printedPages": [
+        50
+      ],
+      "pdfPages": [
+        70
+      ],
+      "text": "स एव सर्वं यद्भूतं यच्च भव्यं सनातनम् ।\nज्ञात्वा तं मृत्युमत्येति नान्यः पन्था विमुक्तये ॥ ९ ॥",
+      "textSha256": "7770ade1772b29dd2f6a44d1648e8d0ba018bb4307afe06a88f7011f18f1b6fa"
+    },
+    {
+      "id": "kaivalya-adyar-10",
+      "locator": 10,
+      "printedNumber": 10,
+      "numberBasis": "printed original",
+      "printedPages": [
+        50
+      ],
+      "pdfPages": [
+        70
+      ],
+      "text": "सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि ।\nसंपश्यन् ब्रह्म परमं याति नान्येन हेतुना ॥ १० ॥",
+      "textSha256": "de17aa175f0e61dca4852b35201877eac51757fbb2d2aef326b47e452123b8fd"
+    },
+    {
+      "id": "kaivalya-adyar-11",
+      "locator": 11,
+      "printedNumber": 11,
+      "numberBasis": "printed original",
+      "printedPages": [
+        51
+      ],
+      "pdfPages": [
+        71
+      ],
+      "text": "आत्मानमरणिं कृत्वा प्रणवं चोत्तरारणिम् ।\nज्ञाननिर्मथनाभ्यासात् पापं दहति पण्डितः ॥ ११ ॥",
+      "textSha256": "e886bf2073510abbad5ab28d41b40b72fd369179cb3c7d8a5270ff268dd02c02"
+    },
+    {
+      "id": "kaivalya-adyar-12",
+      "locator": 12,
+      "printedNumber": 12,
+      "numberBasis": "printed original",
+      "printedPages": [
+        52
+      ],
+      "pdfPages": [
+        72
+      ],
+      "text": "स एव मायापरिमोहितात्मा शरीरमास्थाय करोति सर्वम् ।\nस्त्र्यन्नपानादिविचित्रभोगैः स एव जाग्रत् परितृप्तिमेति ॥ १२ ॥",
+      "textSha256": "eae5c28a76d60baf6ff0216d5a7bc4bc4717d7e41f853f2c35d2c37c0ae6d08a"
+    },
+    {
+      "id": "kaivalya-adyar-13",
+      "locator": 13,
+      "printedNumber": 13,
+      "numberBasis": "printed original",
+      "printedPages": [
+        52
+      ],
+      "pdfPages": [
+        72
+      ],
+      "text": "स्वप्ने तु जीवः सुखदुःखभोक्ता स्वमायया कल्पितविश्वलोके ।\nसुषुप्तिकाले सकले विलीने तमोऽभिभूतः सुखरूपमेति ॥ १३ ॥",
+      "textSha256": "0f779feb2b274e72ef612a1376837cf914abd77b32a17f96bdc407034c6be8a3"
+    },
+    {
+      "id": "kaivalya-adyar-14",
+      "locator": 14,
+      "printedNumber": 14,
+      "numberBasis": "printed original",
+      "printedPages": [
+        52
+      ],
+      "pdfPages": [
+        72
+      ],
+      "text": "पुनश्च जन्मान्तरकर्मयोगात् स एव जीवः स्वपिति प्रबुद्धः ।\nपुरत्रये क्रीडति यश्च जीवस्ततस्तु जातं सकलं विचित्रम् ॥\nआधारमानन्दमखण्डबोधं यस्मिन् लयं याति पुरत्रयं च ॥ १४ ॥",
+      "textSha256": "d986f7d0315b70a3b234450616acd0ffdd41b896cac009cfba76f0a7833ed69a"
+    },
+    {
+      "id": "kaivalya-adyar-15",
+      "locator": 15,
+      "printedNumber": 15,
+      "numberBasis": "printed original",
+      "printedPages": [
+        52
+      ],
+      "pdfPages": [
+        72
+      ],
+      "text": "एतस्माज्जायते प्राणो मनः सर्वेन्द्रियाणि च ।\nखं वायुर्ज्योतिरापः पृथिवी विश्वस्य धारिणी ॥ १५ ॥",
+      "textSha256": "51487810d0bb358c4d881bbd495fa6e937718d347dd97d91572743df35871418"
+    },
+    {
+      "id": "kaivalya-adyar-16",
+      "locator": 16,
+      "printedNumber": 16,
+      "numberBasis": "printed original",
+      "printedPages": [
+        53
+      ],
+      "pdfPages": [
+        73
+      ],
+      "text": "यत् परं ब्रह्म सर्वात्मा विश्वस्यायतनं महत् ।\nसूक्ष्मात् सूक्ष्मतरं नित्यं तत्त्वमेव त्वमेव तत् ॥ १६ ॥",
+      "textSha256": "540ce8da325f3579f5378cea7afdb4fdd7b41ff0c4166d255e63bc60cd607c66"
+    },
+    {
+      "id": "kaivalya-adyar-17",
+      "locator": 17,
+      "printedNumber": 17,
+      "numberBasis": "printed original",
+      "printedPages": [
+        53
+      ],
+      "pdfPages": [
+        73
+      ],
+      "text": "जाग्रत्स्वप्नसुषुप्त्यादि प्रपञ्चं यत् प्रकाशते ।\nतद्ब्रह्माहमिति ज्ञात्वा सर्वबन्धैः प्रमुच्यते ॥ १७ ॥",
+      "textSha256": "1008916b3b04d80ee8647df11849e78665ce188e9597fa2a119c06dcd5b80f35"
+    },
+    {
+      "id": "kaivalya-adyar-18",
+      "locator": 18,
+      "printedNumber": 18,
+      "numberBasis": "printed original",
+      "printedPages": [
+        54
+      ],
+      "pdfPages": [
+        74
+      ],
+      "text": "त्रिषु धामसु यद्भोज्यं भोक्ता भोगश्च यद्भवेत् ।\nतेभ्यो विलक्षणः साक्षी चिन्मात्रोऽहं सदाशिवः ॥ १८ ॥",
+      "textSha256": "a4d5c08e6317bf6bebf05bbb92d5322653e9cd71e3e41a76e5a27b61322b5658"
+    },
+    {
+      "id": "kaivalya-adyar-19",
+      "locator": 19,
+      "printedNumber": 19,
+      "numberBasis": "printed original",
+      "printedPages": [
+        54
+      ],
+      "pdfPages": [
+        74
+      ],
+      "text": "मय्येव सकलं जातं मयि सर्वं प्रतिष्ठितम् ।\nमयि सर्वं लयं याति तद्ब्रह्माद्वयमस्म्यहम् ॥ १९ ॥",
+      "textSha256": "fd015c2535a7d7ca9f37353429473c71a12e8b038bac4cf593e996f466f2f4ec"
+    },
+    {
+      "id": "kaivalya-adyar-20",
+      "locator": 20,
+      "printedNumber": 20,
+      "numberBasis": "printed original",
+      "printedPages": [
+        55
+      ],
+      "pdfPages": [
+        75
+      ],
+      "text": "अणोरणीयानहमेव तद्वन्महानहं विश्वमिदं विचित्रम् ।\nपुरातनोऽहं पुरुषोऽहमीशो हिरण्मयोऽहं शिवरूपमस्मि ॥ २० ॥",
+      "textSha256": "091740b40b1eb458f891b159b36596e00ac4f20da49b9e28fac8eb158d21fa63"
+    },
+    {
+      "id": "kaivalya-adyar-21",
+      "locator": 21,
+      "printedNumber": null,
+      "numberBasis": "commentary p. 56",
+      "printedPages": [
+        55
+      ],
+      "pdfPages": [
+        75
+      ],
+      "text": "अपाणिपादोऽहमचिन्त्यशक्तिः पश्याम्यचक्षुः स शृणोम्यकर्णः ।\nअहं विजानामि विविक्तरूपो न चास्ति वेत्ता मम चित् सदाहम् ॥",
+      "textSha256": "40391ec44e64fe3d46f2850234a3a06b83babc1805d43136a0409178b7a0fa4e"
+    },
+    {
+      "id": "kaivalya-adyar-22",
+      "locator": 22,
+      "printedNumber": 22,
+      "numberBasis": "printed original",
+      "printedPages": [
+        55
+      ],
+      "pdfPages": [
+        75
+      ],
+      "text": "वेदैरनेकैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ॥ २२ ॥",
+      "textSha256": "6f4332e62c77a3f25df4fcbcf73c7cbf0441be0ae54958a8a8ce624feb71542a"
+    },
+    {
+      "id": "kaivalya-adyar-23",
+      "locator": 23,
+      "printedNumber": null,
+      "numberBasis": "commentary p. 56",
+      "printedPages": [
+        55
+      ],
+      "pdfPages": [
+        75
+      ],
+      "text": "न पुण्यपापे मम नास्ति नाशो न जन्म देहेन्द्रियबुद्धिरस्ति ।\nन भूमिरापो मम वह्निरस्ति न चानिलो मेऽस्ति न चाम्बरं च ॥",
+      "textSha256": "9860abba862716589071ec36e5fe2b61724571a569789a0208e70f7360d9a352"
+    },
+    {
+      "id": "kaivalya-adyar-24",
+      "locator": 24,
+      "printedNumber": 24,
+      "numberBasis": "printed original",
+      "printedPages": [
+        56
+      ],
+      "pdfPages": [
+        76
+      ],
+      "text": "एवं विदित्वा परमात्मरूपं गुहाशयं निष्कलमद्वितीयम् ।\nसमस्तसाक्षिं सदसद्विहीनं प्रयाति शुद्धं परमात्मरूपम् ॥ २४ ॥",
+      "textSha256": "e8ca2b269a94469d40ee61b2ab20c2277debcc40cc444a4d6b992fa8bb1476e6"
+    },
+    {
+      "id": "kaivalya-adyar-25",
+      "locator": 25,
+      "printedNumber": 25,
+      "numberBasis": "printed original",
+      "printedPages": [
+        56,
+        57
+      ],
+      "pdfPages": [
+        76,
+        77
+      ],
+      "text": "यः शतरुद्रियमधीते सोऽग्निपूतो भवति स्वर्णस्तेयात् पूतो भवति सुरापानात् पूतो भवति ब्रह्महत्यात् पूतो भवति कृत्याकृत्यात् पूतो भवति तस्मादविमुक्तमाश्रितो भवत्यत्याश्रमी सर्वदा सकृद्वा जपेत् ॥ २५ ॥",
+      "textSha256": "7de598eee734baf6b4319e6716922cf182bb3acae2352c02e23afe85ec114656"
+    },
+    {
+      "id": "kaivalya-adyar-26",
+      "locator": 26,
+      "printedNumber": 26,
+      "numberBasis": "printed original",
+      "printedPages": [
+        57
+      ],
+      "pdfPages": [
+        77
+      ],
+      "text": "अनेन ज्ञानमाप्नोति संसारार्णवनाशनम् ।\nतस्मादेवं विदित्वैनं कैवल्यं फलमश्नुते कैवल्यं फलमश्नुत इति ॥ २६ ॥",
+      "textSha256": "2091445e9f00017977b9296319d7a69ff1a98d74822b55367bdcb9ff2ec4b9b7"
+    }
+  ]
+}

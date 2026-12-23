@@ -466,9 +466,11 @@ jobs:
           python scripts/check_living_shell_coverage.py site
           uv run python scripts/test_reader_additions.py enabled
           uv run python scripts/test_reader_level10_corpus.py
+          uv run python scripts/test_reader_level50_corpus.py
           uv run python scripts/test_reader_iast.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs
+          node scripts/test_reader_level50_browser.mjs
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_living_motion_tools.mjs
           node scripts/test_dhc_practice_companions.mjs

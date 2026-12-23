@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1", HDC_CINEMATIC_REVIEW="1", HDC_ROUND1
 from hooks.reader_books import load_books, pages, render, saved_passage_index, addition_assets, contents
 from hooks.reader_corpus_level10 import PA, ML, SPECS, validate, supplement
 from hooks.reader_translations import review_inventory
-books=load_books()
+books_all=load_books()
+assert len(books_all)==26 and books_all[-1]["id"]=="kaivalya-upanishad"
+books=books_all[:-1]
 assert len(books)==25 and [b["id"] for b in books[-2:]]==[PA,ML]
 saved=saved_passage_index(books)
 old=saved_passage_index(books[:-2])
