@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-23",
+  "editions": {
+    "atharvaveda-paippalada": {
+      "languageLabel": "Original Vedic Sanskrit in the credited source transliteration (IAST, with accents)",
+      "credit": "Arlo Griffiths, Thomas Zehnder, Philipp Kubisch, Duccio Lelli, Alexander Lubotsky, Carmen Spiers and Michael Witzel; GRETIL / SUB Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_paippalAdasaMhitA.htm",
+      "sourceSha256": "c6ffd9e8bae027999794ce90051213888d3b587125af630a7983a496ed657f1d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Paippalāda recension, GRETIL digital research witness version 1, 2020-02-10. All 20 kāṇḍas and 923 hymns in this complete published digital-witness extent; provisional source numbering and research readings retained, not a final critical edition. Distinct from Śaunaka. XML indentation adapted; notes separated from original text, exact source accents retained. No translation or recitation.",
+      "download": "atharvaveda-paippalada.json",
+      "sha256": "4366ace9309bcb978464269aa26caa8bd9fe3ada9494f1997face18d7aeb84b8",
+      "displayScript": "source",
+      "supplementary": [
+        {
+          "role": "apparatus",
+          "file": "atharvaveda-paippalada-apparatus.json",
+          "sha256": "2d2b2eec3d3714653a0171ec8bba455f056562648eb2d2434c2f5ebded41d355",
+          "bytes": 5323501
+        }
+      ]
+    },
+    "adhyatma-ramayanam-kilippattu": {
+      "languageLabel": "Original Malayalam in Malayalam script",
+      "credit": "Thunchath Ezhuthachan; Malayalam Wikisource contributors (pinned revisions and contributor histories)",
+      "sourceUrl": "https://ml.wikisource.org/w/index.php?oldid=237837",
+      "sourceSha256": "0cb299226192a260c80ee042da3b95d49b1e9690d4ad5485bfc42588fe37bb94",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "All six kāṇḍams and 126 indexed sections of the revision-pinned digital witness. Navigation and presentation markup removed; source orthography, line order and punctuation retained. Labels refer to displayed lines within each section, not original running verse numbers. No named print edition, independent print collation or translation is claimed.",
+      "download": "adhyatma-ramayanam-kilippattu.json",
+      "sha256": "7ca67c9223d65be83bacb24ca71e2a71ce3e9ea865bbbebd178b1a99eb87b354",
+      "displayScript": "source",
+      "supplementary": [
+        {
+          "role": "revisions",
+          "file": "adhyatma-ramayanam-kilippattu-revisions.json",
+          "sha256": "0cb299226192a260c80ee042da3b95d49b1e9690d4ad5485bfc42588fe37bb94",
+          "bytes": 1651571
+        }
+      ]
+    }
+  }
+}

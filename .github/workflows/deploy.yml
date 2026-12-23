@@ -150,6 +150,7 @@ jobs:
           node scripts/test_tools_frame_browser.mjs
           node scripts/test_room_cohesion_browser.mjs
           node scripts/test_reader_hub_family_browser.mjs
+          node scripts/test_direct_hub_orientation_browser.mjs
           node scripts/test_library_hero_browser.mjs
           node scripts/test_ephemeris_warmup_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
@@ -179,7 +180,10 @@ jobs:
           node scripts/test_practice_graph_browser.mjs
           python scripts/check_living_shell_coverage.py site
           uv run python scripts/test_reader_additions.py enabled
+          uv run python scripts/test_reader_level10_corpus.py
+          uv run python scripts/test_reader_iast.py
           node scripts/test_reader_additions_browser.mjs
+          node scripts/test_reader_level10_browser.mjs
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_dhc_practice_companions.mjs
       - name: Verify exact protected pairs in the final Pages output
