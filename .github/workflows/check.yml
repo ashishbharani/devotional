@@ -415,6 +415,7 @@ jobs:
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
           node scripts/test_home_hero_scope_browser.mjs
+          node scripts/test_panchang_hero_browser.mjs
           node scripts/test_post_audit_accessibility_browser.mjs
           node scripts/test_translation_labels_round2_browser.mjs
           node scripts/test_search_transport_browser.mjs
