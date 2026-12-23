@@ -614,7 +614,11 @@ function setupCityComparison(root) {
 
 function setupFullNavigation(root, refresh) {
   const input = root.querySelector("[data-panchang-date]");
-  input.value = selectedDateFromURL() || partsDate(new Date(), root._panchangSettings.location.timezone);
+  // Preserve a valid user selection made while this module was loading. An
+  // untouched control still follows the explicit URL or the selected city's today.
+  if (input.value === input.defaultValue || !parseDateKey(input.value)) {
+    input.value = selectedDateFromURL() || partsDate(new Date(), root._panchangSettings.location.timezone);
+  }
   input.addEventListener("change", refresh);
   root.querySelectorAll("[data-date-shift]").forEach((button) => button.addEventListener("click", () => {
     const current = parseDateKey(input.value) ? input.value : partsDate(new Date(), root._panchangSettings.location.timezone);
