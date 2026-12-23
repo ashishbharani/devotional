@@ -8,7 +8,7 @@ search:
 
 # Offline Shelf
 
-Open a Bhagavad Gita chapter in Sacred Reader and choose **Save to Offline Shelf**. Saved Sanskrit text includes its source and reuse notice. Your browser can reclaim storage, so keep a downloaded copy if you need a permanent file.
+Open a Bhagavad Gita chapter in Sacred Reader and choose **Save to Offline Shelf**. Saved Sanskrit text includes its source and reuse notice. Your browser can reclaim storage; reconnect and save a chapter again if it is no longer available.
 
 <section class="hdc-practice" data-offline-shelf hidden aria-labelledby="offline-shelf-items">
 <h2 id="offline-shelf-items" tabindex="-1">Chapters stored in this browser</h2>
