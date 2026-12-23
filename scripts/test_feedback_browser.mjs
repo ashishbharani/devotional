@@ -225,10 +225,42 @@ try {
   assert.ok(!requests.at(-1).body.includes("fixture-secret"));
   await close();
 
-  await page.goto(base + "panchang/?private=fixture-secret");
-  await page.evaluate(() => sessionStorage.removeItem("abp-feedback-last-success"));
   const dateInput = page.locator("[data-panchang-date]");
-  await dateInput.fill("2026-12-15");
+  const panchangReady = page.locator("[data-panchang-view='full'][data-panchang-ready='ready']");
+  await page.goto(base + "panchang/?date=2026-12-14");
+  await panchangReady.waitFor();
+  assert.equal(await dateInput.inputValue(), "2026-12-14", "untouched date honours deep link");
+  await page.goto(base + "panchang/");
+  await panchangReady.waitFor();
+  const cityToday = await page.evaluate(() => {
+    const timezone = document.querySelector("[data-panchang-view='full']")._panchangSettings.location.timezone;
+    const parts = new Intl.DateTimeFormat("en-CA", {timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+    const get = type => parts.find(part => part.type === type).value;
+    return [get("year"), get("month"), get("day")].join("-");
+  });
+  assert.equal(await dateInput.inputValue(), cityToday, "untouched date defaults to the selected city's today");
+
+  // Deliberately select a different date while the real Panchang module is
+  // still loading. Its initialization must not overwrite the user's choice.
+  let releasePanchang;
+  const panchangGate = new Promise(resolve => { releasePanchang = resolve; });
+  const panchangModule = "**/assets/panchang/panchang-app.mjs";
+  await page.route(panchangModule, async route => {
+    await panchangGate;
+    await route.continue();
+  });
+  try {
+    await page.goto(base + "panchang/?date=2026-12-14&private=fixture-secret", {waitUntil: "domcontentloaded"});
+    await page.locator("[data-panchang-view='full'][data-panchang-ready='loading']").waitFor();
+    await dateInput.fill("2026-12-15");
+    assert.equal(await dateInput.inputValue(), "2026-12-15");
+  } finally {
+    releasePanchang();
+  }
+  await panchangReady.waitFor();
+  await page.unroute(panchangModule);
+  assert.equal(await dateInput.inputValue(), "2026-12-15", "initialization preserves the user's early date choice");
+  await page.evaluate(() => sessionStorage.removeItem("abp-feedback-last-success"));
   const dateReport = page.getByRole("button", {name: "Suggest a correction for this date", exact: true});
   await dateReport.click();
   assert.match(await dialog.locator("[data-feedback-context]").innerText(), /Selected date: 2026-12-15/);
@@ -240,7 +272,12 @@ try {
   assert.ok(requests.at(-1).body.includes("2026-12-15"));
   assert.ok(!/fixture-secret|name="(?:location|latitude|longitude|coordinates)"/i.test(requests.at(-1).body));
   await close();
-  passed("Exact Reader verse and Panchang date, visible before consent; no private URL parameters or coordinates");
+  await dateInput.fill("2026-12-16");
+  await dateReport.click();
+  assert.match(await dialog.locator("[data-feedback-context]").innerText(), /Selected date: 2026-12-16/);
+  assert.equal(requests.length, openedRequests + 2);
+  await close();
+  passed("Exact Reader verse and Panchang date, pre/post-initialization selection, URL/default precedence, visible before consent; no private URL parameters or coordinates");
   await page.goto(base); await open();
   for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

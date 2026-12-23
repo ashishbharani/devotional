@@ -602,14 +602,16 @@ HOSTED_LIBRARY_BOOKS = {
 
 
 def hosted_library_books():
-    from hooks.reader_books import additions_enabled, load_books
+    from hooks.reader_books import additions_enabled, embedded_sections, load_books
     if not additions_enabled():
         return HOSTED_LIBRARY_BOOKS
     editions = {b["title"]: b["id"] for b in load_books() if b.get("edition")}
     # Library catalogues the same complete root text under the plural title.
     if "brahma-sutra" in editions.values():
         editions["Brahma Sutras"] = "brahma-sutra"
-    return {**HOSTED_LIBRARY_BOOKS, **editions}
+    # These are ranges inside already hosted editions, not separate texts.
+    sections = {item["title"]: item["start"].rstrip("/") for item in embedded_sections(load_books())}
+    return {**HOSTED_LIBRARY_BOOKS, **editions, **sections}
 
 
 # Reversible presentation-only migration. Each slug was independently verified
@@ -620,8 +622,30 @@ READER_MOVED_LIBRARY_SLUGS = frozenset({
     "hanuman-chalisa", "ashtavakra-gita", "patanjali-yoga-sutras", "katha-upanishad",
     "isha-upanishad", "kena-upanishad", "mundaka-upanishad", "aitareya-upanishad",
     "prashna-upanishad", "taittiriya-upanishad", "tiruppavai", "manache-shlok",
-    "gunamala", "hatha-yoga-pradipika", "devi-mahatmya", "brahma-sutra",
+    "gunamala", "hatha-yoga-pradipika", "devi-mahatmya", "brahma-sutra", "yajnavalkya-smriti",
+    "valmiki-ramayana/chapter-339", "mahabharata/chapter-1649", "mahabharata/chapter-704",
 })
+
+
+def reader_library_resources(d, titles):
+    """Carry the former Library links over with their original roles and external cues."""
+    if not titles:
+        return ""
+    out = ['<details class="hdc-practice-details" data-reader-library-resources>',
+           '<summary>External editions, translations and recordings</summary>',
+           '<p>These are separate, external resources; completeness and numbering can differ from the hosted original.</p>']
+    for shelf in (*d["library"], *LIBRARY_V15):
+        for book in shelf["books"]:
+            if book["title"] not in titles:
+                continue
+            reader = LIBRARY_READERS.get(book["title"], {})
+            links = {**book["links"], **{k: v for k, v in reader.items() if k in ("open", "english", "hindi")}}
+            out.append(f'<h3>{esc(book["title"])}</h3>')
+            if reader.get("note"):
+                out.append(f'<p>{esc(reader["note"])}</p>')
+            out.append('<div class="abp-book__btns">' + "".join(
+                library_link(k, links[k], book["title"]) for k in LIBRARY_BUTTONS if k in links) + '</div>')
+    return "\n".join([*out, '</details>'])
 
 
 def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozenset()):
@@ -1919,10 +1943,13 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_source_explorer import explorer
         markdown = markdown.replace("<!-- HDC_ROUND3_READER_SOURCES -->", explorer())
     if PRACTICE_PREVIEW and page.file.src_uri == "reader/index.md":
-        from hooks.reader_books import hub
+        from hooks.reader_books import hub, additions_enabled
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "[Open your Personal Saved Shelf](../tools/saved-shelf/index.md)" if round1_preview_enabled() else "")
-        markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub())
+        titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras"}
+        hosted = hosted_library_books() if additions_enabled() else {}
+        moved = {title for title in titles if hosted.get(title) in READER_MOVED_LIBRARY_SLUGS}
+        markdown = markdown.replace("<!-- HDC_READER_BOOKS -->", hub(reader_library_resources(load(), moved)))
         markdown = markdown.replace("<!-- HDC_ROUND3_SOURCE_EXPLORER -->",
             "[Source Explorer: editions, credits and reuse](source-explorer/index.md)" if round3_preview_enabled() else "")
     if page.file.src_uri == "tools/saved-shelf/index.md":

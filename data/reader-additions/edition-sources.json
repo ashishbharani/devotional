@@ -188,6 +188,17 @@
       "note": "All thirteen chapters of the Devīmāhātmya in this Mārkaṇḍeyapurāṇa witness (source chapters 81–93). This witness has 588 numbered units; its divisions are not a count of the traditional 700 recitation units. Source speakers, unnumbered text and colophons retained. Reading labels and presentation adapted. No ancillary ritual texts, translation or commentary.",
       "download": "devi-mahatmya.json",
       "sha256": "702a8ee3640ff9b1324443ea07b0543e4f34b7549e1f7dcb005e23f2cd965fb5"
+    },
+    "yajnavalkya-smriti": {
+      "languageLabel": "Sanskrit in Roman script (IAST)",
+      "credit": "Muneo Tokunaga (input and contribution), Yasuke Ikari (proofreading), Reinhold Grünendahl and Maximilian Mehner (normalization), GRETIL / University of Göttingen",
+      "sourceUrl": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_yAjJavalkyasmRti.xml",
+      "sourceSha256": "70ae33e3215a7155116110f7f29834bd5b853bb59a78e0e7490e073643eb7a4f",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Complete original root text of Narayan Ram Acharya’s 1949 Nirnayasagara Press Bombay edition as digitized by GRETIL (2020-01-23): 1,011 verse groups across three adhyāyas (369, 307, 335), including source identifiers 1.308A and 3.2831. Source sandhi-analysis and editorial notes are not reproduced; supplied letters and the source’s corrected reading are retained, and reading labels and format are adapted. This is a historical Dharmaśāstra text, not current law or legal advice. No commentary or translation is included.",
+      "download": "yajnavalkya-smriti.json",
+      "sha256": "feb1203dd206eb4b40e6f3258222fe2a6ee02b0a863d1348b64b736978562a68"
     }
   }
 }

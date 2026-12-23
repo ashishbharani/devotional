@@ -40,6 +40,7 @@ try {
   ['yamuna-stotraratna','yamuna-stotraratna-1','sa-Deva',25],
   ['hatha-yoga-pradipika','hatha-yoga-1-1','sa-Deva',25],
   ['devi-mahatmya','devi-mahatmya-1-1','sa-Deva',25],
+  ['yajnavalkya-smriti','yajnavalkya-1-1','sa-Deva',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -110,7 +111,8 @@ try {
  assert((await readerHub.goto(base+'reader/')).ok());
  const brahmaHosted=await readerHub.locator('[data-reader-edition="brahma-sutra"]').count()===1;
  await readerHub.close();
- const expectedRetained=brahmaHosted?60:61;
+ const expectedRetained=brahmaHosted?56:57;
+ for(const title of ['Sundara Kanda','Narayaniya (Mahabharata)','Sanatsujatiya','Yajnavalkya Smriti']) assert(!retained.includes(title));
  assert.equal(retained.includes('Brahma Sutras'),!brahmaHosted);
  assert(retained.includes('Shankara Brahma Sutra Bhashya'),'Separate commentary is not the hosted root text');
  assert.equal(retained.length,expectedRetained,'Only verified hosted editions leave the 80-card Library');
@@ -126,6 +128,20 @@ try {
  assert.equal(await library.locator('.abp-book:visible').count(),expectedRetained);
  await migration.getByRole('link',{name:'Open Sacred Reader'}).click();
  await library.waitForURL(base+'reader/');
+ const embedded=library.locator('[data-reader-embedded-sections]');
+ for(const [name,start] of [['Sundara Kanda','valmiki-ramayana/chapter-339/'],['Narayaniya (Mahabharata)','mahabharata/chapter-1649/'],['Sanatsujatiya','mahabharata/chapter-704/']]){
+  const link=embedded.getByRole('link',{name,exact:true});
+  const destination=base+'reader/'+start;
+  assert.equal(new URL(await link.getAttribute('href'),library.url()).href,destination);
+  assert((await library.request.get(destination)).ok());
+  await link.click();
+  await library.waitForURL(destination);
+  await library.locator('[data-reader-passage]').first().waitFor();
+  await library.goto(base+'reader/');
+ }
+ const resources=library.locator('[data-reader-library-resources]');
+ assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?20:16);
+ assert.ok(await resources.locator('[data-book-action]').evaluateAll(links=>links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getAttribute('aria-description').includes('Internet needed'))));
  for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
   assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);
  await library.close();
