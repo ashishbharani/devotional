@@ -117,7 +117,7 @@ try{
     if(entry.value>.05&&window.__lab.sources.length<8)window.__lab.sources.push({startTime:entry.startTime,value:entry.value,nodes:entry.sources.map(s=>({tag:s.node?.nodeName,id:s.node?.id,class:s.node?.getAttribute?.('class'),previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});
    }}).observe({type:'layout-shift',buffered:true});}catch(_){}
   });
-  await page.goto(base);await page.locator('img[src$="dhc-ghat-welcome.webp"], .udhc-hero-art img').first().evaluate(img=>img.decode());
+  await page.goto(base);await page.locator('img[src$="quiet-ghat-960.webp"], .udhc-hero-art img').first().evaluate(img=>img.decode());
   // A declared observation interval, not a readiness workaround. Snapshot before
   // screenshot capture so its instrumentation is outside the measurement.
   await page.waitForTimeout(1000);

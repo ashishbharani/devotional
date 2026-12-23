@@ -1,0 +1,18 @@
+/* Light belongs to the original artwork, not to the navigation or text. */
+.hdc-find-hero-grade,.hdc-find-hero-dial{
+ position:absolute;inset:var(--find-y,0px) auto auto var(--find-x,0px);
+ width:var(--find-w,0px);height:var(--find-h,0px);pointer-events:none;
+}
+.hdc-find-hero-grade{z-index:0}
+.hdc-find-hero-dial{z-index:1}
+.hdc-find-hero-grade[hidden],.hdc-find-hero-dial[hidden]{display:none!important}
+@media(max-width:860px){
+ html[data-tone] #find .feature-art[data-find-hero]::after{z-index:2}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce),(forced-colors:active),print{
+ .hdc-find-hero-dial{display:none!important}
+}
+@media(prefers-reduced-data:reduce),(forced-colors:active),print{
+ .hdc-find-hero-grade{display:none!important}
+}
+html:is([data-still],[data-clear],[data-reading-focus],.abp-still,.abp-hc) .hdc-find-hero-dial{display:none!important}

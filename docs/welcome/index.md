@@ -1,14 +1,14 @@
 ---
 title: A quiet welcome
-description: Begin at a dawn ghat or open Divine Hindu Cosmos directly.
+description: Begin at a riverside ghat or open Divine Hindu Cosmos directly.
 hide:
   - toc
 ---
 
 <section class="dhc-ghat-welcome" aria-labelledby="ghat-welcome-title" markdown="0">
   <figure>
-    <img src="../assets/images/dhc-ghat-welcome.webp" width="1600" height="900" alt="A dawn ghat inspired by Varanasi, with mist over the river and stone steps descending to the water." fetchpriority="high">
-    <figcaption>Artist’s impression of a dawn ghat inspired by Varanasi.</figcaption>
+    <img src="../assets/images/royal-home/quiet-ghat-960.webp" srcset="../assets/images/royal-home/quiet-ghat-960.webp 960w,../assets/images/royal-home/quiet-ghat.webp 1672w" sizes="(max-width:760px) 100vw,52vw" width="1672" height="941" alt="A riverside ghat inspired by Varanasi, with stone steps descending to the water." fetchpriority="high">
+    <figcaption>Artist’s impression of a riverside ghat inspired by Varanasi.</figcaption>
   </figure>
   <div class="dhc-ghat-welcome-copy">
     <p class="welcome-kicker">Divine Hindu Cosmos</p>
@@ -23,3 +23,5 @@ hide:
     <p data-room-resume="welcome" hidden></p>
   </div>
 </section>
+
+<script defer src="../javascripts/hdc-home-hero-loader.js"></script>

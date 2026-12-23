@@ -1,0 +1,76 @@
+/* Compiled production hero regression: only approved rooms, timed gates and static fallback. */
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {createReadStream,statSync,readFileSync} from "node:fs";
+import {resolve,extname,sep} from "node:path";
+import {createRequire} from "node:module";
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||"playwright");
+const build=resolve(process.env.HDC_SITE_DIR||"site"),prefix="/devotional/";
+const types={".js":"text/javascript",".mjs":"text/javascript",".html":"text/html",".css":"text/css",".webp":"image/webp",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json"};
+const server=createServer((req,res)=>{
+ const u=new URL(req.url,"http://localhost");if(!u.pathname.startsWith(prefix))return res.writeHead(404).end();
+ const p=u.pathname.slice(prefix.length),f=resolve(build,!p||p.endsWith("/")?p+"index.html":p);
+ try{if(!f.startsWith(build+sep)||!statSync(f).isFile())throw Error();}catch{return res.writeHead(404).end()}
+ res.writeHead(200,{"Content-Type":types[extname(f)]||"application/octet-stream"});createReadStream(f).pipe(res);
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const base="http://127.0.0.1:"+server.address().port+prefix;
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+const note=".hdc-moon-phase-note",hero="/(?:hdc-home-hero|hdc-find-hero|hero-sky-state|royal-home\/(?:ghat-activities|ghat-puja|evening-aarti))/";
+const optional=new RegExp(hero.slice(1,-1));
+let count=0;
+async function page(path,opts={}){
+ const p=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block",...opts});
+ const requests=[],errors=[];
+ p.on("request",r=>requests.push(r.url()));p.on("pageerror",e=>errors.push(e.message));
+ await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ return {p,requests,errors,async start(){await p.goto(base+path,{waitUntil:"domcontentloaded"});},async done(){assert.deepEqual(errors,[]);await p.close();count++}};
+}
+try{
+ const src=readFileSync(resolve(build,"index.html"),"utf8");assert(Buffer.byteLength(src)<=190000);
+ const worker=readFileSync(resolve(build,"sw.js"),"utf8");
+ assert(worker.includes('url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")'));
+ for(const path of ["#darshan","#library","#reader","#panchang","library/","reader/","panchang/","tools/"]){
+  const x=await page(path);await x.start();await x.p.waitForTimeout(600);assert(!x.requests.some(u=>optional.test(u)),path+" loaded unrelated optional hero");await x.done();
+ }
+ const x=await page("#welcome",{reducedMotion:"reduce"});
+ await x.p.addInitScript(()=>{const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T04:59:00+05:30");window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}}});
+ await x.start();await x.p.locator("#welcome .ghat-home-frame figure").scrollIntoViewIfNeeded();
+ const cases=[["04:59",0,0,0,0,0],["05:00",1,0,1,0,0],["07:00",1,1,1,0,0],["13:00",0,1,1,0,0],["18:00",0,1,1,0,1],["18:30",0,1,1,0,1],["18:45",0,1,0,0,1],["18:59",0,1,0,0,1],["19:00",0,1,0,1,0],["20:59",0,1,0,1,0],["21:00",0,0,0,0,0]];
+ for(const [time,...flags] of cases){
+  const stamp=Date.parse("2026-12-23T"+time+":00+05:30");
+  await x.p.evaluate(t=>{window.testClock=t;dispatchEvent(new Event("abp:panchang-settings-change"))},stamp);
+  await x.p.waitForFunction(([stamp,flags])=>{const d=document.querySelector(".hdc-moon-phase-note")?.dataset;return d?.moonInstant===new Date(stamp).toISOString()&&["bathers","roamingBoats","puja","eveningAarti","gathering"].every((k,i)=>d[k]===String(!!flags[i]));},[stamp,flags]);
+ }
+ assert.equal(await x.p.locator(".hdc-hero-light[data-running]").count(),0);await x.done();
+ for(const path of ["#find","find/"]){
+  const y=await page(path);
+  await y.p.addInitScript(()=>Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8}));
+  await y.start();await y.p.locator(path==="#find"?"#find .feature-art":".sc-room-gateway.sc-room-discovery .sc-rail-art").scrollIntoViewIfNeeded();
+  await y.p.waitForFunction(()=>!!document.querySelector("[data-find-hero]")?.dataset.findSky&&!document.querySelector(".hdc-find-hero-grade")?.hidden&&!document.querySelector(".hdc-find-hero-dial")?.hidden);
+  assert(!y.requests.some(u=>/hdc-home-hero|evening-aarti|ghat-activities|ghat-puja/.test(u)));await y.done();
+ }
+ for(const path of ["#find","find/"]){
+  const y=await page(path);await y.p.addInitScript(()=>Object.defineProperty(navigator,"connection",{get:()=>({saveData:true,effectiveType:"4g",addEventListener(){}})}));await y.start();await y.p.locator(path==="#find"?"#find .feature-art":".sc-room-gateway.sc-room-discovery .sc-rail-art").scrollIntoViewIfNeeded();await y.p.waitForTimeout(700);assert(!y.requests.some(u=>/hdc-find-hero-motion|hero-sky-state/.test(u)));await y.done();
+ }
+ const direct=await page("welcome/",{javaScriptEnabled:false});await direct.start();assert.equal(await direct.p.locator('img[src$="quiet-ghat-960.webp"]').count(),1);await direct.done();
+ // Install from an unrelated direct page; only the compact quiet artwork may
+ // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
+ const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});
+ const wp=await c.newPage();
+ await wp.goto(base+"tools/",{waitUntil:"domcontentloaded"});
+ await wp.evaluate(()=>navigator.serviceWorker.ready);
+ await wp.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const demand=["javascripts/hdc-home-hero-loader.js","javascripts/hdc-home-hero-motion.js","stylesheets/hdc-home-hero-motion.css","assets/panchang/hero-sky-state.mjs","javascripts/hdc-find-hero-loader.js","javascripts/hdc-find-hero-motion.js","stylesheets/hdc-find-hero-motion.css","assets/images/dhc-find-hero-960.webp",...["quiet-ghat","evening-aarti","ghat-puja","ghat-activities"].flatMap(n=>["","-960"].map(v=>"assets/images/royal-home/"+n+v+".webp"))].filter(p=>!p.endsWith("quiet-ghat-960.webp"));
+ const cached=async path=>wp.evaluate(async url=>Boolean(await caches.match(url)),base+path);
+ for(const path of demand)assert.equal(await cached(path),false,"cold optional cache: "+path);
+ assert.equal(await cached("assets/images/royal-home/quiet-ghat-960.webp"),true);
+ await wp.goto(base+"welcome/",{waitUntil:"domcontentloaded"});
+ await wp.locator(".dhc-ghat-welcome figure").scrollIntoViewIfNeeded();
+ await wp.waitForFunction(()=>!!document.querySelector(".hdc-moon-phase-note")?.dataset.moonInstant);
+ await wp.waitForFunction(async url=>Boolean(await caches.match(url)),base+"assets/panchang/hero-sky-state.mjs");
+ const names=await wp.evaluate(()=>caches.keys());
+ assert(names.some(n=>n.startsWith("udhc-runtime-")));
+ await c.close();count++;
+ console.log("Approved Home/Find compiled scope, timed gates, static and data-saving checks passed:",count);
+}finally{await browser.close();server.close()}
