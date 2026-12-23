@@ -12,6 +12,8 @@ on:
       - 'docs/javascripts/abp-favourites.js'
       - 'docs/javascripts/hdc-saved-shelf.js'
       - 'docs/stylesheets/hdc-cinematic-review.css'
+      - 'docs/javascripts/hdc-artwork-detail.js'
+      - 'docs/stylesheets/deity-art.css'
   workflow_dispatch:
 
 permissions:
