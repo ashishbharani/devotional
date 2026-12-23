@@ -11,6 +11,7 @@ on:
       - 'docs/javascripts/abp-a11y.js'
       - 'docs/javascripts/abp-favourites.js'
       - 'docs/javascripts/hdc-saved-shelf.js'
+      - 'docs/javascripts/hdc-offline-shelf.js'
       - 'docs/stylesheets/hdc-cinematic-review.css'
       - 'docs/javascripts/hdc-artwork-detail.js'
       - 'docs/stylesheets/deity-art.css'
