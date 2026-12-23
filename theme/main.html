@@ -81,11 +81,13 @@
   {% if page.url == 'find/' %}<script defer src="{{ 'javascripts/hdc-find-hero-loader.js' | url }}"></script>{% endif %}
   {% if page.url == 'panchang/' %}<script defer src="{{ 'javascripts/hdc-panchang-hero-loader.js' | url }}"></script>{% endif %}
   {% if page.url == 'library/' %}<script defer src="{{ 'javascripts/hdc-library-hero-loader.js' | url }}"></script>{% endif %}
+  {% if page.url == 'reader/' %}<script defer src="{{ 'javascripts/hdc-reader-hero-loader.js' | url }}"></script>{% endif %}
   {% if page.url == 'tools/' %}<script defer src="{{ 'javascripts/hdc-tools-chamber-loader.js' | url }}"></script>{% endif %}
   <meta name="hdc-cinematic-review" content="living-light">
   <link rel="stylesheet" href="{{ 'stylesheets/hdc-cinematic-review.css' | url }}">
   <link rel="stylesheet" href="{{ 'stylesheets/hdc-room-frame.css' | url }}">
   <link rel="stylesheet" href="{{ 'stylesheets/hdc-tools-chamber.css' | url }}">
+  {% if page.url == 'reader/' %}<link rel="stylesheet" href="{{ 'stylesheets/hdc-reader-hub-family.css' | url }}">{% endif %}
   <script defer src="{{ 'javascripts/hdc-cinematic-review.js' | url }}"></script>
   {% endif %}
   <script type="application/ld+json">

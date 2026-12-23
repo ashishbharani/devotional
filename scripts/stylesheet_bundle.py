@@ -6,6 +6,8 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+READER_HUB_STYLE = "stylesheets/hdc-reader-hub-family.css"
+
 LINK = re.compile(r'<link\b[^>]*>', re.I)
 CSS_URL = re.compile(r'url\(\s*(?:([\'"])(.*?)\1|([^)]*?))\s*\)', re.I | re.S)
 
@@ -76,8 +78,17 @@ def publish_bundle(site, site_path='/'):
         # document. Avoid rewriting it or weakening the cascade gate elsewhere.
         if target.relative_to(site).as_posix() == 'assets/scripture-companion/recitation-studio.html' and not links:
             continue
-        if [name for _, name in links] != names:
-            raise ValueError('Unexpected stylesheet cascade: ' + target.relative_to(site).as_posix())
+        page = target.relative_to(site).as_posix()
+        cascade = [name for _, name in links]
+        # The direct Reader landing hub alone has an approved trailing stylesheet.
+        # Keep it outside the unchanged global bundle, in exact cascade order.
+        # Any extra style, order variation, or use on a chapter still fails closed.
+        if page == 'reader/index.html' and cascade == names + [READER_HUB_STYLE]:
+            if not (site / READER_HUB_STYLE).is_file():
+                raise ValueError('Missing approved direct Reader stylesheet')
+            links = links[:-1]
+        elif cascade != names:
+            raise ValueError('Unexpected stylesheet cascade: ' + page)
         first = links[0][0].start()
         # Stable origin-local root paths survive instant pushState without
         # reassigning the already loaded shared stylesheet; also valid in the

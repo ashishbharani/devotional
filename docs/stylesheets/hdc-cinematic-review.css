@@ -1617,3 +1617,25 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
   min-inline-size:44px;min-block-size:44px;
  }
 }
+
+/* Reserve the default English compact utility slots before deferred controls mount.
+   Keep the established multilingual/enlarged-text responsive reflow, visual and DOM/keyboard order. */
+@media(max-width:600px){
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>.abp-a11y-btn{grid-row:2;grid-column:1}
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>.md-header__option{grid-row:2;grid-column:2}
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>.hdc-install-header{grid-row:2;grid-column:3}
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>label.md-header__button[for="__search"]{grid-row:2;grid-column:4}
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>:is(.abp-account,.ll-header-sign-in){grid-row:2;grid-column:5}
+}
+@media(max-width:600px){
+ /* A blank, non-semantic space reserves the visible words before deferred
+    translation/utility initialization, without duplicating accessible labels. */
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]):not(:has(.hdc-compact-utility-label))::after{content:"";display:block;width:100%;height:calc(28.8px * var(--abp-scale,1));flex:none;pointer-events:none}
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header label.md-header__button[for="__search"]:not([hidden]):not(:has(.hdc-compact-utility-label))::after{content:"";display:block;width:100%;height:calc(14.4px * var(--abp-scale,1));flex:none;pointer-events:none}
+}
+@media(max-width:600px){
+ /* Material leaves its mobile search wrapper as an in-flow zero-height grid
+    item after initialization. Anchor it to its own search-control slot rather
+    than creating an empty implicit third row and a 4px extra grid gap. */
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>.md-search{grid-row:2;grid-column:4;min-height:0}
+}

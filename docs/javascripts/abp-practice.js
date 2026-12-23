@@ -85,6 +85,7 @@
       location.assign(new URL(r.path + '#' + r.prefix + n, siteRoot).href);
     }, {signal});
     sync();
+    if (form.hasAttribute("data-reader-hub-static")) group.disabled = false;
     form.hidden = false;
   }
   function initReaderHub() {
