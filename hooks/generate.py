@@ -42,7 +42,10 @@ from scripts.search_index import build_search, lite_search_transport  # noqa: E4
 from hooks.royal_home import hero, discovery, closing, daily_darshan, home_destinations  # noqa: E402
 from hooks.exact_find import build_shards  # noqa: E402
 from hooks.deity_art import approved_portrait, portrait as deity_portrait  # noqa: E402
-from hooks.devotional_artwork import category_profile, category_profile_asset, category_profile_thumbnail  # noqa: E402
+from hooks.devotional_artwork import (  # noqa: E402
+    category_profile, category_profile_asset, category_profile_thumbnail,
+    deity_browse_controls, deity_browse_pager, defer_deity_thumbnail,
+)
 from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E402
 from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
@@ -1100,7 +1103,10 @@ def page_category(c):
         f'<p class="abp-lede" markdown="0">{fmt(c["works_stated"])} <span data-i18n="works">works</span> · {fmt(len(c["merged"]))} groups · '
         f'{fmt(c["sections_stated"])} <span data-i18n="sections">sections</span></p>\n'
     )
-    out.append('<div class="abp-subindex" markdown="0">')
+    deity_browser = c["num"] == 1 and round1_preview_enabled()
+    if deity_browser:
+        out.append(deity_browse_controls("category"))
+    out.append('<div class="abp-subindex"' + (' data-deity-grid="category"' if deity_browser else '') + ' markdown="0">')
     for g in c["merged"]:
         chips = "".join(
             f'<a href="{rel(c["url"], f["url"])}#{f["anchor"]}"><span data-transliterate-ui>{esc(f["name"])}</span>'
@@ -1108,13 +1114,25 @@ def page_category(c):
             for f in g["forms"]
         )
         parts = f' · {len(g["parts"])} pages' if len(g["parts"]) > 1 else ""
+        portrait = category_group_portrait(c, g)
+        browser_attrs = ""
+        if deity_browser:
+            slug = g["url"].rstrip("/").split("/")[-1]
+            profile = category_profile(g["url"])
+            versions = (1 + bool(profile["original"]) + bool(profile.get("featured"))) if profile else int(bool(portrait))
+            name = esc(g["name"] + " " + slug.replace("-", " "))
+            browser_attrs = (f' id="deity-card-{esc(slug)}" tabindex="-1" '
+                             f'data-gallery-name="{name}" data-gallery-variants="{versions}"')
+            portrait = defer_deity_thumbnail(portrait) if portrait else '<span class="dhc-deity-no-art">No artwork yet</span>'
         out.append(
-            f'<section class="abp-group"><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
-            + category_group_portrait(c, g)
+            f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
+            + portrait
             + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} works{parts}</small></a></h2>'
             f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
         )
     out.append("</div>\n")
+    if deity_browser:
+        out.append(deity_browse_pager("category"))
     return "\n".join(out)
 
 

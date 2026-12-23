@@ -147,6 +147,8 @@ jobs:
           node scripts/test_favourites_links_browser.mjs
           node scripts/test_category_taxonomy_browser.mjs
           node scripts/test_round1_practice_browser.mjs
+          uv run python scripts/test_deity_browse_markup.py
+          node scripts/test_deity_browse_browser.mjs
           node scripts/test_tools_frame_browser.mjs
           node scripts/test_room_cohesion_browser.mjs
           node scripts/test_reader_hub_family_browser.mjs

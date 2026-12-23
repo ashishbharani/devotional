@@ -30,6 +30,7 @@ try{
   const p=await c.newPage();
   const category1='categories/01-deities-sub-deities-and-divine-forms/';
   assert.equal((await p.goto(base+category1)).status(),200);
+  await p.locator('[data-deity-browser=category]').waitFor({state:'visible'});
   const durgaTile=p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/durga-640.webp"]')});
   const ganeshaTile=p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/ganesha-640.webp"]')});
   assert.equal(await durgaTile.count(),1);
@@ -97,10 +98,19 @@ try{
   const venk = 'venkateshwara-balaji-srinivasa';
   const featured = venk+'-lifelike-2026-12-21';
   await p.goto(base+category1);
+  await p.locator('[data-deity-browser=category]').waitFor({state:'visible'});
   for (const slug of [...decemberSubjects,venk]) {
    const asset = slug===venk?featured:slug;
-   const listing = p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/'+asset+'-256.webp"]')});
+   const expected = '/deity-gallery/'+asset+'-256.webp';
+   // The approved identity is still uniquely present in the complete DOM,
+   // but only the current page hydrates its thumbnail source. Reveal each
+   // actual approved portrait with the same search a visitor would use.
+   const listing = p.locator('a.abp-group__bar').filter({has:p.locator('img[data-deity-src$="'+expected+'"]')});
    assert.equal(await listing.count(),1);
+   await p.locator('[data-gallery-search]').fill(slug.replaceAll('-',' '));
+   await listing.waitFor({state:'visible'});
+   const portrait = listing.locator('img[data-deity-src$="'+expected+'"]');
+   assert((await portrait.getAttribute('src')).endsWith(expected));
   }
   if(width===320||width===1440){
    for(const slug of decemberSubjects) {
@@ -443,7 +453,7 @@ async function checkUnifiedGallery() {
       assert.equal(await cards.count(), rows.length);
       assert.deepEqual((await cards.evaluateAll(nodes => nodes.map(n => n.id))).sort(),
         rows.map(row => 'gallery-card-' + row.gallery).sort());
-      assert.equal(await cards.locator('img[loading=lazy]').count(), rows.length);
+      assert.equal(await cards.locator(javaScriptEnabled ? 'img[data-deity-src][loading=lazy]' : 'noscript img[src][loading=lazy]').count(), rows.length);
       assert.equal(await cards.evaluateAll(nodes => nodes.reduce((sum, n) => sum + Number(n.dataset.galleryVariants), 0)), total);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       if (!javaScriptEnabled) {
@@ -456,11 +466,14 @@ async function checkUnifiedGallery() {
       const versions = panel.locator('[data-gallery-versions]');
       const count = panel.locator('[data-gallery-count]');
       assert.equal(await count.innerText(), `${rows.length} of ${rows.length} deities · ${total} artwork versions`);
+      assert.equal(await cards.filter({visible: true}).count(), 15);
       assert((await search.boundingBox()).height >= 44);
       await versions.selectOption('multiple');
-      assert.equal(await cards.filter({visible: true}).count(), multiple);
+      assert.equal(await cards.filter({visible: true}).count(), Math.min(15, multiple));
+      assert.match(await count.innerText(), new RegExp(`^${multiple} of ${rows.length} deities`));
       await versions.selectOption('single');
-      assert.equal(await cards.filter({visible: true}).count(), rows.length - multiple);
+      assert.equal(await cards.filter({visible: true}).count(), Math.min(15, rows.length - multiple));
+      assert.match(await count.innerText(), new RegExp(`^${rows.length - multiple} of ${rows.length} deities`));
       await search.fill('Shantadurga');
       const shanta = page.locator('#gallery-card-shantadurga');
       assert.equal(await cards.filter({visible: true}).count(), 1);
@@ -468,7 +481,9 @@ async function checkUnifiedGallery() {
       await search.fill('not-an-artwork-20261223');
       assert.match(await count.innerText(), /No artwork matches/);
       await panel.locator('[data-gallery-reset]').click();
-      assert.equal(await cards.filter({visible: true}).count(), rows.length);
+      assert.equal(await cards.filter({visible: true}).count(), 15);
+      assert.equal(await count.innerText(), `${rows.length} of ${rows.length} deities · ${total} artwork versions`);
+      await search.fill('Shantadurga');
       await shanta.getByRole('link').click();
       await page.waitForURL(gallery + 'shantadurga/');
       const stage = page.locator('.dhc-art-stage');
@@ -506,6 +521,7 @@ async function checkGalleryReturn() {
         const fragment = '#gallery-card-' + slug;
         if (slug === 'durga') {
           await page.goto(base + gallery);
+          if (javaScriptEnabled) await page.locator('[data-gallery-search]').fill(name);
           await page.getByRole('link', {name: 'View ' + name, exact: true}).press('Enter');
         } else {
           await page.goto(detail);
@@ -586,6 +602,9 @@ async function checkGalleryHistory() {
         const id = 'gallery-card-' + slug;
         const heading = page.getByRole('heading', {name, exact: true, level: 1});
         const link = page.locator('#' + id).getByRole('link', {name: 'View ' + name, exact: true});
+        // Locate the deity with the real directory search; the full collection
+        // remains in DOM, but off-page cards are intentionally hidden.
+        await page.locator('[data-gallery-search]').fill(name);
         await link.scrollIntoViewIfNeeded();
         const before = await page.evaluate(() => history.length);
         if (slug === 'shantadurga') await link.press('Enter');

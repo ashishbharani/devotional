@@ -1,0 +1,49 @@
+"""Fail closed on artwork inventory, page sizes, and thumbnail-only native fallback."""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from hooks.devotional_artwork import (  # noqa: E402
+    _artwork_collection, _unified_gallery, category_profile_asset,
+    category_profile_thumbnail, defer_deity_thumbnail, deity_browse_controls,
+)
+
+
+class DeityBrowseMarkup(unittest.TestCase):
+    def test_gallery_inventory_and_exact_lazy_fallback(self):
+        rows = _artwork_collection()
+        body = _unified_gallery(rows)
+        self.assertEqual(body.count('data-gallery-name='), len(rows))
+        self.assertEqual(body.count('data-deity-src='), len(rows))
+        self.assertEqual(body.count('<noscript>'), len(rows))
+        self.assertNotIn('-1254.webp', body)
+        self.assertNotIn('srcset=', body)
+        for row in rows:
+            slug = row['gallery']
+            card = re.search(rf'<figure id="gallery-card-{re.escape(slug)}".*?</figure>', body, re.S)
+            self.assertIsNotNone(card)
+            thumbnail = f'../../assets/images/deity-gallery/{category_profile_asset(row)}-{category_profile_thumbnail(row)}.webp'
+            self.assertIn(f'data-deity-src="{thumbnail}"', card.group())
+            self.assertIn(f'<noscript><img src="{thumbnail}"', card.group())
+            self.assertEqual(card.group().count(f'href="{slug}/"'), 1)
+
+    def test_exact_options_and_future_legacy_srcset_protection(self):
+        for mode in ('gallery', 'category'):
+            panel = deity_browse_controls(mode)
+            sizes = re.search(r'<select data-browse-size>(.*?)</select>', panel).group(1)
+            self.assertEqual(re.findall(r'value="(\d+)"', sizes), ['10', '15', '25', '30', '50'])
+            self.assertIn('value="15" selected', sizes)
+            self.assertIn('value="thumbnails"', panel)
+            self.assertIn('value="list"', panel)
+            self.assertEqual('value="missing"' in panel, mode == 'category')
+        deferred = defer_deity_thumbnail('<img src="approved-640.webp" srcset="approved-640.webp 640w, approved-1254.webp 1254w" sizes="100vw" loading="lazy" alt="Original">')
+        self.assertNotIn('1254', deferred)
+        self.assertIn('data-deity-src="approved-640.webp"', deferred)
+        self.assertIn('<noscript><img src="approved-640.webp" loading="lazy" alt="Original">', deferred)
+
+
+if __name__ == '__main__':
+    unittest.main()
