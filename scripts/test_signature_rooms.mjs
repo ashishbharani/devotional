@@ -87,7 +87,18 @@ async function testTabLabelCentering(){
    const page=await ctx.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
    let current=null;
    for(const [route,selector,label] of required){
-    if(current!==route){assert.equal((await page.goto(base+route,{waitUntil:'load'})).status(),200);current=route;}
+    if(current!==route){
+     const target=new URL(route,base),previous=new URL(page.url());
+     const response=await page.goto(target.href,{waitUntil:'load'});
+     if(response)assert.equal(response.status(),200);
+     else {
+      assert.equal(previous.origin+previous.pathname+previous.search,target.origin+target.pathname+target.search,'null response only for same-document fragment navigation');
+      assert(target.hash,'expected a fragment navigation');
+     }
+     assert.equal(page.url(),target.href);
+     if(target.hash)await page.waitForFunction(room=>document.documentElement.dataset.roomActive===room,target.hash.slice(1));
+     current=route;
+    }
     if(!route.startsWith('#'))await page.waitForFunction(()=>document.querySelector('[data-panchang-status]')?.dataset.state==='ready',null,{timeout:30000});
     await page.evaluate(()=>document.fonts.ready);
     const loc=page.locator(selector).filter({hasText:label}).first();
