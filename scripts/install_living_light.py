@@ -144,7 +144,7 @@ def install(site):
     # Approved Panchang hero has its own demand-only scoped loader/runtime.
     # The existing sky wrapper and original immutable native artwork are
     # already version-pinned by the Home/Find payload and offline graph.
-    panchang_runtime = ("javascripts/hdc-panchang-hero-loader.js", "javascripts/hdc-panchang-hero-motion.js", "stylesheets/hdc-panchang-hero-motion.css")
+    panchang_runtime = ("javascripts/hdc-panchang-hero-loader.js", "javascripts/hdc-panchang-hero-motion.js", "stylesheets/hdc-panchang-hero-motion.css", "assets/panchang/cloud-sourcegrade-640.webp", "assets/panchang/cloud-sourcegrade-1024.webp")
     if 'h==="#panchang"?"panchang"' not in new:
         raise ValueError("Missing explicitly scoped Panchang hero gate")
     panchang_payload = [(site / path).read_bytes() for path in panchang_runtime]

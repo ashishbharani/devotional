@@ -102,7 +102,19 @@
   // Only existing water pixels and small actual flame tips move; neither
   // architecture, priests, visitors nor the boat move.
   const aartiColor=`
-    uniform vec3 colorGrade; uniform float reflectionKeep; uniform float dayNeutral; uniform vec3 cloudGrade; uniform sampler2D quietSurface; uniform float ritualOverlay,ritualActive,gatherProgress; uniform sampler2D activitySurface; uniform float bathersVisible,boatsVisible,activityPhase; uniform sampler2D pujaSurface; uniform float pujaVisible;
+    uniform vec3 colorGrade; uniform float reflectionKeep; uniform float dayNeutral; uniform vec3 cloudGrade; uniform sampler2D quietSurface; uniform float ritualOverlay,ritualActive,gatherProgress; uniform sampler2D activitySurface; uniform float bathersVisible,boatsVisible,activityPhase; uniform sampler2D pujaSurface; uniform float pujaVisible; uniform float moonGlint,solarGlint;
+    vec3 ambientTone(vec3 rgb,vec2 p){
+      float warm=max(0.,rgb.r-rgb.b);
+      float bright=smoothstep(.60,.90,rgb.r)*smoothstep(.16,.43,warm);
+      float stone=smoothstep(.12,.25,p.y)*(1.-smoothstep(.56,.69,p.x));
+      // Neutral diffuse daylight, only on the warm stone and corresponding
+      // people/source surfaces; retain saturated flame highlights.
+      return rgb+vec3(-.105,.025,.115)*warm*dayNeutral*stone*(1.-bright*.62);
+    }
+    vec3 quietPixel(vec2 p){
+      vec2 u=vec2(p.x,1.-p.y);
+      return ritualOverlay>.5?texture2D(quietSurface,u).rgb:texture2D(surface,u).rgb;
+    }
     // The two accepted-source paintings share the same registered landmarks.
     // Keep the quiet original pixels outside the actual ceremony and its
     // reflections; temple, sky, horizon, boat and foreground never switch.
@@ -135,7 +147,7 @@
         audience*=1.-max(max(front,upper),max(standing,farther));
       }
       float stage=clamp((x-.12)*1.32+(.64-y)*.35,0.,.82);
-      float arrival=smoothstep(stage,stage+.17,gatherProgress)*audience;
+      float arrival=smoothstep(stage,stage+.065,gatherProgress)*audience;
       float blend=ritualActive>.5?max(ritual,reflection):arrival;
       if(blend<=0.)return texture2D(quietSurface,p).rgb;
       if(blend>=1.)return texture2D(surface,p).rgb;
@@ -152,7 +164,10 @@
       // reflected water and submerged body stay anchored. No full-scene bob.
       float m=activityMask(p,center,size);
       float pin=1.-smoothstep(center.y+size.y*.35,center.y+size.y*.92,p.y);
-      float dip=.5-.5*cos(activityPhase*3.+cycle);
+      float wave=.5-.5*cos(activityPhase*3.+cycle+.14*sin(activityPhase*2.+cycle));
+      // Ease through both the upright posture and the waterline, with a short
+      // natural dwell. Separate source people retain their own phase.
+      float dip=wave*wave*(3.-2.*wave);
       return m*pin*offset*dip;
     }
     vec4 boatPatch(vec2 p,vec2 center,vec2 size,vec2 displacement,bool row){
@@ -170,8 +185,17 @@
         float oar=activityMask(at,vec2(.926,.716),vec2(.020,.022))*smoothstep(.001,.009,length(q));
         at=mix(at,moved,oar);
       }
-      vec3 rgb=texture2D(activitySurface,vec2(at.x,1.-at.y)).rgb;
-      return vec4(rgb*colorGrade,a);
+      vec3 src=texture2D(activitySurface,vec2(at.x,1.-at.y)).rgb;
+      vec3 ref=quietPixel(at);
+      vec3 diff=abs(src-ref);
+      // Derive the moving silhouette from actual registered source pixels,
+      // not a traveling oval of painted water. Feather only genuine contrast
+      // and the attached wake/reflection, with a softer lower-water threshold.
+      float delta=max(diff.r,max(diff.g,diff.b));
+      float below=smoothstep(center.y,center.y+size.y*.62,at.y);
+      float cut=smoothstep(mix(.028,.018,below),mix(.135,.092,below),delta);
+      a*=cut;
+      return vec4(ambientTone(src,at)*colorGrade,a);
     }
     float groupBox(vec2 p,vec2 lo,vec2 hi,vec2 feather){
       vec2 a=smoothstep(lo-feather,lo,p)*(1.-smoothstep(hi,hi+feather,p));return a.x*a.y;
@@ -201,11 +225,11 @@
     }
     vec4 pujaLayer(vec2 uv){
       vec2 p=vec2(uv.x,1.-uv.y);float m=pujaMask(p);if(m<=0.)return vec4(0.);
-      float swing=.22*sin(activityPhase*3.);
+      float swing=.19*(sin(activityPhase*3.)+.12*sin(activityPhase*6.));
       vec3 a=offeringArm(p,vec2(.166,.644),vec2(.199,.651),swing,.012);
-      vec3 b=offeringArm(p,vec2(.182,.493),vec2(.201,.470),swing*.83,.012);
-      vec3 c=offeringArm(p,vec2(.290,.458),vec2(.306,.441),swing*.72,.009);
-      vec3 d=offeringArm(p,vec2(.345,.555),vec2(.366,.561),swing*.91,.010);d.z*=1.-ritualActive;
+      vec3 b=offeringArm(p,vec2(.182,.493),vec2(.201,.470),.17*sin(activityPhase*3.+.64),.012);
+      vec3 c=offeringArm(p,vec2(.290,.458),vec2(.306,.441),.14*sin(activityPhase*3.+1.22),.009);
+      vec3 d=offeringArm(p,vec2(.345,.555),vec2(.366,.561),.17*sin(activityPhase*3.+2.1),.010);d.z*=1.-ritualActive;
       vec3 best=a;if(b.z>best.z)best=b;if(c.z>best.z)best=c;if(d.z>best.z)best=d;
       vec2 at=mix(p,best.xy,best.z);
       vec3 rgb=texture2D(pujaSurface,vec2(at.x,1.-at.y)).rgb;
@@ -213,7 +237,7 @@
            (1.-ritualActive)*activityMask(p,vec2(.378,.570),vec2(.011,.018)));
       float hot=smoothstep(.35,.70,rgb.r)*smoothstep(.11,.38,rgb.r-rgb.b);
       vec3 light=rgb*(1.+glow*hot*(.10+.28*(.5+.5*sin(activityPhase*17.+p.y*70.))));
-      return vec4(mix(light*colorGrade,light,glow*hot*.85),m);
+      return vec4(mix(ambientTone(light,p)*colorGrade,light,glow*hot*.85),m);
     }
     vec4 activityLayer(vec2 uv){
       vec2 p=vec2(uv.x,1.-uv.y);
@@ -230,7 +254,7 @@
         // The two painted streams of offered water ripple down from hands.
         float stream=activityMask(p,vec2(.493,.665),vec2(.015,.044))+activityMask(p,vec2(.499,.714),vec2(.012,.026));
         vec2 at=p+vec2(.0012*sin(activityPhase*3.+p.y*50.)*water+.0018*sin(activityPhase*8.+p.y*100.)*min(stream,1.),-dip);
-        if(m>0.)result=vec4(texture2D(activitySurface,vec2(at.x,1.-at.y)).rgb*colorGrade,m);
+        if(m>0.)result=vec4(ambientTone(texture2D(activitySurface,vec2(at.x,1.-at.y)).rgb,at)*colorGrade,m);
       }
       if(boatsVisible>.5){
         vec4 a=boatPatch(p,vec2(.729,.632),vec2(.043,.031),vec2(.025*sin(activityPhase),.0035*sin(activityPhase*2.)),false);
@@ -254,6 +278,7 @@
     vec3 aartiBase(vec2 p){
       float x=p.x,y=1.-p.y;
       vec3 rgb=matchedRaw(p);
+      rgb=ambientTone(rgb,vec2(x,y));
       float m=1.-smoothstep(.008,.025,length(vec2(x-.762,(y-.469)*.563)));
       if(m>0.)rgb=mix(rgb,matchedRaw(vec2(clamp(x-.035,.001,.999),p.y)),m);
       // The ceremony's amber lamps remain warm; restrain only the sunset
@@ -264,7 +289,107 @@
       float amber=max(0.,rgb.r-rgb.b)*dayNeutral*skyMask;
       rgb+=vec3(-.25,.12,.35)*amber;
       float lamp=smoothstep(.22,.6,rgb.r-rgb.b)*smoothstep(.5,.9,rgb.r);
-      return mix(rgb*colorGrade*mix(vec3(1.),cloudGrade,skyMask),rgb,lamp*.92*(1.-skyMask));
+      vec2 q=vec2(x,y);float whiteHot=smoothstep(.59,.86,dot(rgb,vec3(.21,.72,.07)));
+      if(whiteHot>0.&&x<.67&&y>.24){
+       float zone=max(max(activityMask(q,vec2(.185,.887),vec2(.011,.027)),activityMask(q,vec2(.206,.866),vec2(.011,.027))),activityMask(q,vec2(.223,.847),vec2(.011,.027)));
+       zone=max(zone,activityMask(q,vec2(.277,.324),vec2(.009,.017)));
+       zone=max(zone,max(activityMask(q,vec2(.310,.371),vec2(.008,.014)),activityMask(q,vec2(.356,.371),vec2(.008,.014))));
+       zone=max(zone,activityMask(q,vec2(.400,.452),vec2(.010,.018)));
+       if(pujaVisible>.5){zone=max(zone,max(activityMask(q,vec2(.208,.689),vec2(.013,.020)),activityMask(q,vec2(.378,.570),vec2(.011,.018))));}
+       if(ritualActive>.5){
+        zone=max(zone,activityMask(q,vec2(.397,.452),vec2(.027,.049)));
+        zone=max(zone,activityMask(q,vec2(.468,.498),vec2(.021,.039)));
+        zone=max(zone,activityMask(q,vec2(.502,.519),vec2(.016,.032)));
+        zone=max(zone,activityMask(q,vec2(.551,.548),vec2(.015,.029)));
+        zone=max(zone,activityMask(q,vec2(.595,.566),vec2(.066,.023)));
+       }
+       lamp=max(lamp,whiteHot*zone);
+      }
+      vec3 lit=mix(rgb*colorGrade*mix(vec3(1.),cloudGrade,skyMask),rgb,lamp*.97*(1.-skyMask));
+      return lit;
+    }
+    float organicFlicker(float phase,float seed){
+      return .70+.17*sin(phase*11.+seed)+.085*sin(phase*19.+seed*1.8)+.045*sin(phase*31.+seed*.8);
+    }
+    float diyaMask(vec2 p,vec2 center){
+      return activityMask(p,center,vec2(.010,.027))*(1.-smoothstep(center.y+.010,center.y+.025,p.y));
+    }
+    vec4 diyaTip(vec2 p,vec2 center,float phase,float seed){
+      float m=diyaMask(p,center);
+      if(m<=0.)return vec4(0.);
+      float pin=1.-smoothstep(center.y,center.y+.020,p.y);
+      // Tip moves with a mild breeze; wick and actual bronze vessel never do.
+      vec2 at=p+vec2(.0022*sin(phase*5.+seed)+.0008*sin(phase*13.+seed),.0013*sin(phase*9.+seed))*pin;
+      vec3 original=aartiBase(vec2(p.x,1.-p.y));
+      vec3 samplePixel=aartiBase(vec2(at.x,1.-at.y));
+      float warm=max(smoothstep(.065,.22,max(original.r-original.b,samplePixel.r-samplePixel.b)),smoothstep(.68,.91,original.r));
+      float hot=smoothstep(.36,.68,max(original.r,samplePixel.r));
+      float flick=organicFlicker(phase,seed);
+      vec3 fire=mix(original,samplePixel,m*.33);
+      fire*=1.+(.24*(flick-.68))*warm*hot;
+      return vec4(fire,m*warm*hot);
+    }
+    vec4 foregroundLamps(vec2 p,float phase){
+      if(p.x<.145||p.x>.255||p.y<.812)return vec4(0.);
+      vec4 a=diyaTip(p,vec2(.185,.887),phase,.8),b=diyaTip(p,vec2(.206,.866),phase,2.2),c=diyaTip(p,vec2(.223,.847),phase,4.1);
+      vec4 v=a;if(b.a>v.a)v=b;if(c.a>v.a)v=c;
+      // Existing wet-stone reflections light and dim WITH their own flame.
+      // Modulate the original warm highlight only; no synthetic flower, halo,
+      // moving lamp container or rectangular patch is introduced.
+      vec3 raw=aartiBase(vec2(p.x,1.-p.y));
+      float r0=activityMask(p,vec2(.184,.938),vec2(.025,.067));
+      float r1=activityMask(p,vec2(.207,.913),vec2(.020,.043));
+      float r2=activityMask(p,vec2(.227,.896),vec2(.017,.036));
+      float ref=max(r0,max(r1,r2));
+      float hot=smoothstep(.08,.31,raw.r-raw.b)*smoothstep(.20,.70,raw.r);
+      if(ref*hot>v.a){float f=(r0*organicFlicker(phase,.8)+r1*organicFlicker(phase,2.2)+r2*organicFlicker(phase,4.1))/max(.001,r0+r1+r2);
+       v=vec4(raw*(1.+.27*(f-.70)*hot),ref*hot);}
+      return v;
+    }
+    float wakeInfluence(vec2 p,vec2 center,vec2 travel,float size,float phase,float offset){
+      vec2 q=p-center-travel;
+      if(abs(q.x)>.12||abs(q.y)>.055)return 0.;
+      float dir=cos(activityPhase+offset);
+      // Subtle source-water wake on the trailing side, not a painted streak.
+      float trail=1.-smoothstep(.02,.116,abs(q.x));
+      float behind=smoothstep(-.006,.023,-q.x*dir);
+      float outward=abs(q.y)-(.010+.20*abs(q.x))*size;
+      float edge=exp(-pow(outward/(.006+abs(q.x)*.04),2.));
+      return behind*trail*edge*(.5+.5*sin(q.x*130.+q.y*96.-phase*5.));
+    }
+    float boatWake(vec2 p,float phase){
+      if(boatsVisible<.5)return 0.;
+      float a=wakeInfluence(p,vec2(.729,.632),vec2(.025*sin(activityPhase),.0035*sin(activityPhase*2.)),.65,phase,0.);
+      float b=wakeInfluence(p,vec2(.875,.704),vec2(.034*sin(activityPhase+.8),.0045*sin(activityPhase*2.+.8)),1.,phase,.8);
+      float c=wakeInfluence(p,vec2(.944,.592),vec2(.013*sin(activityPhase+2.1),.0015*sin(activityPhase*2.+2.1)),.45,phase,2.1);
+      return max(a,max(b,c));
+    }
+    vec3 reflectedWater(vec3 rgb,vec2 p,float depth,float phase,float wake){
+      if(p.y<.60||p.x<.56)return rgb;
+      float luma=dot(rgb,vec3(.2126,.7152,.0722));
+      float crest=smoothstep(.24,.67,luma);
+      float wave=.5+.5*sin(p.y*132.+p.x*12.-phase*5.+.40*sin(p.y*46.+phase*3.));
+      float fine=.5+.5*sin(p.y*207.-p.x*8.+phase*7.);
+      float ridge=crest*(.22+.78*wave)*(.60+.40*fine);
+      float width=.018+.071*depth;
+      float sunBeam=exp(-pow((p.x-.761)/width,2.))*solarGlint;
+      float moonBeam=exp(-pow((p.x-.800)/(width*.80),2.))*moonGlint;
+      vec3 added=vec3(1.,.72,.31)*sunBeam+vec3(.58,.76,1.)*moonBeam;
+      // Reflect actual source wave crests; no generic floating particles.
+      return clamp(rgb+added*ridge*.12+rgb*wake*.045,0.,1.);
+    }
+    vec4 sourceSmoke(vec2 p,float phase){
+      if(ritualActive<.5)return vec4(0.);
+      float m=max(activityMask(p,vec2(.415,.633),vec2(.026,.064)),activityMask(p,vec2(.429,.468),vec2(.034,.045)));
+      if(m<=0.)return vec4(0.);
+      vec3 original=matchedRaw(vec2(p.x,1.-p.y));
+      vec3 clean=quietPixel(p);
+      float delta=max(max(abs(original.r-clean.r),abs(original.g-clean.g)),abs(original.b-clean.b));
+      float sat=max(original.r,max(original.g,original.b))-min(original.r,min(original.g,original.b));
+      // True source plume texture only, soft low-chroma highlights and tiny advection.
+      float fog=m*smoothstep(.025,.12,delta)*(1.-smoothstep(.12,.28,sat))*smoothstep(.20,.58,dot(original,vec3(.21,.72,.07)));
+      vec2 at=p+vec2(.0027*sin(phase*2.+p.y*19.),.0035*sin(phase*3.+p.x*21.));
+      return vec4(aartiBase(vec2(at.x,1.-at.y)),fog*.52);
     }`;
   const aartiStatic=`precision mediump float; varying vec2 uv; uniform sampler2D surface;
     ${aartiColor} void main(){vec4 a=activityLayer(uv);gl_FragColor=vec4(mix(aartiBase(uv),a.rgb,a.a),1.);}`;
@@ -275,15 +400,18 @@
       float shore=mix(.57,.81,smoothstep(.61,1.,y));
       float mask=smoothstep(.605,.638,y)*smoothstep(shore,shore+.035,x)*smoothstep(.035,.065,length(vec2(x-.854,(y-.594)*.65)));
       float depth=smoothstep(.61,1.,y);
-      float dx=(.006+.010*depth)*sin(y*68.-phase*3.)+(.002+.003*depth)*sin(y*122.+x*8.-phase*5.);
-      float dy=(.0013+.0014*depth)*sin(y*58.+x*16.-phase*3.);
-      vec3 river=aartiBase(clamp(vec2(x+dx,uv.y+dy),.001,.999));
+      float wake=boatWake(vec2(x,y),phase);
+      float dx=(.003+.006*depth)*sin(y*68.-phase*3.)+(.0015+.0020*depth)*sin(y*122.+x*8.-phase*5.)+.0015*wake*sin(y*130.+phase*5.);
+      float dy=(.0008+.0012*depth)*sin(y*58.+x*16.-phase*3.)+.0010*wake;
+      vec3 river=reflectedWater(aartiBase(clamp(vec2(x+dx,uv.y+dy),.001,.999)),vec2(x,y),depth,phase,wake);
       float skyMask=smoothstep(.53,.63,x)*(1.-smoothstep(.32,.40,y))*smoothstep(.025,.085,y);
       vec3 sky=aartiBase(vec2(clamp(x+.010*sin(phase)+.004*sin(phase*2.+y*8.),.50,.999),uv.y));
       vec4 act=activityLayer(uv);float cover=activityCover(uv);
       vec3 moving=mix(river,sky,step(mask,skyMask));
       if(cover>0.||act.a>0.)moving=mix(aartiBase(uv),moving,max(mask,skyMask));
-      gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(max(mask,skyMask),max(cover,act.a)));
+      vec4 lamps=foregroundLamps(vec2(x,y),phase);
+      vec3 color=mix(moving,act.rgb,act.a);color=mix(color,lamps.rgb,lamps.a);
+      gl_FragColor=vec4(color,max(max(mask,skyMask),max(max(cover,act.a),lamps.a)));
     }`;
   const aartiMotion=`precision mediump float; varying vec2 uv; uniform sampler2D surface; uniform float phase;
     ${aartiColor}
@@ -308,15 +436,18 @@
       // Preserve the little boat and its shadow exactly.
       mask*=smoothstep(.032,.065,length(vec2(x-.854,(y-.594)*.65)));
       float depth=smoothstep(.61,1.,y);
-      float dx=(.006+.010*depth)*sin(y*68.-phase*3.)+(.002+.003*depth)*sin(y*122.+x*8.-phase*5.);
-      float dy=(.0013+.0014*depth)*sin(y*58.+x*16.-phase*3.);
-      vec3 river=aartiBase(clamp(vec2(x+dx,uv.y+dy),.001,.999));
+      float wake=boatWake(vec2(x,y),phase);
+      float dx=(.003+.006*depth)*sin(y*68.-phase*3.)+(.0015+.0020*depth)*sin(y*122.+x*8.-phase*5.)+.0015*wake*sin(y*130.+phase*5.);
+      float dy=(.0008+.0012*depth)*sin(y*58.+x*16.-phase*3.)+.0010*wake;
+      vec3 river=reflectedWater(aartiBase(clamp(vec2(x+dx,uv.y+dy),.001,.999)),vec2(x,y),depth,phase,wake);
       vec2 p=vec2(x,y);
-      float swing=.34*sin(phase)*ritualActive;
+      // Deliberate, coordinated sweep with gentle acceleration near each
+      // turnaround, not abrupt jerks. Farther priests lag only a fraction.
+      float swing=.34*(sin(phase)+.11*sin(phase*3.))*ritualActive;
       vec3 arm0=arm(p,vec2(.363,.514),vec2(.385,.501),vec2(.396,.474),vec2(.022,.048),swing);
-      vec3 arm1=arm(p,vec2(.444,.544),vec2(.459,.529),vec2(.467,.511),vec2(.017,.040),swing*.94);
-      vec3 arm2=arm(p,vec2(.486,.560),vec2(.495,.547),vec2(.502,.538),vec2(.014,.033),swing*.84);
-      vec3 arm3=arm(p,vec2(.517,.575),vec2(.526,.560),vec2(.525,.550),vec2(.011,.025),swing*.70);
+      vec3 arm1=arm(p,vec2(.444,.544),vec2(.459,.529),vec2(.467,.511),vec2(.017,.040),.32*(sin(phase-.055)+.11*sin((phase-.055)*3.))*ritualActive);
+      vec3 arm2=arm(p,vec2(.486,.560),vec2(.495,.547),vec2(.502,.538),vec2(.014,.033),.29*(sin(phase-.09)+.11*sin((phase-.09)*3.))*ritualActive);
+      vec3 arm3=arm(p,vec2(.517,.575),vec2(.526,.560),vec2(.525,.550),vec2(.011,.025),.24*(sin(phase-.13)+.11*sin((phase-.13)*3.))*ritualActive);
       vec3 swingMap=arm0;
       if(arm1.z>swingMap.z)swingMap=arm1;
       if(arm2.z>swingMap.z)swingMap=arm2;
@@ -328,13 +459,15 @@
       float c=nearLamp(movingP,vec2(.502,.522),.014)*(0.5+0.5*sin(phase*8.));
       float d=nearLamp(movingP,vec2(.552,.546),.011)*(0.5+0.5*sin(phase*11.));
       float lamp=max(max(a,b),max(c,d))*ritualActive;
-      vec3 rgb=aartiBase(vec2(movingP.x,1.-movingP.y)),fire=rgb*(1.+lamp*.38);
+      vec3 rgb=aartiBase(vec2(movingP.x,1.-movingP.y)),fire=rgb*(1.+lamp*.28*(.68+.32*organicFlicker(phase,1.7)));
       float flame=lamp*smoothstep(.28,.65,rgb.r)*smoothstep(.15,.38,rgb.r-rgb.b);
       float moving=max(flame,swingMap.z);
       vec4 act=activityLayer(uv);float cover=activityCover(uv);
       vec3 scene=mix(fire,river,step(moving,mask));
       if(cover>0.||act.a>0.)scene=mix(aartiBase(uv),scene,max(mask,moving));
-      gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(max(mask,moving),max(cover,act.a)));
+      vec4 lamps=foregroundLamps(p,phase),smoke=sourceSmoke(p,phase);
+      vec3 color=mix(scene,act.rgb,act.a);color=mix(color,lamps.rgb,lamps.a);color=mix(color,smoke.rgb,smoke.a);
+      gl_FragColor=vec4(color,max(max(mask,moving),max(max(cover,act.a),max(lamps.a,smoke.a))));
     }`;
   const skySource=`
    precision mediump float;
@@ -485,12 +618,12 @@
   }
   const puja=gl.getUniformLocation(program,"pujaVisible"),actualRitual=gl.getUniformLocation(program,"ritualActive"),gather=gl.getUniformLocation(program,"gatherProgress");
   const activityTime=gl.getUniformLocation(program,"activityPhase"),bath=gl.getUniformLocation(program,"bathersVisible"),boats=gl.getUniformLocation(program,"boatsVisible");
-  const phase=gl.getUniformLocation(program,"phase"),colorGrade=gl.getUniformLocation(program,"colorGrade"),suppressSun=gl.getUniformLocation(program,"suppressSun"),reflectionKeep=gl.getUniformLocation(program,"reflectionKeep"),cloudGrade=gl.getUniformLocation(program,"cloudGrade"),dayNeutral=gl.getUniformLocation(program,"dayNeutral");gl.clearColor(0,0,0,0);
+  const phase=gl.getUniformLocation(program,"phase"),colorGrade=gl.getUniformLocation(program,"colorGrade"),suppressSun=gl.getUniformLocation(program,"suppressSun"),reflectionKeep=gl.getUniformLocation(program,"reflectionKeep"),cloudGrade=gl.getUniformLocation(program,"cloudGrade"),dayNeutral=gl.getUniformLocation(program,"dayNeutral"),moonGlint=gl.getUniformLocation(program,"moonGlint"),solarGlint=gl.getUniformLocation(program,"solarGlint");gl.clearColor(0,0,0,0);
   return {
    draw(t,state){if(gl.isContextLost())return false;gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);if(quietTexture){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,quietTexture);}if(activityTexture){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,activityTexture);}if(pujaTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,pujaTexture);}gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
     if(actualRitual)gl.uniform1f(actualRitual,state?.ritualActive?1:0);if(gather)gl.uniform1f(gather,state?.gatherProgress||0);
     if(puja)gl.uniform1f(puja,pujaTexture&&state?.puja?1:0);if(activityTime)gl.uniform1f(activityTime,(t%24)*tau/24);if(bath)gl.uniform1f(bath,activityTexture&&state?.bathers?1:0);if(boats)gl.uniform1f(boats,activityTexture&&state?.boats?1:0);
-    if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},
+    if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);if(moonGlint)gl.uniform1f(moonGlint,state?.moonGlint||0);if(solarGlint)gl.uniform1f(solarGlint,state?.solarGlint||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},
    dispose(){if(pujaTexture)gl.deleteTexture(pujaTexture);if(activityTexture)gl.deleteTexture(activityTexture);if(quietTexture)gl.deleteTexture(quietTexture);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);}
   };
  }
@@ -700,7 +833,8 @@
   if(record.gradeCanvas&&!state){record.gradeCanvas.hidden=true;element.removeAttribute("data-sky-no-glow");}
   if(record.gradeCanvas&&state){
    const gc=record.gradeCanvas;for(const [k,val] of Object.entries({x,y,w,h}))gc.style.setProperty("--moon-"+k,val.toFixed(2)+"px");
-   const ss=Math.min(1.2,780/w,520/h),gw=Math.max(1,Math.round(w*ss)),gh=Math.max(1,Math.round(h*ss));
+   const fullDetail=record.scene==="welcome"&&w>=1000&&(navigator.hardwareConcurrency||8)>4&&!navigator.connection?.saveData&&!/^(slow-)?[23]g$/.test(navigator.connection?.effectiveType||"");
+   const ss=Math.min(1.2,(fullDetail?1672:780)/w,(fullDetail?941:520)/h),gw=Math.max(1,Math.round(w*ss)),gh=Math.max(1,Math.round(h*ss));
    if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh;}
    if(!record.gradeTexture&&!record.gradeAttempted){record.gradeAttempted=true;record.gradeTexture=buildSceneTexture(gc,source,record.activeAarti?"aarti-static":record.quietImage?.naturalWidth?"matched-quiet-static":record.scene+"-static",record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage);}
    gc.hidden=!(record.gradeTexture?.draw(0,artState)||false);
@@ -857,7 +991,10 @@
   // Near the real horizon, retain its original water reflection; the
   // warm streak progressively diminishes as the Sun climbs, then vanishes.
   const reflectionKeep=state.sunAbove?Math.exp(-Math.max(0,state.sunAltitude)/12):0;
-  return {...state,grade,cloudGrade,suppressSun:1,reflectionKeep};
+  const moonVisible=bodyPositions(scene,state).showMoon;
+  const moonGlint=scene==="welcome"&&moonVisible&&!state.sunAbove?state.phaseFraction*Math.max(0,Math.sin(state.moonAltitude*Math.PI/180))*.68:0;
+  const solarGlint=scene==="welcome"&&state.sunAbove?.14+.34*reflectionKeep:0;
+  return {...state,grade,cloudGrade,suppressSun:1,reflectionKeep,moonGlint,solarGlint};
  }
  function ensureQuiet(record,element){
   if(record.scene!=="welcome"||record.quietImage||!phaseBase)return;
@@ -941,7 +1078,8 @@
    const scale=Math.min(1.35,800/w,650/h),cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
    if(record.canvas.width!==cw||record.canvas.height!==ch){record.canvas.width=cw;record.canvas.height=ch;}
    if(record.riverCanvas){
-    const rs=Math.min(1,640/w,370/h),rw=Math.max(1,Math.round(w*rs)),rh=Math.max(1,Math.round(h*rs));
+    const detail=record.scene==="welcome"&&w>=1000&&(navigator.hardwareConcurrency||8)>4&&!navigator.connection?.saveData&&!/^(slow-)?[23]g$/.test(navigator.connection?.effectiveType||"");
+    const rs=Math.min(1,(detail?960:640)/w,(detail?540:370)/h),rw=Math.max(1,Math.round(w*rs)),rh=Math.max(1,Math.round(h*rs));
     if(record.riverCanvas.width!==rw||record.riverCanvas.height!==rh){record.riverCanvas.width=rw;record.riverCanvas.height=rh;}
    }
    if(layer.getClientRects().length)layer.setAttribute("data-running","");
