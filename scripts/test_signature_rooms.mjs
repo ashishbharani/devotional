@@ -210,7 +210,19 @@ try{
      assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
      if(route==='tools/'&&width<=540){
        const intro=p.locator('.dhc-tools-intro');
-       const title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       const cinematic=await p.locator('meta[name="hdc-cinematic-review"]').count();
+       let title;
+       if(cinematic){
+         const chamber=p.locator('.dhc-tools-chamber');
+         assert.equal(await chamber.count(),1,'Approved chamber must be present in the cinematic profile');
+         title=await chamber.getByRole('heading',{name:'Royal Vedic Knowledge Chamber',level:1,exact:true}).boundingBox();
+         const chooser=p.getByRole('heading',{name:'Choose a tool',level:2,exact:true});
+         const chooserBox=await chooser.boundingBox(), chamberBox=await chamber.boundingBox();
+         assert(chooserBox&&chamberBox&&chooserBox.y>=chamberBox.y+chamberBox.height-1,
+           'Choose a tool remains visible after the approved chamber');
+       } else {
+         title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       }
        const description=await intro.locator('p').first().boundingBox();
        const updates=await intro.getByRole('link',{name:/what.s new on divine hindu cosmos/i}).boundingBox();
        assert(title&&description&&updates,'Tools intro title, description and updates link must be visible');

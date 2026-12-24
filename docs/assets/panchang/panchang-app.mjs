@@ -13,7 +13,7 @@ import {
   shiftDateKey,
 } from "./date-time.mjs";
 import { FESTIVAL_POLICY_NOTE, observanceNames } from "./festival-rules.mjs";
-import { formatTime, formatMoonEvent, renderTimingSections } from "./panchang-display.mjs";
+import { formatTime, formatMoonEvent, renderTimingSections, monthlyObservanceGroups, monthlyObservanceRows } from "./panchang-display.mjs";
 import { festivalList, connectFestivalList } from "./festival-list.mjs";
 import { festivalCalendar } from "./calendar-export.mjs";
 import { attachLocationControls } from "./location-controls.mjs";
@@ -371,6 +371,58 @@ async function renderFull(root, state, isCurrent = () => true) {
   if (url.href !== location.href) history.replaceState(history.state, "", url);
 }
 
+function clearCalendarObservanceIndex(root) {
+  const previous = root.querySelector("[data-calendar-observance-index]");
+  if (previous) {
+    root._calendarObservanceIndexOpen = previous.open;
+    previous.remove();
+  }
+}
+
+function renderCalendarObservanceIndex(root, monthDays, state) {
+  const rows = monthlyObservanceRows(monthDays);
+  const index = document.createElement("details");
+  index.className = "abp-panchang-calendar__observance-index";
+  index.dataset.calendarObservanceIndex = "";
+  index.open = Boolean(root._calendarObservanceIndexOpen);
+  const summary = document.createElement("summary");
+  summary.textContent = `Festivals & observances this month · ${rows.length} dates`;
+  const policy = document.createElement("p");
+  policy.textContent = `${FESTIVAL_POLICY_NOTE} Tithi markers are astronomical markers, not festival rulings.`;
+  index.append(summary, policy);
+  if (monthDays.some((day) => day.error)) {
+    const warning = document.createElement("p");
+    warning.textContent = "Some dates could not be calculated; this list is incomplete.";
+    index.append(warning);
+  }
+  if (rows.length) {
+    const list = document.createElement("ul");
+    list.setAttribute("aria-label", "Monthly festivals and astronomical markers by date");
+    for (const row of rows) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = new URL(`panchang/?date=${row.date}`, root._siteRoot).href;
+      link.textContent = longDate(row.date, state.location);
+      item.append(link);
+      for (const [label, values] of [["Festivals & vratas", row.festivals], ["Astronomical tithi markers", row.markers]]) {
+        if (!values.length) continue;
+        const group = document.createElement("p");
+        const title = document.createElement("strong");
+        title.textContent = `${label}: `;
+        group.append(title, values.join(" · "));
+        item.append(group);
+      }
+      list.append(item);
+    }
+    index.append(list);
+  } else {
+    const empty = document.createElement("p");
+    empty.textContent = "No supported festivals or tithi markers identified for the calculated dates.";
+    index.append(empty);
+  }
+  (root.querySelector(".abp-panchang-calendar__weekdays") || root.querySelector("[data-calendar-grid]")).before(index);
+}
+
 async function renderCalendar(root, state, isCurrent = () => true) {
   const monthInput = root.querySelector("[data-calendar-month]");
   const yearInput = root.querySelector("[data-calendar-year]");
@@ -388,6 +440,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   if (url.href !== location.href) history.replaceState(history.state, "", url);
   setStatus(root, "Calculating the monthly Hindu calendar…", "loading");
   const grid = root.querySelector("[data-calendar-grid]");
+  clearCalendarObservanceIndex(root);
   grid.replaceChildren();
   const first = new Date(Date.UTC(year, month - 1, 1, 12));
   const monthDays = await calculatePanchangMonth(year, month, state, (complete, total) => {
@@ -413,6 +466,19 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       const tithi = document.createElement("span");
       tithi.textContent = `${result.paksha} ${result.sunriseTithi.name} · At sunrise`;
       link.append(number, tithi);
+      const { festivals, markers } = monthlyObservanceGroups(result);
+      for (const [names, className, attribute] of [
+        [festivals, "abp-panchang-calendar__festival", "data-calendar-festival"],
+        [markers, "abp-panchang-calendar__astronomical-marker", "data-calendar-tithi-marker"],
+      ]) {
+        for (const name of names) {
+          const marker = document.createElement("small");
+          marker.className = className;
+          marker.setAttribute(attribute, "");
+          marker.textContent = name;
+          link.append(marker);
+        }
+      }
       const firstNakshatra = result.sunriseNakshatra.name;
       for (const segment of result.tithis) {
         const transition = document.createElement("small");
@@ -420,13 +486,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
         transition.textContent = `${segment.name}: ${segment.presentAtSunrise ? "until" : `from ${shortTime(segment.start, state.location, value)}; ends`} ${shortTime(segment.end, state.location, value)}${segment.skippedAtSunrise ? " · Kshaya" : ""}${segment.repeatedAtSunrise ? " · Vriddhi" : ""}`;
         link.append(transition);
       }
-      const markers = observances(result);
-      if (markers.length) {
-        const marker = document.createElement("small");
-        marker.textContent = markers.slice(0, 2).join(" · ");
-        link.append(marker);
-      }
-      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${markers.length ? `; ${markers.join(", ")}` : ""}`);
+      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${festivals.length ? `; Festivals and vratas: ${festivals.join(", ")}` : ""}${markers.length ? `; Astronomical tithi markers: ${markers.join(", ")}` : ""}`);
       const card = document.createElement("div");
       card.className = "abp-panchang-calendar__card";
       card.append(link);
@@ -455,6 +515,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       grid.append(unavailable);
     }
   }
+  renderCalendarObservanceIndex(root, monthDays, state);
   setStatus(root, `${new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(first)} calculated for ${state.location.name}.`);
 }
 
@@ -690,6 +751,7 @@ function setupConverter(root, state) {
 }
 
 function fail(root, error, retryCalculation) {
+  clearCalendarObservanceIndex(root);
   console.error("Panchang calculation failed", error);
   root.querySelectorAll("[data-panchang-field]").forEach((element) => { element.textContent = "Not available"; });
   root.querySelectorAll("[data-panchang-tithis], [data-panchang-muhurtas], [data-panchang-details], [data-panchang-additional], [data-calendar-grid]").forEach((element) => element.replaceChildren());
