@@ -13,6 +13,7 @@ await new Promise((resolve,reject)=>{
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:'+port+'/devotional/';
 const route='reader/source-explorer/';
+const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kena-upanishad","mahabharata","manache-shlok","mundaka-upanishad","narayana-upanishad","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
 try {
   for (const [width,javaScriptEnabled] of [[320,true],[768,true],[390,false]]) {
     const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:'block'});
@@ -51,7 +52,16 @@ try {
     await p.waitForURL(root+route);
     await p.getByRole('heading',{name:'Source Explorer',exact:true}).waitFor();
     const books=p.locator('details[id^="source-"]');
-    assert.equal(await books.count(),26);
+    assert.deepEqual((await books.evaluateAll(rows=>rows.map(row=>row.id.slice(7)))).sort(),expectedEditions);
+    const narayana=p.locator('#source-narayana-upanishad');
+    await narayana.locator('summary').focus();
+    await p.keyboard.press('Enter');
+    assert.equal(await narayana.getAttribute('open'),'');
+    assert.equal(await narayana.getByRole('link',{name:'CC0 1.0 Universal',exact:true}).getAttribute('href'),'https://creativecommons.org/publicdomain/zero/1.0/');
+    assert.equal(await narayana.locator('a[href="https://ambuda.org/texts/narayanatharvashiraupanishat/"]').count(),1);
+    assert.match(await narayana.textContent(),/five numbered native passages/);
+    assert.match(await narayana.textContent(),/four distinct ancillary units/);
+    assert.equal(new URL(await narayana.getByRole('link',{name:'Open Narayana Upanishad in Sacred Reader',exact:true}).getAttribute('href'),p.url()).href,root+'reader/narayana-upanishad/');
     const book=p.locator('#source-hanuman-chalisa');
     const title=book.locator('summary');
     await title.focus();
@@ -68,7 +78,9 @@ try {
     await p.waitForURL(root+'reader/');
     const editions=p.locator('[data-reader-edition]');
     const counts=await editions.count();
-    assert.equal(counts,26);
+    assert.equal(counts,expectedEditions.length);
+    assert.deepEqual((await editions.evaluateAll(rows=>rows.map(row=>row.dataset.readerEdition))).sort(),expectedEditions);
+    assert.match(await p.locator('[data-reader-edition="narayana-upanishad"] [data-reader-edition-status]').textContent(),/No reviewed translation hosted/);
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
