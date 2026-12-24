@@ -25,7 +25,7 @@ import { limbSegments, boundary, tithiIndex } from "../docs/assets/panchang/tith
 import { limbAngle, moonEvents } from "../docs/assets/panchang/astronomy.mjs";
 import { astronomy } from "../docs/assets/panchang/panchang-engine.mjs";
 import { calculateShubhMuhurtas } from "../docs/assets/panchang/muhurta.mjs";
-import { formatTime, formatMoonEvent, tithiRows, muhurtaRows } from "../docs/assets/panchang/panchang-display.mjs";
+import { formatTime, formatMoonEvent, tithiRows, muhurtaRows, monthlyObservanceGroups, monthlyObservanceRows } from "../docs/assets/panchang/panchang-display.mjs";
 import { INDEPENDENT_DAYS } from "./fixtures/panchang-independent.mjs";
 import { MOON_REFERENCES } from "./fixtures/moon-reference.mjs";
 
@@ -285,6 +285,35 @@ test("Moonrise/Moonset cross-check independent native Swiss rise/set reference",
     }
   }
   console.log(`Native lunar rise/set cross-check: ${fixtures.cases.length} cases; maximum difference ${maximumSeconds.toFixed(3)} seconds`);
+});
+
+test("monthly festival labels retain every supported name without inventing dates", async () => {
+  const fixture = { date: "2026-12-23", festivals: [{name:"A"}, {name:"B"}, {name:"C"}, {name:"A"}],
+    observances: [{name:"B"}, {name:"Purnima Tithi"}, {name:""}] };
+  assert.deepEqual(monthlyObservanceGroups(fixture), {festivals:["A","B","C"],markers:["Purnima Tithi"]});
+  assert.deepEqual(monthlyObservanceRows([{...fixture,error:true}, {date:"2026-12-24"}, fixture]),
+    [{date:fixture.date,festivals:["A","B","C"],markers:["Purnima Tithi"]}]);
+  for (const [year, month, selected] of [
+    [2026,12,settings()], [2027,1,settings()], [2027,1,settings(city("chennai"),"purnimanta")],
+  ]) {
+    const days = await calculatePanchangMonth(year,month,selected);
+    const rows = monthlyObservanceRows(days);
+    assert.equal(new Set(rows.map(row=>row.date)).size,rows.length);
+    for (const row of rows) {
+      const day = days.find(day=>day.date===row.date);
+      assert.ok(day && !day.error);
+      assert.deepEqual([...row.festivals,...row.markers], [...new Set([...day.festivals,...day.observances].map(item=>item.name))]);
+      assert.ok(!day.festivals.some(item=>item.type==="span"));
+    }
+    if (month===12) {
+      assert.deepEqual(rows.find(row=>row.date==="2026-12-23").festivals, ["Dattatreya Jayanti","Annapurna Jayanti","Purnima"]);
+    } else if (selected.location.id==="delhi") {
+      assert.deepEqual(rows.find(row=>row.date==="2027-01-22"), {
+        date:"2027-01-22",festivals:["Pausha Purnima","Shakambhari Purnima","Purnima"],markers:["Purnima Tithi"]
+      });
+      assert.ok(!rows.find(row=>row.date==="2027-01-14").festivals.some(name=>/Makar Sankranti/.test(name)));
+    }
+  }
 });
 
 let passed = 0;

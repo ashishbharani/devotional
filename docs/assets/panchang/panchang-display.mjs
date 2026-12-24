@@ -54,3 +54,21 @@ export function renderTimingSections(root, day, location) {
     return item;
   }));
 }
+
+// Keep supported rule-based observances separate from astronomical markers.
+// Preserve the engine's order and never infer a date from a missing result.
+export function monthlyObservanceGroups(day) {
+  const seen = new Set();
+  const names = (items) => (items || []).map((item) => item?.name)
+    .filter((name) => typeof name === "string" && name.trim() && !seen.has(name) && seen.add(name));
+  return day.error ? { festivals: [], markers: [] } : {
+    festivals: names(day.festivals),
+    markers: names(day.observances),
+  };
+}
+
+export function monthlyObservanceRows(days) {
+  return days.filter((day) => !day.error).map((day) => ({
+    date: day.date, ...monthlyObservanceGroups(day),
+  })).filter((row) => row.festivals.length || row.markers.length);
+}
