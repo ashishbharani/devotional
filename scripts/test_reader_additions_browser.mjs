@@ -44,6 +44,7 @@ try {
   ['atharvaveda-paippalada','atharvaveda-paippalada-1-1-1','sa-Latn',25],
   ['adhyatma-ramayanam-kilippattu','adhyatma-ramayanam-kilippattu-1-0-1','ml',25],
   ['kaivalya-upanishad','kaivalya-adyar-1','sa',25],
+  ['narayana-upanishad','narayana-upanishad-1948-1','sa',9],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -118,6 +119,7 @@ try {
  assert(!retained.includes("Adhyatma Ramayanam Kilippattu"));
  assert(!retained.includes("Kaivalya Upanishad"));
  assert(retained.includes("Atharva Veda"));
+ assert.equal(await library.getByRole("link",{name:"Read here: Narayana Upanishad"}).count(),1);
  assert.equal(await library.getByRole("link",{name:"Read the distinct Paippalāda recension in Sacred Reader"}).count(),1);
  for(const title of ['Sundara Kanda','Narayaniya (Mahabharata)','Sanatsujatiya','Yajnavalkya Smriti']) assert(!retained.includes(title));
  assert.equal(retained.includes('Brahma Sutras'),!brahmaHosted);

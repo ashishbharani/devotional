@@ -663,7 +663,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
 
     hosted = hosted_library_books() if reader_base else {}
     if reader_base == "reader/":  # Keep the existing Home shelf presentation unchanged.
-        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad"}}
+        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "narayana-upanishad"}}
     shelves = [
         (i, shelf, [book for book in shelf["books"] if hosted.get(book["title"]) not in moved])
         for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
@@ -1391,7 +1391,7 @@ def page_ask_library(d):
     )
 
 
-def page_find(d, compact, quick_revision):
+def page_find(d, compact, quick_revision, regional_openings=()):
     opts = "".join(f'<option value="{c["num"]}">{c["num"]}. {esc(title_case(c["title"]))}</option>' for c in d["categories"])
     verified = ask_library_records(d)
     reader_routes = esc(json.dumps(verified["books"], ensure_ascii=False, separators=(",", ":")))
@@ -1408,7 +1408,7 @@ def page_find(d, compact, quick_revision):
             work_identity["gitaListen"] = "tools/recording-shelf/#recording-gita-chapter-one"
     encoded_identity = esc(json.dumps(work_identity, ensure_ascii=False, separators=(",", ":")))
     from hooks.reader_first_line import first_line_markup
-    verse_find = first_line_markup() if round2_first_line_enabled() else ""
+    verse_find = first_line_markup(regional_openings) if round2_first_line_enabled() else ""
     recent = (
         '<details class="abp-search-assist" data-recent-finds hidden markdown="0"><summary>Recent finds</summary>'
         '<p>Optional. Keep up to eight catalogue entries you open from search on this device. '
@@ -2123,6 +2123,13 @@ def on_files(files, config, **kw):
     quick_revision = hashlib.sha256(compact.encode("utf-8")).hexdigest()[:16]
     legacy, legacy_shards = previous_edition(ROOT / "data" / "hdc-v15-legacy.json", d, section_anchors,
                                             work_anchors=PRACTICE_PREVIEW)
+    reader_books = None
+    regional_openings = []
+    if round2_first_line_enabled():
+        from hooks.reader_books import load_books
+        from hooks.reader_first_line import regional_opening_indexes
+        reader_books = load_books()
+        regional_openings = regional_opening_indexes(reader_books)
     builders = {
         "index.md": lambda p: page_home(d, contributions_enabled),
         "foreword.md": lambda p: page_foreword(d),
@@ -2132,7 +2139,7 @@ def on_files(files, config, **kw):
         "library.md": lambda p: page_library(d),
         "vrat-katha-parayan.md": lambda p: page_vrat_katha_parayan(d),
         "master-index.md": lambda p: page_master(d),
-        "find.md": lambda p: page_find(d, compact_data, quick_revision),
+        "find.md": lambda p: page_find(d, compact_data, quick_revision, regional_openings),
         "ask-library.md": lambda p: page_ask_library(d),
         "a-z.md": lambda p: page_az(d),
         "japa-counter.md": lambda p: page_japa(d),
@@ -2223,7 +2230,8 @@ def on_files(files, config, **kw):
     if PRACTICE_PREVIEW:
         from hooks.reader_books import DATA as reader_data, addition_assets, generated_pages, load_books, verse_index_enabled, verse_index_page
         from hooks.reader_translations import collect
-        reader_books = load_books()
+        if reader_books is None:
+            reader_books = load_books()
         if round1_preview_enabled():
             from hooks.reader_books import saved_passage_index
             files.append(File.generated(config, "assets/saved-passages.json", content=json.dumps(
@@ -2237,6 +2245,8 @@ def on_files(files, config, **kw):
             from hooks.reader_first_line import first_line_index
             files.append(File.generated(config, "assets/reader-first-lines.json", content=json.dumps(
                 first_line_index(reader_books), ensure_ascii=False, separators=(",", ":"))))
+            for shard in regional_openings:
+                files.append(File.generated(config, shard["path"], content=shard["body"]))
         if verse_index_enabled():
             from hooks.reader_books import offline_gita_chapters
             for chapter, payload in offline_gita_chapters().items():

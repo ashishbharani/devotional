@@ -129,6 +129,23 @@ Read the story and compare how families observe each festival. These examples de
     </div>
     <p class="hdc-family-compare__prompt"><strong>Talk together:</strong> What have we learned about the stories and practices? What might we enjoy reading together, without prescribing how anyone else observes?</p>
   </details>
+  <details name="household-compare" data-compare-pair="harvest">
+    <summary>Pongal · Madurai and Magh Bihu · Assam</summary>
+    <div class="hdc-family-compare__sides">
+      <div class="hdc-family-compare__side">
+        <h4>Madurai district · Pongal</h4>
+        <p>Madurai district’s account connects Pongal with gratitude for the harvest, and for the sun, nature and cattle. It describes renewing the home at Bogi, sweet rice at Pongal, and honouring cattle at Mattu Pongal.</p>
+        <div class="hdc-family-compare__source"><a href="https://madurai.nic.in/festivals-and-events/">Source: Madurai District — Festivals and Events</a></div>
+      </div>
+      <div class="hdc-family-compare__side">
+        <h4>Assam · Magh Bihu (Bhogali Bihu)</h4>
+        <p>Assam’s state portal describes Magh Bihu as the close of the harvest season. Its account includes the Uruka gathering and feast, the Meji fire, and sharing traditional foods such as pitha and jalpaan.</p>
+        <div class="hdc-family-compare__source"><a href="https://assam.gov.in/about-us/399">Source: Assam State Portal — Fairs and Festivals</a></div>
+      </div>
+    </div>
+    <p class="hdc-family-compare__prompt"><strong>Talk together:</strong> Which food, memories or expressions of gratitude would each of us like to explain? What would we enjoy sharing, and what should remain distinct? These are separate local accounts, not interchangeable festival customs or dates.</p>
+    <div class="hdc-family-compare__source"><a href="../../hindu-calendar/" data-family-calendar>Check local calendar dates separately</a></div>
+  </details>
   <div class="hdc-family-compare__reflection" aria-label="Optional family discussion sheet">
     <strong>Take the conversation further</strong>
     <ol>
@@ -151,6 +168,7 @@ Read the story and compare how families observe each festival. These examples de
 .md-typeset .hdc-family-compare__side > h4 { margin: 0; }
 .md-typeset .hdc-family-compare__source { display: flex; align-items: center; gap: .2rem; min-width: 0; }
 .md-typeset .hdc-family-compare__source > a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.md-typeset .hdc-family-compare [data-family-calendar] { display: inline-flex; align-items: center; min-height: 44px; }
 .md-typeset .hdc-family-compare__source > .abp-feedback-report { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: 0; }
 .md-typeset .hdc-family-compare__side a { display: flex; align-items: center; min-height: 44px; text-decoration: underline; color: var(--abp-ink); }
 .md-typeset .hdc-family-compare :is(summary,a):focus-visible { outline: 3px solid var(--abp-focus); outline-offset: 2px; }

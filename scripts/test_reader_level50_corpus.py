@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-books=load_books()
+all_books=load_books()
+assert len(all_books)==27 and all_books[-1]["id"]=="narayana-upanishad"
+books=all_books[:-1]
 assert len(books)==26 and books[-1]["id"]==KA
 book=books[-1]; old=saved_passage_index(books[:-1]); new=saved_passage_index(books)
 assert new["routes"][:len(old["routes"])]==old["routes"]
@@ -44,3 +46,34 @@ for mutation in ("digest","text"):
     except ValueError:pass
     else:raise AssertionError("Tampered historical source passed")
 print("PASS Kaivalya Adyar 26 original groups, 2 pages, all old saved IDs/route positions intact, explicit native language, precise source locators, unnumbered groups, variants, no reviewed translation claim, tamper rejection")
+
+# Exact CC0 Narayana source, all five numbered and four ancillary units.
+from hooks.reader_corpus_narayana import SLUG, SOURCE, SHA, project, validate as validate_narayana
+from hooks import reader_authentic_recordings as authentic
+import copy
+book=all_books[-1]; old=saved_passage_index(books); new=saved_passage_index(all_books)
+assert new["routes"][:len(old["routes"])]==old["routes"]
+assert all(new["passages"][k]==v for k,v in old["passages"].items())
+assert len(new["passages"])-len(old["passages"])==9 and len(new["routes"])-len(old["routes"])==1
+raw=(ROOT/"data/reader-additions"/SOURCE).read_bytes(); assert hashlib.sha256(raw).hexdigest()==SHA
+expected, print_pages=project(raw); assert expected=={k:book[k] for k in expected}
+assert [len(p["passages"]) for p in pages(book)]==[9]
+assert len(set(p["id"] for p in book["chapters"][0]["passages"]))==9
+assert book["edition"]["numberedPassages"]==5 and book["edition"]["ancillaryUnits"]==4
+assert all(not v["reviewedPassages"] for v in review_inventory(all_books)["books"][SLUG]["languages"].values())
+assert authentic.coverage_for_book(book, pages(book))["state"]=="unavailable"
+body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==9 and body.count('data-reader-passage ')==9
+assert "CC0 1.0 Universal" in body and "edition-sources-level50.json" in body and "1948 printed source witness" in body
+for passage in expected["chapters"][0]["passages"]:
+    assert hashlib.sha256(passage["text"].encode()).hexdigest() in body
+    assert "<br>".join(html.escape(x) for x in passage["text"].split("\n")) in body
+    assert all(f'/iishaadi-vinshottropnissdh/{n+15}/' in body for n in print_pages[passage["id"]])
+for mutation in ("digest","text","extent"):
+    edition=copy.deepcopy(book["edition"]); altered=copy.deepcopy(expected)
+    if mutation=="digest":edition["sourceSha256"]="0"*64
+    elif mutation=="text":altered["chapters"][0]["passages"][2]["text"]+=" अ"
+    else:altered["chapters"][0]["passages"].pop()
+    try:validate_narayana(altered,edition,ROOT/"data/reader-additions")
+    except ValueError:pass
+    else:raise AssertionError("Tampered Narayana source passed")
+print("PASS Narayana exact five numbered + four separately labelled original units, source CC0, 151–152 proofing links, inherited IDs/routes, no translation/audio claim and tamper rejection")

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "editions": {
     "kaivalya-upanishad": {
       "languageLabel": "Original Sanskrit in Devanagari script",
@@ -21,6 +21,30 @@
           "bytes": 23576
         }
       ]
+    },
+    "narayana-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari script",
+      "credit": "Ambuda proofing export; Nārāyaṇa Rāma Ācārya (ed.), Īśādiviṃśottaraśatopaniṣadaḥ, Nirṇayasāgara Press, 1948, pp. 151–152, work no. 18",
+      "sourceUrl": "https://ambuda.org/texts/narayanatharvashiraupanishat/",
+      "sourceSha256": "acfe9e1ca0adcead6d29936a68166b17f173c9820890c3be0e9b41b576a9addc",
+      "sourceXmlUrl": "https://ambuda.org/texts/downloads/narayanatharvashiraupanishat.xml",
+      "sourceFile": "narayana-upanishad-source.xml",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Complete original as exported by Ambuda on 20 February 2026 (machine-readable edition credit Arun Prasad): five numbered native passages, opening verse and peace formula, closing peace formula and colophon (four distinct ancillary units). The source explicitly corrects an extra space in each peace formula; its quality report notes an XML schema warning for one whitespace correction in the closing trailer. These two annotated whitespace choices are preserved in the pinned source XML and the corrected reading is used. Original orthography and numbered markers retained; whitespace normalized at the page break. No translation, commentary, different recension, or recording included.",
+      "download": "narayana-upanishad.json",
+      "sha256": "b4bfecfb79bd0e6347998a3c0ed700206535af0bd1629605f0712d2ea6c72b8b",
+      "displayScript": "source",
+      "printedPages": [
+        151,
+        152
+      ],
+      "editionNumber": 18,
+      "numberedPassages": 5,
+      "ancillaryUnits": 4,
+      "sourceProofingProject": "https://ambuda.org/proofing/iishaadi-vinshottropnissdh/",
+      "sourcePrintScan": "https://archive.org/details/IsadiVimsottaropanishadahSktTextOnly194",
+      "sourceQualityReport": "https://ambuda.org/proofing/texts/narayanatharvashiraupanishat/report"
     }
   }
 }
