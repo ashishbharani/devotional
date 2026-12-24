@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "ramayana-welcome-friendship-service",
+  "title": "Welcome, friendship and service",
+  "titleHi": "स्वागत, मैत्री और सेवा",
+  "lessons": [
+    {
+      "id": "welcome",
+      "title": "Welcome a guest",
+      "titleHi": "अतिथि का स्वागत",
+      "read": {"label":"The welcome in the forest","route":"guides/childrens-story-corner/","anchor":"the-welcome-in-the-forest"},
+      "prompt": "Choose one action that would help a guest feel included. What could you ask before offering it?",
+      "promptHi": "ऐसा एक काम चुनें जिससे अतिथि को अपनापन महसूस हो। वह काम करने से पहले आप उनसे क्या पूछ सकते हैं?",
+      "sources": [
+        {"label":"Vālmīki Rāmāyaṇa · Araṇya Kāṇḍa 74 (Sanskrit original)","book":"valmiki-ramayana","chapter":270,"anchor":"valmiki-3-74","revision":352122,"citation":"https://sa.wikisource.org/w/index.php?oldid=352122","kind":"original-text","language":"sa"}
+      ]
+    },
+    {
+      "id": "friendship",
+      "title": "Listen before you judge",
+      "titleHi": "राय बनाने से पहले सुनें",
+      "read": {"label":"Hanuman meets Rama","route":"guides/childrens-story-corner/","anchor":"hanuman-meets-rama"},
+      "prompt": "Recall a time you met someone with a different custom or language. What would make it easier to listen to them?",
+      "promptHi": "याद करें जब आप किसी अलग रीति या भाषा वाले व्यक्ति से मिले थे। उनकी बात ध्यान से सुनने में क्या सहायता कर सकता है?",
+      "sources": [
+        {"label":"Vālmīki Rāmāyaṇa · Kiṣkindhā Kāṇḍa 3 (Sanskrit original)","book":"valmiki-ramayana","chapter":274,"anchor":"valmiki-4-3","revision":352137,"citation":"https://sa.wikisource.org/w/index.php?oldid=352137","kind":"original-text","language":"sa"}
+      ]
+    },
+    {
+      "id": "service",
+      "title": "Help with care",
+      "titleHi": "समझदारी से सहायता करें",
+      "read": {"label":"A ring for Sita","route":"guides/childrens-story-corner/","anchor":"a-ring-for-sita"},
+      "prompt": "Discuss one helpful action you can offer without assuming that everyone wants the same help.",
+      "promptHi": "साथ मिलकर एक ऐसे काम पर बात करें जिससे आप सहायता कर सकें, बिना यह माने कि हर व्यक्ति को एक जैसी सहायता चाहिए।",
+      "sources": [
+        {"label":"Vālmīki Rāmāyaṇa · Kiṣkindhā Kāṇḍa 44 (Sanskrit original)","book":"valmiki-ramayana","chapter":315,"anchor":"valmiki-4-44","revision":353591,"citation":"https://sa.wikisource.org/w/index.php?oldid=353591","kind":"original-text","language":"sa"},
+        {"label":"Vālmīki Rāmāyaṇa · Sundara Kāṇḍa 1 (Sanskrit original)","book":"valmiki-ramayana","chapter":339,"anchor":"valmiki-5-1","revision":354113,"citation":"https://sa.wikisource.org/w/index.php?oldid=354113","kind":"original-text","language":"sa"},
+        {"label":"Hanuman Chalisa · Chaupai 7 (Awadhi original; devotional hymn)","book":"hanuman-chalisa","chapter":1,"anchor":"chalisa-chaupai-7","revision":"462e8d077c0c85d6b574aabb80e4d01721e69a4b","citation":"https://github.com/AdiyogiArts/hanuman-chalisa-json/blob/462e8d077c0c85d6b574aabb80e4d01721e69a4b/hanuman-chalisa.json","kind":"devotional-hymn","language":"awa"}
+      ]
+    }
+  ],
+  "compare": {
+    "label":"Adhyātma Rāmāyaṇam Kiḷippāṭṭu · Malayalam original, opening passage",
+    "book":"adhyatma-ramayanam-kilippattu","chapter":1,"anchor":"adhyatma-ramayanam-kilippattu-1-0-1","revision":237837,"citation":"https://ml.wikisource.org/w/index.php?oldid=237837","kind":"distinct-literary-tradition","language":"ml"
+  }
+}

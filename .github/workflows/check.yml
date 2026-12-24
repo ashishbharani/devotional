@@ -406,11 +406,17 @@ jobs:
           HDC_ROUND1_PREVIEW: '1'
           HDC_ROUND2_PREVIEW: '1'
           HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
           uv run python scripts/test_growth_discovery.py
           uv run python scripts/test_growth_diagnostics.py
           python scripts/install_living_light.py site
+          uv run python scripts/test_learning_paths_source.py . site
+          node scripts/test_learning_paths_state.mjs .
+          uv run python scripts/test_learning_paths_release_gate.py enabled
+          node scripts/test_learning_paths_release_browser.mjs
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
@@ -493,6 +499,7 @@ jobs:
         run: |
           uv run mkdocs build --strict
           uv run python scripts/test_practice_release_gate.py disabled
+          uv run python scripts/test_learning_paths_release_gate.py disabled
           uv run python scripts/test_reader_books.py disabled
           uv run python scripts/test_reader_study.py site disabled
           uv run python scripts/test_seo_structure.py disabled

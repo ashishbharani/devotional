@@ -94,6 +94,28 @@ try{
        '.hdc-panchang-crosslinks','[data-hdc-panchang-settings]','[data-panchang-compare]',
        '.abp-panchang__timings'
      ];
+     // Diagnose the first moving ancestor without changing the ≤4px startup gate.
+     // Only the already-qualified 768px Panchang visual-matrix page samples this.
+     const shellSelectors=[
+       '.abp-navigation-shell','.hdc-header','.md-header__inner','.md-header__title',
+       '.md-header__topic:first-child','.md-header__option',
+       '.md-header__option label:not([hidden])','label.md-header__button[for="__search"]',
+       '.md-search','.abp-a11y-btn','.hdc-install-header','.ll-header-sign-in',
+       '.abp-account','.md-main','.md-main__inner','.md-content','.md-content__inner',
+       '.sc-room-rail','.sc-room-main','h1','.abp-titlebar','[data-panchang-view="full"]'
+     ];
+     const shellMetrics=selector=>{
+       const el=document.querySelector(selector);
+       if(!el)return null;
+       const r=el.getBoundingClientRect(),s=getComputedStyle(el),after=getComputedStyle(el,'::after');
+       const round=n=>Math.round(n*100)/100;
+       return {top:round(r.top+scrollY),height:round(r.height),width:round(r.width),
+         display:s.display,visibility:s.visibility,boxSizing:s.boxSizing,
+         fontFamily:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,
+         paddingBlock:s.paddingBlock,minHeight:s.minHeight,gridRows:s.gridTemplateRows,
+         words:el.querySelectorAll('.hdc-compact-utility-label').length,
+         placeholder:{content:after.content,height:after.height,display:after.display}};
+     };
      let last='';
      const sample=()=>{
        const root=document.querySelector('[data-panchang-view="full"]');
@@ -106,7 +128,16 @@ try{
        }));
        const state={phase:root.dataset.panchangReady??null,fields};
        const current=JSON.stringify(state);
-       if(current!==last){last=current;snapshots.push({ms:Math.round(performance.now()),...state});}
+       if(current!==last){
+         last=current;
+         // Preserve the existing sample timing and deduplication; read extra
+         // geometry only for a state that already qualified for recording.
+         const ms=Math.round(performance.now());
+         snapshots.push({ms,...state,
+           shell:Object.fromEntries(shellSelectors.map(selector=>[selector,shellMetrics(selector)])),
+           fonts:document.fonts.status,navReady:document.querySelector('#abp-navigation')?.hasAttribute('data-ready')??false,
+           accountReady:document.querySelector('.abp-account')?.hasAttribute('data-account-ready')??false});
+       }
      };
      let pending=false;
      const queue=()=>{
@@ -117,6 +148,13 @@ try{
      const watch=new MutationObserver(queue);
      watch.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,
        attributeFilter:['hidden','data-panchang-ready','class','style','open']});
+     // Font events are logged independently; they do not trigger a geometry
+     // sample or defer any existing wait/assertion.
+     const fontEvents=[];
+     const recordFont=event=>{if(fontEvents.length<20)fontEvents.push({event,ms:Math.round(performance.now()),status:document.fonts.status});};
+     document.fonts.ready.then(()=>recordFont('ready'));
+     for(const event of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(event,()=>recordFont(event));
+     window.__hdcPanchangFontEvents=()=>fontEvents;
      addEventListener('load',queue,{once:true});
      window.__hdcPanchangLayoutTimeline=()=>{sample();return snapshots;};
    });
@@ -210,7 +248,19 @@ try{
      assert.equal(sample.outsideViewport,false,`${width} ${mode} ${route} heading text extends off the viewport`);
      if(route==='tools/'&&width<=540){
        const intro=p.locator('.dhc-tools-intro');
-       const title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       const cinematic=await p.locator('meta[name="hdc-cinematic-review"]').count();
+       let title;
+       if(cinematic){
+         const chamber=p.locator('.dhc-tools-chamber');
+         assert.equal(await chamber.count(),1,'Approved chamber must be present in the cinematic profile');
+         title=await chamber.getByRole('heading',{name:'Royal Vedic Knowledge Chamber',level:1,exact:true}).boundingBox();
+         const chooser=p.getByRole('heading',{name:'Choose a tool',level:2,exact:true});
+         const chooserBox=await chooser.boundingBox(), chamberBox=await chamber.boundingBox();
+         assert(chooserBox&&chamberBox&&chooserBox.y>=chamberBox.y+chamberBox.height-1,
+           'Choose a tool remains visible after the approved chamber');
+       } else {
+         title=await intro.getByRole('heading',{name:'Choose a tool'}).boundingBox();
+       }
        const description=await intro.locator('p').first().boundingBox();
        const updates=await intro.getByRole('link',{name:/what.s new on divine hindu cosmos/i}).boundingBox();
        assert(title&&description&&updates,'Tools intro title, description and updates link must be visible');

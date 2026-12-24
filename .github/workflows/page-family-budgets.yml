@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'scripts/test_page_family_budgets.mjs'
+      - 'hooks/material_search_loading.py'
+      - 'hooks/generate.py'
+      - 'scripts/test_material_search_loading_browser.mjs'
       - '.github/workflows/page-family-budgets.yml'
       - 'docs/assets/i18n.json'
       - 'docs/javascripts/abp-i18n.js'
@@ -52,6 +55,7 @@ jobs:
           HDC_ROUND1_PREVIEW: '1'
           HDC_ROUND2_PREVIEW: '1'
           HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site
