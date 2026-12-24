@@ -104,6 +104,15 @@ async function testTabLabelCentering(){
     const loc=page.locator(selector).filter({hasText:label}).first();
     // The exact rendered source label is selected, not CSS-uppercase accessible text.
     await loc.waitFor({state:'attached'});
+    if(route==='panchang/'&&label==='Learn one Panchang concept at a time'){
+     const disclosure=loc.locator('xpath=ancestor::details[1]');
+     assert.equal(await disclosure.count(),1);
+     const summary=disclosure.locator(':scope > summary');
+     assert.equal((await summary.innerText()).trim(),'How to read this Panchang');
+     if(!await disclosure.evaluate(el=>el.open))await summary.click();
+     assert(await disclosure.evaluate(el=>el.open),'Panchang guidance disclosure actually opened');
+    }
+    await loc.waitFor({state:'visible'});
     const measurement=await loc.evaluate(lineGeometry);
     assert(measurement.width>=44&&measurement.height>=44,label+' retains 44px target');
     assert(measurement.lines.length>1,label+' must actually exercise multiline centering');
