@@ -579,7 +579,7 @@
     initReadingLevels();
     cleanup();
     const root = document.querySelector('[data-sanctuary], [data-reader]');
-    if(!root?.hasAttribute('data-reader')||quietSession?.path!==location.pathname||quietSession?.search!==location.search)quietSession=null;
+    if(!root?.hasAttribute('data-reader'))quietSession=null;
     if(root?.hasAttribute('data-reader')||document.querySelector('[data-reader-hub-resume]')){
       try { globalThis.hdcLocalState?.readReaderWithLegacyBookmark(siteRoot.pathname+'reader/bhagavad-gita/chapter-2/'); } catch (_) { /* normal Reader validation reports unavailable data */ }
     }
@@ -670,46 +670,28 @@
         ? ':scope > .hdc-verse:is([lang="sa-Deva"],[lang="sa-Latn"],[data-reader-source-note][lang="en"])' : ':scope > .hdc-verse[lang]:not([lang$="-Latn"])';
       if(!passages.length||passages.some(p=>!/^[-a-z0-9]{1,80}$/.test(p.id)||!p.querySelector(verseSelector)?.textContent.trim())||new Set(passages.map(p=>p.id)).size!==passages.length){status.textContent='Reading tools are unavailable for this edition. Use the original text below.';return;}
       const primary='gita-2-47',byId=new Map(passages.map(p=>[p.id,p]));
+      const heading=p=>p.querySelector('h2')?.textContent.trim()||p.id,queryBox=q('[data-reader-query]'),select=q('[data-reader-select]');
       let active=byId.get(location.hash.slice(1))||byId.get(previous.lastPassage)||passages[0];
-      // A transient, explicit reading view. Keep all originals in the DOM and
-      // hide siblings only on screen, never in print. No implicit progress.
-      const quietKey={path:location.pathname,search:location.search,book:root.dataset.readerBook||'',ids:passages.map(p=>p.id).join('|')};
-      let quietMode=Boolean(quietSession&&quietSession.path===quietKey.path&&quietSession.search===quietKey.search&&quietSession.book===quietKey.book&&quietSession.ids===quietKey.ids),quietUI=null,quietNav=null,quietBox=null;
+      const template=q('[data-reader-quiet-template]');
+      const quietKey=JSON.stringify([location.pathname,location.search,root.dataset.readerBook,passages.map(p=>p.id)]);
+      let quietMode=!!template&&quietSession===quietKey;
       if(!quietMode)quietSession=null;
-      const focusMount=q('[data-reader-select]')?.closest('.hdc-practice-controls');
-      if(focusMount&&passages.length>1){
-        quietUI=document.createElement('div');quietUI.dataset.readerQuietTools='';
-        quietUI.innerHTML='<label><input type="checkbox" data-reader-quiet-toggle> Focus on one passage at a time</label><p data-reader-quiet-hint>Read one passage, then move to the next. Page search shows all matches; the full original remains available.</p>';
-        quietBox=quietUI.querySelector('input');
-        quietBox.setAttribute('aria-label','Focus on one passage at a time');
-        quietNav=document.createElement('nav');quietNav.dataset.readerQuietNav='';quietNav.hidden=true;
-        quietNav.setAttribute('aria-label','Focused passage navigation');
-        quietNav.innerHTML='<p data-reader-quiet-position role="status" aria-live="polite"></p><div class="hdc-practice-controls"><button type="button" data-reader-quiet-prev>Previous passage</button><button type="button" data-reader-quiet-next>Next passage</button><button type="button" data-reader-quiet-exit>Show all passages</button></div>';
-        quietUI.append(quietNav);focusMount.after(quietUI);
-      }
+      const tools=template?.content.firstElementChild.cloneNode(true);
+      if(tools)template.after(tools);
+      const nav=q('[data-reader-quiet-nav]'),box=q('[data-reader-quiet-toggle]');
       const reflectQuiet=()=>{
-        if(!quietUI)return;
+        if(!tools)return;
         quietSession=quietMode?quietKey:null;
-        quietBox.checked=quietMode;
+        box.checked=quietMode;
         root.toggleAttribute('data-reader-quiet-mode',quietMode);
-        for(const passage of passages)passage.toggleAttribute('data-reader-quiet-hidden',quietMode&&passage!==active);
-        quietNav.hidden=!quietMode;
-        if(!quietMode){
-          if(quietNav.parentElement!==quietUI)quietUI.append(quietNav);
-          return;
-        }
-        const index=passages.indexOf(active);
-        const title=active.querySelector('h2')?.textContent.trim()||active.id;
-        quietNav.querySelector('[data-reader-quiet-position]').textContent='Passage '+(index+1)+' of '+passages.length+' · '+title;
-        quietNav.querySelector('[data-reader-quiet-prev]').disabled=index===0;
-        quietNav.querySelector('[data-reader-quiet-next]').disabled=index===passages.length-1;
-        // Keep navigation next to the current text, not a distant header or a
-        // fixed overlay. Move only our new control; never move source text.
-        if(active.nextElementSibling!==quietNav)active.after(quietNav);
-      };
-      const disposeQuiet=()=>{
-        quietNav?.remove();quietUI?.remove();root.removeAttribute('data-reader-quiet-mode');
-        for(const passage of passages)passage.removeAttribute('data-reader-quiet-hidden');
+        for(const p of passages)p.toggleAttribute('data-reader-quiet-hidden',quietMode&&p!==active);
+        nav.hidden=!quietMode;
+        if(!quietMode){tools.append(nav);return;}
+        const i=passages.indexOf(active);
+        q('[data-reader-quiet-position]').textContent=`Passage ${i+1} of ${passages.length} · ${heading(active)}`;
+        q('[data-reader-quiet-prev]').disabled=!i;
+        q('[data-reader-quiet-next]').disabled=i===passages.length-1;
+        active.after(nav);
       };
       // Legacy scalar flags remain authoritative for the original permanent passage.
       const flags=(value,id)=>id===primary?{bookmark:value.bookmark===true,read:value.read===true}:value.passages?.[id]||{};
@@ -718,13 +700,13 @@
         spacing:[1.8,2.2].includes(previous.spacing)?previous.spacing:1.8};
       const render=()=>{
         const current=flags(state,active.id);
-        q('[data-bookmark]').setAttribute('aria-pressed',String(current.bookmark===true));
-        q('[data-bookmark]').textContent=current.bookmark?'Remove bookmark':'Bookmark passage';
-        q('[data-read]').setAttribute('aria-pressed',String(current.read===true));
-        q('[data-read]').textContent=current.read?'Mark passage unread':'Mark passage read';
+        for(const [name,yes,no] of [['bookmark','Remove bookmark','Bookmark passage'],['read','Mark passage unread','Mark passage read']]){
+          const button=q('[data-'+name+']');button.setAttribute('aria-pressed',String(current[name]===true));button.textContent=current[name]?yes:no;
+        }
         q('[data-reader-progress]').textContent=`${passages.filter(p=>flags(state,p.id).read).length} of ${passages.length} passages marked read.${current.bookmark?' Passage bookmarked.':''}`;
         const last=byId.get(state.lastPassage);
-        const continued=last&&(flags(state,last.id).bookmark||flags(state,last.id).read)?last:passages.find(p=>flags(state,p.id).bookmark||flags(state,p.id).read);
+        const marked=p=>{const f=flags(state,p.id);return f.bookmark||f.read;};
+        const continued=last&&marked(last)?last:passages.find(marked);
         q('[data-reader-continue]').hidden=!continued;
         if(continued)q('[data-reader-continue]').href='#'+continued.id;
         const globalContinue=q('[data-reader-global-continue]'),savedLink=readingLink(state.lastReadingPath,state.lastPassage);
@@ -732,7 +714,7 @@
         const history=q('[data-reader-history-items]');
         if(history){history.replaceChildren();for(const entry of [...(state.history||[])].reverse()){const li=document.createElement('li'),passage=byId.get(entry.id),link=readingLink(entry.path,entry.id);li.append(new Date(entry.at).toLocaleString()+' — ');if(passage||link){const a=document.createElement('a');a.href=passage?'#'+passage.id:link;a.textContent=passage?.querySelector('h2')?.textContent||entry.id;li.append(a);}else li.append('Saved passage unavailable: '+entry.id);history.append(li);}}
         q('[data-reader-size]').value=state.size;q('[data-reader-spacing]').value=state.spacing;
-        if(q('[data-reader-select]'))q('[data-reader-select]').value=active.id;
+        if(select)select.value=active.id;
         root.style.setProperty('--reader-size',state.size);root.style.setProperty('--reader-spacing',state.spacing);
         reflectQuiet();
       };
@@ -752,7 +734,7 @@
       on('[data-reader-size]','change',()=>{const n=Number(q('[data-reader-size]').value);if([1,1.25,1.5].includes(n))persist(value=>({...value,size:n}));});
       on('[data-reader-spacing]','change',()=>{const n=Number(q('[data-reader-spacing]').value);if([1.8,2.2].includes(n))persist(value=>({...value,spacing:n}));});
       const filterPassage=()=>{
-        const query=q('[data-reader-query]').value.normalize('NFC').trim().toLocaleLowerCase();
+        const query=queryBox.value.normalize('NFC').trim().toLocaleLowerCase();
         for(const passage of passages){
           passage.hidden=!passage.textContent.normalize('NFC').toLocaleLowerCase().includes(query);
           for(const translation of passage.querySelectorAll('[data-reader-translation],[data-reader-transliteration]')){
@@ -764,37 +746,23 @@
         q('[data-reader-empty]').hidden=visible.length>0;
         if(active.hidden&&visible.length===1){active=visible[0];render();}
       };
-      const revealPassage=id=>{const passage=byId.get(id);if(!passage)return;active=passage;q('[data-reader-query]').value='';filterPassage();render();passage.focus({preventScroll:true});passage.scrollIntoView({block:'center',behavior:'auto'});};
-      // Explicit navigation in quiet view retains the canonical fragment and
-      // also works with the browser's own Back/Forward history.
-      const chooseQuiet=id=>{
-        const passage=byId.get(id);if(!passage)return;
-        revealPassage(id);
-        if(location.hash!=='#'+id)location.hash=id;
-      };
+      const revealPassage=(id,canonical=false)=>{const passage=byId.get(id);if(!passage)return;active=passage;queryBox.value='';filterPassage();render();passage.focus({preventScroll:true});passage.scrollIntoView({block:'center',behavior:'auto'});if(canonical&&location.hash!=='#'+id)location.hash=id;};
+      const exitQuiet=()=>{quietMode=false;reflectQuiet();};
       on('[data-reader-query]','input',()=>{
-        if(quietMode&&q('[data-reader-query]').value.trim()){quietMode=false;reflectQuiet();}
+        if(quietMode&&queryBox.value.trim())exitQuiet();
         filterPassage();
       });
-      if(quietUI){
-        quietBox.addEventListener('change',()=>{
-          if(!quietBox.checked){quietMode=false;reflectQuiet();return;}
-          const available=passages.filter(p=>!p.hidden);
-          if(!available.length){quietBox.checked=false;quietUI.querySelector('[data-reader-quiet-hint]').textContent='No matching passage. Clear the page search to focus on a passage.';return;}
-          quietUI.querySelector('[data-reader-quiet-hint]').textContent='Read one passage, then move to the next. Page search shows all matches; the full original remains available.';
-          quietMode=true;chooseQuiet(available.includes(active)?active.id:available[0].id);
-        },{signal:controller.signal});
-        for(const [direction,offset] of [['prev',-1],['next',1]]){
-          quietNav.querySelector('[data-reader-quiet-'+direction+']').addEventListener('click',()=>{
-            const passage=passages[passages.indexOf(active)+offset];if(quietMode&&passage)chooseQuiet(passage.id);
-          },{signal:controller.signal});
-        }
-        quietNav.querySelector('[data-reader-quiet-exit]').addEventListener('click',()=>{
-          quietMode=false;reflectQuiet();active.focus({preventScroll:true});active.scrollIntoView({block:'center',behavior:'auto'});
-        },{signal:controller.signal});
-      }
-      const select=q('[data-reader-select]');
-      if(select){select.replaceChildren(...passages.map(p=>new Option(p.querySelector('h2')?.textContent||p.id,p.id)));select.closest('label').hidden=passages.length<2;on('[data-reader-select]','change',()=>quietMode?chooseQuiet(select.value):revealPassage(select.value));}
+      on('[data-reader-quiet-toggle]','change',()=>{
+        if(!box.checked){exitQuiet();return;}
+        const passage=active.hidden?passages.find(p=>!p.hidden):active;
+        if(!passage){box.checked=false;status.textContent='No matching passage. Clear the page search to focus on a passage.';return;}
+        quietMode=true;revealPassage(passage.id,true);
+      });
+      for(const [direction,offset] of [['prev',-1],['next',1]])on('[data-reader-quiet-'+direction+']','click',()=>{
+        const passage=passages[passages.indexOf(active)+offset];if(quietMode&&passage)revealPassage(passage.id,true);
+      });
+      on('[data-reader-quiet-exit]','click',()=>{exitQuiet();revealPassage(active.id);});
+      if(select){select.replaceChildren(...passages.map(p=>new Option(heading(p),p.id)));select.closest('label').hidden=passages.length<2;on('[data-reader-select]','change',()=>revealPassage(select.value,quietMode));}
       root.addEventListener('focusin',event=>{const passage=event.target.closest('[data-reader-passage]');if(passage&&byId.has(passage.id)){active=passage;render();}},{signal:controller.signal});
       root.addEventListener('click',event=>{
         const link=event.target.closest('a[href]');if(!link)return;const target=new URL(link.href,location.href);
@@ -805,15 +773,16 @@
         if(!window.confirm("Clear the bookmarks and read marks on this page, and all Reader reading history on this device? Other pages' progress, text size, spacing, private notes and offline downloads will be kept."))return;
         persist(value=>({...value,...(byId.has(primary)?{bookmark:false,read:false}:{}),history:[],passages:{...value.passages,...Object.fromEntries(passages.map(p=>[p.id,{...value.passages?.[p.id],bookmark:false,read:false}]))}}));
       });
+      const readerTitle=()=>q('[data-reader-edition-export]')?.dataset.exportBookTitle||readerTitles[root.dataset.readerBook];
       function selectedExport() {
         const meta=q('[data-reader-edition-export]');
         const original=active?.querySelector(':scope > .hdc-verse');
         if(!meta || !original)return null;
         const url=new URL(location.pathname,location.origin);url.hash=active.id;
         const words=[...original.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
-        const heading=active.querySelector('h2')?.textContent.trim()||active.id;
-        const title=meta.dataset.exportBookTitle||readerTitles[root.dataset.readerBook]||root.dataset.readerBook;
-        const label=heading.startsWith(title)?heading:title+' · '+heading;
+        const unit=heading(active);
+        const title=readerTitle()||root.dataset.readerBook;
+        const label=unit.startsWith(title)?unit:title+' · '+unit;
         const credits=[meta.querySelector('[data-export-name]').textContent.trim(),
           meta.querySelector('[data-export-license]').textContent.trim(),
           ...[...meta.querySelectorAll('a[href]')].map(a=>a.textContent.trim()+': '+a.href)];
@@ -824,21 +793,24 @@
         if(!words||!credits[0]||!credits[1])return null;
         return {label, words, language:original.getAttribute('lang'), credits, url:url.href};
       }
-      on('[data-reader-copy-full]','click',async()=>{
-        const x=selectedExport();if(!x)return;
-        const copy=[x.label,x.words,x.credits.join('\n'),x.url].join('\n\n');
+      // Shared clipboard fallback for long original text and citations.
+      async function copyText(text,selector,success,failure){
         try{
           if(!navigator.clipboard?.writeText)throw new Error('manual');
-          await navigator.clipboard.writeText(copy);
-          if(root.isConnected)status.textContent='Original passage and edition credits copied.';
+          await navigator.clipboard.writeText(text);
+          if(root.isConnected)status.textContent=success;
         }catch(_){
           if(!root.isConnected)return;
-          const field=q('[data-reader-full-fallback]');
-          if(!field)return;
-          field.hidden=false;const box=field.querySelector('textarea');
-          box.value=copy;box.focus();box.select();
-          status.textContent='Copy the passage and edition credits from the box below.';
+          const field=q(selector);if(!field)return;
+          field.hidden=false;
+          const box=field.querySelector('textarea');box.value=text;box.focus();box.select();
+          status.textContent=failure;
         }
+      }
+      on('[data-reader-copy-full]','click',async()=>{
+        const x=selectedExport();if(!x)return;
+        await copyText([x.label,x.words,x.credits.join('\n'),x.url].join('\n\n'),'[data-reader-full-fallback]',
+          'Original passage and edition credits copied.','Copy the passage and edition credits from the box below.');
       });
       on('[data-reader-print]','click',()=>{
         const x=selectedExport();
@@ -860,27 +832,16 @@
       });
       on('[data-reader-cite]','click',async()=>{
         const href=readingLink(location.pathname,active.id);
-        const title=q('[data-reader-edition-export]')?.dataset.exportBookTitle||readerTitles[root.dataset.readerBook];
+        const title=readerTitle();
         if(!href||!title)return;
-        const unit=active.querySelector('h2')?.textContent.trim()||active.id;
+        const unit=heading(active);
         const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, original-language Reader. ${new URL(href,location.origin).href}`;
-        try {
-          if(!navigator.clipboard?.writeText)throw new Error('manual');
-          await navigator.clipboard.writeText(citation);
-          if(root.isConnected)status.textContent='Passage citation copied.';
-        }catch(_){
-          if(!root.isConnected)return;
-          const field=q('[data-reader-citation]');
-          if(!field)return;
-          field.hidden=false;
-          const text=field.querySelector('textarea');text.value=citation;text.focus();text.select();
-          status.textContent='Copy the passage citation manually below.';
-        }
+        await copyText(citation,'[data-reader-citation]','Passage citation copied.','Copy the passage citation manually below.');
       });
       on('[data-reader-share]','click',async()=>{
         const url=new URL(location.pathname,location.origin);url.hash=active.id;
         try {
-          if(navigator.share)await navigator.share({title:`${active.querySelector('h2')?.textContent||active.id} — Divine Hindu Cosmos`,url:url.href});
+          if(navigator.share)await navigator.share({title:`${heading(active)} — Divine Hindu Cosmos`,url:url.href});
           else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);status.textContent='Passage link copied.';}
           else throw new Error('manual');
         }catch(error){
@@ -890,10 +851,10 @@
         }
       });
       render();
-      q('[data-reader-query]').value=quietMode?'':new URLSearchParams(location.search).get('readerQuery')||'';filterPassage();
+      queryBox.value=quietMode?'':new URLSearchParams(location.search).get('readerQuery')||'';filterPassage();
       if(byId.has(location.hash.slice(1)))revealPassage(location.hash.slice(1));
       const stopListen=initListen(root,passages,verseSelector,()=>active,controller.signal);
-      stop=()=>{disposeQuiet();stopListen();};
+      stop=()=>{nav?.remove();tools?.remove();root.removeAttribute('data-reader-quiet-mode');stopListen();};
     }
   }
   window.addEventListener('pagehide',()=>{quietSession=null;cleanup();});

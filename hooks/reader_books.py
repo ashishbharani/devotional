@@ -464,7 +464,10 @@ def contents(book):
     return '\n'.join(out)
 
 
-def controls(export_enabled=False):
+QUIET_TEMPLATE = '<template data-reader-quiet-template><div data-reader-quiet-tools><label><input type="checkbox" data-reader-quiet-toggle aria-label="Focus on one passage at a time"> Focus on one passage at a time</label><p data-reader-quiet-hint>Read one passage, then move to the next. Page search shows all matches; the full original remains available.</p><nav data-reader-quiet-nav hidden aria-label="Focused passage navigation"><p data-reader-quiet-position role="status" aria-live="polite"></p><div class="hdc-practice-controls"><button type="button" data-reader-quiet-prev>Previous passage</button><button type="button" data-reader-quiet-next>Next passage</button><button type="button" data-reader-quiet-exit>Show all passages</button></div></nav></div></template>'
+
+
+def controls(export_enabled=False, quiet_enabled=False):
     markup = '''<div class="hdc-practice-controls">
 <label hidden>Reading passage <select data-reader-select></select></label>
 <button type="button" data-bookmark aria-pressed="false">Bookmark passage</button>
@@ -484,6 +487,8 @@ def controls(export_enabled=False):
 <p><a href="#" data-reader-global-continue hidden>Continue last saved reading page</a></p>
 <p><a href="#" data-reader-continue hidden>Continue saved passage on this page</a></p>
 <p data-reader-empty hidden>No matching passage on this reading page.</p>'''
+    if quiet_enabled:
+        markup = markup.replace('</div>\n<details', '</div>\n' + QUIET_TEMPLATE + '\n<details', 1)
     if export_enabled:
         marker = '<button type="button" data-reader-print>Print passage</button>'
         markup = markup.replace(marker, '<button type="button" data-reader-copy-full>Copy passage with source</button>' + marker)
@@ -796,7 +801,7 @@ def render(book, page, all_pages, meanings=None):
         link = relative(study_page.rstrip("/"))
         out.insert(3, f'<p class="hdc-reader-credit"><a href="{esc(link)}">English and Hindi study translations — provisional, not independently reviewed</a></p>')
     # Keep the first original passage in reading order before optional tools.
-    chapter_tools = [listen, controls(bool(export_markup)), parallel_controls, export_markup,
+    chapter_tools = [listen, controls(bool(export_markup), len(page["passages"]) > 1), parallel_controls, export_markup,
                      offline_gita_link(book, page, relative),
                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if projected_sanskrit(book):
