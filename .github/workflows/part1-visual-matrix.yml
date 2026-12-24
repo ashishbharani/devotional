@@ -38,6 +38,7 @@ jobs:
           HDC_ROUND1_PREVIEW: '1'
           HDC_ROUND2_PREVIEW: '1'
           HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
           python scripts/install_living_light.py site

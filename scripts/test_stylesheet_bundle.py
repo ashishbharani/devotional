@@ -1,11 +1,12 @@
 """Delivery equivalence, URL compatibility and exact generated cascade audit."""
+import base64
 import hashlib
 import json
 from pathlib import Path
 import tempfile
 import posixpath
 from urllib.parse import urlsplit
-from stylesheet_bundle import CSS_URL, READER_HUB_STYLE, local_styles, publish_bundle, rebase_css
+from stylesheet_bundle import CSS_URL, READER_HUB_STYLE, LEARNING_PATH_STYLE, local_styles, publish_bundle, rebase_css
 
 assert rebase_css('a{background:url("../images/a.webp?v=2#x")}', 'assets/stylesheets/main.css') == 'a{background:url("../assets/images/a.webp?v=2#x")}'
 for value in ('data:image/svg+xml,%3Csvg%3E', 'https://example.org/a.svg', '/devotional/a.svg', '#mark'):
@@ -71,6 +72,53 @@ with tempfile.TemporaryDirectory(dir=temp_root) as directory:
         raise AssertionError('Different cascade must not be silently reordered')
     except ValueError as error:
         assert 'cascade' in str(error)
+# The guided route's additional CSS is a separate reviewed, trailing SRI asset.
+# It must never join the global bundle or become legal anywhere else.
+guide_bytes = b'.hdc-learning-lessons{color:inherit}'
+guide_sri = 'sha256-' + base64.b64encode(hashlib.sha256(guide_bytes).digest()).decode('ascii')
+def guide_fixture(case):
+    with tempfile.TemporaryDirectory(dir=temp_root) as directory:
+        root = Path(directory).resolve()
+        for name in ('stylesheets', 'assets', 'tools/learning-paths', 'other'):
+            (root / name).mkdir(parents=True, exist_ok=True)
+        (root / 'stylesheets/a.css').write_text('a{color:red}')
+        (root / 'stylesheets/b.css').write_text('a{color:gold}')
+        head = '<link rel="stylesheet" href="stylesheets/a.css"><link rel="stylesheet" href="stylesheets/b.css">'
+        (root / 'index.html').write_text(head)
+        if case != 'missing':
+            (root / LEARNING_PATH_STYLE).write_bytes(guide_bytes)
+        shared = head.replace('href="stylesheets/', 'href="../../stylesheets/')
+        scoped = '<link rel="stylesheet" href="../../' + LEARNING_PATH_STYLE + '" integrity="' + guide_sri + '" crossorigin="anonymous">'
+        if case == 'invalid-sri':
+            scoped = scoped.replace(guide_sri, 'sha256-invalid')
+        if case == 'missing-crossorigin':
+            scoped = scoped.replace(' crossorigin="anonymous"', '')
+        if case == 'wrong-order':
+            markup = scoped + shared
+        elif case == 'missing-tag':
+            markup = shared
+        else:
+            markup = shared + scoped
+        page = root / 'tools/learning-paths/index.html'
+        if case == 'outside-route':
+            page = root / 'other/index.html'
+            markup = markup.replace('../../stylesheets/', '../stylesheets/')
+        page.write_text(markup)
+        if case == 'valid':
+            bundle = publish_bundle(root, '/devotional/')
+            assert (root / bundle).read_bytes() == b'a{color:red}\na{color:gold}'
+            assert [name for _, name in local_styles(page.read_text(), 'tools/learning-paths', '/devotional/')] == [bundle, LEARNING_PATH_STYLE]
+            assert scoped in page.read_text(), 'Exact separate SRI tag must remain unchanged'
+            assert [name for _, name in local_styles((root / 'index.html').read_text(), '', '/devotional/')] == [bundle]
+            assert LEARNING_PATH_STYLE not in [item['path'] for item in json.loads((root / 'assets/stylesheet-bundle.json').read_text())['sources']]
+        else:
+            try:
+                publish_bundle(root, '/devotional/')
+                raise AssertionError('Unexpected guided stylesheet accepted: ' + case)
+            except ValueError as error:
+                assert 'cascade' in str(error) or 'stylesheet integrity' in str(error) or 'Missing approved guided learning stylesheet' in str(error), str(error)
+for case in ('valid', 'wrong-order', 'outside-route', 'missing', 'invalid-sri', 'missing-crossorigin', 'missing-tag'):
+    guide_fixture(case)
 site = Path(__file__).resolve().parent.parent / 'site'
 manifest_file = site / 'assets/stylesheet-bundle.json'
 if manifest_file.exists():
@@ -103,5 +151,10 @@ if manifest_file.exists():
         expected_styles = [manifest['bundle']]
         if target.relative_to(site).as_posix() == 'reader/index.html' and 'sc-reader-hub-hero' in text:
             expected_styles.append(READER_HUB_STYLE)
+        if target.relative_to(site).as_posix() == 'tools/learning-paths/index.html':
+            expected_styles.append(LEARNING_PATH_STYLE)
+            digest = 'sha256-' + base64.b64encode(hashlib.sha256((site / LEARNING_PATH_STYLE).read_bytes()).digest()).decode('ascii')
+            assert 'integrity="' + digest + '"' in styles[-1][0].group()
+            assert 'crossorigin="anonymous"' in styles[-1][0].group()
         assert [name for _, name in styles] == expected_styles, target
 print('PASS stylesheet delivery: original bytes/order, rebased paths, nested links, external fonts, cascade guards and generated audit')

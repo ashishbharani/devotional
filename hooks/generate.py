@@ -1850,6 +1850,18 @@ def discovery_paths(d):
 
 
 def on_page_markdown(markdown, page, config, **kw):
+    if learning_paths_enabled():
+        if page.file.src_uri == "tools/learning-paths/index.md":
+            from hooks.learning_paths import render
+            markdown = markdown.replace("<!-- DHC_LEARNING_PATHS -->", render())
+        links = {
+            "tools/index.md": "learning-paths/",
+            "tools/first-visit/index.md": "../learning-paths/",
+            "tools/family-practice-cards/index.md": "../learning-paths/",
+            "journeys.md": "../tools/learning-paths/",
+        }
+        if page.file.src_uri in links:
+            markdown += '\n\n<p><a class="abp-btn" href="' + links[page.file.src_uri] + '" target="_self">Guided learning paths</a> — read, discuss and explore sources together.</p>\n'
     if (str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
         and page.file.src_uri in {"about.md", "foreword.md"}):
         # The old editorial remains in source control, not in the redesigned build.
@@ -2030,6 +2042,11 @@ def online_darshan_preview_enabled(config):
     return round3_preview_enabled() and str(config.get("extra", {}).get("hdc_cinematic_review")) == "1"
 
 
+def learning_paths_enabled():
+    from hooks.reader_books import additions_enabled, verse_index_enabled
+    return round1_preview_enabled() and additions_enabled() and verse_index_enabled() and os.getenv("HDC_LEARNING_PATHS_PREVIEW") == "1"
+
+
 def on_files(files, config, **kw):
     global _discovery_filters
     contributions_enabled = config.get("extra", {}).get("contributions_enabled", False)
@@ -2052,6 +2069,8 @@ def on_files(files, config, **kw):
             "tools/temple-soundscape/index.md",
             "assets/temple-audio/kerala-chenda-vis-m-excerpt.mp3",
         })
+    if not learning_paths_enabled():
+        withheld.update({"tools/learning-paths/index.md", "javascripts/hdc-learning-paths.js", "stylesheets/learning-paths.css"})
     if not online_darshan_preview_enabled(config):
         withheld.update({"tools/online-darshan/index.md", "site-updates/index.md"})
     if not round3_preview_enabled():
@@ -2325,7 +2344,8 @@ def on_post_build(config, **kw):
         shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "festivals").glob("*")) if path.is_file() and path.name.startswith(("living-", "puja-muhurta")) == LIVING_FESTIVAL_PREVIEW)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("*.js"))
                  if (PRACTICE_PREVIEW or path.name not in {"abp-local-state.js", "abp-practice.js", "abp-practice-loader.js", "abp-festivals.js", "abp-journeys.js", "abp-discovery.js", "abp-sharing.js", "abp-section-shortcuts.js", "abp-japa-history.js"}) and (LIVING_FESTIVAL_PREVIEW or path.name != "abp-living-festivals.js")
-                 and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js"))
+                 and (not LIVING_FESTIVAL_PREVIEW or path.name != "abp-festivals.js")
+                 and path.name != "hdc-learning-paths.js")
     shell.extend(practice_graph)
     shell.extend(f"javascripts/{path.name}" for path in sorted((site / "javascripts").glob("search-*.mjs")))
     # Generate the bounded UI-only retry graph before hashing/precaching.

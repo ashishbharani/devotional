@@ -1,0 +1,18 @@
+/* Scoped learning path only. Keep the existing Living Light palette and fonts. */
+.md-typeset [data-learning-path] { min-inline-size: 0; overflow-wrap: anywhere; }
+.md-typeset [data-learning-path] .abp-btn {
+  min-block-size: 45px; max-inline-size: 100%;
+  font-size: .85rem; text-transform: none; letter-spacing: normal;
+  white-space: normal; margin-block: .2rem; text-align: center;
+}
+.md-typeset [data-learning-path] .hdc-learning-lessons { padding-inline-start: .35rem; }
+.md-typeset [data-learning-path] .hdc-learning-lessons > li { margin-block-end: 1.5rem; }
+.md-typeset [data-learning-path] :is(button, summary, label) { min-block-size: 45px; white-space: normal; overflow-wrap: anywhere; }
+.md-typeset [data-learning-path] h2 small,
+.md-typeset [data-learning-path] h3 small { display: block; font-size: .85em; color: inherit; }
+.md-typeset [data-learning-path] :is(p, h2, h3, li) { color: var(--abp-ink); }
+.md-typeset [data-learning-path] [id^="lesson-"] { scroll-margin-block-start: 8rem; }
+@media print { [data-learning-controls], [data-learning-mark-row], [data-learning-status], [data-learning-next-row] { display: none !important; } }
+@media (forced-colors: active) {
+  [data-learning-path] :is(a, button, summary, label) { forced-color-adjust: auto; }
+}

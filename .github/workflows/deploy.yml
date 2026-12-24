@@ -133,9 +133,15 @@ jobs:
           HDC_ROUND1_PREVIEW: '1'
           HDC_ROUND2_PREVIEW: '1'
           HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
         run: |
           uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
           python scripts/install_living_light.py site
+          uv run python scripts/test_learning_paths_source.py . site
+          node scripts/test_learning_paths_state.mjs .
+          uv run python scripts/test_learning_paths_release_gate.py enabled
+          node scripts/test_learning_paths_release_browser.mjs
           python scripts/check_internal_refs.py site
           node scripts/test_living_light_release.mjs
           node scripts/test_post_audit_accessibility_browser.mjs

@@ -1,4 +1,5 @@
 """Preview-only delivery of unchanged, ordered local CSS as one cacheable asset."""
+import base64
 import hashlib
 import json
 import posixpath
@@ -7,6 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 READER_HUB_STYLE = "stylesheets/hdc-reader-hub-family.css"
+LEARNING_PATH_STYLE = "stylesheets/learning-paths.css"
 
 LINK = re.compile(r'<link\b[^>]*>', re.I)
 CSS_URL = re.compile(r'url\(\s*(?:([\'"])(.*?)\1|([^)]*?))\s*\)', re.I | re.S)
@@ -86,6 +88,19 @@ def publish_bundle(site, site_path='/'):
         if page == 'reader/index.html' and cascade == names + [READER_HUB_STYLE]:
             if not (site / READER_HUB_STYLE).is_file():
                 raise ValueError('Missing approved direct Reader stylesheet')
+            links = links[:-1]
+        elif page == 'tools/learning-paths/index.html':
+            if cascade != names + [LEARNING_PATH_STYLE]:
+                raise ValueError('Unexpected guided learning stylesheet cascade: ' + page)
+            guide_style = site / LEARNING_PATH_STYLE
+            if not guide_style.is_file():
+                raise ValueError('Missing approved guided learning stylesheet')
+            scoped = Link()
+            scoped.feed(links[-1][0].group())
+            expected = 'sha256-' + base64.b64encode(hashlib.sha256(guide_style.read_bytes()).digest()).decode('ascii')
+            if scoped.attrs.get('integrity') != expected or scoped.attrs.get('crossorigin') != 'anonymous':
+                raise ValueError('Invalid guided learning stylesheet integrity')
+            # Preserve the route-only stylesheet tag and its SRI exactly, after the shared bundle.
             links = links[:-1]
         elif cascade != names:
             raise ValueError('Unexpected stylesheet cascade: ' + page)
