@@ -26,3 +26,8 @@ html[data-tone]:not([data-clear]) #welcome figure::after,html[data-tone]:not([da
  html[data-tone]:not([data-clear]) .gallery.panorama.sky .gal-copy{margin-top:calc(-1 * var(--overlap))}
 }
 @media(forced-colors:active){html:not([data-clear]) #main [data-room] h1[tabindex="-1"]:focus{outline:2px solid Highlight}}
+
+/* Darshan is a top-level room DIV, not a section. Match existing section
+   anchor clearance, with room for the enlarged taskbar, so native deep
+   links open at the same top position as Enter Darshan. No artwork changes. */
+#darshan{scroll-margin-top:16rem}

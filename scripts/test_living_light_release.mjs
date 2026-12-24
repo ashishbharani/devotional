@@ -1,7 +1,7 @@
 /* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, statSync, readdirSync, readFileSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
 import { createRequire } from "node:module";
 
@@ -11,6 +11,44 @@ const build = resolve(process.env.HDC_SITE_DIR || "site");
 const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
+
+// Every route must retain valid TOC semantics, including the 33 previously
+// affected pages. Check final HTML rather than a hand-authored fixture.
+const auditTocRoutes = [
+  "site-updates/","explore/","legal/","tools/","about/",
+  ...["rights","copyright","contributions","editorial","grievance","disclaimer","privacy","terms","security","browser"].map(x=>"legal/"+x+"/"),
+  ...["prayer-stories","scripture-family-tree","sacred-symbols"].map(x=>"reader/"+x+"/"),
+  "guides/manuscript-folios/",
+  ...["install-help","puja-companion","recitation-studio","weekly-devotion","family-practice-cards","online-darshan","festival-recipe-cards","temple-soundscape","rights-and-credits","sacred-rivers-ghats","printable-puja-guides","temple-directory","recitation-studio/transcripts","seasonal-practice/region-calendar"].map(x=>"tools/"+x+"/")
+];
+const tocRoutes=new Set();
+let auditHtml=0;
+for(const file of readdirSync(build,{recursive:true,withFileTypes:true})){
+  if(!file.isFile()||!file.name.endsWith(".html"))continue;
+  const path=resolve(file.parentPath ?? file.path,file.name);
+  const html=readFileSync(path,"utf8");
+  auditHtml++;
+  assert(!/<label\b[^>]*\bfor=["']__toc["']/i.test(html),path+" orphan TOC label");
+  for(const nav of html.matchAll(/<nav\b[^>]*class="md-nav md-nav--secondary"[^>]*>[\s\S]*?<\/nav>/g)){
+    if(!/<a\b/.test(nav[0]))continue;
+    assert(/<div class="md-nav__title">[\s\S]*?<\/div>/.test(nav[0]),path+" semantic title");
+    tocRoutes.add(path);
+  }
+}
+for(const route of auditTocRoutes)assert(tocRoutes.has(resolve(build,route,"index.html")),route+" retained TOC");
+assert(auditHtml>=6771,"entire existing HTML route inventory retained");
+const baseMeta = [
+  '<meta name="referrer" content="strict-origin-when-cross-origin">',
+  '<meta http-equiv="Content-Security-Policy" content="base-uri \'self\'; object-src \'none\'">'
+];
+for(const route of ["assets/scripture-companion/recitation-studio.html","full-site-tools.html"]){
+  const html=readFileSync(resolve(build,route),"utf8");
+  for(const meta of baseMeta)assert.equal(html.split(meta).length,2,route+" baseline security metadata");
+  assert(html.includes('<meta name="robots" content="noindex,follow">'),route+" noindex retained");
+}
+assert(readFileSync(resolve(build,"full-site-tools.html"),"utf8").includes('<meta http-equiv="refresh" content="0;url=./tools/">'),"legacy redirect intact");
+console.log("PASS audit static",auditHtml,"HTML files,",tocRoutes.size,"populated TOCs, 2 exact security baselines");
+
 const server = createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (!url.pathname.startsWith(prefix)) return res.writeHead(404).end();
@@ -27,6 +65,116 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + prefix;
 const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
 try {
+
+  // Real deep-link, Enter, cross-room and history journeys with the same
+  // artwork geometry. Wait for native fragment scrolling and image decode.
+  const visibleShrine = async page => {
+    await page.locator("#shrine-plate").waitFor({state:"visible"});
+    await page.evaluate(async()=>{
+      await document.querySelector("#shrine-plate").decode();
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    });
+    return page.evaluate(()=>{
+      const art=document.querySelector("#shrine-plate").getBoundingClientRect();
+      const header=document.querySelector(".taskbar").getBoundingClientRect();
+      return {y:scrollY,art:art.top,header:header.bottom,width:art.width,height:art.height};
+    });
+  };
+  const atRoomTop = (geometry,label)=>{
+    assert(geometry.y<=1,label+" should show room from page top: "+JSON.stringify(geometry));
+    assert(geometry.art>=geometry.header-1,label+" shrine must be clear of taskbar: "+JSON.stringify(geometry));
+  };
+  for(const width of [320,390,768,1440]){
+    for(const largest of [false,true]){
+      const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
+      const page=await context.newPage();
+      const errors=[];
+      page.on("pageerror",e=>errors.push(e.message));
+      await page.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await page.goto(base,{waitUntil:"load"});
+      if(largest){
+        await page.locator("#screen-comfort").click();
+        await page.locator('#screen-comfort-dialog input[value="largest"]').check();
+        await page.locator('#screen-comfort-dialog button[type="submit"]').click();
+        assert.equal(await page.locator("html").getAttribute("data-comfort"),"largest");
+      }
+      const label=width+"px "+(largest?"largest":"normal");
+      await page.getByRole("link",{name:"Enter Darshan",exact:true}).click();
+      await page.waitForURL(base+"#darshan");
+      const enter=await visibleShrine(page);
+      atRoomTop(enter,label+" Enter");
+      assert.equal(await page.evaluate(()=>document.activeElement.id),"udhc-title",label+" Enter focus");
+      await page.goto(base+"#darshan",{waitUntil:"load"});
+      // Force a full document navigation rather than reusing the same hash.
+      await page.reload({waitUntil:"load"});
+      if(largest)assert.equal(await page.locator("html").getAttribute("data-comfort"),"largest");
+      const direct=await visibleShrine(page);
+      atRoomTop(direct,label+" direct");
+      for(const dimension of ["art","width","height"])assert(Math.abs(direct[dimension]-enter[dimension])<=2,label+" direct/Enter "+dimension+" parity");
+      const tabs=page.getByRole("navigation",{name:"Main navigation",exact:true});
+      await tabs.getByRole("link",{name:"Find",exact:true}).click();
+      await page.waitForFunction(()=>document.documentElement.dataset.roomActive==="find");
+      await tabs.getByRole("link",{name:"Darshan",exact:true}).click();
+      await page.waitForURL(base+"#darshan");
+      atRoomTop(await visibleShrine(page),label+" cross-room");
+      assert.equal(await page.evaluate(()=>document.activeElement.id),"udhc-title",label+" cross-room focus");
+      await page.goBack();
+      await page.waitForFunction(()=>document.documentElement.dataset.roomActive==="find");
+      await page.goForward();
+      await page.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
+      atRoomTop(await visibleShrine(page),label+" forward");
+      assert.deepEqual(errors,[],label+" page errors");
+      console.log("PASS Darshan deep-link geometry",label,enter,direct);
+      await context.close();
+    }
+  }
+  {
+    const noJsDarshan=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
+    await noJsDarshan.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await noJsDarshan.goto(base+"#darshan",{waitUntil:"load"});
+    // JS-disabled contexts do not advance page requestAnimationFrame callbacks.
+    // Wait for the actual image, then measure the same geometry synchronously.
+    await noJsDarshan.locator("#shrine-plate").waitFor({state:"visible",timeout:10000});
+    const geometry=await noJsDarshan.evaluate(()=>{
+      const image=document.querySelector("#shrine-plate");
+      const art=image.getBoundingClientRect(),header=document.querySelector(".taskbar").getBoundingClientRect();
+      return {y:scrollY,art:art.top,header:header.bottom,width:art.width,height:art.height,complete:image.complete,naturalWidth:image.naturalWidth};
+    });
+    assert(geometry.complete&&geometry.naturalWidth>0,"noJS artwork decoded");
+    atRoomTop(geometry,"noJS direct");
+    console.log("PASS noJS Darshan deep-link geometry",geometry);
+    await noJsDarshan.close();
+  }
+  {
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce",serviceWorkers:"block"});
+    await page.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    for(const route of ["about/","legal/privacy/","tools/recitation-studio/"]){
+      await page.goto(base+route,{waitUntil:"domcontentloaded"});
+      const nav=page.locator(".md-nav--secondary").filter({has:page.locator(".md-nav__title")});
+      assert.equal(await nav.count(),1,route);
+      const title=nav.locator(".md-nav__title");
+      assert(await title.isVisible(),route+" title remains visible");
+      assert.equal(await title.evaluate(el=>el.tagName),"DIV");
+      assert.equal((await title.innerText()).trim(),await nav.getAttribute("aria-label"),route+" localized title retained");
+      const link=nav.locator("a").first();
+      const href=await link.getAttribute("href");
+      const target=new URL(href,page.url()), current=new URL(page.url());
+      assert(target.origin===current.origin&&target.pathname===current.pathname&&target.search===current.search&&target.hash,route+" same-document TOC fragment");
+      await link.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target.hash),route+" real TOC keyboard navigation");
+      assert(await page.evaluate(hash=>!!document.getElementById(decodeURIComponent(hash.slice(1))),target.hash),route+" anchor retained");
+    }
+    await page.goto(base+"assets/scripture-companion/recitation-studio.html",{waitUntil:"load"});
+    const count=page.locator("#count");
+    await count.click();
+    assert.match(await page.locator("#progress").innerText(),/1 of /,"local recitation still works");
+    await page.locator("#reset").click();
+    assert.match(await page.locator("#progress").innerText(),/0 of /,"local reset still works");
+    await page.close();
+  }
+
   for (const width of [320,390,1440]) {
     const p = await browser.newPage({viewport:{width,height:900}, serviceWorkers:"block"});
     const errors=[];
