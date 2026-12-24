@@ -45,6 +45,31 @@
       "sourceProofingProject": "https://ambuda.org/proofing/iishaadi-vinshottropnissdh/",
       "sourcePrintScan": "https://archive.org/details/IsadiVimsottaropanishadahSktTextOnly194",
       "sourceQualityReport": "https://ambuda.org/proofing/texts/narayanatharvashiraupanishat/report"
+    },
+    "shvetashvatara-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari script",
+      "credit": "Vāsudeva Lakṣmaṇa Śāstrī Paṇaśīkar (ed.), Īśādy aṣṭottaraśatopaniṣadaḥ, Nirṇaya Sāgara Press, Bombay, second edition (1917), work no. 11, printed pp. 121–127; eGangotri Pulwama Collection",
+      "sourceUrl": "https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001",
+      "sourceSha256": "db9fe8e9b324ade1f89951bf08d7b77bacee9a90ba114bc2682cd9d3e94bff71",
+      "sourceFile": "shvetashvatara-upanishad-print-witness.json",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Complete original Sanskrit from the 1917 second edition: six chapters, all 113 printed numbered verses, plus 17 ancillary units including title, headings, opening and closing formulae, chapter closures and colophon. Two independent visual readings, reconciled against the source scans; source spelling preserved and page-wrap spacing adapted. Edition-specific historical readings may differ from modern versions. No modern translation, commentary, or recording included. Source digest identifies the pinned transcription witness, which records the eight exact source-image hashes and all 12 reconciled readings.",
+      "download": "shvetashvatara-upanishad.json",
+      "sha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+      "displayScript": "source",
+      "printedPages": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "editionNumber": 11,
+      "numberedPassages": 113,
+      "ancillaryUnits": 17
     }
   }
 }

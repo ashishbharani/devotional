@@ -106,7 +106,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad"}:
+    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad"}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -119,6 +119,8 @@ def source_credit(book, relative):
         extra += f'<p><a href="{esc(asset + item["file"])}" download>{esc(label)}</a> · {item["bytes"]:,} bytes · Same reuse terms.</p>'
     if book["id"] == "narayana-upanishad":
         extra += '<p><a href="https://ambuda.org/proofing/texts/narayanatharvashiraupanishat/report">Ambuda source quality report</a> · <a href="https://archive.org/details/IsadiVimsottaropanishadahSktTextOnly194">1948 printed source witness</a> · <a href="https://ambuda.org/texts/downloads/narayanatharvashiraupanishat.xml">Original CC0 TEI witness</a></p>'
+    if book["id"] == "shvetashvatara-upanishad":
+        extra += '<p><a href="https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001/page/n134/mode/1up">1917 printed source, first page</a> · <a href="https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001/page/n140/mode/1up">Last printed page</a></p>'
     if book["id"] == "atharvaveda-paippalada":
         extra += '<p><a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_paippalAdasaMhitA.xml">Original GRETIL TEI XML, including complete edition front matter</a></p>'
     return (f'<details class="hdc-practice-details hdc-reader-credit"><summary>Edition and reuse</summary>'
@@ -166,7 +168,7 @@ def load_books():
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
         if edition["license"] == "Public domain (historical Sanskrit text)" and slug != "kaivalya-upanishad":
             raise ValueError("Unapproved historical print witness: " + slug)
-        if edition["license"] == "CC0 1.0 Universal" and slug != "narayana-upanishad":
+        if edition["license"] == "CC0 1.0 Universal" and slug not in {"narayana-upanishad", "shvetashvatara-upanishad"}:
             raise ValueError("Unapproved CC0 proofing witness: " + slug)
         raw = (ADDITIONS / edition["download"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
@@ -189,6 +191,8 @@ def load_books():
             from hooks.reader_corpus_level50 import validate
         elif slug == "narayana-upanishad":
             from hooks.reader_corpus_narayana import validate
+        elif slug == "shvetashvatara-upanishad":
+            from hooks.reader_corpus_shvetashvatara import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -866,6 +870,9 @@ def render(book, page, all_pages, meanings=None):
             source += print_credit(book, passage)
         elif book["id"] == "narayana-upanishad":
             from hooks.reader_corpus_narayana import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "shvetashvatara-upanishad":
+            from hooks.reader_corpus_shvetashvatara import passage_credit as print_credit
             source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"

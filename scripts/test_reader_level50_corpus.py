@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_books=load_books()
+complete_books=load_books()
+assert len(complete_books)==28 and complete_books[-1]["id"]=="shvetashvatara-upanishad"
+all_books=complete_books[:-1]
 assert len(all_books)==27 and all_books[-1]["id"]=="narayana-upanishad"
 books=all_books[:-1]
 assert len(books)==26 and books[-1]["id"]==KA
@@ -77,3 +79,39 @@ for mutation in ("digest","text","extent"):
     except ValueError:pass
     else:raise AssertionError("Tampered Narayana source passed")
 print("PASS Narayana exact five numbered + four separately labelled original units, source CC0, 151–152 proofing links, inherited IDs/routes, no translation/audio claim and tamper rejection")
+
+# Exact print-based complete original Śvetāśvatara, added without changing previous books.
+from hooks.reader_corpus_shvetashvatara import SLUG as SHVETA, SOURCE as SHVETA_SOURCE, SHA as SHVETA_SHA, project as project_shveta, validate as validate_shveta, URL as SHVETA_URL
+book=complete_books[-1]; old=saved_passage_index(all_books); new=saved_passage_index(complete_books)
+assert new['routes'][:len(old['routes'])]==old['routes']
+assert len(new['routes'])-len(old['routes'])==7
+assert all(new['passages'][k]==v for k,v in old['passages'].items())
+assert len(new['passages'])-len(old['passages'])==130
+raw=(ROOT/'data/reader-additions'/SHVETA_SOURCE).read_bytes(); assert hashlib.sha256(raw).hexdigest()==SHVETA_SHA
+expected,print_pages=project_shveta(raw); assert expected=={k:book[k] for k in expected}
+assert [len(ch['passages']) for ch in book['chapters']]==[21,19,23,24,16,27]
+assert [len(p['passages']) for p in pages(book)]==[21,19,23,24,16,25,2]
+assert book['edition']['numberedPassages']==113 and book['edition']['ancillaryUnits']==17
+assert all(not v['reviewedPassages'] for v in review_inventory(complete_books)['books'][SHVETA]['languages'].values())
+assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
+for page in pages(book):
+    body=render(book,page,pages(book))
+    assert body.count('data-reader-passage-source')==len(page['passages'])
+    assert body.count('data-reader-passage ')==len(page['passages'])
+    assert 'CC0 1.0 Universal' in body and 'edition-sources-level50.json' in body and '1917 printed source' in body
+    assert 'data-reader-transliteration' not in body
+    for verse in page['passages']:
+        assert f'id="{verse["id"]}"' in body
+        assert hashlib.sha256(verse['text'].encode()).hexdigest() in body
+        assert '<br>'.join(html.escape(x) for x in verse['text'].split('\n')) in body
+        assert all(f'{SHVETA_URL}/page/n{p+13}/mode/1up' in body for p in print_pages[verse['id']])
+for mutation in ('digest','text','extent','rights'):
+    edition=copy.deepcopy(book['edition']); altered=copy.deepcopy(expected)
+    if mutation=='digest':edition['sourceSha256']='0'*64
+    elif mutation=='text':altered['chapters'][0]['passages'][4]['text']+=' अ'
+    elif mutation=='extent':altered['chapters'][-1]['passages'].pop()
+    else:edition['licenseUrl']='https://creativecommons.org/licenses/by/4.0/'
+    try:validate_shveta(altered,edition,ROOT/'data/reader-additions')
+    except ValueError:pass
+    else:raise AssertionError('Tampered Shvetashvatara source passed')
+print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, no translation/audio claim, tamper rejection')

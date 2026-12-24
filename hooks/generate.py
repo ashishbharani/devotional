@@ -663,7 +663,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
 
     hosted = hosted_library_books() if reader_base else {}
     if reader_base == "reader/":  # Keep the existing Home shelf presentation unchanged.
-        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "narayana-upanishad"}}
+        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad"}}
     shelves = [
         (i, shelf, [book for book in shelf["books"] if hosted.get(book["title"]) not in moved])
         for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
@@ -705,6 +705,9 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
                 f'aria-label="Read here: {esc(b["title"])}"><span>Read here</span><small>Original text</small></a>'
                 if reader_base and hosted_slug else ""
             )
+            if b["title"] == "Shvetashvatara Upanishad" and reader_base == "../reader/" and hosted_slug == "shvetashvatara-upanishad":
+                hosted_link = ('<p class="abp-book__edition"><a class="hdc-library-read-here" data-book-reader href="../reader/shvetashvatara-upanishad/">'
+                               'Read the 1917 original in Sacred Reader</a> · Separate external editions below are retained.</p>')
             if (b["title"] == "Atharva Veda" and reader_base == "../reader/"
                     and "atharvaveda-paippalada" in hosted.values()):
                 hosted_link += ('<p class="abp-book__edition"><a href="../reader/atharvaveda-paippalada/">'
