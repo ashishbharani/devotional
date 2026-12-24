@@ -8,6 +8,7 @@
  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
  const forced=matchMedia("(forced-colors: active)");
  const data=matchMedia("(prefers-reduced-data: reduce)");
+ const staticOnly=()=>data.matches||forced.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
  const records=new Map();
  let frame=0;
  const allowed=()=>!document.hidden&&!reduce.matches&&!forced.matches&&!data.matches&&
@@ -680,6 +681,7 @@
  }
  function layoutMoon(record,element){
   const source=record.activeAarti?record.aartiImage:record.quietImage?.naturalWidth?record.quietImage:record.image||record.textureImage,canvas=record.phaseCanvas;
+  if(staticOnly()){if(canvas)canvas.hidden=true;if(record.gradeCanvas)record.gradeCanvas.hidden=true;return;}
   if(!canvas||!source?.naturalWidth)return;
   const box=element.getBoundingClientRect();
   let w=element.clientWidth,h=element.clientHeight,x=0,y=0;
@@ -872,7 +874,7 @@
   }
  }
  async function refreshMoon(record,element){
-  if(!record.phaseCanvas||!record.visible||document.hidden||element.closest("[hidden]"))return;
+  if(!record.phaseCanvas||!record.visible||document.hidden||element.closest("[hidden]")||staticOnly())return;
   ensureQuiet(record,element);
   layoutMoon(record,element);
   const now=new Date();
@@ -881,10 +883,11 @@
   record.phaseRequestKey=requestKey;
   try{
    const [skyEngine,dates]=await phaseEngine();
+   if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
    const where=skyEngine.getSiteLocation();const instant=now;
    const sky=sceneGrade(skyEngine.getLocalSkyState(instant,where),record.scene);
    const angle=sky.phaseAngle,fraction=sky.phaseFraction;
-   if(record.phaseRequestKey!==requestKey||!element.isConnected)return;
+   if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
    record.phase={angle,fraction,key:requestKey,sky};
    selectActivities(record,element,sky,instant);
    selectAarti(record,element,sky);
@@ -992,7 +995,19 @@
  }
  function stopIfIneligible(){
   if(!allowed()){
-   for(const record of records.values()){record.layer.removeAttribute("data-running");record.start=null;record.dissolve?.remove();if(record.scene==="welcome"&&(data.matches||navigator.connection?.saveData))record.phaseRequestKey=null;}
+   for(const [element,record] of records){
+    record.layer.removeAttribute("data-running");record.start=null;record.dissolve?.remove();
+    if(staticOnly()&&record.scene==="welcome"){
+     record.phaseRequestKey=null;record.phaseDrawn=null;record.phase=null;
+     if(record.phaseCanvas)record.phaseCanvas.hidden=true;
+     if(record.gradeCanvas)record.gradeCanvas.hidden=true;
+     element.removeAttribute("data-evening-aarti");element.removeAttribute("data-sky-no-glow");
+     if(record.phaseLabel){
+      for(const key of Object.keys(record.phaseLabel.dataset))delete record.phaseLabel.dataset[key];
+      record.phaseLabel.textContent="Original illustrative artwork · calculated illumination paused.";
+     }
+    }
+   }
    if(motionFrame){cancelAnimationFrame(motionFrame);motionFrame=0;}
   }
   schedule();

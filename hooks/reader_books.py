@@ -292,7 +292,7 @@ def verse_index_page(books):
         out.append(f'<h2>{esc(title)}</h2>')
         for name, path, _, label, start, entries in groups:
             relative = path.removeprefix("reader/")
-            out.append(f'<details class="hdc-practice-details"><summary>{esc(name)} · {len(entries)} passages</summary><ul>')
+            out.append(f'<details class="hdc-practice-details"><summary>{esc(name)} · {quantity_label(len(entries), "passage")}</summary><ul>')
             out.extend(
                 f'<li><a href="../{esc(relative)}#{esc(p["id"])}">{esc(label)} {i}</a></li>'
                 for i, p in enumerate(entries, start)
@@ -365,6 +365,11 @@ def embedded_sections(books):
     return result
 
 
+def quantity_label(count, unit):
+    """Keep a visible quantity grammatically singular only for exactly one."""
+    return f"{count} {unit}{'' if count == 1 else 's'}"
+
+
 def hub(external_resources=""):
     from hooks.reader_translations import review_inventory
     books = load_books()
@@ -391,7 +396,7 @@ def hub(external_resources=""):
         title = html.escape(book["title"])
         slug = html.escape(book["id"])
         short = book["id"] == "hanuman-chalisa"
-        desc = ("43 passages" if short else f'{len(book["chapters"])} reading chapters') + " · " + language_label(book)
+        desc = ("43 passages" if short else quantity_label(len(book["chapters"]), "reading chapter")) + " · " + language_label(book)
         # Use the same validated counts as the full translation coverage panel.
         row = inventory[book["id"]]
         reviewed = [f'{labels[code]}: {item["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages reviewed'

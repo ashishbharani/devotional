@@ -1647,3 +1647,27 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
 @media(min-width:601px) and (max-width:959px){
  html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner{min-height:72px}
 }
+
+/* Long localized labels stay complete at enlarged text; keep the three-column dock. */
+@media screen and (max-width:420px){
+ html[lang="ml"]:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button){
+  flex-direction:column;gap:3px;min-height:60px;
+ }
+}
+@media screen and (max-width:350px){
+ html[lang="ta"]:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation > :is(a,button){
+  flex-direction:column;gap:3px;min-height:60px;
+ }
+ html[lang="ml"]:is(.abp-text-2,.abp-text-3):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation{
+  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);
+ }
+}
+/* Reserve the later accessibility button in its actual slot before the palette
+   mounts, so the complete site title has the same wrapping at first paint.
+   The 72px minimum stays in force; no-script and enlarged/translated reflow
+   retain their full available space. */
+@media(min-width:601px) and (max-width:959px) and (scripting:enabled){
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner:not(:has(>.abp-a11y-btn))>.md-header__option{
+  margin-inline-start:calc(clamp(64px,11vw,100px) + 3px)
+ }
+}

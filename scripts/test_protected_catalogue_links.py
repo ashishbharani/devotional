@@ -33,12 +33,27 @@ def main() -> None:
     assert not differences, f"Find output changed original recording search links: {differences[:8]}"
 
     encountered = set()
+    labels_checked = 0
     for page in (ROOT / "site" / "categories").rglob("index.html"):
-        for cwid, encoded_href in PAGE_ROW.findall(page.read_text(encoding="utf-8")):
+        markup = page.read_text(encoding="utf-8")
+        # Only generator-owned visible quantities, never source work titles.
+        labels = re.findall(r'<span class="abp-sr">, </span>([0-9,]+) (works?)', markup)
+        labels += re.findall(r'<p>([0-9,]+) (works?) · [0-9]+ forms?</p>', markup)
+        labels += re.findall(r'<p>(?:[0-9,]+ works?|Page [0-9]+ of [0-9]+ · works [0-9,–]+ of [0-9,]+) · ([0-9]+) (forms?)</p>', markup)
+        for count, noun in labels:
+            assert noun.endswith("s") == (int(count.replace(",", "")) != 1), f"wrong visible quantity label on {page}"
+            labels_checked += 1
+        for cwid, encoded_href in PAGE_ROW.findall(markup):
             if cwid in original:
                 assert unescape(encoded_href) == original[cwid], f"work page changed recording link for {cwid}"
                 encountered.add(cwid)
     assert len(encountered) == BASE_COUNT, "not all original links can be checked on generated work pages"
+    assert labels_checked > 0, "generated quantity label coverage missing"
+    related = (ROOT / "site" / "vrat-katha-parayan" / "index.html")
+    if related.is_file():
+        labels = re.findall(r'<p>([0-9,]+) (works?) · Browse collection</p>', related.read_text(encoding="utf-8"))
+        for count, noun in labels:
+            assert noun.endswith("s") == (int(count.replace(",", "")) != 1), "wrong browse-collection quantity label"
 
     for suppressed in ("contribution/index.html", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"):
         assert not (ROOT / "site" / suppressed).exists(), f"disabled contribution asset deployed: {suppressed}"

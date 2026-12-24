@@ -42,7 +42,219 @@ const routes=[
 const shots=process.env.HDC_SHOTS;
 if(shots)mkdirSync(shots,{recursive:true});
 const matrix=[];
+/* Keep text centred independently on every wrapped line; the flex item alone
+   being centred is not enough. Deliberately do not target directional menu
+   lists, descriptive cards, summary text, or the icon-led Darshan rituals. */
+async function testTabLabelCentering(){
+ const lineGeometry=(element)=>{
+  const box=element.getBoundingClientRect();
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const lines=[];let node;
+  while(node=walker.nextNode()){
+   if(!node.textContent.trim()||node.parentElement.closest('svg,[aria-hidden="true"],.abp-sr,.sr-only'))continue;
+   const range=document.createRange();range.selectNodeContents(node);
+   for(const rect of range.getClientRects()){
+    if(rect.width<.5||rect.height<.5)continue;
+    let line=lines.find(value=>Math.abs(value.top-rect.top)<3);
+    if(line){line.left=Math.min(line.left,rect.left);line.right=Math.max(line.right,rect.right);line.bottom=Math.max(line.bottom,rect.bottom)}
+    else lines.push({left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom});
+   }
+  }
+  return {width:box.width,height:box.height,lines,
+    clipped:lines.some(line=>line.left<box.left-1||line.right>box.right+1||line.top<box.top-1||line.bottom>box.bottom+1),
+    centers:lines.map(line=>(line.left+line.right-box.left-box.right)/2)};
+ };
+ const context=async(width,mode,size,lang)=>{
+  const ctx=await browser.newContext({viewport:{width,height:920},hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block',timezoneId:'Asia/Kolkata'});
+  await ctx.addInitScript(({mode,size,lang})=>{
+   localStorage.setItem('dhc-blend-display',mode);
+   localStorage.setItem('abp-language',lang);
+   localStorage.setItem('abp-a11y',JSON.stringify({text:size,contrast:false}));
+  },{mode,size,lang});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base)&&r.request().resourceType()!=='media'?r.continue():r.abort());
+  return ctx;
+ };
+ const required=[
+  ['#find','a[data-find-direct-catalogue]','Devotional Works · All categories'],
+  ['#library','#library .action','Browse the complete Library'],
+  ['#panchang','#panchang .action','Open today’s Panchang'],
+  ['panchang/','a.abp-btn','Learn one Panchang concept at a time'],
+  ['panchang/','a.abp-btn','Read festival stories and regional traditions'],
+  ['hindu-calendar/?date=2026-12-24','a.abp-btn','Browse practices by season']
+ ];
+ for(const mode of ['soft','dark']){
+  const ctx=await context(320,mode,3,'en');try{
+   const page=await ctx.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
+   let current=null;
+   for(const [route,selector,label] of required){
+    if(current!==route){assert.equal((await page.goto(base+route,{waitUntil:'load'})).status(),200);current=route;}
+    if(!route.startsWith('#'))await page.waitForFunction(()=>document.querySelector('[data-panchang-status]')?.dataset.state==='ready',null,{timeout:30000});
+    await page.evaluate(()=>document.fonts.ready);
+    const loc=page.locator(selector).filter({hasText:label}).first();
+    // The exact rendered source label is selected, not CSS-uppercase accessible text.
+    await loc.waitFor({state:'attached'});
+    const measurement=await loc.evaluate(lineGeometry);
+    assert(measurement.width>=44&&measurement.height>=44,label+' retains 44px target');
+    assert(measurement.lines.length>1,label+' must actually exercise multiline centering');
+    assert(!measurement.clipped&&measurement.centers.every(center=>Math.abs(center)<=2),JSON.stringify({route,mode,label,measurement}));
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await ctx.close()}
+ }
+ for(const mode of ['soft','dark'])for(const [lang,width,size] of [['ml',320,3],['ml',360,3],['ml',390,3],['ta',320,3]]){
+  const ctx=await context(width,mode,size,lang);try{
+   const p=await ctx.newPage(),errors=[];p.on('pageerror',error=>errors.push(error.message));
+   assert.equal((await p.goto(base+'find/',{waitUntil:'load'})).status(),200);
+   await p.waitForFunction(({lang,size})=>document.documentElement.lang===lang&&document.documentElement.classList.contains('abp-text-'+size),{lang,size});
+   await p.evaluate(()=>document.fonts.ready);
+   const dock=p.locator('.hdc-bottom-navigation');
+   await dock.waitFor({state:'visible'});
+   await p.waitForFunction(()=>{
+    const nav=document.querySelector('.hdc-bottom-navigation');
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdc-bottom-space'))>=Math.floor(nav.getBoundingClientRect().height);
+   },null,{timeout:5000});
+   const info=await dock.evaluate(nav=>{
+    const rect=nav.getBoundingClientRect(),root=getComputedStyle(document.documentElement),body=getComputedStyle(document.body);
+    return {height:rect.height,cols:getComputedStyle(nav).gridTemplateColumns.trim().split(/\s+/).length,
+     space:parseFloat(root.getPropertyValue('--hdc-bottom-space')),padding:parseFloat(root.scrollPaddingBottom),bodyPadding:parseFloat(body.paddingBottom),overflow:document.documentElement.scrollWidth-innerWidth};
+   });
+   assert.equal(info.cols,3,'retain enlarged three-column dock');
+   assert(info.space>=Math.floor(info.height)&&info.padding>=info.height+8&&info.bodyPadding>=info.height+70&&info.overflow<=1,JSON.stringify(info));
+   const controls=await dock.locator(':scope > :is(a,button)').all();assert.equal(controls.length,6);
+   for(const control of controls){
+    const b=await control.evaluate(lineGeometry);assert(b.width>=44&&b.height>=44&&b.lines.length>=1&&!b.clipped,JSON.stringify(b));
+    assert(b.centers.every(c=>Math.abs(c)<=2),'each localized line must centre inside its tab');
+    assert.equal(await control.evaluate(e=>getComputedStyle(e).flexDirection),'column','long language label has icon above word');
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await ctx.close()}
+ }
+ console.log('PASS wrapped Home and Panchang CTA words centred at 320px in both appearances; enlarged Malayalam/Tamil dock retains all six complete centred labels and measured scroll reserve');
+}
+
+/* Preserve the full title while the late accessibility utility mounts. Use
+   real deferred script delivery, not altered CSS, to exercise cold first paint
+   at both tablet boundaries. The existing 768px Panchang 4px gate remains
+   unchanged in the visual matrix below. */
+async function testTabletHeaderReservation(){
+ const geometry=()=>{
+  const h=document.querySelector('.md-header__inner'),t=h?.querySelector('.md-header__topic:first-child');
+  if(!h||!t)return null;
+  const box=h.getBoundingClientRect(),tb=t.getBoundingClientRect();
+  const range=document.createRange();range.selectNodeContents(t);
+  const rects=[...range.getClientRects()].filter(r=>r.width>.5&&r.height>.5);
+  const utility=h.querySelector('.abp-a11y-btn');
+  return {height:box.height,titleWidth:tb.width,title:t.innerText,
+    titleVisible:rects.length>0&&rects.every(r=>r.left>=tb.left-1&&r.right<=tb.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1),
+    utility:utility?{width:utility.getBoundingClientRect().width,height:utility.getBoundingClientRect().height}:null,
+    margin:getComputedStyle(h.querySelector('.md-header__option')).marginInlineStart,
+    overflow:document.documentElement.scrollWidth-innerWidth};
+ };
+ for(const width of [601,959])for(const mode of ['soft','dark']){
+  const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block'});
+  try{
+   await p.route('**/*',async r=>{
+    const q=r.request();
+    if(!q.url().startsWith(base)||q.resourceType()==='media')return r.abort();
+    if(q.url().endsWith('/javascripts/abp-a11y.js')||q.url().endsWith('/assets/panchang/panchang-app.mjs'))await new Promise(resolve=>setTimeout(resolve,300));
+    return r.continue();
+   });
+   await p.addInitScript(({mode})=>{
+    localStorage.setItem('dhc-blend-display',mode);
+    window.__hdcHeaderBeforeUtility=null;
+    window.__hdcPanchangBeforeControls=null;
+    const sample=()=>{
+     const h=document.querySelector('.md-header__inner'),t=h?.querySelector('.md-header__topic:first-child');
+     if(h&&t&&!h.querySelector('.abp-a11y-btn')&&getComputedStyle(h).minHeight==='72px'){
+      const r=h.getBoundingClientRect();
+      if(r.height>=72)window.__hdcHeaderBeforeUtility={height:r.height,titleWidth:t.getBoundingClientRect().width,margin:getComputedStyle(h.querySelector('.md-header__option')).marginInlineStart};
+     }
+     const fields=['.hdc-panchang-glance','.hdc-panchang-crosslinks','[data-hdc-panchang-settings]'];
+     const hiddenSelectors=['[data-panchang-change-city]','[data-feedback-context-entry]','[data-panchang-compare]'];
+     const hidden=hiddenSelectors.map(selector=>document.querySelector(selector));
+     if(h&&getComputedStyle(h).minHeight==='72px'&&hidden.every(el=>el?.hidden&&getComputedStyle(el).visibility==='hidden')&&fields.every(selector=>document.querySelector(selector))){
+      const previous=document.activeElement;
+      const focusTargets=[hidden[0],hidden[1].querySelector('button'),hidden[2].querySelector('summary')].filter(Boolean);
+      const focusBlocked=focusTargets.every(el=>{el.focus();return document.activeElement!==el;});
+      if(previous&&document.activeElement!==previous)previous.focus();
+      window.__hdcPanchangBeforeControls={fields:Object.fromEntries(fields.map(selector=>[selector,document.querySelector(selector).getBoundingClientRect().top+scrollY])),focusBlocked};
+     }
+     if(!h?.querySelector('.abp-a11y-btn')||document.querySelector('[data-panchang-status]')?.dataset.state!=='ready')requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+   },{mode});
+   assert.equal((await p.goto(base+'panchang/',{waitUntil:'load'})).status(),200);
+   await p.waitForFunction(()=>!!document.querySelector('.md-header__inner .abp-a11y-btn'));
+   await p.evaluate(()=>document.fonts.ready);
+   const before=await p.evaluate(()=>window.__hdcHeaderBeforeUtility),after=await p.evaluate(geometry);
+   assert(before&&parseFloat(before.margin)>0,'Cold tablet slot must be observed before real Aa script mounts');
+   assert(after.title==='Divine Hindu Cosmos'&&after.titleVisible&&after.overflow<=1,JSON.stringify({width,mode,after}));
+   assert(Math.abs(before.height-after.height)<=4,'Cold tablet header must retain its height across utility hydration: '+JSON.stringify({width,mode,before,after}));
+   assert(after.utility.width>=44&&after.utility.height>=44&&after.margin==='0px','Real Aa retains hit target and replaces reservation');
+   await p.waitForFunction(()=>document.querySelector('[data-panchang-status]')?.dataset.state==='ready');
+   const initial=await p.evaluate(()=>window.__hdcPanchangBeforeControls);
+   assert(initial&&initial.focusBlocked,'Hidden reserved controls must remain unfocusable before calculation');
+   const settled=await p.evaluate(selectors=>Object.fromEntries(selectors.map(selector=>[selector,document.querySelector(selector).getBoundingClientRect().top+scrollY])),Object.keys(initial.fields));
+   for(const selector of Object.keys(initial.fields))assert(Math.abs(initial.fields[selector]-settled[selector])<=4,JSON.stringify({selector,width,mode,initial,settled}));
+   for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry] button']){
+    const action=p.locator(selector);assert(await action.isVisible()&&(await action.boundingBox()).height>=44);
+   }
+  }finally{await p.close()}
+ }
+ const noJs=await browser.newPage({viewport:{width:768,height:920},javaScriptEnabled:false});
+ try{
+  await noJs.route('**/*',r=>r.request().url().startsWith(base)&&r.request().resourceType()!=='media'?r.continue():r.abort());
+  assert.equal((await noJs.goto(base+'panchang/')).status(),200);
+  const after=await noJs.evaluate(geometry);
+  assert(after.titleVisible&&after.margin==='0px'&&!after.utility,'No-script title retains full available space without a reserved control');
+  for(const selector of ['[data-panchang-change-city]','[data-feedback-context-entry]','[data-panchang-compare]'])assert.equal(await noJs.locator(selector).evaluate(el=>getComputedStyle(el).display),'none','No-script hidden action cannot consume space');
+ }finally{await noJs.close()}
+ console.log('PASS tablet utility slot reservation, both boundaries and appearances, complete title and no-script fallback');
+}
+
+/* Numeric preset labels must fit their complete value, including 1008, at
+   all measured narrow text sizes. Keep the maximum manual target legible and
+   preserve the existing keyboard, persistence and local-only semantics. */
+async function testJapaTargetLayout(){
+ for(const [width,mode,size] of [[320,'soft',0],[320,'dark',0],[320,'soft',1],[320,'dark',2],[320,'soft',3],[320,'dark',3],[390,'soft',1],[390,'dark',2],[390,'dark',3],[1440,'soft',0]]){
+  const context=await browser.newContext({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500,timezoneId:'Asia/Kolkata'});
+  try{
+   await context.route('**/*',r=>r.request().url().startsWith(base)&&r.request().resourceType()!=='media'&&!/\.(mp3|mp4|ogg|wav|opus|m4a|flac|webm)(\?|$)/i.test(r.request().url())?r.continue():r.abort());
+   await context.addInitScript(({mode,size})=>{localStorage.setItem('dhc-blend-display',mode);localStorage.setItem('abp-language','en');localStorage.setItem('abp-a11y',JSON.stringify({text:size,contrast:false}));},{mode,size});
+   const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+   assert.equal((await p.goto(base+'japa-counter/',{waitUntil:'load'})).status(),200);
+   await p.waitForFunction(()=>document.querySelector('#abp-japa')?.dataset.ready);await p.evaluate(()=>document.fonts.ready);
+   const info=await p.evaluate(()=>{
+    const preset=[...document.querySelectorAll('.abp-japa__preset')].map(e=>{
+     const box=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);
+     const lines=[...range.getClientRects()].filter(r=>r.width>.5&&r.height>.5);
+     return {label:e.textContent.trim(),width:box.width,height:box.height,x:box.left,y:box.top,inside:lines.length>0&&lines.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1&&Math.abs((r.left+r.right-box.left-box.right)/2)<=2)};
+    });
+    const input=document.querySelector('#abp-japa-custom'),set=document.querySelector('#abp-japa-set-target'),box=input.getBoundingClientRect(),style=getComputedStyle(input),ctx=document.createElement('canvas').getContext('2d');
+    ctx.font=style.font;const digits=ctx.measureText(input.max).width,content=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth);
+    return {preset,max:input.max,content,digits,room:content-digits,buttonWidth:set.getBoundingClientRect().width,buttonHeight:set.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth-innerWidth};
+   });
+   assert.deepEqual(info.preset.map(x=>x.label),['11','21','51','108','1008']);
+   assert(info.preset.every(x=>x.width>=44&&x.height>=44&&x.inside),JSON.stringify({width,mode,size,info}));
+   assert(info.max==='100008'&&info.room>=12&&info.buttonWidth>=44&&info.buttonHeight>=44&&info.overflow<=1,JSON.stringify({width,mode,size,info}));
+   if(width===1440)assert.equal(new Set(info.preset.map(x=>x.y)).size,1,'retain five presets on spacious desktop');
+   assert.equal(await p.locator('#abp-japa-sound').isChecked(),false);
+   const target=p.locator('.abp-japa__preset[data-target="1008"]'),progress=p.locator('#abp-japa-progress');
+   await target.focus();await target.press('Enter');assert.equal(await target.getAttribute('aria-pressed'),'true');assert.equal(await progress.getAttribute('max'),'1008');
+   const custom=p.locator('#abp-japa-custom'),set=p.locator('#abp-japa-set-target');
+   await custom.fill('100008');await set.focus();await set.press('Enter');assert.equal(await progress.getAttribute('max'),'100008');
+   await p.reload();await p.waitForFunction(()=>document.querySelector('#abp-japa')?.dataset.ready);
+   assert.equal(await custom.inputValue(),'100008');await custom.fill('999999');await set.press('Enter');assert.equal(await progress.getAttribute('max'),'100008');
+   assert.equal(await p.locator('#abp-japa-sound').isChecked(),false);assert.deepEqual(errors,[]);
+  }finally{await context.close()}
+ }
+ console.log('PASS responsive Japa presets and complete enlarged manual target, keyboard selection, maximum and persistence with sound disabled');
+}
+
 try{
+ await testTabLabelCentering();
+ await testJapaTargetLayout();
+ await testTabletHeaderReservation();
  let visits=0;
  for(const [width,mode] of [[320,'soft'],[320,'dark'],[768,'soft'],[768,'dark'],[1440,'soft'],[1440,'dark']]){
    const p=await browser.newPage({viewport:{width,height:920},reducedMotion:'reduce',serviceWorkers:'block',hasTouch:width<500,isMobile:width<500});

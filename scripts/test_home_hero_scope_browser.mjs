@@ -58,6 +58,19 @@ try{
  for(const path of ["#find","find/"]){
   const y=await page(path);await y.p.addInitScript(()=>Object.defineProperty(navigator,"connection",{get:()=>({saveData:true,effectiveType:"4g",addEventListener(){}})}));await y.start();await y.p.locator(path==="#find"?"#find .feature-art":".sc-room-gateway.sc-room-discovery .sc-rail-art").scrollIntoViewIfNeeded();await y.p.waitForTimeout(700);assert(!y.requests.some(u=>/hdc-find-hero-motion|hero-sky-state/.test(u)));await y.done();
  }
+ // Low-data or forced-colors guests retain only the approved quiet original;
+ // the normal/reduced-motion sky calculation remains independently tested above.
+ for(const [path,width,mode] of [["#welcome",390,"saveData"],["welcome/",1440,"saveData"],["#welcome",390,"2g"],["welcome/",1440,"2g"],["#welcome",390,"forced"],["welcome/",1440,"forced"]]){
+  const y=await page(path,{viewport:{width,height:920},forcedColors:mode==="forced"?"active":"none"});
+  if(mode!=="forced")await y.p.addInitScript(mode=>Object.defineProperty(navigator,"connection",{get:()=>({saveData:mode==="saveData",effectiveType:mode==="2g"?"2g":"4g",addEventListener(){}})}),mode);
+  await y.start();
+  const art=y.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
+  await art.waitFor({state:"attached"});if(await art.isVisible())await art.scrollIntoViewIfNeeded();await y.p.waitForTimeout(900);
+  await y.p.waitForFunction(()=>Array.from(document.querySelectorAll('img[src$="quiet-ghat-960.webp"]')).some(i=>i.naturalWidth>0));
+  assert(!y.requests.some(u=>/hdc-home-hero-motion|hero-sky-state|panchang-engine\.mjs|royal-home\/(?:ghat-activities|ghat-puja|evening-aarti)/.test(u)),path+" "+mode+" optional traffic");
+  assert.equal(await art.locator("canvas").count(),0,path+" "+mode+" unwanted graphic");
+  await y.done();
+ }
  const direct=await page("welcome/",{javaScriptEnabled:false});await direct.start();assert.equal(await direct.p.locator('img[src$="quiet-ghat-960.webp"]').count(),1);await direct.done();
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
