@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {checkFamilyCompare} from "./family_compare_browser_checks.mjs";
 import { spawn } from "node:child_process";
 import {createRequire} from "node:module";
 const {chromium} = createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT || "playwright");
@@ -95,6 +96,7 @@ try {
       assert.match(await article.innerText(), /not a festival timetable/);
       assert.equal(await article.locator('a[href*="/categories/07-"]').count(), 12);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await checkFamilyCompare(page);
       await article.getByRole("link", {name:/published puja time references/}).press("Enter");
       await page.waitForURL(base + "panchang/");
       await page.getByRole("link", {name:"Read festival stories and regional traditions"}).press("Enter");

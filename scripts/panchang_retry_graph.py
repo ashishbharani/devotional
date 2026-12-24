@@ -6,7 +6,7 @@ import re
 UI_MODULES = (
     "panchang-app", "settings", "festival-links", "panchang-client",
     "date-time", "festival-rules", "panchang-display", "festival-list",
-    "calendar-export", "location-controls",
+    "calendar-export", "location-controls", "regional-festival-references",
 )
 STATIC_IMPORT = re.compile(r'(?P<prefix>\b(?:from|import)\s+)(?P<quote>["\'])(?P<specifier>[^"\']+)(?P=quote)')
 

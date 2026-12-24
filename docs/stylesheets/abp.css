@@ -1528,3 +1528,26 @@ html:not(.abp-hc) .md-typeset :is(
   .abp-panchang-calendar__day small.abp-panchang-calendar__festival { font-size: .72rem; }
   .abp-panchang-calendar__day small.abp-panchang-calendar__astronomical-marker { font-size: .66rem; }
 }
+
+/* Published civil-date references never use the calculated festival treatment. */
+.abp-panchang-calendar__day small.abp-panchang-calendar__regional-reference {
+  display: block; min-width: 0; color: var(--abp-ink);
+  font: 600 .65rem/1.35 var(--abp-sans); overflow-wrap: anywhere;
+}
+.md-typeset [data-regional-festival-references] :is(a,summary) {
+  display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere;
+}
+.md-typeset [data-regional-festival-references] > summary {
+  display: flex; color: var(--abp-ink); background: var(--abp-paper);
+  padding: .35rem; margin: 0; font-weight: 800;
+}
+.md-typeset [data-regional-festival-references] > summary::before { display: none; }
+.md-typeset [data-regional-festival-references] > summary::after {
+  position: static; flex: 0 0 auto; margin-inline-start: auto;
+}
+.md-typeset [data-regional-festival-references] :is(a,summary):focus-visible {
+  outline: 3px solid var(--abp-focus); outline-offset: 2px;
+}
+@media screen and (max-width: 37.5em) {
+  .abp-panchang-calendar__day small.abp-panchang-calendar__regional-reference { font-size: .72rem; }
+}

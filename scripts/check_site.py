@@ -194,6 +194,8 @@ def main() -> int:
         "assets/panchang/tithi.mjs",
         "assets/panchang/muhurta.mjs",
         "assets/panchang/panchang-display.mjs",
+        "assets/panchang/regional-festival-references.mjs",
+        "assets/panchang/regional-festival-references.retry.mjs",
         "assets/panchang/panchang-worker.mjs",
         "assets/panchang/panchang-client.mjs",
     ):
