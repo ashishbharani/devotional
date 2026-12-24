@@ -88,17 +88,17 @@ async function testEngineDependencyRecovery() {
   console.log("PASS failed engine dependency leaves no stale tithis and restarts the worker in place");
 }
 
-async function testUIImportGraphRecovery() {
+async function testUIImportGraphRecovery(dependency = "settings") {
   const context = await browser.newContext({ serviceWorkers: "block" });
   try {
     const page = await context.newPage();
     let failedDependency = 0;
-    const alternateRequests = new Set();
+    const alternateRequests = new Map();
     page.on("request", request => {
       const name = new URL(request.url()).pathname.split("/").pop();
-      if (/\.retry(?:-fallback)?\.mjs$/.test(name)) alternateRequests.add(name);
+      if (/\.retry(?:-fallback)?\.mjs$/.test(name)) alternateRequests.set(name, (alternateRequests.get(name) || 0) + 1);
     });
-    await page.route("**/assets/panchang/settings.mjs", (route) => {
+    await page.route(`**/assets/panchang/${dependency}.mjs`, (route) => {
       failedDependency++;
       return failedDependency === 1 ? route.fulfill({ status: 503 }) : route.continue();
     });
@@ -120,11 +120,16 @@ async function testUIImportGraphRecovery() {
     assert.equal(await view.locator("[data-panchang-date]").inputValue(), "2026-10-03");
     assert.match(await view.locator('[data-panchang-field="sunrise"]').first().innerText(), /\d+:\d{2}/);
     assert.equal(failedDependency, 1);
-    assert.deepEqual([...alternateRequests].sort(), [
+    const expectedRetry = [
       "calendar-export", "date-time", "festival-links", "festival-list", "festival-rules",
-      "location-controls", "panchang-app", "panchang-client", "panchang-display", "settings",
-    ].map(name => name + ".retry.mjs").concat("settings.retry-fallback.mjs").sort());
-    console.log("PASS static UI dependency failure recovers using the bounded alternate UI graph in place");
+      "location-controls", "panchang-app", "panchang-client", "panchang-display", "regional-festival-references", "settings",
+    ].map(name => name + ".retry.mjs");
+    // The settings fallback is needed only when the original settings module
+    // fails; a regional-reference failure must reuse canonical session state.
+    if (dependency === "settings") expectedRetry.push("settings.retry-fallback.mjs");
+    assert.deepEqual([...alternateRequests.keys()].sort(), expectedRetry.sort());
+    assert.ok([...alternateRequests.values()].every(count => count === 1), "each retry module must be requested exactly once");
+    console.log(`PASS ${dependency} static UI dependency failure recovers using the exact bounded alternate UI graph in place`);
   } finally {
     await context.close();
   }
@@ -338,6 +343,7 @@ try {
   }
   if (process.env.PANCHANG_GRAPH_ONLY) {
     await testUIImportGraphRecovery();
+    await testUIImportGraphRecovery("regional-festival-references");
     await testSharedSessionSettingsRecovery();
     await testCachedUIImportGraphRecovery();
     await browser.close();
@@ -346,6 +352,7 @@ try {
   }
   if (process.env.PANCHANG_RECOVERY_ONLY) {
     await testUIImportGraphRecovery();
+    await testUIImportGraphRecovery("regional-festival-references");
     await testSharedSessionSettingsRecovery();
     await testCachedUIImportGraphRecovery();
     await testSectionRecovery();
@@ -441,6 +448,7 @@ try {
     process.exit(0);
   }
   await testUIImportGraphRecovery();
+  await testUIImportGraphRecovery("regional-festival-references");
   await testSharedSessionSettingsRecovery();
   await testCachedUIImportGraphRecovery();
   await testSectionRecovery();

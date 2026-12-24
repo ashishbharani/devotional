@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {spawn} from 'node:child_process';import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {readFile} from 'node:fs/promises';import {spawn} from 'node:child_process';import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
 const server=spawn(process.execPath,['scripts/serve_header_preview.mjs'],{env:{...process.env,HDC_PREVIEW_PORT:'0'},stdio:['ignore','pipe','inherit']});
 const base=await new Promise((resolve,reject)=>{server.stdout.once('data',d=>resolve(String(d).match(/http:\/\/\S+/)?.[0]));server.once('error',reject)});
@@ -42,6 +42,22 @@ try{
    await p.evaluate(()=>history.back());await p.waitForURL('**/reader/#reader-verse-index-title');await checkNight();
   }
   assert(!req.some(x=>x.endsWith('/hdc-reader-light.css')),'direct route uses static canonical light styling only');if(save)assert(!req.some(x=>x.includes('hero-sky-state.mjs')));assert.deepEqual(errors,[]);await context.close();console.log('PASS direct Reader hub',width,mode,js,save);
+ }
+ // Approved animated light keeps its original manuscript art and exact verse ink.
+ for(const [path,sha] of [['dhc-reader-lamp-room.webp','e35f74ffe45364c1a89c62f88688915c6b69bdbbaf7a91ffa7512b6a4f9e2ff1'],['reader-manuscript-ink-1e6e128b92175055.png','1e6e128b92175055afcc9b074075ccb4cf997d0b34473de8abbe2c5a8ca44d7f']])assert.equal(createHash('sha256').update(await readFile('site/assets/images/'+path)).digest('hex'),sha,'unchanged approved Reader source image');
+ {
+  const c=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:'block',reducedMotion:'no-preference',timezoneId:'Asia/Kolkata'}),p=await c.newPage(),req=[],errors=[];
+  await c.route('**/*',r=>r.request().url().startsWith(base)&&r.request().resourceType()!=='media'?r.continue():r.abort());p.on('request',r=>req.push(r.url()));p.on('pageerror',e=>errors.push(e.message));
+  await p.addInitScript(()=>{const D=Date;window.testClock=D.parse('2026-12-24T12:30:00+05:30');window.Date=class extends D{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}};Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});});
+  await p.goto(base+'reader/');const art=p.locator('.sc-reader-hub-hero .reader-lamp-scene'),controls=p.locator('.sc-reader-hub-hero .reader-light-controls');await art.scrollIntoViewIfNeeded();
+  const waitMode=m=>p.waitForFunction(m=>{const e=document.querySelector('.sc-reader-hub-hero .reader-lamp-scene');return e?.dataset.readerLight===m&&e.hasAttribute('data-reader-graphics');},m);
+  await waitMode('day');assert.equal(await controls.locator('input[value="auto"]').isChecked(),true);
+  await p.waitForTimeout(1600);const bounds=await art.boundingBox(),first=await art.screenshot();await p.waitForTimeout(450);const second=await art.screenshot();assert(!first.equals(second),'actual Reader daylight motion changes the displayed pixels');assert.deepEqual(await art.boundingBox(),bounds,'manuscript scene remains stationary');
+  for(const [clock,m] of [['17:45','evening'],['19:30','night']]){await p.evaluate(t=>{window.testClock=Date.parse('2026-12-24T'+t+':00+05:30');dispatchEvent(new Event('abp:panchang-settings-change'));},clock);await waitMode(m);}
+  await p.waitForTimeout(1600);const n1=await art.screenshot();await p.waitForTimeout(450);assert(!n1.equals(await art.screenshot()),'actual Reader night lamp motion changes displayed pixels');
+  for(const m of ['evening','day','night']){await controls.locator(`input[value="${m}"]`).check();await art.scrollIntoViewIfNeeded();await waitMode(m);}
+  assert.equal(await art.locator('.hdc-reader-manuscript-ink').evaluate(e=>e.src.split('/').at(-1)),'reader-manuscript-ink-1e6e128b92175055.png');
+  assert(!req.some(u=>/hdc-find-hero|hdc-library-hero|hdc-home-hero/.test(u)));assert.deepEqual(errors,[]);await c.close();console.log('PASS Reader approved animated light: exact ink, auto astronomical modes, manual choices and stationary scene');
  }
  for(const route of ['reader/bhagavad-gita/','reader/bhagavad-gita/chapter-2/','reader/source-explorer/','find/','library/','tools/']){const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),p=await c.newPage(),req=[],errors=[];await c.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());p.on('request',r=>req.push(r.url()));p.on('pageerror',e=>errors.push(e.message));await p.goto(base+route);await p.waitForTimeout(350);assert.equal(await p.locator('.sc-reader-hub-hero').count(),0);assert(!req.some(x=>/hdc-reader-hero-loader|hdc-reader-light|hdc-reader-hub-family|reader-manuscript-ink/.test(x)),route);assert.deepEqual(errors,[]);await c.close()}
 }finally{await browser.close();server.kill()}

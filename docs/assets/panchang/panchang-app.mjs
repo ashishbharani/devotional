@@ -18,6 +18,7 @@ import { festivalList, connectFestivalList } from "./festival-list.mjs";
 import { festivalCalendar } from "./calendar-export.mjs";
 import { attachLocationControls } from "./location-controls.mjs";
 import { timezoneOffsetForInstant } from "./date-time.mjs";
+import { localRegionalReferences, withRegionalAgendaRows, renderRegionalReferencePanel } from "./regional-festival-references.mjs";
 
 const partsDate = (date, timeZone) => localDateKey(date, timeZone);
 
@@ -380,7 +381,7 @@ function clearCalendarObservanceIndex(root) {
 }
 
 function renderCalendarObservanceIndex(root, monthDays, state) {
-  const rows = monthlyObservanceRows(monthDays);
+  const rows = withRegionalAgendaRows(monthlyObservanceRows(monthDays), monthDays, state.location, monthlyObservanceGroups);
   const index = document.createElement("details");
   index.className = "abp-panchang-calendar__observance-index";
   index.dataset.calendarObservanceIndex = "";
@@ -388,7 +389,7 @@ function renderCalendarObservanceIndex(root, monthDays, state) {
   const summary = document.createElement("summary");
   summary.textContent = `Festivals & observances this month · ${rows.length} dates`;
   const policy = document.createElement("p");
-  policy.textContent = `${FESTIVAL_POLICY_NOTE} Tithi markers are astronomical markers, not festival rulings.`;
+  policy.textContent = `${FESTIVAL_POLICY_NOTE} Tithi markers are astronomical markers, not festival rulings. Published regional references are source-specific civil dates, not calculated observances.`;
   index.append(summary, policy);
   if (monthDays.some((day) => day.error)) {
     const warning = document.createElement("p");
@@ -397,7 +398,7 @@ function renderCalendarObservanceIndex(root, monthDays, state) {
   }
   if (rows.length) {
     const list = document.createElement("ul");
-    list.setAttribute("aria-label", "Monthly festivals and astronomical markers by date");
+    list.setAttribute("aria-label", "Monthly festivals, astronomical markers and published regional references by date");
     for (const row of rows) {
       const item = document.createElement("li");
       const link = document.createElement("a");
@@ -410,6 +411,13 @@ function renderCalendarObservanceIndex(root, monthDays, state) {
         const title = document.createElement("strong");
         title.textContent = `${label}: `;
         group.append(title, values.join(" · "));
+        item.append(group);
+      }
+      if (row.regionalReferences?.length) {
+        const group = document.createElement("p");
+        const title = document.createElement("strong");
+        title.textContent = "Published regional references: ";
+        group.append(title, row.regionalReferences.map(ref => ref.name + " (" + ref.locality + ")").join(" · "));
         item.append(group);
       }
       list.append(item);
@@ -441,6 +449,11 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   setStatus(root, "Calculating the monthly Hindu calendar…", "loading");
   const grid = root.querySelector("[data-calendar-grid]");
   clearCalendarObservanceIndex(root);
+  const previousRegional = root.querySelector("[data-regional-festival-references]");
+  if (previousRegional) {
+    root._regionalReferencePanelOpen = previousRegional.open;
+    previousRegional.remove();
+  }
   grid.replaceChildren();
   const first = new Date(Date.UTC(year, month - 1, 1, 12));
   const monthDays = await calculatePanchangMonth(year, month, state, (complete, total) => {
@@ -479,6 +492,14 @@ async function renderCalendar(root, state, isCurrent = () => true) {
           link.append(marker);
         }
       }
+      const references = localRegionalReferences(value, state.location, result, [...festivals, ...markers]);
+      for (const row of references) {
+        const marker = document.createElement("small");
+        marker.className = "abp-panchang-calendar__regional-reference";
+        marker.dataset.regionalReferenceMarker = "";
+        marker.textContent = "Regional reference: " + row.name;
+        link.append(marker);
+      }
       const firstNakshatra = result.sunriseNakshatra.name;
       for (const segment of result.tithis) {
         const transition = document.createElement("small");
@@ -486,7 +507,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
         transition.textContent = `${segment.name}: ${segment.presentAtSunrise ? "until" : `from ${shortTime(segment.start, state.location, value)}; ends`} ${shortTime(segment.end, state.location, value)}${segment.skippedAtSunrise ? " · Kshaya" : ""}${segment.repeatedAtSunrise ? " · Vriddhi" : ""}`;
         link.append(transition);
       }
-      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${festivals.length ? `; Festivals and vratas: ${festivals.join(", ")}` : ""}${markers.length ? `; Astronomical tithi markers: ${markers.join(", ")}` : ""}`);
+      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${festivals.length ? `; Festivals and vratas: ${festivals.join(", ")}` : ""}${markers.length ? `; Astronomical tithi markers: ${markers.join(", ")}` : ""}${references.length ? `; Published regional references: ${references.map(row => row.name + " (" + row.locality + ")").join(", ")}` : ""}`);
       const card = document.createElement("div");
       card.className = "abp-panchang-calendar__card";
       card.append(link);
@@ -516,6 +537,11 @@ async function renderCalendar(root, state, isCurrent = () => true) {
     }
   }
   renderCalendarObservanceIndex(root, monthDays, state);
+  const regionalPanel = renderRegionalReferencePanel(document, year, month, state.location);
+  if (regionalPanel) {
+    regionalPanel.open = Boolean(root._regionalReferencePanelOpen);
+    (root.querySelector(".abp-panchang-calendar__weekdays") || grid).before(regionalPanel);
+  }
   setStatus(root, `${new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(first)} calculated for ${state.location.name}.`);
 }
 

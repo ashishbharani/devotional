@@ -12,7 +12,7 @@
  #else
  precision mediump float;
  #endif
- varying vec2 uv;uniform sampler2D art;uniform float illumination,clock,animateFlame;
+ varying vec2 uv;uniform sampler2D art;uniform float illumination,clock,animateFlame;uniform vec4 localLight;
  vec3 readPixel(vec2 p){
   vec3 rgb=texture2D(art,p).rgb;
   float x=p.x,y=1.-p.y;
@@ -33,15 +33,43 @@
   float t=clock*animateFlame;
   float pulse=(.024*sin(t*5.0)+.017*sin(t*8.3+1.4)+.008*sin(t*13.7))*animateFlame;
   float reflect=(lamp*.56+facingPage*.48+stone*.24)*pulse*(.45+.65*illumination);
-  return value*vec3(1.+reflect*1.1,1.+reflect*.72,1.+reflect*.30);
+  value*=vec3(1.+reflect*1.1,1.+reflect*.72,1.+reflect*.30);
+  // Illustrative light drifting across the source window and the already-lit
+  // parchment. It models the changing illumination, not live cloud weather.
+  // Never warp the artwork or the composited exact Sanskrit ink.
+  if(animateFlame>.5&&illumination<1.35&&x<.66&&y<.72){
+   float visibleLight=1.-smoothstep(.63,1.35,illumination);
+   float lum=dot(rgb,vec3(.2126,.7152,.0722));
+   float aperture=(1.-smoothstep(.12,.27,x))*(1.-smoothstep(.25,.41,y));
+   float ray=(1.-smoothstep(.08,.23,abs(y-(.025+1.05*x))))*(1.-smoothstep(.30,.64,x));
+   float page=smoothstep(.24,.78,parchment)*(1.-smoothstep(.45,.66,x));
+   float lit=smoothstep(.24,.77,lum)*max(aperture,max(ray*.75,page*.58));
+   float drift=clamp(.5+.5*localLight.x+.30*localLight.y*(x-.30)-.10*(y-.30),0.,1.);
+   float cloud=drift*drift;
+   float dim=lit*visibleLight*(.018+.17*cloud);
+   value*=vec3(1.-dim,1.-dim*.86,1.-dim*.65);
+  }
+  if(animateFlame>.5&&x>.70&&y>.62){
+   float metal=smoothstep(.04,.25,sceneWarm)*smoothstep(.06,.52,dot(rgb,vec3(.2126,.7152,.0722)));
+   float pool=max(lamp*.92,stone*.60);
+   float light=localLight.z*metal*pool*(.55+.65*illumination);
+   value*=vec3(1.+light*1.10,1.+light*.69,1.+light*.22);
+  }
+  return value;
  }
  void main(){
   vec3 rgb=readPixel(uv);
   vec2 f=(vec2(uv.x,1.-uv.y)-vec2(.762,.681))*vec2(1672.,941.);
   float t=clock*animateFlame;
   float height=48.+3.8*sin(t*3.7)+2.5*sin(t*7.9+1.1);
+  if(animateFlame>.5)height=localLight.w;
   float h=-f.y/height;
   float x=f.x-(-2.8*h+(2.4*sin(t*5.2+h*4.5)+1.5*sin(t*9.1+h*7.))*h*h);
+  // Physically anchored asymmetric rise and lean, with a quiet wick base.
+  if(animateFlame>.5&&abs(f.x)<88.&&f.y<3.&&f.y> -90.){
+   float lean=5.0*sin(t*4.1+h*3.)+2.5*sin(t*7.9+h*6.);
+   x=f.x-(-2.8*h+lean*h*h);
+  }
   float envelope=pow(max(0.,sin(clamp(h,0.,1.)*3.14159265)),.65)*(1.-.37*h);
   float width=9.7*envelope+.9*(1.-h);
   float body=(1.-smoothstep(width-.9,width+1.1,abs(x)))*smoothstep(-.018,.055,h)*(1.-smoothstep(.93,1.02,h));
@@ -50,6 +78,12 @@
   vec3 flame=mix(edge,gold,smoothstep(.02,.22,h)*smoothstep(.0,.9,core));
   flame=mix(flame,white,core*.92);
   float halo=exp(-length(vec2((f.x+2.)/25.,(f.y+19.)/36.))*2.55)*(.19+.17*illumination);
+  if(animateFlame>.5&&abs(f.x)<88.&&f.y<70.&&f.y> -100.){
+   float base=(1.-smoothstep(.02,.10,h))*smoothstep(-.02,.045,h)*(1.-smoothstep(width*.25,width*.95,abs(x)));
+   flame=mix(flame,vec3(.50,.55,.91),base*.67);
+   float breath=.88+.12*sin(t*4.2)+.07*sin(t*8.8+1.3);
+   halo*=breath;
+  }
   rgb=mix(rgb,vec3(1.,.64,.21),halo);
   rgb=mix(rgb,flame,body);
   gl_FragColor=vec4(clamp(rgb,0.,1.),1.);
@@ -69,8 +103,8 @@
   const ctx=source.getContext("2d");ctx.drawImage(img,0,0);
   ctx.globalCompositeOperation="multiply";ctx.drawImage(ink,0,0,source.width,source.height);
   try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source)}catch{return null}
-  const il=gl.getUniformLocation(program,"illumination"),time=gl.getUniformLocation(program,"clock"),motion=gl.getUniformLocation(program,"animateFlame");
-  return {draw(value,t,move){if(gl.isContextLost())return false;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(il,value);gl.uniform1f(time,t);gl.uniform1f(motion,move?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program)}};
+  const il=gl.getUniformLocation(program,"illumination"),time=gl.getUniformLocation(program,"clock"),motion=gl.getUniformLocation(program,"animateFlame"),local=gl.getUniformLocation(program,"localLight");
+  return {draw(value,t,move){if(gl.isContextLost())return false;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(il,value);gl.uniform1f(time,t);gl.uniform1f(motion,move?1:0);if(move)gl.uniform4f(local,Math.sin(t*.52-.65),Math.cos(t*.52-.65),.058*Math.sin(t*4.2)+.029*Math.sin(t*8.8+1.3)+.017*Math.sin(t*12.6),49+5.4*Math.sin(t*3.5)+3.4*Math.sin(t*7.1+1.1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program)}};
  }
  const directPath=script?.src?new URL("../reader/",script.src).pathname:null;
  const onDirect=()=>!!directPath&&location.pathname===directPath;

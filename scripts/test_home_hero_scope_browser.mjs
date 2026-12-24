@@ -53,6 +53,8 @@ try{
   await y.p.addInitScript(()=>Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8}));
   await y.start();await y.p.locator(path==="#find"?"#find .feature-art":".sc-room-gateway.sc-room-discovery .sc-rail-art").scrollIntoViewIfNeeded();
   await y.p.waitForFunction(()=>!!document.querySelector("[data-find-hero]")?.dataset.findSky&&!document.querySelector(".hdc-find-hero-grade")?.hidden&&!document.querySelector(".hdc-find-hero-dial")?.hidden);
+  const geometry=await y.p.locator('[data-find-hero]').evaluate(el=>{const g=el.querySelector('.hdc-find-hero-grade'),d=el.querySelector('.hdc-find-hero-dial'),r=g.getBoundingClientRect(),q=d.getBoundingClientRect();return {fraction:d.width*d.height/(g.width*g.height),fit:q.left>=r.left-1&&q.top>=r.top-1&&q.right<=r.right+1&&q.bottom<=r.bottom+1};});
+  assert(geometry.fit&&geometry.fraction>0&&geometry.fraction<.28,"approved localized Find dial crop stays within fixed source grade");
   assert(!y.requests.some(u=>/hdc-home-hero|evening-aarti|ghat-activities|ghat-puja/.test(u)));await y.done();
  }
  for(const path of ["#find","find/"]){
