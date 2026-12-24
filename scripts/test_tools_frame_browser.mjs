@@ -38,6 +38,29 @@ try{
   assert.equal(await p.locator("#dhc-tools-query").evaluate(e=>e.form.getAttribute("action")),"../find/");
   assert.deepEqual(errors,[]);await context.close();console.log("PASS Tools frame & controls",width,mode,kind);
  }
+ // Independently exercise dynamic motion policy; the approved image and
+ // controls stay fixed and no optional module is loaded for a cold static guest.
+ for(const kind of ["dynamic","2g","forced","gentle","3g"]){
+  const ctx=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:"block",forcedColors:kind==="forced"?"active":"none"});
+  try{
+   await ctx.route("**/*",r=>r.request().url().startsWith(base)&&r.request().resourceType()!=="media"?r.continue():r.abort());
+   const p=await ctx.newPage(),requests=[],errors=[];p.on("request",r=>requests.push(r.url()));p.on("pageerror",e=>errors.push(e.message));
+   await p.addInitScript(kind=>{Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});const c=new EventTarget();c.saveData=false;c.effectiveType=kind==="2g"?"2g":kind==="3g"?"3g":"4g";Object.defineProperty(navigator,"connection",{get:()=>c});window.conn=c;if(kind==="gentle")addEventListener("DOMContentLoaded",()=>document.documentElement.setAttribute("data-gentle-motion",""));},kind);
+   await p.goto(base+"tools/");const art=p.locator(".dhc-chamber-art");await art.waitFor({state:"attached"});if(await art.isVisible())await art.scrollIntoViewIfNeeded();
+   if(kind==="2g"||kind==="forced"){await p.waitForTimeout(500);assert.equal(await art.locator("canvas").count(),0);assert(!requests.some(u=>/hdc-tools-chamber-motion|hero-sky-state/.test(u)));}
+   else{
+    await p.waitForFunction(()=>document.querySelector(".dhc-chamber-art")?.dataset.chamberSky&&!document.querySelector(".dhc-chamber-grade")?.hidden);
+    assert.equal(await art.getAttribute("data-chamber-moving"),kind==="dynamic"?"true":"false");
+    if(kind==="dynamic"){
+     await p.evaluate(()=>{window.conn.effectiveType="2g";window.conn.dispatchEvent(new Event("change"));});await p.waitForFunction(()=>document.querySelector(".dhc-chamber-grade")?.hidden);
+     await p.evaluate(()=>{window.conn.effectiveType="4g";window.conn.dispatchEvent(new Event("change"));});await p.waitForFunction(()=>!document.querySelector(".dhc-chamber-grade")?.hidden);
+     await p.evaluate(()=>document.documentElement.setAttribute("data-gentle-motion",""));await p.waitForFunction(()=>document.querySelector(".dhc-chamber-art")?.dataset.chamberMoving==="false");
+     await p.evaluate(()=>document.documentElement.removeAttribute("data-gentle-motion"));await p.waitForFunction(()=>document.querySelector(".dhc-chamber-art")?.dataset.chamberMoving==="true");
+    }
+   }
+   assert.deepEqual(errors,[]);console.log("PASS Tools approved motion policy",kind);
+  }finally{await ctx.close();}
+ }
  // Render the five actual native Home rooms; compare frame finish tokens and
  // ensure no cold Tools artwork/runtime is loaded by these routes.
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block",reducedMotion:"reduce"});await context.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());

@@ -8,6 +8,7 @@
  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
  const forced=matchMedia("(forced-colors: active)");
  const data=matchMedia("(prefers-reduced-data: reduce)");
+ const staticOnly=()=>data.matches||forced.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
  const records=new Map();
  let frame=0;
  const allowed=()=>!document.hidden&&!reduce.matches&&!forced.matches&&!data.matches&&
@@ -552,7 +553,7 @@
   const v=Math.max(0,Math.min(1,(state.sunAltitude+12)/12)),d=v*v*(3-2*v);
   return {...state,grade:[.64+.35*d,.71+.28*d,.86+.13*d]};
  }
- function moonCloudTexture(record){
+ function legacyMoonCloudTexture(record){
   if(record.moonCloudTexture)return record.moonCloudTexture;
   const source=record.image||record.textureImage;
   if(!source?.naturalWidth)return null;
@@ -575,13 +576,48 @@
   }
   c.putImageData(d,0,0);record.moonCloudTexture=patch;return patch;
  }
+ // A source-grade transparent cloud sprite, loaded only by the eligible
+ // moving moon scene. This is illustrative cloud, not observed weather.
+ function moonCloudTexture(record,sky){
+  if(record.cloudSourceFailed)return legacyMoonCloudTexture(record);
+  if(!record.cloudSource){
+   const img=new Image();img.decoding="async";record.cloudSource=img;
+   img.onerror=()=>{record.cloudSourceFailed=true;record.moonCloudTexture=null;};
+   const wide=(record.phaseCanvas?.width||0)>900;
+   img.src=new URL(wide?"cloud-sourcegrade-1024.webp":"cloud-sourcegrade-640.webp",phaseBase).href;
+   return null;
+  }
+  const img=record.cloudSource;if(!img.naturalWidth)return null;
+  const day=Math.round(Math.max(0,Math.min(1,sky.daylight||0))*32)/32;
+  if(record.moonCloudTexture&&record.moonCloudDay===day)return record.moonCloudTexture;
+  const patch=document.createElement("canvas");patch.width=img.naturalWidth;patch.height=img.naturalHeight;
+  const c=patch.getContext("2d",{willReadFrequently:true});c.drawImage(img,0,0);
+  const d=c.getImageData(0,0,patch.width,patch.height);
+  const matte=document.createElement("canvas");matte.width=patch.width;matte.height=patch.height;
+  const sc=matte.getContext("2d"),sd=sc.createImageData(patch.width,patch.height);
+  // Match the cobalt night palette of the exact backdrop. Daylight
+  // rejoins neutral cloud colour continuously; no celestial data altered.
+  const gains=[.26+.69*day,.44+.56*day,.70+.36*day];
+  for(let i=0;i<d.data.length;i+=4){
+   const density=d.data[i+3]/255;
+   // Ignore mathematically negligible alpha 1 residuals around source edge.
+   // The compressed original alpha texture is retained unchanged.
+   if(d.data[i+3]<=1){d.data[i+3]=0;continue;}
+   for(let k=0;k<3;k++)d.data[i+k]=Math.min(255,d.data[i+k]*gains[k]);
+   sd.data[i]=sd.data[i+1]=sd.data[i+2]=255;
+   sd.data[i+3]=Math.round(255*4*density*(1-density));
+  }
+  c.putImageData(d,0,0);sc.putImageData(sd,0,0);
+  record.moonCloudScatter=matte;record.moonCloudDay=day;
+  record.moonCloudTexture=patch;return patch;
+ }
  function drawMoonCloud(record,t){
   if(record.scene!=="panchang"||!record.phaseCanvas)return;
   const sky=record.phase?.sky,phase=record.phase,position=sky&&bodyPositions("panchang",sky);
   if(!position?.showMoon||phase.fraction<.005||!sky.moonAbove){
    if(record.moonCloudCanvas)record.moonCloudCanvas.hidden=true;return;
   }
-  const patch=moonCloudTexture(record);if(!patch)return;
+  const patch=moonCloudTexture(record,sky);if(!patch)return;
   let canvas=record.moonCloudCanvas;
   if(!canvas){
    canvas=document.createElement("canvas");canvas.className="hdc-moon-phase-canvas hdc-occluding-cloud";
@@ -608,7 +644,18 @@
   glow.addColorStop(0,"rgba(226,238,255,"+(.22*phase.fraction)+")");
   glow.addColorStop(.45,"rgba(196,220,247,"+(.34*phase.fraction)+")");
   glow.addColorStop(1,"rgba(182,213,245,0)");
-  c.globalCompositeOperation="source-atop";c.fillStyle=glow;c.fillRect(0,0,lw,lh);c.globalCompositeOperation="source-over";
+  if(record.moonCloudScatter){
+   const sl=record.cloudScatterLayer||(record.cloudScatterLayer=document.createElement("canvas"));
+   if(sl.width!==lw||sl.height!==lh){sl.width=lw;sl.height=lh;}
+   const s=sl.getContext("2d");s.clearRect(0,0,lw,lh);s.globalCompositeOperation="source-over";
+   s.drawImage(record.moonCloudScatter,0,0,lw,lh);s.globalCompositeOperation="source-in";
+   s.fillStyle=glow;s.fillRect(0,0,lw,lh);s.globalCompositeOperation="source-over";
+   c.globalCompositeOperation="source-atop";c.drawImage(sl,0,0);c.globalCompositeOperation="source-over";
+  }else{
+   // Original approved source cloud remains available if the optional
+   // sprite request fails, preserving offline fallback.
+   c.globalCompositeOperation="source-atop";c.fillStyle=glow;c.fillRect(0,0,lw,lh);c.globalCompositeOperation="source-over";
+  }
   ctx.save();
   const emergence=Math.max(0,Math.min(1,sky.moonAltitude/5));
   ctx.globalAlpha=.97*visibility*emergence*emergence*(3-2*emergence);ctx.drawImage(layer,x,y,pw,ph);ctx.restore();canvas.hidden=false;
@@ -924,7 +971,7 @@
   }
  }
  async function refreshMoon(record,element){
-  if(!record.phaseCanvas||!record.visible||document.hidden||element.closest("[hidden]")||data.matches||forced.matches||navigator.connection?.saveData)return;
+  if(!record.phaseCanvas||!record.visible||document.hidden||element.closest("[hidden]")||staticOnly())return;
 
   const selected=document.querySelector('[data-panchang-view="full"]');
   const picked=selected?.querySelector("[data-panchang-date],[data-convert-gregorian]")?.value;
@@ -943,9 +990,9 @@
    const instant=selected&&picked!==currentDate?dates.instantForLocalTime(picked,{hour:12},where.timezone,where.timezoneOffset??0):now;
    const sky=sceneGrade(skyEngine.getLocalSkyState(instant,where),record.scene);
    const angle=sky.phaseAngle,fraction=sky.phaseFraction;
-   if(record.phaseRequestKey!==requestKey||!element.isConnected)return;
+   if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
    if(!await ensureCleanSource(record,element)){record.phaseLabel.textContent="Calculated sky illustration unavailable · original artwork.";return;}
-   if(record.phaseRequestKey!==requestKey||!element.isConnected)return;
+   if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
    record.phase={angle,fraction,key:requestKey,sky};
    const label=phaseName(angle,fraction);
    const at=new Intl.DateTimeFormat("en-IN",{timeZone:where.timezone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(instant);
@@ -1103,7 +1150,7 @@
  }
  function stopIfIneligible(){
   if(!allowed()){
-   for(const [element,record] of records){record.layer.removeAttribute("data-running");record.start=null;if(record.moonCloudCanvas)record.moonCloudCanvas.hidden=true;if(data.matches||forced.matches||navigator.connection?.saveData){restoreCleanSource(record,element);if(record.phaseLabel){for(const key of Object.keys(record.phaseLabel.dataset))delete record.phaseLabel.dataset[key];record.phaseLabel.textContent="Original illustrative artwork · motion and calculated illumination paused.";}}}
+   for(const [element,record] of records){record.layer.removeAttribute("data-running");record.start=null;if(record.moonCloudCanvas)record.moonCloudCanvas.hidden=true;if(staticOnly()){restoreCleanSource(record,element);if(record.phaseLabel){for(const key of Object.keys(record.phaseLabel.dataset))delete record.phaseLabel.dataset[key];record.phaseLabel.textContent="Original illustrative artwork · motion and calculated illumination paused.";}}}
    if(motionFrame){cancelAnimationFrame(motionFrame);motionFrame=0;}
   }
   schedule();

@@ -74,6 +74,24 @@ try{
   await y.done();
  }
  const direct=await page("welcome/",{javaScriptEnabled:false});await direct.start();assert.equal(await direct.p.locator('img[src$="quiet-ghat-960.webp"]').count(),1);await direct.done();
+ // The approved optical layer may run only at actual scheduled night Aarti.
+ // Instrument the exact compiled function entry in the test response only.
+ for(const time of ["08:00","12:30","18:30","19:30","21:05"]){
+  const z=await page("#welcome",{viewport:{width:390,height:900},hasTouch:true,isMobile:true});
+  await z.p.addInitScript(time=>{const D=Date,stamp=D.parse("2026-12-24T"+time+":00+05:30");window.Date=class extends D{constructor(...a){super(...(a.length?a:[stamp]))}static now(){return stamp}};Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});const c=navigator.connection;window.testNet="4g";if(c){Object.defineProperty(c,"saveData",{get:()=>false});Object.defineProperty(c,"effectiveType",{get:()=>window.testNet});}},time);
+  await z.p.route("**/hdc-home-hero-motion.js",async r=>{const response=await r.fetch(),src=await response.text(),marker="const ctx=record.ctx,parts=prepareOptical(record);";assert.equal(src.split(marker).length,2,"exact optical probe target");await r.fulfill({response,body:src.replace(marker,marker+"window.__opticalProbe=(window.__opticalProbe||0)+1;")});});
+  await z.start();const art=z.p.locator("#welcome .ghat-home-frame figure");await art.scrollIntoViewIfNeeded();
+  await z.p.waitForFunction(()=>[...document.querySelectorAll(".hdc-moon-phase-note")].some(e=>e.dataset.moonInstant===new Date().toISOString()));
+  await z.p.waitForFunction(()=>!!document.querySelector("#welcome .ghat-home-frame figure [data-running]"));await z.p.waitForTimeout(400);
+  const probe=await z.p.evaluate(()=>window.__opticalProbe||0);
+  if(time==="19:30"){
+   assert(probe>0,"actual Aarti source optics must animate");
+   await z.p.evaluate(()=>{window.testNet="2g";navigator.connection.dispatchEvent(new Event("change"));});await z.p.waitForFunction(()=>!document.querySelector("#welcome .ghat-home-frame figure [data-running]"));
+   const paused=await z.p.evaluate(()=>window.__opticalProbe||0);await z.p.waitForTimeout(300);assert.equal(await z.p.evaluate(()=>window.__opticalProbe||0),paused);
+   await z.p.evaluate(()=>{window.testNet="4g";navigator.connection.dispatchEvent(new Event("change"));});await z.p.waitForFunction(n=>(window.__opticalProbe||0)>n,paused);
+  }else assert.equal(probe,0,time+" must not activate Aarti optics");
+  await z.done();
+ }
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});
