@@ -277,7 +277,65 @@ async function testSectionRecovery() {
   }
 }
 
+async function testMonthlyFestivalLabels() {
+  for (const width of [320, 1440]) {
+    const context = await browser.newContext({ viewport:{width,height:900}, timezoneId:"America/New_York", reducedMotion:"reduce", serviceWorkers:"block" });
+    try {
+      const page = await context.newPage();
+      const errors=[];
+      page.on("pageerror", error=>errors.push(error.message));
+      await page.goto(base+"hindu-calendar/?date=2026-12-24");
+      await ready(page);
+      const index=page.locator("[data-calendar-observance-index]");
+      const summary=index.locator("summary");
+      await summary.press("Enter");
+      assert.equal(await index.evaluate(el=>el.open),true);
+      const day=page.locator(".abp-panchang-calendar__day[href*='date=2026-12-23']");
+      assert.deepEqual(await day.locator("[data-calendar-festival]").allTextContents(),["Dattatreya Jayanti","Annapurna Jayanti","Purnima"]);
+      assert.match(await index.innerText(), /Dattatreya Jayanti · Annapurna Jayanti · Purnima/);
+      assert.match(await index.innerText(), /not festival rulings/);
+      async function checkMonth() {
+        const actual = await page.locator("[data-calendar-grid] .abp-panchang-calendar__day[href]").evaluateAll(days=>days.flatMap(day=>{
+          const names=[...day.querySelectorAll("[data-calendar-festival],[data-calendar-tithi-marker]")];
+          const card=day.getBoundingClientRect();
+          if(!names.length)return [];
+          return [{date:new URL(day.href).searchParams.get("date"), names:names.map(el=>el.textContent),
+            clear:names.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=card.left-1&&r.right<=card.right+1&&r.top>=card.top-1&&r.bottom<=card.bottom+1;})}];
+        }));
+        const agenda=await index.locator("li").evaluateAll(items=>items.map(item=>({
+          date:new URL(item.querySelector("a").href).searchParams.get("date"),
+          names:[...item.querySelectorAll("p")].flatMap(p=>p.lastChild.textContent.split(" · "))
+        })));
+        assert.ok(actual.every(row=>row.clear),"all calendar labels fit within their day cards");
+        assert.deepEqual(agenda, actual.map(({date,names})=>({date,names})));
+        await checkLayout(page,`monthly festivals ${width}`);
+      }
+      await checkMonth();
+      await page.getByRole("button",{name:/next month/i}).click();
+      await page.waitForFunction(()=>document.querySelector("[data-calendar-month]")?.value==="1"&&document.querySelector("[data-panchang-status]")?.dataset.state==="ready"&&document.querySelector("[data-calendar-observance-index] li a")?.href.includes("2027-01"));
+      assert.equal(await index.evaluate(el=>el.open),true);
+      const january=page.locator(".abp-panchang-calendar__day[href*='date=2027-01-22']");
+      assert.deepEqual(await january.locator("[data-calendar-festival]").allTextContents(),["Pausha Purnima","Shakambhari Purnima","Purnima"]);
+      assert.deepEqual(await january.locator("[data-calendar-tithi-marker]").allTextContents(),["Purnima Tithi"]);
+      assert.equal(await index.locator("a[href*='2026-12']").count(),0);
+      await checkMonth();
+      assert.deepEqual(errors,[]);
+    } finally { await context.close(); }
+  }
+  console.log("PASS monthly festival display: all labels, accessible agenda, two month boundaries, mobile and desktop");
+}
+
 try {
+  if (process.env.PANCHANG_MONTHLY_FESTIVALS_ONLY) {
+    await testMonthlyFestivalLabels();
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    process.exit(0);
+  } else if (!process.env.PANCHANG_GRAPH_ONLY && !process.env.PANCHANG_RECOVERY_ONLY &&
+    !process.env.PANCHANG_FESTIVAL_LIST_ONLY && !process.env.PANCHANG_CALENDAR_EXPORT_ONLY &&
+    !process.env.LOCATION_WORKFLOW_ONLY && !process.env.BRANDING_ONLY && !process.env.PANCHANG_PWA_ONLY) {
+    await testMonthlyFestivalLabels();
+  }
   if (process.env.PANCHANG_GRAPH_ONLY) {
     await testUIImportGraphRecovery();
     await testSharedSessionSettingsRecovery();
