@@ -5,11 +5,11 @@ const art=document.querySelector(".dhc-chamber-art"),image=art?.querySelector("i
 if(!art||!image||!script?.src||!("IntersectionObserver" in window)||!("ResizeObserver" in window))return;
 const root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion:reduce)"),data=matchMedia("(prefers-reduced-data:reduce)"),forced=matchMedia("(forced-colors:active)");
 const lowData=()=>data.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
-const still=()=>reduce.matches||forced.matches||root.matches(".abp-still,.abp-hc,[data-still],[data-clear],[data-reading-focus]");
+const still=()=>reduce.matches||forced.matches||root.matches(".abp-still,.abp-hc,[data-still],[data-clear],[data-reading-focus],[data-gentle-motion]")||(navigator.hardwareConcurrency||8)<=2||navigator.connection?.effectiveType==="3g";
 let visible=false,frame=0,timer=0,api,skyModule,phase,started=0,canvas,loading,failed=false,previous=0;
 const note=document.querySelector(".dhc-chamber-note"),base=new URL("../assets/panchang/",script.src),clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
 function makeGL(canvas,img){
- const gl=canvas.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power"});if(!gl)return null;
+ const gl=canvas.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power",preserveDrawingBuffer:true});if(!gl)return null;
  const compile=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error("Chamber shader unavailable: "+gl.getShaderInfoLog(s));return s;};
  const vs=compile(gl.VERTEX_SHADER,"attribute vec2 position;varying vec2 uv;void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}");
  const fs=compile(gl.FRAGMENT_SHADER,`precision highp float;
@@ -33,28 +33,33 @@ function makeGL(canvas,img){
  }
  vec3 flame(vec2 p,vec2 wick,float phase){
   float h=clamp((wick.y-p.y)/.060,0.,1.);
-  float region=spot(p,wick-vec2(0.,.027),vec2(.022,.045))*smoothstep(.003,.012,wick.y-p.y);
-  vec2 warp=vec2((sin(t*4.+phase)+.35*sin(t*7.1+phase))*h*.003,.0017*h*sin(t*5.+phase));
+  float region=spot(p,wick-vec2(0.,.027),vec2(.025,.052))*smoothstep(.003,.012,wick.y-p.y);
+  vec2 warp=vec2((sin(t*4.+phase)+.35*sin(t*7.1+phase))*h*.007,.004*h*h*sin(t*5.+phase));
   return mix(S(p),S(p+warp*move),region*move);
  }
  void main(){
   vec2 p=vec2(uv.x,1.-uv.y);vec3 rgb=S(p);
-  if(spot(p,vec2(.329,.467),vec2(.025,.05))>0.)rgb=flame(p,vec2(.329,.495),.7);
-  if(spot(p,vec2(.807,.465),vec2(.025,.05))>0.)rgb=flame(p,vec2(.807,.493),2.9);
-  vec2 center=vec2(.4503,.5055),q=(p-center)*vec2(1.,.563);float a=.125*sin(t*.84)*move;
-  mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));vec2 src=center+(R*q)/vec2(1.,.563),rq=(src-center)*vec2(1.,.563);
-  float old=(1.-smoothstep(.002,.0048,abs(q.x)))*(1.-smoothstep(.019,.025,abs(q.y)))*smoothstep(.004,.006,length(q));
-  float shifted=(1.-smoothstep(.002,.0048,abs(rq.x)))*(1.-smoothstep(.019,.025,abs(rq.y)))*smoothstep(.004,.006,length(rq));
-  vec3 clean=mix(S(p-vec2(.008,0)),S(p+vec2(.008,0)),.5),needle=S(src);
-  rgb=mix(rgb,clean,old*smoothstep(.08,.22,rgb.r-rgb.g)*move);
-  rgb=mix(rgb,needle,shifted*smoothstep(.08,.22,needle.r-needle.g)*move);
+  if(spot(p,vec2(.329,.467),vec2(.030,.056))>0.)rgb=flame(p,vec2(.329,.495),.7);
+  if(spot(p,vec2(.807,.465),vec2(.030,.056))>0.)rgb=flame(p,vec2(.807,.493),2.9);
+  // The compass needle is engraved artwork, not a live bearing. Never rotate
+  // it or simulate a measurement; nearby flame light travels on existing brass.
   float up=smoothstep(.01,.20,.449-p.y),cx=.845+.012*sin((.45-p.y)*17.);
   float smoke=(1.-smoothstep(.013,.035,abs(p.x-cx)))*smoothstep(.004,.023,.449-p.y)*smoothstep(.19,.23,p.y);
-  vec2 shift=vec2((.006*sin(t*1.1+p.y*14.)+.003*sin(t*2.+p.y*26.))*up,.002*sin(t*.8+p.y*8.)*up);
+  vec2 shift=vec2((.011*sin(t*1.1+p.y*14.)+.004*sin(t*2.+p.y*26.))*up,.002*sin(t*.8+p.y*8.)*up);
   vec3 ss=S(p+shift*move);float bright=smoothstep(.22,.53,dot(ss,vec3(.3,.59,.11))),neutral=1.-smoothstep(.12,.25,abs(ss.b-ss.r));
   rgb=mix(rgb,ss,smoke*bright*neutral*move*.92);rgb=illuminate(rgb,p);
   float f1=(.5+.5*sin(t*5.7))*.08*move,f2=(.5+.5*sin(t*4.9+2.1))*.08*move;
-  rgb*=1.+smoothstep(.12,.35,rgb.r-rgb.b)*(f1*spot(p,vec2(.329,.638),vec2(.028,.089))+f2*spot(p,vec2(.807,.636),vec2(.028,.089)));
+  // Warm light is source-colour and shape gated; the instrument face, table
+  // grain and all architecture remain in their original positions.
+  float warm=smoothstep(.12,.38,rgb.r-rgb.b);
+  vec2 q=(p-vec2(.4503,.5055))/vec2(.041,.065);
+  float rim=(1.-smoothstep(.10,.23,abs(length(q)-1.)))*smoothstep(.38,.72,rgb.r)*warm;
+  float leftLamp=spot(p,vec2(.329,.638),vec2(.040,.100));
+  float rightLamp=spot(p,vec2(.807,.636),vec2(.040,.100));
+  float brassBase=spot(p,vec2(.4503,.603),vec2(.044,.044))*warm*smoothstep(.34,.72,rgb.r);
+  float curvedLight=.5+.5*sin(atan(q.y,q.x)*1.65+.6*sin(t*2.1));
+  float softLamp=(f1*leftLamp+f2*rightLamp)*2.6;
+  rgb*=1.+warm*softLamp+rim*(f1+f2)*curvedLight*1.8+brassBase*f1*1.5;
   gl_FragColor=vec4(clamp(rgb,0.,1.),1.);
  }`);
  const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return null;gl.useProgram(prog);
@@ -64,7 +69,16 @@ function makeGL(canvas,img){
  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.uniform1i(gl.getUniformLocation(prog,"surface"),0);
  const U=Object.fromEntries(["t","day","moon","dusk","move"].map(k=>[k,gl.getUniformLocation(prog,k)]));
- return {draw(sec,p,moving){gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(U.t,sec);gl.uniform1f(U.day,p.day);gl.uniform1f(U.moon,p.moon);gl.uniform1f(U.dusk,p.dusk);gl.uniform1f(U.move,moving?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+ // Keep the original static grade in the retained framebuffer. The browser
+ // draws only the local table/lamp/incense rectangle on subsequent frames.
+ let priorKey="";
+ return {draw(sec,p,moving){
+  const w=canvas.width,h=canvas.height,key=[w,h,p.day,p.moon,p.dusk].join(":");
+  gl.viewport(0,0,w,h);gl.uniform1f(U.t,sec);gl.uniform1f(U.day,p.day);gl.uniform1f(U.moon,p.moon);gl.uniform1f(U.dusk,p.dusk);
+  if(key!==priorKey||!moving){gl.disable(gl.SCISSOR_TEST);gl.uniform1f(U.move,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);priorKey=key;}
+  if(moving){const x=Math.floor(w*.27),y=Math.floor(h*.24);gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,Math.ceil(w*.91)-x,Math.ceil(h*.82)-y);gl.uniform1f(U.move,1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.SCISSOR_TEST);}
+ }};
+
 }
 function stop(){if(frame){cancelAnimationFrame(frame);frame=0}if(timer){clearTimeout(timer);timer=0}}
 function draw(sec,moving){if(!api||!phase||!visible||document.hidden||lowData()||forced.matches)return;api.draw(sec,phase,moving);canvas.hidden=false;art.dataset.chamberMoving=String(moving)}
@@ -79,10 +93,10 @@ async function refresh(){if(!visible||document.hidden||lowData()||forced.matches
  if(note){const time=new Intl.DateTimeFormat("en-IN",{timeZone:where.timezone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(instant);note.textContent=s.name+" · "+where.name+" · "+time+" · "+(s.moonAbove?"Moon above horizon":"Moon below horizon")+". Calculated illumination, not live weather."}
  draw((performance.now()-started)/1000,!still());scheduleMinute();if(!still()&&!frame)frame=requestAnimationFrame(tick);
  }catch{skyModule=null;phase=null;if(canvas)canvas.hidden=true;if(note)note.textContent="Illustrative chamber lighting. Calculated sky unavailable.";scheduleMinute()}}
-function resize(){if(!canvas||!image.naturalWidth)return;const w=art.clientWidth,h=art.clientHeight,scale=Math.min(Math.min(1.6,devicePixelRatio||1),(innerWidth>=1100?1400:900)/w,900/h);canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));draw((performance.now()-started)/1000,!still())}
+function resize(){if(!canvas||!image.naturalWidth)return;const w=art.clientWidth,h=art.clientHeight,scale=Math.min(Math.min(1.6,devicePixelRatio||1),(innerWidth>=1100?1400:900)/w,900/h);const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}draw((performance.now()-started)/1000,!still())}
 function start(){if(!visible||document.hidden||lowData()||forced.matches||failed)return;if(api){refresh();return}if(loading)return;loading=true;image.decode().then(()=>{if(!visible||lowData()||forced.matches){loading=false;return}try{canvas=document.createElement("canvas");canvas.className="dhc-chamber-grade";canvas.hidden=true;canvas.setAttribute("aria-hidden","true");art.append(canvas);resize();api=makeGL(canvas,image);if(!api){failed=true;canvas.remove();return}canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();failed=true;canvas.hidden=true});refresh()}catch(error){console.warn("Tools preview graphics failure",String(error));failed=true;canvas?.remove()}finally{loading=false}}).catch(()=>{loading=false;failed=true})}
 function respond(){if(!visible||document.hidden||lowData()||forced.matches){stop();if(canvas&&(lowData()||forced.matches))canvas.hidden=true;return}if(still()){stop();draw(0,false);art.dataset.chamberMoving="false";scheduleMinute()}start()}
 new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);respond()},{threshold:.05}).observe(art);new ResizeObserver(resize).observe(art);
 for(const q of [reduce,forced,data])q.addEventListener("change",respond);navigator.connection?.addEventListener("change",respond);document.addEventListener("visibilitychange",respond);
-new MutationObserver(respond).observe(root,{attributes:true,attributeFilter:["class","data-still","data-clear","data-reading-focus"]});addEventListener("abp:panchang-settings-change",()=>{if(visible)refresh()});addEventListener("pagehide",stop);
+new MutationObserver(respond).observe(root,{attributes:true,attributeFilter:["class","data-still","data-clear","data-reading-focus","data-gentle-motion"]});addEventListener("abp:panchang-settings-change",()=>{if(visible)refresh()});addEventListener("pagehide",stop);
 })();

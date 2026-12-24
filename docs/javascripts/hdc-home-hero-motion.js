@@ -547,6 +547,69 @@
   const v=Math.max(0,Math.min(1,(state.sunAltitude+12)/12)),d=v*v*(3-2*v);
   return {...state,grade:[.64+.35*d,.71+.28*d,.86+.13*d]};
  }
+ // Optional localized optical enhancement for the existing timed Aarti.
+ // Each tiny alpha silhouette is derived once from actual warm source pixels.
+ // No added image request, whole-scene shader, generated flame geometry or
+ // human displacement. The existing 2D overlay and static guards are reused.
+ const opticalPatches=[
+  // Nearby foreground flames and their wet-stone reflections (paired seeds).
+  [.185,.887,.012,.025,.8,false],[.206,.866,.011,.023,2.2,false],[.223,.847,.011,.023,4.1,false],
+  [.184,.938,.023,.052,.8,true],[.207,.913,.020,.041,2.2,true],[.227,.896,.017,.034,4.1,true],
+  // Existing ceremonial lamp highlights, not the hands or bodies.
+  [.397,.452,.018,.030,1.2,false],[.468,.498,.014,.023,2.1,false],
+  [.502,.519,.011,.020,2.8,false],[.551,.548,.009,.017,3.4,false],
+  // Corresponding real reflected source highlights left of the baked Sun.
+  [.563,.674,.018,.052,1.2,true],[.601,.714,.017,.041,2.1,true],
+  [.644,.758,.022,.049,2.8,true],[.680,.804,.021,.051,3.4,true]
+ ];
+ function prepareOptical(record){
+  const img=record.aartiImage;if(!img?.naturalWidth||!img.naturalHeight)return [];
+  if(record.opticalSource===img)return record.opticalSprites;
+  record.opticalSource=img;const pieces=[];
+  for(const [cx,cy,rx,ry,seed,reflection] of opticalPatches){
+   const patch=document.createElement("canvas");
+   // Bounded independent source silhouettes: at most 56×56 pixels each.
+   patch.width=patch.height=56;
+   const c=patch.getContext("2d",{willReadFrequently:true});if(!c)continue;
+   const sx=(cx-rx)*img.naturalWidth,sy=(cy-ry)*img.naturalHeight;
+   c.drawImage(img,sx,sy,2*rx*img.naturalWidth,2*ry*img.naturalHeight,0,0,56,56);
+   const d=c.getImageData(0,0,56,56);let weight=0;
+   for(let y=0;y<56;y++)for(let x=0;x<56;x++){
+    const i=(y*56+x)*4,R=d.data[i],G=d.data[i+1],B=d.data[i+2],luma=.2126*R+.7152*G+.0722*B;
+    const clip=v=>Math.max(0,Math.min(1,v));
+    const edge=clip((1-Math.hypot((x-27.5)/27.5,(y-27.5)/27.5))/.28);
+    const warm=clip((R-B-14)/65),hot=clip((luma-(reflection?64:100))/(reflection?105:85));
+    const a=edge*warm*hot;
+    weight+=a;
+    // Amplify the existing warm light, rather than synthesizing an opaque dot.
+    d.data[i]=Math.round(R+(255-R)*.72);
+    d.data[i+1]=Math.round(G+(245-G)*.61);
+    d.data[i+2]=Math.round(B+(208-B)*.43);
+    d.data[i+3]=Math.round(255*a);
+   }
+   if(weight<1.5)continue;
+   c.putImageData(d,0,0);pieces.push({patch,cx,cy,rx,ry,seed,reflection});
+  }
+  record.opticalSprites=pieces;return pieces;
+ }
+ function localizedOptics(record,t){
+  // Never revive a baked horizon Sun or imply daytime Aarti. The existing
+  // calculated and scheduled scene must actually be active.
+  if(record.scene!=="welcome"||record.ritualActive!==true||!record.activeAarti||!record.riverTexture||!record.phase?.sky||record.phase.sky.sunAbove)return;
+  const ctx=record.ctx,parts=prepareOptical(record);
+  if(!parts.length)return;
+  ctx.save();ctx.globalCompositeOperation="source-over";
+  for(const {patch,cx,cy,rx,ry,seed,reflection} of parts){
+   const flicker=.5+.28*Math.sin(t*8.3+seed)+.15*Math.sin(t*17.6+seed*1.9)+.07*Math.sin(t*29.1+seed*.7);
+   // Reflection follows the corresponding lamp intensity with slower surface
+   // displacement; only its source-derived bright silhouette moves.
+   const dx=reflection?.0022*Math.sin(t*5.6+seed):.0008*Math.sin(t*10.5+seed);
+   const dy=reflection?.0009*Math.sin(t*4.4+seed):.0010*Math.sin(t*12.4+seed);
+   ctx.globalAlpha=(reflection?.14:.20)+(reflection?.34:.55)*Math.max(0,Math.min(1,flicker));
+   ctx.drawImage(patch,(cx-rx+dx)*1000,(cy-ry+dy)*1000,2*rx*1000,2*ry*1000);
+  }
+  ctx.restore();
+ }
  function render(record,t){
   const {canvas,scene,image,layer}=record;
   if(!canvas||!layer.hasAttribute("data-running")||layer.hasAttribute("data-gentle"))return false;
@@ -566,6 +629,7 @@
    }
   }
 
+  localizedOptics(record,t);
   return true;
  }
  function animate(now){
