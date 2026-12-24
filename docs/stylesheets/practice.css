@@ -202,3 +202,16 @@ html.abp-still .hdc-diya.has-effects.is-lit { animation: none; }
   outline: 2px solid var(--md-accent-fg-color, currentColor);
   outline-offset: 0.1rem;
 }
+
+
+/* Explicit transient passage focus; no original text or source links removed. */
+.hdc-reader [data-reader-quiet-tools] { margin-block:.8rem; padding:.35rem .6rem; border-block-start:1px solid var(--abp-gold); }
+.hdc-reader [data-reader-quiet-tools] label { cursor:pointer; font-weight:650; }
+.hdc-reader [data-reader-quiet-hint] { margin:.1rem 0 .35rem; font-size:.76rem; color:var(--abp-ink-2); }
+.hdc-reader [data-reader-quiet-nav] { margin-block:.75rem 1.1rem; padding:.55rem .75rem; border:1px solid var(--abp-gold); border-radius:8px; background:var(--abp-paper-2); }
+.hdc-reader [data-reader-quiet-nav] .hdc-practice-controls { margin-block:.45rem 0; gap:.5rem; }
+.hdc-reader [data-reader-quiet-nav] button { flex:1 1 8rem; text-align:center; }
+.hdc-reader [data-reader-quiet-position] { font-weight:650; margin:0; }
+.hdc-reader [data-reader-quiet-nav][hidden] { display:none !important; }
+@media screen { .hdc-reader[data-reader-quiet-mode] > [data-reader-quiet-hidden] { display:none !important; } }
+@media print { .hdc-reader [data-reader-quiet-tools], .hdc-reader [data-reader-quiet-nav] { display:none !important; } }

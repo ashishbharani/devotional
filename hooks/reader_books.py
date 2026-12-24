@@ -372,7 +372,9 @@ def quantity_label(count, unit):
 
 def hub(external_resources=""):
     from hooks.reader_translations import review_inventory
+    from hooks.reader_authentic_recordings import coverage_summary, coverage_badge
     books = load_books()
+    recordings = {book["id"]: authentic_recording_inventory(book) for book in books}
     inventory = review_inventory(books)["books"]
     labels = {"en": "English", "hi": "Hindi", "mr": "Marathi", "gu": "Gujarati",
               "bn": "Bengali", "pa": "Punjabi", "te": "Telugu", "kn": "Kannada",
@@ -389,6 +391,7 @@ def hub(external_resources=""):
            *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
            '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p>',
+           coverage_summary(recordings.values()),
            *([reading_level_guide()] if verse_index_enabled() else []),
            '<div class="hdc-reader-books">']
     for book in books:
@@ -406,7 +409,7 @@ def hub(external_resources=""):
                           + html.escape(status) + '.</p>')
         action = "Read complete text" if short else "Choose a chapter →"
         href = slug + ("/chapter-1/" if short else "/")
-        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}<a href="{href}">{action}</a>{legacy}</article>')
+        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}{coverage_badge(recordings[book["id"]])}<a href="{href}">{action}</a>{legacy}</article>')
     out.append('</div>')
     if additions_enabled():
         out.append('<section aria-label="Complete sections within the epics" data-reader-embedded-sections>'
@@ -436,12 +439,14 @@ def hub(external_resources=""):
 
 
 def contents(book):
+    from hooks.reader_authentic_recordings import coverage_panel
     credit = source_credit(book, lambda path: "../../" + path + "/")
+    recordings = coverage_panel(authentic_recording_inventory(book), "reader/" + book["id"] + "/")
     if book["id"] == "hanuman-chalisa":
         return (f'# {book["title"]}\n\n<p><a href="../">All books</a></p>'
                 '<p>Read the two opening dohas, all 40 chaupais and the closing doha together in the original Awadhi.</p>'
-                '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + credit)
-    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>']
+                '<p><a href="chapter-1/">Read the complete Awadhi text</a></p>' + recordings + credit)
+    out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>', recordings]
     if projected_sanskrit(book):
         out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
     out.append('<h2>Choose a chapter</h2><div data-book-contents>')
@@ -459,7 +464,10 @@ def contents(book):
     return '\n'.join(out)
 
 
-def controls(export_enabled=False):
+QUIET_TEMPLATE = '<template data-reader-quiet-template><div data-reader-quiet-tools><label><input type="checkbox" data-reader-quiet-toggle aria-label="Focus on one passage at a time"> Focus on one passage at a time</label><p data-reader-quiet-hint>Read one passage, then move to the next. Page search shows all matches; the full original remains available.</p><nav data-reader-quiet-nav hidden aria-label="Focused passage navigation"><p data-reader-quiet-position role="status" aria-live="polite"></p><div class="hdc-practice-controls"><button type="button" data-reader-quiet-prev>Previous passage</button><button type="button" data-reader-quiet-next>Next passage</button><button type="button" data-reader-quiet-exit>Show all passages</button></div></nav></div></template>'
+
+
+def controls(export_enabled=False, quiet_enabled=False):
     markup = '''<div class="hdc-practice-controls">
 <label hidden>Reading passage <select data-reader-select></select></label>
 <button type="button" data-bookmark aria-pressed="false">Bookmark passage</button>
@@ -479,6 +487,8 @@ def controls(export_enabled=False):
 <p><a href="#" data-reader-global-continue hidden>Continue last saved reading page</a></p>
 <p><a href="#" data-reader-continue hidden>Continue saved passage on this page</a></p>
 <p data-reader-empty hidden>No matching passage on this reading page.</p>'''
+    if quiet_enabled:
+        markup = markup.replace('</div>\n<details', '</div>\n' + QUIET_TEMPLATE + '\n<details', 1)
     if export_enabled:
         marker = '<button type="button" data-reader-print>Print passage</button>'
         markup = markup.replace(marker, '<button type="button" data-reader-copy-full>Copy passage with source</button>' + marker)
@@ -513,6 +523,19 @@ def gita_recording():
 
 def recording_shelf_enabled():
     return additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1" and gita_recording() is not None
+
+
+def authentic_recording_inventory(book):
+    """Describe existing, authorized human recordings, never device narration."""
+    from hooks.reader_authentic_recordings import coverage_for_book
+    enabled = additions_enabled() and os.getenv("HDC_ROUND2_PREVIEW") == "1"
+    is_gita = book["id"] == "bhagavad-gita"
+    return coverage_for_book(
+        book, pages(book) if is_gita and enabled else [],
+        gita_chapter_available=is_gita and enabled and recording_shelf_enabled(),
+        gita_verses_available=is_gita and enabled,
+        separate_witness_available=enabled,
+    )
 
 
 GITA_LOW_DATA_ASSET = "assets/reader-audio/gita-chapter-1-hebbar-low-data.mp3"
@@ -778,7 +801,7 @@ def render(book, page, all_pages, meanings=None):
         link = relative(study_page.rstrip("/"))
         out.insert(3, f'<p class="hdc-reader-credit"><a href="{esc(link)}">English and Hindi study translations — provisional, not independently reviewed</a></p>')
     # Keep the first original passage in reading order before optional tools.
-    chapter_tools = [listen, controls(bool(export_markup)), parallel_controls, export_markup,
+    chapter_tools = [listen, controls(bool(export_markup), len(page["passages"]) > 1), parallel_controls, export_markup,
                      offline_gita_link(book, page, relative),
                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
     if projected_sanskrit(book):

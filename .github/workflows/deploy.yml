@@ -190,12 +190,14 @@ jobs:
           node scripts/test_practice_graph_browser.mjs
           python scripts/check_living_shell_coverage.py site
           uv run python scripts/test_reader_additions.py enabled
+          uv run python -m unittest discover -s scripts -p test_reader_authentic_recordings.py -v
           uv run python scripts/test_reader_level10_corpus.py
           uv run python scripts/test_reader_level50_corpus.py
           uv run python scripts/test_reader_iast.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs
           node scripts/test_reader_level50_browser.mjs
+          node scripts/test_reader_quiet_passage_browser.mjs
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_dhc_practice_companions.mjs
       - name: Verify exact protected pairs in the final Pages output
