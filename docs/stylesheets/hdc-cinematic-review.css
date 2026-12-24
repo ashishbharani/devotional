@@ -1639,3 +1639,11 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
     than creating an empty implicit third row and a 4px extra grid gap. */
  html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner>.md-search{grid-row:2;grid-column:4;min-height:0}
 }
+
+/* Tablet guest header: deferred palette words grow the actual active option to
+   63.78px at 768px, plus 4px padding on each edge. Reserve that measured
+   first-paint block size without fixing the height or clipping larger controls.
+   The phone grid and multilingual/enlarged-text reflow remain unchanged. */
+@media(min-width:601px) and (max-width:959px){
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner{min-height:72px}
+}
