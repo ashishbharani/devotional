@@ -57,6 +57,21 @@ try {
   assert.match(await page.locator('script[src*="bundle.hdc-lazy-"]').getAttribute('src'), /bundle[.]hdc-lazy-[0-9a-f]{16}[.]min[.]js$/);
   await page.waitForTimeout(1400);
   assert.equal(requests.filter(p=>large.has(p)).length, 0, 'idle cold page requested a search index');
+  const findPreloads = ["universal-search.js","section-pager.js","navigation.js","dhc-room-resume.js","abp-transliterate.js","abp-i18n.js","reader-translations.js","abp-firebase-config.js","hdc-personal-routine.js","hdc-practice-time.js","hdc-weekly-devotion.js","hdc-private-notes.js","hdc-saved-shelf.js","hdc-reader-backup.js","hdc-reading-plans.js","hdc-offline-shelf.js","hdc-artwork-detail.js"];
+  const preloadPaths = findPreloads.map(name => '/devotional/javascripts/' + name);
+  const authored = page.locator('link[rel="preload"][as="script"][href*="/javascripts/"]');
+  const found = await authored.evaluateAll((links,expected)=>links.map(link=>({
+    path:new URL(link.href).pathname,media:link.media
+  })).filter(link=>expected.includes(link.path)),preloadPaths);
+  assert.deepEqual(found.map(link=>link.path),preloadPaths,'Find-only classic preload group and order');
+  assert(found.every(link=>link.media==='(scripting: enabled)'),'no-JS browsers should not preload scripts');
+  for(const path of preloadPaths)assert.equal(requests.filter(p=>p===path).length,1,'one cold request for '+path);
+  for(const path of ['index.html','library/index.html','reader/index.html','panchang/index.html','tools/index.html']){
+    const html=await readFile(resolve(root,path),'utf8');
+    const authoredPreloads=[...html.matchAll(/<link rel="preload" as="script" href="([^"]+)" media="\(scripting: enabled\)">/g)].map(m=>m[1]);
+    for(const name of findPreloads)assert(!authoredPreloads.some(href=>href.endsWith('/'+name)),'Find-only preload leaked to '+path);
+  }
+
   const sheets = requests.filter(p=>/\/stylesheets\/hdc-preview-[0-9a-f]{16}\.css$/.test(p));
   assert.equal(sheets.length,1,'cold Material startup must not fetch the same bundled stylesheet twice');
   const sharedSheet = page.locator('link[rel="stylesheet"][href*="hdc-preview-"]');
@@ -76,6 +91,7 @@ try {
   await page.locator('#abp-q').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>window.__hdcSharedSheetWitness),'same document');
   assert.equal(requests.filter(p=>/\/stylesheets\/hdc-preview-[0-9a-f]{16}\.css$/.test(p)).length,1,'instant Library/Back does not reload the shared stylesheet');
+  for(const path of preloadPaths)assert.equal(requests.filter(p=>p===path).length,1,'instant Library/Back does not reload '+path);
 
 
   const first = await query(page);
@@ -151,11 +167,41 @@ try {
 
   const noJS = await context({serviceWorkers:'block',javaScriptEnabled:false});
   const fallback = await noJS.newPage();
-  await fallback.goto(base+'find/');
+  const noScriptRequests = [];
+  fallback.on('request',r=>noScriptRequests.push(new URL(r.url()).pathname));
+  await fallback.goto(base+'find/',{waitUntil:'load'});
   await fallback.getByRole('heading',{level:1}).waitFor();
   await fallback.locator('a[href*="master-index"]').first().waitFor({state:'attached'});
+  assert(!noScriptRequests.some(p=>preloadPaths.includes(p)),'no-JS Find must not fetch dormant script preloads');
   await noJS.close();
   console.log('PASS: no-JavaScript Find heading and master index fallback');
+  // The existing worker must retain the same ordinary script/route cache,
+  // but a permitted explicit full search remains unavailable offline if its
+  // catalogue has never been requested. No preload changes that boundary.
+  const installedFind=await context({},true);
+  const cachedFind=await installedFind.newPage();
+  await cachedFind.goto(base+'find/');
+  await cachedFind.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:60000});
+  await cachedFind.reload({waitUntil:'networkidle'});
+  const cached=await cachedFind.evaluate(async ({paths,base})=>({
+    page:!!(await caches.match(base+'find/')),
+    scripts:await Promise.all(paths.map(async path=>!!(await caches.match(new URL(path,location.origin))))),
+    deep:await Promise.all(['works-index.json','universal-search-lite.json','universal-search.json'].map(async name=>!!(await caches.match(base+'assets/'+name))))
+  }),{paths:preloadPaths,base});
+  assert(cached.page && cached.scripts.every(Boolean),'ordinary Find cache retains page and preloaded scripts');
+  assert(cached.deep.every(value=>!value),'cold Find does not cache a full catalogue');
+  await installedFind.setOffline(true);
+  rejectOrigin=true;
+  try {
+    const r=await cachedFind.reload({waitUntil:'domcontentloaded'});
+    assert(r?.ok() && r.fromServiceWorker(),'offline Find reload uses its normal cached page');
+    await cachedFind.locator('#abp-q').fill('Hanuman Chalisa');
+    await cachedFind.getByRole('button',{name:'Search full catalogue',exact:true}).click();
+    await cachedFind.getByRole('button',{name:'Retry search',exact:true}).waitFor();
+    assert.equal(await cachedFind.locator('#abp-q').inputValue(),'Hanuman Chalisa','offline search preserves the original query');
+  } finally {rejectOrigin=false;await installedFind.close();}
+  console.log('PASS: Find-only preload cache and no-JS boundary; offline retry retains query');
+
 } finally {
   await browser.close();
   server.close();

@@ -44,3 +44,31 @@ def publish(site: Path, variant: tuple[str, bytes]) -> None:
     if prepare((site / UPSTREAM).read_bytes()) != variant:
         raise ValueError("Generated Material bundle differs from the prepared source")
     (site / "assets" / "javascripts" / name).write_bytes(data)
+
+
+# Find-only startup: bounded groups of existing contiguous classic scripts.
+# Preload at their existing parser positions, preserving execution order, URLs
+# and every DOMContentLoaded consumer. No speculative catalogue/remote traffic.
+FIND_PRELOAD_GROUPS = (
+    ("universal-search.js", "section-pager.js", "navigation.js", "dhc-room-resume.js", "abp-transliterate.js", "abp-i18n.js", "reader-translations.js", "abp-firebase-config.js"),
+    ("hdc-personal-routine.js", "hdc-practice-time.js", "hdc-weekly-devotion.js", "hdc-private-notes.js", "hdc-saved-shelf.js", "hdc-reader-backup.js", "hdc-reading-plans.js", "hdc-offline-shelf.js", "hdc-artwork-detail.js"),
+)
+
+def preload_find_startup(output: str) -> str:
+    """Only the complete, reviewed Find profile calls this helper."""
+    for group in FIND_PRELOAD_GROUPS:
+        tags = [f'<script src="../javascripts/{name}"></script>' for name in group]
+        if any(output.count(tag) != 1 for tag in tags):
+            raise ValueError("Find startup script group drifted")
+        positions = [output.index(tag) for tag in tags]
+        if any(end < start + len(tag) or output[start + len(tag):end].strip()
+               for start, tag, end in zip(positions, tags, positions[1:])):
+            raise ValueError("Find startup scripts must remain contiguous and ordered")
+        prefix = ''.join(
+            f'<link rel="preload" as="script" href="../javascripts/{name}" media="(scripting: enabled)">'
+            for name in group
+        )
+        if any(f'rel="preload" as="script" href="../javascripts/{name}"' in output for name in group):
+            raise ValueError("Find startup script already preloaded")
+        output = output.replace(tags[0], prefix + tags[0], 1)
+    return output

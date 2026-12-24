@@ -2280,7 +2280,12 @@ def on_page_content(html, page, config, **kw):
 def on_post_page(output, **kw):
     if MATERIAL_SEARCH_VARIANT is None:
         return output
-    return material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
+    output = material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
+    if (getattr(kw.get("page"), "url", None) == "find/"
+            and round1_preview_enabled() and offline_shelf_enabled()
+            and str(kw.get("config", {}).get("extra", {}).get("hdc_cinematic_review")) == "1"):
+        output = material_search_loading.preload_find_startup(output)
+    return output
 
 
 def on_post_build(config, **kw):
