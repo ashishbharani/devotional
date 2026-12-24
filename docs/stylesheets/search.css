@@ -100,9 +100,12 @@
 .abp-search-assist p,
 .abp-search-recovery p { margin-block: .5rem; }
 .abp-search-assist label { display: block; font-weight: 600; }
-.abp-search-assist input {
+.abp-search-assist input,
+#reader-first-line select {
   width: 100%;
   min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
   margin-block: .3rem .6rem;
   padding: .45rem .65rem;
   border: 1px solid var(--abp-ink-3);
@@ -151,4 +154,29 @@
   .md-typeset [data-discovery] .hdc-discovery-query button { padding-inline: .4rem; }
   .md-typeset [data-discovery] .hdc-early-content { margin-block: .26rem; padding-block: .18rem; }
   .md-typeset [data-discovery] .hdc-early-content ul { row-gap: 0; }
+}
+
+/* Source credits receive the shared broken-link report control dynamically.
+   Keep those newly exposed hit targets accessible in the lookup panel. */
+.md-typeset #reader-first-line .abp-feedback-report {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#reader-first-line [data-first-line-credit]:not([hidden]) {
+  display: grid;
+  gap: .2rem;
+}
+#reader-first-line .hdc-opening-credit-row {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+#reader-first-line .hdc-opening-credit-row a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#reader-first-line .hdc-opening-credit-row .abp-feedback-report {
+  flex: none;
 }
