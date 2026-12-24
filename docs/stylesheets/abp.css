@@ -307,7 +307,7 @@ body { background: var(--abp-paper); }
 .md-typeset .abp-pager .abp-btn { min-height: 45px; font-size: .8rem; }
 .abp-section-anchor { display: block; scroll-margin-top: 8rem; }
 .md-typeset .abp-btn, .abp-btn {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
   min-height: 1.55rem;
   padding: .25rem .9rem;
   font: 700 .52rem/1.2 var(--abp-sans);
@@ -534,7 +534,8 @@ body { background: var(--abp-paper); }
 .abp-japa__progress progress { width: 100%; accent-color: var(--abp-maroon); }
 .abp-japa__targets { margin: 0 0 .8rem; padding: .7rem; border: 1px solid var(--abp-gold); border-radius: .55rem; }
 .abp-japa__targets legend { padding: 0 .3rem; font-weight: 700; font-size: .65rem; }
-.abp-japa__targets > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+.abp-japa__targets > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(44px, 2.2rem)), 1fr)); gap: .35rem; }
+.abp-japa__preset { min-height: max(44px, 2.35rem); min-width: 0; text-align: center; }
 .abp-japa__targets > label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .45rem; margin-top: .55rem; font-size: .62rem; }
 .abp-japa__options, .abp-japa__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .7rem 0; }
 .abp-japa__options label { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--abp-gold); border-radius: .45rem; cursor: pointer; }
@@ -669,8 +670,13 @@ button.abp-btn { cursor: pointer; }
   .abp-directory__letter--other { grid-column: span 2; }
   .abp-japa__dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .abp-japa__tap { width: min(12rem, 70vw); }
-  .abp-japa__targets > div { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .abp-japa__targets > label { grid-template-columns: 1fr auto; }
+  /* Keep six-digit manual targets legible at enlarged type without changing
+     the regular compact control layout. */
+  html:is(.abp-text-1,.abp-text-2,.abp-text-3) .abp-japa__targets > label {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(100px, 4.5rem)), 1fr));
+  }
+  html:is(.abp-text-1,.abp-text-2,.abp-text-3) .abp-japa__targets > label > input[type="number"] { width:100%; box-sizing:border-box; }
   .abp-japa__targets > label span { grid-column: 1 / -1; }
   .abp-finder__controls { grid-template-columns: minmax(0, 1fr); }
   .abp-crumbs { font-size: .6rem; }
@@ -1417,7 +1423,7 @@ html:not(.abp-hc) .md-typeset :is(
 
 /* Keep tablet Panchang actions from moving already visible controls while they initialize.
    Hidden actions remain invisible and unfocusable. Without scripting, keep the normal layout. */
-@media (scripting: enabled) and (min-width: 720px) and (max-width: 820px) {
+@media (scripting: enabled) and (min-width: 601px) and (max-width: 959px) {
   .abp-panchang--page [data-panchang-change-city][hidden] {
     display: inline-flex !important;
     visibility: hidden;
@@ -1427,6 +1433,12 @@ html:not(.abp-hc) .md-typeset :is(
     display: block !important;
     visibility: hidden;
   }
+}
+
+/* Narrow tablet glance values may need two lines when the ephemeris resolves.
+   Reserve only that one extra line; taller values remain free to grow. */
+@media (scripting: enabled) and (min-width: 601px) and (max-width: 639px) {
+  .abp-panchang--page .hdc-panchang-glance dd { min-block-size:2lh; }
 }
 
 /* Reserve the Recitation filters and status before the enhancement runs.

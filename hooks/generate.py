@@ -186,6 +186,11 @@ def fmt(n: int) -> str:
     return f"{n:,}"
 
 
+def count_word(n: int, unit: str) -> str:
+    """Preserve exact count formatting; inflect the visible English noun only."""
+    return unit if n == 1 else unit + "s"
+
+
 def title_case(s: str) -> str:
     return s if not s.isupper() else s.title().replace("'S", "'s")
 
@@ -664,8 +669,17 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
         for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
     ]
     shelves = [(i, shelf, books) for i, shelf, books in shelves if books]
+    def shelf_label(shelf, books):
+        label = shelf["subtitle"].title().replace("•", "·")
+        # Numbered releases retain their original entry ranges after migrated
+        # titles leave Library; show the actual count without renumbering them.
+        if reader_base == "../reader/" and moved and label.startswith("Free Online Reading · Books "):
+            label = label.replace(" · Books ", " · Original entries ", 1)
+            label += f" · {len(books)} {'title' if len(books) == 1 else 'titles'}"
+        return label
+
     shelf_links = "".join(
-        f'<a href="#library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</a>'
+        f'<a href="#library-shelf-{i}">{esc(shelf_label(shelf, books))}</a>'
         for i, shelf, books in shelves
     )
     out = [
@@ -679,7 +693,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
         f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
     ]
     for i, shelf, books in shelves:
-        out.append(f'<h2 class="abp-shelf" id="library-shelf-{i}">{esc(shelf["subtitle"].title().replace("•", "·"))}</h2>\n')
+        out.append(f'<h2 class="abp-shelf" id="library-shelf-{i}">{esc(shelf_label(shelf, books))}</h2>\n')
         cards = []
         for b in books:
             reader = LIBRARY_READERS.get(b["title"], {})
@@ -750,7 +764,7 @@ def page_vrat_katha_parayan(d):
         out.append(f'<h2 id="{key}">{heading}</h2><div class="abp-cards" markdown="0">')
         for group in groups:
             out.append(f'<div class="abp-card"><span class="abp-card__num" aria-hidden="true">❖</span><div><h3><a class="abp-reading-link" href="../{esc(group["url"])}">{esc(group["name"])}</a></h3>'
-                       f'<p>{fmt(group["count"])} works · Browse collection</p></div></div>')
+                       f'<p>{fmt(group["count"])} {count_word(group["count"], "work")} · Browse collection</p></div></div>')
         out.append('</div>')
     out.append(f'<div class="abp-reading-footer"><a class="abp-reading-link" href="../{esc(observances["url"])}">All festivals and observances</a>'
                f'<a class="abp-reading-link" href="../{esc(literary["url"])}">All devotional literary forms</a>'
@@ -1127,7 +1141,7 @@ def page_category(c):
         out.append(
             f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
             + portrait
-            + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} works{parts}</small></a></h2>'
+            + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
             f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
         )
     out.append("</div>\n")
@@ -1213,9 +1227,9 @@ def page_group(c, g, part):
     out = [titlebar(f"{c['num']}. {c['title']}", "", "abp-titlebar--cat")]
     head = "".join(f'<th class="{k}"{i18n_attr(h)}>{esc(h)}</th>' for h, k in COLUMNS)
     first, last = part["start"] + 1, part["start"] + part["count"]
-    info = f'{fmt(g["count"])} works · {len(g["forms"])} forms'
+    info = f'{fmt(g["count"])} {count_word(g["count"], "work")} · {len(g["forms"])} {count_word(len(g["forms"]), "form")}'
     if len(g["parts"]) > 1:
-        info = f'Page {part["num"]} of {len(g["parts"])} · works {fmt(first)}–{fmt(last)} of {fmt(g["count"])} · {len(g["forms"])} forms'
+        info = f'Page {part["num"]} of {len(g["parts"])} · works {fmt(first)}–{fmt(last)} of {fmt(g["count"])} · {len(g["forms"])} {count_word(len(g["forms"]), "form")}'
     out.append(
         f'<div class="abp-sheet abp-sheet--head" markdown="0" aria-hidden="true" data-search-exclude><table class="abp-table abp-table--head" role="presentation">{COLGROUP}'
         f"<thead><tr>{head}</tr></thead></table></div>\n"

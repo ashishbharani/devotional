@@ -90,7 +90,32 @@ for book in books[4:]:
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
 assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26
 if mode == "enabled":
+    import re
     from html.parser import HTMLParser
+    # Check real generated labels without changing any book data or route.
+    reader_html = (site/"reader/index.html").read_text()
+    cards = dict(re.findall(r'<article data-reader-edition="([^"]+)"[^>]*>.*?<p>(.*?)</p>', reader_html, re.S))
+    assert list(cards) == [book["id"] for book in books]
+    for book in books:
+        count = len(book["chapters"])
+        label = ("43 passages" if book["id"] == "hanuman-chalisa" else
+                 f"{count} reading chapter{'' if count == 1 else 's'}")
+        assert cards[book["id"]].startswith(label + " · ")
+    index_html = (site/"reader/verse-index/index.html").read_text()
+    assert "Closing doha · 1 passage</summary>" in index_html
+    assert "Closing doha · 1 passages</summary>" not in index_html
+    library = (site/"library/index.html").read_text()
+    # Original numbered entry ranges are stable; visible title counts need
+    # to match the cards after migration, including the full round1 profile.
+    shelf_groups = re.split(r'<h2 class="abp-shelf" id="(library-shelf-[0-9]+)">(.*?)</h2>', library, flags=re.S)
+    assert len(shelf_groups) == 31
+    for number, heading, group in zip(shelf_groups[1::3], shelf_groups[2::3], shelf_groups[3::3]):
+        if int(number.rsplit("-", 1)[1]) >= 7:
+            count = group.count('<div class="abp-book">')
+            assert heading.endswith(f" · {count} {'title' if count == 1 else 'titles'}")
+            assert " · Original entries " in heading
+            assert f'<a href="#{number}">{heading}</a>' in library
+    assert library.count('<div class="abp-book">') == (54 if "brahma-sutra" in ADDED else 55)
     class ExternalResources(HTMLParser):
         def __init__(self, text):
             super().__init__(); self.depth=0; self.links=[]; self.feed(text)

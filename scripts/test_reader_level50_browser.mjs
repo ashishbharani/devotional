@@ -27,7 +27,9 @@ try{
    const previous=new URL(p.url()),requested=new URL(url),response=await p.goto(url);
    if(response)assert(response.ok());
    else assert(previous.origin===requested.origin&&previous.pathname===requested.pathname&&previous.search===requested.search&&previous.hash!==requested.hash,'null navigation response is valid only for a changed same-document fragment');
+   await p.waitForURL(url,{waitUntil:'commit',timeout:5000});
    assert.equal(p.url(),url,'exact requested passage URL/hash');
+   assert.equal(await p.evaluate(()=>location.href),url,'exact committed document passage URL/hash');
    const v=p.locator('#'+e.id),t=v.locator(':scope>.hdc-verse');
    assert.equal(await t.evaluate(e=>Array.from(e.childNodes,n=>n.nodeName==='BR'?'\n':n.textContent).join('')),e.text);
    assert.equal(await t.getAttribute('lang'),'sa');assert.equal(await t.getAttribute('translate'),'no');
@@ -56,6 +58,8 @@ try{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await p.evaluate(()=>document.body.setAttribute('data-md-color-scheme','abp-dark'));
    assert(await t.isVisible());assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.equal(p.url(),url,'passage URL preserved through bookmark, copy, print and appearance');
+   assert.equal(await p.evaluate(()=>location.href),url,'document passage hash preserved after passage controls');
   }
   assert.deepEqual(errors,[]);assert(!requests.some(blocked));await ctx.close();
   console.log('PASS Adyar exact text, print locators, source copy/print, local bookmark, light/dark and no prefetch',width);
