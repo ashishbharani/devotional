@@ -94,7 +94,7 @@ def install(site):
 
     # Retain the compatibility URL, not the legacy homepage or its prose.
     alias = """<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<html lang="en"><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'"><meta name="viewport" content="width=device-width">
 <meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=./tools/">
 <title>Site tools · Divine Hindu Cosmos</title>
 <p><a href="./tools/">Open the new site tools</a></p></html>
