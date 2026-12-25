@@ -15,7 +15,7 @@ source = ROOT / "data/reader-additions/isha-upanishad.json"
 pack_path = ROOT / "data/reader-translations-round1/isha-upanishad/en.json"
 pack = json.loads(pack_path.read_text())
 assert pack["sourceSha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
-assert pack["review"]["reviewer"] == "Site owner (human editorial review)"
+assert pack["review"]["reviewer"] == "Repository owner (explicit content-scope approval in Codex chat)"
 assert pack["review"]["reviewedOn"] == "2026-12-25"
 assert "not independent scholarly" in pack["review"]["rightsNote"]
 assert pack["edition"]["kind"] == "historical-commentarial-rendering"
@@ -41,7 +41,7 @@ for pid,unit in pack["translations"].items():
  assert f'id="{pid}"' in body
  assert "<br>".join(html.escape(i) for i in originals[pid]["text"].split("\n")) in body
  assert html.escape(unit["text"]) in body   # noJS copy
-review=(ROOT/"docs/reader/review/isha-english/index.md").read_text()
+review=(ROOT/"docs/reader/editions/isha-english/index.md").read_text()
 assert all(f"#{pid}" in review for pid in originals)
 assert pack["edition"]["translationScan"] in review and pack["edition"]["sanskritScan"] in review
 # Missing/unknown language never gains coverage.

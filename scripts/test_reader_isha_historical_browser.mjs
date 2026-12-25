@@ -77,7 +77,7 @@ try{
  await ctx.close();
  if(!process.env.HDC_BASE_SITE){
   const p=await browser.newPage();
-  await p.goto(base+'reader/review/isha-english/');
+  await p.goto(base+'reader/editions/isha-english/');
   const review=await p.locator('main').innerText();
   assert.match(review,/human editorial approval, not independent scholarly certification/);
   assert.match(review,/Verse 14/);

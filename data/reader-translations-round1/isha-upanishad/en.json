@@ -175,9 +175,9 @@
   },
   "status": "reviewed",
   "review": {
-    "reviewer": "Site owner (human editorial review)",
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-25",
-    "evidence": "https://ashishbharani.github.io/devotional/reader/review/isha-english/",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/isha-english/",
     "rightsNote": "M. Hiriyanna, Isavasyopanishad with the commentary of Sri Sankaracharya (Sri Vani Vilas Press, Srirangam, 1911), public-domain historical English rendering. Site-owner editorial approval, not independent scholarly certification or literal concordance. All 18 numbered passages; line wrapping, italics and typographic spacing normalized. Original Sanskrit remains separately credited under CC BY-SA 4.0."
   },
   "edition": {
