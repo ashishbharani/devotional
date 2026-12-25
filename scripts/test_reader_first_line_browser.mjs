@@ -22,8 +22,13 @@ for(const name of shardNames){
  const raw=await readFile('site/assets/reader-openings/'+name,'utf8');
  const shard=JSON.parse(raw);
  assert.equal(shard.schema,2);assert(Buffer.byteLength(raw)<=167*1024);
- assert.equal(shard.edition.license,'CC BY-SA 4.0');
- assert.equal(shard.edition.licenseUrl,'https://creativecommons.org/licenses/by-sa/4.0/');
+ if(shard.language==='sa'){
+  const [license,url]=shard.book==='kaivalya-upanishad'?['Public domain (historical Sanskrit text)','https://creativecommons.org/publicdomain/mark/1.0/']:['CC0 1.0 Universal','https://creativecommons.org/publicdomain/zero/1.0/'];
+  assert.equal(shard.edition.license,license);assert.equal(shard.edition.licenseUrl,url);
+ }else{
+  assert.equal(shard.edition.license,'CC BY-SA 4.0');
+  assert.equal(shard.edition.licenseUrl,'https://creativecommons.org/licenses/by-sa/4.0/');
+ }
  assert.match(shard.edition.sourceSha256,/^[a-f0-9]{64}$/);
  assert(shard.total>=shard.openings.length);
  for(const [book,route,id,label,opening] of shard.openings){
@@ -40,10 +45,11 @@ for(const name of shardNames){
  }
  regional.push({name,shard});
 }
-assert.equal(regional.length,9);
-assert.equal(regional.reduce((n,x)=>n+x.shard.total,0),1921);
-assert.equal(seen.size,1751);
-const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok'].map(book=>{
+assert.equal(regional.length,12);
+assert.equal(regional.filter(x=>x.shard.language!=="sa").reduce((n,x)=>n+x.shard.total,0),1921);
+assert.equal(regional.filter(x=>x.shard.language==="sa").reduce((n,x)=>n+x.shard.total,0),165);
+assert.equal(seen.size,1909);
+const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok','kaivalya-upanishad','narayana-upanishad','shvetashvatara-upanishad'].map(book=>{
  const choice=regional.find(x=>x.shard.book===book);
  const entry=choice.shard.openings.find(row=>{
   const query=normalizeRegional(row[4]).split(' ').slice(0,2).join(' ');
@@ -145,7 +151,7 @@ try {
    assert.equal(await excerpt.textContent(),entry[4]);
    const credit=panel.locator('[data-first-line-credit]');
    assert(await credit.isVisible());assert((await credit.textContent()).includes(shard.edition.credit));
-   assert.equal(await credit.getByRole('link',{name:'CC BY-SA 4.0'}).getAttribute('href'),shard.edition.licenseUrl);
+   assert.equal(await credit.getByRole('link',{name:shard.edition.license}).getAttribute('href'),shard.edition.licenseUrl);
    await input.fill((query+' ').repeat(3).trim());await input.press('Enter');
    await status.getByText('No opening matches in this selection.',{exact:false}).waitFor();
    assert.equal(requests.length,expected+1,'use same selected shard locally');
