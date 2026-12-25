@@ -13,7 +13,7 @@ await new Promise((resolve,reject)=>{
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:'+port+'/devotional/';
 const route='reader/source-explorer/';
-const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kena-upanishad","mahabharata","manache-shlok","mundaka-upanishad","narayana-upanishad","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","shvetashvatara-upanishad","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
+const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kena-upanishad","mahabharata","manache-shlok","mundaka-upanishad","narayana-upanishad","paduka-panchaka","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","shvetashvatara-upanishad","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
 try {
   for (const [width,javaScriptEnabled] of [[320,true],[768,true],[390,false]]) {
     const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:'block'});

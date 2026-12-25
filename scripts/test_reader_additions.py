@@ -37,6 +37,7 @@ ADDED["adhyatma-ramayanam-kilippattu"] = [178,328,213,233,151,540]
 ADDED["kaivalya-upanishad"] = [26]
 ADDED["narayana-upanishad"] = [9]
 ADDED["shvetashvatara-upanishad"] = [21,19,23,24,16,27]
+ADDED["paduka-panchaka"] = [7]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -61,7 +62,7 @@ for book in books[4:]:
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
         manifest = "edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources-level10.json" if slug in {"atharvaveda-paippalada","adhyatma-ramayanam-kilippattu"} else "edition-sources.json"
-        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad"}: manifest="edition-sources-level50.json"
+        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka"}: manifest="edition-sources-level50.json"
         for name in [slug+".json",manifest,"HANUMAN-MIT.txt", *(item["file"] for item in edition.get("supplementary", []))]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
@@ -90,7 +91,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7
 if mode == "enabled":
     import re
     from html.parser import HTMLParser
@@ -110,6 +111,8 @@ if mode == "enabled":
     assert 'aria-label="Read here: Narayana Upanishad"' in library
     assert "https://www.wisdomlib.org/hinduism/book/narayana-upanishad" in library
     assert "Read the 1917 original in Sacred Reader" in library
+    assert "Read the 1924 original in Sacred Reader" in library
+    assert "https://www.wisdomlib.org/hinduism/book/paduka-panchaka-the-five-fold-footstool" in library
     assert "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zvetAzvataropaniSad.htm" in library
     # Original numbered entry ranges are stable; visible title counts need
     # to match the cards after migration, including the full round1 profile.

@@ -106,7 +106,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad"}:
+    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka"}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -166,7 +166,7 @@ def load_books():
                 or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
                 or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
-        if edition["license"] == "Public domain (historical Sanskrit text)" and slug != "kaivalya-upanishad":
+        if edition["license"] == "Public domain (historical Sanskrit text)" and slug not in {"kaivalya-upanishad", "paduka-panchaka"}:
             raise ValueError("Unapproved historical print witness: " + slug)
         if edition["license"] == "CC0 1.0 Universal" and slug not in {"narayana-upanishad", "shvetashvatara-upanishad"}:
             raise ValueError("Unapproved CC0 proofing witness: " + slug)
@@ -193,6 +193,8 @@ def load_books():
             from hooks.reader_corpus_narayana import validate
         elif slug == "shvetashvatara-upanishad":
             from hooks.reader_corpus_shvetashvatara import validate
+        elif slug == "paduka-panchaka":
+            from hooks.reader_corpus_paduka1924 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -901,6 +903,9 @@ def render(book, page, all_pages, meanings=None):
             source += print_credit(book, passage)
         elif book["id"] == "shvetashvatara-upanishad":
             from hooks.reader_corpus_shvetashvatara import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "paduka-panchaka":
+            from hooks.reader_corpus_paduka1924 import passage_credit as print_credit
             source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"

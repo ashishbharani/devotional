@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "edition": "Madras 1924 Sanskrit appendix",
+  "units": 7,
+  "numberedVerses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "textualHolds": 0,
+  "exactIndependentAgreements": 7,
+  "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.283748",
+  "pageWitnesses": [
+    {
+      "leaf": 669,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n669.jpg",
+      "sha256": "fb7b7856980a16fff816daf319296b5d3edef508060d2274a6fb5db09945c7e7"
+    },
+    {
+      "leaf": 671,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n671.jpg",
+      "sha256": "c7bda5aff0eca02c31779de99e598950ca5300e6a064e920923a90281a37935a"
+    },
+    {
+      "leaf": 673,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n673.jpg",
+      "sha256": "2b60b62e29dd90e168ef0cf06bd40d9d3e467165b4e5f4fefdf7db67acb2e23b"
+    },
+    {
+      "leaf": 675,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n675.jpg",
+      "sha256": "437ad2c76c65ca111c0126f6f2b51f5ec475677e89a2cdc16c5da36842f62b83"
+    },
+    {
+      "leaf": 677,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n677.jpg",
+      "sha256": "94fc599af61cc41baa445ce4d2f854e31d16caccda44735af2ff690b2c871a21"
+    },
+    {
+      "leaf": 678,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n678.jpg",
+      "sha256": "d56fe0c9bd3901a39ec8cecb99f5244919376b0308275062f19d311fb105bed4"
+    },
+    {
+      "leaf": 682,
+      "url": "https://archive.org/download/in.ernet.dli.2015.283748/page/n682.jpg",
+      "sha256": "5e0691cebdece23f2db67ace15a5bd1db863732718d6d49113240a17029b7ae3"
+    }
+  ],
+  "printedPages": [
+    101,
+    103,
+    105,
+    107,
+    109,
+    110,
+    114
+  ],
+  "firstPageLocator": "printed p101 inferred from subsequent 103, 105 etc; archive leaf669 exact",
+  "firstPassSha256": "f4e73956423c07080a27d8e54fafc9ba218dd8882f2d7e35f54765d937d8fda3",
+  "independentPassSha256": "d58fc52ae35667a24f030bf6b651302f52a2e37ccf8c154b70024d283ac921b8",
+  "earlier1913Status": "Held separately due to numeral 4 marks and material variant readings; no blending",
+  "unitsExact": [
+    {
+      "number": 1,
+      "text": "ब्रह्मरन्ध्रसरसीरुहोदरे\nनित्यलग्नमवदातमद्भुतम् ।\nकुण्डलीविवरकाण्डमण्डितं\nद्वादशार्णसरसीरुहं भजे ॥ १ ॥",
+      "sha256": "0663a0064b76f773b7deef4f9804dcb45885129da938efafc4a377a996b23b18",
+      "leaf": 669,
+      "printedPage": 101
+    },
+    {
+      "number": 2,
+      "text": "तस्य कन्दलितकर्णिकापुटे\nकॢप्तरेखमकथादिरेखया ।\nकोणलक्षितहलक्षमण्डली-\nभावलक्ष्यमबलालयं भजे ॥ २ ॥",
+      "sha256": "a64bcc9ecb913556f6060fd1f2fb4e798ec426cf585072624469129a36d04bf3",
+      "leaf": 671,
+      "printedPage": 103
+    },
+    {
+      "number": 3,
+      "text": "तत्पुटे पटुतड़ित्कड़ारिम-\nस्पर्द्धमानमणिपाटलप्रभम् ।\nचिन्तयामि हृदि चिन्मयं वपु-\nर्नादबिन्दुमणिपीठमण्डलम् ॥ ३ ॥",
+      "sha256": "ac6d8741efc3a33cba75453cfc9e147d236e478c87d50958596f20a8eafd72b3",
+      "leaf": 673,
+      "printedPage": 105
+    },
+    {
+      "number": 4,
+      "text": "ऊर्द्ध्वमस्य हुतभुक्शिखात्रयं\nतद्विलासपरिबृंहणास्पदम् ।\nविश्वघस्मरमहोच्चिदोत्कटं\nव्यामृशामि युगमादिहंसयोः ॥ ४ ॥",
+      "sha256": "5a1745f53bd1e3a05ad0a13da965865f33aa96ecde693ad306f7a399f7153d61",
+      "leaf": 675,
+      "printedPage": 107
+    },
+    {
+      "number": 5,
+      "text": "तत्र नाथचरणारविन्दयोः\nकुङ्कुमासवपरीमरन्दयोः ।\nद्वन्द्वमिन्दुमकरन्दशीतलं\nमानसं स्मरति मङ्गलास्पदम् ॥ ५ ॥",
+      "sha256": "22b99b68a2e14d84011b4dda77d53112d65592b0b001306a245bfb3f821d0918",
+      "leaf": 677,
+      "printedPage": 109
+    },
+    {
+      "number": 6,
+      "text": "निसक्तमणिपादुकानियमिताघकोलाहलं\nस्फुरत्किसलयारुणं नखसमुल्लसच्चन्द्रकम् ।\nपरामृतसरोवरोदितसरोजसद्रोचिषं\nभजामि शिरसि स्थितं गुरुपदारविन्दद्वयम् ॥ ६ ॥",
+      "sha256": "8043f0c5541085dfec241996c9fae1b22c068c56ed335c2103bb425070abfce1",
+      "leaf": 678,
+      "printedPage": 110
+    },
+    {
+      "number": 7,
+      "text": "पादुकापञ्चकस्तोत्रं पञ्चवक्त्राद्विनिर्गतम् ।\nषड़ाम्नायफलप्राप्तं प्रपञ्चे चातिदुर्लभम् ॥ ७ ॥",
+      "sha256": "726cf4c1973c5fa2821a789c15d77d41d9a679b07ac6c4a78feae18e55c8d300",
+      "leaf": 682,
+      "printedPage": 114
+    }
+  ],
+  "typographicNotes": [
+    "Original printed line breaks and line-end compositor hyphens retained in diplomatic text; no material blending with 1913 or 1919 text. The seven-numbered-verse extent is specific to the 1924 appendix, not the separate introductory verse sometimes printed with a different witness or translation.",
+    "Preserve intentional dots under the ड glyphs in 3 and 7, use Unicode vocalic-l for the printed glyph in verse2.",
+    "Verse4 1924 बृ and श readings and clean numeral ४ are not interchangeable with 1913 source. Verse6 निसक्त and किसलय as printed, not निःशक्त or निषक्त or किशलय."
+  ]
+}
