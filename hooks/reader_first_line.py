@@ -49,11 +49,19 @@ SANSKRIT = {
     "kaivalya-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
     "narayana-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
     "shvetashvatara-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "aitareya-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "isha-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "kena-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "mundaka-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
 }
 SANSKRIT_REUSE = {
     "kaivalya-upanishad": ("Public domain (historical Sanskrit text)", "https://creativecommons.org/publicdomain/mark/1.0/", "https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf"),
     "narayana-upanishad": ("CC0 1.0 Universal", "https://creativecommons.org/publicdomain/zero/1.0/", "https://ambuda.org/texts/narayanatharvashiraupanishat/"),
     "shvetashvatara-upanishad": ("CC0 1.0 Universal", "https://creativecommons.org/publicdomain/zero/1.0/", "https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001"),
+    "aitareya-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/230282"),
+    "isha-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/37761"),
+    "kena-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/407400"),
+    "mundaka-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/415828"),
 }
 REGIONAL_MAX_BYTES = 167 * 1024  # no shard larger than the existing 2-book index
 
@@ -163,7 +171,7 @@ def first_line_markup(regional=()):
         if sanskrit:
             stotal = sum(row["total"] for row in sanskrit)
             sindex = sum(row["indexed"] for row in sanskrit)
-            report += f'<p>Three Sanskrit Upanishads: {sindex:,} of {stotal:,} reading-unit openings indexed; {stotal-sindex:,} short or unsupported openings are not indexed.</p>'
+            report += f'<p>Seven Sanskrit Upanishads: {sindex:,} of {stotal:,} reading-unit openings indexed; {stotal-sindex:,} short or unsupported openings are not indexed.</p>'
     module = (Path(__file__).resolve().parent.parent / "docs/javascripts/reader-first-line.mjs").read_bytes()
     module_hash = hashlib.sha256(module).digest()
     module_tag = ('<script type="module" src="../javascripts/reader-first-line.mjs?v=' + module_hash.hex()
