@@ -45,6 +45,16 @@ REGIONAL = {
     "adhyatma-ramayanam-kilippattu": ("Malayalam", "ml", 0x0D00, 0x0D7F, True),
     "manache-shlok": ("Marathi", "mr", 0x0900, 0x097F, False),
 }
+SANSKRIT = {
+    "kaivalya-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "narayana-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+    "shvetashvatara-upanishad": ("Sanskrit (Devanagari)", "sa", 0x0900, 0x097F, False),
+}
+SANSKRIT_REUSE = {
+    "kaivalya-upanishad": ("Public domain (historical Sanskrit text)", "https://creativecommons.org/publicdomain/mark/1.0/", "https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf"),
+    "narayana-upanishad": ("CC0 1.0 Universal", "https://creativecommons.org/publicdomain/zero/1.0/", "https://ambuda.org/texts/narayanatharvashiraupanishat/"),
+    "shvetashvatara-upanishad": ("CC0 1.0 Universal", "https://creativecommons.org/publicdomain/zero/1.0/", "https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001"),
+}
 REGIONAL_MAX_BYTES = 167 * 1024  # no shard larger than the existing 2-book index
 
 
@@ -72,19 +82,24 @@ def regional_opening(text, low, high):
 def regional_opening_indexes(books):
     """Return content-addressed shards and exact matching Find selections."""
     found = {}
+    scopes = {**REGIONAL, **SANSKRIT}
     for book in books:
         slug = book["id"]
-        if slug not in REGIONAL:
+        if slug not in scopes:
             continue
-        language, lang, lo, hi, split = REGIONAL[slug]
+        language, lang, lo, hi, split = scopes[slug]
         if slug in found or book["language"] != lang:
             raise ValueError(f"Unexpected original-script edition: {slug}")
         edition = book.get("edition", {})
         credits = {name: edition.get(name) for name in ("credit", "sourceUrl", "license", "licenseUrl", "sourceSha256", "sha256")}
+        reuse = ((credits["license"], credits["licenseUrl"], credits["sourceUrl"]) == SANSKRIT_REUSE[slug]
+                 if slug in SANSKRIT else
+                 credits["license"] == "CC BY-SA 4.0"
+                 and credits["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/4.0/"
+                 and isinstance(credits["sourceUrl"], str)
+                 and re.fullmatch(r"https://(?:ta|mr|as|ml)\.wikisource\.org/.+", credits["sourceUrl"]))
         if (not all(isinstance(value, str) and value for value in credits.values())
-                or credits["license"] != "CC BY-SA 4.0"
-                or credits["licenseUrl"] != "https://creativecommons.org/licenses/by-sa/4.0/"
-                or not re.fullmatch(r"https://(?:ta|mr|as|ml)\.wikisource\.org/.+", credits["sourceUrl"])
+                or not reuse
                 or not all(re.fullmatch(r"[a-f0-9]{64}", credits[name]) for name in ("sourceSha256", "sha256"))):
             raise ValueError(f"Missing exact regional opening attribution: {slug}")
         found[slug] = []
@@ -122,9 +137,9 @@ def regional_opening_indexes(books):
             found[slug].append({"path": path, "body": raw, "integrity": "sha256-" + base64.b64encode(digest).decode("ascii"),
                                 "title": book["title"], "language": language, "lang": lang, "range": number,
                                 "range_title": row["title"], "indexed": len(data["openings"]), "total": row["total"], "slug": slug})
-    if found.keys() != REGIONAL.keys():
-        raise ValueError("Regional opening lookup requires all four exact hosted editions")
-    return [shard for slug in REGIONAL for shard in found[slug]]
+    if not REGIONAL.keys() <= found.keys() or (found.keys() & SANSKRIT.keys() and not SANSKRIT.keys() <= found.keys()):
+        raise ValueError("Opening lookup requires complete enabled edition groups")
+    return [shard for slug in scopes if slug in found for shard in found[slug]]
 
 
 def first_line_markup(regional=()):
@@ -141,9 +156,14 @@ def first_line_markup(regional=()):
     fallback = "".join(f'<li><a href="../reader/{escape(slug, quote=True)}/">{escape(title)}</a></li>' for slug, title in book_links.items())
     report = ''
     if regional:
-        total = sum(row["total"] for row in regional)
-        indexed = sum(row["indexed"] for row in regional)
+        total = sum(row["total"] for row in regional if row["slug"] in REGIONAL)
+        indexed = sum(row["indexed"] for row in regional if row["slug"] in REGIONAL)
         report = f'<p>Four regional editions: {indexed:,} of {total:,} reading-unit openings indexed; {total-indexed:,} short or unsupported openings are not indexed. These are opening lines, not every verse within a reading unit.</p>'
+        sanskrit = [row for row in regional if row["slug"] in SANSKRIT]
+        if sanskrit:
+            stotal = sum(row["total"] for row in sanskrit)
+            sindex = sum(row["indexed"] for row in sanskrit)
+            report += f'<p>Three Sanskrit Upanishads: {sindex:,} of {stotal:,} reading-unit openings indexed; {stotal-sindex:,} short or unsupported openings are not indexed.</p>'
     module = (Path(__file__).resolve().parent.parent / "docs/javascripts/reader-first-line.mjs").read_bytes()
     module_hash = hashlib.sha256(module).digest()
     module_tag = ('<script type="module" src="../javascripts/reader-first-line.mjs?v=' + module_hash.hex()

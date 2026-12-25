@@ -7,7 +7,12 @@ export const regionalKey = text => String(text).normalize('NFC')
 
 const scripts = {
   ta: [0x0B80, 0x0BFF], as: [0x0980, 0x09FF],
-  ml: [0x0D00, 0x0D7F], mr: [0x0900, 0x097F]
+  ml: [0x0D00, 0x0D7F], mr: [0x0900, 0x097F], sa: [0x0900, 0x097F]
+};
+const sanskritReuse = {
+  'kaivalya-upanishad': ['Public domain (historical Sanskrit text)', 'https://creativecommons.org/publicdomain/mark/1.0/', 'https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf'],
+  'narayana-upanishad': ['CC0 1.0 Universal', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://ambuda.org/texts/narayanatharvashiraupanishat/'],
+  'shvetashvatara-upanishad': ['CC0 1.0 Universal', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001']
 };
 function inScript(text, lang) {
   const limits = scripts[lang];
@@ -81,9 +86,11 @@ function init() {
         data.total !== s.total || !Array.isArray(data.openings) || data.openings.length !== s.indexed)
       throw Error('Index unavailable');
     const edition = data.edition;
-    if (!edition || typeof edition.credit !== 'string' || edition.license !== 'CC BY-SA 4.0' ||
-        edition.licenseUrl !== 'https://creativecommons.org/licenses/by-sa/4.0/' ||
-        !/^https:\/\/(?:ta|mr|as|ml)\.wikisource\.org\/.+/.test(edition.sourceUrl) ||
+    const terms = s.lang === 'sa' ? sanskritReuse[s.book] : null;
+    const reuse = edition && (s.lang === 'sa' ? terms && terms.every((value, i) => value === [edition.license,edition.licenseUrl,edition.sourceUrl][i]) :
+      edition.license === 'CC BY-SA 4.0' && edition.licenseUrl === 'https://creativecommons.org/licenses/by-sa/4.0/' &&
+      /^https:\/\/(?:ta|mr|as|ml)\.wikisource\.org\/.+/.test(edition.sourceUrl));
+    if (!edition || typeof edition.credit !== 'string' || !reuse ||
         !/^[a-f0-9]{64}$/.test(edition.sourceSha256) || !/^[a-f0-9]{64}$/.test(edition.sha256))
       throw Error('Edition attribution unavailable');
     const seen = new Set();
