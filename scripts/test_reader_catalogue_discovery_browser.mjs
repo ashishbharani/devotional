@@ -129,6 +129,83 @@ try {
     await page.getByRole('link',{name:'All books',exact:true}).click();
     await form.waitFor();
     assert.equal(await page.locator('[data-reader-catalogue-filter]').count(),1);
+    // Reader continuity uses only existing explicit marks. The empty guest has
+    // no panel; two actual marks must survive browsing between distinct editions.
+    const recent=page.locator('[data-reader-recent]');
+    assert.equal(await recent.isVisible(),false);
+    const key='hdc-reader-v1',savedIndex=JSON.parse(readFileSync(resolve(site,'assets/saved-passages.json'),'utf8'));
+    const routeFor=id=>root+savedIndex.routes[savedIndex.passages[id][0]][0]+'#'+id;
+    const marked=['gita-2-47','gita-2-48','manas-7-130'];
+    for(const id of marked){
+      await page.goto(routeFor(id));
+      await page.getByRole('button',{name:'Mark passage read',exact:true}).click();
+      assert.equal(await page.locator('[data-read]').getAttribute('aria-pressed'),'true');
+    }
+    const initial=await page.evaluate(k=>localStorage.getItem(k),key);
+    requests.length=0;
+    await page.goto(root+'reader/');
+    await recent.waitFor();
+    await page.waitForLoadState('networkidle');
+    assert.equal(await recent.evaluate(el=>el.open),false);
+    assert.ok(!requests.some(u=>u.endsWith('/assets/saved-passages.json')),'read-mark history does not load any passage index until the disclosure is opened');
+    const resume=recent.locator('summary');
+    if(width===320){
+      const abortIndex=route=>route.abort();
+      await ctx.route('**/assets/saved-passages.json',abortIndex);
+      await resume.focus();await page.keyboard.press('Enter');
+      await recent.getByRole('status').filter({hasText:'Passage links are unavailable.'}).waitFor();
+      await resume.click();
+      await ctx.unroute('**/assets/saved-passages.json',abortIndex);
+    }
+    await resume.focus();await page.keyboard.press('Enter');
+    await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
+    const links=recent.locator('li a');
+    assert.deepEqual(await links.evaluateAll(els=>els.map(a=>a.href)),[routeFor('manas-7-130'),routeFor('gita-2-48')]);
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),initial,'view and filtering never mutate Reader marks');
+    if(width===320){
+      requests.length=0;
+      await ctx.setOffline(true);await resume.click();await resume.click();
+      await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
+      assert.ok(!requests.some(u=>u.endsWith('/assets/saved-passages.json')),'already-loaded exact passage links work without another index request offline');
+      await ctx.setOffline(false);
+    }
+    for(const mode of ['abp-light','abp-dark']){
+      await page.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      for(const control of [resume,links.first(),links.nth(1),recent.getByRole('link',{name:'Open Personal Saved Shelf'})]){
+        assert.ok((await control.boundingBox()).height>=44,'recent-edition touch target '+width+' '+mode);
+      }
+    }
+    await page.evaluate(()=>document.documentElement.classList.add('abp-hc','abp-text-3'));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'recent books high contrast enlarged text overflow');
+    // Actual passage navigation and marking unread select the previous marked
+    // passage in the same edition, not a stale history entry.
+    await links.nth(1).click();
+    await page.waitForURL(routeFor('gita-2-48'));
+    assert.equal(await page.locator('#gita-2-48').count(),1);
+    await page.getByRole('button',{name:'Mark passage unread',exact:true}).click();
+    await page.goto(root+'reader/');await recent.waitFor();
+    await recent.locator('summary').click();
+    await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
+    assert.deepEqual((await links.evaluateAll(els=>els.map(a=>a.href))).sort(),[routeFor('manas-7-130'),routeFor('gita-2-47')].sort());
+    // Corrupt or forged history must never yield an unverified link. Simulate
+    // a different-tab mark, an external path and a valid-looking wrong chapter.
+    await page.evaluate(k=>{
+      const state=JSON.parse(localStorage.getItem(k));
+      state.passages['forged-1']={read:true};
+      state.history.push({id:'forged-1',path:'/devotional/reader/bhagavad-gita/chapter-2/',at:new Date().toISOString()});
+      state.history.push({id:'gita-2-47',path:'https://example.invalid/reader/bhagavad-gita/chapter-2/',at:new Date().toISOString()});
+      state.history.push({id:'gita-2-47',path:'/devotional/reader/ramcharitmanas/chapter-7/',at:new Date().toISOString()});
+      localStorage.setItem(k,JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage',{key:k}));
+    },key);
+    await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
+    assert.deepEqual((await links.evaluateAll(els=>els.map(a=>a.href))).sort(),[routeFor('manas-7-130'),routeFor('gita-2-47')].sort());
+    await page.evaluate(k=>{localStorage.setItem(k,'bad json');window.dispatchEvent(new StorageEvent('storage',{key:k}));},key);
+    await recent.getByRole('status').filter({hasText:'Saved reading marks are unavailable in this browser.'}).waitFor();
+    assert.equal(await links.count(),0);
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'bad json');
+    assert.deepEqual(errors,[]);
     await ctx.close();
     console.log('PASS Reader title, hosted language, partial translation/authentic coverage, intersection, keyboard, clear, privacy and responsive touch targets: '+width);
   }
@@ -137,6 +214,7 @@ try {
   await noJS.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
   await staticPage.goto(root+'reader/');
   assert.equal(await staticPage.locator('[data-reader-catalogue-filter]').isVisible(),false);
+  assert.equal(await staticPage.locator('[data-reader-recent]').count(),0);
   const cards=staticPage.locator('[data-reader-edition]');
   assert.equal(await cards.count(),await cards.filter({visible:true}).count());
   await staticPage.locator('[data-reader-edition="bhagavad-gita"] h3 a').click();
