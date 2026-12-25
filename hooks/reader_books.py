@@ -745,6 +745,26 @@ def passage_markup(book, text, reference, language, css, opening=False):
     )
 
 
+def isha_historical_context(pack, passage_id, dynamic=False):
+    """Identify the named historical rendering without inventing literal equivalence."""
+    if (not pack or pack.get("book") != "isha-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-commentarial-rendering"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    review = esc(pack["review"]["evidence"])
+    note = unit.get("editionNote")
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'M. Hiriyanna, 1911 · historical commentarial rendering · printed p. {int(unit["printedPage"])} · '
+            f'<a href="{review}">Source and editorial review</a>.</p>'
+            + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
+            + '</div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -754,12 +774,19 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            parts.append(
-                f'<details class="hdc-practice-details"><summary>Reviewed {label} translation</summary>'
-                f'<p lang="{code}" translate="no">{esc(unit["text"])}</p>'
-                f'<p class="hdc-reader-credit">{esc(review["rightsNote"])} '
-                f'<a href="{esc(review["evidence"])}">Source and review</a></p></details>'
-            )
+            historical = isha_historical_context(pack, passage_id)
+            if historical:
+                parts.append(
+                    '<details class="hdc-practice-details"><summary>Historical English rendering</summary>'
+                    f'<p lang="en" translate="no">{esc(unit["text"])}</p>{historical}</details>'
+                )
+            else:
+                parts.append(
+                    f'<details class="hdc-practice-details"><summary>Reviewed {label} translation</summary>'
+                    f'<p lang="{code}" translate="no">{esc(unit["text"])}</p>'
+                    f'<p class="hdc-reader-credit">{esc(review["rightsNote"])} '
+                    f'<a href="{esc(review["evidence"])}">Source and review</a></p></details>'
+                )
     return "<noscript>" + "".join(parts) + "</noscript>" if parts else ""
 
 
@@ -859,6 +886,7 @@ def render(book, page, all_pages, meanings=None):
         if verse_index_enabled() and passage["id"] == "gita-2-47":
             review = relative("reader/review/gita-2-47")
             translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
+        translation_credit += isha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])

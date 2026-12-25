@@ -135,6 +135,22 @@ try {
  for(const title of ['Dnyaneshwari','Srimad Bhagavata Purana'])
   assert(retained.includes(title),title+' must stay until a complete on-site edition is verified');
  assert.equal(await library.locator('[data-library-hosted-only]').count(),0);
+ const moved=library.locator('[data-library-moved-list]');
+ const movedCount=80-expectedRetained;
+ assert.equal(await moved.locator('[data-library-moved-title]').count(),movedCount);
+ assert.equal(await moved.getAttribute('open'),null);
+ await library.locator('#hdc-library-query').fill('Nārāyaṇīya');
+ assert.equal(await library.locator('.abp-book:visible').count(),0);
+ assert.equal(await moved.locator('[data-library-moved-title]:visible').count(),1);
+ const narayaniya=moved.getByRole('link',{name:'Read Narayaniya (Mahabharata) in Sacred Reader',exact:true});
+ assert.equal(new URL(await narayaniya.getAttribute('href'),library.url()).href,base+'reader/mahabharata/chapter-1649/');
+ assert.equal(await library.locator('[data-library-count]').textContent(),'0 Library titles · 1 Sacred Reader title');
+ await library.locator('[data-library-clear]').click();
+ assert.equal(await moved.getAttribute('open'),null);
+ const mark=library.locator('.abp-book').filter({has:library.getByRole('heading',{name:'Markandeya Purana',exact:true})});
+ assert.equal(new URL(await mark.locator('[data-library-related-reader]').getAttribute('href'),library.url()).href,base+'reader/devi-mahatmya/');
+ assert.match(await mark.textContent(),/not the whole Purāṇa/);
+ assert.ok(await mark.locator('[data-book-action]').count()>0);
  await library.locator('#hdc-library-query').fill('Dnyaneshwari');
  assert.equal(await library.locator('.abp-book:visible').count(),1);
  await library.locator('[data-library-clear]').click();

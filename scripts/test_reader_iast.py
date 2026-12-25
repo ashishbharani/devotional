@@ -77,7 +77,9 @@ for book in roman_books:
 assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1
+assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 1, "isha-upanishad": 18}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 19
 for book in books:
     if not roman_sanskrit(book):
         book_pages = pages(book)

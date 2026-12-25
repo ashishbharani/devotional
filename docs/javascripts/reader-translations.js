@@ -76,6 +76,7 @@
     for (const details of root.querySelectorAll('[data-reader-translation]')) {
       details.hidden = true;
       details.open = false;
+      for (const context of details.querySelectorAll('[data-reader-translation-context]')) context.hidden = true;
       details.closest('[data-reader-passage]')?.removeAttribute('data-reader-parallel-pair');
       const text = details.querySelector('[data-reader-translation-text]');
       if (text) { text.textContent = ''; text.removeAttribute('lang'); }
@@ -128,7 +129,9 @@
         text.textContent = data.text;
         text.lang = code;
         text.setAttribute('translate', 'no'); // preserve the reviewed wording
-        details.querySelector('summary').textContent = t('readerTranslationTitle');
+        const context = details.querySelector('[data-reader-translation-context="' + code + '"]');
+        if (context) context.hidden = false;
+        details.querySelector('summary').textContent = context?.dataset.readerTranslationTitle || t('readerTranslationTitle');
         details.hidden = false;
         details.open = true;
         if (selector) article.setAttribute('data-reader-parallel-pair', '');

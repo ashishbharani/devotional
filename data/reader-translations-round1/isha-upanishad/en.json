@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "book": "isha-upanishad",
+  "language": "en",
+  "sourceSha256": "96e9bdd868356ed58119a91051757809948fd6afb746065e62720abe0c9b31ed",
+  "translations": {
+    "isha-1-1": {
+      "sourceSha256": "57ccc1bb6bfbb29f22e795c030eeef29dfe50ebd7699e70a880557ab51036bca",
+      "text": "In the Lord is to be veiled all this—whatsoever moves on earth. Through such renunciation do thou save (thyself); be not greedy, for whose is wealth?",
+      "printedPage": 4,
+      "pdfPage": 13,
+      "sanskritPdfPages": [
+        26
+      ],
+      "editionNote": "The current Reader verse starts with Om (ॐ). The 1910 numbered mantra begins with īśā; the 1911 English starts with “In the Lord.” The opening invocation remains visible in the Sanskrit, without adding any words to the historical rendering."
+    },
+    "isha-1-2": {
+      "sourceSha256": "ededed0b84c21e64bbf8d861e38c59e15ef6192fe172e9b4ef048e415530f35e",
+      "text": "Always performing karma here, one should desire to live, for a hundred years. So long as thou (seekest to live) a mere man, no other (path) exists (where) activity does not taint thee.",
+      "printedPage": 7,
+      "pdfPage": 16,
+      "sanskritPdfPages": [
+        28
+      ]
+    },
+    "isha-1-3": {
+      "sourceSha256": "f3f5787e74e1abb3e70107a2cf17b39b7f62c49c7e211caa6aa5a08e9200dda7",
+      "text": "Malignant are those worlds and enveloped in blinding darkness, into which pass, after death, whatsoever people slay the Self.",
+      "printedPage": 9,
+      "pdfPage": 18,
+      "sanskritPdfPages": [
+        29
+      ]
+    },
+    "isha-1-4": {
+      "sourceSha256": "208936af645be814cd73d51a62f6ebc80ff60831a66eb5e10fc191a921564cf2",
+      "text": "Unmoving, one, (and yet) speedier than the mind; the senses reach it never; (for) it (Self) goes before. Standing, it outstrips others that run. In virtue of it, does mâtarîsvâ allot functions (severally to all).",
+      "printedPage": 10,
+      "pdfPage": 19,
+      "sanskritPdfPages": [
+        30
+      ]
+    },
+    "isha-1-5": {
+      "sourceSha256": "6bf146e37a473dd28e8c7d6584a71916b8254a98fb22b8fc5a3cbad51383b5fc",
+      "text": "It moves; and it moves not: it is far and it is near. It is inside all this; it is also outside all this.",
+      "printedPage": 13,
+      "pdfPage": 22,
+      "sanskritPdfPages": [
+        32
+      ]
+    },
+    "isha-1-6": {
+      "sourceSha256": "84e06f14b383c40853d031ba2a8f4b74600695f93c4eb2caea39c24e89c7a03f",
+      "text": "And he who sees all beings in himself and himself in all beings has no aversion thence.",
+      "printedPage": 13,
+      "pdfPage": 22,
+      "sanskritPdfPages": [
+        33
+      ]
+    },
+    "isha-1-7": {
+      "sourceSha256": "c73a5a577fc90f2eed3f36e756b5ccf9fbe9174f11f0883242b397273e206285",
+      "text": "When to a knower discovering unity, all beings become his very Self, what delusion then (to him) and what sorrow?",
+      "printedPage": 14,
+      "pdfPage": 23,
+      "sanskritPdfPages": [
+        34
+      ]
+    },
+    "isha-1-8": {
+      "sourceSha256": "546936a74df7959f357c29690b97f972dee132676a913267fc704ce4f2a0caf0",
+      "text": "He (the self) is all pervading, bright, incorporeal, scatheless and veinless, pure, untouched by sin; a seer, all-knowing, superposed and self-begotten. (It is He that) has duly allotted to the eternal creators their (various) duties.",
+      "printedPage": 15,
+      "pdfPage": 24,
+      "sanskritPdfPages": [
+        35
+      ]
+    },
+    "isha-1-9": {
+      "sourceSha256": "6fbae5eae294e29b5e39bb49e642f57a134946e174418ec5bfa546dd7878435b",
+      "text": "Into blinding darkness pass they who adhere to karma and into still greater darkness, as it were, they who delight in meditation.",
+      "printedPage": 20,
+      "pdfPage": 29,
+      "sanskritPdfPages": [
+        38
+      ],
+      "editionNote": "Hiriyanna follows Śaṅkara’s commentary in rendering avidyā as karma and vidyā as meditation. These are interpretive equivalents, not universal literal meanings."
+    },
+    "isha-1-10": {
+      "sourceSha256": "ec5c1f1db9fc7ec75532ed4d56d7faf64d8936cc6fd3b0f6c60d63747be20fd7",
+      "text": "Distinct, they say, is (the fruit borne) by meditation and distinct again, they say, is (that borne) by karma. Thus have we heard from sages who taught us that.",
+      "printedPage": 21,
+      "pdfPage": 30,
+      "sanskritPdfPages": [
+        38
+      ],
+      "editionNote": "The historical passage continues the same commentarial usage: vidyā as meditation and avidyā as karma."
+    },
+    "isha-1-11": {
+      "sourceSha256": "2dd5602e145e807e6db2ede7057172c240d855d6394a2c0365aeb05f9fdecfb2",
+      "text": "Whoever understands meditation and karma as going together, (he) overcoming death through karma, attains immortality through meditation.",
+      "printedPage": 21,
+      "pdfPage": 30,
+      "sanskritPdfPages": [
+        39
+      ],
+      "editionNote": "The historical passage continues the same commentarial usage: avidyā as karma and vidyā as meditation."
+    },
+    "isha-1-12": {
+      "sourceSha256": "91e23a228ff341cd8cd4d88022fc7b1251c7f86be618946b935b0f9f59958772",
+      "text": "Into blinding darkness pass they who are devoted to the unmanifest, and into still greater darkness, as it were, they who delight in the manifest",
+      "printedPage": 22,
+      "pdfPage": 31,
+      "sanskritPdfPages": [
+        40
+      ]
+    },
+    "isha-1-13": {
+      "sourceSha256": "9a1034627a525e162df2bb3196bbfb5c3e941879811147b751f398e227d8b8a3",
+      "text": "Distinct, they say, is (what results) from the manifest and distinct again, they say, is (what results) from the unmanifest. Thus have we heard from the sages who taught us that.",
+      "printedPage": 23,
+      "pdfPage": 32,
+      "sanskritPdfPages": [
+        40,
+        41
+      ]
+    },
+    "isha-1-14": {
+      "sourceSha256": "f262b7ecae7883dc2e65b026e6e298c32e6d64db5a68edfe19c652523746a8d3",
+      "text": "Whoever understands the manifest and the unmanifest as going together, (he), by overcoming death through the manifest, attains immortality through the unmanifest.",
+      "printedPage": 24,
+      "pdfPage": 33,
+      "sanskritPdfPages": [
+        41
+      ],
+      "editionNote": "Both the current Reader and the 1910 printed mantra read sambhūti (सम्भूतिं; सम्भूत्या). Hiriyanna nonetheless renders the final occurrence as “unmanifest.” His 1911 commentary (printed p. 25) explicitly explains the interpretive reading as asambhūti, despite the absent initial a. This is a named commentarial rendering, not a literal equivalence or a change to the Sanskrit."
+    },
+    "isha-1-15": {
+      "sourceSha256": "8b6259a6488dcf43ab6877577c5c68473eaa857d879ee77ea2d8209a6e0e436a",
+      "text": "Truth’s face is covered with a golden lid: remove that, O Pûshan, that I, Truth’s devotee, may see It.",
+      "printedPage": 26,
+      "pdfPage": 35,
+      "sanskritPdfPages": [
+        43
+      ]
+    },
+    "isha-1-16": {
+      "sourceSha256": "1708f569769a5cef38dab0b59de7241c9463fe9b82456485f3503d79ca539eb1",
+      "text": "O Pûshan, sole traveller, Yama, Sun, child of Prajâpati, recall thy rays; withdraw thy light that I may behold thee of loveliest form. Whosoever that Person is, that also am I.",
+      "printedPage": 27,
+      "pdfPage": 36,
+      "sanskritPdfPages": [
+        43
+      ]
+    },
+    "isha-1-17": {
+      "sourceSha256": "2c276aaffda45062afe2a3c5857e5096cc614146089ce76673e63684cfd7117e",
+      "text": "(May) this life (merge in) the immortal breath! And (may) this body end in ashes! Om! mind, remember, remember thy deeds; mind, remember, remember thy deeds!",
+      "printedPage": 28,
+      "pdfPage": 37,
+      "sanskritPdfPages": [
+        44
+      ]
+    },
+    "isha-1-18": {
+      "sourceSha256": "c1314eaaf8f5a73854c56bb0fa10e9a1f7e8625aa780956b2cabeb346b82836f",
+      "text": "O God Agni, lead us on to prosperity by a good path, judging all our deeds. Take away ugly sin from us. We shall say many prayers unto thee.",
+      "printedPage": 29,
+      "pdfPage": 38,
+      "sanskritPdfPages": [
+        45
+      ]
+    }
+  },
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-25",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/isha-english/",
+    "rightsNote": "M. Hiriyanna, Isavasyopanishad with the commentary of Sri Sankaracharya (Sri Vani Vilas Press, Srirangam, 1911), public-domain historical English rendering. Site-owner editorial approval, not independent scholarly certification or literal concordance. All 18 numbered passages; line wrapping, italics and typographic spacing normalized. Original Sanskrit remains separately credited under CC BY-SA 4.0."
+  },
+  "edition": {
+    "kind": "historical-commentarial-rendering",
+    "translator": "M. Hiriyanna",
+    "year": 1911,
+    "translationScan": "https://archive.org/details/isavasyopanishad00sank",
+    "translationPdfSha256": "29a76a66a0c05a935bb94f54b807301424f80bd37f80709094a1a3521672adf5",
+    "sanskritScan": "https://archive.org/download/CompleteWorksOfSriSankaracharyaIn20Volumes1910Edition/WorksOfSriSankaracharya04-IsaKenaKathaPrasnaUpanishads1.pdf",
+    "sanskritPdfSha256": "c5733ee5a8fa12f1cf886a93f2754f9391884313397bd72c9c33d5acf7376054"
+  }
+}

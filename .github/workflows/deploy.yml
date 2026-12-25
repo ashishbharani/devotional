@@ -164,6 +164,8 @@ jobs:
           node scripts/test_library_hero_browser.mjs
           node scripts/test_ephemeris_warmup_browser.mjs
           node scripts/test_round1_parallel_browser.mjs
+          uv run python scripts/test_reader_isha_historical.py
+          node scripts/test_reader_isha_historical_browser.mjs
           node scripts/test_reader_listen_only.mjs
           node scripts/test_recording_shelf_browser.mjs
           node scripts/test_reader_repeat_passage.mjs
