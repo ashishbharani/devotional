@@ -6,6 +6,9 @@ on:
       - 'scripts/check_public_boundary.py'
       - '.github/workflows/public-boundary.yml'
       - '.github/workflows/deploy.yml'
+      - 'hooks/reader_first_line.py'
+      - 'docs/javascripts/reader-first-line.mjs'
+      - 'scripts/test_reader_first_line_browser.mjs'
   workflow_dispatch:
 
 permissions:
