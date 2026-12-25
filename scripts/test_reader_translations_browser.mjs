@@ -5,6 +5,17 @@ import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const root='http://127.0.0.1:4354/devotional/';
+const parallelEnabled=['HDC_READER_ADDITIONS','HDC_CINEMATIC_REVIEW','HDC_ROUND1_PREVIEW'].every(key=>process.env[key]==='1');
+async function selectInterface(page) {
+  const readerLanguage=page.locator('[data-reader-parallel]');
+  assert.equal(await readerLanguage.count(),parallelEnabled?1:0,'reading-language controls must match release flags');
+  if (parallelEnabled) {
+    assert.equal(await readerLanguage.inputValue(),'original','original text remains the privacy-preserving default');
+    assert.equal(await page.locator('[data-reader-translation]:visible').count(),0);
+    await readerLanguage.selectOption('interface');
+  }
+}
+
 const manifest=JSON.parse(await readFile('data/reader-books/manifest.json','utf8'));
 const book=JSON.parse(await readFile('data/reader-books/bhagavad-gita.json','utf8'));
 const first=book.chapters[0].passages[0],second=book.chapters[0].passages[1];
@@ -54,10 +65,7 @@ try {
     await page.waitForFunction(()=>window.abpI18n&&document.querySelector('.abp-language-btn:not(:disabled)'));
     const original=await page.locator('#gita-1-1 .hdc-verse').innerText();
     assert.equal(await page.locator('#gita-1-1 .hdc-verse').getAttribute('translate'),'no');
-    const readingLanguage=page.locator('[data-reader-parallel]');
-    assert.equal(await readingLanguage.inputValue(),'original','original text remains the privacy-preserving default');
-    assert.equal(await page.locator('[data-reader-translation]:visible').count(),0);
-    await readingLanguage.selectOption('interface');
+    await selectInterface(page);
     await page.waitForFunction(()=>document.querySelector('#gita-1-1 [data-reader-translation-text]')?.textContent==='Synthetic English fixture: Dhritarashtra asked Sanjaya.');
     assert.equal(await page.locator('#gita-1-1 [data-reader-translation-text]').getAttribute('lang'),'en');
     await page.evaluate(()=>window.abpI18n.applyLanguage('hi'));
@@ -98,8 +106,7 @@ try {
     })}));
   await p.goto(root+'reader/bhagavad-gita/chapter-1/');
   await p.waitForFunction(()=>window.abpI18n&&document.querySelector('.abp-language-btn:not(:disabled)'));
-  assert.equal(await p.locator('[data-reader-parallel]').inputValue(),'original');
-  await p.locator('[data-reader-parallel]').selectOption('interface');
+  await selectInterface(p);
   await p.evaluate(()=>window.abpI18n.applyLanguage('hi'));
   await p.waitForFunction(()=>document.querySelector('[data-reader-translation-status]')?.textContent===window.abpI18n?.t('readerError'));
   assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
