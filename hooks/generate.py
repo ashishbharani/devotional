@@ -50,7 +50,7 @@ from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E4
 from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
-from hooks.find_forms import form_panel  # noqa: E402
+from hooks.find_forms import form_panel, form_directory_pages  # noqa: E402
 from hooks.find_occasion import occasion_panel  # noqa: E402
 from hooks.find_work_identity import HANUMAN_CHALISA_ID, HANUMAN_CHALISA_SOURCES, find_work_identity  # noqa: E402
 
@@ -2258,6 +2258,15 @@ def on_files(files, config, **kw):
                 meta["abp_portrait_name"] = title_case(p["group"]["name"])
         meta = {k: v for k, v in meta.items() if v is not None}
         files.append(File.generated(config, src, content=front_matter(**meta) + body))
+
+    # Complete on-demand form directories are plain static navigation, not
+    # a second search index or duplicate catalogue content.
+    for src, title, body in form_directory_pages(d, section_anchors, titlebar, title_case):
+        if files.get_file_from_path(src):
+            raise ValueError(f"form directory collides with a manual page: {src}")
+        files.append(File.generated(config, src, content=front_matter(
+            title=title, hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
+        ) + body))
 
     for page_url, previous in legacy.items():
         src = page_url.rstrip("/") + ".md"

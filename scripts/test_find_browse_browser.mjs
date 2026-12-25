@@ -114,6 +114,55 @@ try {
         await page.goto(base + "find/");
       } else await formGateway.click();
 
+      // Demand-only complete directories supplement (not replace) the curated
+      // shortlist. Verify actual navigation and native keyboard disclosure.
+      if (!(await formsPanel.evaluate(el => el.open))) await formGateway.click();
+      const aarti = formsPanel.locator('details').filter({has: page.getByText("Aarti",{exact:true})});
+      if (!(await aarti.evaluate(el => el.open))) await aarti.locator('summary').click();
+      const directoryLink = aarti.locator('[data-form-directory-link="aarti"]');
+      assert((await directoryLink.boundingBox()).height >= 44);
+      const directoryRequests=[];
+      const recordDirectoryRequest=req=>{
+        if(/\/assets\/(?:works-index|universal-search(?:-lite)?)\.json$/.test(new URL(req.url()).pathname)) directoryRequests.push(req.url());
+      };
+      page.on("request",recordDirectoryRequest);
+      await directoryLink.focus(); await page.keyboard.press("Enter");
+      await page.waitForURL(base+"find/forms/aarti/");
+      const directory=page.locator('[data-form-directory="aarti"]');
+      await directory.waitFor({state:"visible"});
+      assert.equal(await page.locator("main h1").count(),1);
+      const allLinks=directory.locator('a[data-form-section]');
+      const count=Number(await directory.locator('[data-form-directory-count]').getAttribute('data-form-directory-count'));
+      assert.equal(await allLinks.count(),count);
+      assert(count>100,"The complete directory substantially expands the shortlist");
+      const category=directory.locator('[data-form-directory-category]').first();
+      const categorySummary=category.locator(':scope > summary');
+      await categorySummary.focus();await page.keyboard.press("Space");
+      assert(await category.evaluate(el=>el.open));
+      assert((await categorySummary.boundingBox()).height>=44);
+      const batch=category.locator('[data-form-directory-batch]').first();
+      assert.equal(await batch.count(),1);
+      const batchSummary=batch.locator('summary');
+      await batchSummary.focus();await page.keyboard.press("Enter");
+      assert(await batch.evaluate(el=>el.open));
+      assert((await batchSummary.boundingBox()).height>=44);
+      assert((await batch.locator('a[data-form-section]').count())<=25);
+      const exactSection=batch.locator('a[data-form-section]').first();
+      assert((await exactSection.boundingBox()).height>=44);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      const directoryTarget=new URL(await exactSection.getAttribute("href"),page.url());
+      assert(directoryTarget.pathname.startsWith(mount+"categories/")&&directoryTarget.hash);
+      await exactSection.focus();await page.keyboard.press("Enter");
+      await page.waitForURL(directoryTarget.href);
+      await page.locator(`[id=${JSON.stringify(decodeURIComponent(directoryTarget.hash.slice(1)))}]`).first().waitFor({state:"attached"});
+      await page.goto(base+"find/forms/aarti/");
+      const backLink=page.getByRole("link",{name:"Back to Find by devotional form",exact:true});
+      await backLink.click();await page.waitForURL(base+"find/#find-by-devotional-form");
+      await formsPanel.locator("#find-by-devotional-form").waitFor({state:"visible"});
+      assert.deepEqual(directoryRequests,[],"Static directories never request full catalogue indexes");
+      page.off("request",recordDirectoryRequest);
+      if(await formsPanel.evaluate(el=>el.open))await formGateway.click();
+
       const all = await browse.locator("li a").evaluateAll(items => items.map(a => a.href));
       assert(all.length >= 48 && new Set(all).size === all.length, "Catalogue paths must be real and distinct");
       assert(all.every(a => a.startsWith(base + "categories/") && new URL(a).hash));
@@ -199,6 +248,7 @@ try {
     }
   }
   console.log("Browse without typing: eight phone/tablet/desktop, keyboard/touch, JS/no-JS journeys and deep links passed.");
+  console.log("Complete form directories: eight JS/no-JS keyboard journeys, exact section navigation, compact groups and no index downloads passed.");
   console.log("Find by occasion: nine catalogue destinations, phone/tablet/desktop keyboard journeys, JS/no-JS and deep links passed.");
 } finally {
   await browser.close();
