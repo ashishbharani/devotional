@@ -23,7 +23,7 @@ for(const name of shardNames){
  const shard=JSON.parse(raw);
  assert.equal(shard.schema,2);assert(Buffer.byteLength(raw)<=167*1024);
  if(shard.language==='sa'){
-  const [license,url]=shard.book==='kaivalya-upanishad'?['Public domain (historical Sanskrit text)','https://creativecommons.org/publicdomain/mark/1.0/']:['CC0 1.0 Universal','https://creativecommons.org/publicdomain/zero/1.0/'];
+  const [license,url]=shard.book==='kaivalya-upanishad'?['Public domain (historical Sanskrit text)','https://creativecommons.org/publicdomain/mark/1.0/']:['aitareya-upanishad','isha-upanishad','kena-upanishad','mundaka-upanishad'].includes(shard.book)?['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']:['CC0 1.0 Universal','https://creativecommons.org/publicdomain/zero/1.0/'];
   assert.equal(shard.edition.license,license);assert.equal(shard.edition.licenseUrl,url);
  }else{
   assert.equal(shard.edition.license,'CC BY-SA 4.0');
@@ -45,11 +45,11 @@ for(const name of shardNames){
  }
  regional.push({name,shard});
 }
-assert.equal(regional.length,12);
+assert.equal(regional.length,16);
 assert.equal(regional.filter(x=>x.shard.language!=="sa").reduce((n,x)=>n+x.shard.total,0),1921);
-assert.equal(regional.filter(x=>x.shard.language==="sa").reduce((n,x)=>n+x.shard.total,0),165);
-assert.equal(seen.size,1909);
-const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok','kaivalya-upanishad','narayana-upanishad','shvetashvatara-upanishad'].map(book=>{
+assert.equal(regional.filter(x=>x.shard.language==="sa").reduce((n,x)=>n+x.shard.total,0),315);
+assert.equal(seen.size,2057);
+const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok','kaivalya-upanishad','narayana-upanishad','shvetashvatara-upanishad','aitareya-upanishad','isha-upanishad','kena-upanishad','mundaka-upanishad'].map(book=>{
  const choice=regional.find(x=>x.shard.book===book);
  const entry=choice.shard.openings.find(row=>{
   const query=normalizeRegional(row[4]).split(' ').slice(0,2).join(' ');

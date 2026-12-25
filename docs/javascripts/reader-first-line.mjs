@@ -12,7 +12,11 @@ const scripts = {
 const sanskritReuse = {
   'kaivalya-upanishad': ['Public domain (historical Sanskrit text)', 'https://creativecommons.org/publicdomain/mark/1.0/', 'https://archive.org/download/wg206/WG206-1925-TheSaivaUpanishads_text.pdf'],
   'narayana-upanishad': ['CC0 1.0 Universal', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://ambuda.org/texts/narayanatharvashiraupanishat/'],
-  'shvetashvatara-upanishad': ['CC0 1.0 Universal', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001']
+  'shvetashvatara-upanishad': ['CC0 1.0 Universal', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://archive.org/details/ishaetc108upanishadsnirnaysagar_202001'],
+  'aitareya-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/230282'],
+  'isha-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/37761'],
+  'kena-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/407400'],
+  'mundaka-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/415828']
 };
 function inScript(text, lang) {
   const limits = scripts[lang];
