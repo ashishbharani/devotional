@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "edition": "kaushitaki-upanishad-cowell-1861",
+  "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kaushitaki-brahmana-upanishad_%28IA_in.ernet.dli.2015.344865%29.pdf",
+  "originalPdfSha256": "b5df11369b80e30b36788c930d6dccf2d47b179cfb01287b85565e70ed650482",
+  "sourceBytes": 8658915,
+  "sourcePdfPages": 208,
+  "printedPages": [
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172
+  ],
+  "transcriptionReview": {
+    "firstVisualPass": 49,
+    "secondVisualPassSameReviewer": 49,
+    "unresolvedLexicalClusters": 0,
+    "independentScholarlyCertification": false
+  },
+  "scope": "All 49 numbered translation body passages as printed in pp.145–172; commentary, introductory matter, Sanskrit, and editorial footnotes not transcribed. Cowell explicitly omits the second section (of §18 of the other recension); this is the complete numbered English translation body of this historical printing as presented by Cowell, not a complete Sanskrit edition or one-to-one alignment.",
+  "editionNotes": [
+    "Line-wrap hyphens joined where needed, spacing normalized, terminal source numerals represented by section locators, body punctuation/typography retained where visible, some visual emphases represented as italics; no modern IAST harmonization.",
+    "Source p149–150 Cowell explicitly notes uncertain manuscript readings for 1.6; p164 he expresses preference for alternate reading at 3.5; p167–171 notes omission and differing recensions/order.",
+    "Historic apparent typographical errors/missing punctuation preserved, including 3.2 minds thinks, missing closing quote 4.11, and 4.18 one printed Ajátas atru; 4.17 abnormal printed interletter spacing normalized.",
+    "This historical religious narrative and commentary-derived translation are not modern scientific, clinical or prescriptive claims."
+  ],
+  "records": [
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-1",
+      "chapter": 1,
+      "paragraph": 1,
+      "printedPages": [
+        145,
+        145
+      ],
+      "pdfPages": [
+        158,
+        158
+      ],
+      "text": "Once on a time Chitra, the son of Gángya, being about to offer a sacrifice, chose Áruni as his priest. He sent his son S'wetuketu instead, “Go thou and offer the sacrifice.” When he came, Chitra asked him, “Thou art the son of Gautama,—is there any secret place in the world where thou canst set me, or is there one of two roads, which leads to a world where thou canst set me?” He answered, “I know it not; well, let me ask my father.” He went to his father and asked him, “thus and thus did he ask me,—how should I make reply?” He answered, “I also know it not. We will go to his house and read the Veda there and gain this knowledge from him; since others give to us (he too will not deny us). Come, we will both set out.” So he went, as a pupil, with fuel in his hand, to Chitra the son of Gángya, saying, “Let me come into thy presence.” He answered, ‘Oh Gautama, thou art worthy to receive divine wisdom, in that thou hast not been too proud,—come, I will make thee to know all.’",
+      "textSha256": "c02fc409eeeb9489243daaa3529eebdb194460a78d5c4adb00ba75012e445236"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-2",
+      "chapter": 1,
+      "paragraph": 2,
+      "printedPages": [
+        145,
+        146
+      ],
+      "pdfPages": [
+        158,
+        159
+      ],
+      "text": "He said “All who depart from this world, go to the moon. In the bright fortnight the moon is gladdened by their spirits; but in the dark fortnight it sends them forth into new births. Verily the moon is the door of Swarga. Him who rejects it, it sends on beyond; but whoso rejects it not, him it rains down upon this world; and here is he born either as a worm or a grasshopper or a fish or a bird or a lion or a boar or a serpent or a tiger or a man or some other creature, according to his deeds and his knowledge. Him, when he comes, the Guru asks, “Who art thou?” Let him thus make answer; “Seed was collected from the wise season-ordaining moon, the ruler of the bright and dark fortnights, the home of the ancestors, itself produced from the daily oblations,—that seed, even me, the deities placed in a man, by that man they placed it in a woman,—from her I was born, in mortal birth, of twelve months, of thirteen months, identical with the year,—I was united to a father of twelve and thirteen months, to know the knowledge that is truth and to know the knowledge that is against the truth; uphold, then, O gods, the due times of my life that I may win immortality. By my words of truth, by my toils and sufferings, I am time, I am dependent on time.” “Who art thou?” “I am thyself.” Then he lets him proceed beyond.",
+      "textSha256": "7a8bf033f60aa11ab2ceb092782a52b8bc7343f73cc9651c621f4594c2d708e4"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-3",
+      "chapter": 1,
+      "paragraph": 3,
+      "printedPages": [
+        146,
+        147
+      ],
+      "pdfPages": [
+        159,
+        160
+      ],
+      "text": "He having reached the divine road, goes to the world of Agni, thence to the world of Váyu, thence to the world of Varuṇa, thence to the world of Indra, thence to the world of Prajápati, thence to the world of Brahmá. Verily in that world of Brahmá are the Lake of enemies; the sacrifice-destroying moments; the Age-less river; the Ilya tree; the Sálajya city; the impregnable Palace; Indra and Prajápati the door keepers; Brahmá’s hall Vibhu; his throne Vichakshaṇá; his couch of unmeasured splendour; and his wife (nature), the cause of the mind, and her reflection, the cause of the eye, who weave the worlds like flowers; and the Apsarasas, the mothers of all, the undecaying; and the streams that roll on to the knowledge of Brahmá. Onward the knower advances; Brahmá cries to his attendants, “Run and meet him with the glory due to me; he has gained the age-less river, he shall never grow old.”",
+      "textSha256": "08dc2d291cc4056ef4fdcc8a84b3521e3aa8929e8ca625d410c8270b5b55b21b"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-4",
+      "chapter": 1,
+      "paragraph": 4,
+      "printedPages": [
+        147,
+        148
+      ],
+      "pdfPages": [
+        160,
+        161
+      ],
+      "text": "Five hundred Apsarasas go to meet him, one hundred with fruits in their hands, one hundred with perfumes in their hands, one hundred with garlands in their hands, one hundred with garments in their hands, one hundred with pounded aromatics in their hands; they adorn him with the adornment of Brahmá. He, adorned with the adornment of Brahmá, knowing Brahmá, advances toward Brahmá everywhere. He comes to the lake of enemies, he crosses it by his mind. When they who know only the present, come thereto, they are drowned. He comes to the sacrifice-destroying moments, they fly from him: He comes to the ageless river, he crosses it by his mind, then he shakes off his good and bad deeds [as a horse shakes his mane.] His dear kindred obtain his good deeds, his enemies obtain his bad deeds. Just as one driving swiftly in a chariot looks down on the two wheels revolving, so too he looks down on day and night, on good deeds and bad deeds, and on all the pairs; he, free from good deeds, free from bad deeds, knowing Brahmá, advances toward Brahmá.",
+      "textSha256": "1e60420712e3a1dc84c04402ae46da388620fcc7e8402db7b1588e37012d970f"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-5",
+      "chapter": 1,
+      "paragraph": 5,
+      "printedPages": [
+        148,
+        149
+      ],
+      "pdfPages": [
+        161,
+        162
+      ],
+      "text": "He comes to the Ilya tree, the odour of Brahmá reaches him; he comes to the Sálajya city, the flavour of Brahmá reaches him; he comes to the impregnable Palace, the splendour of Brahmá reaches him; he comes to the door-keepers Indra and Prajápati; they fly from him; he comes to the hall Vibhu, the glory of Brahmá reaches him; he comes to his throne Vichakshaná, the Sámas Bṛihad and Rathantara are its eastern feet, the Sámas S'yaita and Nandhasa its western feet, the Sámas Vairúpa and Vairája its edges north and south, the Sámas S'ákwara and Raivata its edges east and west; this throne is knowledge; by knowledge he sees it all. He comes to the couch of unmeasured splendour; this is Práṇa. Past and future are its two eastern feet, prosperity and earth its two western; the Sámas Bhadra and Yajnáyajníya are the short bars east and west, at the head and foot; the Sámas Bṛihad and Rathantara the long bars north and south at the sides; the Ṛiks and Sámas are the cornices east and west, the Yajush verses the cornices south and north; the moonbeams the cushion, the Udgítha the coverlet, prosperity the pillow. Thereon sits Brahmá. He, knowing the truth, first mounts thereon with one foot. Brahmá asks him, “Who art thou?” Let him then thus answer:",
+      "textSha256": "15385c54052cb8398e4fd067ada225ec171551346492cbd186ca1ede89142662"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-6",
+      "chapter": 1,
+      "paragraph": 6,
+      "printedPages": [
+        149,
+        149
+      ],
+      "pdfPages": [
+        162,
+        162
+      ],
+      "text": "“I am time, I am what is in time; I am born from the womb of space, from the (self-manifesting) light of Brahma; the seed of the year, the splendour of the past and the cause, the soul of all that is sensible and insensible, and of the five elements. Thou art soul. What thou art, that am I.” Brahmá says to him, “Who am I?” Let him answer, “Thou art the Truth.” “What is the truth?” “What is other than the gods (who preside over the senses) and the vital airs, that is *being* (*sat*); what is the gods and the vital airs, that is *that* (*tya*); all this is called by the word *sattya*, the Truth; such is all this (universe); all this art thou.” Thus he speaks to him. This is also said by a verse of the Veda.",
+      "textSha256": "9ee90f538f9a9e199f1cb73a454916f8f517722ee51aa4f310ad4ab291442bdc"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-1-7",
+      "chapter": 1,
+      "paragraph": 7,
+      "printedPages": [
+        150,
+        150
+      ],
+      "pdfPages": [
+        163,
+        163
+      ],
+      "text": "“The Yajur his belly, the Sáma his head, the Ṛik his form,—this is to be recognised as the indestructible Brahmá,—the great Ṛishi identified with Brahmá.”\n\nBrahmá says to him, “How dost thou obtain my male names?” “By the breath.” “How neuter names?” “By the mind.” “How female names?” “By the voice.” “How smells?” “By the breath.” “How forms?” “By the eye.” “How sounds?” “By the ear.” “How the flavours of food?” “By the tongue.” “How actions?” “By the hands.” “How joy and sorrow?” “By the body.” “How pleasure, dalliance, offspring?” “By the organ of generation.” “How journeyings?” “By the feet.” “How thoughts, that which is to be known, and desired?” “By intuition alone.” Then Brahmá says to him, ‘The waters (and the other elements) are mine, therefore this world is thine.’ Whatever victory belongs to Brahmá, whatever extended power, that victory *he* wins, that extended power *he* obtains, who knoweth thus, who knoweth thus.",
+      "textSha256": "a0a3fa129d851943a45360c4fd4b3aad906b5edf20ae6f93dc3ef300e7a08256"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-1",
+      "chapter": 2,
+      "paragraph": 1,
+      "printedPages": [
+        151,
+        151
+      ],
+      "pdfPages": [
+        164,
+        164
+      ],
+      "text": "‘Práṇa is Brahma,’ thus said Kaushítaki. Of *this práṇa* identical with Brahma, the mind is the messenger, the eye the guard, the ear the doorkeeper, the speech the tirewoman. He who knows mind as the messenger of práṇa which is Brahma, becomes himself possessed of the messenger; he who knows the eye as the guard becomes himself possessed of the guard; he who knows the ear as the doorkeeper becomes himself possessed of the doorkeeper; he who knows the speech as the tirewoman becomes himself possessed of the tirewoman. To him, this práṇa, identical with Brahma, all these deities bring offerings, though he asketh not; thus to him (the worshipper), though he asketh not, all creatures bring offerings. Whoso thus knows, his is the secret vow, ‘he will never beg.’ Just as when one, having begged in a village and received nothing, sits down (saying), ‘I will not eat hence even if they give it,’ then the others forthwith invite him who had before rejected him. This is the character of him who asketh not, but the alms-givers invite him (saying) ‘Let us give to thee.’",
+      "textSha256": "98b94bcefbc7ad34f46ca633572f9138bb0fb0b3b3d6f428c9c6f52e978a0edb"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-2",
+      "chapter": 2,
+      "paragraph": 2,
+      "printedPages": [
+        151,
+        152
+      ],
+      "pdfPages": [
+        164,
+        165
+      ],
+      "text": "‘Práṇa is Brahma,’ thus said Paingya. In this práṇa, identical with Brahma, after the speech, the eye envelopes; after the eye, the ear envelopes; after the ear, the mind envelopes; after the mind, práṇa envelopes. To this práṇa, identical with Brahma, all these deities bring offerings, though he asketh not; thus to him (the worshipper), though he asketh not, all creatures bring offerings. Whoso thus knows, his is the secret vow ‘he will never beg.’ Just as when one, having begged in a village and received nothing, sits down, (saying) ‘I will not eat hence, even if they give it;’ then the others invite him who had before rejected him. This is the character of him who asketh not, but the alms-givers invite him (saying) ‘Let us give to thee.’",
+      "textSha256": "f77c5872287c643f440884de0374787573daefc0d90c1bb1946d5d64d8de6467"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-3",
+      "chapter": 2,
+      "paragraph": 3,
+      "printedPages": [
+        152,
+        153
+      ],
+      "pdfPages": [
+        165,
+        166
+      ],
+      "text": "Next follows the attainment of some special wealth. If a man meditates on some special wealth; then, on a full moon or a new moon, or a pure fortnight, or an auspicious constellation—on one of these holy seasons, having placed the fire, swept the sacrificial floor, strewn the sacred grass, sprinkled the holy water,—kneeling on the right knee, let him offer the oblations of ghee with the sruva, (saying)—‘The deity named speech is the obtainer, may it obtain this for me from that man; swáhá unto it;—the deity named práṇa is the obtainer, may it obtain this for me from that man; swáhá unto it;—the deity named the eye is the obtainer, may it obtain this for me from that man; swáhá unto it;—the deity named the ear is the obtainer, may it obtain this for me from that man; swáhá unto it;—the deity named mind is the obtainer, may it obtain this for me from that man; swáhá unto it;—the deity named knowledge (prajná) is the obtainer, may it obtain this for me from that man; swáhá unto it.’ Then, having inhaled the smell of the smoke and having anointed his limbs with the ghee, let him go forth, restraining his speech, and declare his request to that man, or send to him a messenger. Of a truth he obtains it.",
+      "textSha256": "fc244a080a0cdb25c97a927765b34874a962f379379bfac73c9ee0d604e7c0dc"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-4",
+      "chapter": 2,
+      "paragraph": 4,
+      "printedPages": [
+        153,
+        153
+      ],
+      "pdfPages": [
+        166,
+        166
+      ],
+      "text": "Next comes the divine desire (Daivah Smarah). If (the worshipper) desires to be beloved by any man or woman or by any men or women, then in the name of these same deities, on a sacred day, let him offer the oblations of ghee in this (aforementioned) manner, (saying) ‘I here offer thy speech in myself, swáhá; I here offer thy práṇa in myself, swáhá; I here offer thy eye in myself, swáhá; I here offer thy ear in myself, swáhá; I here offer thy mind in myself, swáhá; I here offer thy knowledge in myself, swáhá.’ Then having inhaled the smell of the smoke, and anointed his limbs with the ghee, let him go forth (towards that person), restraining his speech; let him seek to touch him, or else let him stand addressing him by his breath. Of a truth he becomes beloved, they remember him even in absence.",
+      "textSha256": "c428762c8b8d2316d11b5205d1e461d0e112bdadf2ad8739b852923818f86d92"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-5",
+      "chapter": 2,
+      "paragraph": 5,
+      "printedPages": [
+        153,
+        153
+      ],
+      "pdfPages": [
+        166,
+        166
+      ],
+      "text": "Next comes the self-subjection of Pratardana; they call it ‘the inner Agnihotra.’ As long as a man speaks, so long he cannot breathe, then he offers the breath in the speech; as long as a man breathes, so long he cannot speak, then he offers the speech in the breath. These are the two never-ending immortal oblations; waking and sleeping, he continually offers them. All other oblations have an end and possess the nature of works. The ancients, knowing this true sacrifice, did not use to offer the Agnihotra.",
+      "textSha256": "6ed15bd38b514920fcbf8c57b9e5acacdffbcfd689cdcb0c8f47571e00dcea72"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-6",
+      "chapter": 2,
+      "paragraph": 6,
+      "printedPages": [
+        153,
+        154
+      ],
+      "pdfPages": [
+        166,
+        167
+      ],
+      "text": "‘Uktha is Brahma,’ thus said S'ushkabhṛingára. Let him worship it as the Ṛik; all beings adore (rich) him for his excellence. Let him worship it as the Yajur; all beings are joined (yuj) to him for his excellence. Let him worship it as the Sáma; all beings bow (sannam) to him for his excellence. Let him worship it as beauty, let him worship it as glory, let him worship it as splendour. Just as this (bow) is among weapons, the most beautiful, the most glorious, the most splendid,—so he who knoweth thus is, among all beings, the most beautiful, the most glorious, the most splendid. This same práṇa,—connected with the sacrificial bricks, endued with the character of works and of a truth himself,—does the adhwaryu purify. In it he weaves what has the character of the Yajur, in the Yajur the hotṛi weaves what has the character of the Ṛik, in the Ṛik the udgátṛi weaves what has the character of the Sáma. He this adhwaryu (práṇa) is the soul of the three Vedas, he of a truth is the soul of Indra who knoweth thus.",
+      "textSha256": "f45ff63ee909c2451ecf8600d4c9c338e81a19218f8ec63bccb6f4b224626553"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-7",
+      "chapter": 2,
+      "paragraph": 7,
+      "printedPages": [
+        154,
+        155
+      ],
+      "pdfPages": [
+        167,
+        168
+      ],
+      "text": "Next come the three forms of worship of the all-conquering Kaushítaki. The all-conquering Kaushítaki adores the rising sun, having put on the sacrificial thread, and brought water and thrice sprinkled the sacred cup (saying) “Thou art the scatterer, scatter away my sin.” In this way he adores the sun at high noon, ‘Thou art the utter scatterer, utterly scatter away my sin.’ In this way he adores the setting sun, ‘Thou art the complete scatterer, completely scatter away my sin.’ Whatever sin he has committed by day or by night, he completely scatters it away. So he who knoweth thus, in this way adores the sun, and whatever sin he commits by day or by night he completely scatters away.",
+      "textSha256": "89b0e375c4e62c2533d1588c8988b134dbb4e76a2683c06f12d3f5a41526e85a"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-8",
+      "chapter": 2,
+      "paragraph": 8,
+      "printedPages": [
+        155,
+        155
+      ],
+      "pdfPages": [
+        168,
+        168
+      ],
+      "text": "Next, month by month, on the day after the *new moon*, let him in this same way adore the moon when seen to the west of the sun, or let him throw towards it two young blades of grass (saying,) ‘That fair-proportioned heart of mine placed on the moon in the sky, I hold myself as the knower thereof; may I never weep for evil concerning my children.’ His children die not before him. Such is the worship for one who has children born to him. Next is the worship for him who has no children. (Let him say) ‘Increase, O Soma, may vigour come to thee;’ ‘May the milky juices flow round thee, may the sacrificial offerings;’ ‘That beam (named Sushumná) which the ádityas gladden.’ Having muttered these three ṛiks, let him turn his right arm round (saying), ‘Gladden not by our breath or children or cattle, him who hates us and whom we hate; gladden us by his breath, his children and his cattle. Thus I turn the turning of Indra, I turn the turning of the sun.’",
+      "textSha256": "7c15fd26bffffbe61a76d4b3fd5cdb8a1ed90669d56dec13ca63d8cf9834d599"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-9",
+      "chapter": 2,
+      "paragraph": 9,
+      "printedPages": [
+        155,
+        156
+      ],
+      "pdfPages": [
+        168,
+        169
+      ],
+      "text": "Next on the day of the full moon let him in this same way adore the moon when it is seen in front of him, (saying), ‘Thou art Soma, the brilliant, the wise, the five-mouthed, the lord of creatures. The Bráhman is one mouth of thine, with that mouth thou eatest kings, with that mouth make me to eat food. The king is one mouth of thine, with that mouth thou eatest common men, with that mouth make me to eat food. The hawk is one mouth of thine, with that mouth thou eatest birds, with that mouth make me to eat food. The fire is one mouth of thine, with that mouth thou eatest this world, with that mouth make me to eat food. The fifth mouth is in thee thyself, with that mouth thou eatest all beings, with that mouth make me to eat food. Destroy not our life or children or cattle; whoso hateth us and whomso we hate, destroy his life, his children, his cattle. Thus do I turn the turning of the deities, I turn the turning of the sun.’ He, thus saying, turns his right arm round.",
+      "textSha256": "ecab9d9378074c1c6f96a81bace2252356c44556e50e0fa9391b1ff47d3c9249"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-10",
+      "chapter": 2,
+      "paragraph": 10,
+      "printedPages": [
+        156,
+        156
+      ],
+      "pdfPages": [
+        169,
+        169
+      ],
+      "text": "Next wishing to lie with his wife, let him touch her heart (saying) “As joy is placed in thy heart, the lord of progeny, O fair one, so, O mistress of immortality, mayst thou never have sorrow concerning thy children.” Her children die not before her.",
+      "textSha256": "3e07d02286f4a8f39d899bf35cff2f63e0332156a7018a321bfd5b27476f74c3"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-11",
+      "chapter": 2,
+      "paragraph": 11,
+      "printedPages": [
+        156,
+        157
+      ],
+      "pdfPages": [
+        169,
+        170
+      ],
+      "text": "Next, when returning after an absence from home, let a man smell his son’s head (saying), ‘Thou arisest from me, limb by limb, above all art thou born from my heart; thou art verily my soul, my son; live thou an hundred years;’ he then gives his name. ‘Be thou a stone, be thou an axe, be thou as widely scattered gold; thou art verily called splendour, my son; live thou an hundred years;’ thus (saying) he calls him by his name. Then he embraces him, (saying), ‘As Prajápati embraced his creatures for their weal, so I here embrace thee.’ Then he whispers in his right ear, ‘O Maghavan, O on-rusher, give to this one.’ ‘O Indra, bestow the best riches,’ thus (saying), he whispers in his left ear. ‘Cut not off my line (of posterity), vex not thyself, live thou the hundred years of life; I smell thy head calling thee by thy name,’ thus (saying) let him thrice smell his head. ‘I greet thee with the lowing sound of the cows,’ thus (saying) let him thrice make a lowing sound (*hing*) over his head.",
+      "textSha256": "8871c9c43cfc37aca957b6c2c1a5c86c6ce389c69807a25d96449ccb3806b4d4"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-12",
+      "chapter": 2,
+      "paragraph": 12,
+      "printedPages": [
+        157,
+        157
+      ],
+      "pdfPages": [
+        170,
+        170
+      ],
+      "text": "Next práṇa is called the death of the deities, (Daivah parimarah). This Brahma shines forth when the fire blazes, it dies when it blazes not; the splendour of the fire goes to the sun, the práṇa goes to the wind. This Brahma shines forth when the sun is seen, it dies when it is not seen; the sun’s splendour goes to the moon, the práṇa to the wind. This Brahma shines forth when the moon is seen, it dies when it is not seen; its splendour goes to the lightning, the práṇa to the wind. This Brahma shines forth when the lightning flashes, it dies when it flashes not forth; its splendour goes to the quarters of space, the práṇa to the wind. All these deities having entered into the wind only, and having died in the wind, die not, therefore they rise again. Such is the topic of the deities,—now follows that of the soul.",
+      "textSha256": "ddbd8bf3f3daeacaeea6648c4fa3a6ababa9f83d2f147a8f933886d2ac04416d"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-13",
+      "chapter": 2,
+      "paragraph": 13,
+      "printedPages": [
+        157,
+        158
+      ],
+      "pdfPages": [
+        170,
+        171
+      ],
+      "text": "This Brahma shines forth when it speaks by the speech, it dies when it speaks not; its splendour goes to the eye, the práṇa to práṇa. This Brahma shines forth when it sees by the eye, it dies when it sees not; its splendour goes to the ear, the práṇa to práṇa. This Brahma shines forth when it hears by the ear, it dies when it hears not; its splendour goes to the mind, the práṇa to práṇa. This Brahma shines forth when it thinks by the mind, it dies when it thinks not; its splendour goes to práṇa, the práṇa to práṇa. All these deities, having thus entered into práṇa only, and having died in práṇa, die not; therefore they rise again. Therefore if both mountain ranges, the Southern and the Northern, should close in on him who knoweth thus, threatening to destroy him, they would harm him not. Then those who hate him and those whom he himself hates, die round him on every side.",
+      "textSha256": "e0183d5e31d10137f3cf820a1d34260d39b741bce4ec9613b0dba2dec5889a0c"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-14",
+      "chapter": 2,
+      "paragraph": 14,
+      "printedPages": [
+        158,
+        158
+      ],
+      "pdfPages": [
+        171,
+        171
+      ],
+      "text": "Next comes the accepting the pre-eminence (of práṇa). These deities, contending each for his own pre-eminence, went out from this body. It lay breathing not, dry, a very log of wood. Then speech entered into it; it spoke by speech, still it lay. Then the sight entered into it; it spoke by speech, it saw by sight,—still it lay. Then the hearing entered into it; it spoke by speech, it saw by sight, it heard by hearing,—still it lay. Then the mind entered into it; it spoke by speech, it saw by sight, it heard by hearing, it thought by mind,—still it lay. Then práṇa entered into it,—it rose up from its place. All these deities, having recognised the pre-eminence to be in práṇa, having honoured práṇa as alone the soul of knowledge, went out from this body with all these. Then they went to heaven lost in the wind, identified with the ether. So too he who knoweth thus, having recognised the pre-eminence to be in práṇa, having honoured práṇa as alone the soul of knowledge, goes out from this body with all these (five vital airs). He goes to heaven, lost in the wind, identified with ether; he goes to that, wherein these deities abide. With the immortality of the deities, doth he become immortal who knoweth thus.",
+      "textSha256": "fcdb7ae13e5fe36b9a5d98a26ce3884eb531b5a3c374f01efba74f37d5a3a4eb"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-2-15",
+      "chapter": 2,
+      "paragraph": 15,
+      "printedPages": [
+        159,
+        160
+      ],
+      "pdfPages": [
+        172,
+        173
+      ],
+      "text": "Next follows the father’s tradition to the son. Thus do they in truth relate it. The father, when about to die, calls his son. Having spread the house with new grass, and duly laid the fire, and placed a vessel of water with a pot of rice,—clothed with an unworn garment, the father lies (awaiting him). The son having come approaches him from above, having touched all his organs with his own organs; or else let the father perform the tradition with his son seated in front of him. Then he delivers the organs over. “Let me place my speech in thee,” saith the father; “I take thy speech in me,” saith the son. “Let me place my breath in thee,” saith the father; “I take thy breath in me,” saith the son. “Let me place my sight in thee,” saith the father; “I take thy sight in me,” saith the son. “Let me place my hearing in thee,” saith the father; “I take thy hearing in me,” saith the son. “Let me place my flavours of food in thee,” saith the father; “I take thy flavours of food in me,” saith the son. “Let me place my actions in thee,” saith the father; “I take thy actions in me,” saith the son. “Let me place my pleasure and pain in thee,” saith the father; “I take thy pleasure and pain in me,” saith the son. “Let me place my enjoyment, dalliance and offspring in thee,” saith the father; “I take thy enjoyment, dalliance and offspring in me,” saith the son. “Let me place my walking in thee,” saith the father; “I take thy walking in me,” saith the son. “Let me place my mind in thee,” saith the father; “I take thy mind in me,” saith the son. “Let me place my knowledge in thee,” saith the father; “I take thy knowledge in me,” saith the son. Or if the father be unable to speak much, let him say at once, “Let me place my vital airs in thee,” and let the son say, “I take thy vital airs in me.” Then the son goes out, having walked round his father, keeping his right side towards him, and the father cries after him “May glory, holiness and honour attend thee.” Then the son looks back over his left shoulder, holding his hand or the end of his garment before his face, (saying,) “Obtain thou the swarga worlds and thy desires.” Should the father afterwards recover let him dwell in the authority of his son (as a guest); or let him become a wandering ascetic. If he dies, thus let them cause the son duly to receive the tradition, as the tradition is to be given.",
+      "textSha256": "2047b5cbf9f596b1df502aa8a8c56478dfa4265955b98f0d7043f8777423ebe1"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-1",
+      "chapter": 3,
+      "paragraph": 1,
+      "printedPages": [
+        160,
+        161
+      ],
+      "pdfPages": [
+        173,
+        174
+      ],
+      "text": "Pratardana verily, the son of Divodása, went to the loved mansion of Indra, by (the sacrifice of) battle and by manly valour; Indra said to him, “Oh Pratardana, choose a boon.” Pratardana answered, “Choose thou for me what thou thinkest best for man.” Indra said to him, “The superior chooses not for the inferior; choose thou for thyself.” Pratardana said, “Let not the inferior (choose).” Indra swerved not from the truth, for Indra is truth; Indra said to him, “Verily know me; this I think the best for man, that he should know me. I slew the three-headed son of Twashṭri; I gave to the wolves the devotees the Arunmukhas; violating many a treaty I slew the hosts of Prahláda, (I slew) the sons of Puloman in the sky and the Kálakánjas on the earth, and not one hair of my head was harmed. Whoso knows me, by no deed soever is his future bliss harmed, not by theft, not by a Bráhman’s murder, nor by a mother’s murder, nor by a father’s murder; nor, if he wishes to commit sin, departs the bloom from his face.”",
+      "textSha256": "1c214f9f3ad6eca71b7dcfbcc79e38e814d87cb7b3e898676f6df94d26649026"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-2",
+      "chapter": 3,
+      "paragraph": 2,
+      "printedPages": [
+        161,
+        162
+      ],
+      "pdfPages": [
+        174,
+        175
+      ],
+      "text": "Indra said, “I am práṇa. Worship me as identical with knowledge, as life, as immortal; life is práṇa, práṇa is life. While práṇa abides in this body, so long does life abide. By práṇa a man obtains in this world immortality; by knowledge he obtains true resolve. He who worships me as life and immortal, reaches his full life in this world, and in heaven obtains immortality and becomes indestructible.” (Pratardana said) “Therefore say some, the práṇas become one, for none at the same time can make known a name by the speech, a form by the eye, a sound by the ear, a thought by the mind; the práṇas, having become one, make known all these one by one. Thus when speech speaks, all the práṇas speak after it; when the eye sees, all the práṇas see after it; when the ear hears, all the práṇas hear after it; when the minds thinks, all the práṇas think after it; when the breath breathes, all the práṇas breathe after it.” Indra answered, “Thus indeed it is, but the highest weal belongs only to the práṇas.",
+      "textSha256": "b8d720415691bab857eda8a4ad30e95637d07f5ed40ea8f9cb8967a88bd19cbd"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-3",
+      "chapter": 3,
+      "paragraph": 3,
+      "printedPages": [
+        162,
+        163
+      ],
+      "pdfPages": [
+        175,
+        176
+      ],
+      "text": "“One lives bereft of speech, for we see the dumb; one lives bereft of sight, for we see the blind; one lives bereft of hearing, for we see the deaf; one lives bereft of mind, for we see infants; one lives bereft of arms and bereft of legs, for we see it thus. Hence verily práṇa is identical with knowledge (prajná). Having assumed this body it raises it up, therefore let men worship this as Uktha; it is thus that we find everything in práṇa. What práṇa is, that is knowledge; what knowledge is, that is práṇa.—This is the only true vision of práṇa, this its true knowledge. When a man is so asleep that he sees no dream soever, then he becomes absorbed in this práṇa. Then the speech enters into it with all names, the eye enters into it with all forms, the hearing enters into it with all sounds, the mind enters into it with all thoughts. When the man awakes, as from blazing fire sparks go forth in all directions, so from this soul all the práṇas go forth to their several stations; from the práṇas go forth the devas, from the devas the worlds. This Práṇa is alone identical with knowledge, having assumed this body it raises it up, therefore let him worship this as the true Uktha. Thus do we find all in Práṇa. What Práṇa is, that is knowledge, (Prajná) what knowledge is, that is Práṇa. This is the final proof thereof, this its true understanding. When yonder man, sick, about to die and very feeble, falls into fainting, his friends (standing around) say, ‘His mind has departed, he hears not, he sees not, he speaks not with his speech, he thinks not;’ then he becomes absorbed in this práṇa; then the speech enters it with all names, the eye enters it with all forms, the hearing enters it with all sounds, the mind enters it with all thoughts. When he departs from this body, he departs with all these.",
+      "textSha256": "bbc5d71d85662cb1a39def6458765bce8bc1c5cc80ec0f637cbed65a799499c3"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-4",
+      "chapter": 3,
+      "paragraph": 4,
+      "printedPages": [
+        163,
+        164
+      ],
+      "pdfPages": [
+        176,
+        177
+      ],
+      "text": "“All names, which are verily speech, are left in him, by speech he obtains all names; all odours, which are verily práṇa, are left in him, by práṇa he obtains all odours; all forms, which are verily the eye, are left in him, by the eye he obtains all forms; all sounds, which are verily the ear, are left in him, by the ear he obtains all sounds; all thoughts, which are verily the mind, are left in him, by the mind he obtains all thoughts. Together they two dwell in this body, together they two depart from it. Now will we explain how in this same knowledge (Prajná) all beings are also absorbed.",
+      "textSha256": "55cbd9331d4c5a98b91bf2fe384cc62e7e3ea98100bf4e7d2cbb8fecf131c18d"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-5",
+      "chapter": 3,
+      "paragraph": 5,
+      "printedPages": [
+        164,
+        164
+      ],
+      "pdfPages": [
+        177,
+        177
+      ],
+      "text": "“Speech verily milked one portion thereof; its object, the name, was placed outside as a rudimentary element; the vital air verily milked a portion thereof; its object, the smell, was placed outside as a rudimentary element; the eye verily milked a portion thereof; its object, the form, was placed outside as a rudimentary element; the ear verily milked a portion thereof; its object, the sound, was placed outside as a rudimentary element; the tongue verily milked a portion thereof; its object, the taste of food, was placed outside as a rudimentary element; the two hands verily milked a portion thereof; their object, action, was placed outside as a rudimentary element; the body verily milked a portion thereof; its objects, pleasure and pain, were placed outside as a rudimentary element; the organ of generation verily milked a portion thereof; its objects, enjoyment, dalliance and offspring were placed outside as a rudimentary element; the feet verily milked a portion thereof; their objects, walkings, were placed outside as a rudimentary element; the mind verily milked a portion thereof; its objects, thought and desires, were placed outside as a rudimentary element.",
+      "textSha256": "109edfcc2b679722436b0ecba14c98680848579d6c90ee64be90cbcbb4295a3d"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-6",
+      "chapter": 3,
+      "paragraph": 6,
+      "printedPages": [
+        164,
+        165
+      ],
+      "pdfPages": [
+        177,
+        178
+      ],
+      "text": "“Having mounted by Prajná on speech, he finds by speech all names; having mounted by Prajná on the vital air, he finds by the vital air all odours; having mounted by Prajná on the eye, he finds by the eye all forms; having mounted by Prajná on the ear, he finds by the ear all sounds; having mounted by Prajná on the tongue, he finds by the tongue all flavours of food; having mounted by Prajná on the hands, he finds by the hands all actions; having mounted by Prajná on the body, he finds by the body pleasure and pain; having mounted by Prajná on the organ of generation, he finds by the organ of generation enjoyment, dalliance and offspring; having mounted by Prajná on the feet, he finds by the feet all walkings; having mounted by Prajná on the mind, he finds by the mind all thoughts.",
+      "textSha256": "c8796a1d2646979b6d427025798d0c7f4b3982d61c25442a981c7c3af6dec19d"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-7",
+      "chapter": 3,
+      "paragraph": 7,
+      "printedPages": [
+        165,
+        166
+      ],
+      "pdfPages": [
+        178,
+        179
+      ],
+      "text": "“Verily, bereft of prajná, the speech can make known no name soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that name.’ Verily, bereft of prajná, the vital air can make known no odour soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that odour.’ Verily, bereft of prajná, the eye can make known no form soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that form.’ Verily, bereft of prajná, the ear can make known no sound soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that sound.’ Verily, bereft of prajná, the tongue can make known no flavour of food soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that flavour.’ Verily, bereft of prajná, the hands can make known no action soever,—‘Our mind,’ they say, ‘was elsewhere, we perceived not that action.’ Verily, bereft of prajná, the body can make known no pleasure, no pain soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that pleasure nor that pain.’ Verily, bereft of prajná, the organ of generation can make known no enjoyment nor dalliance nor offspring soever,—‘My mind,’ it says, ‘was elsewhere, I perceived not that enjoyment nor dalliance nor offspring.” Verily, bereft of prajná, the feet can make known no walking soever,—‘Our mind,’ they say, ‘was elsewhere, we perceived not that walking.’ Verily, bereft of prajná, no thought can be completed, nor any thing known which should be known.",
+      "textSha256": "12f4ade1b7d213ca2d93c63d92bbccf033ee78b25caa79b87aa57c96b4148ebb"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-3-8",
+      "chapter": 3,
+      "paragraph": 8,
+      "printedPages": [
+        166,
+        167
+      ],
+      "pdfPages": [
+        179,
+        180
+      ],
+      "text": "“Let not a man wish to know the speech, let him know the speaker; let not a man wish to know the smell, let him know the smeller; let not a man wish to know the form, let him know the seer; let not a man wish to know the sound, let him know the hearer; let not a man wish to know the flavour of food, let him know the knower; let not a man wish to know the action, let him know the agent; let not a man wish to know the pleasure and pain, let him know the knower of the pleasure and pain; let not a man wish to know enjoyment, dalliance nor offspring, let him know the knower of the enjoyment, dalliance and offspring; let not a man wish to know the walking, let him know the walker; let not a man wish to know the mind, let him know the thinker. Verily these ten rudimentary elements depend on prajná; and the ten rudiments of prajná depend on the elements. Were there no rudimentary elements, there would be no rudiments of prajná; were there no rudiments of prajná, there would be no rudimentary elements; from either alone no form would be accomplished. There is no division of this union; just as the circumference of a wheel is placed upon the spokes and the spokes upon the nave, so the rudimentary elements are placed upon the rudiments of prajná, and the rudiments of prajná are placed upon práṇa. This Práṇa is verily prajná, it is joy, it is eternally young, and immortal; it is not increased by good deeds, it is not decreased by bad deeds. Verily him it causes to do good deeds, whom it desires to uplift from these worlds; while him it causes to do bad deeds whom it desires to sink down. This is the guardian of the world, this the king of the world, this the lord of the world, this is my soul. Thus let a man know, thus let a man know.”",
+      "textSha256": "1d69dab95e5bd30ece96f387608b7ba2e79430dbe8f53cf3701687299f6d755b"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-1",
+      "chapter": 4,
+      "paragraph": 1,
+      "printedPages": [
+        167,
+        167
+      ],
+      "pdfPages": [
+        180,
+        180
+      ],
+      "text": "Now Gárgya, the son of Baláka, was renowned as a reader of the Veda. He wandered about and sojourned among the Us'ínaras, the Matsyas, the Kurus, the Panchálas, the Kás'is and the Videhas. He came to Ajátas'atru, the king of the Kás'is, and said, “Let me tell thee Brahma.” Ajátas'atru said to him, “I give thee one thousand cows for these words of thine. Many are the persons who run hither (foolishly) crying, ‘Janaka, Janaka.’”",
+      "textSha256": "48a5441bba5ef29bd95fc0bf3bdb8175a7301a8341cd26511433cda42e6465fb"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-2",
+      "chapter": 4,
+      "paragraph": 2,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the sun.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the vast one, clothed in white raiment, all-excelling, the head of all beings; whoso thus adores him, excels all and becomes the head of all beings.”",
+      "textSha256": "72da66f82c2ce242ed2c70fef5cb8d97c09fdcd9f4435c63b0895d3f2ab51ba3"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-3",
+      "chapter": 4,
+      "paragraph": 3,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the moon.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of food; whoso thus adores him, becomes the soul of food.”",
+      "textSha256": "43d1526f52fed0c8d13363d418d34e6ff67cf19b6a5e7f5d46ef76de70ef37eb"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-4",
+      "chapter": 4,
+      "paragraph": 4,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the lightning.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of truth; whoso thus adores him, becomes the soul of truth.”",
+      "textSha256": "595a1f915e58fa8e61b622aa8aeeacf19682071cf8e4063f367735649befc138"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-5",
+      "chapter": 4,
+      "paragraph": 5,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the thundercloud.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of sound; whoso thus adores him, becomes the soul of sound.”",
+      "textSha256": "3fce2ba4dd1be6f96ab4549d41fb86502ef33e8fa87c1440c281761d0776d57e"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-6",
+      "chapter": 4,
+      "paragraph": 6,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the wind.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as Indra, whom none can stay, whose hosts are unconquerable; whoso thus adores him, becomes a conqueror, unconquerable by others, and himself conquering others.”",
+      "textSha256": "3c823184c3dcfa19832cda0f2f56d3fd1f63fa01c9de86c0adf2239897715db5"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-7",
+      "chapter": 4,
+      "paragraph": 7,
+      "printedPages": [
+        168,
+        168
+      ],
+      "pdfPages": [
+        181,
+        181
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the ether.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the full and actionless Brahma; whoso thus adores him, is filled with progeny, cattle, fame, holiness, and swarga, and accomplishes his full life in this world.”",
+      "textSha256": "4a7d6f3ecc2a36c7c59d8e040b91f04bacbeae214c18e8bd8748a75dd9abfe4f"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-8",
+      "chapter": 4,
+      "paragraph": 8,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the fire.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the irresistible; whoso thus adores him, becomes irresistible among others.”",
+      "textSha256": "49e17fce960d1a7afb05c4e50cbaa2672d16abd0fb4dab346c3bdc34a4d0df32"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-9",
+      "chapter": 4,
+      "paragraph": 9,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the waters.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of light; whoso thus adores him, becomes the soul of light.” Thus far the adoration depending on the deities,—now that which depends on the soul.",
+      "textSha256": "450d1ba4e626551fb5c125fddd8da98118f175492df37443c8329229b5ba7627"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-10",
+      "chapter": 4,
+      "paragraph": 10,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said “I adore him who is the spirit in the mirror.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the reflection; whoso thus adores him, is born truly reflected in his children, not falsely reflected.”",
+      "textSha256": "ec7268551a023b9a91164eda7d899a53ab10171474d4b58f902c002e1dc6f8dd"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-11",
+      "chapter": 4,
+      "paragraph": 11,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the shadow.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the double and inseparable; whoso thus adores him, obtains (offspring) from the double, and himself becomes doubled.",
+      "textSha256": "cc6c54f438ef675dc95c44b3b9fc1f62b87a917839e67c03a6a782c5b53e5bc7"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-12",
+      "chapter": 4,
+      "paragraph": 12,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the echo.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the life; whoso thus adores him, faints not before his time.”",
+      "textSha256": "230487a251cdb5f4daa231ae93594d80e6b6f08ec5a877431e9566d9a3abd770"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-13",
+      "chapter": 4,
+      "paragraph": 13,
+      "printedPages": [
+        169,
+        169
+      ],
+      "pdfPages": [
+        182,
+        182
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in sound.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as death; whoso thus adores him, dies not before his time.”",
+      "textSha256": "1f2aa3fd790f1da705a9be5519022fb65ef5dddfc7fc64ec3ef38821cc9c82a0"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-14",
+      "chapter": 4,
+      "paragraph": 14,
+      "printedPages": [
+        170,
+        170
+      ],
+      "pdfPages": [
+        183,
+        183
+      ],
+      "text": "The son of Baláka said, “I adore him who as that sleeping spirit, goes forth by sleep.” Ajátas'atru said “Speak not proudly, speak not proudly of this; I adore him as king Yama; whoso thus adores him, to him all this (world) is subdued for his weal.”",
+      "textSha256": "a2998a4209237f78f2f132fb58d03f9c2eb90220204d4a02ca4371077f759a6a"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-15",
+      "chapter": 4,
+      "paragraph": 15,
+      "printedPages": [
+        170,
+        170
+      ],
+      "pdfPages": [
+        183,
+        183
+      ],
+      "text": "The son of Baláka said “I adore him who is the spirit in the body.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as Prajápati; whoso thus adores him, is multiplied in children, cattle, glory, holiness, heaven; and accomplishes his full life.”",
+      "textSha256": "07137a354dfc9d37a88ecbfdb8488a452cea7c99465ea3e52d211f741b36b0c5"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-16",
+      "chapter": 4,
+      "paragraph": 16,
+      "printedPages": [
+        170,
+        170
+      ],
+      "pdfPages": [
+        183,
+        183
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the right eye.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of speech, the soul of fire, the soul of splendour; whoso thus adores him, becomes the soul of all these.”",
+      "textSha256": "b8f1b2ba0b83998d80ba0343633c0204c7fec98394828de8e51536ebc4f513be"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-17",
+      "chapter": 4,
+      "paragraph": 17,
+      "printedPages": [
+        170,
+        170
+      ],
+      "pdfPages": [
+        183,
+        183
+      ],
+      "text": "The son of Baláka said, “I adore him who is the spirit in the left eye.” Ajátas'atru said, “Speak not proudly, speak not proudly of this; I adore him as the soul of truth, the soul of the lightning, the soul of light; whoso thus adores him, becomes the soul of all these.”",
+      "textSha256": "5a03d22b50bfb81e1fed9c10559aceb0c2240cc8e3699577aeb834d905c3b706"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-18",
+      "chapter": 4,
+      "paragraph": 18,
+      "printedPages": [
+        170,
+        171
+      ],
+      "pdfPages": [
+        183,
+        184
+      ],
+      "text": "Then verily the son of Baláka became silent. Ajátas atru said to him, “Thus far only (reaches thy knowledge,) O son of Baláka?” “Thus far only,” he replied. Ajátas'atru said, “Speak not proudly without cause, (saying) ‘Let me tell thee Brahma.’ O son of Baláka, He who is the maker of these spirits, whose work is all this, *He* verily is the Being to be known.” Then truly the son of Baláka came up to him with fuel in his hand, saying, “Let me attend thee (as my guru).” Ajátas'atru said to him, “This I consider contrary to nature that a Kshatriya should instruct a Bráhman. Come, I will tell thee all I know.” Then having taken him by the hand, he set forth. They came to a man asleep, Ajátas'atru called him, (saying) “Oh thou vast one, clothed in white raiment, king Soma.” The man still lay asleep. Then he pushed him with his staff, and he at once rose up. Ajátas'atru said to the son of Baláka, “Where, O son of Baláka, lay this spirit asleep, where was all this done, whence came he thus back?” Then the son of Baláka knew not what to reply. Ajátas'atru said to him, “This is where, O son of Baláka, this spirit lay asleep, where all this was done and whence he thus came back. The vessels of the heart named *Hitá*, proceeding from the heart, surround the great membrane (round the heart); thin as a hair divided into a thousand parts; and filled with the minute essence of various colours, of white, of black, of yellow, and of red. When the sleeping man sees no dreams soever, he abides in these.",
+      "textSha256": "e8d6043781b4510beb27e830b30ece5d233cee09b888acc0d08f686992377551"
+    },
+    {
+      "id": "kaushitaki-upanishad-cowell-1861-4-19",
+      "chapter": 4,
+      "paragraph": 19,
+      "printedPages": [
+        171,
+        172
+      ],
+      "pdfPages": [
+        184,
+        185
+      ],
+      "text": "“Then is he absorbed in that Práṇa. Then the speech enters into it with all names, the sight enters with all forms, the hearing enters with all sounds, the mind enters with all thoughts. When he awakes, as from blazing fire sparks go forth in all directions, so from this Soul all the práṇas go forth to their several stations, from the práṇas go forth the devas, from the devas the worlds. This is the true Práṇa, identical with Prajná; entering this body and soul, it penetrates to the nails and hairs of the skin. Just as a razor placed in a razor case, or fire in the home of fire, thus this Soul, itself Prajná, enters this body and soul to the hairs and nails. The inferior souls follow this Soul as the household the householder. As the householder feeds with his household, and as the household feed on the householder, so this Soul, itself Prajná, feeds with these souls and thus these souls feed on this Soul. As long as Indra knew not this Soul, so long the Asuras overcame him. When he knew it, then having conquered and slain the Asuras, he attained the pre-eminence of all gods and all beings, he attained sovereignty and empire. Thus too is it with him who hath this knowledge, having destroyed all sins,—and he attaineth the pre-eminence of all beings and sovereignty and empire, who knoweth thus, who knoweth thus.”",
+      "textSha256": "de696661c5e044ab8dc219f9abc59b268f91efe4f8b8c776abdb4ca135ceac20"
+    }
+  ]
+}

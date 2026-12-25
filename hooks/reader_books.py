@@ -106,7 +106,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka"}:
+    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", "kaushitaki-upanishad-cowell-1861"}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -163,20 +163,24 @@ def load_books():
     for slug, edition in addition_metadata().items():
         if (not re.fullmatch(r"[a-z0-9-]+", slug) or edition["download"] != slug + ".json"
                 or not edition["sourceUrl"].startswith("https://")
-                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
+                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical English translation)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
                 or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
         if edition["license"] == "Public domain (historical Sanskrit text)" and slug not in {"kaivalya-upanishad", "paduka-panchaka"}:
             raise ValueError("Unapproved historical print witness: " + slug)
         if edition["license"] == "CC0 1.0 Universal" and slug not in {"narayana-upanishad", "shvetashvatara-upanishad"}:
             raise ValueError("Unapproved CC0 proofing witness: " + slug)
+        if edition["license"] == "Public domain (historical English translation)" and slug != "kaushitaki-upanishad-cowell-1861":
+            raise ValueError("Unapproved historical English print witness: " + slug)
         raw = (ADDITIONS / edition["download"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
             raise ValueError("Reader addition text hash changed: " + slug)
         book = json.loads(raw)
-        if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as", "ml"}
+        if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as", "ml", "en"}
                 or not book["chapters"]):
             raise ValueError("Unexpected Reader addition schema: " + slug)
+        if (book["language"] == "en") != (slug == "kaushitaki-upanishad-cowell-1861"):
+            raise ValueError("Unapproved standalone English edition: " + slug)
         ids = []
         for number, chapter in enumerate(book["chapters"], 1):
             if chapter["number"] != number or not chapter["passages"]:
@@ -195,6 +199,8 @@ def load_books():
             from hooks.reader_corpus_shvetashvatara import validate
         elif slug == "paduka-panchaka":
             from hooks.reader_corpus_paduka1924 import validate
+        elif slug == "kaushitaki-upanishad-cowell-1861":
+            from hooks.reader_corpus_cowell1861 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -392,7 +398,7 @@ def hub(external_resources=""):
               "bn": "Bengali", "pa": "Punjabi", "te": "Telugu", "kn": "Kannada",
               "ml": "Malayalam", "ta": "Tamil"}
     out = [
-           '<section aria-label="Complete original-language books" markdown="0">',
+           '<section aria-label="Hosted original-language and historical translation editions" markdown="0">',
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
            *([verse_index_form(books)] if verse_index_enabled() else []),
@@ -417,7 +423,10 @@ def hub(external_resources=""):
         reviewed = [f'{labels[code]}: {item["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages reviewed'
                     for code, item in row["languages"].items() if item["reviewedPassages"]]
         status = "; ".join(reviewed) if reviewed else "No reviewed translation hosted"
-        edition_status = ('<p data-reader-edition-status><strong>Original text hosted here.</strong> '
+        edition_status = ('<p data-reader-edition-status><strong>Historical English translation hosted here.</strong> '
+                          'Four chapters, 49 numbered paragraphs; not aligned to Sanskrit.</p>'
+                          if book["language"] == "en" else
+                          '<p data-reader-edition-status><strong>Original text hosted here.</strong> '
                           + html.escape(status) + '.</p>')
         action = "Read complete text" if short else "Choose a chapter →"
         href = slug + ("/chapter-1/" if short else "/")
@@ -444,7 +453,8 @@ def hub(external_resources=""):
         row = inventory[book["id"]]
         coverage = [f'{labels[code]}: {value["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages'
                     for code, value in row["languages"].items() if value["reviewedPassages"]]
-        status = "; ".join(coverage) or "No reviewed on-site passage translations yet"
+        status = ("Historical English translation: 49 numbered paragraphs; separate edition, not aligned"
+                  if book["language"] == "en" else "; ".join(coverage) or "No reviewed on-site passage translations yet")
         out.append(f'<li><strong>{html.escape(book["title"])}</strong> · {html.escape(status)}</li>')
     out.append('</ul></details><p>Open chapters online before reading them offline.</p></section>')
     return "\n".join(out)
@@ -461,6 +471,9 @@ def contents(book):
     out=[f'# {book["title"]}\n','<p><a href="../">All books</a></p>', recordings]
     if projected_sanskrit(book):
         out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
+    if book["language"] == "en":
+        out.append('<p>Read all 49 numbered English translation paragraphs as printed in 1861. '
+                   'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
     out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
     for chapter in book['chapters']:
@@ -725,6 +738,9 @@ def passage_markup(book, text, reference, language, css, opening=False):
 
     def paragraph(content, lang, style, attributes=""):
         lines = "<br>".join(esc(line) for line in content.split("\n"))
+        if book["id"] == "kaushitaki-upanishad-cowell-1861":
+            # Only source-witness asterisk pairs encode typographic emphasis.
+            lines = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", lines)
         if lang == "sa-Deva":
             from hooks.reader_iast import EDITORIAL
             lines = lines.replace(EDITORIAL, f'<span lang="und-Latn">{EDITORIAL}</span>')
@@ -817,7 +833,7 @@ def render(book, page, all_pages, meanings=None):
         '<option value="ta" lang="ta">தமிழ்</option></select></label>'
         '<p id="reader-parallel-hint">The reading script stays visible. Choose a reviewed translation where available.</p>'
         '</div>'
-    ) if verse_index_enabled() else ""
+    ) if verse_index_enabled() and book["language"] != "en" else ""
     listen = listen_panel(book, page, relative)
     shortcuts = ""
     if verse_index_enabled() and page["passages"]:
@@ -833,16 +849,22 @@ def render(book, page, all_pages, meanings=None):
             '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
-           '<p>Original text · Select a passage to bookmark or mark read.</p>',
-           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="Original-language book reader">', shortcuts]
+           ('<p>Historical English translation · Select a passage to bookmark or mark read.</p>' if book["language"] == "en" else
+            '<p>Original text · Select a passage to bookmark or mark read.</p>'),
+           f'<section class="hdc-practice hdc-reader" data-reader data-reader-book="{esc(book["id"])}"{original_script} aria-label="{"Historical English translation reader" if book["language"] == "en" else "Original-language book reader"}">', shortcuts]
     if book["id"] == "bhagavad-gita" and chapter["number"] == 1:
         from hooks.reader_study import PAGE as study_page
         link = relative(study_page.rstrip("/"))
         out.insert(3, f'<p class="hdc-reader-credit"><a href="{esc(link)}">English and Hindi study translations — provisional, not independently reviewed</a></p>')
     # Keep the first original passage in reading order before optional tools.
-    chapter_tools = [listen, controls(bool(export_markup), len(page["passages"]) > 1), parallel_controls, export_markup,
+    reader_controls = controls(bool(export_markup), len(page["passages"]) > 1)
+    if book["language"] == "en":
+        reader_controls = reader_controls.replace("Original text or passage number", "English text or paragraph number").replace("the full original remains available", "the full translation remains available")
+    chapter_tools = [listen, reader_controls, parallel_controls, export_markup,
                      offline_gita_link(book, page, relative),
-                     '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>']
+                     ('<p data-reader-translation-status role="status" aria-live="polite">Historical English translation preserved. No aligned original or other translation is supplied.</p>'
+                      if book["language"] == "en" else
+                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>')]
     if projected_sanskrit(book):
         out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
                    'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
@@ -907,6 +929,9 @@ def render(book, page, all_pages, meanings=None):
         elif book["id"] == "paduka-panchaka":
             from hooks.reader_corpus_paduka1924 import passage_credit as print_credit
             source += print_credit(book, passage)
+        elif book["id"] == "kaushitaki-upanishad-cowell-1861":
+            from hooks.reader_corpus_cowell1861 import passage_credit as print_credit
+            source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"
             target = next(p["path"] for p in all_pages if any(v["id"] == ref for v in p["passages"]))
@@ -921,7 +946,8 @@ def render(book, page, all_pages, meanings=None):
                 '<label data-reader-link hidden>Passage link (copy manually if needed)<input type="text" readonly></label><label data-reader-citation hidden>Passage citation (copy manually if needed)<textarea rows="3" readonly></textarea></label></section>'])
     if export_markup:
         # Keep the manual-copy field inside the reader, before its closing markup.
-        out.insert(-1, '<label data-reader-full-fallback hidden>Original passage and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
+        label = "Historical translation passage" if book["language"] == "en" else "Original passage"
+        out.insert(-1, f'<label data-reader-full-fallback hidden>{label} and edition source (copy manually)<textarea rows="6" readonly></textarea></label>')
     if os.getenv("HDC_ROUND2_PREVIEW") == "1" and book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 2:
         src = relative("javascripts") + "single-verse-audio.js"
         out.append(f'<script defer src="{esc(src)}"></script>')

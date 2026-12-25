@@ -75,6 +75,8 @@ def content_description(page, brand):
     parts = src.split("/")
     if parts[0] == "reader" and len(parts) >= 3 and title:
         if len(parts) > 3 and parts[2].startswith("chapter-"):
+            if parts[1] == "kaushitaki-upanishad-cowell-1861":
+                return f"Read {title} in Sacred Reader, with Cowell’s historical English translation, edition notes and passage navigation."
             return f"Read {title} in Sacred Reader, with the hosted original-language text, edition attribution and passage navigation."
         if len(parts) == 3 and parts[2] == "index.md":
             return f"Explore {title} in Sacred Reader. Choose a reading section and consult the hosted edition details."

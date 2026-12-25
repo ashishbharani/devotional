@@ -88,6 +88,9 @@
     const root = document.querySelector('[data-reader][data-reader-book]');
     if (!root) return;
     const book = root.dataset.readerBook;
+    // Standalone historical English text is not a parallel translation.
+    // Keep its edition note and do not fetch unrelated translation packs.
+    if (book === 'kaushitaki-upanishad-cowell-1861') return;
     const selector = root.querySelector('[data-reader-parallel]');
     if (selector && selector.dataset.bound !== 'true') {
       selector.dataset.bound = 'true';

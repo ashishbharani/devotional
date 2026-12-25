@@ -47,6 +47,7 @@ try {
   ['narayana-upanishad','narayana-upanishad-1948-1','sa',9],
   ['shvetashvatara-upanishad','shvetashvatara-upanishad-1917-1-1','sa',21],
   ['paduka-panchaka','paduka-panchaka-1924-1','sa',7],
+  ['kaushitaki-upanishad-cowell-1861','kaushitaki-upanishad-cowell-1861-1-1','en',7],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -85,6 +86,18 @@ try {
    for(const mode of ['abp-light','abp-dark']){
     await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' overflows at '+width);
+   }
+   if(slug==='kaushitaki-upanishad-cowell-1861'){
+    assert.equal(await p.locator('[data-reader-parallel-controls]').count(),0);
+    assert.equal(await p.locator('audio, [data-reader-listen]').count(),0);
+    assert.match(await p.locator('[data-reader-translation-status]').textContent(),/Historical English translation preserved/);
+    for(const [chapter,n] of [[2,15],[3,8],[4,19]]){
+     await p.goto(base+'reader/'+slug+'/chapter-'+chapter+'/');
+     assert.equal(await p.locator('[data-reader-passage]').count(),n);
+     assert.equal(await p.locator('article[data-reader-passage] > p.hdc-verse[lang="en"]').count(),n);
+     assert.equal(await p.locator('[data-reader-passage-source]').count(),n);
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
    }
    if(slug==='hanuman-chalisa'&&width===390){
     await p.goto(base+'works/hanuman-chalisa/');
@@ -189,6 +202,9 @@ try {
  await nojs.goto(base+'reader/devi-mahatmya/chapter-13/#devi-mahatmya-13-17');
  assert.equal(await nojs.locator('[data-reader-passage]').count(),17);
  assert(await nojs.locator('#devi-mahatmya-13-17').isVisible());
+ await nojs.goto(base+'reader/kaushitaki-upanishad-cowell-1861/chapter-4/#kaushitaki-upanishad-cowell-1861-4-19');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),19);
+ assert(await nojs.locator('#kaushitaki-upanishad-cowell-1861-4-19').isVisible());
  await nojs.close();
  const offlineContext=await browser.newContext({serviceWorkers:'allow'});
  const offlinePage=await offlineContext.newPage();

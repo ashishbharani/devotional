@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_current_books=load_books()
+all_loaded_books=load_books()
+assert len(all_loaded_books)==30 and all_loaded_books[-1]["id"]=="kaushitaki-upanishad-cowell-1861"
+all_current_books=all_loaded_books[:-1]
 assert len(all_current_books)==29 and all_current_books[-1]["id"]=="paduka-panchaka"
 complete_books=all_current_books[:-1]
 assert len(complete_books)==28 and complete_books[-1]["id"]=="shvetashvatara-upanishad"
@@ -143,3 +145,38 @@ for mutation in ('digest','text','extent','rights'):
     except ValueError: pass
     else: raise AssertionError('Tampered Paduka source passed')
 print('PASS Paduka Panchaka separate exact 1924 seven numbered verses, seven source locators, earlier IDs unchanged, no translation/audio claim, tamper rejection')
+
+# Cowell is a standalone translation, not a Sanskrit edition or aligned pack.
+from hooks.reader_corpus_cowell1861 import (
+    SLUG as COWELL, SOURCE as COWELL_WITNESS, URL as COWELL_URL,
+    project as project_cowell, validate as validate_cowell,
+)
+cowell=all_loaded_books[-1]
+expected, locators=project_cowell((ROOT/'data/reader-additions'/COWELL_WITNESS).read_bytes())
+assert expected=={k:cowell[k] for k in expected}
+old=saved_passage_index(all_current_books)
+new=saved_passage_index(all_loaded_books)
+assert new['routes'][:len(old['routes'])]==old['routes']
+assert all(new['passages'][k]==v for k,v in old['passages'].items())
+assert (len(new['routes'])-len(old['routes']),len(new['passages'])-len(old['passages']))==(4,49)
+assert [len(p['passages']) for p in pages(cowell)]==[7,15,8,19]
+assert authentic.coverage_for_book(cowell,pages(cowell))['state']=='unavailable'
+assert not any(v['reviewedPassages'] for v in review_inventory(all_loaded_books)['books'][COWELL]['languages'].values())
+for page in pages(cowell):
+    body=render(cowell,page,pages(cowell))
+    assert 'Historical English translation reader' in body and 'lang="en" translate="no"' in body
+    assert 'data-reader-parallel-controls' not in body and 'data-reader-listen' not in body
+    assert body.count('data-reader-passage-source')==len(page['passages'])
+    for passage in page['passages']:
+        assert passage['id'] in body and hashlib.sha256(passage['text'].encode()).hexdigest() in body
+        assert all(f'#page={q}' in body for q in locators[passage['id']][1])
+for mutation in ('digest','text','extent','rights'):
+    edition=copy.deepcopy(cowell['edition']); altered=copy.deepcopy(expected)
+    if mutation=='digest': edition['sourceSha256']='0'*64
+    elif mutation=='text': altered['chapters'][0]['passages'][3]['text']+=' altered'
+    elif mutation=='extent': altered['chapters'][-1]['passages'].pop()
+    else: edition['licenseUrl']='https://creativecommons.org/licenses/by/4.0/'
+    try:validate_cowell(altered,edition,ROOT/'data/reader-additions')
+    except ValueError:pass
+    else:raise AssertionError('Tampered Cowell translation passed')
+print('PASS Cowell 1861 exact standalone English edition: 49 paragraphs, four chapter routes, retained IDs, source locators, explicit historical scope, no audio/parallel claim, tamper rejection')
