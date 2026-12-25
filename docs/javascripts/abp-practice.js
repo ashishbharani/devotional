@@ -810,7 +810,7 @@
       on('[data-reader-copy-full]','click',async()=>{
         const x=selectedExport();if(!x)return;
         await copyText([x.label,x.words,x.credits.join('\n'),x.url].join('\n\n'),'[data-reader-full-fallback]',
-          root.dataset.readerBook==='kaushitaki-upanishad-cowell-1861'?'Historical translation passage and edition credits copied.':'Original passage and edition credits copied.','Copy the passage and edition credits from the box below.');
+          'Passage and edition credits copied.','Copy the passage and edition credits from the box below.');
       });
       on('[data-reader-print]','click',()=>{
         const x=selectedExport();
@@ -835,8 +835,7 @@
         const title=readerTitle();
         if(!href||!title)return;
         const unit=heading(active);
-        const editionKind=root.dataset.readerBook==='kaushitaki-upanishad-cowell-1861'?'historical English translation Reader':'original-language Reader';
-        const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, ${editionKind}. ${new URL(href,location.origin).href}`;
+        const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, Sacred Reader. ${new URL(href,location.origin).href}`;
         await copyText(citation,'[data-reader-citation]','Passage citation copied.','Copy the passage citation manually below.');
       });
       on('[data-reader-share]','click',async()=>{

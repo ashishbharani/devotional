@@ -60,7 +60,7 @@
       const book = index.books.find(([title]) => title.toLowerCase() === normalized
         || (normalized === "gita" && title === "Bhagavad Gita"));
       if (book && !language) {
-        status.textContent = "Exact title found in the original-language Reader.";
+        status.textContent = "Exact title found in Sacred Reader.";
         add("Read " + book[0] + " here", book[1]);
         return;
       }
