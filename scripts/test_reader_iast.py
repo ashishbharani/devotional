@@ -80,6 +80,7 @@ assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.val
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
         if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 1, "isha-upanishad": 18}
 assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 19
+historical_english_emphases = 0
 for book in books:
     if not roman_sanskrit(book):
         book_pages = pages(book)
@@ -90,5 +91,16 @@ for book in books:
             for verse in page["passages"]:
                 lang = verse.get("language", book["language"])
                 original = "<br>".join(html.escape(line) for line in verse["text"].split("\n"))
+                if book["id"] == "kaushitaki-upanishad-cowell-1861":
+                    # Only the exact historical English transcription uses paired
+                    # asterisks to represent printed emphasis. Require the
+                    # complete escaped text with semantic markup, not raw marks.
+                    assert lang == "en"
+                    parts = original.split("*")
+                    assert len(parts) % 2 == 1
+                    historical_english_emphases += len(parts) // 2
+                    original = "".join(f"<em>{part}</em>" if i % 2 else part
+                                       for i, part in enumerate(parts))
                 assert f'<p class="hdc-verse notranslate" lang="{lang}" translate="no">{original}</p>' in body
+assert historical_english_emphases == 12
 print("PASS 11 IAST witnesses: 3,332 round-tripped passages, two exact-source holds, 43 opening/closing notes, hashed anchors and unchanged other scripts")
