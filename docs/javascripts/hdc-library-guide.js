@@ -1,4 +1,4 @@
-/* Search only the Library cards and moved-title links; no works-index download. */
+/* Search the rendered Library and Reader editions; no works-index download. */
 (() => {
   "use strict";
   const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -66,7 +66,22 @@
       render();
     });
   }
-  if (typeof document$ !== "undefined") document$.subscribe(init);
-  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
-  else init();
+  const source = document.currentScript?.src;
+  let readerRequested = false;
+  function loadReader() {
+    if (!source || readerRequested || !document.querySelector("[data-reader-catalogue-filter]")) return;
+    readerRequested = true;
+    const css = document.createElement("link"), script = document.createElement("script");
+    css.rel = "stylesheet";
+    css.href = new URL("../stylesheets/hdc-reader-catalogue.css", source).href;
+    script.src = new URL("hdc-reader-catalogue.js", source).href;
+    const failed = () => { readerRequested = false; css.remove(); script.remove(); };
+    css.onerror = script.onerror = failed;
+    css.onload = () => document.head.append(script);
+    document.head.append(css);
+  }
+  const initialize = () => { init(); loadReader(); };
+  if (typeof document$ !== "undefined") document$.subscribe(initialize);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, {once:true});
+  else initialize();
 })();

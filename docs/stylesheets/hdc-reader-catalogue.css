@@ -1,0 +1,10 @@
+/* Optional Reader-hub filters only. Existing Library styling is shared. */
+.hdc-reader-catalogue-filter[hidden], [data-reader-catalogue] > article[hidden] { display: none !important; }
+.hdc-reader-catalogue-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .65rem; }
+.hdc-reader-catalogue-options label { min-width: 0; }
+.hdc-reader-catalogue-options select {
+  display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .3rem .5rem;
+  font: inherit; color: var(--abp-ink); background: var(--abp-paper);
+  border: 1px solid var(--abp-ink-3); border-radius: 8px;
+}
+.hdc-reader-catalogue-filter [data-reader-catalogue-status] { margin: .4rem 0 0; }

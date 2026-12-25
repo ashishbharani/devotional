@@ -411,7 +411,28 @@ def hub(external_resources=""):
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p>',
            coverage_summary(recordings.values()),
            *([reading_level_guide()] if verse_index_enabled() else []),
-           '<div class="hdc-reader-books">']
+           '<form class="hdc-library-guide hdc-reader-catalogue-filter" role="search" '
+           'aria-label="Find a Sacred Reader edition" data-reader-catalogue-filter hidden>'
+           '<label for="reader-catalogue-query">Find a Reader edition</label>'
+           '<div class="hdc-library-query"><input id="reader-catalogue-query" type="search" '
+           'maxlength="160" placeholder="Search by book title">'
+           '<button type="button" data-reader-catalogue-clear>Clear</button></div>'
+           '<details class="hdc-practice-details"><summary data-reader-catalogue-filter-summary>'
+           'Language, translations and recordings</summary>'
+           '<div class="hdc-reader-catalogue-options">'
+           '<label>Hosted text language<select data-reader-catalogue-language>'
+           '<option value="">Any language</option></select></label>'
+           '<label>Reviewed passage translations<select data-reader-catalogue-translation>'
+           '<option value="">Any coverage</option><option value="some">At least one reviewed passage</option>'
+           '</select></label>'
+           '<label>Authentic human recordings<select data-reader-catalogue-recording>'
+           '<option value="">Any coverage</option><option value="partial">Partial Reader edition</option>'
+           '<option value="separate">Separate short witness</option>'
+           '<option value="unavailable">No verified recording available</option></select></label>'
+           '</div><p>Translation and recording filters indicate available coverage, not complete books. '
+           'Device read-aloud and external editions are not counted.</p></details>'
+           '<p data-reader-catalogue-status role="status" aria-live="polite" aria-atomic="true"></p></form>',
+           '<div class="hdc-reader-books" data-reader-catalogue>']
     for book in books:
         legacy = '<p id="gita-2-47"><a href="bhagavad-gita/chapter-2/#gita-2-47">Bhagavad Gita 2.47</a></p>' if book['id']=='bhagavad-gita' else ''
         title = html.escape(book["title"])
@@ -430,7 +451,11 @@ def hub(external_resources=""):
                           + html.escape(status) + '.</p>')
         action = "Read complete text" if short else "Choose a chapter →"
         href = slug + ("/chapter-1/" if short else "/")
-        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}{coverage_badge(recordings[book["id"]])}<a href="{href}">{action}</a>{legacy}</article>')
+        reviewed_codes = " ".join(code for code in labels if row["languages"][code]["reviewedPassages"])
+        hosted_language = book["language"].split("-", 1)[0]
+        out.append(f'<article data-reader-edition="{slug}" data-reader-edition-title="{title}" '
+                   f'data-reader-hosted-language="{html.escape(hosted_language)}" '
+                   f'data-reader-reviewed-languages="{html.escape(reviewed_codes)}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}{coverage_badge(recordings[book["id"]])}<a href="{href}">{action}</a>{legacy}</article>')
     out.append('</div>')
     if additions_enabled():
         out.append('<section aria-label="Complete sections within the epics" data-reader-embedded-sections>'
