@@ -55,8 +55,19 @@ try{
   if(compact){await page.locator('.abp-menu-toggle').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'true');await page.locator('#abp-navigation .abp-menu-close').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'false');}
   await page.setViewportSize({width,height:900});
   // Match the full path segment; Ask the Library is a separate route.
-  if(await page.locator('.hdc-bottom-navigation').isVisible())await page.locator('.hdc-bottom-navigation a[href$="/library/"]').click();
-  else{await page.locator('#abp-navigation .abp-navigation__section').nth(2).click();await page.locator('#abp-navigation a[href$="/library/"]').first().click();}
+  const bottomLibrary=page.locator('.hdc-bottom-navigation a[href$="/library/"]');
+  const desktopLibrary=page.locator('.ll-primary-rail a[href$="/library/"]');
+  if(await bottomLibrary.isVisible())await bottomLibrary.click();
+  else if(await desktopLibrary.isVisible())await desktopLibrary.click();
+  else{
+   // Non-cinematic navigation exposes Library through its legacy section.
+   // The compact menu was deliberately closed above; reopen it if required.
+   const menu=page.locator('.abp-menu-toggle');
+   if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')==='false')await menu.click();
+   const section=page.locator('#abp-navigation .abp-navigation__section').nth(2);
+   await section.waitFor({state:'visible'});await section.click();
+   await page.locator('#abp-navigation a[href$="/library/"]').first().click();
+  }
   await page.waitForURL(/\/library\/$/);
   // Instant navigation can update the URL before attaching the new header.
   await page.locator('#__search').first().waitFor({state:'attached'});
