@@ -459,6 +459,7 @@ jobs:
           node scripts/test_panchang_learning_browser.mjs
           node scripts/test_seasonal_practice_browser.mjs
           node scripts/test_reader_source_explorer_browser.mjs
+          node scripts/test_reader_catalogue_discovery_browser.mjs
           node scripts/test_site_updates_filters_browser.mjs
           node scripts/test_find_browse_browser.mjs
           node scripts/test_calendar_export.mjs

@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {readFileSync, existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
+const port='4394';
+const root='http://127.0.0.1:'+port+'/devotional/';
+const preview=spawn(process.execPath,['scripts/serve_header_preview.mjs'],
+  {env:{...process.env,HDC_PREVIEW_PORT:port},stdio:['ignore','pipe','inherit']});
+await new Promise((resolve,reject)=>{
+  preview.stdout.once('data',resolve);preview.once('error',reject);
+  preview.once('exit',c=>reject(Error('preview exited: '+c)));
+});
+const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
+const site=resolve(process.env.HDC_SITE_DIR||'site');
+const inventory=JSON.parse(readFileSync(resolve(site,'assets/reader-translations/index.json'),'utf8'));
+const cachedShell=JSON.parse(readFileSync(resolve(site,'sw.js'),'utf8').match(/const SHELL = (\[[^\n]*\]);/)[1]);
+assert.ok(cachedShell.includes('javascripts/hdc-reader-catalogue.js')&&cachedShell.includes('stylesheets/hdc-reader-catalogue.css'),'offline shell caches the optional Reader filter assets');
+const ids=async page=>page.locator('[data-reader-edition]:visible').evaluateAll(cards=>cards.map(card=>card.dataset.readerEdition));
+const source=slug=>{
+  const legacy=resolve('data/reader-books',slug+'.json');
+  return JSON.parse(readFileSync(existsSync(legacy)?legacy:resolve('data/reader-additions',slug+'.json'),'utf8'));
+};
+try {
+  for(const width of [320,390,1440]){
+    const ctx=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
+    const page=await ctx.newPage(),errors=[],requests=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>requests.push(r.url()));
+    await ctx.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+    await page.goto(root+'reader/');
+    const form=page.getByRole('search',{name:'Find a Sacred Reader edition'});
+    await form.waitFor();
+    // The existing hub may load its own release metadata. Measure only the
+    // filter interactions after that baseline has settled.
+    await page.waitForLoadState('networkidle');
+    for(const asset of ['javascripts/hdc-reader-catalogue.js','stylesheets/hdc-reader-catalogue.css']){
+      assert.equal(requests.filter(u=>new URL(u).pathname.endsWith('/'+asset)).length,1,'Reader landing loads '+asset+' exactly once');
+    }
+    requests.length=0;
+    const input=form.getByRole('searchbox'),clear=form.getByRole('button',{name:'Clear'});
+    const status=form.getByRole('status'),all=await ids(page);
+    assert.ok(all.length>=4);
+    const metadata=await page.locator('[data-reader-edition]').evaluateAll(cards=>cards.map(card=>({
+      id:card.dataset.readerEdition,language:card.dataset.readerHostedLanguage,
+      translations:card.dataset.readerReviewedLanguages.split(' ').filter(Boolean).sort(),
+      recording:card.querySelector('[data-reader-authentic-status]').dataset.readerAuthenticStatus
+    })));
+    for(const row of metadata){
+      assert.equal(row.language,source(row.id).language.split('-')[0],row.id+' hosted language');
+      const reviews=Object.entries(inventory.books[row.id]?.languages||{})
+        .filter(([,entry])=>entry.reviewedPassages>0).map(([code])=>code).sort();
+      assert.deepEqual(row.translations,reviews,row.id+' reviewed translation codes');
+    }
+    assert.equal(await status.textContent(),all.length+' of '+all.length+' hosted editions shown.');
+    // The historical title, if in a later release, must be English hosted text only;
+    // an independently reviewed passage translation is not inferred from its language.
+    const historical=metadata.find(row=>row.id==='kaushitaki-upanishad-cowell-1861');
+    if(existsSync(resolve('data/reader-additions/kaushitaki-upanishad-cowell-1861.json')))assert.ok(historical,'historical English edition must be discoverable');
+    if(historical){
+      assert.equal(historical.language,'en');
+      assert.deepEqual(historical.translations,[]);
+    }
+    await input.fill('Gītā');
+    assert.ok((await ids(page)).includes('bhagavad-gita'));
+    await input.fill('bharata maha');
+    assert.deepEqual(await ids(page),['mahabharata']);
+    await input.press('Enter');
+    assert.equal(new URL(page.url()).pathname,new URL(root+'reader/').pathname);
+    await input.fill('nonsense text that is not a title');
+    assert.deepEqual(await ids(page),[]);
+    assert.match(await status.textContent(),/No matching editions/);
+    assert.equal(await page.locator('[data-reader-edition][hidden]').count(),all.length);
+    await clear.click();
+    assert.deepEqual(await ids(page),all);
+    assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+    const summary=form.locator('summary');
+    await summary.focus(); await page.keyboard.press('Enter');
+    const language=form.getByLabel('Hosted text language'),translation=form.getByLabel('Reviewed passage translations'),
+      recording=form.getByLabel('Authentic human recordings');
+    assert.equal(await language.isVisible(),true);
+    for(const code of [...new Set(metadata.map(row=>row.language))]){
+      await language.selectOption(code);
+      assert.deepEqual(await ids(page),metadata.filter(row=>row.language===code).map(row=>row.id));
+    }
+    if(historical){
+      await language.selectOption('en');
+      assert.ok((await ids(page)).includes(historical.id));
+      assert.equal(await page.locator('[data-reader-edition="'+historical.id+'"] [data-reader-edition-status]').textContent()
+        .then(text=>/historical English/i.test(text)),true);
+    }
+    await language.selectOption('');
+    await translation.selectOption('some');
+    assert.deepEqual(await ids(page),metadata.filter(row=>row.translations.length).map(row=>row.id));
+    for(const code of [...new Set(metadata.flatMap(row=>row.translations))]){
+      await translation.selectOption(code);
+      assert.deepEqual(await ids(page),metadata.filter(row=>row.translations.includes(code)).map(row=>row.id));
+    }
+    await translation.selectOption('');
+    for(const recordingState of ['partial','separate','unavailable']){
+      await recording.selectOption(recordingState);
+      assert.deepEqual(await ids(page),metadata.filter(row=>row.recording===recordingState).map(row=>row.id));
+    }
+    await recording.selectOption('partial');await language.selectOption('sa');await input.fill('Gita');
+    assert.deepEqual(await ids(page),metadata.filter(row=>row.id==='bhagavad-gita'&&row.recording==='partial'&&row.language==='sa').map(row=>row.id));
+    assert.match(await summary.textContent(),/2 active/);
+    await clear.click();
+    assert.deepEqual(await ids(page),all);
+    assert.equal(await language.inputValue(),'');assert.equal(await translation.inputValue(),'');assert.equal(await recording.inputValue(),'');
+    for(const mode of ['abp-light','abp-dark']){
+      await page.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      for(const control of [input,clear,language,translation,recording]){
+        const box=await control.boundingBox();
+        assert.ok(box&&box.width>=44&&box.height>=44,'touch target '+width+' '+mode);
+      }
+    }
+    await page.evaluate(()=>document.documentElement.classList.add('abp-hc','abp-text-3'));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'high contrast enlarged text overflow');
+    // No search-index or external service is fetched by ordinary local filtering.
+    assert.ok(!requests.some(u=>/\/(works-index|universal-search|reader-translations\/.*\.json)/.test(new URL(u).pathname)));
+    assert.deepEqual(errors,[]);
+    requests.length=0;
+    await page.goto(root+'reader/bhagavad-gita/');
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('[data-reader-catalogue-filter]').count(),0);
+    assert.ok(!requests.some(u=>/hdc-reader-catalogue[.](?:js|css)$/.test(new URL(u).pathname)),'cold chapter/contents must not fetch the catalogue runtime');
+    await page.getByRole('link',{name:'All books',exact:true}).click();
+    await form.waitFor();
+    assert.equal(await page.locator('[data-reader-catalogue-filter]').count(),1);
+    await ctx.close();
+    console.log('PASS Reader title, hosted language, partial translation/authentic coverage, intersection, keyboard, clear, privacy and responsive touch targets: '+width);
+  }
+  const noJS=await browser.newContext({viewport:{width:320,height:844},javaScriptEnabled:false,serviceWorkers:'block'});
+  const staticPage=await noJS.newPage();
+  await noJS.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+  await staticPage.goto(root+'reader/');
+  assert.equal(await staticPage.locator('[data-reader-catalogue-filter]').isVisible(),false);
+  const cards=staticPage.locator('[data-reader-edition]');
+  assert.equal(await cards.count(),await cards.filter({visible:true}).count());
+  await staticPage.locator('[data-reader-edition="bhagavad-gita"] h3 a').click();
+  await staticPage.waitForURL(root+'reader/bhagavad-gita/');
+  await noJS.close();
+  console.log('PASS no-script fallback: all original edition links remain visible and usable');
+}finally{await browser.close();preview.kill()}
