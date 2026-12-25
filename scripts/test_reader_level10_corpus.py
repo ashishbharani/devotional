@@ -8,8 +8,8 @@ from hooks.reader_books import load_books, pages, render, saved_passage_index, a
 from hooks.reader_corpus_level10 import PA, ML, SPECS, validate, supplement
 from hooks.reader_translations import review_inventory
 books_all=load_books()
-assert len(books_all)==30 and [b["id"] for b in books_all[-5:]]==["kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861"]
-books=books_all[:-5]
+assert len(books_all)==31 and [b["id"] for b in books_all[-6:]]==["kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884"]
+books=books_all[:-6]
 assert len(books)==25 and [b["id"] for b in books[-2:]]==[PA,ML]
 saved=saved_passage_index(books)
 old=saved_passage_index(books[:-2])

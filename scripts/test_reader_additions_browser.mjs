@@ -22,6 +22,107 @@ const base="http://127.0.0.1:"+server.address().port+"/devotional/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 
 try {
+ // Real catalogue source-access roles, composed with existing title search.
+ for (const width of [320,390,1440]) {
+  const ctx=await browser.newContext({viewport:{width,height:850},hasTouch:width<500,serviceWorkers:"block",reducedMotion:"reduce"});
+  try {
+   await ctx.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+   const p=await ctx.newPage(), requests=[];
+   p.on("request",r=>requests.push(r.url()));
+   await p.goto(base+"library/");
+   const facet=p.getByLabel("Access type",{exact:true}), query=p.locator("#hdc-library-query");
+   await facet.waitFor({state:"visible"});
+   assert.equal(await facet.inputValue(),"all");
+   const moved=p.locator("[data-library-moved-list]"), totalCards=await p.locator(".abp-book").count();
+   const originalRows=await moved.locator("[data-library-moved-title]").count();
+   assert.ok(totalCards>0&&originalRows>0);
+   const baseline=await p.locator(".abp-book:visible").count();
+   assert.equal(baseline,totalCards);
+   assert.ok((await facet.boundingBox()).height>=44);
+   await facet.focus();
+   assert.ok(await facet.evaluate(el=>el===document.activeElement&&getComputedStyle(el).outlineStyle!=="none"));
+   assert.ok(await facet.evaluate(el=>{
+    const style=getComputedStyle(el),ctx=document.createElement("canvas").getContext("2d");
+    ctx.font=style.font;
+    const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-28;
+    return [...el.options].every(option=>ctx.measureText(option.textContent).width<=available+1);
+   }),"Access labels must fit within the closed select");
+   if(width<500){await facet.tap();await p.keyboard.press("Escape");}
+   await facet.focus(); await p.keyboard.press("ArrowDown");
+   assert.equal(await facet.inputValue(),"original");
+   assert.equal(await moved.locator("[data-library-moved-title]:visible").count(),originalRows);
+   assert.ok(await p.locator(".abp-book:visible").evaluateAll(cards=>cards.every(c=>c.querySelector("[data-book-reader]"))));
+   await query.fill("Nārāyaṇīya");
+   assert.equal(await moved.locator("[data-library-moved-title]:visible").count(),1);
+   assert.equal(await p.locator(".abp-book:visible").count(),0);
+   await facet.selectOption("related");
+   assert.equal(await moved.isVisible(),false);
+   assert.equal(await p.locator(".abp-book:visible").count(),0);
+   await query.fill("");
+   const relatedCards=p.locator(".abp-book:visible");
+   assert.ok(await relatedCards.getByRole("heading",{name:"Markandeya Purana",exact:true}).count());
+   assert.ok(await relatedCards.getByRole("heading",{name:"Kaushitaki Upanishad",exact:true}).count());
+   const muller=relatedCards.filter({has:p.getByRole("heading",{name:"Shvetashvatara Upanishad",exact:true})});
+   const mullerLink=muller.getByRole("link",{name:"Read Müller’s 1884 English translation in Sacred Reader",exact:true});
+   assert.equal(await mullerLink.count(),1,"New historical edition is discoverable under separate Reader texts");
+   assert.equal(await mullerLink.getAttribute("data-book-reader"),null,"Müller is not classified as 1917 original");
+   assert.match(await muller.textContent(),/Separate historical edition, not a parallel rendering of the 1917 Sanskrit/);
+   assert.equal(await muller.locator('[data-book-reader] a, a[data-book-reader]').count(),1,"Original 1917 Sanskrit remains distinct");
+
+   assert.ok(await relatedCards.getByRole("heading",{name:"Atharva Veda",exact:true}).count());
+   assert.ok(await relatedCards.evaluateAll(cards=>cards.every(c=>[...c.querySelectorAll(".abp-book__edition a[href], [data-library-related-reader]")].some(a=>a.href.includes("/devotional/reader/")&&!a.hasAttribute("data-book-reader")))));
+   const countRelated=await relatedCards.count();
+   await facet.selectOption("direct");
+   const directCards=p.locator(".abp-book:visible");
+   assert.ok(await directCards.count()>0);
+   assert.ok(await directCards.evaluateAll(cards=>cards.every(c=>c.querySelector('[data-book-link-kind="source"]:is([data-book-action="open"],[data-book-action="english"],[data-book-action="hindi"],[data-book-action="sanskrit"])'))));
+   assert.equal(await moved.isVisible(),false);
+   await facet.selectOption("editionSearch");
+   const searchCards=p.locator(".abp-book:visible");
+   assert.ok(await searchCards.count()>0);
+   assert.ok(await searchCards.evaluateAll(cards=>cards.every(c=>c.querySelector('[data-book-link-kind="edition-search"]'))));
+   const countEditionSearch=await searchCards.count();
+   await facet.selectOption("audioSearch");
+   const recordingSearchCards=p.locator(".abp-book:visible");
+   assert.ok(await recordingSearchCards.count()>0);
+   assert.ok(await recordingSearchCards.evaluateAll(cards=>cards.every(c=>c.querySelector('[data-book-link-kind="audio-search"]'))));
+   const countAudioSearch=await recordingSearchCards.count();
+   await p.locator("[data-library-clear]").click();
+   assert.equal(await facet.inputValue(),"all");
+   assert.equal(await p.locator(".abp-book:visible").count(),baseline);
+   assert.equal(await moved.getAttribute("open"),null);
+   assert.equal(await query.evaluate(el=>el===document.activeElement),true);
+   const results = [];
+   for(const theme of ["abp-light","abp-dark"]){
+    for(const high of [false,true]){
+     await p.evaluate(([theme,high])=>{document.body.dataset.mdColorScheme=theme;document.documentElement.classList.toggle("abp-hc",high);},[theme,high]);
+     const metrics=await facet.evaluate(el=>{
+      const style=getComputedStyle(el);
+      const rgb=s=>(s.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+      const lum=s=>rgb(s).map(i=>{const x=i/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+      const a=lum(style.color),b=lum(style.backgroundColor);
+      return {color:style.color,bg:style.backgroundColor,contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),height:el.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+1};
+     });
+     assert.ok(metrics.contrast>=4.5 && metrics.height>=44 && !metrics.overflow);
+     results.push({theme,high,...metrics});
+    }
+   }
+   console.log(JSON.stringify({width,results}));
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.ok(!requests.some(u=>/search_index[.]json|works-index[.]json|universal-search(?:-lite)?[.]json/.test(u)),"Facet must not download catalogue index");
+   console.log(JSON.stringify({libraryAccessWidth:width,totalCards,originalRows,related:countRelated,editionSearch:countEditionSearch,audioSearch:countAudioSearch}));
+  } finally {await ctx.close();}
+ }
+ const noJs=await browser.newContext({viewport:{width:320,height:850},javaScriptEnabled:false});
+ try {
+  const p=await noJs.newPage();
+  await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await p.goto(base+"library/");
+  assert.equal(await p.locator("#hdc-library-access").count(),0);
+  assert.ok(await p.locator(".abp-book:visible").count()>0);
+  await p.locator("[data-library-moved-list] > summary").click();
+  assert.ok(await p.locator("[data-library-moved-title]:visible").count()>0);
+ } finally {await noJs.close();}
  const tests=[
   ['hanuman-chalisa','chalisa-chaupai-40','awa',43],
   ['ashtavakra-gita','ashtavakra-1-1','sa-Deva',20],
@@ -48,6 +149,7 @@ try {
   ['shvetashvatara-upanishad','shvetashvatara-upanishad-1917-1-1','sa',21],
   ['paduka-panchaka','paduka-panchaka-1924-1','sa',7],
   ['kaushitaki-upanishad-cowell-1861','kaushitaki-upanishad-cowell-1861-1-1','en',7],
+  ['shvetashvatara-upanishad-muller-1884','shvetashvatara-upanishad-muller-1884-1-1','en',16],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {

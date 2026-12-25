@@ -736,6 +736,11 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
             if b["title"] == "Shvetashvatara Upanishad" and reader_base == "../reader/" and hosted_slug == "shvetashvatara-upanishad":
                 hosted_link = ('<p class="abp-book__edition"><a class="hdc-library-read-here" data-book-reader href="../reader/shvetashvatara-upanishad/">'
                                'Read the 1917 original in Sacred Reader</a> · Separate external editions below are retained.</p>')
+            if (b["title"] == "Shvetashvatara Upanishad" and reader_base == "../reader/"
+                    and "shvetashvatara-upanishad-muller-1884" in hosted.values()):
+                hosted_link += ('<p class="abp-book__edition"><a href="../reader/shvetashvatara-upanishad-muller-1884/">'
+                                'Read Müller’s 1884 English translation in Sacred Reader</a> · '
+                                'Separate historical edition, not a parallel rendering of the 1917 Sanskrit.</p>')
             if (b["title"] == "Kaushitaki Upanishad" and reader_base == "../reader/"
                     and "kaushitaki-upanishad-cowell-1861" in hosted.values()):
                 hosted_link += ('<p class="abp-book__edition"><a href="../reader/kaushitaki-upanishad-cowell-1861/">'

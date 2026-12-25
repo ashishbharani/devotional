@@ -1,0 +1,2145 @@
+{
+  "schema": 1,
+  "edition": "shvetashvatara-upanishad-muller-1884",
+  "sourceUrl": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+  "sourceCatalog": "https://archive.org/details/p2upanishads00mluoft",
+  "originalPdfSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+  "originalPdfPages": 452,
+  "secondPhysicalScanUrl": "https://archive.org/details/upanishads02ml",
+  "secondPhysicalScanSha256": "40b26b38d69ebfcafc01f5438cb61e27761e0849b8992bf24a7af32deaf51ab1",
+  "printedPages": [
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267
+  ],
+  "transcriptionReview": {
+    "directlyReviewedNumberedPassages": 113,
+    "unresolvedLexicalClusters": 0,
+    "rootVisualSpotChecks": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "6.23"
+    ],
+    "independentScholarlyCertification": false,
+    "ocrDifferenceClustersReviewed": 118,
+    "printEmphasisPairs": 38
+  },
+  "scope": "Complete 113 numbered English translation body passages in the 1884 Oxford Clarendon print, pp. 231–267. Translator introductory matter and footnote text omitted; footnote markers documented but not displayed. This is a standalone edition and not a claimed parallel or one-to-one alignment with the 1917 Sanskrit edition.",
+  "editionNotes": [
+    "Original historical spelling, typography and numbered body order retained. Source italic letterforms represented as emphasis; printed line-wrap breaks and superscript editorial footnote markers adapted for reading.",
+    "Source is the 1884 historical Max Müller translation; this is not a modern critical translation or independent scholarly certification.",
+    "Second independent physical copy confirms the edition; OCR differences were compared to the printed pages rather than treated as authoritative."
+  ],
+  "records": [
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-1",
+      "chapter": 1,
+      "number": 1,
+      "printedPages": [
+        231,
+        231
+      ],
+      "pdfPages": [
+        289,
+        289
+      ],
+      "text": "The Brahma-students say: Is Brahman the cause? Whence are we born? Whereby do we live, and whither do we go? O ye who know Brahman, (tell us) at whose command we abide, whether in pain or in pleasure?",
+      "textSha256": "269871d91aec7f017f7a5a03a8f553523af576b342a974c2cb9a0cf97f55617e",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-2",
+      "chapter": 1,
+      "number": 2,
+      "printedPages": [
+        232,
+        232
+      ],
+      "pdfPages": [
+        290,
+        290
+      ],
+      "text": "Should time, or nature, or necessity, or chance, or the elements be considered as the cause, or he who is called the person (purusha, vi*gñ*ânâtmâ)? It cannot be their union either, because that is not self-dependent, and the self also is powerless, because there is (independent of him) a cause of good and evil.",
+      "textSha256": "11a4332a576aca97f10bee8f2915cbcca4f19277d280728747ce64bf363d8d1f",
+      "footnoteMarkersOmitted": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-3",
+      "chapter": 1,
+      "number": 3,
+      "printedPages": [
+        232,
+        232
+      ],
+      "pdfPages": [
+        290,
+        290
+      ],
+      "text": "The sages, devoted to meditation and concentration, have seen the power belonging to God himself, hidden in its own qualities (gu*n*a). He, being one, superintends all those causes, time, self, and the rest.",
+      "textSha256": "9f4c6612ae17eff1ae437094910512fae80817c472150627d0c135fc385a559d",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-4",
+      "chapter": 1,
+      "number": 4,
+      "printedPages": [
+        232,
+        233
+      ],
+      "pdfPages": [
+        290,
+        291
+      ],
+      "text": "We meditate on him who (like a wheel) has one felly with three tires, sixteen ends, fifty spokes, with twenty counter-spokes, and six sets of eight; whose one rope is manifold, who proceeds on three different roads, and whose illusion arises from two causes.",
+      "textSha256": "07a1b8825f569093641c0cb0e42d2e65df4149c6b757f9206c6074b80316d19b",
+      "footnoteMarkersOmitted": [
+        6
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-5",
+      "chapter": 1,
+      "number": 5,
+      "printedPages": [
+        234,
+        234
+      ],
+      "pdfPages": [
+        292,
+        292
+      ],
+      "text": "We meditate on the river whose water consists of the five streams, which is wild and winding with its five springs, whose waves are the five vital breaths, whose fountain head is the mind, the course of the five kinds of perceptions. It has five whirlpools, its rapids are the five pains; it has fifty kinds of suffering, and five branches.",
+      "textSha256": "e606413028f5bb8faf0434c2700ea3ec7eb9193ef04862708768fcc6fb23bfd5",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-6",
+      "chapter": 1,
+      "number": 6,
+      "printedPages": [
+        234,
+        234
+      ],
+      "pdfPages": [
+        292,
+        292
+      ],
+      "text": "In that vast Brahma-wheel, in which all things live and rest, the bird flutters about, so long as he thinks that the self (in him) is different from the mover (the god, the lord). When he has been blessed by him, then he gains immortality.",
+      "textSha256": "78b9cba7fe2a709e331b03fafe6f6235376c8b0e86ce3c3ae19fb7e61829da4a",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-7",
+      "chapter": 1,
+      "number": 7,
+      "printedPages": [
+        234,
+        235
+      ],
+      "pdfPages": [
+        292,
+        293
+      ],
+      "text": "But what is praised (in the Upanishads) is the Highest Brahman, and in it there is the triad. The Highest Brahman is the safe support, it is imperishable. The Brahma-students, when they have known what is within this (world), are devoted and merged in the Brahman, free from birth.",
+      "textSha256": "8538087c2e0bf28a3c54578e9c35c2095fbc5d63083929c022cdfb969e31b722",
+      "footnoteMarkersOmitted": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-8",
+      "chapter": 1,
+      "number": 8,
+      "printedPages": [
+        235,
+        235
+      ],
+      "pdfPages": [
+        293,
+        293
+      ],
+      "text": "The Lord (î*s*a) supports all this together, the perishable and the imperishable, the developed and the undeveloped. The (living) self, not being a lord, is bound, because he has to enjoy (the fruits of works); but when he has known the god (deva), he is freed from all fetters.",
+      "textSha256": "626b7e4575f907ec0fe1fce702ec42b970e137f95d96cbacd3fc702989f4d5dd",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-9",
+      "chapter": 1,
+      "number": 9,
+      "printedPages": [
+        235,
+        235
+      ],
+      "pdfPages": [
+        293,
+        293
+      ],
+      "text": "There are two, one knowing (î*s*vara), the other not-knowing (*g*îva), both unborn, one strong, the other weak; there is she, the unborn, through whom each man receives the recompense of his works; and there is the infinite Self (appearing) under all forms, but himself inactive. When a man finds out these three, that is Brahma.",
+      "textSha256": "cf14879d78340de525f722edea23247a06d10958ded730d1044f2b7c57493ff3",
+      "footnoteMarkersOmitted": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-10",
+      "chapter": 1,
+      "number": 10,
+      "printedPages": [
+        235,
+        236
+      ],
+      "pdfPages": [
+        293,
+        294
+      ],
+      "text": "That which is perishable is the Pradhâna (the first), the immortal and imperishable is Hara. The one god rules the perishable (the pradhâna) and the (living) self. From meditating on him, from joining him, from becoming one with him there is further cessation of all illusion in the end.",
+      "textSha256": "93c782cd5362d5ea2af2e24892a0737b2f4f0be3878b6b1752c7c6dfa3fd2ae4",
+      "footnoteMarkersOmitted": [
+        8,
+        9,
+        10,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-11",
+      "chapter": 1,
+      "number": 11,
+      "printedPages": [
+        236,
+        236
+      ],
+      "pdfPages": [
+        294,
+        294
+      ],
+      "text": "When that god is known, all fetters fall off, sufferings are destroyed, and birth and death cease. From meditating on him there arises, on the dissolution of the body, the third state, that of universal lordship; but he only who is alone, is satisfied.",
+      "textSha256": "6b4a702243468239be4c2ff9ab9b120fef1f2cd76b315ccbd7f1e83acbb38fae",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-12",
+      "chapter": 1,
+      "number": 12,
+      "printedPages": [
+        236,
+        236
+      ],
+      "pdfPages": [
+        294,
+        294
+      ],
+      "text": "This, which rests eternally within the self, should be known; and beyond this not anything has to be known. By knowing the enjoyer, the enjoyed, and the ruler, everything has been declared to be threefold, and this is Brahman.",
+      "textSha256": "27e4c52978fdb55fad174d7a6fa325293b733fe22c835961eecb8daf90709389",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-13",
+      "chapter": 1,
+      "number": 13,
+      "printedPages": [
+        236,
+        237
+      ],
+      "pdfPages": [
+        294,
+        295
+      ],
+      "text": "As the form of fire, while it exists in the under-wood, is not seen, nor is its seed destroyed, but it has to be seized again and again by means of the stick and the under-wood, so it is in both cases, and the Self has to be seized in the body by means of the pra*n*ava (the syllable Om).",
+      "textSha256": "8419360df9f086b27ea981507da9e398efe26b8355e318b1fd29f3dd8b2401f0",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-14",
+      "chapter": 1,
+      "number": 14,
+      "printedPages": [
+        237,
+        237
+      ],
+      "pdfPages": [
+        295,
+        295
+      ],
+      "text": "By making his body the under-wood, and the syllable Om the upper-wood, man, after repeating the drill of meditation, will perceive the bright god, like the spark hidden in the wood.",
+      "textSha256": "4c42bf5fd282b4bb1e687817407e23befdf5fd148753c26f3a4fc544459495ca",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-15",
+      "chapter": 1,
+      "number": 15,
+      "printedPages": [
+        237,
+        237
+      ],
+      "pdfPages": [
+        295,
+        295
+      ],
+      "text": "As oil in seeds, as butter in cream, as water in (dry) river-beds, as fire in wood, so is the Self seized within the self, if man looks for him by truthfulness and penance;",
+      "textSha256": "4f045595774a3fde9f42601210b025c63d47bd1bb615da80b3740970cf5ff6d1",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-1-16",
+      "chapter": 1,
+      "number": 16,
+      "printedPages": [
+        237,
+        237
+      ],
+      "pdfPages": [
+        295,
+        295
+      ],
+      "text": "(If he looks) for the Self that pervades everything, as butter is contained in milk, and the roots whereof are self-knowledge and penance. That is the Brahman taught by the Upanishad.",
+      "textSha256": "a1551a485a8032d5ceefed92a2eb778bbb9e639ad45036c2d9166f2545089434",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-1",
+      "chapter": 2,
+      "number": 1,
+      "printedPages": [
+        238,
+        238
+      ],
+      "pdfPages": [
+        296,
+        296
+      ],
+      "text": "Savit*ri* (the sun), having first collected his mind and expanded his thoughts, brought Agni (fire), when he had discovered his light, above the earth.",
+      "textSha256": "afa482c65b10406a7a229f21aca416cccf8838730a7a0f0cb63f0f34e639b586",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-2",
+      "chapter": 2,
+      "number": 2,
+      "printedPages": [
+        238,
+        238
+      ],
+      "pdfPages": [
+        296,
+        296
+      ],
+      "text": "With collected minds we are at the command of the divine Savit*ri*, that we may obtain blessedness.",
+      "textSha256": "2b791be7f189a5d4952d5e7bda2d96a65577022bf9f2e44483e8704f9f75ef4c",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-3",
+      "chapter": 2,
+      "number": 3,
+      "printedPages": [
+        239,
+        239
+      ],
+      "pdfPages": [
+        297,
+        297
+      ],
+      "text": "May Savit*ri*, after he has reached with his mind the gods as they rise up to the sky, and with his thoughts (has reached) heaven, grant these gods to make a great light to shine.",
+      "textSha256": "ee3b58a00166b7ba4a57349c18981fcc21ca28da784f072b96d91f451f9ccc50",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-4",
+      "chapter": 2,
+      "number": 4,
+      "printedPages": [
+        239,
+        239
+      ],
+      "pdfPages": [
+        297,
+        297
+      ],
+      "text": "The wise sages of the great sage collect their mind and collect their thoughts. He who alone knows the law (Savit*ri*) has ordered the invocations; great is the praise of the divine Savit*ri*.",
+      "textSha256": "a5312ce5db51d9b0ae816de25948a5ee22f21e8e2ee4cd9da4fdd348db480713",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-5",
+      "chapter": 2,
+      "number": 5,
+      "printedPages": [
+        240,
+        240
+      ],
+      "pdfPages": [
+        298,
+        298
+      ],
+      "text": "Your old prayer has to be joined with praises. Let my song go forth like the path of the sun! May all the sons of the Immortal listen, they who have reached their heavenly homes.",
+      "textSha256": "c62ba0f631aad74e25f6302fa009bdfd5364054caf3ad5025571baaacc200810",
+      "footnoteMarkersOmitted": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-6",
+      "chapter": 2,
+      "number": 6,
+      "printedPages": [
+        240,
+        240
+      ],
+      "pdfPages": [
+        298,
+        298
+      ],
+      "text": "Where the fire is rubbed, where the wind is checked, where the Soma flows over, there the mind is born.",
+      "textSha256": "997faf65f42e89dda44c7cc61b3dee034538d8e4554df4620861dd7e0dd74ae1",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-7",
+      "chapter": 2,
+      "number": 7,
+      "printedPages": [
+        241,
+        241
+      ],
+      "pdfPages": [
+        299,
+        299
+      ],
+      "text": "Let us love the old Brahman by the grace of Savit*ri*; if thou make thy dwelling there, the path will not hurt thee.",
+      "textSha256": "bcf7a3cb7767c618faecb821d9c77a71580eeac383d9c0c519db5e7848cba72e",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-8",
+      "chapter": 2,
+      "number": 8,
+      "printedPages": [
+        241,
+        241
+      ],
+      "pdfPages": [
+        299,
+        299
+      ],
+      "text": "If a wise man hold his body with its three erect parts (chest, neck, and head) even, and turn his senses with the mind towards the heart, he will then in the boat of Brahman cross all the torrents which cause fear.",
+      "textSha256": "8bb3d251df02efb87f8a32e2f97294543afcd2a35b633b46f14746bbeaad1dd6",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-9",
+      "chapter": 2,
+      "number": 9,
+      "printedPages": [
+        241,
+        241
+      ],
+      "pdfPages": [
+        299,
+        299
+      ],
+      "text": "Compressing his breathings let him, who has subdued all motions, breathe forth through the nose with gentle breath. Let the wise man without fail restrain his mind, that chariot yoked with vicious horses.",
+      "textSha256": "99645da75f6eae988ff863903edd79bcc5c12f5c21671df4c7ba3a0aea565e24",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-10",
+      "chapter": 2,
+      "number": 10,
+      "printedPages": [
+        241,
+        242
+      ],
+      "pdfPages": [
+        299,
+        300
+      ],
+      "text": "Let him perform his exercises in a place level, pure, free from pebbles, fire, and dust, delightful by its sounds, its water, and bowers, not painful to the eye, and full of shelters and caves.",
+      "textSha256": "79be4c5be70cf75b15f847476b37fa5c7a7582c60a1b3aab320f71e54c76d888",
+      "footnoteMarkersOmitted": [
+        6
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-11",
+      "chapter": 2,
+      "number": 11,
+      "printedPages": [
+        242,
+        242
+      ],
+      "pdfPages": [
+        300,
+        300
+      ],
+      "text": "When Yoga is being performed, the forms which come first, producing apparitions in Brahman, are those of misty smoke, sun, fire, wind, fire-flies, lightnings, and a crystal moon.",
+      "textSha256": "0cfc69034c12e24c8e55cd64a2bd83e3c568cd37c875deaae18d39acf4ce4626",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-12",
+      "chapter": 2,
+      "number": 12,
+      "printedPages": [
+        242,
+        242
+      ],
+      "pdfPages": [
+        300,
+        300
+      ],
+      "text": "When, as earth, water, light, heat, and ether arise, the fivefold quality of Yoga takes place, then there is no longer illness, old age, or pain for him who has obtained a body, produced by the fire of Yoga.",
+      "textSha256": "f62bedc0f9ca739aec2c76cbe226fc7b2b968bde6d81f2d463295c0ff841f3b5",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-13",
+      "chapter": 2,
+      "number": 13,
+      "printedPages": [
+        242,
+        242
+      ],
+      "pdfPages": [
+        300,
+        300
+      ],
+      "text": "The first results of Yoga they call lightness, healthiness, steadiness, a good complexion, an easy pronunciation, a sweet odour, and slight excretions.",
+      "textSha256": "4dd3af40d2d4d55f9734d5c81ce8e2fe54329c216e5a3d608551c37c5bc65dc7",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-14",
+      "chapter": 2,
+      "number": 14,
+      "printedPages": [
+        242,
+        242
+      ],
+      "pdfPages": [
+        300,
+        300
+      ],
+      "text": "As a metal disk (mirror), tarnished by dust, shines bright again after it has been cleaned, so is the one incarnate person satisfied and free from grief, after he has seen the real nature of the self.",
+      "textSha256": "9ed2e7c5c30da772da2616ff5836ce4447dce0cc679f0dd3b392bc5b51564d46",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-15",
+      "chapter": 2,
+      "number": 15,
+      "printedPages": [
+        243,
+        243
+      ],
+      "pdfPages": [
+        301,
+        301
+      ],
+      "text": "And when by means of the real nature of his self he sees, as by a lamp, the real nature of Brahman, then having known the unborn, eternal god, who is beyond all natures, he is freed from all fetters.",
+      "textSha256": "0398c331f04d70ebec1dc5c6f8f124a1bf4458c905f4986af73354e34cc27e1a",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-16",
+      "chapter": 2,
+      "number": 16,
+      "printedPages": [
+        243,
+        243
+      ],
+      "pdfPages": [
+        301,
+        301
+      ],
+      "text": "He indeed is the god who pervades all regions: he is the first-born (as Hira*n*yagarbha), and he is in the womb. He has been born, and he will be born. He stands behind all persons, looking everywhere.",
+      "textSha256": "04fe670f2216e3189ee6c490a6212978c117267ab6ad4c878880c54b100e00ec",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-2-17",
+      "chapter": 2,
+      "number": 17,
+      "printedPages": [
+        243,
+        243
+      ],
+      "pdfPages": [
+        301,
+        301
+      ],
+      "text": "The god who is in the fire, the god who is in the water, the god who has entered into the whole world, the god who is in plants, the god who is in trees, adoration be to that god, adoration!",
+      "textSha256": "9e683f15cf5e54f281e1e9eb1faa88506bf7f670e986f0e2a9fd850c33b56cfa",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-1",
+      "chapter": 3,
+      "number": 1,
+      "printedPages": [
+        244,
+        244
+      ],
+      "pdfPages": [
+        302,
+        302
+      ],
+      "text": "The snarer who rules alone by his powers, who rules all the worlds by his powers, who is one and the same, while things arise and exist,—they who know this are immortal.",
+      "textSha256": "bfa94852cd2a04e92e199ff8902ea579917190cd88d92d48f74f11e8def4b918",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-2",
+      "chapter": 3,
+      "number": 2,
+      "printedPages": [
+        244,
+        244
+      ],
+      "pdfPages": [
+        302,
+        302
+      ],
+      "text": "For there is one Rudra only, they do not allow a second, who rules all the worlds by his powers. He stands behind all persons, and after having created all worlds he, the protector, rolls it up at the end of time.",
+      "textSha256": "e9883942cb0d5b2a870844fad9ab6536a20f067b3b86f3b19e778cfcbe04adbf",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-3",
+      "chapter": 3,
+      "number": 3,
+      "printedPages": [
+        244,
+        244
+      ],
+      "pdfPages": [
+        302,
+        302
+      ],
+      "text": "That one god, having his eyes, his face, his arms, and his feet in every place, when producing heaven and earth, forges them together with his arms and his wings.",
+      "textSha256": "bbb6145333827c94003ef1041027dab37ca22cd03eba4d0fbab42d659151005c",
+      "footnoteMarkersOmitted": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-4",
+      "chapter": 3,
+      "number": 4,
+      "printedPages": [
+        245,
+        245
+      ],
+      "pdfPages": [
+        303,
+        303
+      ],
+      "text": "He, the creator and supporter of the gods, Rudra, the great seer, the lord of all, he who formerly gave birth to Hira*n*yagarbha, may he endow us with good thoughts.",
+      "textSha256": "002eab4202e928e8807016c644bcb3b554a980fc6a14021fc3e97bc6c0f82a71",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-5",
+      "chapter": 3,
+      "number": 5,
+      "printedPages": [
+        245,
+        245
+      ],
+      "pdfPages": [
+        303,
+        303
+      ],
+      "text": "O Rudra, thou dweller in the mountains, look upon us with that most blessed form of thine which is auspicious, not terrible, and reveals no evil!",
+      "textSha256": "54a4c35efdf99ec96289911d48d80debb2b0f58f9b5a74ac0aca672562c85969",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-6",
+      "chapter": 3,
+      "number": 6,
+      "printedPages": [
+        245,
+        245
+      ],
+      "pdfPages": [
+        303,
+        303
+      ],
+      "text": "O lord of the mountains, make lucky that arrow which thou, a dweller in the mountains, holdest in thy hand to shoot. Do not hurt man or beast!",
+      "textSha256": "a3906b79c3e2532069cc07ea90f3838e503209690c53d68e5b2d6f994704aef0",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-7",
+      "chapter": 3,
+      "number": 7,
+      "printedPages": [
+        245,
+        245
+      ],
+      "pdfPages": [
+        303,
+        303
+      ],
+      "text": "Those who know beyond this the High Brahman, the vast, hidden in the bodies of all creatures, and alone enveloping everything, as the Lord, they become immortal.",
+      "textSha256": "d9b5fec2f2798e1df695951c923c72297a837a40628b1d89e773da3ac9f0de13",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-8",
+      "chapter": 3,
+      "number": 8,
+      "printedPages": [
+        245,
+        245
+      ],
+      "pdfPages": [
+        303,
+        303
+      ],
+      "text": "I know that great person (purusha) of sunlike lustre beyond the darkness. A man who knows him truly, passes over death; there is no other path to go.",
+      "textSha256": "3375fa755e3bcbc982d8c939ee8f61efbba016d5a72edc22c38924dc54f068a5",
+      "footnoteMarkersOmitted": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-9",
+      "chapter": 3,
+      "number": 9,
+      "printedPages": [
+        245,
+        246
+      ],
+      "pdfPages": [
+        303,
+        304
+      ],
+      "text": "This whole universe is filled by this person (purusha), to whom there is nothing superior, from whom there is nothing different, than whom there is nothing smaller or larger, who stands alone, fixed like a tree in the sky.",
+      "textSha256": "d262283c3044db6819431723119b489f985a1b1a2186e8e2e27188e7b2f88d68",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-10",
+      "chapter": 3,
+      "number": 10,
+      "printedPages": [
+        246,
+        246
+      ],
+      "pdfPages": [
+        304,
+        304
+      ],
+      "text": "That which is beyond this world is without form and without suffering. They who know it, become immortal, but others suffer pain indeed.",
+      "textSha256": "080d47eb3e16c738ba94205e004dcaabcf7ea5cce2e452b5185ef104bf39057e",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-11",
+      "chapter": 3,
+      "number": 11,
+      "printedPages": [
+        246,
+        246
+      ],
+      "pdfPages": [
+        304,
+        304
+      ],
+      "text": "That Bhagavat exists in the faces, the heads, the necks of all, he dwells in the cave (of the heart) of all beings, he is all-pervading, therefore he is the omnipresent *S*iva.",
+      "textSha256": "e1770a9032b74b5d14ec6871ec65c07f5e0f80874c697fd2124b4add365a5101",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-12",
+      "chapter": 3,
+      "number": 12,
+      "printedPages": [
+        246,
+        246
+      ],
+      "pdfPages": [
+        304,
+        304
+      ],
+      "text": "That person (purusha) is the great lord; he is the mover of existence, he possesses that purest power of reaching everything, he is light, he is undecaying.",
+      "textSha256": "6c96149aa3281df3e82c6c6b00f057d17e0593880c1440df54c26c6c41bed2ab",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-13",
+      "chapter": 3,
+      "number": 13,
+      "printedPages": [
+        246,
+        247
+      ],
+      "pdfPages": [
+        304,
+        305
+      ],
+      "text": "The person (purusha), not larger than a thumb, dwelling within, always dwelling in the heart of man, is perceived by the heart, the thought, the mind; they who know it become immortal.",
+      "textSha256": "fa2678182a30b4dd7166e5169c8921b105b1e2171208866f8a30cd0f7fe78f23",
+      "footnoteMarkersOmitted": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-14",
+      "chapter": 3,
+      "number": 14,
+      "printedPages": [
+        247,
+        247
+      ],
+      "pdfPages": [
+        305,
+        305
+      ],
+      "text": "The person (purusha) with a thousand heads, a thousand eyes, a thousand feet, having compassed the earth on every side, extends beyond it by ten fingers’ breadth.",
+      "textSha256": "0948d70d75f9d315c618ba5e1d7c67fecc38d731759b8d90ad7fdf5dfdf729f4",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-15",
+      "chapter": 3,
+      "number": 15,
+      "printedPages": [
+        247,
+        247
+      ],
+      "pdfPages": [
+        305,
+        305
+      ],
+      "text": "That person alone (purusha) is all this, what has been and what will be; he is also the lord of immortality; he is whatever grows by food.",
+      "textSha256": "1718b499fdda0533fda07536e6e3b2116c1c62a400332c9f855472246146177e",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-16",
+      "chapter": 3,
+      "number": 16,
+      "printedPages": [
+        247,
+        247
+      ],
+      "pdfPages": [
+        305,
+        305
+      ],
+      "text": "Its hands and feet are everywhere, its eyes and head are everywhere, its ears are everywhere, it stands encompassing all in the world.",
+      "textSha256": "77bbe49dce00e33660320d37891effd231bcec6185c75195776ef5d1a02d4a01",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-17",
+      "chapter": 3,
+      "number": 17,
+      "printedPages": [
+        247,
+        247
+      ],
+      "pdfPages": [
+        305,
+        305
+      ],
+      "text": "Separate from all the senses, yet reflecting the qualities of all the senses, it is the lord and ruler of all, it is the great refuge of all.",
+      "textSha256": "f0773ada01fc5ec598d2136ef4ef1834d154a54e99237f77018550009a11a9e2",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-18",
+      "chapter": 3,
+      "number": 18,
+      "printedPages": [
+        247,
+        248
+      ],
+      "pdfPages": [
+        305,
+        306
+      ],
+      "text": "The embodied spirit within the town with nine gates, the bird, flutters outwards, the ruler of the whole world, of all that rests and of all that moves.",
+      "textSha256": "ee529aed3e18315b2fec33ff932f49d54efdfdc9698a8c3b71aa6aa9e2d54b04",
+      "footnoteMarkersOmitted": [
+        6
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-19",
+      "chapter": 3,
+      "number": 19,
+      "printedPages": [
+        248,
+        248
+      ],
+      "pdfPages": [
+        306,
+        306
+      ],
+      "text": "Grasping without hands, hasting without feet, he sees without eyes, he hears without ears. He knows what can be known, but no one knows him; they call him the first, the great person (purusha).",
+      "textSha256": "aa04856d76e94dc673f0ff2fda9894d45aa3fa3dfe16dea6e180c7b59a506e5f",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-20",
+      "chapter": 3,
+      "number": 20,
+      "printedPages": [
+        248,
+        248
+      ],
+      "pdfPages": [
+        306,
+        306
+      ],
+      "text": "The Self, smaller than small, greater than great, is hidden in the heart of the creature. A man who has left all grief behind, sees the majesty, the Lord, the passionless, by the grace of the creator (the Lord).",
+      "textSha256": "074d00af653e88662e4861fcab4208fa130e5b0598bb3742c38bf788bdc9baf8",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-3-21",
+      "chapter": 3,
+      "number": 21,
+      "printedPages": [
+        248,
+        248
+      ],
+      "pdfPages": [
+        306,
+        306
+      ],
+      "text": "I know this undecaying, ancient one, the self of all things, being infinite and omnipresent. They declare that in him all birth is stopped, for the Brahma-students proclaim him to be eternal.",
+      "textSha256": "aec8549740e8aee316d719a2d9c7a41b6fa6bed11e0a3d769e3cca8d7913626b",
+      "footnoteMarkersOmitted": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-1",
+      "chapter": 4,
+      "number": 1,
+      "printedPages": [
+        249,
+        249
+      ],
+      "pdfPages": [
+        307,
+        307
+      ],
+      "text": "He, the sun, without any colour, who with set purpose by means of his power (*s*akti) produces endless colours, in whom all this comes together in the beginning, and comes asunder in the end—may he, the god, endow us with good thoughts.",
+      "textSha256": "72b02d74b991f6e4e5b233cfd49e00bce1c825db19e375bd25c3b53ab5ff7c57",
+      "footnoteMarkersOmitted": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-2",
+      "chapter": 4,
+      "number": 2,
+      "printedPages": [
+        249,
+        249
+      ],
+      "pdfPages": [
+        307,
+        307
+      ],
+      "text": "That (Self) indeed is Agni (fire), it is Âditya (sun), it is Vâyu (wind), it is *K*andramas (moon); the same also is the starry firmament, it is Brahman (Hira*n*yagarbha), it is water, it is Pra*g*âpati (Virâ*g*).",
+      "textSha256": "57c09eeae81f3a1ec04dcc8d40fbde78cfc1c49add12bfd0a62298fdea01ef3b",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-3",
+      "chapter": 4,
+      "number": 3,
+      "printedPages": [
+        249,
+        249
+      ],
+      "pdfPages": [
+        307,
+        307
+      ],
+      "text": "Thou art woman, thou art man; thou art youth, thou art maiden; thou, as an old man, totterest along on thy staff; thou art born with thy face turned everywhere.",
+      "textSha256": "0a6d2f44be2c2ffaf20f0eb4607aef1ad6910d73a5cbcd82f89d1585000465b4",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-4",
+      "chapter": 4,
+      "number": 4,
+      "printedPages": [
+        249,
+        250
+      ],
+      "pdfPages": [
+        307,
+        308
+      ],
+      "text": "Thou art the dark-blue bee, thou art the green parrot with red eyes, thou art the thunder-cloud, the seasons, the seas. Thou art without beginning, because thou art infinite, thou from whom all worlds are born.",
+      "textSha256": "a0ce9a584813d0f4e3d107a3f049e91a0105623f195bdc3295e17739781f5068",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-5",
+      "chapter": 4,
+      "number": 5,
+      "printedPages": [
+        250,
+        250
+      ],
+      "pdfPages": [
+        308,
+        308
+      ],
+      "text": "There is one unborn being (female), red, white, and black, uniform, but producing manifold offspring. There is one unborn being (male) who loves her and lies by her; there is another who leaves her, while she is eating what has to be eaten.",
+      "textSha256": "4d5bbe689ab471d8756e9f997780707c49f63087b3037951310c55d703bd718a",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-6",
+      "chapter": 4,
+      "number": 6,
+      "printedPages": [
+        251,
+        251
+      ],
+      "pdfPages": [
+        309,
+        309
+      ],
+      "text": "Two birds, inseparable friends, cling to the same tree. One of them eats the sweet fruit, the other looks on without eating.",
+      "textSha256": "350273f74f428dd8a41ecd0f7ca91fb67019dc680abf4775aa50d570a14e317c",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-7",
+      "chapter": 4,
+      "number": 7,
+      "printedPages": [
+        251,
+        251
+      ],
+      "pdfPages": [
+        309,
+        309
+      ],
+      "text": "On the same tree man sits grieving, immersed, bewildered, by his own impotence (an-î*s*â). But when he sees the other lord (î*s*a) contented, and knows his glory, then his grief passes away.",
+      "textSha256": "b8e6944bea863d78107e6f730ddbdbd26061d2b351240901f5becb7fbed9bdbb",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-8",
+      "chapter": 4,
+      "number": 8,
+      "printedPages": [
+        251,
+        251
+      ],
+      "pdfPages": [
+        309,
+        309
+      ],
+      "text": "He who does not know that indestructible being of the *Ri*g-veda, that highest ether-like (Self) wherein all the gods reside, of what use is the *Ri*g-veda to him? Those only who know it, rest contented.",
+      "textSha256": "6a19c07cfb524761e053b6df5a26e3ba9331f56fe358a66625ab28dca273dab7",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-9",
+      "chapter": 4,
+      "number": 9,
+      "printedPages": [
+        251,
+        252
+      ],
+      "pdfPages": [
+        309,
+        310
+      ],
+      "text": "That from which the maker (mâyin) sends forth all this—the sacred verses, the offerings, the sacrifices, the panaceas, the past, the future, and all that the Vedas declare—in that the other is bound up through that mâyâ.",
+      "textSha256": "64b53ecfd9db640b9d100d0498b97a5bd9fe2e6d011d6d8330daad9a042d46f1",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-10",
+      "chapter": 4,
+      "number": 10,
+      "printedPages": [
+        252,
+        252
+      ],
+      "pdfPages": [
+        310,
+        310
+      ],
+      "text": "Know then Prak*ri*ti (nature) is Mâyâ (art), and the great Lord the Mâyin (maker); the whole world is filled with what are his members.",
+      "textSha256": "1f247d9f922d9925f4a929872005c85a3f3cf58fa69e74fd03dae90024fd5e39",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-11",
+      "chapter": 4,
+      "number": 11,
+      "printedPages": [
+        252,
+        252
+      ],
+      "pdfPages": [
+        310,
+        310
+      ],
+      "text": "If a man has discerned him, who being one only, rules over every germ (cause), in whom all this comes together and comes asunder again, who is the lord, the bestower of blessing, the adorable god, then he passes for ever into that peace.",
+      "textSha256": "412b2f25dec5a2590aae5400eb16f4a34185e071b811cad87a5004db58a4f4fb",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-12",
+      "chapter": 4,
+      "number": 12,
+      "printedPages": [
+        252,
+        252
+      ],
+      "pdfPages": [
+        310,
+        310
+      ],
+      "text": "He, the creator and supporter of the gods, Rudra, the great seer, the lord of all, who saw Hira*n*yagarbha being born, may he endow us with good thoughts.",
+      "textSha256": "e4f6b219032b0357e721318e60784d864e3881f837e1941f8890c15a8036e15b",
+      "footnoteMarkersOmitted": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-13",
+      "chapter": 4,
+      "number": 13,
+      "printedPages": [
+        252,
+        252
+      ],
+      "pdfPages": [
+        310,
+        310
+      ],
+      "text": "He who is the sovereign of the gods, he in whom all the worlds rest, he who rules over all two-footed and four-footed beings, to that god let us sacrifice an oblation.",
+      "textSha256": "c8ff530a08181596e6dfef179e04067003ef15ae0e40a2ce3fb2bc0de91bfe2d",
+      "footnoteMarkersOmitted": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-14",
+      "chapter": 4,
+      "number": 14,
+      "printedPages": [
+        252,
+        252
+      ],
+      "pdfPages": [
+        310,
+        310
+      ],
+      "text": "He who has known him who is more subtile than subtile, in the midst of chaos, creating all things, having many forms, alone enveloping everything, the happy one (*S*iva), passes into peace for ever.",
+      "textSha256": "cf4815ca6ff99137d101884fe77cd63abb38b794c940428f6e41730749afdf58",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-15",
+      "chapter": 4,
+      "number": 15,
+      "printedPages": [
+        253,
+        253
+      ],
+      "pdfPages": [
+        311,
+        311
+      ],
+      "text": "He also was in time the guardian of this world, the lord of all, hidden in all beings. In him the Brahmarshis and the deities are united, and he who knows him cuts the fetters of death asunder.",
+      "textSha256": "ac3a19ebb53ccd5a2343345df9f95a7dd7bd09c90a6e6ae0e38fa85ace5490a3",
+      "footnoteMarkersOmitted": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-16",
+      "chapter": 4,
+      "number": 16,
+      "printedPages": [
+        253,
+        253
+      ],
+      "pdfPages": [
+        311,
+        311
+      ],
+      "text": "He who knows *S*iva (the blessed) hidden in all beings, like the subtile film that rises from out the clarified butter, alone enveloping everything,—he who knows the god, is freed from all fetters.",
+      "textSha256": "266f6ff9d51f851777c8e3d8b42e723e96da9033b790c227150b51983f96bf51",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-17",
+      "chapter": 4,
+      "number": 17,
+      "printedPages": [
+        253,
+        253
+      ],
+      "pdfPages": [
+        311,
+        311
+      ],
+      "text": "That god, the maker of all things, the great Self, always dwelling in the heart of man, is perceived by the heart, the soul, the mind;—they who know it become immortal.",
+      "textSha256": "fd6f4423f08a7aeb049220110836ec98c555887c552c0e9ce6ce7790f480e4d8",
+      "footnoteMarkersOmitted": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-18",
+      "chapter": 4,
+      "number": 18,
+      "printedPages": [
+        253,
+        253
+      ],
+      "pdfPages": [
+        311,
+        311
+      ],
+      "text": "When the light has risen, there is no day, no night, neither existence nor non-existence; *S*iva (the blessed) alone is there. That is the eternal, the adorable light of Savit*ri*,—and the ancient wisdom proceeded thence.",
+      "textSha256": "173745bbae6bfd0bc9c3c15566960705fb5bf075fb19ceb255c4e210e77136dc",
+      "footnoteMarkersOmitted": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-19",
+      "chapter": 4,
+      "number": 19,
+      "printedPages": [
+        253,
+        253
+      ],
+      "pdfPages": [
+        311,
+        311
+      ],
+      "text": "No one has grasped him above, or across, or in the middle. There is no image of him whose name is Great Glory.",
+      "textSha256": "b8dc8469d04949253e1882bddb69e7cfcfa16a0fb2f9fa8ab4c2c3ef4acca31c",
+      "footnoteMarkersOmitted": [
+        9
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-20",
+      "chapter": 4,
+      "number": 20,
+      "printedPages": [
+        253,
+        254
+      ],
+      "pdfPages": [
+        311,
+        312
+      ],
+      "text": "His form cannot be seen, no one perceives him with the eye. Those who through heart and mind know him thus abiding in the heart, become immortal.",
+      "textSha256": "d7b7f32d394472b0d12f39fb44d4d6b91f419f0b0f36126ca7bcfffbf559cf95",
+      "footnoteMarkersOmitted": [
+        10
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-21",
+      "chapter": 4,
+      "number": 21,
+      "printedPages": [
+        254,
+        254
+      ],
+      "pdfPages": [
+        312,
+        312
+      ],
+      "text": "‘Thou art unborn,’ with these words some one comes near to thee, trembling. O Rudra, let thy gracious face protect me for ever!",
+      "textSha256": "0456631282bf76cc4b864a54c37af1abab7eb3d8fb2b1c984cbc28ce96d8b9e3",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-4-22",
+      "chapter": 4,
+      "number": 22,
+      "printedPages": [
+        254,
+        254
+      ],
+      "pdfPages": [
+        312,
+        312
+      ],
+      "text": "O Rudra! hurt us not in our offspring and descendants, hurt us not in our own lives, nor in our cows, nor in our horses! Do not slay our men in thy wrath, for, holding oblations, we call on thee always.",
+      "textSha256": "68807a790e3cbceba7a0975bdd2e55734a7847296eb36e78462bf8555111dd68",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-1",
+      "chapter": 5,
+      "number": 1,
+      "printedPages": [
+        255,
+        255
+      ],
+      "pdfPages": [
+        313,
+        313
+      ],
+      "text": "In the imperishable and infinite Highest Brahman, wherein the two, knowledge and ignorance, are hidden, the one, ignorance, perishes, the other, knowledge, is immortal; but he who controls both, knowledge and ignorance, is another.",
+      "textSha256": "a217b47aa5fb3e41cf229d703535919f0c2bd7c6ac31242bed8933d539a4caf7",
+      "footnoteMarkersOmitted": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-2",
+      "chapter": 5,
+      "number": 2,
+      "printedPages": [
+        255,
+        255
+      ],
+      "pdfPages": [
+        313,
+        313
+      ],
+      "text": "It is he who, being one only, rules over every germ (cause), over all forms, and over all germs; it is he who, in the beginning, bears in his thoughts the wise son, the fiery, whom he wishes to look on while he is born.",
+      "textSha256": "4fb2f84c8d94f4249a4e87a2a662354ed6d30503a18fac42753b74fa8a8d794b",
+      "footnoteMarkersOmitted": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-3",
+      "chapter": 5,
+      "number": 3,
+      "printedPages": [
+        255,
+        256
+      ],
+      "pdfPages": [
+        313,
+        314
+      ],
+      "text": "In that field in which the god, after spreading out one net after another in various ways, draws it together again, the Lord, the great Self, having further created the lords, thus carries on his lordship over all.",
+      "textSha256": "6b9d066db75daac2b46c12534826535ed593e4e33f7ebad48c1dbf20bfdfa85d",
+      "footnoteMarkersOmitted": [
+        8,
+        9,
+        10,
+        11,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-4",
+      "chapter": 5,
+      "number": 4,
+      "printedPages": [
+        256,
+        256
+      ],
+      "pdfPages": [
+        314,
+        314
+      ],
+      "text": "As the car (of the sun) shines, lighting up all quarters, above, below, and across, thus does that god, the holy, the adorable, being one, rule over all that has the nature of a germ.",
+      "textSha256": "543ef3949a19c4cb7579787dcb0b4679c2020e9b0e18c6aaf81e8ffda308cb5f",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-5",
+      "chapter": 5,
+      "number": 5,
+      "printedPages": [
+        256,
+        256
+      ],
+      "pdfPages": [
+        314,
+        314
+      ],
+      "text": "He, being one, rules over all and everything, so that the universal germ ripens its nature, diversifies all natures that can be ripened, and determines all qualities.",
+      "textSha256": "6307b0dbedf5a68f8976607174346305fe6da9173a20ef9baa2a0b164eda3bdc",
+      "footnoteMarkersOmitted": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-6",
+      "chapter": 5,
+      "number": 6,
+      "printedPages": [
+        256,
+        257
+      ],
+      "pdfPages": [
+        314,
+        315
+      ],
+      "text": "Brahmâ (Hira*n*yagarbha) knows this, which is hidden in the Upanishads, which are hidden in the Vedas, as the Brahma-germ. The ancient gods and poets who knew it, they became it and were immortal.",
+      "textSha256": "ba8c7ae2efe245226119f5f5a1e0d0e237ce420e48f55a916fe5f22048acae2c",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-7",
+      "chapter": 5,
+      "number": 7,
+      "printedPages": [
+        257,
+        257
+      ],
+      "pdfPages": [
+        315,
+        315
+      ],
+      "text": "But he who is endowed with qualities, and performs works that are to bear fruit, and enjoys the reward of whatever he has done, migrates through his own works, the lord of life, assuming all forms, led by the three Gu*n*as, and following the three paths.",
+      "textSha256": "95ab5421e281722ea55e195a127bbf07c20a20d62e8feae9f867b6ed8c4c8351",
+      "footnoteMarkersOmitted": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-8",
+      "chapter": 5,
+      "number": 8,
+      "printedPages": [
+        257,
+        257
+      ],
+      "pdfPages": [
+        315,
+        315
+      ],
+      "text": "That lower one also, not larger than a thumb, but brilliant like the sun, who is endowed with personality and thoughts, with the quality of mind and the quality of body, is seen small even like the point of a goad.",
+      "textSha256": "1f410b6b10d2347618d557e978bd136c6721840edfbfde5d7cee9a9610126756",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-9",
+      "chapter": 5,
+      "number": 9,
+      "printedPages": [
+        257,
+        257
+      ],
+      "pdfPages": [
+        315,
+        315
+      ],
+      "text": "That living soul is to be known as part of the hundredth part of the point of a hair, divided a hundred times, and yet it is to be infinite.",
+      "textSha256": "c7888bac889837e07216ed13cb2736a33647202f1796c5c625b0bd77e92f8d0f",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-10",
+      "chapter": 5,
+      "number": 10,
+      "printedPages": [
+        257,
+        257
+      ],
+      "pdfPages": [
+        315,
+        315
+      ],
+      "text": "It is not woman, it is not man, nor is it neuter; whatever body it takes, with that it is joined (only).",
+      "textSha256": "9d725811a502c9d03e64fa13f42289462e3a5f52d2ad601807adaebe88e10bf4",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-11",
+      "chapter": 5,
+      "number": 11,
+      "printedPages": [
+        257,
+        258
+      ],
+      "pdfPages": [
+        315,
+        316
+      ],
+      "text": "By means of thoughts, touching, seeing, and passions the incarnate Self assumes successively in various places various forms, in accordance with his deeds, just as the body grows when food and drink are poured into it.",
+      "textSha256": "02466dbf15d7324fe5f5dc6f1e552d75ab5201a8d280fce2026cf2967d419b33",
+      "footnoteMarkersOmitted": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-12",
+      "chapter": 5,
+      "number": 12,
+      "printedPages": [
+        258,
+        258
+      ],
+      "pdfPages": [
+        316,
+        316
+      ],
+      "text": "That incarnate Self, according to his own qualities, chooses (assumes) many shapes, coarse or subtile, and having himself caused his union with them, he is seen as another and another, through the qualities of his acts, and through the qualities of his body.",
+      "textSha256": "3cdc562b06428bb9d12d58a33a397dd54e5ef3d9f18136d18dabe47dbb04b41f",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-13",
+      "chapter": 5,
+      "number": 13,
+      "printedPages": [
+        258,
+        258
+      ],
+      "pdfPages": [
+        316,
+        316
+      ],
+      "text": "He who knows him who has no beginning and no end, in the midst of chaos, creating all things, having many forms, alone enveloping everything, is freed from all fetters.",
+      "textSha256": "0d29d06ddeee9bd93c54d7ebc18da4e7b30cd560756de8d5e33f298c88c0db4a",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-5-14",
+      "chapter": 5,
+      "number": 14,
+      "printedPages": [
+        258,
+        259
+      ],
+      "pdfPages": [
+        316,
+        317
+      ],
+      "text": "Those who know him who is to be grasped by the mind, who is not to be called the nest (the body), who makes existence and non-existence, the happy one (*S*iva), who also creates the elements, they have left the body.",
+      "textSha256": "bb6d67a3f7e478cb2882af28f46e1b0e8ce69fb37594cc5d98e51c9305dd760e",
+      "footnoteMarkersOmitted": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-1",
+      "chapter": 6,
+      "number": 1,
+      "printedPages": [
+        260,
+        260
+      ],
+      "pdfPages": [
+        318,
+        318
+      ],
+      "text": "Some wise men, deluded, speak of Nature, and others of Time (as the cause of everything); but it is the greatness of God by which this Brahma-wheel is made to turn.",
+      "textSha256": "3331d92e88e9b9480d44ec99d1ef8511728f67a32a7d7b2103362710e6a7c2b5",
+      "footnoteMarkersOmitted": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-2",
+      "chapter": 6,
+      "number": 2,
+      "printedPages": [
+        260,
+        260
+      ],
+      "pdfPages": [
+        318,
+        318
+      ],
+      "text": "It is at the command of him who always covers this world, the knower, the time of time, who assumes qualities and all knowledge, it is at his command that this work (creation) unfolds itself, which is called earth, water, fire, air, and ether;",
+      "textSha256": "ad0e4d8557c04b87b553275da3aa924cc60afc72136b88a5ad89c205eae88ecb",
+      "footnoteMarkersOmitted": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-3",
+      "chapter": 6,
+      "number": 3,
+      "printedPages": [
+        260,
+        260
+      ],
+      "pdfPages": [
+        318,
+        318
+      ],
+      "text": "He who, after he has done that work and rested again, and after he has brought together one essence (the self) with the other (matter), with one, two, three, or eight, with time also and with the subtile qualities of the mind,",
+      "textSha256": "730c4d2b4df802bfb3d6d78719ac2b367c3920d5ed6c3ed268683cce28f8f009",
+      "footnoteMarkersOmitted": [
+        5
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-4",
+      "chapter": 6,
+      "number": 4,
+      "printedPages": [
+        260,
+        260
+      ],
+      "pdfPages": [
+        318,
+        318
+      ],
+      "text": "Who, after starting the works endowed with (the three) qualities, can order all things, yet when, in the absence of all these, he has caused the destruction of the work, goes on, being in truth different (from all he has produced);",
+      "textSha256": "e49e4295e6cea29a9ef4d84335333d8228b5b7673a8e619107b7a9e08cd1ba27",
+      "footnoteMarkersOmitted": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-5",
+      "chapter": 6,
+      "number": 5,
+      "printedPages": [
+        261,
+        262
+      ],
+      "pdfPages": [
+        319,
+        320
+      ],
+      "text": "He is the beginning, producing the causes which unite (the soul with the body), and, being above the three kinds of time (past, present, future), he is seen as without parts, after we have first worshipped that adorable god, who has many forms, and who is the true source (of all things), as dwelling in our own mind.",
+      "textSha256": "a647d44448faf7be3a1dda27c4302fa6f573114bf249128f39c88509b84cd118",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-6",
+      "chapter": 6,
+      "number": 6,
+      "printedPages": [
+        262,
+        263
+      ],
+      "pdfPages": [
+        320,
+        321
+      ],
+      "text": "He is beyond all the forms of the tree (of the world) and of time, he is the other, from whom this world moves round, when one has known him who brings good and removes evil, the lord of bliss, as dwelling within the self, the immortal, the support of all.",
+      "textSha256": "45a65525c574af75dae2c3d2ae3c8f56895f47516d8474bc5cff2c870d8ad9d7",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-7",
+      "chapter": 6,
+      "number": 7,
+      "printedPages": [
+        263,
+        263
+      ],
+      "pdfPages": [
+        321,
+        321
+      ],
+      "text": "Let us know that highest great lord of lords, the highest deity of deities, the master of masters, the highest above, as god, the lord of the world, the adorable.",
+      "textSha256": "ff8f995c78f36b88465162ec364c6033ea55dc2cd11dd0bfc506911048f70cee",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-8",
+      "chapter": 6,
+      "number": 8,
+      "printedPages": [
+        263,
+        263
+      ],
+      "pdfPages": [
+        321,
+        321
+      ],
+      "text": "There is no effect and no cause known of him, no one is seen like unto him or better; his high power is revealed as manifold, as inherent, acting as force and knowledge.",
+      "textSha256": "cdbd55927513b7b13bb43a46ae594aa8e34dd6a56cdccf0749c6ef885b24ab2d",
+      "footnoteMarkersOmitted": []
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-9",
+      "chapter": 6,
+      "number": 9,
+      "printedPages": [
+        263,
+        263
+      ],
+      "pdfPages": [
+        321,
+        321
+      ],
+      "text": "There is no master of his in the world, no ruler of his, not even a sign of him. He is the cause, the lord of the lords of the organs, and there is of him neither parent nor lord.",
+      "textSha256": "b6b03c708c8697bb918314eeba1ab6a5bf799626a0e57ef138a2715e3d492f56",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-10",
+      "chapter": 6,
+      "number": 10,
+      "printedPages": [
+        263,
+        263
+      ],
+      "pdfPages": [
+        321,
+        321
+      ],
+      "text": "That only god who spontaneously covered himself, like a spider, with threads drawn from the first cause (pradhâna), grant us entrance into Brahman.",
+      "textSha256": "30113d4750ff138d399696166bf95065fb4d756bc8498cc2c02faceff1177096",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-11",
+      "chapter": 6,
+      "number": 11,
+      "printedPages": [
+        263,
+        264
+      ],
+      "pdfPages": [
+        321,
+        322
+      ],
+      "text": "He is the one God, hidden in all beings, all-pervading, the self within all beings, watching over all works, dwelling in all beings, the witness, the perceiver, the only one, free from qualities.",
+      "textSha256": "8e0aec911c66658c0fcb9c619dcf52320aab92ec4547bd5b21909ace4e591ece",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-12",
+      "chapter": 6,
+      "number": 12,
+      "printedPages": [
+        264,
+        264
+      ],
+      "pdfPages": [
+        322,
+        322
+      ],
+      "text": "He is the one ruler of many who (seem to act, but really do) not act; he makes the one seed manifold. The wise who perceive him within their self, to them belongs eternal happiness, not to others.",
+      "textSha256": "69856fe7dfc58d9bbeb9d2e1646821b488b1a80cdcc649814f271ac8370c1009",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-13",
+      "chapter": 6,
+      "number": 13,
+      "printedPages": [
+        264,
+        264
+      ],
+      "pdfPages": [
+        322,
+        322
+      ],
+      "text": "He is the eternal among eternals, the thinker among thinkers, who, though one, fulfils the desires of many. He who has known that cause which is to be apprehended by *S*âṅkhya (philosophy) and Yoga (religious discipline), he is freed from all fetters.",
+      "textSha256": "2a1a684770320fd445094cb872931c7d57c287a544b8069ce42acef7ea02c087",
+      "footnoteMarkersOmitted": [
+        4
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-14",
+      "chapter": 6,
+      "number": 14,
+      "printedPages": [
+        265,
+        265
+      ],
+      "pdfPages": [
+        323,
+        323
+      ],
+      "text": "The sun does not shine there, nor the moon and the stars, nor these lightnings, and much less this fire. When he shines, everything shines after him; by his light all this is lightened.",
+      "textSha256": "0d303cec8819f28cf9ea322474b270c861641a27b979a253c56b7f71835575b2",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-15",
+      "chapter": 6,
+      "number": 15,
+      "printedPages": [
+        265,
+        265
+      ],
+      "pdfPages": [
+        323,
+        323
+      ],
+      "text": "He is the one bird in the midst of the world; he is also (like) the fire (of the sun) that has set in the ocean. A man who knows him truly, passes over death; there is no other path to go.",
+      "textSha256": "0e28e8de877306ca440951717c4753412c64fd4813cf56baeb835a099017fe73",
+      "footnoteMarkersOmitted": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-16",
+      "chapter": 6,
+      "number": 16,
+      "printedPages": [
+        265,
+        265
+      ],
+      "pdfPages": [
+        323,
+        323
+      ],
+      "text": "He makes all, he knows all, the self-caused, the knower, the time of time (destroyer of time), who assumes qualities and knows everything, the master of nature and of man, the lord of the three qualities (gu*n*a), the cause of the bondage, the existence, and the liberation of the world.",
+      "textSha256": "6777cd887ce92987b2f4ded02dec33783f33bbb4dfde89740716bd992e677f76",
+      "footnoteMarkersOmitted": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-17",
+      "chapter": 6,
+      "number": 17,
+      "printedPages": [
+        265,
+        265
+      ],
+      "pdfPages": [
+        323,
+        323
+      ],
+      "text": "He who has become that, he is the immortal, remaining the lord, the knower, the ever-present guardian of this world, who rules this world for ever, for no one else is able to rule it.",
+      "textSha256": "ca2c7a6fbcaab9f16891c5ed2527d563fad114021598719217f8956b78031237",
+      "footnoteMarkersOmitted": [
+        7
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-18",
+      "chapter": 6,
+      "number": 18,
+      "printedPages": [
+        265,
+        266
+      ],
+      "pdfPages": [
+        323,
+        324
+      ],
+      "text": "Seeking for freedom I go for refuge to that God who is the light of his own thoughts, he who first creates Brahman (m.) and delivers the Vedas to him;",
+      "textSha256": "8c860ad7a13d6bd47ca92c2f2d29d934772b2d4791a23d4d59f376b926fab07f",
+      "footnoteMarkersOmitted": [
+        8,
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-19",
+      "chapter": 6,
+      "number": 19,
+      "printedPages": [
+        266,
+        266
+      ],
+      "pdfPages": [
+        324,
+        324
+      ],
+      "text": "Who is without parts, without actions, tranquil, without fault, without taint, the highest bridge to immortality—like a fire that has consumed its fuel.",
+      "textSha256": "a6445d8288344ffb2e4d4075efe585cd4ce04c8ee3208c0ab0b14efdb3408535",
+      "footnoteMarkersOmitted": [
+        2
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-20",
+      "chapter": 6,
+      "number": 20,
+      "printedPages": [
+        266,
+        266
+      ],
+      "pdfPages": [
+        324,
+        324
+      ],
+      "text": "Only when men shall roll up the sky like a hide, will there be an end of misery, unless God has first been known.",
+      "textSha256": "693369397622e870bc913eb309939651db8753f50265439b7c8305a3941f76b9",
+      "footnoteMarkersOmitted": [
+        3
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-21",
+      "chapter": 6,
+      "number": 21,
+      "printedPages": [
+        266,
+        266
+      ],
+      "pdfPages": [
+        324,
+        324
+      ],
+      "text": "Through the power of his penance and through the grace of God has the wise *S*vetâ*s*vatara truly proclaimed Brahman, the highest and holiest, to the best of ascetics, as approved by the company of *Ri*shis.",
+      "textSha256": "2129be7f7dc5ba7295007a67544abed9fa72ae9848c7f433c4c6a9ad47e873b6",
+      "footnoteMarkersOmitted": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-22",
+      "chapter": 6,
+      "number": 22,
+      "printedPages": [
+        267,
+        267
+      ],
+      "pdfPages": [
+        325,
+        325
+      ],
+      "text": "This highest mystery in the Vedânta, delivered in a former age, should not be given to one whose passions have not been subdued, nor to one who is not a son, or who is not a pupil.",
+      "textSha256": "7a07b133a82500542f92751b5a0879bbe285c5e40e304d24622f5272d51ea22b",
+      "footnoteMarkersOmitted": [
+        1
+      ]
+    },
+    {
+      "id": "shvetashvatara-upanishad-muller-1884-6-23",
+      "chapter": 6,
+      "number": 23,
+      "printedPages": [
+        267,
+        267
+      ],
+      "pdfPages": [
+        325,
+        325
+      ],
+      "text": "If these truths have been told to a high-minded man, who feels the highest devotion for God, and for his Guru as for God, then they will shine forth,—then they will shine forth indeed.",
+      "textSha256": "0d0277f64e09213fe3358e1e740aaadc659cb2c3eef4e9492642f5d9fbdcadbd",
+      "footnoteMarkersOmitted": []
+    }
+  ]
+}

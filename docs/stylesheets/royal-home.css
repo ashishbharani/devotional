@@ -180,6 +180,14 @@ html.abp-still .hdc-threshold.udhc-hero::after { animation:none!important; }
 }
 .hdc-library-query input { flex: 1 1 11rem; min-width: 0; max-width: 29rem; }
 .hdc-library-query button { cursor: pointer; }
+/* Native selection stays readable and touch-accessible at every width. */
+.hdc-library-access-facet { margin-block-start:.65rem; min-width:0; }
+.hdc-library-access-facet select {
+  display:block; width:100%; max-width:29rem; min-height:44px; margin-block-start:.3rem;
+  border:1px solid var(--abp-ink-3); border-radius:8px; background:var(--abp-paper);
+  color:var(--abp-ink); padding:.35rem .55rem; font:inherit;
+}
+.hdc-library-access-facet p { margin:.35rem 0; color:var(--abp-ink-2); font-size:.82em; overflow-wrap:anywhere; }
 .hdc-library-guide nav { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hdc-library-guide nav a { align-content: center; text-decoration: underline; }
 .hdc-library-guide :focus-visible { outline: 3px solid var(--abp-link); outline-offset: 2px; }

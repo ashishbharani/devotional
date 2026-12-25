@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_loaded_books=load_books()
+all_current_with_muller=load_books()
+assert len(all_current_with_muller)==31 and all_current_with_muller[-1]["id"]=="shvetashvatara-upanishad-muller-1884"
+all_loaded_books=all_current_with_muller[:-1]
 assert len(all_loaded_books)==30 and all_loaded_books[-1]["id"]=="kaushitaki-upanishad-cowell-1861"
 all_current_books=all_loaded_books[:-1]
 assert len(all_current_books)==29 and all_current_books[-1]["id"]=="paduka-panchaka"
@@ -180,3 +182,38 @@ for mutation in ('digest','text','extent','rights'):
     except ValueError:pass
     else:raise AssertionError('Tampered Cowell translation passed')
 print('PASS Cowell 1861 exact standalone English edition: 49 paragraphs, four chapter routes, retained IDs, source locators, explicit historical scope, no audio/parallel claim, tamper rejection')
+
+from hooks.reader_corpus_muller1884 import (
+    SLUG as MULLER, SOURCE as MULLER_WITNESS, project as project_muller,
+    validate as validate_muller,
+)
+muller=all_current_with_muller[-1]
+expected, locators=project_muller((ROOT/'data/reader-additions'/MULLER_WITNESS).read_bytes())
+assert expected=={k:muller[k] for k in expected}
+old=saved_passage_index(all_loaded_books);new=saved_passage_index(all_current_with_muller)
+assert new['routes'][:len(old['routes'])]==old['routes']
+assert all(new['passages'][k]==v for k,v in old['passages'].items())
+assert (len(new['routes'])-len(old['routes']),len(new['passages'])-len(old['passages']))==(6,113)
+assert [len(p['passages']) for p in pages(muller)]==[16,17,21,22,14,23]
+assert authentic.coverage_for_book(muller,pages(muller))['state']=='unavailable'
+assert not any(v['reviewedPassages'] for v in review_inventory(all_current_with_muller)['books'][MULLER]['languages'].values())
+for page in pages(muller):
+    body=render(muller,page,pages(muller))
+    assert 'Historical English translation reader' in body and 'lang="en" translate="no"' in body
+    assert 'data-reader-historical-english' in body
+    assert 'data-reader-parallel-controls' not in body and 'data-reader-listen' not in body
+    assert body.count('data-reader-passage-source')==len(page['passages'])
+    for passage in page['passages']:
+        assert passage['id'] in body and hashlib.sha256(passage['text'].encode()).hexdigest() in body
+        assert all(f'#page={q}' in body for q in locators[passage['id']][1])
+assert 'separate 1917 Sanskrit edition' in contents(muller)
+for mutation in ('digest','text','extent','rights'):
+    edition=copy.deepcopy(muller['edition']); altered=copy.deepcopy(expected)
+    if mutation=='digest':edition['sourceSha256']='0'*64
+    elif mutation=='text':altered['chapters'][0]['passages'][3]['text']+=' altered'
+    elif mutation=='extent':altered['chapters'][-1]['passages'].pop()
+    else:edition['licenseUrl']='https://creativecommons.org/licenses/by/4.0/'
+    try:validate_muller(altered,edition,ROOT/'data/reader-additions')
+    except ValueError:pass
+    else:raise AssertionError('Tampered Müller translation passed')
+print('PASS Müller 1884 historical English: 113 numbered passages, six chapters, source locators, distinct historical edition, no aligned/audio claim and tamper rejection')

@@ -62,6 +62,12 @@ try {
       assert.equal(historical.language,'en');
       assert.deepEqual(historical.translations,[]);
     }
+    const muller=metadata.find(row=>row.id==='shvetashvatara-upanishad-muller-1884');
+    if(existsSync(resolve('data/reader-additions/shvetashvatara-upanishad-muller-1884.json')))assert.ok(muller,'Müller historical English edition must be discoverable');
+    if(muller){
+      assert.equal(muller.language,'en');
+      assert.deepEqual(muller.translations,[]);
+    }
     await input.fill('Gītā');
     assert.ok((await ids(page)).includes('bhagavad-gita'));
     await input.fill('bharata maha');
