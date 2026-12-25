@@ -12,6 +12,12 @@ PATCHES = (
     # Subscribe to the shared index only after a non-empty highlight parameter.
     (b'z([t,r.pipe(Q(we()),g(o=>!!o.searchParams.get("h")))])',
      b'r.pipe(Q(we()),g(o=>!!o.searchParams.get("h")),b(n=>t.pipe(m(o=>[o,n]))))'),
+    # Material 9.7.7 observes keyup and focus but not input. A paste, speech
+    # input or browser fill after the lazy worker is ready otherwise never
+    # reaches native documentation search until another key is pressed.
+    # Keep the original triggers and distinct-value filtering.
+    (b'L(t.pipe(Re(zt)),h(e,"keyup"),o).pipe(m(()=>e.value),Y())',
+     b'L(t.pipe(Re(zt)),h(e,"keyup"),h(e,"input"),o).pipe(m(()=>e.value),Y())'),
     # Origin-local root paths survive instant pushState. Reassigning a loaded
     # stylesheet's href would otherwise request the same shared CSS twice.
     (b't[r]=t[r];break}}return $(e)}function bs(e)',

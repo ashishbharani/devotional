@@ -39,6 +39,16 @@ try{
   },width,{polling:100});
   assert.equal(await input.inputValue(),'Ganesha');assert.equal(await input.evaluate(el=>el===document.activeElement),true,'search focus survives keyboard-sized viewport reduction');
   await page.locator('.md-search-result__list a[href]').first().waitFor();
+  // The worker is now definitely ready. A second input-only edit covers
+  // paste/dictation/fill (no keyup), including when the native results are
+  // already mounted. Wait for the actual new native result, not optional
+  // universal suggestions or the stale first result.
+  await input.fill('panchang');
+  await page.locator('.md-search-result__list a[href*="h=panchang"]').first().waitFor();
+  assert.equal(await input.inputValue(),'panchang');
+  assert.equal(await input.evaluate(el=>el===document.activeElement),true);
+  assert.equal(await page.locator('#__search').isChecked(),true);
+
   await page.screenshot({path:`work/mobile-keyboard/search-${width}-${theme}.png`});
   await page.keyboard.press('Escape');if(await page.locator('#__search').isChecked())await page.keyboard.press('Escape');assert.equal(await page.locator('#__search').isChecked(),false);
   const compact=await page.locator('.abp-menu-toggle').isVisible();
