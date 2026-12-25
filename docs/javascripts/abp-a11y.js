@@ -201,8 +201,15 @@
     else if (event.target.closest?.('label[for="__search"]') ||
         !document.querySelector(".md-search")?.contains(event.target)) searchOpener = null;
   }, true);
+  function syncSearchScrollFocus() {
+    const toggle = document.getElementById("__search");
+    const scroll = document.querySelector(".md-search__scrollwrap");
+    if (toggle && scroll) scroll.tabIndex = toggle.checked ? 0 : -1;
+  }
   document.addEventListener("change", (event) => {
-    if (event.target.id === "__search" && !event.target.checked) searchOpener = null;
+    if (event.target.id !== "__search") return;
+    syncSearchScrollFocus();
+    if (!event.target.checked) searchOpener = null;
   });
   document.addEventListener("keydown", (event) => {
     const opener = event.target.closest?.(searchOpenerSelector);
@@ -288,6 +295,7 @@
     }
     document.querySelectorAll('.md-header__option label[for^="__palette"]').forEach(label => compactWords(label, "displayOptions", "Display options"));
     enhanceSearchClear(search);
+    syncSearchScrollFocus();
     document.querySelectorAll(".md-logo img, .md-header__button.md-logo img").forEach((i) => i.setAttribute("alt", ""));
     const drawer = document.querySelector('label.md-header__button[for="__drawer"]');
     if (drawer && !drawer.querySelector(".abp-sr")) drawer.insertAdjacentHTML("beforeend", `<span class="abp-sr" data-i18n="menu">${t("menu")}</span>`);

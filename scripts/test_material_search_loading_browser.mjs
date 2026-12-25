@@ -110,6 +110,12 @@ try {
       await focusPage.goto(base+'find/',{waitUntil:'load'});
       const opener = focusPage.locator('label.md-header__button[for="__search"]');
       const queryBox = focusPage.locator('.md-search__input');
+      const scrollArea = focusPage.locator('.md-search__scrollwrap');
+      assert.equal(await scrollArea.getAttribute('tabindex'),'-1','Closed search must not expose an invisible scroll tab stop');
+      for(let step=0;step<12;step++){
+        await focusPage.keyboard.press('Tab');
+        assert.equal(await focusPage.evaluate(()=>!document.getElementById('__search').checked && document.activeElement.matches('.md-search__scrollwrap')),false,'No keyboard focus on the closed search scroll area');
+      }
       const mobile = await opener.isVisible();
       const previous = mobile ? opener : focusPage.locator('.md-header__inner a.md-logo').first();
       for (const gesture of (mobile ? ['Enter','tap','Space'] : ['click','click'])) {
@@ -118,8 +124,14 @@ try {
         else { await previous.focus(); await queryBox.click(); }
         await queryBox.fill('gita');
         await focusPage.waitForFunction(() => document.getElementById('__search').checked);
-        await queryBox.press('Escape');
+        assert.equal(await scrollArea.getAttribute('tabindex'),'0','Open search retains its native scroll focus');
+        await focusPage.locator('.md-search-result__list a[href]').first().waitFor({timeout:20000});
+        await focusPage.keyboard.press('ArrowDown');
+        assert.equal(await focusPage.locator(':focus').evaluate(el=>el.matches('.md-search-result__link, .md-search-result__more summary')),true,'Native search arrow-key result access');
+        assert.equal(await focusPage.locator('#__search').isChecked(),true,'Arrow-key result navigation must keep search open');
+        await focusPage.keyboard.press('Escape');
         await focusPage.waitForFunction(() => !document.getElementById('__search').checked);
+        assert.equal(await scrollArea.getAttribute('tabindex'),'-1','Closed search removes invisible scroll focus again');
         await focusPage.locator(':focus').and(previous).waitFor({state:'attached',timeout:4000});
         assert.equal(await queryBox.inputValue(),'gita');
       }

@@ -8,3 +8,13 @@
   border: 1px solid var(--abp-ink-3); border-radius: 8px;
 }
 .hdc-reader-catalogue-filter [data-reader-catalogue-status] { margin: .4rem 0 0; }
+
+/* Local reading history uses the same disclosure surface and comfortable targets. */
+.hdc-reader-recent[hidden] { display:none !important; }
+.hdc-reader-recent ul { display:grid; gap:.45rem; margin:.55rem 0; padding:0; list-style:none; }
+.hdc-reader-recent li { margin:0; min-width:0; }
+.hdc-reader-recent li a, .hdc-reader-recent-manage {
+  display:flex; align-items:center; min-height:44px; overflow-wrap:anywhere;
+}
+.hdc-reader-recent li small { display:block; color:var(--abp-ink); }
+.hdc-reader-recent summary { min-height:44px; }
