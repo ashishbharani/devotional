@@ -25,6 +25,9 @@ for(const name of shardNames){
  if(shard.language==='sa'){
   const [license,url]=shard.book==='kaivalya-upanishad'?['Public domain (historical Sanskrit text)','https://creativecommons.org/publicdomain/mark/1.0/']:['aitareya-upanishad','isha-upanishad','kena-upanishad','mundaka-upanishad'].includes(shard.book)?['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']:['CC0 1.0 Universal','https://creativecommons.org/publicdomain/zero/1.0/'];
   assert.equal(shard.edition.license,license);assert.equal(shard.edition.licenseUrl,url);
+ }else if(shard.language==='sa-Latn'){
+  assert.equal(shard.edition.license,'CC BY-NC-SA 4.0');
+  assert.equal(shard.edition.licenseUrl,'https://creativecommons.org/licenses/by-nc-sa/4.0/');
  }else{
   assert.equal(shard.edition.license,'CC BY-SA 4.0');
   assert.equal(shard.edition.licenseUrl,'https://creativecommons.org/licenses/by-sa/4.0/');
@@ -45,11 +48,12 @@ for(const name of shardNames){
  }
  regional.push({name,shard});
 }
-assert.equal(regional.length,16);
-assert.equal(regional.filter(x=>x.shard.language!=="sa").reduce((n,x)=>n+x.shard.total,0),1921);
+assert.equal(regional.length,19);
+assert.equal(regional.filter(x=>!["sa","sa-Latn"].includes(x.shard.language)).reduce((n,x)=>n+x.shard.total,0),1921);
 assert.equal(regional.filter(x=>x.shard.language==="sa").reduce((n,x)=>n+x.shard.total,0),315);
-assert.equal(seen.size,2057);
-const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok','kaivalya-upanishad','narayana-upanishad','shvetashvatara-upanishad','aitareya-upanishad','isha-upanishad','kena-upanishad','mundaka-upanishad'].map(book=>{
+assert.equal(regional.filter(x=>x.shard.language==="sa-Latn").reduce((n,x)=>n+x.shard.total,0),237);
+assert.equal(seen.size,2293);
+const sample=['tiruppavai','gunamala','adhyatma-ramayanam-kilippattu','manache-shlok','kaivalya-upanishad','narayana-upanishad','shvetashvatara-upanishad','aitareya-upanishad','isha-upanishad','kena-upanishad','mundaka-upanishad','katha-upanishad','prashna-upanishad','taittiriya-upanishad'].map(book=>{
  const choice=regional.find(x=>x.shard.book===book);
  const entry=choice.shard.openings.find(row=>{
   const query=normalizeRegional(row[4]).split(' ').slice(0,2).join(' ');
@@ -133,7 +137,7 @@ try {
    const before=requests.length;
    await select.selectOption('assets/reader-openings/'+name);
    assert.equal(requests.length,before,'selecting a scope must not fetch');
-   await input.fill('Latin words');await input.press('Enter');
+   await input.fill(shard.language==='sa-Latn'?'देव भाषा':'Latin words');await input.press('Enter');
    await status.getByText(/Enter at least two original words/).waitFor();assert.equal(requests.length,before);
    if(width===320 && shard.book==='tiruppavai'){
     block=true;await input.fill(query);await input.press('Enter');
@@ -141,7 +145,7 @@ try {
     assert.equal(requests.length,before+1);block=false;
    }
    const expected=requests.length;
-   await input.fill(query);await input.press('Enter');
+   await input.fill(query.normalize('NFD'));await input.press('Enter');
    const result=panel.locator('li a[href$="/reader/'+entry[1]+'#'+entry[2]+'"]');
    await result.waitFor();
    assert.equal(requests.length,expected+1);

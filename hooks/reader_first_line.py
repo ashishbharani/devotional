@@ -63,6 +63,19 @@ SANSKRIT_REUSE = {
     "kena-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/407400"),
     "mundaka-upanishad": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "https://sa.wikisource.org/wiki/Special:PermanentLink/415828"),
 }
+# The three source IAST editions remain Roman-script source witnesses.
+# No generated transliteration or accent folding.
+ROMAN = {
+    "katha-upanishad": ("Sanskrit (source IAST)", "sa-Latn", None, None, False),
+    "prashna-upanishad": ("Sanskrit (source IAST)", "sa-Latn", None, None, False),
+    "taittiriya-upanishad": ("Sanskrit (source IAST)", "sa-Latn", None, None, False),
+}
+ROMAN_REUSE = {
+    "katha-upanishad": ("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/", "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kathopaniSad.xml"),
+    "prashna-upanishad": ("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/", "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_praznopaniSad-comm.xml"),
+    "taittiriya-upanishad": ("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/", "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_taittirIyopaniSad-zaMkarabhASya.xml"),
+}
+ROMAN_WORDS = re.compile(r"[A-Za-zāīūṛṝḷḹṅñṭḍṇśṣṃḥṁĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂḤṀ]+(?: [A-Za-zāīūṛṝḷḹṅñṭḍṇśṣṃḥṁĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂḤṀ]+)+\Z")
 REGIONAL_MAX_BYTES = 167 * 1024  # no shard larger than the existing 2-book index
 
 
@@ -82,7 +95,9 @@ def regional_opening(text, low, high):
             return None
         first = first[:end].rstrip()
     key = regional_key(first)
-    if len(key.split()) < 2 or not all(low <= ord(c) <= high or c in " \u200c\u200d" for c in key):
+    if low is None and not ROMAN_WORDS.fullmatch(key):
+        return None
+    if low is not None and (len(key.split()) < 2 or not all(low <= ord(c) <= high or c in " \u200c\u200d" for c in key)):
         return None
     return first
 
@@ -90,7 +105,7 @@ def regional_opening(text, low, high):
 def regional_opening_indexes(books):
     """Return content-addressed shards and exact matching Find selections."""
     found = {}
-    scopes = {**REGIONAL, **SANSKRIT}
+    scopes = {**REGIONAL, **SANSKRIT, **ROMAN}
     for book in books:
         slug = book["id"]
         if slug not in scopes:
@@ -100,8 +115,9 @@ def regional_opening_indexes(books):
             raise ValueError(f"Unexpected original-script edition: {slug}")
         edition = book.get("edition", {})
         credits = {name: edition.get(name) for name in ("credit", "sourceUrl", "license", "licenseUrl", "sourceSha256", "sha256")}
-        reuse = ((credits["license"], credits["licenseUrl"], credits["sourceUrl"]) == SANSKRIT_REUSE[slug]
-                 if slug in SANSKRIT else
+        reuse_terms = {**SANSKRIT_REUSE, **ROMAN_REUSE}
+        reuse = ((credits["license"], credits["licenseUrl"], credits["sourceUrl"]) == reuse_terms[slug]
+                 if slug in reuse_terms else
                  credits["license"] == "CC BY-SA 4.0"
                  and credits["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/4.0/"
                  and isinstance(credits["sourceUrl"], str)
@@ -145,7 +161,7 @@ def regional_opening_indexes(books):
             found[slug].append({"path": path, "body": raw, "integrity": "sha256-" + base64.b64encode(digest).decode("ascii"),
                                 "title": book["title"], "language": language, "lang": lang, "range": number,
                                 "range_title": row["title"], "indexed": len(data["openings"]), "total": row["total"], "slug": slug})
-    if not REGIONAL.keys() <= found.keys() or (found.keys() & SANSKRIT.keys() and not SANSKRIT.keys() <= found.keys()):
+    if not REGIONAL.keys() <= found.keys() or (found.keys() & SANSKRIT.keys() and not SANSKRIT.keys() <= found.keys()) or (found.keys() & ROMAN.keys() and not ROMAN.keys() <= found.keys()):
         raise ValueError("Opening lookup requires complete enabled edition groups")
     return [shard for slug in scopes if slug in found for shard in found[slug]]
 
@@ -172,6 +188,11 @@ def first_line_markup(regional=()):
             stotal = sum(row["total"] for row in sanskrit)
             sindex = sum(row["indexed"] for row in sanskrit)
             report += f'<p>Seven Sanskrit Upanishads: {sindex:,} of {stotal:,} reading-unit openings indexed; {stotal-sindex:,} short or unsupported openings are not indexed.</p>'
+        roman = [row for row in regional if row["slug"] in ROMAN]
+        if roman:
+            rtotal = sum(row["total"] for row in roman)
+            rindex = sum(row["indexed"] for row in roman)
+            report += f'<p>Three source IAST Upanishads: {rindex:,} of {rtotal:,} reading-unit openings indexed; {rtotal-rindex:,} short or unsupported openings are not indexed. Search the source spelling and diacritics, not a newly generated transliteration.</p>'
     module = (Path(__file__).resolve().parent.parent / "docs/javascripts/reader-first-line.mjs").read_bytes()
     module_hash = hashlib.sha256(module).digest()
     module_tag = ('<script type="module" src="../javascripts/reader-first-line.mjs?v=' + module_hash.hex()
