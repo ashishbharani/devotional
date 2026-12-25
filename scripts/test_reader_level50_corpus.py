@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-complete_books=load_books()
+all_current_books=load_books()
+assert len(all_current_books)==29 and all_current_books[-1]["id"]=="paduka-panchaka"
+complete_books=all_current_books[:-1]
 assert len(complete_books)==28 and complete_books[-1]["id"]=="shvetashvatara-upanishad"
 all_books=complete_books[:-1]
 assert len(all_books)==27 and all_books[-1]["id"]=="narayana-upanishad"
@@ -115,3 +117,29 @@ for mutation in ('digest','text','extent','rights'):
     except ValueError:pass
     else:raise AssertionError('Tampered Shvetashvatara source passed')
 print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, no translation/audio claim, tamper rejection')
+
+from hooks.reader_corpus_paduka1924 import SLUG as PADUKA, SOURCE as PADUKA_SOURCE, WITNESS_HASH as PADUKA_HASH, PAGES as PADUKA_PAGES, LEAVES as PADUKA_LEAVES, URL as PADUKA_URL, project as project_paduka, validate as validate_paduka
+book=all_current_books[-1]; raw=(ROOT/'data/reader-additions'/PADUKA_SOURCE).read_bytes(); assert hashlib.sha256(raw).hexdigest()==PADUKA_HASH
+expected,locators=project_paduka(raw); assert expected=={k:book[k] for k in expected}
+old=saved_passage_index(complete_books); new=saved_passage_index(all_current_books)
+assert new['routes']==old['routes']+[['reader/paduka-panchaka/chapter-1/','Paduka Panchaka']]
+assert all(new['passages'][k]==v for k,v in old['passages'].items()) and len(new['passages'])-len(old['passages'])==7
+assert not any(v['reviewedPassages'] for v in review_inventory(all_current_books)['books'][PADUKA]['languages'].values())
+assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
+assert len(pages(book))==1 and len(pages(book)[0]['passages'])==7
+body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==7 and body.count('data-reader-passage ')==7
+assert '1924 printed source' in body and 'pagination inferred' in body and 'edition-sources-level50.json' in body
+for passage,p,l in zip(pages(book)[0]['passages'],PADUKA_PAGES,PADUKA_LEAVES):
+    assert locators[passage['id']]==(p,l) and f'{PADUKA_URL}/page/n{l}/mode/1up' in body
+    assert hashlib.sha256(passage['text'].encode()).hexdigest() in body
+    assert '<br>'.join(html.escape(row) for row in passage['text'].split('\n')) in body
+for mutation in ('digest','text','extent','rights'):
+    edition=copy.deepcopy(book['edition']); altered=copy.deepcopy(expected)
+    if mutation=='digest': edition['sourceSha256']='0'*64
+    elif mutation=='text': altered['chapters'][0]['passages'][3]['text']+=' अ'
+    elif mutation=='extent': altered['chapters'][0]['passages'].pop()
+    else: edition['licenseUrl']='https://creativecommons.org/licenses/by/4.0/'
+    try: validate_paduka(altered,edition,ROOT/'data/reader-additions')
+    except ValueError: pass
+    else: raise AssertionError('Tampered Paduka source passed')
+print('PASS Paduka Panchaka separate exact 1924 seven numbered verses, seven source locators, earlier IDs unchanged, no translation/audio claim, tamper rejection')

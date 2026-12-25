@@ -70,6 +70,30 @@
       "editionNumber": 11,
       "numberedPassages": 113,
       "ancillaryUnits": 17
+    },
+    "paduka-panchaka": {
+      "languageLabel": "Original Sanskrit in Devanagari script",
+      "credit": "Arthur Avalon (ed. and translator), The Serpent Power, second revised edition, Ganesh & Co., Madras, 1924; separately paginated Sanskrit appendix, seven numbered mūla verses",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.283748",
+      "sourceFile": "paduka-panchaka-print-witness.json",
+      "sourceSha256": "e635eeb62508bd2ceb1909a46a4109e1b594683909c5fe712572ac0988d8a169",
+      "license": "Public domain (historical Sanskrit text)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "Complete seven numbered original root verses in this 1924 Madras print, not the 1913 Calcutta edition, an added introductory verse from another witness, or the accompanying commentary. Two independent visual readings agree on all seven units; historic printed dots and line-break hyphens retained, vocalic-l glyph represented in Unicode. Verse 4 and 6 retain the distinct 1924 readings. First printed page 101 inferred from adjacent pagination; exact archive image leaf 669 is identified. No translation or recording included. The separate external Library edition remains available.",
+      "download": "paduka-panchaka.json",
+      "sha256": "77dec187054a8d40ab7cc56f9d30d093a70461e8962dcd72cb92c3a2ae62a73f",
+      "displayScript": "source",
+      "printedPages": [
+        101,
+        103,
+        105,
+        107,
+        109,
+        110,
+        114
+      ],
+      "numberedPassages": 7,
+      "ancillaryUnits": 0
     }
   }
 }
