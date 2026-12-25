@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
 ADDITIONS = ROOT / "data" / "reader-additions"
+HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884}
+
 
 
 def additions_enabled():
@@ -106,7 +108,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", "kaushitaki-upanishad-cowell-1861"}:
+    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -170,7 +172,7 @@ def load_books():
             raise ValueError("Unapproved historical print witness: " + slug)
         if edition["license"] == "CC0 1.0 Universal" and slug not in {"narayana-upanishad", "shvetashvatara-upanishad"}:
             raise ValueError("Unapproved CC0 proofing witness: " + slug)
-        if edition["license"] == "Public domain (historical English translation)" and slug != "kaushitaki-upanishad-cowell-1861":
+        if edition["license"] == "Public domain (historical English translation)" and slug not in HISTORICAL_ENGLISH:
             raise ValueError("Unapproved historical English print witness: " + slug)
         raw = (ADDITIONS / edition["download"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != edition["sha256"]:
@@ -179,7 +181,7 @@ def load_books():
         if (book["schema"] != 1 or book["id"] != slug or book["language"] not in {"awa", "sa-Latn", "sa", "ta", "mr", "as", "ml", "en"}
                 or not book["chapters"]):
             raise ValueError("Unexpected Reader addition schema: " + slug)
-        if (book["language"] == "en") != (slug == "kaushitaki-upanishad-cowell-1861"):
+        if (book["language"] == "en") != (slug in HISTORICAL_ENGLISH):
             raise ValueError("Unapproved standalone English edition: " + slug)
         ids = []
         for number, chapter in enumerate(book["chapters"], 1):
@@ -201,6 +203,8 @@ def load_books():
             from hooks.reader_corpus_paduka1924 import validate
         elif slug == "kaushitaki-upanishad-cowell-1861":
             from hooks.reader_corpus_cowell1861 import validate
+        elif slug == "shvetashvatara-upanishad-muller-1884":
+            from hooks.reader_corpus_muller1884 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -445,7 +449,8 @@ def hub(external_resources=""):
                     for code, item in row["languages"].items() if item["reviewedPassages"]]
         status = "; ".join(reviewed) if reviewed else "No reviewed translation hosted"
         edition_status = ('<p data-reader-edition-status><strong>Historical English translation hosted here.</strong> '
-                          'Four chapters, 49 numbered paragraphs; not aligned to Sanskrit.</p>'
+                          + html.escape(quantity_label(len(book["chapters"]), "chapter") + ", " +
+                                        quantity_label(row["sourcePassages"], "numbered passage") + "; not aligned to Sanskrit.") + "</p>"
                           if book["language"] == "en" else
                           '<p data-reader-edition-status><strong>Original text hosted here.</strong> '
                           + html.escape(status) + '.</p>')
@@ -478,7 +483,7 @@ def hub(external_resources=""):
         row = inventory[book["id"]]
         coverage = [f'{labels[code]}: {value["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages'
                     for code, value in row["languages"].items() if value["reviewedPassages"]]
-        status = ("Historical English translation: 49 numbered paragraphs; separate edition, not aligned"
+        status = ("Historical English translation: " + quantity_label(row["sourcePassages"], "numbered passage") + "; separate edition, not aligned"
                   if book["language"] == "en" else "; ".join(coverage) or "No reviewed on-site passage translations yet")
         out.append(f'<li><strong>{html.escape(book["title"])}</strong> · {html.escape(status)}</li>')
     out.append('</ul></details><p>Open chapters online before reading them offline.</p></section>')
@@ -497,8 +502,13 @@ def contents(book):
     if projected_sanskrit(book):
         out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
     if book["language"] == "en":
-        out.append('<p>Read all 49 numbered English translation paragraphs as printed in 1861. '
+        count = sum(len(chapter["passages"]) for chapter in book["chapters"])
+        out.append(f'<p>Read all {count} numbered English translation passages as printed in {HISTORICAL_ENGLISH[book["id"]]}. '
                    'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
+    if book["id"] == "shvetashvatara-upanishad" and "shvetashvatara-upanishad-muller-1884" in addition_metadata():
+        out.append('<p><a href="../shvetashvatara-upanishad-muller-1884/">Read Müller’s separate 1884 historical English translation</a>. Numbering follows its own edition.</p>')
+    if book["id"] == "shvetashvatara-upanishad-muller-1884":
+        out.append('<p><a href="../shvetashvatara-upanishad/">Read the separate 1917 Sanskrit edition</a>. No paragraph-by-paragraph alignment is implied.</p>')
     out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
     for chapter in book['chapters']:
@@ -763,7 +773,7 @@ def passage_markup(book, text, reference, language, css, opening=False):
 
     def paragraph(content, lang, style, attributes=""):
         lines = "<br>".join(esc(line) for line in content.split("\n"))
-        if book["id"] == "kaushitaki-upanishad-cowell-1861":
+        if book["id"] in HISTORICAL_ENGLISH:
             # Only source-witness asterisk pairs encode typographic emphasis.
             lines = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", lines)
         if lang == "sa-Deva":
@@ -838,6 +848,8 @@ def render(book, page, all_pages, meanings=None):
     from hooks.reader_translations import digest
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
     original_script = ' data-reader-roman-original' if roman_sanskrit(book) else ""
+    if book["id"] in HISTORICAL_ENGLISH:
+        original_script += ' data-reader-historical-english'
     meanings = meanings or {}
     chapter = page["chapter"]
     context_id = f'{book["id"]}-{chapter["number"]}'
@@ -956,6 +968,9 @@ def render(book, page, all_pages, meanings=None):
             source += print_credit(book, passage)
         elif book["id"] == "kaushitaki-upanishad-cowell-1861":
             from hooks.reader_corpus_cowell1861 import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "shvetashvatara-upanishad-muller-1884":
+            from hooks.reader_corpus_muller1884 import passage_credit as print_credit
             source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"
