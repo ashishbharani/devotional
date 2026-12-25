@@ -6,7 +6,7 @@ export const regionalKey = text => String(text).normalize('NFC')
   .replace(/[^\p{L}\p{M}\u200c\u200d]+/gu, ' ').trim();
 
 const scripts = {
-  ta: [0x0B80, 0x0BFF], as: [0x0980, 0x09FF],
+  "sa-Latn": true, ta: [0x0B80, 0x0BFF], as: [0x0980, 0x09FF],
   ml: [0x0D00, 0x0D7F], mr: [0x0900, 0x097F], sa: [0x0900, 0x097F]
 };
 const sanskritReuse = {
@@ -16,9 +16,13 @@ const sanskritReuse = {
   'aitareya-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/230282'],
   'isha-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/37761'],
   'kena-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/407400'],
-  'mundaka-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/415828']
+  'mundaka-upanishad': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://sa.wikisource.org/wiki/Special:PermanentLink/415828'],
+  'katha-upanishad': ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_kathopaniSad.xml'],
+  'prashna-upanishad': ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_praznopaniSad-comm.xml'],
+  'taittiriya-upanishad': ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_taittirIyopaniSad-zaMkarabhASya.xml']
 };
 function inScript(text, lang) {
+  if (lang === "sa-Latn") return /^[A-Za-zāīūṛṝḷḹṅñṭḍṇśṣṃḥṁĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂḤṀ]+(?: [A-Za-zāīūṛṝḷḹṅñṭḍṇśṣṃḥṁĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂḤṀ]+)+$/u.test(text);
   const limits = scripts[lang];
   return !!limits && text.split(' ').length >= 2 && [...text].every(c =>
     c === ' ' || c === '\u200c' || c === '\u200d' ||
@@ -90,8 +94,9 @@ function init() {
         data.total !== s.total || !Array.isArray(data.openings) || data.openings.length !== s.indexed)
       throw Error('Index unavailable');
     const edition = data.edition;
-    const terms = s.lang === 'sa' ? sanskritReuse[s.book] : null;
-    const reuse = edition && (s.lang === 'sa' ? terms && terms.every((value, i) => value === [edition.license,edition.licenseUrl,edition.sourceUrl][i]) :
+    const sourceSanskrit = s.lang === 'sa' || s.lang === 'sa-Latn';
+    const terms = sourceSanskrit ? sanskritReuse[s.book] : null;
+    const reuse = edition && (sourceSanskrit ? terms && terms.every((value, i) => value === [edition.license,edition.licenseUrl,edition.sourceUrl][i]) :
       edition.license === 'CC BY-SA 4.0' && edition.licenseUrl === 'https://creativecommons.org/licenses/by-sa/4.0/' &&
       /^https:\/\/(?:ta|mr|as|ml)\.wikisource\.org\/.+/.test(edition.sourceUrl));
     if (!edition || typeof edition.credit !== 'string' || !reuse ||
