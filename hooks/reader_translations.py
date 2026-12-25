@@ -74,6 +74,20 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                     or text.strip() == passages[passage_id].strip()
                     or unit.get("sourceSha256") != digest(passages[passage_id])):
                 raise ValueError("Missing, unchanged or wrong-source translation: " + passage_id)
+        if book_id == "isha-upanishad" and code == "en":
+            edition = document.get("edition")
+            if (not isinstance(edition, dict)
+                    or edition.get("kind") != "historical-commentarial-rendering"
+                    or edition.get("translator") != "M. Hiriyanna"
+                    or edition.get("year") != 1911
+                    or set(units) != set(passages)):
+                raise ValueError("Isha historical edition credit or complete passage coverage missing")
+            required_notes = {"isha-1-1", "isha-1-9", "isha-1-10", "isha-1-11", "isha-1-14"}
+            for pid, unit in units.items():
+                if (type(unit.get("printedPage")) is not int or not 4 <= unit["printedPage"] <= 29
+                        or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
+                                                       or not unit["editionNote"].strip()))):
+                    raise ValueError("Isha historical page locator or edition note missing: " + pid)
         key = f"assets/reader-translations/{book_id}/{code}.json"
         if key in assets:
             raise ValueError("Duplicate reviewed Reader pack: " + key)

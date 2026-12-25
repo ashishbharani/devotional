@@ -659,6 +659,33 @@ def reader_library_resources(d, titles):
     return "\n".join([*out, '</details>'])
 
 
+def library_moved_index(d, hosted, reader_base, moved):
+    """One text-link index, not a second set of book cards or text editions."""
+    titles = {
+        book["title"]: hosted[book["title"]]
+        for shelf in (*d["library"], *LIBRARY_V15)
+        for book in shelf["books"]
+        if hosted.get(book["title"]) in moved
+    }
+    if not reader_base or not titles:
+        return ""
+    links = []
+    for title, slug in sorted(titles.items(), key=lambda item: item[0].casefold()):
+        kind = "Epic section" if "/" in slug else "Original text"
+        links.append(
+            f'<div data-library-moved-title><a class="hdc-library-read-here" '
+            f'href="{esc(reader_base + slug + "/")}" aria-label="Read {esc(title)} in Sacred Reader">'
+            f'<span>{esc(title)}</span><small>{kind}</small></a></div>'
+        )
+    return (
+        '<div data-library-moved-shell><details class="hdc-practice-details" data-library-moved-list>'
+        f'<summary>Read in Sacred Reader · {len(titles)} moved titles</summary>'
+        '<p>These complete original-language editions or epic sections now live in the Reader; '
+        'the links do not duplicate their texts.</p>' + "".join(links) + '</details></div>'
+    )
+
+
+
 def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozenset()):
 
     hosted = hosted_library_books() if reader_base else {}
@@ -690,6 +717,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
         + ('<label class="hdc-library-access"><input type="checkbox" data-library-hosted-only> Hosted originals only</label>'
            if show_hosted_filter else '')
         + '<p role="status" aria-live="polite" data-library-count></p></div>',
+        library_moved_index(d, hosted, reader_base, moved),
         f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
     ]
     for i, shelf, books in shelves:
@@ -713,6 +741,13 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
                 hosted_link += ('<p class="abp-book__edition"><a href="../reader/atharvaveda-paippalada/">'
                                 'Read the distinct Paippalāda recension in Sacred Reader</a> · '
                                 'The external editions below are retained separately.</p>')
+            if (b["title"] == "Markandeya Purana" and reader_base == "../reader/"
+                    and hosted.get("Devi Mahatmya") == "devi-mahatmya"):
+                hosted_link += (
+                    '<p class="abp-book__edition"><a class="hdc-library-read-here" data-library-related-reader '
+                    'href="../reader/devi-mahatmya/">Read the complete Devī Māhātmya in Sacred Reader</a>'
+                    'Chapters 81–93 of the credited Mārkaṇḍeyapurāṇa witness; '
+                    'not the whole Purāṇa. External editions below are retained.</p>')
             cards.append(
                 f'<div class="abp-book"><div class="abp-book__cover" aria-hidden="true" style="--cover:{b["cover"]}">'
                 f'<span>SACRED TEXT</span><i></i></div><h3>{esc(b["title"])}</h3>{hosted_link}'
@@ -2110,7 +2145,7 @@ def on_files(files, config, **kw):
 
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
-        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "javascripts/hdc-reading-plans.js"})
+        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/review/isha-english/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):

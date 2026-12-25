@@ -54,6 +54,10 @@ try {
     await page.waitForFunction(()=>window.abpI18n&&document.querySelector('.abp-language-btn:not(:disabled)'));
     const original=await page.locator('#gita-1-1 .hdc-verse').innerText();
     assert.equal(await page.locator('#gita-1-1 .hdc-verse').getAttribute('translate'),'no');
+    const readingLanguage=page.locator('[data-reader-parallel]');
+    assert.equal(await readingLanguage.inputValue(),'original','original text remains the privacy-preserving default');
+    assert.equal(await page.locator('[data-reader-translation]:visible').count(),0);
+    await readingLanguage.selectOption('interface');
     await page.waitForFunction(()=>document.querySelector('#gita-1-1 [data-reader-translation-text]')?.textContent==='Synthetic English fixture: Dhritarashtra asked Sanjaya.');
     assert.equal(await page.locator('#gita-1-1 [data-reader-translation-text]').getAttribute('lang'),'en');
     await page.evaluate(()=>window.abpI18n.applyLanguage('hi'));
@@ -94,6 +98,8 @@ try {
     })}));
   await p.goto(root+'reader/bhagavad-gita/chapter-1/');
   await p.waitForFunction(()=>window.abpI18n&&document.querySelector('.abp-language-btn:not(:disabled)'));
+  assert.equal(await p.locator('[data-reader-parallel]').inputValue(),'original');
+  await p.locator('[data-reader-parallel]').selectOption('interface');
   await p.evaluate(()=>window.abpI18n.applyLanguage('hi'));
   await p.waitForFunction(()=>document.querySelector('[data-reader-translation-status]')?.textContent===window.abpI18n?.t('readerError'));
   assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
