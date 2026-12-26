@@ -122,3 +122,7 @@ Owner reviewed and approved all 25 exact images, including living river/mountain
 ## 26 December 2026: fifth batch of 25 individually approved artworks
 
 Owner reviewed and approved all 25 exact images, including living river/mountain personifications and requested artistic hand-gesture refinements. Coverage becomes 273 of 348, 75 remain. The [edition manifest](data/deity-artwork-approved-2026-12-26-batch5.json) records exact original and responsive hashes, source references and artistic limitations. These are contemporary AI-generated devotional interpretations, not documentary shrine photographs. No previous artwork or canonical identity changed by this addition; the separately recorded nine owner-approved refinements remain intact.
+
+## Sixth approved artwork edition — 26 December 2026
+
+The owner reviewed and approved all 25 exact originals. Coverage becomes 298 of 348, with 50 remaining. The [sixth edition manifest](data/deity-artwork-approved-2026-12-26-batch6.json) records exact original and responsive hashes, source references and interpretive limitations. Contemporary AI-generated devotional artwork is not a documentary shrine photograph. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.
