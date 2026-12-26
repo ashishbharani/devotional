@@ -4,6 +4,13 @@ on:
   pull_request:
     paths:
       - 'scripts/check_public_boundary.py'
+      - 'data/reader-translations/**'
+      - 'data/reader-translations-round1/**'
+      - 'docs/reader/editions/**'
+      - 'docs/reader/review/**'
+      - 'hooks/reader_translations.py'
+      - 'hooks/reader_books.py'
+      - 'hooks/generate.py'
       - '.github/workflows/public-boundary.yml'
       - '.github/workflows/deploy.yml'
       - 'hooks/reader_first_line.py'
