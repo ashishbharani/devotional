@@ -69,6 +69,12 @@ try {
    assert.match(await muller.textContent(),/Separate historical edition, not a parallel rendering of the 1917 Sanskrit/);
    assert.equal(await muller.locator('[data-book-reader] a, a[data-book-reader]').count(),1,"Original 1917 Sanskrit remains distinct");
 
+   const maitri=relatedCards.filter({has:p.getByRole("heading",{name:"Maitri Upanishad",exact:true})});
+   assert.equal(await maitri.count(),1,"Maitri remains a Library card with a separate English Reader text");
+   const maitriLink=maitri.locator("[data-library-related-reader]");
+   assert.equal(new URL(await maitriLink.getAttribute("href"),p.url()).href,base+"reader/maitri-upanishad-muller-1884/");
+   assert.equal(await maitri.locator("[data-book-reader]").count(),0);
+   assert.match(await maitri.textContent(),/Separate historical edition; external editions are retained, and no aligned Sanskrit original is supplied/);
    assert.ok(await relatedCards.getByRole("heading",{name:"Atharva Veda",exact:true}).count());
    assert.ok(await relatedCards.evaluateAll(cards=>cards.every(c=>[...c.querySelectorAll(".abp-book__edition a[href], [data-library-related-reader]")].some(a=>a.href.includes("/devotional/reader/")&&!a.hasAttribute("data-book-reader")))));
    const countRelated=await relatedCards.count();
@@ -158,6 +164,7 @@ try {
   ['kaushitaki-upanishad-cowell-1861','kaushitaki-upanishad-cowell-1861-1-1','en',7],
   ['shvetashvatara-upanishad-muller-1884','shvetashvatara-upanishad-muller-1884-1-1','en',16],
   ['sanatsujatiya-telang-1882','sanatsujatiya-telang-1882-c1-p149','en',3],
+  ['maitri-upanishad-muller-1884','maitri-upanishad-muller-1884-p1-1','en',4],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -207,6 +214,23 @@ try {
      assert.equal(await p.locator('article[data-reader-passage] > p.hdc-verse[lang="en"]').count(),n);
      assert.equal(await p.locator('[data-reader-passage-source]').count(),n);
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+   }
+   if(slug==='maitri-upanishad-muller-1884'){
+    assert.equal(await p.locator('[data-reader-parallel-controls], audio, [data-reader-listen]').count(),0);
+    assert.match(await p.locator('[data-reader-translation-status]').textContent(),/Historical English translation preserved/);
+    for(const [route,count,last] of [['chapter-6/',25,25],['chapter-6/part-2/',13,38],['chapter-7/',11,11]]){
+     const chapter=route.startsWith('chapter-6')?6:7;
+     assert((await p.goto(base+'reader/'+slug+'/'+route)).ok());
+     assert.equal(await p.locator('[data-reader-passage]').count(),count);
+     assert.equal(await p.locator('article[data-reader-passage] > p.hdc-verse[lang="en"]').count(),count);
+     assert.equal(await p.locator('[data-reader-passage-source]').count(),count);
+     assert(await p.locator('#'+slug+'-p'+chapter+'-'+last).isVisible());
+     assert.equal(await p.locator('[data-reader-parallel-controls], audio, [data-reader-listen]').count(),0);
+     for(const mode of ['abp-light','abp-dark']){
+      await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' '+route+' overflows at '+width);
+     }
     }
    }
    if(slug==='hanuman-chalisa'&&width===390){
@@ -315,6 +339,10 @@ try {
  await nojs.goto(base+'reader/kaushitaki-upanishad-cowell-1861/chapter-4/#kaushitaki-upanishad-cowell-1861-4-19');
  assert.equal(await nojs.locator('[data-reader-passage]').count(),19);
  assert(await nojs.locator('#kaushitaki-upanishad-cowell-1861-4-19').isVisible());
+ await nojs.goto(base+'reader/maitri-upanishad-muller-1884/chapter-6/part-2/#maitri-upanishad-muller-1884-p6-38');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),13);
+ assert(await nojs.locator('#maitri-upanishad-muller-1884-p6-38').isVisible());
+ assert.equal(await nojs.locator('[data-reader-passage-source]').count(),13);
  await nojs.close();
  const offlineContext=await browser.newContext({serviceWorkers:'allow'});
  const offlinePage=await offlineContext.newPage();

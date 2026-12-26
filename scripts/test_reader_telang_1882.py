@@ -10,7 +10,9 @@ from hooks.reader_translations import review_inventory
 from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
-books=load_books()
+all_books=load_books()
+assert len(all_books)==33 and all_books[-1]["id"]=="maitri-upanishad-muller-1884"
+books=all_books[:-1]
 assert len(books)==32 and books[-1]["id"]==SLUG
 b=books[-1];old=saved_passage_index(books[:-1]);new=saved_passage_index(books)
 assert new['routes'][:len(old['routes'])]==old['routes']
