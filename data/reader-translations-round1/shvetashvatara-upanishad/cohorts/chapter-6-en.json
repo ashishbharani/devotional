@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "book": "shvetashvatara-upanishad",
+  "language": "en",
+  "sourceSha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+  "status": "reviewed",
+  "reviewId": "muller-1884-chapter-6",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/shvetashvatara-chapter-6-english/",
+    "rightsNote": "Owner-approved partial historical public-domain translation, Max Müller 1884, Chapter 6; edition notes preserve distinct source traditions. Not independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceBook": "shvetashvatara-upanishad-muller-1884",
+    "sourceBookSha256": "04bc775ce656223d265c0bf439b6c572a2c932f1e58741f55cc913bfbbc44e3d",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sanskritEdition": "Bombay Nirnaya Sagara Press 1917"
+  },
+  "translations": {
+    "shvetashvatara-upanishad-1917-6-1": {
+      "sourceSha256": "28c74bbe452e5c862719fef0c7d2b02b9c092bd64b3d6bb1e09fa80424a59dfd",
+      "text": "Some wise men, deluded, speak of Nature, and others of Time (as the cause of everything); but it is the greatness of God by which this Brahma-wheel is made to turn.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-1",
+      "historicalTextSha256": "3331d92e88e9b9480d44ec99d1ef8511728f67a32a7d7b2103362710e6a7c2b5",
+      "printedPages": [
+        260,
+        260
+      ],
+      "sourceLeaves": [
+        318,
+        318
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "Natural disposition and time proposed by deluded seers; divine greatness turns the Brahma-wheel. Parenthetical causal gloss is Müller’s, not separate Sanskrit.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-5": {
+      "sourceSha256": "452b47524fa0c0a28382d6277ab0f9ffd253799177cdedf721c85a0eff1eadae",
+      "text": "He is the beginning, producing the causes which unite (the soul with the body), and, being above the three kinds of time (past, present, future), he is seen as without parts, after we have first worshipped that adorable god, who has many forms, and who is the true source (of all things), as dwelling in our own mind.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-5",
+      "historicalTextSha256": "a647d44448faf7be3a1dda27c4302fa6f573114bf249128f39c88509b84cd118",
+      "printedPages": [
+        261,
+        262
+      ],
+      "sourceLeaves": [
+        319,
+        320
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "The Sanskrit explicitly has akalo’pi, which agrees with Müller’s “without parts” alternative cited p262 n1; “soul with body,” three time divisions and true source are interpretive expansions. Preserve them as historical-English glosses.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-6": {
+      "sourceSha256": "8292c9f2eaf50af349685e6366ba3d8d8bf7977c68d4b86011aa94bef4952822",
+      "text": "He is beyond all the forms of the tree (of the world) and of time, he is the other, from whom this world moves round, when one has known him who brings good and removes evil, the lord of bliss, as dwelling within the self, the immortal, the support of all.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-6",
+      "historicalTextSha256": "45a65525c574af75dae2c3d2ae3c8f56895f47516d8474bc5cff2c870d8ad9d7",
+      "printedPages": [
+        262,
+        263
+      ],
+      "sourceLeaves": [
+        320,
+        321
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "World-tree and time, dharmāvaha/pāpanuda, bhageśa, inward immortal support align. Müller supplies syntactic connection “when” and explains tree as saṃsāra p262–263; preserve his construction, not a literal gloss.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-7": {
+      "sourceSha256": "26aa11b6aa0cbf0583ed94772faac082a54cbe39268fca04ab6cec0b73dab554",
+      "text": "Let us know that highest great lord of lords, the highest deity of deities, the master of masters, the highest above, as god, the lord of the world, the adorable.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-7",
+      "historicalTextSha256": "ff8f995c78f36b88465162ec364c6033ea55dc2cd11dd0bfc506911048f70cee",
+      "printedPages": [
+        263,
+        263
+      ],
+      "sourceLeaves": [
+        321,
+        321
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "Supreme lord of lords/deities/masters, worthy of worship, aligns; footnote p263 records differing commentators’ identification of groups; no extra divine identity asserted.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-9": {
+      "sourceSha256": "77f7a1e2fd46ee1e16a64fece6c5867e059372d0a4b3b7ef8ba22a4901971464",
+      "text": "There is no master of his in the world, no ruler of his, not even a sign of him. He is the cause, the lord of the lords of the organs, and there is of him neither parent nor lord.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-9",
+      "historicalTextSha256": "b6b03c708c8697bb918314eeba1ab6a5bf799626a0e57ef138a2715e3d492f56",
+      "printedPages": [
+        263,
+        263
+      ],
+      "sourceLeaves": [
+        321,
+        321
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "No master/ruler/sign, cause and lord of instrumental faculties, no progenitor, align. Müller’s “organs” is his interpretation of karaṇa, explicit p263 n3.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-11": {
+      "sourceSha256": "3e4abe745204c65043225fa21b0d79c7df882bb82570600d75b5247c832ed248",
+      "text": "He is the one God, hidden in all beings, all-pervading, the self within all beings, watching over all works, dwelling in all beings, the witness, the perceiver, the only one, free from qualities.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-11",
+      "historicalTextSha256": "8e0aec911c66658c0fcb9c619dcf52320aab92ec4547bd5b21909ace4e591ece",
+      "printedPages": [
+        263,
+        264
+      ],
+      "sourceLeaves": [
+        321,
+        322
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "One hidden universal deity, witness, inner self, overseer, free of guṇa align; p264 n1 reads cetā not cettā, compatible with 1917 cetā.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-12": {
+      "sourceSha256": "8a1e39215b74ceaad225dd376270a9f2befecbe775f7436a7514c1bacafcd09d",
+      "text": "He is the one ruler of many who (seem to act, but really do) not act; he makes the one seed manifold. The wise who perceive him within their self, to them belongs eternal happiness, not to others.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-12",
+      "historicalTextSha256": "69856fe7dfc58d9bbeb9d2e1646821b488b1a80cdcc649814f271ac8370c1009",
+      "printedPages": [
+        264,
+        264
+      ],
+      "sourceLeaves": [
+        322,
+        322
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "One ruler of many inactive beings, one seed multiplied, wise inward perception and lasting happiness align; parenthetical seeming activity is commentary-based, not added Sanskrit.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-13": {
+      "sourceSha256": "0c23752825c0009a3ecfde77966040deeb302b07b624526742a1e4e5bd869bbf",
+      "text": "He is the eternal among eternals, the thinker among thinkers, who, though one, fulfils the desires of many. He who has known that cause which is to be apprehended by *S*âṅkhya (philosophy) and Yoga (religious discipline), he is freed from all fetters.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-13",
+      "historicalTextSha256": "2a1a684770320fd445094cb872931c7d57c287a544b8069ce42acef7ea02c087",
+      "printedPages": [
+        264,
+        264
+      ],
+      "sourceLeaves": [
+        322,
+        322
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "1917 nityo nityānāṃ and cetanaś cetanānām agree with printed historical reading rather than the former alternative cited by Müller p264. “Thinkers” is his rendering of conscious beings; deva is implicit in his referent “that cause,” not separately expressed. Preserve historical interpretation with this caveat.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-14": {
+      "sourceSha256": "c0f44ee8f989be1702a46deae16a85dcb9d51ec3104f58d2901a36397680a8ad",
+      "text": "The sun does not shine there, nor the moon and the stars, nor these lightnings, and much less this fire. When he shines, everything shines after him; by his light all this is lightened.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-14",
+      "historicalTextSha256": "0d303cec8819f28cf9ea322474b270c861641a27b979a253c56b7f71835575b2",
+      "printedPages": [
+        265,
+        265
+      ],
+      "sourceLeaves": [
+        323,
+        323
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "Sun/moon/stars/lightning/fire and everything shining by his light closely align. Müller cross-references related passages p265; no claim other editions identical.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-16": {
+      "sourceSha256": "d497d5a3062984a0c5ad89f30c9baa5de423b35a740c73c3d66ef899eeca2803",
+      "text": "He makes all, he knows all, the self-caused, the knower, the time of time (destroyer of time), who assumes qualities and knows everything, the master of nature and of man, the lord of the three qualities (gu*n*a), the cause of the bondage, the existence, and the liberation of the world.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-16",
+      "historicalTextSha256": "6777cd887ce92987b2f4ded02dec33783f33bbb4dfde89740716bd992e677f76",
+      "printedPages": [
+        265,
+        265
+      ],
+      "sourceLeaves": [
+        323,
+        323
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "Creator/knower, self-origin, destroyer of time, pradhāna and kṣetrajña, lord of guṇas, bondage/existence/liberation align. “Nature and man” is commentary-specific; p265 n5 defines the two.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-17": {
+      "sourceSha256": "0ad2568a3a85eac080712f0273006f7ae773c163f0912977b514ac81b00999cf",
+      "text": "He who has become that, he is the immortal, remaining the lord, the knower, the ever-present guardian of this world, who rules this world for ever, for no one else is able to rule it.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-17",
+      "historicalTextSha256": "ca2c7a6fbcaab9f16891c5ed2527d563fad114021598719217f8956b78031237",
+      "printedPages": [
+        265,
+        265
+      ],
+      "sourceLeaves": [
+        323,
+        323
+      ],
+      "sanskritPrintedPages": [
+        126
+      ],
+      "editionNote": "Tanmayaḥ and īśasaṃstha receive Müller’s historical interpretations “become that” and “remaining the lord” (p265 n7); sarvagaḥ rendered ever-present. Immortality, knower, universal guardianship, eternal unique rulership align, with no modern metaphysical gloss implied.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-19": {
+      "sourceSha256": "07630137fe4a81a35870f400f9f147171e1b3ac588ff853f1a4e7e59949eda03",
+      "text": "Who is without parts, without actions, tranquil, without fault, without taint, the highest bridge to immortality—like a fire that has consumed its fuel.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-19",
+      "historicalTextSha256": "a6445d8288344ffb2e4d4075efe585cd4ce04c8ee3208c0ab0b14efdb3408535",
+      "printedPages": [
+        266,
+        266
+      ],
+      "sourceLeaves": [
+        324,
+        324
+      ],
+      "sanskritPrintedPages": [
+        126,
+        127
+      ],
+      "editionNote": "Without parts/actions, tranquil/untainted, bridge to immortality, fuel-consumed fire; all align. Sanskrit verse crosses pp126–127; no neighboring Brahmabindu material included.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-20": {
+      "sourceSha256": "1cdbd9577cb7e23df45377389f555823065958ff55ad8e766154564c698d6fd2",
+      "text": "Only when men shall roll up the sky like a hide, will there be an end of misery, unless God has first been known.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-20",
+      "historicalTextSha256": "693369397622e870bc913eb309939651db8753f50265439b7c8305a3941f76b9",
+      "printedPages": [
+        266,
+        266
+      ],
+      "sourceLeaves": [
+        324,
+        324
+      ],
+      "sanskritPrintedPages": [
+        127
+      ],
+      "editionNote": "Impossible rolling sky like hide and ending sorrow without knowing God align; Sanskrit devam avijñāya reading and antō bhaviṣyati agree with interpretation Müller explicitly permits p266 n3, despite variant traditions with na/śivam.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-21": {
+      "sourceSha256": "d253a52a52480a0cf1077bf1a87cad397cf85ad454a9b698827a2610784cb1f7",
+      "text": "Through the power of his penance and through the grace of God has the wise *S*vetâ*s*vatara truly proclaimed Brahman, the highest and holiest, to the best of ascetics, as approved by the company of *Ri*shis.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-21",
+      "historicalTextSha256": "2129be7f7dc5ba7295007a67544abed9fa72ae9848c7f433c4c6a9ad47e873b6",
+      "printedPages": [
+        266,
+        266
+      ],
+      "sourceLeaves": [
+        324,
+        324
+      ],
+      "sanskritPrintedPages": [
+        127
+      ],
+      "editionNote": "Penance and divine grace, wise Śvetāśvatara, pure highest Brahman, ascetics and sages align; MSS devaprasādāt and “best of ascetics” commentary p266. Avoid imposing one renunciant taxonomy.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-22": {
+      "sourceSha256": "16798c6f26cf7143555c86b4f0e2b5ec828ec52cc3afc72cf7af80afc9322a6a",
+      "text": "This highest mystery in the Vedânta, delivered in a former age, should not be given to one whose passions have not been subdued, nor to one who is not a son, or who is not a pupil.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-22",
+      "historicalTextSha256": "7a07b133a82500542f92751b5a0879bbe285c5e40e304d24622f5272d51ea22b",
+      "printedPages": [
+        267,
+        267
+      ],
+      "sourceLeaves": [
+        325,
+        325
+      ],
+      "sanskritPrintedPages": [
+        127
+      ],
+      "editionNote": "Highest Vedānta mystery, former age, restriction to spiritually tranquil and son/pupil align; normative statement is historical text, not website access policy.",
+      "reviewId": "muller-1884-chapter-6"
+    },
+    "shvetashvatara-upanishad-1917-6-23": {
+      "sourceSha256": "31fde847f5b7aba0f72367c3566a2f659a1a29e6524ddbf3e75775f3961634cd",
+      "text": "If these truths have been told to a high-minded man, who feels the highest devotion for God, and for his Guru as for God, then they will shine forth,—then they will shine forth indeed.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-6-23",
+      "historicalTextSha256": "0d0277f64e09213fe3358e1e740aaadc659cb2c3eef4e9492642f5d9fbdcadbd",
+      "printedPages": [
+        267,
+        267
+      ],
+      "sourceLeaves": [
+        325,
+        325
+      ],
+      "sanskritPrintedPages": [
+        127
+      ],
+      "editionNote": "Highest devotion to God and guru, spiritual truth shines for the great soul, repeated clause retained in English with “indeed.” The 1917 second mahātmanaḥ and iti not individually repeated, but referent remains clear; no alteration of original.",
+      "reviewId": "muller-1884-chapter-6"
+    }
+  }
+}

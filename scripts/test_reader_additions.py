@@ -43,6 +43,7 @@ ADDED["shvetashvatara-upanishad-muller-1884"] = [16,17,21,22,14,23]
 ADDED["sanatsujatiya-telang-1882"] = [3,12,13,7,5,9]
 ADDED["maitri-upanishad-muller-1884"] = [4,6,5,6,2,38,11]
 ADDED["kena-upanishad-muller-1879"] = [9,5,12,9]
+ADDED["kaivalya-upanishad-aiyar-1914"] = [5]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -67,7 +68,7 @@ for book in books[4:]:
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
         manifest = "edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources-level10.json" if slug in {"atharvaveda-paippalada","adhyatma-ramayanam-kilippattu"} else "edition-sources.json"
-        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879"}: manifest="edition-sources-level50.json"
+        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914"}: manifest="edition-sources-level50.json"
         for name in [slug+".json",manifest,"HANUMAN-MIT.txt", *(item["file"] for item in edition.get("supplementary", []))]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
@@ -96,7 +97,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5
 if mode == "enabled":
     import re
     from html.parser import HTMLParser

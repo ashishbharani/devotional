@@ -33,14 +33,14 @@ def strict_json(text):
 
 
 GITA_COHORT = ROOT / "data" / "reader-translations-round1" / "bhagavad-gita" / "cohorts" / "chapter-2-en.json"
-GITA_COHORT_SHA256 = "644ea8cce95d3b1bd4f9039e33fa7aea543f3cfaeb3251bb9ab1538c551aa546"
+GITA_COHORT_SHA256 = "693be2c0365d69bd916376ed140c20f302f09a6e62a4f9e849e553aa52a77a40"
 GITA_COHORT_ID = "besant-1922-chapter-2"
 GITA_CH3_COHORT = GITA_COHORT.with_name("chapter-3-en.json")
-GITA_CH3_SHA256 = "65d19365d14cde8dd6b74095463054528bdc4ce4f1bad86536a3d1aa77a05aeb"
+GITA_CH3_SHA256 = "6f2679fcd2353c2f717cd7f7ce16d78386f885aafdc106cb5db8ad01b62b97d0"
 GITA_CH3_ID = "besant-1922-chapter-3"
 GITA_CH3_HELD = {19, 20, 39}
 GITA_CH4_COHORT = GITA_COHORT.with_name("chapter-4-en.json")
-GITA_CH4_SHA256 = "e9dbe2e3efdb6ae34c1e3591a8504cf063b159eae2b17d0edcf5c5e88867feee"
+GITA_CH4_SHA256 = "d5a4e3a00a24f5605446d4527eecf8197f516e61a9dcaf233afb7e41decf2937"
 GITA_CH4_ID = "besant-1922-chapter-4"
 GITA_CH4_HELD = {19, 22, 29, 39}
 GITA_CH4_NOTES = {1, 3, 6, 7, 8, 10, 13, 16, 18, 21, 23, 24, 25, 28, 31, 32, 34, 35, 38, 41, 42}
@@ -52,12 +52,50 @@ GITA_HELD = {3, 26, 33, 41, 64}
 GITA_VARIANTS = {1, 4, 5, 6, 7, 8, 9, 21, 29, 31, 34, 39, 44, 46, 62, 63, 71}
 
 
+# Separate, owner-reviewed later chapter cohorts; exact coverage and bytes pinned.
+GITA_CH1_HELD = {1, 2, 34, 6, 41, 10, 42, 43, 44, 20, 26}
+GITA_LATER_COHORTS = {
+    GITA_COHORT.with_name("chapter-1-en.json"): (1, 47, GITA_CH1_HELD, 1, 17, {3, 4, 5, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18, 21, 24, 25, 27, 28, 31, 35, 36, 40, 45, 46, 47}, "28c7492cff1a8130bbc7a61813c4c7d0387c747a6c8e95eb59745f9b068874c3", "83a2c0a0b444bd01b4b6b0096a98530a1bb1d5fdd94aa10b60a08bfd88ddb8f5"),
+    GITA_COHORT.with_name("chapter-5-en.json"): (5, 29, {8, 18}, 76, 86, {1, 3, 4, 5, 9, 10, 11, 13, 19, 20, 23, 24, 25, 26, 28, 29}, "5bf818a8af281d9885ba47c279db97ccf3f7cccfb3d27a185d7779e328218317", "6f49770e9b0373409c7dd43b259aa15ea62e1baa78a7c70ba686626fe606d27c"),
+    GITA_COHORT.with_name("chapter-6-en.json"): (6, 47, {33, 35, 6, 7, 8, 11, 12, 13, 43, 19, 25}, 87, 102, {1, 2, 4, 5, 9, 14, 15, 17, 18, 21, 23, 24, 26, 27, 28, 30, 32, 34, 37, 40, 44, 47}, "b5c5fced306b2d628febabb2f29ae03ecb1454172b4c25399719025c45014a3e", "0ef9dc74fcf91aa7f3cbd98331f10e7002f502f2e4a12ae54998fb7b6ce32f0e"),
+    GITA_COHORT.with_name("chapter-7-en.json"): (7, 30, {5, 8, 25, 11, 29, 14}, 103, 113, {1, 3, 4, 7, 9, 10, 12, 13, 15, 16, 17, 19, 20, 21, 24, 27, 30}, "352257c4eb6ae4533a67d0abd5b780e2cb4ac4caf21131fdd62d3078a51da700", "333b127fb37af87d95c3adfc191b1e17e5f9cf69310f828c6497516d6655de64"),
+    GITA_COHORT.with_name("chapter-8-en.json"): (8, 28, {2, 18, 4, 7, 28}, 114, 125, {1, 3, 5, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 23, 24, 25, 26, 27}, "a94c791c3808a59934d6e6393e1dcdb67b4e8f165b446879015ab94c29ecd850", "78b155a7cb47014c235b70edcb723d83684dd19cfc7a7af55b297c6eefeb8336"),
+    GITA_COHORT.with_name("chapter-9-en.json"): (9, 34, {32, 33, 34, 3, 16, 21, 23, 24}, 126, 137, {2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 22, 25, 30, 31}, "bff52619cf15693fc4f25e8fee815599ef6cf4cdb82f53ed105c0536f968f851", "eafa813dc0fa815fdd0e1ada84bec36f6a2f9484c042685b5a91df3670471fa9"),
+    GITA_COHORT.with_name("chapter-10-en.json"): (10, 42, {35, 36, 23, 25, 26}, 138, 151, {1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 14, 17, 18, 19, 20, 22, 27, 29, 30, 31, 32, 33, 34, 37, 40, 42}, "89dc51bdf5659ea60dfad92bf5404b129b53eb07d1095ce3f1e7ef6ff7335e4a", "411d26fa8042baf54ba6861c8a5bf5790a9b49c9065bc51bfcdd41ff956666c2"),
+    GITA_COHORT.with_name("chapter-11-en.json"): (11, 55, {32, 38, 42, 45, 46, 16, 18, 23, 25, 30}, 153, 177, {1, 3, 5, 6, 8, 9, 10, 11, 15, 17, 19, 20, 22, 24, 26, 27, 28, 31, 33, 34, 35, 36, 37, 39, 41, 43, 44, 47, 48, 50, 51, 52, 55}, "795705992edde20d30f38474e4e446771555450d0fb9c2071e4ddf54de527036", "3c2d6168892aec94a77a77bafcfaaad0728396320931b7ddeed65d0b3da20b49"),
+    GITA_COHORT.with_name("chapter-12-en.json"): (12, 20, {4, 8, 14, 15, 17, 20}, 178, 185, {1, 2, 3, 6, 7, 9, 10, 11, 12, 13, 16, 18, 19}, "976efd92865b3aee602ecac885c67c4baa5bf6aeb694a5c7e932cf6844cbe817", "be9bcc3240afbe55152494cae2f2894cbc6d7c3c4492bccdf7e5f17f38a2607c"),
+    GITA_COHORT.with_name("chapter-13-en.json"): (13, 35, {29, 22}, 186, 198, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35}, "f3290411edb36fe6d4b292d12711c5c741d93c26f0d9c5d74edfbca4cdd06380", "c21ca0c2a088c08022cb024149af0a24cae342d434f1d768fecd3081349cd8c9"),
+    GITA_COHORT.with_name("chapter-14-en.json"): (14, 27, {1, 18, 4, 7, 8, 13, 15}, 199, 208, {2, 3, 5, 6, 9, 10, 11, 12, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27}, "3ae9925863c0efe3998c693ddd9e102ccce1d9313e2cf0dbf476cb69586fede6", "a6267717933bc73280ce5f81d84394030009cfd5d7525db0933c9d8793ca5261"),
+    GITA_COHORT.with_name("chapter-15-en.json"): (15, 20, {9, 4, 5, 15}, 209, 217, {1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20}, "64ee4a24c82756d454cf691be1bdb9a2af9442a786c4ea5121a01f2302ba89e4", "de621b8eb66307efdf259eefec2e63dbbc48b1080fe30c062151f687f9cee631"),
+    GITA_COHORT.with_name("chapter-16-en.json"): (16, 24, {2, 6, 7, 8, 9, 18, 19, 20}, 218, 226, {1, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24}, "78842e01051cd9d5af03c14c8aa5f7320df1e2e882d3f8b71b7de2e2d72d1e35", "13843f187e8b4f151375f49472e78afd1ab38e702254f06b65667caea67448fb"),
+    GITA_COHORT.with_name("chapter-17-en.json"): (17, 28, {4, 20, 22, 23, 25, 10, 14}, 227, 236, {1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 15, 16, 17, 18, 19, 21, 24, 26, 27, 28}, "3f9c675182509f919aee041d9286cb9bdfe6b6ffc93f16606ab5369d89219ff7", "19a860cd6c3af41083479f0eae190ee277a6c576e5bd463229c2da6c32654f44"),
+    GITA_COHORT.with_name("chapter-18-en.json"): (18, 78, {64, 68, 37, 69, 8, 40, 10, 42, 14, 78, 49, 51, 53, 61, 31}, 238, 264, {1, 2, 3, 4, 6, 7, 9, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 41, 43, 44, 45, 46, 47, 48, 50, 52, 54, 55, 57, 58, 59, 60, 62, 65, 66, 67, 71, 73, 74}, "963b4c1e1d18b432bcfe9e6bad399286dd16f2827b45ed2d89b8a58a953de32b", "4384922ec16384a9ed219e1445a54b87d745aa6276155fbe45367e165eb69397"),
+}
+
 SHVET_PACK = ROOT / "data" / "reader-translations-round1" / "shvetashvatara-upanishad" / "en.json"
 SHVET_PACK_SHA256 = "61d95faa8ca9cb85d719de22ca4747d84e444391b3338658f2c91df740742bd5"
 SHVET_HELD = {2, 9, 14, 16}
+SHVET_CH23 = ROOT / "data/reader-translations-round1/shvetashvatara-upanishad/cohorts/chapters-2-3-en.json"
+SHVET_CH23_SHA256 = "3548449b3c9a8e33598b06b53c6bad731dbefb6cfa21bea5e5d265d13189c54b"
+SHVET_CH23_ID = "muller-1884-chapters-2-3"
+SHVET_CH2_HELD = {1, 2, 5, 6, 7, 10, 11, 12, 13}
+SHVET_CH3_HELD = {4, 5, 6, 9, 10, 13, 15, 16}
+SHVET_CH4 = ROOT / "data/reader-translations-round1/shvetashvatara-upanishad/cohorts/chapter-4-en.json"
+SHVET_CH4_SHA256 = "e44d1dbd8b52a5c3b5d699031b3a1bc68e96e745f705bcf12f6d3e84b1e08992"
+SHVET_CH4_ID = "muller-1884-chapter-4"
+SHVET_CH4_HELD = {1, 5, 9, 12, 13, 17, 18, 21, 22}
+SHVET_CH5 = SHVET_CH4.with_name("chapter-5-en.json")
+SHVET_CH5_SHA256 = "523ad2c48eb102027dcb0ec11360c26cdd4f2cfe0d135fd2c645575179361d70"
+SHVET_CH5_ID = "muller-1884-chapter-5"
+SHVET_CH5_HELD = {2, 3, 4, 5, 6, 8, 11, 12}
+SHVET_CH6 = SHVET_CH5.with_name("chapter-6-en.json")
+SHVET_CH6_SHA256 = "8de7ccaea5c7ade98dd67b5dc03390bb2b62b59e2e2153003f398e974b7c58ac"
+SHVET_CH6_ID = "muller-1884-chapter-6"
+SHVET_CH6_HELD = {2, 3, 4, 8, 10, 15, 18}
 
 def validate_shvet_historical(document, books, path):
-    if path != SHVET_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != SHVET_PACK_SHA256:
+    expected_pin = {SHVET_PACK: SHVET_PACK_SHA256, SHVET_CH23: SHVET_CH23_SHA256, SHVET_CH4: SHVET_CH4_SHA256, SHVET_CH5: SHVET_CH5_SHA256, SHVET_CH6: SHVET_CH6_SHA256}.get(path)
+    if not expected_pin or hashlib.sha256(path.read_bytes()).hexdigest() != expected_pin:
         raise ValueError("Unapproved Śvetāśvatara translation pack")
     corpus = ROOT / "data" / "reader-additions"
     sources = {
@@ -70,6 +108,23 @@ def validate_shvet_historical(document, books, path):
         if hashlib.sha256((corpus / filename).read_bytes()).hexdigest() != expected:
             raise ValueError("Changed Śvetāśvatara source witness: " + filename)
     numbered = {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in SHVET_HELD}
+    if path == SHVET_CH23:
+        numbered = {f"shvetashvatara-upanishad-1917-2-{n}" for n in range(1,18) if n not in SHVET_CH2_HELD}
+        numbered |= {f"shvetashvatara-upanishad-1917-3-{n}" for n in range(1,22) if n not in SHVET_CH3_HELD}
+        if document.get("reviewId") != SHVET_CH23_ID:
+            raise ValueError("Unapproved Śvetāśvatara Chapter 2–3 review identity")
+    if path == SHVET_CH4:
+        numbered = {f"shvetashvatara-upanishad-1917-4-{n}" for n in range(1,23) if n not in SHVET_CH4_HELD}
+        if document.get("reviewId") != SHVET_CH4_ID:
+            raise ValueError("Unapproved Śvetāśvatara Chapter 4 review identity")
+    if path == SHVET_CH5:
+        numbered = {f"shvetashvatara-upanishad-1917-5-{n}" for n in range(1,15) if n not in SHVET_CH5_HELD}
+        if document.get("reviewId") != SHVET_CH5_ID:
+            raise ValueError("Unapproved Śvetāśvatara Chapter 5 review identity")
+    if path == SHVET_CH6:
+        numbered = {f"shvetashvatara-upanishad-1917-6-{n}" for n in range(1,24) if n not in SHVET_CH6_HELD}
+        if document.get("reviewId") != SHVET_CH6_ID:
+            raise ValueError("Unapproved Śvetāśvatara Chapter 6 review identity")
     units = document["translations"]
     if set(units) != numbered or document["edition"]["sourceBookSha256"] != sources["shvetashvatara-upanishad-muller-1884.json"]:
         raise ValueError("Invalid Śvetāśvatara approved mapping set")
@@ -77,12 +132,20 @@ def validate_shvet_historical(document, books, path):
     english = {p["id"]: p["text"] for c in historical["chapters"] for p in c["passages"]}
     witness = strict_json((corpus / "shvetashvatara-upanishad-muller-1884-print-witness.json").read_text())
     records = {r["id"]:r for r in witness["records"]}
+    sanskrit_witness = strict_json((corpus / "shvetashvatara-upanishad-print-witness.json").read_text())
+    original_records = {r["id"]:r for r in sanskrit_witness["units"]}
     for pid, unit in units.items():
-        eid = f"shvetashvatara-upanishad-muller-1884-1-{pid.rsplit('-',1)[1]}"
+        chapter, verse = pid.rsplit("-", 2)[-2:]
+        eid = f"shvetashvatara-upanishad-muller-1884-{chapter}-{verse}"
         rec = records[eid]
         if (unit["historicalPassageId"] != eid or unit["text"] != english[eid]
                 or digest(unit["text"]) != rec["textSha256"] or unit["historicalTextSha256"] != rec["textSha256"]
                 or unit["printedPages"] != rec["printedPages"] or unit["sourceLeaves"] != rec["pdfPages"]
+                or unit.get("sanskritPrintedPages") != original_records[f"{chapter}.{verse}"]["printedPages"]
+                or (path == SHVET_CH23 and unit.get("reviewId") != SHVET_CH23_ID)
+                or (path == SHVET_CH4 and unit.get("reviewId") != SHVET_CH4_ID)
+                or (path == SHVET_CH5 and unit.get("reviewId") != SHVET_CH5_ID)
+                or (path == SHVET_CH6 and unit.get("reviewId") != SHVET_CH6_ID)
                 or not unit.get("editionNote")):
             raise ValueError("Invalid Śvetāśvatara historical unit: " + pid)
 
@@ -103,7 +166,24 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
         if SHVET_PACK not in paths:
             raise ValueError("Approved Śvetāśvatara Chapter 1 pack missing")
+        if not SHVET_CH23.is_file():
+            raise ValueError("Approved Śvetāśvatara Chapter 2–3 cohort missing")
+        paths.append(SHVET_CH23)
+        if not SHVET_CH4.is_file():
+            raise ValueError("Approved Śvetāśvatara Chapter 4 cohort missing")
+        paths.append(SHVET_CH4)
+        if not SHVET_CH5.is_file():
+            raise ValueError("Approved Śvetāśvatara Chapter 5 cohort missing")
+        paths.append(SHVET_CH5)
+        if not SHVET_CH6.is_file():
+            raise ValueError("Approved Śvetāśvatara Chapter 6 cohort missing")
+        paths.append(SHVET_CH6)
     if verse_index_enabled():
+        # Chapter 1 must precede the separately guarded Ch2–4 cohorts.
+        first_cohorts = [path for path, metadata in GITA_LATER_COHORTS.items() if metadata[0] == 1]
+        if len(first_cohorts) != 1 or not first_cohorts[0].is_file():
+            raise ValueError("Approved Gita Chapter 1 cohort missing or ambiguous")
+        paths.append(first_cohorts[0])
         if not GITA_COHORT.is_file():
             raise ValueError("Approved Gita Chapter 2 cohort missing")
         paths.append(GITA_COHORT)
@@ -113,11 +193,24 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
         if not GITA_CH4_COHORT.is_file():
             raise ValueError("Approved Gita Chapter 4 cohort missing")
         paths.append(GITA_CH4_COHORT)
+        for cohort, metadata in GITA_LATER_COHORTS.items():
+            if metadata[0] == 1:
+                continue
+            if not cohort.is_file():
+                raise ValueError("Approved later Gita cohort missing: " + str(cohort))
+            paths.append(cohort)
     for path in paths:
         is_gita_cohort = path == GITA_COHORT
         is_gita_ch3 = path == GITA_CH3_COHORT
         is_gita_ch4 = path == GITA_CH4_COHORT
-        book_id, code = ("bhagavad-gita", "en") if is_gita_cohort or is_gita_ch3 or is_gita_ch4 else (path.parent.name, path.stem)
+        later_gita = GITA_LATER_COHORTS.get(path)
+        book_id, code = ("bhagavad-gita", "en") if is_gita_cohort or is_gita_ch3 or is_gita_ch4 or later_gita else (path.parent.name, path.stem)
+        is_shvet_ch23 = path == SHVET_CH23
+        is_shvet_ch4 = path == SHVET_CH4
+        is_shvet_ch5 = path == SHVET_CH5
+        is_shvet_ch6 = path == SHVET_CH6
+        if is_shvet_ch23 or is_shvet_ch4 or is_shvet_ch5 or is_shvet_ch6:
+            book_id, code = "shvetashvatara-upanishad", "en"
         if book_id not in book_by_id or code not in CODES:
             raise ValueError("Unexpected reviewed Reader translation pack: " + path.as_posix())
         raw = path.read_bytes()
@@ -127,6 +220,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
             raise ValueError("Approved Gita Chapter 3 cohort bytes changed")
         if is_gita_ch4 and hashlib.sha256(raw).hexdigest() != GITA_CH4_SHA256:
             raise ValueError("Approved Gita Chapter 4 cohort bytes changed")
+        if later_gita and hashlib.sha256(raw).hexdigest() != later_gita[6]:
+            raise ValueError("Approved later Gita cohort bytes changed: " + str(path))
         document = strict_json(raw.decode("utf-8"))
         original_file = book_id + ".json"
         source_hash = original_hashes.get(original_file) or book_by_id[book_id].get("edition", {}).get("sha256")
@@ -213,7 +308,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                     or document.get("edition", {}).get("sourcePDFSha256") != "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f"):
                 raise ValueError("Invalid approved Gita cohort coverage or provenance")
             base = strict_json(assets[key])
-            if set(base["translations"]) & set(units) or set(base["translations"]) != {"gita-2-47"}:
+            earlier = {"gita-2-47"} | {f"gita-1-{n}" for n in range(1, 48) if n not in GITA_CH1_HELD}
+            if set(base["translations"]) & set(units) or set(base["translations"]) != earlier:
                 raise ValueError("Overlapping or changed original Gita review cohort")
             for pid, unit in units.items():
                 n = int(pid.rsplit("-", 1)[1])
@@ -223,7 +319,7 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or unit.get("concordance") != ("edition-variant" if n in GITA_VARIANTS else "normalized-match")
                         or ((n in GITA_VARIANTS) != bool(unit.get("editionNote")))):
                     raise ValueError("Gita edition metadata missing: " + pid)
-            base["reviewCohorts"] = {GITA_COHORT_ID: {"review": review, "edition": document["edition"]}}
+            base["reviewCohorts"][GITA_COHORT_ID] = {"review": review, "edition": document["edition"]}
             base["translations"].update(units)
             document = base
             units = base["translations"]
@@ -235,6 +331,7 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                 raise ValueError("Invalid approved Gita Chapter 3 coverage or provenance")
             base = strict_json(assets[key])
             prev = {f"gita-2-{n}" for n in range(1, 73) if n not in GITA_HELD}
+            prev |= {f"gita-1-{n}" for n in range(1, 48) if n not in GITA_CH1_HELD}
             if set(base["translations"]) != prev or set(base["translations"]) & set(units):
                 raise ValueError("Overlapping or changed prior Gita review cohort")
             for pid, unit in units.items():
@@ -258,6 +355,7 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                 raise ValueError("Invalid approved Gita Chapter 4 coverage or provenance")
             base = strict_json(assets[key])
             prev = {f"gita-2-{n}" for n in range(1, 73) if n not in GITA_HELD}
+            prev |= {f"gita-1-{n}" for n in range(1, 48) if n not in GITA_CH1_HELD}
             prev |= {f"gita-3-{n}" for n in range(1, 44) if n not in GITA_CH3_HELD}
             if set(base["translations"]) != prev or set(base["translations"]) & set(units):
                 raise ValueError("Overlapping or changed prior Gita review cohort")
@@ -271,6 +369,97 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or ((n in GITA_CH4_NOTES) != bool(unit.get("editionNote")))):
                     raise ValueError("Gita Chapter 4 edition metadata missing: " + pid)
             base["reviewCohorts"][GITA_CH4_ID] = {"review": review, "edition": document["edition"]}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif later_gita:
+            ch, total, held, first, last, notes, pin, review_pin = later_gita
+            rid = f"besant-1922-chapter-{ch}"
+            expected = {f"gita-{ch}-{n}" for n in range(1, total + 1) if n not in held}
+            edition = document.get("edition", {})
+            if (key not in assets or set(units) != expected
+                    or document.get("reviewId") != rid
+                    or edition.get("sourcePDFSha256") != "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f"
+                    or edition.get("reviewDraftSha256") != review_pin
+                    or edition.get("translator") != "Annie Besant" or edition.get("year") != 1922
+                    or edition.get("kind") != "historical-translation"):
+                raise ValueError("Invalid approved Gita Chapter coverage or provenance")
+            base = strict_json(assets[key])
+            prev = {"gita-2-47"}
+            if ch != 1:
+                prev |= {f"gita-2-{n}" for n in range(1, 73) if n not in GITA_HELD}
+                prev |= {f"gita-3-{n}" for n in range(1, 44) if n not in GITA_CH3_HELD}
+                prev |= {f"gita-4-{n}" for n in range(1, 43) if n not in GITA_CH4_HELD}
+            for earlier in GITA_LATER_COHORTS.values():
+                ec, et, eh = earlier[:3]
+                if ec < ch:
+                    prev |= {f"gita-{ec}-{n}" for n in range(1, et + 1) if n not in eh}
+            if set(base["translations"]) != prev or set(base["translations"]) & set(units):
+                raise ValueError("Overlapping or changed prior Gita review cohort")
+            for pid, unit in units.items():
+                n = int(pid.rsplit("-", 1)[1])
+                pages, leaves = unit.get("printedPages"), unit.get("sourceLeaves")
+                if (not isinstance(pages, list) or not pages
+                        or not all(type(p) is int and first <= p <= last for p in pages)
+                        or pages != list(range(pages[0], pages[-1] + 1))
+                        or leaves != [p + 10 for p in pages]
+                        or unit.get("reviewId") != rid
+                        or ((n in notes) != bool(unit.get("editionNote")))):
+                    raise ValueError("Gita edition metadata missing: " + pid)
+            base.setdefault("reviewCohorts", {})[rid] = {"review": review, "edition": edition}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif is_shvet_ch23:
+            if key not in assets:
+                raise ValueError("Approved Śvetāśvatara prior pack missing from published assets")
+            base = strict_json(assets[key])
+            previous = {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in SHVET_HELD}
+            if set(base["translations"]) != previous or set(base["translations"]) & set(units):
+                raise ValueError("Overlapping or changed prior Śvetāśvatara cohort")
+            base["reviewCohorts"] = {SHVET_CH23_ID: {"review": review, "edition": document["edition"]}}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif is_shvet_ch4:
+            if key not in assets:
+                raise ValueError("Approved Śvetāśvatara prior pack missing from published assets")
+            base = strict_json(assets[key])
+            previous = {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in SHVET_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-2-{n}" for n in range(1,18) if n not in SHVET_CH2_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-3-{n}" for n in range(1,22) if n not in SHVET_CH3_HELD}
+            if set(base["translations"]) != previous or set(base["translations"]) & set(units):
+                raise ValueError("Overlapping or changed prior Śvetāśvatara cohorts")
+            base["reviewCohorts"][SHVET_CH4_ID] = {"review": review, "edition": document["edition"]}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif is_shvet_ch5:
+            if key not in assets:
+                raise ValueError("Approved Śvetāśvatara prior pack missing from published assets")
+            base = strict_json(assets[key])
+            previous = {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in SHVET_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-2-{n}" for n in range(1,18) if n not in SHVET_CH2_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-3-{n}" for n in range(1,22) if n not in SHVET_CH3_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-4-{n}" for n in range(1,23) if n not in SHVET_CH4_HELD}
+            if set(base["translations"]) != previous or set(base["translations"]) & set(units):
+                raise ValueError("Overlapping or changed prior Śvetāśvatara cohorts")
+            base["reviewCohorts"][SHVET_CH5_ID] = {"review": review, "edition": document["edition"]}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif is_shvet_ch6:
+            if key not in assets:
+                raise ValueError("Approved Śvetāśvatara prior pack missing from published assets")
+            base = strict_json(assets[key])
+            previous = {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in SHVET_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-2-{n}" for n in range(1,18) if n not in SHVET_CH2_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-3-{n}" for n in range(1,22) if n not in SHVET_CH3_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-4-{n}" for n in range(1,23) if n not in SHVET_CH4_HELD}
+            previous |= {f"shvetashvatara-upanishad-1917-5-{n}" for n in range(1,15) if n not in SHVET_CH5_HELD}
+            if set(base["translations"]) != previous or set(base["translations"]) & set(units):
+                raise ValueError("Overlapping or changed prior Śvetāśvatara cohorts")
+            base["reviewCohorts"][SHVET_CH6_ID] = {"review": review, "edition": document["edition"]}
             base["translations"].update(units)
             document = base
             units = base["translations"]

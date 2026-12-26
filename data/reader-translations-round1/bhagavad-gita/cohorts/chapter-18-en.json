@@ -1,0 +1,794 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-18",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-18-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922 (final printed imprint p. 264, PDF leaf 274), printed pp. 238–264. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 63 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "4384922ec16384a9ed219e1445a54b87d745aa6276155fbe45367e165eb69397"
+  },
+  "translations": {
+    "gita-18-1": {
+      "sourceSha256": "b8ab3d7615d0644dc5313deb17de8a812b94d07e04fe9fab1cda728597a7d558",
+      "text": "Arjuna said: I desire, O mighty-armed, to know severally the essence of renunciation, O Hrishîkesha, and of relinquishment, O Keshinishûdana.",
+      "printedPages": [
+        238
+      ],
+      "sourceLeaves": [
+        248
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed notes: “Sannyâsa,” “Tyâga,” “Slayer of Keshi, a demon.” Historical distinction between the two terms. Heading separately printed; p238 number omitted, inferred from p239."
+    },
+    "gita-18-2": {
+      "sourceSha256": "fe19f261d406d4ddebe8c8db71c7151ba7169f2437737f3487fb30fe7ee251f2",
+      "text": "The Blessed Lord said: Sages have known as renunciation the renouncing of works with desire; the relinquishing of the fruit of all actions is called relinquishment by the wise.",
+      "printedPages": [
+        238
+      ],
+      "sourceLeaves": [
+        248
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed speaker heading separate; source and canonical distinguish sannyāsa and tyāga."
+    },
+    "gita-18-3": {
+      "sourceSha256": "85607a6192a217f9d403ec56ec2f457cfde15e2a7237f3328b16540f7396c2d0",
+      "text": "“Action should be relinquished as an evil,” declare some thoughtful men; “acts of sacrifice, gift and austerity should not be relinquished,” say others.",
+      "printedPages": [
+        239
+      ],
+      "sourceLeaves": [
+        249
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed footnote: “Some read: ‘Because it is evil.’” Source-specific alternative interpretation, not a separate verse or assertion of consensus."
+    },
+    "gita-18-4": {
+      "sourceSha256": "585dffea8bbb08bfbe3369de2c3e90406b2d8e9eb2897e1eaa8bd8baa9774c00",
+      "text": "Hear my conclusions as to that relinquishment, O best of the Bhâratas; since relinquishment, O tiger of men, has been explained as threefold.",
+      "printedPages": [
+        239
+      ],
+      "sourceLeaves": [
+        249
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed शृणु, canonical series श्रृणु retained unchanged."
+    },
+    "gita-18-5": {
+      "sourceSha256": "8adebfdd1d78d59756682f8ef02798cbc3fab4119ae8805d2323066da07be03b",
+      "text": "Acts of sacrifice, gift and austerity should not be relinquished, but should be performed; sacrifice, gift and also austerity are the purifiers of the intelligent.",
+      "printedPages": [
+        239,
+        240
+      ],
+      "sourceLeaves": [
+        249,
+        250
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-6": {
+      "sourceSha256": "c01fd9e58736f808f6ee2c998d0ca92a3f4dd3c9f608d1fb619e039d386ac52d",
+      "text": "But even these actions should be done leaving aside attachment and fruit, O Pârtha; that is my certain and best belief.",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        250
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed lower-case “my” retained; source निश्चितं vs canonical निश्िचतं apparent displaced vowel sign."
+    },
+    "gita-18-7": {
+      "sourceSha256": "c55435f31af22f0ccb8da5e73d2fd4c9d5f3edf0bc93bf3158b4d332bac04291",
+      "text": "Verily renunciation of actions that are prescribed is not proper; the relinquishment thereof from delusion is said to be of darkness.",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        250
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “darkness” for tāmasa."
+    },
+    "gita-18-9": {
+      "sourceSha256": "9135e6b09088d53b4401408172ff26de4e1a9b8c6e1f46b403220bc9bc24391b",
+      "text": "He who performeth a prescribed action, saying, “it ought to be done,” O Arjuna, relinquishing attachment and also fruit, that relinquishment is regarded as pure.",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        251
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “pure” for sāttvika."
+    },
+    "gita-18-11": {
+      "sourceSha256": "543ec9886639402ad766931e5ef1891f0965389377a03e1a42c259c7e1470535",
+      "text": "Nor indeed can embodied beings completely relinquish action; verily he who relinquisheth the fruit of action, he is said to be a relinquisher.",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        251
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-12": {
+      "sourceSha256": "63369e95dc1a1769cf2bb75face3019c138ad555b185491a59ea5bd6f7ad4a0b",
+      "text": "Good, evil and mixed—threefold is the fruit of action hereafter for the non-relinquisher; but there is none ever for the renouncer.",
+      "printedPages": [
+        242
+      ],
+      "sourceLeaves": [
+        252
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “good, evil” for iṣṭa/aniṣṭa (desirable/undesirable), rearranged order; “hereafter” for pretya. Do not read as guarantee about worldly consequences."
+    },
+    "gita-18-13": {
+      "sourceSha256": "6ee302678f58562ae33a3e1643e64f7355b9c8276c4cca3fe5f4a88f5fa0b16d",
+      "text": "These five causes, O mighty-armed, learn of Me as declared in the Sâñkhya system for the accomplishment of all actions:",
+      "printedPages": [
+        242
+      ],
+      "sourceLeaves": [
+        252
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical rendering of sāṃkhye kṛtānte; continuation in 18.14."
+    },
+    "gita-18-15": {
+      "sourceSha256": "25476da5e51f817d483019963bb3d3b36d840d14742f64c904dbe17bcfafda06",
+      "text": "Whatever action a man performeth by his body, speech and mind, whether right or the reverse, these five are the cause thereof.",
+      "printedPages": [
+        242,
+        243
+      ],
+      "sourceLeaves": [
+        252,
+        253
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed note “Manah.” Source Sanskrit appears same despite canonical concatenated verse structure."
+    },
+    "gita-18-16": {
+      "sourceSha256": "33cb08ae321d17375b5ec32da2cdd80e7785573af4ecc16ca28f0a8f43c42e60",
+      "text": "That being so, he verily who—owing to untrained Reason—looketh on his SELF, which is isolated, as the actor, he of perverted intelligence, seeth not.",
+      "printedPages": [
+        243
+      ],
+      "sourceLeaves": [
+        253
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed note “Buddhi.” SELF small caps. Historical “isolated” for kevalam."
+    },
+    "gita-18-17": {
+      "sourceSha256": "38f3c8cec6466066507896364b1912591236c17c3600bc5c9659664dc13c2711",
+      "text": "He who is free from the egoistic notion, whose Reason is not affected, though he slay these peoples, he slayeth not, nor is bound.",
+      "printedPages": [
+        243
+      ],
+      "sourceLeaves": [
+        253
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed note “Buddhi.” Historical philosophical doctrine in epic battlefield dialogue, not a modern permission for harm or exemption from legal/moral responsibility."
+    },
+    "gita-18-18": {
+      "sourceSha256": "99f16ce9823e42fced91df14bb37b322732b7dada880d0cea62ae6efef9d518b",
+      "text": "Knowledge, the knowable and the knower, the threefold impulse to action; the organ, the action, the actor, the threefold constituents of action.",
+      "printedPages": [
+        243,
+        244
+      ],
+      "sourceLeaves": [
+        253,
+        254
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “organ” for karaṇa; source सङ्ग्रह vs canonical संग्रह orthographic distinction."
+    },
+    "gita-18-19": {
+      "sourceSha256": "524dcf5227cfe8f22ce3cb12949bc1b5991673aa34f839ac42eba1e96e34a2f1",
+      "text": "Knowledge, action and actor in the category of qualities are also said to be severally threefold, from the difference of qualities; hear thou duly these also.",
+      "printedPages": [
+        244
+      ],
+      "sourceLeaves": [
+        254
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed twice-attached note “Gunas.” Historical philosophical qualities, not empirical categories."
+    },
+    "gita-18-20": {
+      "sourceSha256": "55db6bfb0e0b01aefe6cdb58bd7b1bb13596b79c54b2d97e43a0cb894b70ac9b",
+      "text": "That by which one indestructible Being is seen in all beings, inseparate in the separated, know thou that knowledge as pure.",
+      "printedPages": [
+        244
+      ],
+      "sourceLeaves": [
+        254
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical pure for sāttvika; “inseparate” retained."
+    },
+    "gita-18-21": {
+      "sourceSha256": "45c434bab3d456cad6b19d43427156fa5debdf45b83e58971b75fe92ddb4ffed",
+      "text": "But that knowledge which regardeth the several manifold existences in all beings as separate, that knowledge know thou as of passion;",
+      "printedPages": [
+        244,
+        245
+      ],
+      "sourceLeaves": [
+        254,
+        255
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical passion for rājasa; syntax continues into next verse."
+    },
+    "gita-18-22": {
+      "sourceSha256": "9b6a4982396d21aa200449bdf492d65e819e7e48a1ce66e1d22f907fda6b3575",
+      "text": "While that which clingeth to each one thing as if it were the whole, without reason, without grasping the reality, narrow, that is declared to be dark.",
+      "printedPages": [
+        245
+      ],
+      "sourceLeaves": [
+        255
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “dark” for tāmasa."
+    },
+    "gita-18-23": {
+      "sourceSha256": "6134845adface3b039eab35bf0fd6f7668aeac477feeca5d5941822e9df451b5",
+      "text": "An action which is ordained, done by one undesirous of fruit, devoid of attachment, without love or hate, that is called pure.",
+      "printedPages": [
+        245
+      ],
+      "sourceLeaves": [
+        255
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical “love or hate” for rāga-dveṣa (attachment/aversion), “pure” for sāttvika."
+    },
+    "gita-18-24": {
+      "sourceSha256": "4105e37085d174b8132d45ebe799aca3f9cdc0d930c89b3a145e4594fb69d9f8",
+      "text": "But that action that is done by one longing for desires, or again with egoism, or with much effort, that is declared to be passionate.",
+      "printedPages": [
+        245,
+        246
+      ],
+      "sourceLeaves": [
+        255,
+        256
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical archaic “longing for desires,” passionate for rājasa."
+    },
+    "gita-18-25": {
+      "sourceSha256": "4967621239b29a97d389322516dbbe4fba91fb6532a7c37ad250ad6b5f84cfae",
+      "text": "The action undertaken from delusion, without regard to capacity and consequences—loss and injury to others—that is declared to be dark.",
+      "printedPages": [
+        246
+      ],
+      "sourceLeaves": [
+        256
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical dark for tāmasa. “Loss and injury to others” as an explanatory rendering; literary ethical instruction."
+    },
+    "gita-18-26": {
+      "sourceSha256": "a33dc48ce4af488c0f4e38a26251afd2f869180ff5ae689ea257a20dbb1af600",
+      "text": "Liberated from attachment, not egoistic, endued with firmness and confidence, unchanged by success or failure, that actor is called pure.",
+      "printedPages": [
+        246
+      ],
+      "sourceLeaves": [
+        256
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical confidence for utsāha, pure for sāttvika; source punctuation after “is” looks like a print speck, excluded."
+    },
+    "gita-18-27": {
+      "sourceSha256": "865fe006399f8013b0ab704f174bc652f7768332723c546e280b409d081a1321",
+      "text": "Impassioned, desiring to obtain the fruit of actions, greedy, harmful, impure, moved by joy and sorrow, such an actor is pronounced passionate.",
+      "printedPages": [
+        246
+      ],
+      "sourceLeaves": [
+        256
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical passion for rājasa."
+    },
+    "gita-18-28": {
+      "sourceSha256": "733dacd4b578e47413e8afff960bf705e5bcbafbae28fededfacbef82e278936",
+      "text": "Discordant, vulgar, stubborn, cheating, malicious, indolent, despairful, procrastinating, that actor is called dark.",
+      "printedPages": [
+        247
+      ],
+      "sourceLeaves": [
+        257
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Dark denotes tamas in this historical edition."
+    },
+    "gita-18-29": {
+      "sourceSha256": "e5501b0a59d16f6607343c7adfc133a120a6adc7ff712410dc56a4791e3e9871",
+      "text": "The division of Reason and of firmness also, threefold according to the qualities, hear thou related, unreservedly and severally, O Dhananjaya.",
+      "printedPages": [
+        247
+      ],
+      "sourceLeaves": [
+        257
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source notes: Reason = Buddhi; qualities = Gunas. Print श्रुणु versus canonical श्रृणु (orthographic rendering)."
+    },
+    "gita-18-30": {
+      "sourceSha256": "b2bbb989fd5464eb93a19d8fd1da169a0335509f93fa91e5637f10c9d623e395",
+      "text": "That which knoweth energy and abstinence, what ought to be done and what ought not to be done, fear and fearlessness, bondage and liberation, that Reason is pure, O Pârtha.",
+      "printedPages": [
+        247
+      ],
+      "sourceLeaves": [
+        257
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical interpretive terms energy and abstinence correspond to pravṛtti/nivṛtti (engagement and withdrawal); source note Reason = Buddhi."
+    },
+    "gita-18-32": {
+      "sourceSha256": "82777a418b66fa9a2befed278402ca71cfb8c3f62d12d50acf2fb4caabd8a063",
+      "text": "That which, enwrapped in darkness, thinketh wrong to be right and seeth all things subverted, that Reason, O Pârtha, is of darkness.",
+      "printedPages": [
+        248
+      ],
+      "sourceLeaves": [
+        258
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source notes wrong = Adharma, right = Dharma, Reason = Buddhi."
+    },
+    "gita-18-33": {
+      "sourceSha256": "753253f292ee62f59a84df12b2c6f251d7e89912271b2ce68c4c1bb88e2d4a5a",
+      "text": "The unwavering firmness by which, through Yoga, one restraineth the activity of the mind, of the life breaths and of the sense-organs, that firmness, O Pârtha, is pure.",
+      "printedPages": [
+        248,
+        249
+      ],
+      "sourceLeaves": [
+        258,
+        259
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note mind = Manah. "
+    },
+    "gita-18-34": {
+      "sourceSha256": "e96b33889e91af9d879a120ca890ef485142b98a34d32b334632dc1265422ff2",
+      "text": "But the firmness, O Arjuna, by which, from attachment desirous of fruit, one holdeth fast duty, desire and wealth, that firmness, O Pârtha, is passionate.",
+      "printedPages": [
+        249
+      ],
+      "sourceLeaves": [
+        259
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note duty = Dharma; historical rendering of dharma/kāma/artha."
+    },
+    "gita-18-35": {
+      "sourceSha256": "f4b530a57a2719d4c82c9601c37a08e1f78fccd40ad7a91dd919880119b73dea",
+      "text": "That by which one from stupidity doth not abandon sleep, fear, grief, despair, and also vanity, that firmness, O Pârtha, is dark.",
+      "printedPages": [
+        249
+      ],
+      "sourceLeaves": [
+        259
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical vanity renders mada (pride/intoxication); no source footnote for it."
+    },
+    "gita-18-36": {
+      "sourceSha256": "05aabfa58bb189ad925d1276edad303907d9a2e26bc58832c8859aa9de39c9c2",
+      "text": "And now the threefold kinds of pleasure hear thou from Me, O bull of the Bhâratas. That in which one by practice rejoiceth, and which putteth an end to pain;",
+      "printedPages": [
+        249,
+        250
+      ],
+      "sourceLeaves": [
+        259,
+        260
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical epic epithet bull of the Bhâratas; sentence continues across verse boundary. Print श्रुणु versus canonical श्रृणु."
+    },
+    "gita-18-38": {
+      "sourceSha256": "12d56f5b568b339740fafbd1855fbaa485fffefb7ebf7cc71544a15b389a513d",
+      "text": "That which from the union of the senses with their objects at first is as nectar, but in the end is like venom, that pleasure is accounted passionate.",
+      "printedPages": [
+        250
+      ],
+      "sourceLeaves": [
+        260
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-39": {
+      "sourceSha256": "126b12bad80c68bd275a7e5b59621d6d2e22781dd74897c4eae35019aa996148",
+      "text": "That pleasure which both at first and afterwards is delusive of the self, arising from sleep, indolence and heedlessness, that is declared dark.",
+      "printedPages": [
+        250,
+        251
+      ],
+      "sourceLeaves": [
+        260,
+        261
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-41": {
+      "sourceSha256": "df57c97d2bbd2490158d3da7e5a5c31bce6e347a1f7b49127fac8231c1383821",
+      "text": "Of Brâhmanas, Kshattriyas, Vaishyas and Shûdras, O Parantapa, the duties have been distributed, according to the qualities born of their own natures.",
+      "printedPages": [
+        251
+      ],
+      "sourceLeaves": [
+        261
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical Sanskrit varṇa classification, not a present-day social/legal prescription or endorsement; print notes Gunas; Karma as action arising from nature fashioned by past thoughts and desires. Print परन्तप versus canonical परंतप."
+    },
+    "gita-18-43": {
+      "sourceSha256": "30ff55c1487baa79ee0a52f60f2900dcc008b9910f616f2b8f9ecb33dc388f66",
+      "text": "Prowess, splendour, firmness, dexterity, and also not flying from battle, generosity, the nature of a ruler, are the Kshattriya duty, born of his own nature.",
+      "printedPages": [
+        252
+      ],
+      "sourceLeaves": [
+        262
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical epic varṇa classification, not present-day social/legal prescription or endorsement. Source note duty = Karma."
+    },
+    "gita-18-44": {
+      "sourceSha256": "7e297540307495f31a9b65a79c047e358103d33421c9f7b58de8b8cb5c96e98f",
+      "text": "Ploughing, protection of kine, and trade are the Vaishya duty, born of his own nature. Action of the nature of service is the Shûdra duty, born of his own nature.",
+      "printedPages": [
+        252
+      ],
+      "sourceLeaves": [
+        262
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical varṇa classification, not contemporary social/legal prescription or endorsement. Source note duty = Karma."
+    },
+    "gita-18-45": {
+      "sourceSha256": "b7d536f030aa9e120c25e5ef76ed526d3b003af1d314d7ee1d4546aa291b49a7",
+      "text": "Man reacheth perfection by each being intent on his own duty. Listen thou how perfection is won by him who is intent on his own duty.",
+      "printedPages": [
+        253
+      ],
+      "sourceLeaves": [
+        263
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note duty = Karma; historical epic context."
+    },
+    "gita-18-46": {
+      "sourceSha256": "389f370854ebb3996d5ebfa9b417e591da8dcd663e10830c38b1e37e3d5fc33e",
+      "text": "He from whom is the emanation of beings, by Whom all This is pervaded, by worshipping Him in his own duty a man winneth perfection.",
+      "printedPages": [
+        253
+      ],
+      "sourceLeaves": [
+        263
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note duty = Karma; theological text, historic wording."
+    },
+    "gita-18-47": {
+      "sourceSha256": "89859529d96e39e9736feab0a4c37de73103a90faf49afedb56aa0847249ac81",
+      "text": "Better is one's own duty though destitute of merits than the well-executed duty of another. He who doeth the duty laid down by his own nature incurreth not sin.",
+      "printedPages": [
+        253,
+        254
+      ],
+      "sourceLeaves": [
+        263,
+        264
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source notes first two duty = Dharma, final duty = Karma; historical translator explains subtle difference using evolution and prior action. Historical theological context, not contemporary social/legal prescription."
+    },
+    "gita-18-48": {
+      "sourceSha256": "e7d9b733ab2ec5da5c1268ac2a89560cc1961ffab29d25634dea895537e9b7bd",
+      "text": "Congenital duty, O son of Kunti, though defective, ought not to be abandoned. All undertakings indeed are clouded by defects as fire by smoke.",
+      "printedPages": [
+        254
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note duty = Karma; historically contextualized, not a normative present-day social rule."
+    },
+    "gita-18-50": {
+      "sourceSha256": "e3b7b2cb0f336c4372e4bb3b2dc9a1ad4ffe99aa953252403fa9500bec189faf",
+      "text": "How he who hath attained perfection obtaineth the ETERNAL, that highest state of wisdom, learn thou from Me only succinctly, O Kaunteya.",
+      "printedPages": [
+        255
+      ],
+      "sourceLeaves": [
+        265
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "ETERNAL is translator's rendering of Brahman; small capitals normalized to capitals."
+    },
+    "gita-18-52": {
+      "sourceSha256": "f80620462a514507bb845c06466129e98042996dc41b3e28bb294ebecbff304b",
+      "text": "Dwelling in solitude, abstemious, speech, body and mind subdued, constantly fixed in meditation and yoga, taking refuge in dispassion,",
+      "printedPages": [
+        255
+      ],
+      "sourceLeaves": [
+        265
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source notes mind = Manah; alternative reading “dhyânayoga”, Yoga of “meditation.” Canonical joined ध्यानयोगपरो retained; translation interpretation explicitly historical."
+    },
+    "gita-18-54": {
+      "sourceSha256": "ac78bef7b29f577ee69cfcfae271fb16a8cbf40d4df77e06aa4f5c0959a8c88b",
+      "text": "Becoming the ETERNAL, serene in the SELF, he neither grieveth nor desireth; the same to all beings, he obtaineth supreme devotion unto Me.",
+      "printedPages": [
+        256
+      ],
+      "sourceLeaves": [
+        266
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "ETERNAL renders Brahman; SELF historical typographic distinction; theological text."
+    },
+    "gita-18-55": {
+      "sourceSha256": "6e99c6d87e7570cb08461491a07078be023f77463599eae849d2f602d6808511",
+      "text": "By devotion he knoweth Me in essence, who and what I am; having thus known Me in essence he forthwith entereth into the Supreme.",
+      "printedPages": [
+        256
+      ],
+      "sourceLeaves": [
+        266
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note Supreme = THAT, corresponding to Sanskrit tat. Historical theological interpretation."
+    },
+    "gita-18-56": {
+      "sourceSha256": "6b688c7662f03c1ca2d7dba3531afd93bd76c3a1efa3b7459f63582335ff128a",
+      "text": "Though ever performing all actions, taking refuge in Me, by My grace he obtaineth the eternal indestructible abode.",
+      "printedPages": [
+        256,
+        257
+      ],
+      "sourceLeaves": [
+        266,
+        267
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-57": {
+      "sourceSha256": "16ae67b272b0d4b1fb812296b7aec44f0fbbce2a1e422330410e88185d772f54",
+      "text": "Renouncing mentally all works in Me, intent on Me, resorting to the yoga of discrimination, have thy thought ever on Me.",
+      "printedPages": [
+        257
+      ],
+      "sourceLeaves": [
+        267
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note Buddhi-yoga. Printed सन्न्यस्य and canonical संन्यस्य reflect spelling."
+    },
+    "gita-18-58": {
+      "sourceSha256": "5105c4f42fcdeb6778aa734cc47c2f0147aefbbbb3fbaf62c4e248fc8f3e2906",
+      "text": "Thinking on Me, thou shalt overcome all obstacles by My grace: but if from egoism thou wilt not listen, thou shalt be destroyed utterly.",
+      "printedPages": [
+        257
+      ],
+      "sourceLeaves": [
+        267
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Epic theological dialogue, not present-day prediction or threat."
+    },
+    "gita-18-59": {
+      "sourceSha256": "e890723c988354c21264b384de45063e2c854e926d574e641e727a99682eea1f",
+      "text": "Entrenched in egoism, thou thinkest, “I will not fight;” to no purpose thy determination; nature will constrain thee.",
+      "printedPages": [
+        257,
+        258
+      ],
+      "sourceLeaves": [
+        267,
+        268
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Ancient epic dialogue about Arjuna's battlefield duty; not present-day prescription for violence."
+    },
+    "gita-18-60": {
+      "sourceSha256": "eb9d0aa35f4141d9d779277ca2f76a0ac04da002abea3774c5700ecac1d9eab1",
+      "text": "O son of Kuntî, bound by thine own duty born of thine own nature, that which from delusion thou desirest not to do, even that helplessly thou shalt perform.",
+      "printedPages": [
+        258
+      ],
+      "sourceLeaves": [
+        268
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note duty = Karma; epic theological context."
+    },
+    "gita-18-62": {
+      "sourceSha256": "2ceb43482fbcca5f97e3c1bdd2222ca53e58398e61441f39dce5bd81960c7459",
+      "text": "Flee unto Him for shelter with all thy being, O Bhârata; by His grace thou shalt obtain supreme peace, the everlasting dwelling-place.",
+      "printedPages": [
+        258
+      ],
+      "sourceLeaves": [
+        268
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Theological historical language."
+    },
+    "gita-18-63": {
+      "sourceSha256": "5ea8fa189a23750d42b3977fee078d68978cec090bb0cb93679c5abfc34d9e81",
+      "text": "Thus hath wisdom, more secret than secrecy itself, been declared unto thee by Me; having reflected on it fully, then act thou as thou listest.",
+      "printedPages": [
+        259
+      ],
+      "sourceLeaves": [
+        269
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-65": {
+      "sourceSha256": "1989d69b42ba338b33be01e8671fbebc7fff21ba7627c9a65a5fef4aab1402a0",
+      "text": "Merge thy mind in Me, be my devotee, sacrifice to Me, prostrate thyself before Me, thou shalt come even to Me. I pledge thee My troth; thou art dear to Me.",
+      "printedPages": [
+        259
+      ],
+      "sourceLeaves": [
+        269
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source note mind = Manah. Historical theological interpretation."
+    },
+    "gita-18-66": {
+      "sourceSha256": "d6d398cb7fc63e850f5d525a699140491c09f3006a0996bf0b3e7a20b8834c4b",
+      "text": "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.",
+      "printedPages": [
+        260
+      ],
+      "sourceLeaves": [
+        270
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Source footnote duties = Dharmas. Theological text; not instruction to neglect contemporary duties or obligations."
+    },
+    "gita-18-67": {
+      "sourceSha256": "8e54a9171a1245b67fd238abf28bda8116b5a3e34ab470cf4fbb028e1c99ef32",
+      "text": "Never is this to be spoken by thee to anyone who is without asceticism, nor without devotion, nor to one who desireth not to listen, nor yet to him who speaketh evil of Me.",
+      "printedPages": [
+        260
+      ],
+      "sourceLeaves": [
+        270
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Historical theological dialogue; speaketh evil renders abhyasūyati (cavils/finds fault), not contemporary exclusion policy."
+    },
+    "gita-18-70": {
+      "sourceSha256": "95e06bb60400bada24935b90e845943aab42dbded784415a2572d153db50dc18",
+      "text": "And he who shall study this sacred dialogue of ours, by him I shall be worshipped with the sacrifice of wisdom. Such is My mind.",
+      "printedPages": [
+        261
+      ],
+      "sourceLeaves": [
+        271
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-71": {
+      "sourceSha256": "d2e25c80d22ef2324b78cbc3052829d338ef37b874144a3dd7ad84f98bd57f46",
+      "text": "The man also who, full of faith, merely heareth it unreviling, even he, freed from evil, obtaineth the radiant worlds of the righteous.",
+      "printedPages": [
+        261
+      ],
+      "sourceLeaves": [
+        271
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Theology, not empirical claim. Printed शृणुयादपि vs canonical श्रृणुयादपि orthography."
+    },
+    "gita-18-72": {
+      "sourceSha256": "a01807375b552376940890d9c98ad1fb63aee303869c8e8f4541a50edc3e6621",
+      "text": "Hath this been heard, O son of Prithâ, with one-pointed mind? Has thy delusion, caused by unwisdom, been destroyed, O Dhananjaya?",
+      "printedPages": [
+        261,
+        262
+      ],
+      "sourceLeaves": [
+        271,
+        272
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-73": {
+      "sourceSha256": "4f3ecbd6f64068de28a11da3f36390fd534c0c34b96406f6cb2d281ecfa4bc82",
+      "text": "Arjuna said:\nDestroyed is my delusion. I have gained knowledge through Thy grace, O Immutable one. I am firm, my doubts have fled away. I will do according to Thy word.",
+      "printedPages": [
+        262
+      ],
+      "sourceLeaves": [
+        272
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Printed source footnote knowledge literally “memory”; canonical smṛtir retained. Speaker heading mapped in same passage."
+    },
+    "gita-18-74": {
+      "sourceSha256": "836ddc2374691090d34c4eda941a0f85afab0036f4acc212b6d2eb9c6cad46e0",
+      "text": "Sanjaya said:\nI heard this marvellous dialogue of Vâsudeva, and of the great-souled Partha, causing my hair to stand on end.",
+      "printedPages": [
+        262
+      ],
+      "sourceLeaves": [
+        272
+      ],
+      "reviewId": "besant-1922-chapter-18",
+      "editionNote": "Speaker heading included. Printed Partha lacks circumflex here."
+    },
+    "gita-18-75": {
+      "sourceSha256": "e8d85d16914658b12faeb48a5fc241cfccf781d6ac78279e2f32ce6b34f6c7a3",
+      "text": "By the favour of Vyâsa I listened to this secret and supreme yoga from the Lord of Yoga, Krishna Himself, speaking before mine eyes.",
+      "printedPages": [
+        263
+      ],
+      "sourceLeaves": [
+        273
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-76": {
+      "sourceSha256": "303ecae2e8ebef2a7bf86cb621526e93c06c319bd036c6fa502f1d0089cce336",
+      "text": "O King, remembering, remembering this marvellous and holy dialogue between Keshava and Arjuna, I rejoice again and again.",
+      "printedPages": [
+        263
+      ],
+      "sourceLeaves": [
+        273
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    },
+    "gita-18-77": {
+      "sourceSha256": "176a8f8fd40efea1e4838db7b96902902914f680c8d400c0ca7ea0259baa6dfe",
+      "text": "Remembering, remembering, also that most marvellous form of Hari, great is my wonder, O King. I rejoice, again and again.",
+      "printedPages": [
+        263
+      ],
+      "sourceLeaves": [
+        273
+      ],
+      "reviewId": "besant-1922-chapter-18"
+    }
+  }
+}

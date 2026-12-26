@@ -89,3 +89,55 @@ translation coverage or changes the original Reader language selector.
 ## Śvetāśvatara Chapter 1 historical partial pack
 
 Twelve numbered passages, four held, in the 1917 Sanskrit edition. Max Müller 1884 text and source locators are exact-pinned; standalone editions preserved, owner editorial approval only.
+
+## Bhagavad Gita Chapters 5–8 historical partial packs
+
+110 explicitly owner-approved historical English passages, 24 held; source-pinned 1922 Annie Besant edition with chapter-specific page/leaf locators and notes. Prior cohorts and Sanskrit sources unchanged. Historical English coverage 255/701, not whole-book completeness or independent scholarly certification.
+
+### Chapter 9 historical English cohort
+
+26 explicitly owner-approved passages; eight remain held. Source-pinned 1922 Annie Besant edition with passage-specific source locators and notes. Cumulative Gita English coverage 281/701; prior reviewed cohorts and canonical Sanskrit unchanged. Not independent scholarly certification.
+
+## Śvetāśvatara Chapters 2–3 historical cohort
+
+21 numbered passages (8 + 13), 17 held, 4 ancillary units unmapped. The separate source-pinned cohort preserves Chapter 1 exact original pack bytes, all 21 edition notes and exact print references. Owner editorial approval only; no independent scholarly certification.
+
+### Chapter 10 historical English cohort
+
+37 explicitly owner-approved passages; five remain held. Source-pinned 1922 Annie Besant edition with passage-specific source locators and notes. Cumulative Gita English coverage 318/701; prior reviewed cohorts and canonical Sanskrit unchanged. Not independent scholarly certification.
+
+## Śvetāśvatara Chapter 4 historical cohort
+
+13 numbered passages, 9 held, 2 ancillary units unmapped. The separate source-pinned cohort preserves Chapter 1 and Chapters 2–3 pack bytes, 13 edition notes and exact print references. Owner editorial approval only; no independent scholarly certification.
+
+## Bhagavad Gita Chapters 11–13 historical partial packs
+
+92 explicitly owner-approved historical English passages (45 + 14 + 33); 18 held. Exact source-pinned Annie Besant 1922 edition, including 35-verse Chapter 13 numbering, with passage-specific page/leaf locators and explicit edition notes. Cumulative Gita English coverage 410/701; prior reviewed cohorts and canonical Sanskrit unchanged. Not independent scholarly certification.
+
+## Śvetāśvatara Chapter 5 historical cohort
+
+6 numbered passages, 8 held, 2 ancillary units unmapped. All earlier cohorts and original source bytes retained, with exact source-pinned historical English and edition notes. Owner editorial approval only; no independent scholarly certification.
+
+### Chapters 14 and 16 historical English cohorts
+
+36 explicitly owner-approved passages (20 + 16); 15 remain held. Chapter 15 is not included. Source-pinned 1922 Annie Besant edition with passage-specific source locators and notes. Cumulative Gita English coverage 446/701; prior reviewed cohorts and canonical Sanskrit unchanged. Not independent scholarly certification.
+
+## Śvetāśvatara Chapter 6 historical cohort
+
+16 numbered passages, 7 held, 4 ancillary units unmapped. All earlier cohorts and original source bytes retained, with exact source-pinned historical English and edition notes. Owner editorial approval only; no independent scholarly certification. This completes review of six chapters, not full translation coverage.
+
+### Chapter 17 historical English cohort
+
+21 explicitly owner-approved passages; seven remain held. Two material differences in the present canonical Sanskrit (17.23, 17.25) are documented without silent correction; source and passage IDs unchanged. Cumulative Gita English coverage 467/701, not independent scholarly certification.
+
+### Chapter 15 historical English cohort
+
+16 explicitly owner-approved passages; four remain held. Two line-end Sanskrit discrepancies (15.4, 15.5) and two print-legibility holds are documented without silent correction. Existing Sanskrit, colophon boundary, passage IDs and previous cohorts unchanged. Cumulative Gita English coverage 483/701, not independent scholarly certification.
+
+### Chapter 18 historical English cohort and bibliographic correction
+
+63 explicitly owner-approved numbered passages; 15 remain held, and unnumbered chapter closing matter is excluded. Cumulative Gita English coverage 546/701. Exact 1922 scan final imprint on printed p. 264 / PDF leaf 274 reads “Fourth Edition. 5000 Copies. November 1922.” The earlier month label was corrected in the current edition metadata and source pages only, including the separately reviewed 2.47 passage. All earlier translation strings, identifiers, approval dates, rights notes except the month, original Sanskrit, and draft-evidence hashes are preserved. No independent scholarly certification.
+
+### Chapter 1 historical English cohort
+
+36 explicitly owner-approved numbered passages; 11 remain held. Cumulative Gita English coverage 582/701 across all 18 chapters with actual holds, not full translation coverage. Unnumbered opening matter remains outside passage mapping. Existing Chapter 1 authentic recording and its unsynchronized status are unchanged. November 1922 imprint, prior cohort bytes and canonical Sanskrit retained. No independent scholarly certification.

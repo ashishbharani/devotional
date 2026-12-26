@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "edition": "kaivalya-upanishad-aiyar-1914",
+  "historicalEdition": "K. Nārāyaṇasvāmi Aiyar, Thirty Minor Upanishads, Madras, 1914, pp31–33, originally published by Annie Besant at Vasanta Press per catalogue",
+  "editionTitle": "Kaivalya-Upanishaḍ of Kṛshṇa-Yajurveda (historical source title; transliteration represented in normalized Unicode)",
+  "sourceUrl": "https://ignca.gov.in/Asi_data/16305.pdf",
+  "originalPdfSha256": "756605622c989bfe326b59c22b4574802cad363f3b71d20b033e74b1a3e3e0e7",
+  "originalPdfPages": 288,
+  "titlePdfLeaf": 4,
+  "printedPages": [
+    31,
+    32,
+    33
+  ],
+  "primaryPdfPages": [
+    48,
+    49,
+    50
+  ],
+  "nextTextPdfPage": 51,
+  "rights": {
+    "basis": "Transcribed original 1914 print, not modern redigitization or scan redistribution. Wellcome authority identifies Aiyar 1854–1918, India life+60 term elapsed; U.S. pre-1931 publication public domain as of 2026. No special scan rights inferred; legal review if needed.",
+    "authorAuthority": "https://wellcomecollection.org/concepts/eh64bgfr",
+    "catalogue": "https://ci.nii.ac.jp/ncid/BA78044187",
+    "india": "https://ipindia.gov.in/acts/copyright-act-1957/section-22"
+  },
+  "sourceNativeRaster": "100ppi; pages 48/50 550×829 px; page49 531×829 px; zoom crops only for visual inspection, no restoration or inferred characters.",
+  "normalizations": "Line-wrap whitespace and split-word hyphens joined. Quotation marks and spurious spacing normalized; original continuing quotation opens successive paragraphs, with final closing only at end. Historical Roman transliteration uses dot-under dental consonants; corrected directly observed forms retained. Fine glyphs with explicit holds retain normalized prior draft; not claimed diplomatic facsimile.",
+  "glyphHolds": [
+    {
+      "locator": "p31, paragraph 1 opening",
+      "reading": "Hariḥ-Om",
+      "issue": "Print uses small caps HARIH-OM; exact dot under final H cannot be distinguished at native 100ppi. Retained prior normalized reading; no claim of diplomatic exactness."
+    },
+    {
+      "locator": "p31, paragraph 1 line 1",
+      "reading": "Parameshṭi",
+      "issue": "Fine underdot at t and final i length not reliably separable in low-resolution source; prior normalized representation retained (not silently emended)."
+    },
+    {
+      "locator": "p32, paragraph 3",
+      "reading": "Vishṇu",
+      "issue": "An apparent mark over final u could be ink or macron; retained prior normalized reading, must not claim exact mark."
+    },
+    {
+      "locator": "p31, footnote 2",
+      "reading": "Sāḍhana-Chaṭushṭaya",
+      "issue": "Historical dot-under d/t apparent; distinguish all microscopic underdots from scan noise only provisionally. Lexical meaning and all ordinary words clear."
+    }
+  ],
+  "editorialNotes": [
+    "Source heading and opening invoke Hariḥ-Om, distinct from the Adyar Sanskrit opening; do not align by numerical verse or treat them as identical editions.",
+    "Material divergences identified in prior concordance remain held for any alignment, including opening and grouping boundaries; no new alignment approval.",
+    "Historical religious/philosophical and caste-coded vocabulary is reproduced as source text, not modern endorsement, empirical claim or exemption from legal responsibility."
+  ],
+  "counts": {
+    "bodyParagraphs": 5,
+    "closing": 1,
+    "footnotes": 3,
+    "ordinaryWordChanges": 0,
+    "bodyDiacriticCorrections": 16,
+    "fineGlyphReviewHolds": 4,
+    "alignedParallel": 0
+  },
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "scope": "Separate normalized historical English edition only; four fine glyph holds disclosed; not diplomatic transcription or independent scholarly certification."
+  },
+  "originalAdyarTextSha256": "a97627ee07ff5b1ccaf7a656eb6e3202cd60a77968a823b0cb04770a3080af90",
+  "originalAdyarWitnessSha256": "2289c01c3b3af3cf0b987792121451fb0240933a4d18d5aef5214b6a6bde998e",
+  "passageReferences": {
+    "kaivalya-aiyar-1914-p1": {
+      "printedPages": [
+        31
+      ],
+      "pdfPages": [
+        48
+      ],
+      "textSha256": "168db43b7a29288f67b505eaa25665f78ceb5a206cfcdf4e7510314b7654d1e7"
+    },
+    "kaivalya-aiyar-1914-p2": {
+      "printedPages": [
+        31
+      ],
+      "pdfPages": [
+        48
+      ],
+      "textSha256": "4a4eba7d35ef6d2d30ce75368895e3260c2cb96675af1b0e07189b9d04359185"
+    },
+    "kaivalya-aiyar-1914-p3": {
+      "printedPages": [
+        31,
+        32
+      ],
+      "pdfPages": [
+        48,
+        49
+      ],
+      "textSha256": "e6a962735a3e19964cd4dea587e7acb826b95fa0a2bb35586ba7189d4be71e48"
+    },
+    "kaivalya-aiyar-1914-p4": {
+      "printedPages": [
+        32,
+        33
+      ],
+      "pdfPages": [
+        49,
+        50
+      ],
+      "textSha256": "991bdb30d7b7c7f97750e910dbb040170f271ecfed829f83101c0c1debdf6a8d"
+    },
+    "kaivalya-aiyar-1914-p5": {
+      "printedPages": [
+        33
+      ],
+      "pdfPages": [
+        50
+      ],
+      "textSha256": "318e79ebd22797d1bd5e27f27f8a25e7404f271984ad64323ab9053636805119"
+    }
+  },
+  "closingFormula": {
+    "id": "kaivalya-aiyar-1914-closing",
+    "text": "OM-ṬAṬ-SAṬ.",
+    "printedPages": [
+      33
+    ],
+    "pdfLeaves": [
+      50
+    ],
+    "sha256": "2036b8dff084843c1f540af4777a7bd6576c757f7ede1deffc3aaadddf38761a",
+    "note": "Small caps printed Om-Ṭaṭ-Saṭ.; rendered as capitals. Closing separate from body."
+  },
+  "footnotes": [
+    {
+      "id": "kaivalya-aiyar-1914-note-1",
+      "locator": "p31 n1",
+      "attachedTo": "KAIVALYA title superscript 1",
+      "text": "Lit., isolation- or emancipation-Upanishaḍ.",
+      "sourcePdfLeaf": 48,
+      "sha256": "6859ac9c689c76dcd0e63100b46763f3acc4fcbe73cc1ed452b43d6c04ec6fb8"
+    },
+    {
+      "id": "kaivalya-aiyar-1914-note-2",
+      "locator": "p31 n2",
+      "attachedTo": "Then, paragraph 1 superscript 2",
+      "text": "After attaining Sāḍhana-Chaṭushṭaya or the four means of salvation.",
+      "sourcePdfLeaf": 48,
+      "sha256": "7ef86536a7f9954f1ca34a55ceb6dcac671f57a8d9fa09acb981293485a9681f"
+    },
+    {
+      "id": "kaivalya-aiyar-1914-note-3",
+      "locator": "p31 n3",
+      "attachedTo": "Paramāṭmā, paragraph 2 superscript 3",
+      "text": "Hiraṇyagarbha or the higher Self.",
+      "sourcePdfLeaf": 48,
+      "sha256": "752babebb34f5217dfd9b17ff3d4283757968443861ddb129bf2c314d93cf9d6"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-15",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-15-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 209–217. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 16 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Direct visual source inspection is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "de621b8eb66307efdf259eefec2e63dbbc48b1080fe30c062151f687f9cee631"
+  },
+  "translations": {
+    "gita-15-1": {
+      "sourceSha256": "84a6c39821da68a012121d55960f3ec2c0120826188f0a87ae4212b6f8d9470b",
+      "text": "The Blessed Lord said: With roots above, branches below, the Asvattha is said to be indestructible; the leaves of it are hymns; he who knoweth it is a Veda-knower.",
+      "printedPages": [
+        209
+      ],
+      "sourceLeaves": [
+        219
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Opening speaker attribution retained; Asvattha is the historical Roman spelling; printed p. 209 is inferred from adjacent numbered pages."
+    },
+    "gita-15-2": {
+      "sourceSha256": "17ea96475c63567a15dd57596f4864d31f82c743fb311494fa04f6ab0d23b77a",
+      "text": "Downwards and upwards spread the branches of it, nourished by the qualities; the objects of the senses its buds; and its roots grow downwards, the bonds of action in the world of men.",
+      "printedPages": [
+        209,
+        210
+      ],
+      "sourceLeaves": [
+        219,
+        220
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "English spans pp. 209–210. Footnote p. 209: Gunas."
+    },
+    "gita-15-3": {
+      "sourceSha256": "f422ecc054bd77d61acc07702301459b843ac0252663477d1a1eb90e4471eb19",
+      "text": "Nor here may be acquired knowledge of its form, nor its end, nor its origin, nor its rooting-place; this strongly rooted Asvattha having been cut down by the unswerving weapon of non-attachment,",
+      "printedPages": [
+        210
+      ],
+      "sourceLeaves": [
+        220
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Sentence continues into 15.4; printed punctuation and non-attachment retained. Do not combine identifiers."
+    },
+    "gita-15-6": {
+      "sourceSha256": "ab20cfb894f49ce7d1505f3e12b6796a1d5fd6fd1285fefd4a2d054527d392c7",
+      "text": "Nor doth the sun lighten there, nor moon, nor fire; having gone thither they return not; that is My supreme abode.",
+      "printedPages": [
+        211
+      ],
+      "sourceLeaves": [
+        221
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Historical language retained; not a scientific statement."
+    },
+    "gita-15-7": {
+      "sourceSha256": "617f45ccffb83bc14f7342c31d394562f256563c9181cc7c23670268c3707408",
+      "text": "A portion of Mine own Self, transformed in the world of life into an immortal Spirit, draweth round itself the senses of which the mind is the sixth, veiled in matter.",
+      "printedPages": [
+        212
+      ],
+      "sourceLeaves": [
+        222
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnotes p. 212: Jîva, a life, individualised from the Universal Spirit; Manah; Prakriti. Historical interpretation retained."
+    },
+    "gita-15-8": {
+      "sourceSha256": "bee97bb4a7f27ee0fab0d7d323f76e33b913f33b6aecabcfaa9c2757d0d166df",
+      "text": "When the Lord acquireth a body and when He abandoneth it, He seizeth these and goeth with them, as the wind takes fragrances from their retreats.",
+      "printedPages": [
+        212
+      ],
+      "sourceLeaves": [
+        222
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 212: The senses and the mind."
+    },
+    "gita-15-10": {
+      "sourceSha256": "0a0c80733cecdad86c1b34c5b5c0c37727a02e8ac46c65fc895fb84f45e4f796",
+      "text": "The deluded do not perceive (Him) when He departeth or stayeth or enjoyeth, swayed by the qualities; the wisdom-eyed perceive.",
+      "printedPages": [
+        213
+      ],
+      "sourceLeaves": [
+        223
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 213: Gunas; printed parentheses retained."
+    },
+    "gita-15-11": {
+      "sourceSha256": "bf76d9fc24651802f2c151b446f955543a0022a9cdca8fc41d16a20ad28239e5",
+      "text": "Yogis also, struggling, perceive Him, established in the SELF; but though struggling, the unintelligent perceive Him not, their selves untrained.",
+      "printedPages": [
+        213
+      ],
+      "sourceLeaves": [
+        223
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "SELF small capitals represented uppercase; historical terminology."
+    },
+    "gita-15-12": {
+      "sourceSha256": "b8c8a892a5d4760ef6cd5710a058020781d49e45e83db5fce8bfc6a069abbb5a",
+      "text": "That splendour issuing from the sun that enlighteneth the whole world, that which is in the moon and in fire, that splendour know as from Me.",
+      "printedPages": [
+        213
+      ],
+      "sourceLeaves": [
+        223
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "The theological attribution is the historical translation's wording."
+    },
+    "gita-15-13": {
+      "sourceSha256": "668370fe156a6af87cf070edb57333dfa7fcb1b0f9d5af1f80457341b091b6b9",
+      "text": "Permeating the soil, I support beings by my vital energy, and having become the delicious Soma I nourish all plants.",
+      "printedPages": [
+        214
+      ],
+      "sourceLeaves": [
+        224
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 214 distinguishes two readings: “Having become the watery moon” is the accepted translation. Soma is a liquid, drawn from the Soma-plant. “Having become sap” is a probable translation. Preserve as historical translator note, not certainty."
+    },
+    "gita-15-14": {
+      "sourceSha256": "d57ac34cfab2c63f571f3bb098f5a254aa98ea3523041d81dbc9c3ad89fb8ce9",
+      "text": "I, having become the Fire of Life, take possession of the bodies of breathing things, and united with the life-breaths, I digest the four kinds of food.",
+      "printedPages": [
+        214
+      ],
+      "sourceLeaves": [
+        224
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnotes p. 214: Vaisvânara; Prâna and Apâna. Printed historical spellings retained."
+    },
+    "gita-15-16": {
+      "sourceSha256": "65fd4fe473b30add344444a2a413376867d1c6c355477ab67e7f6876eb98bf79",
+      "text": "There are two Energies in this world, the destructible and the indestructible; the destructible is all beings, the unchanging is called the indestructible.",
+      "printedPages": [
+        215
+      ],
+      "sourceLeaves": [
+        225
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 215: Purusha. Historical Energies refers to the traditional metaphysical category; not modern physical energy."
+    },
+    "gita-15-17": {
+      "sourceSha256": "a48cac7ddb289957719dbc185622028b61402677281ae17aa4176f8b6c7b81b9",
+      "text": "The highest Energy is verily Another, declared as the Supreme SELF, He who, pervading all, sustaineth the three worlds, the indestructible Lord.",
+      "printedPages": [
+        215
+      ],
+      "sourceLeaves": [
+        225
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 215: Purusha. SELF small capitals represented uppercase; historical Energy terminology."
+    },
+    "gita-15-18": {
+      "sourceSha256": "7ca7c69baba562f26c124f86547983ed9f6cd99aa4c233389b61776f7be63d98",
+      "text": "Since I excel the destructible, and am more excellent also than the indestructible, in the world and in the Veda I am proclaimed the Supreme Spirit.",
+      "printedPages": [
+        216
+      ],
+      "sourceLeaves": [
+        226
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 216: Purushottama, the highest Purusha."
+    },
+    "gita-15-19": {
+      "sourceSha256": "4c4b88b2feeb33a56125b687be563d6208e7d24e7422eba4a62fe5bc1419cbe3",
+      "text": "He who undeluded knoweth Me thus as the Supreme Spirit, he, all-knowing, worshippeth Me with his whole being, O Bhârata.",
+      "printedPages": [
+        216
+      ],
+      "sourceLeaves": [
+        226
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Footnote p. 216: Purushottama, the highest Purusha. Printed historical name accent retained."
+    },
+    "gita-15-20": {
+      "sourceSha256": "e9d46da077222eca092de685ab8fe26b398ceb6dba9d969fb256c5a3ce12b316",
+      "text": "Thus by Me this most secret teaching hath been told O sinless one. This known, he hath become illuminated and hath finished his work, O Bhârata.",
+      "printedPages": [
+        216
+      ],
+      "sourceLeaves": [
+        226
+      ],
+      "reviewId": "besant-1922-chapter-15",
+      "editionNote": "Printed wording and capitalization retained. Separate chapter closing is printed on p. 217; it is not a numbered verse."
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-17",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-17-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 227–237. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 21 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "19a860cd6c3af41083479f0eae190ee277a6c576e5bd463229c2da6c32654f44"
+  },
+  "translations": {
+    "gita-17-1": {
+      "sourceSha256": "0d15409fab956db48fec9bd57ad7cb25328e4360a7608892a5061cf325972fb5",
+      "text": "Arjuna said: Those that sacrifice full of faith, but casting aside the ordinances of the Scriptures, what is verily their condition, O Krishna? Is it one of Purity, Passion, or Darkness?",
+      "printedPages": [
+        227
+      ],
+      "sourceLeaves": [
+        237
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Separate printed speaker heading. Footnotes p227: Shraddhâ; Sattva, Rajah, Tamah translated in this chapter as Purity, Passion and Darkness in moral correspondences. These are source-specific philosophical terms, not modern scientific classifications."
+    },
+    "gita-17-2": {
+      "sourceSha256": "312805884342b1d9a0825012b1117f953a3d35a14f5ff3b3bf96ed7b0052e364",
+      "text": "The Blessed Lord said: Threefold is by nature the inborn faith of the embodied—pure, passionate, and dark. Hear thou of these.",
+      "printedPages": [
+        227,
+        228
+      ],
+      "sourceLeaves": [
+        237,
+        238
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Separate printed speaker heading and English split p227–228. Historical pure, passionate and dark follows 17.1 terminology; not labels for present-day people."
+    },
+    "gita-17-3": {
+      "sourceSha256": "8a005bde83f56a3507b152a3dda2a7597f5c84ce31d30f4ebeb9ab043f94408c",
+      "text": "The faith of each is shaped to his own nature, O Bhârata. The man consists of his faith; that which his faith is, he is even that.",
+      "printedPages": [
+        228
+      ],
+      "sourceLeaves": [
+        238
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Footnote p228: the man’s faith shows what is the man’s character. Historical interpretation, not a test of personal worth."
+    },
+    "gita-17-5": {
+      "sourceSha256": "59d40905f2d6d4934b66f768b6b433cd22e5de1b798da83ad5a6369a60733fbc",
+      "text": "The men who perform severe austerities, unenjoined by the Scriptures, wedded to vanity and egoism, impelled by the force of their desires and passions,",
+      "printedPages": [
+        229
+      ],
+      "sourceLeaves": [
+        239
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Terminal comma continues to 17.6; historical criticism of harmful austerity, not recommendations."
+    },
+    "gita-17-6": {
+      "sourceSha256": "864a18f816f96a25d2b6250b1cc3bf6189aeed1915827c009dc99d13fcbc722c",
+      "text": "Unintelligent, tormenting the aggregated elements forming the body, and Me also, seated in the inner body, know these demoniacal in their resolves.",
+      "printedPages": [
+        229
+      ],
+      "sourceLeaves": [
+        239
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical demoniacal in resolves refers to actions in the teaching, not a modern identity; condemns tormenting the body, not advice to practice harmful austerities."
+    },
+    "gita-17-7": {
+      "sourceSha256": "c14778ce2f6e48d03bcf3bafed43062bf34b362eee9ef81decd41e12822728b8",
+      "text": "The food also which is dear to each is threefold, as also sacrifice, austerity and almsgiving. Hear thou the distinction of these.",
+      "printedPages": [
+        229
+      ],
+      "sourceLeaves": [
+        239
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical food and ethical categories are traditional discourse, not a modern nutrition classification."
+    },
+    "gita-17-8": {
+      "sourceSha256": "78bc2da9afb9050b2bbe95ac63292ce9f68096bd0bede5c16b176bc544580351",
+      "text": "The foods that augment vitality, energy, vigour, health, joy and cheerfulness, delicious, bland, substantial and agreeable, are dear to the pure.",
+      "printedPages": [
+        230
+      ],
+      "sourceLeaves": [
+        240
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical dietary characterization; not independently established medical claim and not individualized nutrition guidance."
+    },
+    "gita-17-9": {
+      "sourceSha256": "d2ebe43221e120a047b52c1580411b4b866ed1d7b5b24d971bb7d9d958eaead5",
+      "text": "The passionate desire foods that are bitter, sour, saline, over-hot, pungent, dry and burning and which produce pain, grief and sickness.",
+      "printedPages": [
+        230
+      ],
+      "sourceLeaves": [
+        240
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical dietary characterization describing pain, grief and sickness; not a clinical diagnosis or nutrition advice."
+    },
+    "gita-17-11": {
+      "sourceSha256": "185acf7599e5117bc82320c053dbacd68d6dbf649e3e426c4dbe3e29af1f2b00",
+      "text": "The sacrifice which is offered by men without desire for fruit, as enjoined by the ordinances, under the firm belief that sacrifice is a duty, that is pure.",
+      "printedPages": [
+        230,
+        231
+      ],
+      "sourceLeaves": [
+        240,
+        241
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Sanskrit p230; English p231. Historical firm belief sacrifice is a duty renders यष्टव्यमेव."
+    },
+    "gita-17-12": {
+      "sourceSha256": "0e6d36540c223087664f44dee10ec3ac1a3ccbf1d0eb6ca3a642611d5b3ecf08",
+      "text": "The sacrifice offered with a view verily to fruit, and also indeed for self-glorification, O best of the Bhâratas; know thou that to be of passion.",
+      "printedPages": [
+        231
+      ],
+      "sourceLeaves": [
+        241
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical self-glorification renders दम्भार्थम्; terminology passion follows 17.1."
+    },
+    "gita-17-13": {
+      "sourceSha256": "61325ad7f616c2a6842f5404b785836146806afe514dd1d3d17a4ff83ffa1f79",
+      "text": "The sacrifice contrary to the ordinances, without distributing food, devoid of words of power and without gifts, empty of faith, is said to be of darkness.",
+      "printedPages": [
+        231
+      ],
+      "sourceLeaves": [
+        241
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Footnotes p231: Mantras; gifts to the officiating priests. Distinguish historical sacrificial conventions from current universal practice."
+    },
+    "gita-17-15": {
+      "sourceSha256": "c5e87daaf5641a8439abd79af23ec5796121de69df6456ca55897e0ad8a27e1f",
+      "text": "Speech causing no annoyance, truthful, pleasant and beneficial, the practice of the study of the Scriptures, are called the austerity of speech.",
+      "printedPages": [
+        232
+      ],
+      "sourceLeaves": [
+        242
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Study of the Scriptures historical rendering of स्वाध्याय; not a restriction on modern learning."
+    },
+    "gita-17-16": {
+      "sourceSha256": "b900a65e58e7482db688076f715a21bb0c39622433200da301887380c5c21479",
+      "text": "Mental happiness, equilibrium, silence, self-control, purity of nature—these are called the austerity of the mind.",
+      "printedPages": [
+        232
+      ],
+      "sourceLeaves": [
+        242
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Footnote p232: Manah. Historical purity of nature renders भावसंशुद्धिः; no mental-health treatment claim."
+    },
+    "gita-17-17": {
+      "sourceSha256": "2db52fcc98309bf4acc9e85995caf1ac9ecbc0dd8fa25de1b8331ece68b6c23f",
+      "text": "This threefold austerity, performed by men with the utmost faith, without desire for fruit, harmonised, is said to be pure.",
+      "printedPages": [
+        232,
+        233
+      ],
+      "sourceLeaves": [
+        242,
+        243
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Sanskrit p232; English p233. Canonical तत्ित्रविधं typographic form retained; printed तत्त्रिविधं."
+    },
+    "gita-17-18": {
+      "sourceSha256": "937a5374a46d8e0df3eacf8f1102d81f6d0142296553e5896145b38446433c8c",
+      "text": "The austerity which is practised with the object of gaining respect, honour and worship, and for ostentation, is said to be of passion, unstable and fleeting.",
+      "printedPages": [
+        233
+      ],
+      "sourceLeaves": [
+        243
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical respect/honour/worship and ostentation describe motives, not guidance to shame modern practitioners."
+    },
+    "gita-17-19": {
+      "sourceSha256": "03076e0be1091178d28237a1daee029eaa6b4bd088adb4d09cec3b0aeab46a16",
+      "text": "That austerity done under a deluded understanding, with self-torture, or with the object of destroying another, that is declared of darkness.",
+      "printedPages": [
+        233
+      ],
+      "sourceLeaves": [
+        243
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Explicit condemnation of self-torture and harming others; no practical recommendation."
+    },
+    "gita-17-21": {
+      "sourceSha256": "e1bbcdc58414c679d8c406245e3b6b7372597e78c58fe2f4d8e30f4d5e613d8e",
+      "text": "That given with a view to receiving in return, or looking for fruit again, or grudgingly, that alms is accounted of passion.",
+      "printedPages": [
+        234
+      ],
+      "sourceLeaves": [
+        244
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Historical moral teaching on giving without expectation of return; not a modern financial directive."
+    },
+    "gita-17-24": {
+      "sourceSha256": "1d8a55a33f5c44d716cb55790443a0cd663640ff5dbba888e1b8a2b13e545b2b",
+      "text": "Therefore with the pronunciation of “AUM” the acts of sacrifice, gift and austerity as laid down in the ordinances are always commenced by the knowers of the ETERNAL.",
+      "printedPages": [
+        235
+      ],
+      "sourceLeaves": [
+        245
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Small-cap AUM and ETERNAL uppercase; historical ritual context, not universal mandatory practice."
+    },
+    "gita-17-26": {
+      "sourceSha256": "82fb9388d638fa0911d65f11ed905eb3b15450f28ed579a8b65399251a4ceb17",
+      "text": "“SAT” is used in the sense of reality and goodness; likewise, O Pârtha, the word “SAT” is used in the sense of a good work.",
+      "printedPages": [
+        235,
+        236
+      ],
+      "sourceLeaves": [
+        245,
+        246
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "English crosses p235–236; small-cap SAT uppercase. Traditional semantic description."
+    },
+    "gita-17-27": {
+      "sourceSha256": "1b9922f04cfb83f22c0342d8f1a1dbf658afdd1a962dd7c21a5a89d9c8556791",
+      "text": "Steadfastness in sacrifice, austerity and gift is also called “SAT”, and action for the sake of the Supreme is also named “SAT.”",
+      "printedPages": [
+        236
+      ],
+      "sourceLeaves": [
+        246
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Footnote p236: TAT (Supreme). Small-cap SAT uppercase; source punctuation inside/outside quotation marks retained."
+    },
+    "gita-17-28": {
+      "sourceSha256": "8bc2097ee1d4af2da6f607c1480871701044f470a8dc536d2224bff117d66eaf",
+      "text": "Whatsoever is wrought without faith, oblation, gift, austerity, or other deed, “Asat” it is called, O Pârtha; it is nought, here or hereafter.",
+      "printedPages": [
+        236
+      ],
+      "sourceLeaves": [
+        246
+      ],
+      "reviewId": "besant-1922-chapter-17",
+      "editionNote": "Printed Asat title case. Separate Sanskrit colophon p236 and English THE YOGA OF THE DIVISION OF THREEFOLD FAITH p237 excluded; theological statement not factual prediction."
+    }
+  }
+}
