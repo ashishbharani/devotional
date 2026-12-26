@@ -79,7 +79,7 @@ assert body.count("<strong>Edition note:</strong>") == 34
 assert body.count("Annie Besant, 1922 · Source and review") == 1
 for pid, unit in cohort["translations"].items():
  assert html.escape(unit["text"]) in body
-assert "not a certification" in (ROOT/"docs/reader/review/gita-chapter-2-english/index.md").read_text()
+assert "not a certification" in (ROOT/"docs/reader/editions/gita-chapter-2-english/index.md").read_text()
 try:
  rt.strict_json('{"translations":{"gita-2-1":{},"gita-2-1":{}}}')
  raise AssertionError("Duplicate translation keys accepted")
