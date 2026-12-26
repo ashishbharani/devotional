@@ -98,7 +98,7 @@ try {
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
-      /English: 67 of 701 passages reviewed/);
+      /English: 145 of 701 passages reviewed/);
     assert.match(await p.locator('[data-reader-edition="hanuman-chalisa"] [data-reader-edition-status]').textContent(),
       /No reviewed translation hosted/);
     await p.getByRole('link',{name:/Source Explorer: editions, credits and reuse/}).click();

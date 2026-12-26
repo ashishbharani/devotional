@@ -20,7 +20,7 @@ old=saved_passage_index(books[:-2])
 assert saved["routes"][:len(old["routes"])]==old["routes"]
 assert all(saved["passages"][k]==v for k,v in old["passages"].items())
 assert len(saved["passages"])-len(old["passages"])==9471
-inventory=review_inventory(books)["books"]
+inventory=review_inventory(all_with_kena)["books"]
 assert all(not v["reviewedPassages"] for slug in (PA,ML) for v in inventory[slug]["languages"].values())
 for book in books[-2:]:
  slug=book["id"]

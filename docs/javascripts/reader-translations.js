@@ -130,6 +130,17 @@
         const text = details?.querySelector('[data-reader-translation-text]');
         if (!details || !text) continue;
         text.textContent = data.text;
+        if (['kena-upanishad', 'shvetashvatara-upanishad'].includes(book) && code === 'en') {
+          const chunks = data.text.split('*');
+          if (chunks.length > 1 && chunks.length % 2 === 1) {
+            text.replaceChildren(...chunks.map((chunk, i) => {
+              if (i % 2 === 0) return document.createTextNode(chunk);
+              const emphasis = document.createElement('em');
+              emphasis.textContent = chunk;
+              return emphasis;
+            }));
+          }
+        }
         text.lang = code;
         text.setAttribute('translate', 'no'); // preserve the reviewed wording
         const context = details.querySelector('[data-reader-translation-context="' + code + '"]');

@@ -26,7 +26,7 @@ assert all(new["passages"][k] == v for k,v in old["passages"].items())
 assert (len(new["routes"]) - len(old["routes"]), len(new["passages"]) - len(old["passages"])) == (8, 72)
 assert [len(p["passages"]) for p in pages(book)] == [4, 6, 5, 6, 2, 25, 13, 11]
 assert coverage_for_book(book, pages(book))["state"] == "unavailable"
-assert not any(v["reviewedPassages"] for v in review_inventory(books)["books"][SLUG]["languages"].values())
+assert not any(v["reviewedPassages"] for v in review_inventory(all_with_kena)["books"][SLUG]["languages"].values())
 assert book["edition"]["numberedPassages"] == 72 and book["edition"]["license"] == RIGHTS
 assert '72 numbered English translation passages' in contents(book)
 assert 'all seven' in contents(book).lower() and 'tentative' in contents(book)

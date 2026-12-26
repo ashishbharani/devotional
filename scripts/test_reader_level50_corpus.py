@@ -29,7 +29,7 @@ book=books[-1]; old=saved_passage_index(books[:-1]); new=saved_passage_index(boo
 assert new["routes"][:len(old["routes"])]==old["routes"]
 assert all(new["passages"][k]==v for k,v in old["passages"].items())
 assert len(new["passages"])-len(old["passages"])==26 and len(new["routes"])-len(old["routes"])==2
-assert all(not v["reviewedPassages"] for v in review_inventory(books)["books"][KA]["languages"].values())
+assert all(not v["reviewedPassages"] for v in review_inventory(all_with_kena)["books"][KA]["languages"].values())
 bp=pages(book)
 assert [len(p["passages"]) for p in bp]==[25,1]
 for page in bp:
@@ -74,7 +74,7 @@ expected, print_pages=project(raw); assert expected=={k:book[k] for k in expecte
 assert [len(p["passages"]) for p in pages(book)]==[9]
 assert len(set(p["id"] for p in book["chapters"][0]["passages"]))==9
 assert book["edition"]["numberedPassages"]==5 and book["edition"]["ancillaryUnits"]==4
-assert all(not v["reviewedPassages"] for v in review_inventory(all_books)["books"][SLUG]["languages"].values())
+assert all(not v["reviewedPassages"] for v in review_inventory(all_with_kena)["books"][SLUG]["languages"].values())
 assert authentic.coverage_for_book(book, pages(book))["state"]=="unavailable"
 body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==9 and body.count('data-reader-passage ')==9
 assert "CC0 1.0 Universal" in body and "edition-sources-level50.json" in body and "1948 printed source witness" in body
@@ -104,7 +104,7 @@ expected,print_pages=project_shveta(raw); assert expected=={k:book[k] for k in e
 assert [len(ch['passages']) for ch in book['chapters']]==[21,19,23,24,16,27]
 assert [len(p['passages']) for p in pages(book)]==[21,19,23,24,16,25,2]
 assert book['edition']['numberedPassages']==113 and book['edition']['ancillaryUnits']==17
-assert all(not v['reviewedPassages'] for v in review_inventory(complete_books)['books'][SHVETA]['languages'].values())
+assert {k:v['reviewedPassages'] for k,v in review_inventory(all_with_kena)['books'][SHVETA]['languages'].items() if v['reviewedPassages']} == {'en':12}
 assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
 for page in pages(book):
     body=render(book,page,pages(book))
@@ -126,7 +126,7 @@ for mutation in ('digest','text','extent','rights'):
     try:validate_shveta(altered,edition,ROOT/'data/reader-additions')
     except ValueError:pass
     else:raise AssertionError('Tampered Shvetashvatara source passed')
-print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, no translation/audio claim, tamper rejection')
+print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, twelve owner-approved historical parallels, no audio claim, tamper rejection')
 
 from hooks.reader_corpus_paduka1924 import SLUG as PADUKA, SOURCE as PADUKA_SOURCE, WITNESS_HASH as PADUKA_HASH, PAGES as PADUKA_PAGES, LEAVES as PADUKA_LEAVES, URL as PADUKA_URL, project as project_paduka, validate as validate_paduka
 book=all_current_books[-1]; raw=(ROOT/'data/reader-additions'/PADUKA_SOURCE).read_bytes(); assert hashlib.sha256(raw).hexdigest()==PADUKA_HASH
@@ -134,7 +134,7 @@ expected,locators=project_paduka(raw); assert expected=={k:book[k] for k in expe
 old=saved_passage_index(complete_books); new=saved_passage_index(all_current_books)
 assert new['routes']==old['routes']+[['reader/paduka-panchaka/chapter-1/','Paduka Panchaka']]
 assert all(new['passages'][k]==v for k,v in old['passages'].items()) and len(new['passages'])-len(old['passages'])==7
-assert not any(v['reviewedPassages'] for v in review_inventory(all_current_books)['books'][PADUKA]['languages'].values())
+assert not any(v['reviewedPassages'] for v in review_inventory(all_with_kena)['books'][PADUKA]['languages'].values())
 assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
 assert len(pages(book))==1 and len(pages(book)[0]['passages'])==7
 body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==7 and body.count('data-reader-passage ')==7
@@ -169,7 +169,7 @@ assert all(new['passages'][k]==v for k,v in old['passages'].items())
 assert (len(new['routes'])-len(old['routes']),len(new['passages'])-len(old['passages']))==(4,49)
 assert [len(p['passages']) for p in pages(cowell)]==[7,15,8,19]
 assert authentic.coverage_for_book(cowell,pages(cowell))['state']=='unavailable'
-assert not any(v['reviewedPassages'] for v in review_inventory(all_loaded_books)['books'][COWELL]['languages'].values())
+assert not any(v['reviewedPassages'] for v in review_inventory(all_with_kena)['books'][COWELL]['languages'].values())
 for page in pages(cowell):
     body=render(cowell,page,pages(cowell))
     assert 'Historical English translation reader' in body and 'lang="en" translate="no"' in body
@@ -202,7 +202,7 @@ assert all(new['passages'][k]==v for k,v in old['passages'].items())
 assert (len(new['routes'])-len(old['routes']),len(new['passages'])-len(old['passages']))==(6,113)
 assert [len(p['passages']) for p in pages(muller)]==[16,17,21,22,14,23]
 assert authentic.coverage_for_book(muller,pages(muller))['state']=='unavailable'
-assert not any(v['reviewedPassages'] for v in review_inventory(all_current_with_muller)['books'][MULLER]['languages'].values())
+assert not any(v['reviewedPassages'] for v in review_inventory(all_with_kena)['books'][MULLER]['languages'].values())
 for page in pages(muller):
     body=render(muller,page,pages(muller))
     assert 'Historical English translation reader' in body and 'lang="en" translate="no"' in body
@@ -223,3 +223,22 @@ for mutation in ('digest','text','extent','rights'):
     except ValueError:pass
     else:raise AssertionError('Tampered Müller translation passed')
 print('PASS Müller 1884 historical English: 113 numbered passages, six chapters, source locators, distinct historical edition, no aligned/audio claim and tamper rejection')
+
+# Owner-approved historical partial Chapter 1 only; original and standalone remain distinct.
+from hooks.reader_translations import collect, SHVET_PACK
+from hooks.reader_books import render, pages, load_books
+import html, re
+all_books = load_books()
+index, assets = collect(all_books)
+assert index["books"]["shvetashvatara-upanishad"]["languages"]["en"]["reviewedPassages"] == 12
+assert not index["books"]["shvetashvatara-upanishad-muller-1884"]["languages"]
+pack = json.loads(assets["assets/reader-translations/shvetashvatara-upanishad/en.json"])
+assert set(pack["translations"]) == {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in {2,9,14,16}}
+s = next(b for b in all_books if b["id"]=="shvetashvatara-upanishad")
+p = pages(s)
+body = render(s,p[0],p,{"en":pack})
+assert body.count('data-reader-translation-context="en"') == 12
+assert body.count('Source and editorial review') == 24
+for unit in pack["translations"].values():
+    assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
+print("PASS Śvetāśvatara Ch1: twelve exact historical parallels, four holds, distinct editions, noJS and dynamic source contexts")
