@@ -2441,6 +2441,8 @@ def on_post_build(config, **kw):
         # Maskable variants are versioned and fetched on demand by install clients.
         "pwa-sapphire-192-31adb186-v2.png", "pwa-sapphire-512-31adb186-v2.png",
         "favicon-sapphire-48-31adb186-v2.png", "apple-touch-sapphire-180-31adb186-v2.png",
+        # Same approved emblem, lossless derivatives for cold guest navigation.
+        "header-living-light-128-77fbaeefa5654685.webp", "header-living-light-256-cb9931cfb9037f4d.webp",
     ))
     if PRACTICE_PREVIEW:
         shell.extend([bundle, "assets/stylesheet-bundle.json"])

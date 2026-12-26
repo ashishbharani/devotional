@@ -56,7 +56,15 @@ try{
    assert.equal(await p.locator("#festival-appearance").isVisible(),route==="tools/",route+" Festival Appearance placement");
    const newIcon=p.locator(".hdc-emblem-living-light");
    assert.equal(await newIcon.count(),1); if(width>380)assert(await newIcon.isVisible(),route+" emblem not visible");
-   assert.equal(await newIcon.evaluate(async x=>{await x.decode();return x.naturalWidth}),256);
+   const emblem=await newIcon.evaluate(async x=>{await x.decode();const bytes=await (await fetch(x.currentSrc)).blob();const bitmap=await createImageBitmap(bytes);const dimensions=[bitmap.width,bitmap.height];bitmap.close();return {url:x.currentSrc,dimensions,display:x.naturalWidth};});
+   const variants=[
+    [base+"assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp",128],
+    [base+"assets/images/hdc-brand/header-living-light-256-cb9931cfb9037f4d.webp",256]
+   ];
+   const chosen=variants.find(([url])=>url===emblem.url);
+   assert(chosen,route+" responsive emblem source");
+   assert.deepEqual(emblem.dimensions,[chosen[1],chosen[1]],route+" decoded emblem dimensions");
+   assert(emblem.display>0,route+" visible decoded emblem");
    // The approved sapphire tab/launcher treatment does not replace the
    // separate original Living Light header emblem.
    assert.equal(await newIcon.evaluate(x=>x.src),base+"assets/living-light/31adb186ec68cff4.png",route+" original header emblem");
@@ -73,7 +81,9 @@ try{
      [activeIcons[0].href,"5121de76c580fc50ba504512e7237d58db9745e1e80b276e6f7085ccca955e75"],
      [activeIcons[1].href,"8f99ebbb163965b205185083b0663f2bc42712f248317300435573340f5f45ee"],
      [activeIcons[2].href,"05afd22275a8f0fa1c4dc2bad50b2fccdcdb0a6ccdff18c184ad21310f658e7a"],
-     [base+"assets/living-light/31adb186ec68cff4.png","31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c"]
+     [base+"assets/living-light/31adb186ec68cff4.png","31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c"],
+     [base+"assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp","77fbaeefa565468502e8c43e189d672b37c743525d7e36953bb6090fc80e9e85"],
+     [base+"assets/images/hdc-brand/header-living-light-256-cb9931cfb9037f4d.webp","cb9931cfb9037f4d07407f93c3cd977169c90a136163fe8c771067961f4c5a8f"]
     ];
     for(const [url,digest] of pinned){const response=await p.request.get(url);assert.equal(response.status(),200,url);assert.equal(createHash("sha256").update(await response.body()).digest("hex"),digest,url);}
    }

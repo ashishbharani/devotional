@@ -4,7 +4,7 @@
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ nav.homepage.url | url }}" title="{{ config.site_name }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo"{% if config.extra.hdc_cinematic_review | string == '1' %} target="_self"{% endif %}>
       {% if config.extra.hdc_cinematic_review | string == '1' %}
-      <img class="hdc-emblem-living-light" src="{{ 'assets/living-light/31adb186ec68cff4.png' | url }}" width="256" height="256" alt="">
+      <img class="hdc-emblem-living-light" src="{{ 'assets/living-light/31adb186ec68cff4.png' | url }}" srcset="{{ config.extra.navigation_base }}assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp 128w, {{ config.extra.navigation_base }}assets/images/hdc-brand/header-living-light-256-cb9931cfb9037f4d.webp 256w" sizes="100px" fetchpriority="low" width="256" height="256" alt="">
       {% else %}
       <img class="hdc-emblem-desktop" src="{{ 'assets/images/hdc-brand/header-emblem.webp' | url }}" width="100" height="75" alt="">
       <img class="hdc-emblem-light" src="{{ 'assets/images/hdc-brand/mobile-emblem-light.webp' | url }}" width="67" height="59" alt="">

@@ -127,6 +127,11 @@ try {
         }finally{await fallback.close();}
       }
       if(f.name.startsWith('reader')){
+        const emblem=resources.filter(r=>/\/header-living-light-(?:128|256)-[a-f0-9]{16}\.webp$/.test(r.path));
+        assert.equal(emblem.length,1,'cold Reader makes exactly one responsive header emblem request');
+        assert.ok(emblem[0].path.includes('header-living-light-128-'),'1x mobile Reader uses the 128px lossless emblem');
+        assert.ok(emblem[0].bytes<32*1024,'mobile emblem wire budget');
+        assert.ok(!resources.some(r=>r.path.endsWith('/31adb186ec68cff4.png')),'cold Reader does not also load the original large PNG');
         assert.ok(![...local.values()].some(url=>/\/assets\/reader-books\/(?:atharvaveda-paippalada|adhyatma-ramayanam-kilippattu|kaivalya-upanishad|edition-sources-level50)[^/]*\.json$/.test(new URL(url).pathname)),
           'Cold Reader page must not request complete corpus or scholarly witness data');
       }
