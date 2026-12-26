@@ -76,6 +76,10 @@ try {
     assert.ok(telang,'Telang historical English edition must be discoverable');
     assert.equal(telang.language,'en');
     assert.deepEqual(telang.translations,[]);
+    const kena=metadata.find(row=>row.id==='kena-upanishad-muller-1879');
+    assert.ok(kena);assert.equal(kena.language,'en');assert.deepEqual(kena.translations,[]);
+    await input.fill('Kena Müller');
+    assert.deepEqual(await ids(page),['kena-upanishad-muller-1879']);
     await input.fill('Maitri Müller');
     assert.deepEqual(await ids(page),['maitri-upanishad-muller-1884']);
     await input.fill('Sanatsujatiya Telang');

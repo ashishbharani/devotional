@@ -41,7 +41,7 @@ html[data-tone] .feature-links a:hover{background:var(--face)}
 @media(max-width:460px){.finish-options{grid-template-columns:1fr 1fr}}
 #light-mode{margin-left:auto;color:#071c37;background:#fff2d4;border:1px solid #fff2d4;font-weight:700}#light-mode + .motion{margin-left:0}
 html[data-light]{color-scheme:light;--ice:#132b47;--muted:#344d66}
-html[data-light] body{color:#132b47;background:radial-gradient(ellipse at 90% 1%,#e2eaf0,transparent 58%),#f5f0e5}
+html[data-light] body{color:#132b47;background:#9bb7d0}
 html[data-light] .taskbar,html[data-light] .taskbar .motion:not(#light-mode){color:#092342}
 html[data-light] .taskbar:before{background:linear-gradient(110deg,#f1f5fa 5%,color-mix(in srgb,var(--gleam),white 55%) 36%,#eff5fa 49%,color-mix(in srgb,var(--gleam),white 55%) 68%,#f1f5fa 91%);background-size:220% 100%}
 html[data-light] .taskbar .motion:not(#light-mode){background:#f6f9fc;border-color:#527aa3}
@@ -1461,7 +1461,7 @@ flex:1 1 100%;width:100%;min-width:0;
 }
 
 
-/* Mineral daylight background for the linked homepage rooms. */
+/* Daylight background. */
 @media screen and (forced-colors:none){
 html[data-tone][data-light]:not([data-clear]){
 --soft-back:#c5d9ef;--soft-panel:#d4e5f4;--soft-input:#e0edf9;
@@ -1494,6 +1494,7 @@ html[data-tone][data-light]:not([data-clear]) body{background:
 radial-gradient(ellipse at 37% -4%,#d6e2ed 0,transparent 58%),
 repeating-linear-gradient(132deg,#172f4a0b 0 1px,transparent 1px 7px),
 linear-gradient(154deg,#b6cde1 0,#9bb7d0 49%,#7d9cbd 100%)}
+html[data-light]:not([data-tone],[data-clear]) body{background:#9bb7d0}
 html[data-tone][data-light]:not([data-clear]) .taskbar{
 background:linear-gradient(105deg,#172e50,#2c4d71 55%,#142c4d);color:#f3e8d5;
 border-bottom:1px solid #937547;box-shadow:0 2px 0 #dcc293,0 8px 20px #14314b63}

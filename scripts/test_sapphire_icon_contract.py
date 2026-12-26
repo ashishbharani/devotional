@@ -8,12 +8,15 @@ BRAND=ROOT/'docs/assets/images/hdc-brand'
 manifest=json.loads((ROOT/'docs/manifest.webmanifest').read_text())
 assert {k:manifest[k] for k in ('name','short_name','id','start_url','scope','display','background_color','theme_color')}=={
     'name':'Divine Hindu Cosmos','short_name':'Divine Hindu Cosmos','id':'/devotional/','start_url':'/devotional/','scope':'/devotional/',
-    'display':'standalone','background_color':'#e2eaf0','theme_color':'#aebed1'}
+    'display':'standalone','background_color':'#9bb7d0','theme_color':'#aebed1'}
 expected=[
     (192,'any','pwa-sapphire-192-31adb186-v2.png'),
     (512,'any','pwa-sapphire-512-31adb186-v2.png'),
     (192,'maskable','pwa-sapphire-maskable-192-31adb186-v2.png'),
     (512,'maskable','pwa-sapphire-maskable-512-31adb186-v2.png')]
+home = (ROOT/'templates/living-light/index.html').read_text()
+assert f"linear-gradient(154deg,#b6cde1 0,{manifest['background_color']} 49%,#7d9cbd 100%)" in home
+assert f"html[data-light]:not([data-tone],[data-clear]) body{{background:{manifest['background_color']}}}" in home
 assert manifest['icons']==[{'src':'assets/images/hdc-brand/'+name,'sizes':f'{n}x{n}','type':'image/png','purpose':purpose} for n,purpose,name in expected]
 source=(BRAND/'pwa-tab-512-31adb186-v1.png').read_bytes()
 assert hashlib.sha256(source).hexdigest()=='f3f53797044176717ae598699fc5be4d574e07b682fe93c19d8cdc08228dbd6c'

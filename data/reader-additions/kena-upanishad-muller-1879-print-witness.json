@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "edition": "kena-upanishad-muller-1879",
+  "sourceUrl": "https://archive.org/download/upanishads01mluoft/upanishads01mluoft.pdf",
+  "sourceCatalog": "https://archive.org/details/upanishads01mluoft",
+  "originalPdfSha256": "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9",
+  "originalPdfBytes": 19655157,
+  "originalPdfPages": 448,
+  "secondPhysicalScanUrl": "https://archive.org/download/upanishads01ml/upanishads01ml.pdf",
+  "secondPhysicalScanSha256": "93ea52e870ede16f6787939995a6686263232fddd5d8349fc773ef8b88f2e0b5",
+  "secondPhysicalScanBytes": 21969787,
+  "secondPhysicalScanPages": 468,
+  "printedPages": [
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153
+  ],
+  "primaryPdfPages": [
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267
+  ],
+  "chapterStartPrintedPages": [
+    147,
+    148,
+    149,
+    151
+  ],
+  "chapterCounts": [
+    9,
+    5,
+    12,
+    9
+  ],
+  "primaryPageRenderSha256": {
+    "147": "581f63a61b59881134adf9e8a46514e811adbc490696615938b8777de02b8019",
+    "148": "47b31d64f158030629f65ed2ce194bf7f621a5c1a1fa405990d39f5cce295cf0",
+    "149": "fbd63b4a1ef6bb9736e48b8aa96f9c7f720204c22d450eb4fe7c5aab6823f7e9",
+    "150": "63cc88e81c9222bd07193bb11f2ac423d8f996bbd5a9aeda48c6da8415114c91",
+    "151": "fa7204f4be7a5cf2313a9bccfb6e04514912bcfc1ea7ee2ffe34885de5740081",
+    "152": "bc7ebab7cb2bbab0c425e0730cbcd482a7de8a1d0768637d983fa05dd56db654",
+    "153": "16b263ed6aefcc8d34add8f7c44272c6fae627c7a4ef0b6a10fca06b7bdedbd1"
+  },
+  "sourceNotePointers": [
+    {
+      "unit": "I.2",
+      "printedPage": 147,
+      "note": 1
+    },
+    {
+      "unit": "I.4",
+      "printedPage": 147,
+      "note": 2
+    },
+    {
+      "unit": "I.6",
+      "printedPage": 148,
+      "note": 1
+    },
+    {
+      "unit": "II.1",
+      "printedPage": 148,
+      "note": 2
+    },
+    {
+      "unit": "II.2",
+      "printedPage": 149,
+      "note": 1
+    },
+    {
+      "unit": "III heading",
+      "printedPage": 149,
+      "note": 2
+    },
+    {
+      "unit": "III.12",
+      "printedPage": 151,
+      "note": 1
+    },
+    {
+      "unit": "IV.2",
+      "printedPage": 151,
+      "note": 2
+    },
+    {
+      "unit": "IV.5",
+      "printedPage": 152,
+      "note": 1
+    },
+    {
+      "unit": "IV.6",
+      "printedPage": 152,
+      "note": 2
+    },
+    {
+      "unit": "IV.8",
+      "printedPage": 153,
+      "note": 1
+    },
+    {
+      "unit": "IV.9",
+      "printedPage": 153,
+      "note": 2
+    }
+  ],
+  "historicalEmphasisPairs": 5,
+  "semanticAdaptations": {
+    "IV.7": "Brâhmî Upanishad",
+    "IV.9": "yea, in the world of heaven"
+  },
+  "review": {
+    "primaryDirectPrintedPages": [
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+    ],
+    "secondWitnessSelectedTypographyPrintedPages": [
+      150,
+      153
+    ],
+    "primaryFootnotePointers": 12,
+    "primaryBlankAfter": 268,
+    "nextTextPdfPage": 269,
+    "unresolvedLexicalClusters": 0,
+    "unresolvedTypographyClusters": 0,
+    "independentScholarlyCertification": false
+  },
+  "primarySelectedCropSha256": [
+    "a6c585c9ecb051e02510e34bbd241df5f61b0c9ac00cae243c9a13008682714a",
+    "482704d197b20bd0cd5bee63b37893e48b30cb939a6c0652b0ff423f9bbe0e37",
+    "42815f33916c219771e833cda2029e43562f01f85514f4e4877779591fd45bc9"
+  ],
+  "secondarySelectedCropSha256": [
+    "fd0fb3a21426e77c1468a82a22a1214d86a4e7fcc9b768db8bf55f6848ed9359",
+    "ca18cfcdb9795c261a6186ff61b98153332bea1c8095492eeea5a2f481110180",
+    "bc7783157f172ab9416d57311a8cd9e64cce0e3e34015fa161593978fef8a0db"
+  ],
+  "primaryProofSha256": "a57c56a88da6c4691c3fb2d0516e3d49dcad24e7f01c1b0d04740a813cfd58db",
+  "passageReferences": {
+    "kena-upanishad-muller-1879-p1-1": {
+      "chapter": 1,
+      "number": 1,
+      "printedPages": [
+        147
+      ],
+      "pdfPages": [
+        261
+      ],
+      "textSha256": "44422b7b977964c0e7558901240880ca353a25e5d7fe935018cb9bc865ce50c1"
+    },
+    "kena-upanishad-muller-1879-p1-2": {
+      "chapter": 1,
+      "number": 2,
+      "printedPages": [
+        147
+      ],
+      "pdfPages": [
+        261
+      ],
+      "textSha256": "464705f0910e2bbcc23997bef0ed15427f49056b20f4c3a3579af70a3d8b1b62"
+    },
+    "kena-upanishad-muller-1879-p1-3": {
+      "chapter": 1,
+      "number": 3,
+      "printedPages": [
+        147
+      ],
+      "pdfPages": [
+        261
+      ],
+      "textSha256": "8d10749c614f09bbb4479c44a6ee0d00c9b235ae468327a940cbc5be5499d2c9"
+    },
+    "kena-upanishad-muller-1879-p1-4": {
+      "chapter": 1,
+      "number": 4,
+      "printedPages": [
+        147
+      ],
+      "pdfPages": [
+        261
+      ],
+      "textSha256": "ecaff502b24d6308ae4dee5d7ebf88749069803b90201312429bfae1d92e7fe4"
+    },
+    "kena-upanishad-muller-1879-p1-5": {
+      "chapter": 1,
+      "number": 5,
+      "printedPages": [
+        147,
+        148
+      ],
+      "pdfPages": [
+        261,
+        262
+      ],
+      "textSha256": "17362f8253d70d5cdc1761c4d25da0107f7e5783e654756cbe590c67968452d8"
+    },
+    "kena-upanishad-muller-1879-p1-6": {
+      "chapter": 1,
+      "number": 6,
+      "printedPages": [
+        148
+      ],
+      "pdfPages": [
+        262
+      ],
+      "textSha256": "4ebf16714ecc0dcbcbd4d85c70e528142cfd3ae7841f3fffc8a1d7a73785f228"
+    },
+    "kena-upanishad-muller-1879-p1-7": {
+      "chapter": 1,
+      "number": 7,
+      "printedPages": [
+        148
+      ],
+      "pdfPages": [
+        262
+      ],
+      "textSha256": "a5d5ec2d6bf3576f6b905e1d55ba185e721976d132aadee08367e84e69982d64"
+    },
+    "kena-upanishad-muller-1879-p1-8": {
+      "chapter": 1,
+      "number": 8,
+      "printedPages": [
+        148
+      ],
+      "pdfPages": [
+        262
+      ],
+      "textSha256": "7e8013c6d82fb50e5da1d79e258cdcca0a61c129346aa60e9a93ba4dae7a80c1"
+    },
+    "kena-upanishad-muller-1879-p1-9": {
+      "chapter": 1,
+      "number": 9,
+      "printedPages": [
+        148
+      ],
+      "pdfPages": [
+        262
+      ],
+      "textSha256": "85ac8db296c06cfc1529b1a900783df476a4eed9318fdaf7640504a8ab71af9e"
+    },
+    "kena-upanishad-muller-1879-p2-1": {
+      "chapter": 2,
+      "number": 1,
+      "printedPages": [
+        148
+      ],
+      "pdfPages": [
+        262
+      ],
+      "textSha256": "2df8b56e596736cc4cdca640f9956dd43f4b92f35cb233b387d6620dd499f498"
+    },
+    "kena-upanishad-muller-1879-p2-2": {
+      "chapter": 2,
+      "number": 2,
+      "printedPages": [
+        148,
+        149
+      ],
+      "pdfPages": [
+        262,
+        263
+      ],
+      "textSha256": "beacdc8eeb9eb1d75e949fddc6549490bc4bbeff0880a5652454e381a1d71923"
+    },
+    "kena-upanishad-muller-1879-p2-3": {
+      "chapter": 2,
+      "number": 3,
+      "printedPages": [
+        149
+      ],
+      "pdfPages": [
+        263
+      ],
+      "textSha256": "3da4d9a0114e1d7f725d36ef667bff44e7954190ee252b102f7cb85837d0f093"
+    },
+    "kena-upanishad-muller-1879-p2-4": {
+      "chapter": 2,
+      "number": 4,
+      "printedPages": [
+        149
+      ],
+      "pdfPages": [
+        263
+      ],
+      "textSha256": "daaf87a2bede84364f115b2b68c208c115f0fa975535f1397957f69fba3a8f28"
+    },
+    "kena-upanishad-muller-1879-p2-5": {
+      "chapter": 2,
+      "number": 5,
+      "printedPages": [
+        149
+      ],
+      "pdfPages": [
+        263
+      ],
+      "textSha256": "0e727e7f3c3ecd16c36eae17582f34b1d94ad9ea93a6f28b57e485e359323081"
+    },
+    "kena-upanishad-muller-1879-p3-1": {
+      "chapter": 3,
+      "number": 1,
+      "printedPages": [
+        149,
+        150
+      ],
+      "pdfPages": [
+        263,
+        264
+      ],
+      "textSha256": "02947f0fc194792fefda742c6b0749bd5d8b3675c0191e0ec93460cd13464fe3"
+    },
+    "kena-upanishad-muller-1879-p3-2": {
+      "chapter": 3,
+      "number": 2,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "ba16ee96a49553f0b83e81cfe317142e1bdfe2e31cf2d4e0c23e10f424d73016"
+    },
+    "kena-upanishad-muller-1879-p3-3": {
+      "chapter": 3,
+      "number": 3,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "c47c8db658623a57701d7157df0fc138ece9373772f735881e840356cf6c08ef"
+    },
+    "kena-upanishad-muller-1879-p3-4": {
+      "chapter": 3,
+      "number": 4,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "8f5e8143d46bb8eea8f67c51c201d9b4df7e47a654322a9d201af3c1b6f0733b"
+    },
+    "kena-upanishad-muller-1879-p3-5": {
+      "chapter": 3,
+      "number": 5,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "819b886ce744f3596f64a778fc5ca4240085822174accb47dffa1a0dece548b1"
+    },
+    "kena-upanishad-muller-1879-p3-6": {
+      "chapter": 3,
+      "number": 6,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "3dbbee5c235fdadf27ae49fd3b957c113fd762ef95b893ecacf0c2e58cbe1f27"
+    },
+    "kena-upanishad-muller-1879-p3-7": {
+      "chapter": 3,
+      "number": 7,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "4812834125ee8c92452fbf7ffa26beafe8ccc4a895bfe59fdbadbd0d651f4491"
+    },
+    "kena-upanishad-muller-1879-p3-8": {
+      "chapter": 3,
+      "number": 8,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "bf4262967a20ab30d4f7f8f80d3155e8635afe20960167364dc2f16929dece5b"
+    },
+    "kena-upanishad-muller-1879-p3-9": {
+      "chapter": 3,
+      "number": 9,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "03bd3226a5e45bddfc4550db4a187053bf677f3226e82de00ed4fff3738013b0"
+    },
+    "kena-upanishad-muller-1879-p3-10": {
+      "chapter": 3,
+      "number": 10,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "2ca1ee0080961e0b4abbbd8705728065d20bad00dd11493164c17706fc0869e0"
+    },
+    "kena-upanishad-muller-1879-p3-11": {
+      "chapter": 3,
+      "number": 11,
+      "printedPages": [
+        150
+      ],
+      "pdfPages": [
+        264
+      ],
+      "textSha256": "defc231d9f8054d2d7d59ec39288bc3e4061f8b936139703729878cbd4f05534"
+    },
+    "kena-upanishad-muller-1879-p3-12": {
+      "chapter": 3,
+      "number": 12,
+      "printedPages": [
+        150,
+        151
+      ],
+      "pdfPages": [
+        264,
+        265
+      ],
+      "textSha256": "69d2ac662223eb686165ead2a629d83105a3b6081f4b861bff3936e46eaeaa70"
+    },
+    "kena-upanishad-muller-1879-p4-1": {
+      "chapter": 4,
+      "number": 1,
+      "printedPages": [
+        151
+      ],
+      "pdfPages": [
+        265
+      ],
+      "textSha256": "2f47b10f2403a491745a776e6189017a5ce0ca6fd9708b5f533a4085c9b73586"
+    },
+    "kena-upanishad-muller-1879-p4-2": {
+      "chapter": 4,
+      "number": 2,
+      "printedPages": [
+        151
+      ],
+      "pdfPages": [
+        265
+      ],
+      "textSha256": "08a2ad855e680c1eae1a797b4f73d67252824ebda88066fba4eaa5f271869b8a"
+    },
+    "kena-upanishad-muller-1879-p4-3": {
+      "chapter": 4,
+      "number": 3,
+      "printedPages": [
+        151
+      ],
+      "pdfPages": [
+        265
+      ],
+      "textSha256": "eec656609cd69617f5e5a524ecaddd17f615a99dd0015efd7fd48b78c31765f8"
+    },
+    "kena-upanishad-muller-1879-p4-4": {
+      "chapter": 4,
+      "number": 4,
+      "printedPages": [
+        151,
+        152
+      ],
+      "pdfPages": [
+        265,
+        266
+      ],
+      "textSha256": "4f66d3fb2f9c3d0e198e334a8b6a8601688b6ecbc388f585b85d0bda364ff10f"
+    },
+    "kena-upanishad-muller-1879-p4-5": {
+      "chapter": 4,
+      "number": 5,
+      "printedPages": [
+        152
+      ],
+      "pdfPages": [
+        266
+      ],
+      "textSha256": "1af3216110ee9742cee17e0f7174153b886ce0e4879272a46869fdb19555928a"
+    },
+    "kena-upanishad-muller-1879-p4-6": {
+      "chapter": 4,
+      "number": 6,
+      "printedPages": [
+        152
+      ],
+      "pdfPages": [
+        266
+      ],
+      "textSha256": "0c945220a8e367be24d5211b42b69f65b7afbb5e524c417da34d4988579c691c"
+    },
+    "kena-upanishad-muller-1879-p4-7": {
+      "chapter": 4,
+      "number": 7,
+      "printedPages": [
+        152,
+        153
+      ],
+      "pdfPages": [
+        266,
+        267
+      ],
+      "textSha256": "2ceb684767647d451a855bf2da25fbe717eaccce57d64eb18501d6298d0d2202"
+    },
+    "kena-upanishad-muller-1879-p4-8": {
+      "chapter": 4,
+      "number": 8,
+      "printedPages": [
+        153
+      ],
+      "pdfPages": [
+        267
+      ],
+      "textSha256": "69ee4620a0ec3d02d566ec845810751b82086e119e095e6af3d10e2f8e211e4d"
+    },
+    "kena-upanishad-muller-1879-p4-9": {
+      "chapter": 4,
+      "number": 9,
+      "printedPages": [
+        153
+      ],
+      "pdfPages": [
+        267
+      ],
+      "textSha256": "dd972f12f8cfc22c4be554e35dedf60edc566b295cb52d43b8ee8c8d4a3fc731"
+    }
+  }
+}

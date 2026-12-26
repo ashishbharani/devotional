@@ -165,6 +165,7 @@ try {
   ['shvetashvatara-upanishad-muller-1884','shvetashvatara-upanishad-muller-1884-1-1','en',16],
   ['sanatsujatiya-telang-1882','sanatsujatiya-telang-1882-c1-p149','en',3],
   ['maitri-upanishad-muller-1884','maitri-upanishad-muller-1884-p1-1','en',4],
+  ['kena-upanishad-muller-1879','kena-upanishad-muller-1879-p1-1','en',9],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -230,6 +231,22 @@ try {
      for(const mode of ['abp-light','abp-dark']){
       await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' '+route+' overflows at '+width);
+     }
+    }
+   }
+   if(slug==='kena-upanishad-muller-1879'){
+    assert.equal(await p.locator('[data-reader-parallel-controls], audio, [data-reader-listen]').count(),0);
+    assert.match(await p.locator('[data-reader-translation-status]').textContent(),/Historical English translation preserved/);
+    for(const [chapter,n] of [[2,5],[3,12],[4,9]]){
+     await p.goto(base+'reader/'+slug+'/chapter-'+chapter+'/');
+     assert.equal(await p.locator('[data-reader-passage]').count(),n);
+     assert.equal(await p.locator('article[data-reader-passage] > p.hdc-verse[lang="en"]').count(),n);
+     assert.equal(await p.locator('[data-reader-passage-source]').count(),n);
+     assert(await p.locator('#'+slug+'-p'+chapter+'-'+n).isVisible());
+     assert.equal(await p.locator('[data-reader-parallel-controls], audio, [data-reader-listen]').count(),0);
+     for(const mode of ['abp-light','abp-dark']){
+      await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' '+chapter+' overflows at '+width);
      }
     }
    }
@@ -343,6 +360,10 @@ try {
  assert.equal(await nojs.locator('[data-reader-passage]').count(),13);
  assert(await nojs.locator('#maitri-upanishad-muller-1884-p6-38').isVisible());
  assert.equal(await nojs.locator('[data-reader-passage-source]').count(),13);
+ await nojs.goto(base+'reader/kena-upanishad-muller-1879/chapter-4/#kena-upanishad-muller-1879-p4-9');
+ assert.equal(await nojs.locator('[data-reader-passage]').count(),9);
+ assert(await nojs.locator('#kena-upanishad-muller-1879-p4-9').isVisible());
+ assert.equal(await nojs.locator('[data-reader-passage-source]').count(),9);
  await nojs.close();
  const offlineContext=await browser.newContext({serviceWorkers:'allow'});
  const offlinePage=await offlineContext.newPage();

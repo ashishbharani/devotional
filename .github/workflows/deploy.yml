@@ -199,6 +199,7 @@ jobs:
           uv run python scripts/test_reader_level50_corpus.py
           uv run python scripts/test_reader_telang_1882.py
           uv run python scripts/test_reader_maitri_1884.py
+          uv run python scripts/test_reader_kena1879.py
           uv run python scripts/test_sapphire_icon_contract.py
           uv run python scripts/test_reader_iast.py
           node scripts/test_reader_additions_browser.mjs

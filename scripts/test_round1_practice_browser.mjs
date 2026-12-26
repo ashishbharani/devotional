@@ -64,7 +64,14 @@ try{
   for(const [mode,path] of [['additional','deity-gallery'],['original','deities']]){
    await inspect.selectOption(mode);
    await p.waitForFunction(expected=>document.querySelector('[data-art-image]')?.getAttribute('src')?.includes(expected),'/'+path+'/durga-1254.webp');
-   await p.waitForFunction(()=>document.querySelector('[data-art-image]')?.naturalWidth>0);
+   // The viewer deliberately lazy-loads editions. Bring its stage into view,
+   // as a reader checking the selected artwork would, before requiring decode.
+   await stage.scrollIntoViewIfNeeded();
+   await p.waitForFunction(expected=>{
+    const img=document.querySelector('[data-art-image]');
+    return img?.getAttribute('src')?.includes(expected) &&
+     img.currentSrc?.includes(expected) && img.complete && img.naturalWidth>0;
+   },'/'+path+'/durga-1254.webp');
    assert.match(await zoomImage.getAttribute('alt'),new RegExp('Detail of the '+mode+' devotional illustration'));
    if(mode==='original')assert.equal(await zoom.inputValue(),'200','switching artwork preserves zoom choice');
    await zoom.selectOption('200');

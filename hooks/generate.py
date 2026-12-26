@@ -676,6 +676,10 @@ def library_moved_index(d, hosted, reader_base, moved):
                    f'href="{esc(reader_base + "sanatsujatiya-telang-1882/")}">'
                    '<span>Telang’s 1882 English translation</span><small>Separate historical edition</small></a>'
                    if title == "Sanatsujatiya" and "sanatsujatiya-telang-1882" in hosted.values() else "")
+        if title == "Kena Upanishad" and "kena-upanishad-muller-1879" in hosted.values():
+            related = ('<a class="hdc-library-read-here" data-library-related-reader '
+                       f'href="{esc(reader_base + "kena-upanishad-muller-1879/")}">'
+                       '<span>Müller’s 1879 English translation</span><small>Separate historical edition</small></a>')
         links.append(
             f'<div data-library-moved-title><a class="hdc-library-read-here" '
             f'href="{esc(reader_base + slug + "/")}" aria-label="Read {esc(title)} in Sacred Reader">'

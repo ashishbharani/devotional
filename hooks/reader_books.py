@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
 ADDITIONS = ROOT / "data" / "reader-additions"
-HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884, "sanatsujatiya-telang-1882": 1882, "maitri-upanishad-muller-1884": 1884}
+HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884, "sanatsujatiya-telang-1882": 1882, "maitri-upanishad-muller-1884": 1884, "kena-upanishad-muller-1879": 1879}
 UNNUMBERED_HISTORICAL_ENGLISH = frozenset({"sanatsujatiya-telang-1882"})
 
 
@@ -210,6 +210,8 @@ def load_books():
             from hooks.reader_corpus_telang1882 import validate
         elif slug == "maitri-upanishad-muller-1884":
             from hooks.reader_corpus_maitri1884 import validate
+        elif slug == "kena-upanishad-muller-1879":
+            from hooks.reader_corpus_kena1879 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -525,6 +527,10 @@ def contents(book):
         out.append('<p><a href="../shvetashvatara-upanishad-muller-1884/">Read Müller’s separate 1884 historical English translation</a>. Numbering follows its own edition.</p>')
     if book["id"] == "shvetashvatara-upanishad-muller-1884":
         out.append('<p><a href="../shvetashvatara-upanishad/">Read the separate 1917 Sanskrit edition</a>. No paragraph-by-paragraph alignment is implied.</p>')
+    if book["id"] == "kena-upanishad" and "kena-upanishad-muller-1879" in addition_metadata():
+        out.append('<p><a href="../kena-upanishad-muller-1879/">Read Müller’s separate 1879 historical English translation</a>. No passage alignment is implied.</p>')
+    if book["id"] == "kena-upanishad-muller-1879":
+        out.append('<p>All four khandas, printed pages 147–153, are included. Müller notes competing explanations and calls IV.4–5 hypothetical. <a href="../kena-upanishad/">Read the separate Sanskrit Kena edition</a>. No passage-by-passage alignment is implied.</p>')
     out.append('<h2>Choose a chapter</h2><div data-book-contents>')
     groups={}
     for chapter in book['chapters']:
@@ -993,6 +999,9 @@ def render(book, page, all_pages, meanings=None):
             source += print_credit(book, passage)
         elif book["id"] == "maitri-upanishad-muller-1884":
             from hooks.reader_corpus_maitri1884 import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "kena-upanishad-muller-1879":
+            from hooks.reader_corpus_kena1879 import passage_credit as print_credit
             source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"

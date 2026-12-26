@@ -11,7 +11,9 @@ from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
 
-books = load_books()
+all_with_kena = load_books()
+assert len(all_with_kena) == 34 and all_with_kena[-1]["id"] == "kena-upanishad-muller-1879"
+books = all_with_kena[:-1]
 assert len(books) == 33 and books[-1]["id"] == SLUG
 book = books[-1]; directory = ROOT / "data/reader-additions"
 expected = json.loads((directory / (SLUG + ".json")).read_bytes())

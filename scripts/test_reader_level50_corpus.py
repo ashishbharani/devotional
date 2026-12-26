@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_current_with_maitri=load_books()
+all_with_kena=load_books()
+assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
+all_current_with_maitri=all_with_kena[:-1]
 assert len(all_current_with_maitri)==33 and all_current_with_maitri[-1]["id"]=="maitri-upanishad-muller-1884"
 all_current_with_telang=all_current_with_maitri[:-1]
 assert len(all_current_with_telang)==32 and all_current_with_telang[-1]["id"]=="sanatsujatiya-telang-1882"
