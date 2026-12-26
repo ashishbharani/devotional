@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "book": "kena-upanishad",
+  "language": "en",
+  "sourceSha256": "72d9a3b76edd28058cb90158f1b5396ca46273b31c8de0972b285be29a2ad28b",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/kena-english/",
+    "rightsNote": "Max Müller, The Upanishads, Part I, Sacred Books of the East volume 1, Oxford, Clarendon Press, 1879, pp. 147–153. Public-domain historical English translation; the 28 selected passage correspondences and edition notes were owner-reviewed, not independently scholarly certified. Seven differing correspondences remain original-only."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1879,
+    "translationScan": "https://archive.org/download/upanishads01mluoft/upanishads01mluoft.pdf",
+    "sourcePDFSha256": "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9",
+    "historicalBookSha256": "e1bf80d8a9909ab939d645c3aeea59c9aa3a59daab0bcf66586e2e2813219147",
+    "printWitnessSha256": "08b773b4157463ad3b112b83152bf37a84a1dc2da001ee485b84c55635604569",
+    "concordanceSha256": "9424ed6102bee358dd9acecbe3f9fe2c3013bbe199e7b057604b1a78dcc60a5b"
+  },
+  "translations": {
+    "kena-1-1": {
+      "sourceSha256": "ab39c4cc75c9f321f13ab8d1908b1e4503a6fc87d1637122fd24aebb8f9a6d99",
+      "text": "The Pupil asks: 'At whose wish does the mind sent forth proceed on its errand? At whose command does the first breath go forth? At whose wish do we utter this speech? What god directs the eye, or the ear?'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-1",
+      "historicalTextSha256": "44422b7b977964c0e7558901240880ca353a25e5d7fe935018cb9bc865ce50c1",
+      "printedPages": [
+        147
+      ],
+      "sourceLeaves": [
+        261
+      ],
+      "editionNote": "The three agency questions (mind, first breath, speech) and eye/ear question correspond. The Sanskrit prefix ॐ is not rendered; “The Pupil asks” and “on its errand” are editorial framing/idiom."
+    },
+    "kena-1-2": {
+      "sourceSha256": "e501caf31a2b200e829b458c62e9f466db4f1bfe9078739b9b2762a4b9912116",
+      "text": "The Teacher replies: 'It is the ear of the ear, the mind of the mind, the speech of speech, the breath of breath, and the eye of the eye. When freed (from the senses) the wise, on departing from this world, become immortal.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-2",
+      "historicalTextSha256": "464705f0910e2bbcc23997bef0ed15427f49056b20f4c3a3579af70a3d8b1b62",
+      "printedPages": [
+        147
+      ],
+      "sourceLeaves": [
+        261
+      ],
+      "editionNote": "Ear of ear, mind of mind, speech of speech, breath of breath, eye of eye; immortality on departure. अतिमुच्य is glossed parenthetically as freedom from senses; speaker rubric is historical translator framing."
+    },
+    "kena-1-3": {
+      "sourceSha256": "59e55d95b715ca0760b1b5a49f144b1b8ff4bb9dca571f0b522e984491db9bae",
+      "text": "'The eye does not go thither, nor speech, nor mind. We do not know, we do not understand, how any one can teach it.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-3",
+      "historicalTextSha256": "8d10749c614f09bbb4479c44a6ee0d00c9b235ae468327a940cbc5be5499d2c9",
+      "printedPages": [
+        147
+      ],
+      "sourceLeaves": [
+        261
+      ]
+    },
+    "kena-1-4": {
+      "sourceSha256": "fb0571aa74fc617a79f08fd6b9504ca243e7e64e74196caa62e87eb98d074bfa",
+      "text": "'It is different from the known, it is also above the unknown, thus we have heard from those of old, who taught us this.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-4",
+      "historicalTextSha256": "ecaff502b24d6308ae4dee5d7ebf88749069803b90201312429bfae1d92e7fe4",
+      "printedPages": [
+        147
+      ],
+      "sourceLeaves": [
+        261
+      ]
+    },
+    "kena-1-5": {
+      "sourceSha256": "62304366b2f80e904f0e6bf4d6e334b8fc269b7e3fd8250b3dec8285552d452c",
+      "text": "'That which is not expressed by speech and by which speech is expressed, that alone know as Brahman, not that which people here adore.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-5",
+      "historicalTextSha256": "17362f8253d70d5cdc1761c4d25da0107f7e5783e654756cbe590c67968452d8",
+      "printedPages": [
+        147,
+        148
+      ],
+      "sourceLeaves": [
+        261,
+        262
+      ]
+    },
+    "kena-1-6": {
+      "sourceSha256": "25f1d7e6cf05344abc1340843ce2d6602ba9762672ca35664f5beabf23c1f7c7",
+      "text": "'That which does not think by mind, and by which, they say, mind is thought, that alone know as Brahman, not that which people here adore.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-6",
+      "historicalTextSha256": "4ebf16714ecc0dcbcbd4d85c70e528142cfd3ae7841f3fffc8a1d7a73785f228",
+      "printedPages": [
+        148
+      ],
+      "sourceLeaves": [
+        262
+      ],
+      "editionNote": "Mind cannot think it; yena ahur mano matam is rendered in the historical passive “mind is thought”; refrain corresponds."
+    },
+    "kena-1-7": {
+      "sourceSha256": "fc7d3051e0f61560e40c28d5c6e9d1a89473b5a863975ba3ec6883bfa12079fd",
+      "text": "'That which does not see by the eye, and by which one sees (the work of) the eyes, that alone know as Brahman, not that which people here adore.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-7",
+      "historicalTextSha256": "a5d5ec2d6bf3576f6b905e1d55ba185e721976d132aadee08367e84e69982d64",
+      "printedPages": [
+        148
+      ],
+      "sourceLeaves": [
+        262
+      ],
+      "editionNote": "The eye does not see it and seeing occurs through it; parenthetical “the work of” is translator gloss; refrain corresponds."
+    },
+    "kena-1-8": {
+      "sourceSha256": "df3c975b3a9f3318158c1939d6ef11d480902e2fd3801cb0121032d31ba1ce17",
+      "text": "'That which does not hear by the ear, and by which the ear is heard, that alone know as Brahman, not that which people here adore.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-8",
+      "historicalTextSha256": "7e8013c6d82fb50e5da1d79e258cdcca0a61c129346aa60e9a93ba4dae7a80c1",
+      "printedPages": [
+        148
+      ],
+      "sourceLeaves": [
+        262
+      ],
+      "editionNote": "Ear does not hear it and hearing through it; “ear is heard” reflects historical literal/passive interpretation of श्रोत्रमिदं श्रुतम्."
+    },
+    "kena-1-9": {
+      "sourceSha256": "542ca20a5541faefbd81c01b7a134047b4470b02fedcc294aa0f0494f80d9eca",
+      "text": "'That which does not breathe by breath, and by which breath is drawn, that alone know as Brahman, not that which people here adore.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p1-9",
+      "historicalTextSha256": "85ac8db296c06cfc1529b1a900783df476a4eed9318fdaf7640504a8ab71af9e",
+      "printedPages": [
+        148
+      ],
+      "sourceLeaves": [
+        262
+      ]
+    },
+    "kena-2-2": {
+      "sourceSha256": "0977df1dbba5423e4187b6854d73bad2204f03d3143103e54bf201a2d8ccf760",
+      "text": "The Pupil says: 'I do not think I know it well, nor do I know that I do not know it. He among us who knows this, he knows it, nor does he know that he does not know it.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p2-2",
+      "historicalTextSha256": "beacdc8eeb9eb1d75e949fddc6549490bc4bbeff0880a5652454e381a1d71923",
+      "printedPages": [
+        148,
+        149
+      ],
+      "sourceLeaves": [
+        262,
+        263
+      ],
+      "editionNote": "Epistemic paradox ना अहं...नो न वेदेति वेद च repeated; English construes the difficult double negative in historical idiom; “The Pupil says” editorial framing."
+    },
+    "kena-2-3": {
+      "sourceSha256": "f7fe7c3bd3555fef77be54968db12214424255c9546378e18f40fb8c168abbfb",
+      "text": "'He by whom it (Brahman) is not thought, by him it is thought; he by whom it is thought, knows it not. It is not understood by those who understand it, it is understood by those who do not understand it.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p2-3",
+      "historicalTextSha256": "3da4d9a0114e1d7f725d36ef667bff44e7954190ee252b102f7cb85837d0f093",
+      "printedPages": [
+        149
+      ],
+      "sourceLeaves": [
+        263
+      ]
+    },
+    "kena-2-4": {
+      "sourceSha256": "cdf5d40554e3d4bd64de287a20abba0f27b4904a98ca6f8a25aba53c9f4cc868",
+      "text": "'It is thought to be known (as if) by awakening, and (then) we obtain immortality indeed. By the Self we obtain strength, by knowledge we obtain immortality.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p2-4",
+      "historicalTextSha256": "daaf87a2bede84364f115b2b68c208c115f0fa975535f1397957f69fba3a8f28",
+      "printedPages": [
+        149
+      ],
+      "sourceLeaves": [
+        263
+      ],
+      "editionNote": "प्रतिबोधविदितम् rendered “(as if) by awakening,” a historical interpretative choice, not a substitute for meanings such as knowledge in each cognition. Strength via Self; immortality via knowledge correspond."
+    },
+    "kena-2-5": {
+      "sourceSha256": "5417911167b4df217cdc0007e38d2481f9040197c81309c14a5ec5faada14c89",
+      "text": "'If a man know this here, that is the true (end of life); if he does not know this here, then there is great destruction (new births). The wise who have thought on all things (and recognised the Self in them) become immortal, when they have departed from this world.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p2-5",
+      "historicalTextSha256": "0e727e7f3c3ecd16c36eae17582f34b1d94ad9ea93a6f28b57e485e359323081",
+      "printedPages": [
+        149
+      ],
+      "sourceLeaves": [
+        263
+      ],
+      "editionNote": "Here knowing versus great loss, seeing/discerning across beings and immortality correspond. Parentheses “end of life,” “new births,” and “recognised the Self” are translator glosses."
+    },
+    "kena-3-3": {
+      "sourceSha256": "eb6dfbcf95eaf70f2f50f6851be3326d2788e34c58ca1c91552b2c22dbfbfae8",
+      "text": "They said to Agni (fire): 'O *G*âtavedas, find out what sprite this is.' 'Yes,' he said.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-3",
+      "historicalTextSha256": "c47c8db658623a57701d7157df0fc138ece9373772f735881e840356cf6c08ef",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "editionNote": "Agni/Jātavedas asked to identify Yakṣa and assent. Sprite, fire and historical diacritics are translator phrasing."
+    },
+    "kena-3-4": {
+      "sourceSha256": "4ee84941c86d33310ff08d555655c140d73be80ae421f27438ae7fa8404783a5",
+      "text": "He ran toward it, and Brahman said to him: 'Who are you?' He replied: 'I am Agni, I am *G*âtavedas.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-4",
+      "historicalTextSha256": "8f5e8143d46bb8eea8f67c51c201d9b4df7e47a654322a9d201af3c1b6f0733b",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "editionNote": "Approach, identity question, Agni/Jātavedas self-identification correspond. English explicitly supplies Brahman for pronoun/speaker."
+    },
+    "kena-3-5": {
+      "sourceSha256": "9fabe532060a0bd3f36530de080da94310f8f993f4dec4f5a95da2adad15693e",
+      "text": "Brahman said: 'What power is in you?' Agni replied: 'I could burn all whatever there is on earth.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-5",
+      "historicalTextSha256": "819b886ce744f3596f64a778fc5ca4240085822174accb47dffa1a0dece548b1",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ]
+    },
+    "kena-3-6": {
+      "sourceSha256": "48357829256d62e78c776e002afee746e9cc40030b82745b998a08263bd74329",
+      "text": "Brahman put a straw before him, saying: 'Burn this.' He went towards it with all his might, but he could not burn it. Then he returned thence and said: 'I could not find out what sprite this is.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-6",
+      "historicalTextSha256": "3dbbee5c235fdadf27ae49fd3b957c113fd762ef95b893ecacf0c2e58cbe1f27",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ]
+    },
+    "kena-3-7": {
+      "sourceSha256": "a1741bdb4094d95ec9c1beca2df44cd699622ffaaaf5f769db1cad46cfad5bb9",
+      "text": "Then they said to Vâyu (air): 'O Vâyu, find out what sprite this is.' 'Yes,' he said.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-7",
+      "historicalTextSha256": "4812834125ee8c92452fbf7ffa26beafe8ccc4a895bfe59fdbadbd0d651f4491",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "editionNote": "Vāyu asked to identify Yakṣa and assent correspond; “air” explanatory gloss."
+    },
+    "kena-3-8": {
+      "sourceSha256": "dc2d29a6101310cc32e27730ffbbc24eb8b1dabc1d50c605605e4321d378fdcb",
+      "text": "He ran toward it, and Brahman said to him: 'Who are you?' He replied: 'I am Vâyu, I am Mâtari*s*van.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-8",
+      "historicalTextSha256": "bf4262967a20ab30d4f7f8f80d3155e8635afe20960167364dc2f16929dece5b",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "editionNote": "Approach, identity query, Vāyu/Mātariśvan self-identification correspond; English supplies Brahman for speaker and historical italic transliteration."
+    },
+    "kena-3-9": {
+      "sourceSha256": "54fb9d5f3e7980c3c72af66d213068419e6cd4b910fb731542b148569e468706",
+      "text": "Brahman said: 'What power is in you?' Vâyu replied: 'I could take up all whatever there is on earth.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-9",
+      "historicalTextSha256": "03bd3226a5e45bddfc4550db4a187053bf677f3226e82de00ed4fff3738013b0",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ]
+    },
+    "kena-3-10": {
+      "sourceSha256": "1fadc5ebbee157f6b46969e72801913a4d2f33503266d1dd6d1f3fd07224c076",
+      "text": "Brahman put a straw before him, saying: 'Take it up.' He went towards it with all his might, but he could not take it up. Then he returned thence and said: 'I could not find out what sprite this is.'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-10",
+      "historicalTextSha256": "2ca1ee0080961e0b4abbbd8705728065d20bad00dd11493164c17706fc0869e0",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ]
+    },
+    "kena-3-11": {
+      "sourceSha256": "2bfcdd7f4360f1b20bea1fee4e03ff19352853b11f46f7a0a5d61c6fd1eb5eb6",
+      "text": "Then they said to Indra: 'O Maghavan, find out what sprite this is.' He went towards it, but it disappeared from before him.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-11",
+      "historicalTextSha256": "defc231d9f8054d2d7d59ec39288bc3e4061f8b936139703729878cbd4f05534",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        264
+      ],
+      "editionNote": "Indra/Maghavan asked to identify Yakṣa, approaches, it disappears. Historical English does not separately render तथेति (assent); minor narrative compression; explicitly disclose."
+    },
+    "kena-3-12": {
+      "sourceSha256": "7db11946965f8591dd9c92327a810bfe2508ec04ed0613d7bfc9937e59028723",
+      "text": "Then in the same space (ether) he came towards a woman, highly adorned: it was Umâ, the daughter of Himavat. He said to her: 'Who is that sprite?'",
+      "historicalPassageId": "kena-upanishad-muller-1879-p3-12",
+      "historicalTextSha256": "69d2ac662223eb686165ead2a629d83105a3b6081f4b861bff3936e46eaeaa70",
+      "printedPages": [
+        150,
+        151
+      ],
+      "sourceLeaves": [
+        264,
+        265
+      ],
+      "editionNote": "Woman in same space, radiant/adorned Umā Haimavatī, question about Yakṣa. “ether” and “daughter of Himavat” interpretive glosses."
+    },
+    "kena-4-1": {
+      "sourceSha256": "ed70625796ca9a551635019030e4769f7a7c4ce0e7bc2e0f33b53c7998aa6495",
+      "text": "She replied: 'It is Brahman. It is through the victory of Brahman that you have thus become great.' After that he knew that it was Brahman.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p4-1",
+      "historicalTextSha256": "2f47b10f2403a491745a776e6189017a5ce0ca6fd9708b5f533a4085c9b73586",
+      "printedPages": [
+        151
+      ],
+      "sourceLeaves": [
+        265
+      ]
+    },
+    "kena-4-3": {
+      "sourceSha256": "75b9c1f24e4e2a2679cfd36ecb11b445e47b2306ca0b7d912ee3c8fd06a938f8",
+      "text": "And therefore Indra is, as it were, above the other gods, for he touched it nearest, he first knew it.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p4-3",
+      "historicalTextSha256": "eec656609cd69617f5e5a524ecaddd17f615a99dd0015efd7fd48b78c31765f8",
+      "printedPages": [
+        151
+      ],
+      "sourceLeaves": [
+        265
+      ]
+    },
+    "kena-4-6": {
+      "sourceSha256": "1c9e4d6dfe4b2389d3794fffc6cb1d84d8630b3e6066e7d8432e24f3b7e2d664",
+      "text": "That Brahman is called Tadvana, by the name of Tadvana it is to be meditated on. All beings have a desire for him who knows this.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p4-6",
+      "historicalTextSha256": "0c945220a8e367be24d5211b42b69f65b7afbb5e524c417da34d4988579c691c",
+      "printedPages": [
+        152
+      ],
+      "sourceLeaves": [
+        266
+      ],
+      "editionNote": "Tadvana/Tadvanam designation, meditation and beings desiring the knower correspond; historical form of the name is not normalized."
+    },
+    "kena-4-7": {
+      "sourceSha256": "74588644390b60a0337704c79385b5d4f2282f4de090aece09e55fb7bf818e07",
+      "text": "The Teacher: 'As you have asked me to tell you the Upanishad, the Upanishad has now been told you. We have told you the *Brâhmî Upanishad*.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p4-7",
+      "historicalTextSha256": "2ceb684767647d451a855bf2da25fbe717eaccce57d64eb18501d6298d0d2202",
+      "printedPages": [
+        152,
+        153
+      ],
+      "sourceLeaves": [
+        266,
+        267
+      ],
+      "editionNote": "Request to speak Upanishad and answer that Brāhmī Upanishad told correspond. “As you have asked” is historical fusion of dialogue; *Brâhmî Upanishad* retained exactly."
+    },
+    "kena-4-8": {
+      "sourceSha256": "e4091f3af03da002c75855a13f42dc18cbdaab66c05be5a7762f84d9f29aee3f",
+      "text": "'The feet on which that Upanishad stands are penance, restraint, sacrifice; the Vedas are all its limbs, the True is its abode.",
+      "historicalPassageId": "kena-upanishad-muller-1879-p4-8",
+      "historicalTextSha256": "69ee4620a0ec3d02d566ec845810751b82086e119e095e6af3d10e2f8e211e4d",
+      "printedPages": [
+        153
+      ],
+      "sourceLeaves": [
+        267
+      ],
+      "editionNote": "Tapas/dama/karma, Vedas as limbs, truth as abode correspond. “feet” for foundation and sacrifice for karma historical interpretive terms; source spelling तसै retained."
+    }
+  }
+}

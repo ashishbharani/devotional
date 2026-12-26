@@ -508,7 +508,7 @@ jobs:
           HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          test "$HDC_QA_BASE" = 4d7e30a9a648946e0f4a6aa32bdfa89d3c26f2d5
+          test "$HDC_QA_BASE" = 7a1aac1068c678f4c14bd1afd2a6cd04a4b5c762
           mkdir -p work/responsive-qa
           printf 'base=%s\nhead=%s\ncheckout=%s\n' "$HDC_QA_BASE" "$HDC_QA_HEAD" "$GITHUB_SHA" > work/responsive-qa/exact-identity.txt
       - name: Expanded header widths and ten languages

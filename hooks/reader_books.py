@@ -860,6 +860,41 @@ def gita_historical_context(pack, passage_id, dynamic=False):
             + '</div>')
 
 
+def kena_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "kena-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    review = esc(pack["review"]["evidence"])
+    note = unit.get("editionNote")
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1879 · historical English translation · printed p. {pages} · '
+            f'<a href="{review}">Source and editorial review</a>.</p>'
+            + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
+            + '</div>')
+
+
+def shvet_historical_context(pack, passage_id, dynamic=False):
+    if not pack or pack.get("book") != "shvetashvatara-upanishad" or pack.get("language") != "en":
+        return ""
+    unit = pack.get("translations", {}).get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in dict.fromkeys(unit["printedPages"]))
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English translation" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -869,11 +904,14 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id)
+            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id)
             if historical:
+                rendered = esc(unit["text"])
+                if pack.get("book") in {"kena-upanishad", "shvetashvatara-upanishad"}:
+                    rendered = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", rendered)
                 parts.append(
                     '<details class="hdc-practice-details"><summary>Historical English rendering</summary>'
-                    f'<p lang="en" translate="no">{esc(unit["text"])}</p>{historical}</details>'
+                    f'<p lang="en" translate="no">{rendered}</p>{historical}</details>'
                 )
             else:
                 parts.append(
@@ -991,6 +1029,8 @@ def render(book, page, all_pages, meanings=None):
             translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
         translation_credit += isha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += gita_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += kena_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += shvet_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])

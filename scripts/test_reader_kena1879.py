@@ -62,3 +62,34 @@ for mutate in ("wrong-source","wrong-rights","invented-extent","missing-unit","c
  except ValueError:pass
  else:raise AssertionError(mutate)
 print("PASS Kena 1879 distinct historical English: 35 numbered passages, four chapters, pp147–153, 12 note pointers, five emphasis spans, preserved old routes, no alignment/recording/download UI, eight tamper rejection cases.")
+
+# The standalone English edition above remains distinct; only the 28 reviewed
+# numbered correspondences are now exposed in the original Sanskrit reader.
+from hooks import reader_translations as rt
+from unittest.mock import patch
+pack_path=ROOT/"data/reader-translations-round1/kena-upanishad/en.json"
+raw=pack_path.read_bytes()
+assert hashlib.sha256(raw).hexdigest()==rt.KENA_PARALLEL_SHA256
+pack=json.loads(raw)
+assert pack["review"]["reviewer"]=="Repository owner (explicit content-scope approval in Codex chat)"
+index,assets=rt.collect(books)
+key="assets/reader-translations/kena-upanishad/en.json"
+assert json.loads(assets[key])==pack
+units=pack["translations"]
+assert len(units)==28 and sum(bool(u.get("editionNote")) for u in units.values())==17
+assert not set(rt.KENA_HELD)&set(units)
+assert index["books"]["kena-upanishad"]["languages"]["en"]["reviewedPassages"]==28
+canonical=next(b for b in books if b["id"]=="kena-upanishad")
+cp=pages(canonical)
+body="".join(render(canonical,p,cp,{"en":pack}) for p in cp)
+assert body.count("Max Müller, 1879 · historical English translation")==56
+assert body.count("<strong>Edition note:</strong>")==34
+for pid,u in units.items():
+    assert f'id="{pid}"' in body
+    assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(u["text"])) in body
+assert pack["review"]["evidence"] in body
+assert "not a certification" in (ROOT/"docs/reader/editions/kena-english/index.md").read_text()
+with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
+    disabled_index,disabled_assets=rt.collect(load_books())
+    assert key not in disabled_assets
+print("PASS Kena parallel: 28 exact source-bound mappings, 17 edition notes, seven holds, no-JS rendering, distinct English source and disabled gate.")

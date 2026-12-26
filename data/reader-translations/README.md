@@ -85,3 +85,7 @@ publication of 94 provisional AI-assisted English and Hindi readings, with
 the original Sanskrit witness and interpretive notes. It is not an approved
 translation pack, is excluded from indexing, and never increases reviewed
 translation coverage or changes the original Reader language selector.
+
+## Śvetāśvatara Chapter 1 historical partial pack
+
+Twelve numbered passages, four held, in the 1917 Sanskrit edition. Max Müller 1884 text and source locators are exact-pinned; standalone editions preserved, owner editorial approval only.
