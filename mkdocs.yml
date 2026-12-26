@@ -70,6 +70,7 @@ extra_javascript:
   - javascripts/abp-auth.js
   - javascripts/abp.js
   - javascripts/abp-search-assist.js
+  - javascripts/abp-route-features.js
   - javascripts/abp-ask-library.js
   - javascripts/abp-directory.js
   - javascripts/abp-japa.js

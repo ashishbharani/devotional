@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { INDIAN_CITIES } from "../docs/assets/panchang/settings.mjs";
 import { referenceMonth, localRegionalReferences, withRegionalAgendaRows, renderRegionalReferencePanel } from "../docs/assets/panchang/regional-festival-references.mjs";
+import { calculatePanchangDay } from "../docs/assets/panchang/panchang-adapter.mjs";
 import { monthlyObservanceGroups, monthlyObservanceRows } from "../docs/assets/panchang/panchang-display.mjs";
 const city = (id) => INDIAN_CITIES.find((row) => row.id === id);
 const day = (date, festivals = []) => ({date, festivals, observances: []});
@@ -11,7 +12,7 @@ const at = (date, place, marks = [], festivals = []) =>
 
 test("January references use verified named region/site dates, not universal or Delhi claims", () => {
   const rows = referenceMonth(2027, 1);
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   assert.deepEqual(at("2027-01-13", city("jammu")), []); // Conflicting source date remains source-list only.
   assert.deepEqual(at("2027-01-13", city("srinagar")), []);
   assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
@@ -92,7 +93,7 @@ test("month transitions are exact and optional references remain date/region/sou
   assert.deepEqual(referenceMonth(2027, 13), []);
   assert.deepEqual(referenceMonth("2027", 1), []);
   const selected = JSON.stringify(renderRegionalReferencePanel(document, 2027, 1, city("chennai")));
-  assert.match(selected, /4 for Chennai, Tamil Nadu/);
+  assert.match(selected, /5 for Chennai, Tamil Nadu/);
   assert.match(selected, /Selected preset references/);
   assert.match(selected,/Drik Panchang — Chennai Kaanum Pongal date/);
   const assam=JSON.stringify(renderRegionalReferencePanel(document,2027,1,city("guwahati")));
@@ -100,7 +101,7 @@ test("month transitions are exact and optional references remain date/region/sou
   assert.match(assam,/Assam GAD 2027 holiday notification — civil dates only/);
   assert.match(assam,/These civil dates do not create further calculated observance markers/);
   const groups = renderRegionalReferencePanel(document, 2027, 1, city("chennai")).children.filter(node => node.tag === "ul");
-  assert.deepEqual(groups.map(group => [group.dataset.regionalReferenceGroup,group.children.length]), [["selected",4],["other",5]]);
+  assert.deepEqual(groups.map(group => [group.dataset.regionalReferenceGroup,group.children.length]), [["selected",5],["other",5]]);
   const jammu = renderRegionalReferencePanel(document, 2027, 1, city("jammu"));
   const jammuGroup = jammu.children.find(node => node.dataset.regionalReferenceGroup === "selected");
   assert.equal(jammuGroup.children.length,1);
@@ -156,4 +157,69 @@ test("exact inherited agenda keeps complete festival/tithi groups, merges only s
   assert.deepEqual(withRegionalAgendaRows(baseline, days, city("delhi"), monthlyObservanceGroups), baseline);
   const grouped = monthlyObservanceGroups(days[0]);
   assert.deepEqual(grouped, {festivals: ["Festival A","Festival B","Festival C"], markers: ["Purnima Tithi"]});
+});
+
+test("four approved regional civil-date references remain exact, source-backed and non-ritual", async () => {
+  const fixtures = [
+    ["2027-01-22", "chennai", "imd-2027-01-22-thai-poosam-tn", "Thaipusam", "2027-01-21", "2027-01-23", 70],
+    ["2027-04-14", "delhi", "imd-2027-04-14-vaisakhi-dl", "Baisakhi", "2027-04-13", "2027-04-15", 94],
+    ["2027-04-14", "chennai", "imd-2027-04-14-tamil-new-year-tn", "Puthandu", "2027-04-13", "2027-04-15", 94],
+    ["2027-04-15", "guwahati", "imd-2027-04-15-bohag-bihu-as", "Bahag Bihu", "2027-04-14", "2027-04-16", 95],
+  ];
+  assert.equal(referenceMonth(2027, 4).length, 3);
+  assert.equal(referenceMonth(2027, 1).length, 10);
+  for (const [date, id, rowId, alias, before, after, imdRow] of fixtures) {
+    const place = city(id);
+    const row = referenceMonth(2027, Number(date.slice(5,7))).find(item => item.id === rowId);
+    assert.ok(row);
+    assert.deepEqual(row.cities, [id]);
+    assert.equal(row.date, date);
+    assert.match(row.locality, /published regional civil-date reference/);
+    assert.equal(row.sources[0].locator, "Row " + imdRow);
+    assert.ok(row.sources.length >= 2);
+    assert.ok(row.sources.every(source => source.url.startsWith("https://") && source.locator && source.reviewedOn === "2026-12-26"));
+    for (const key of ["time", "start", "end", "muhurta", "pujaTime", "ritualDate"]) assert.equal(row[key], undefined);
+    assert.deepEqual(at(date, place), [rowId]);
+    assert.deepEqual(at(date, place, [alias]), []);
+    assert.deepEqual(at(before, place), []);
+    assert.deepEqual(at(after, place), []);
+    assert.deepEqual(at(date, {...place, source:"manual"}), []);
+    assert.deepEqual(at(date, {...place, latitude: place.latitude + .01}), []);
+    assert.deepEqual(at(date, city("mumbai")), []);
+    for (const convention of ["amanta", "purnimanta"]) {
+      const result = await calculatePanchangDay(date, {location: place, convention});
+      const baseline = JSON.stringify(result);
+      const grouped = monthlyObservanceGroups(result);
+      const agenda = withRegionalAgendaRows(monthlyObservanceRows([result]), [result], place, monthlyObservanceGroups);
+      assert.equal(agenda[0].regionalReferences[0].id, rowId);
+      assert.deepEqual(agenda[0].festivals, grouped.festivals);
+      assert.deepEqual(agenda[0].markers, grouped.markers);
+      assert.equal(JSON.stringify(result), baseline);
+      assert.ok(!result.festivals.some(festival => festival.id === rowId));
+      assert.ok(!result.observances.some(observance => observance.id === rowId));
+    }
+  }
+  // Conflicting IMD and Kerala civil dates do not become a definitive Vishu listing.
+  assert.ok(referenceMonth(2027, 4).every(row => !/Vishu|Visu/i.test(row.name)));
+  assert.deepEqual(at("2027-04-14", city("kochi")), []);
+  assert.deepEqual(at("2027-04-15", city("kochi")), []);
+  assert.deepEqual(at("2027-04-14", city("chennai")), ["imd-2027-04-14-tamil-new-year-tn"]);
+  assert.deepEqual(at("2027-04-14", city("delhi")), ["imd-2027-04-14-vaisakhi-dl"]);
+  class Element {
+    constructor(tag) {this.tag = tag; this.children = []; this.dataset = {}; this.textContent = "";}
+    append(...nodes) {this.children.push(...nodes);}
+    setAttribute(name,value) {this[name]=value;}
+  }
+  const document = {createElement: tag => new Element(tag)};
+  const april = renderRegionalReferencePanel(document, 2027, 4, city("delhi"));
+  const groups = april.children.filter(node => node.tag === "ul");
+  assert.deepEqual(groups.map(group => [group.dataset.regionalReferenceGroup, group.children.length]), [["selected",1],["other",2]]);
+  const selected = JSON.stringify(groups[0]);
+  assert.match(selected,/2027-04-14 · Vaisakhi/);
+  assert.match(selected,/Delhi GAD 2027 restricted holiday schedule/);
+  assert.doesNotMatch(selected,/Bohag Bihu|Tamil New Year|Vishu/);
+  assert.doesNotMatch(JSON.stringify(april),/"tag":"button"|\.ics|data-follow|pujaTime|ritualDate/);
+  const kochi = JSON.stringify(renderRegionalReferencePanel(document, 2027, 4, city("kochi")));
+  assert.match(kochi,/No locality-specific marker/);
+  assert.doesNotMatch(kochi,/Vishu/);
 });

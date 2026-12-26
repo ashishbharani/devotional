@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='Divine Hindu Cosmos';
 const shots=process.env.HDC_SCREENSHOTS || 'work/hdc-plugin-audit';
 await mkdir(shots,{recursive:true});
-const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-directory','abp-japa','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
+const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-route-features','abp-japa','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
 const server=createServer(async(req,res)=>{try{
   const url=new URL(req.url,'http://localhost');
   assert.ok(url.pathname.startsWith('/devotional/'));
@@ -31,6 +31,14 @@ try {
   await page.goto(base);
   assert.equal(await page.title(),brand);
   for(const name of scripts)assert.equal(await page.locator(`script[src$="javascripts/${name}.js"]`).count(),1,`connected once: ${name}`);
+  assert.equal(await page.locator('script[src$="javascripts/abp-directory.js"]').count(),0,'A–Z not loaded outside its route');
+  await page.goto(base+'a-z/');
+  await page.locator('.abp-directory[data-ready]').waitFor();
+  assert.equal(await page.locator('script[src$="javascripts/abp-directory.js"]').count(),1,'direct A–Z feature connected once');
+  await page.locator('.abp-directory [data-letter="A"]').click();
+  await page.locator('#abp-directory-results li').first().waitFor({timeout:30000});
+  assert.equal(await page.locator('.abp-directory [data-letter="A"]').getAttribute('aria-pressed'),'true');
+  await page.goto(base);
   assert.equal(await page.locator('.md-header__topic').first().innerText(),brand);
   assert.equal(await page.locator('a[data-md-component="logo"]').getAttribute('aria-label'),brand);
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:UDHC|UHDC)\b|Ultimate Hindu Devotional/i);
@@ -161,6 +169,8 @@ try {
  await page.goto(base);
  await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+ for(const n of ['abp-route-features.js','abp-ask-library.js','abp-directory.js','abp-gita-picker.js'])
+   assert.ok(await page.evaluate(async u=>!!(await caches.match(u)),base+'javascripts/'+n),'initial offline shell preserves '+n);
  for(const file of ['navigation.css','royal-home.css','sacred-site.css','hdc-header.css']) {
    assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),base+'stylesheets/'+file),`makeover stylesheet in first-install shell: ${file}`);
  }

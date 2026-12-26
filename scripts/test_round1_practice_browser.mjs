@@ -64,14 +64,20 @@ try{
   for(const [mode,path] of [['additional','deity-gallery'],['original','deities']]){
    await inspect.selectOption(mode);
    await p.waitForFunction(expected=>document.querySelector('[data-art-image]')?.getAttribute('src')?.includes(expected),'/'+path+'/durga-1254.webp');
-   // The viewer deliberately lazy-loads editions. Bring its stage into view,
-   // as a reader checking the selected artwork would, before requiring decode.
+   // Initial entry stays lazy; explicitly selecting an edition must load it now.
+   assert.equal(await zoomImage.getAttribute('loading'),'eager','selected on-demand artwork loads immediately');
    await stage.scrollIntoViewIfNeeded();
-   await p.waitForFunction(expected=>{
-    const img=document.querySelector('[data-art-image]');
-    return img?.getAttribute('src')?.includes(expected) &&
-     img.currentSrc?.includes(expected) && img.complete && img.naturalWidth>0;
-   },'/'+path+'/durga-1254.webp');
+   try {
+    await p.waitForFunction(expected=>{
+     const img=document.querySelector('[data-art-image]');
+     return img?.getAttribute('src')?.includes(expected) &&
+      img.currentSrc?.includes(expected) && img.complete && img.naturalWidth>0;
+    },'/'+path+'/durga-1254.webp');
+   } catch (error) {
+    const state=await zoomImage.evaluate(img=>({src:img.getAttribute('src'),currentSrc:img.currentSrc,loading:img.loading,complete:img.complete,naturalWidth:img.naturalWidth,box:img.getBoundingClientRect().toJSON(),stage:img.closest('.dhc-art-stage')?.getBoundingClientRect().toJSON(),viewport:[innerWidth,innerHeight]}));
+    console.error('Selected artwork failed to decode',JSON.stringify({width,mode,path,state}));
+    throw error;
+   }
    assert.match(await zoomImage.getAttribute('alt'),new RegExp('Detail of the '+mode+' devotional illustration'));
    if(mode==='original')assert.equal(await zoom.inputValue(),'200','switching artwork preserves zoom choice');
    await zoom.selectOption('200');
