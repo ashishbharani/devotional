@@ -114,3 +114,23 @@ The owner approved all 25 reviewed artworks, including sacred aniconic and narra
 ## 26 December 2026: owner-approved visual quality refinements (9 existing identities)
 
 The [refinement overlay](data/deity-artwork-refinements-2026-12-26.json) records the prior exact approval records and replacement image hashes. The owner approved the identified framing and iconography corrections after reviewing the individual revised PNGs. This changes only the named existing gallery image bytes, not identity, catalogue coverage, existing scripture/recordings/Darshan or navigation. Superseded approval metadata remains unchanged.
+
+## 26 December 2026: fourth batch of 25 individually approved artworks
+
+Owner reviewed and approved all 25 exact images, including living river/mountain personifications and requested artistic hand-gesture refinements. Coverage becomes 248 of 348, 100 remain. The [edition manifest](data/deity-artwork-approved-2026-12-26-batch4.json) records exact original and responsive hashes, source references and artistic limitations. These are contemporary AI-generated devotional interpretations, not documentary shrine photographs. No previous artwork or canonical identity changed by this addition; the separately recorded nine owner-approved refinements remain intact.
+
+## 26 December 2026: fifth batch of 25 individually approved artworks
+
+Owner reviewed and approved all 25 exact images, including living river/mountain personifications and requested artistic hand-gesture refinements. Coverage becomes 273 of 348, 75 remain. The [edition manifest](data/deity-artwork-approved-2026-12-26-batch5.json) records exact original and responsive hashes, source references and artistic limitations. These are contemporary AI-generated devotional interpretations, not documentary shrine photographs. No previous artwork or canonical identity changed by this addition; the separately recorded nine owner-approved refinements remain intact.
+
+## Sixth approved artwork edition — 26 December 2026
+
+The owner reviewed and approved all 25 exact originals. Coverage becomes 298 of 348, with 50 remaining. The [sixth edition manifest](data/deity-artwork-approved-2026-12-26-batch6.json) records exact original and responsive hashes, source references and interpretive limitations. Contemporary AI-generated devotional artwork is not a documentary shrine photograph. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.
+
+## Seventh approved artwork edition — 26 December 2026
+
+The owner approved all 25 exact final originals after correction and duplicate replacement. Coverage becomes 323 of 348, with 25 catalogue entries remaining. The [seventh edition manifest](data/deity-artwork-approved-2026-12-26-batch7.json) records exact original and responsive hashes, source references and interpretive limitations. Contemporary AI-generated devotional artwork is not a documentary shrine photograph. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.
+
+## Final approved artwork edition — 26 December 2026
+
+The owner approved every final artwork on 26 December. Coverage reaches 348 of 348 Category 1 catalogue entries. The [eighth edition manifest](data/deity-artwork-approved-2026-12-26-batch8.json) records 24 new original illustrations and one explicit reuse of the previously approved Tamraparni Tamil Nadu artwork, with original and responsive-file hashes. The eight batches provide 199 new route placements from 198 new original illustrations and one reused assignment. Collective and poorly documented regional representations are interpretive, not certified ritual iconography. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.

@@ -71,6 +71,11 @@ reviews = [
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text()),
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch2.json").read_text()),
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch3.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch4.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch5.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch6.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch7.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch8.json").read_text()),
 ]
 # Owner-approved visual refinements are an exact overlay on immutable review records.
 refinement_doc = json.loads((ROOT / "data/deity-artwork-refinements-2026-12-26.json").read_text())
@@ -90,11 +95,11 @@ for slug, revised in refined_by_slug.items():
     assert [(v["path"], v["width"]) for v in revised["responsive_assets"]] == [(v["path"], v["width"]) for v in previous["responsive_assets"]]
     assert all(a["sha256"] != b["sha256"] for a, b in zip(revised["responsive_assets"], previous["responsive_assets"])), slug
 collection = _artwork_collection()
-assert len(collection) == 223 == reviews[-1]["new_gallery_count"]
+assert len(collection) == 348 == reviews[-1]["new_gallery_count"]
 assert len(category["merged"]) == 348
-assert len({row["catalogue"] for row in collection}) == 223
-assert 348 - len(collection) == 125
-assert [(r["previous_gallery_count"], r["new_gallery_count"], len(r["portraits"])) for r in reviews] == [(149, 174, 25), (174, 198, 24), (198, 223, 25)]
+assert len({row["catalogue"] for row in collection}) == 348
+assert 348 - len(collection) == 0
+assert [(r["previous_gallery_count"], r["new_gallery_count"], len(r["portraits"])) for r in reviews] == [(149, 174, 25), (174, 198, 24), (198, 223, 25), (223, 248, 25), (248, 273, 25), (273, 298, 25), (298, 323, 25), (323, 348, 25)]
 for review in reviews:
     assert review["category_one_catalogue_count"] == 348
     start, end = review["previous_gallery_count"], review["new_gallery_count"]
@@ -132,6 +137,15 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
                 assert v["size"] <= 45_000, asset
             if v["width"] == 1254:
                 assert v["size"] < 800_000, asset
-print("PASS 26 December: 74 accepted exact new profiles in three batches, 222 verified assets, 223 gallery entries, 125 remaining; all prior prefixes unchanged.")
+print("PASS 26 December: 199 accepted new route placements in eight batches, 597 verified responsive assets, 348 gallery entries, 0 remaining; all prior prefixes unchanged.")
 
 print("PASS owner-approved scoped visual refinements: 9 identities, exact active image hashes and immutable superseded approval records.")
+
+# Tamraparni is an explicit alternate catalogue route, not a newly generated artwork.
+assert historical_by_slug["tamraparni-river-devi"]["original_sha256"] == historical_by_slug["tamraparni-river-devi-tamil-nadu"]["original_sha256"]
+for size in (256,640,1254):
+    a=ROOT / "docs/assets/images/deity-gallery" / f"tamraparni-river-devi-{size}.webp"
+    b=ROOT / "docs/assets/images/deity-gallery" / f"tamraparni-river-devi-tamil-nadu-{size}.webp"
+    assert a.read_bytes() == b.read_bytes()
+assert len({row["original_sha256"] for review in reviews for row in review["portraits"]}) == 198
+print("PASS 348/348 assigned, 198 new unique originals plus one approved alias reuse.")

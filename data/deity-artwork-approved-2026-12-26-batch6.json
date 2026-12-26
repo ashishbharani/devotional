@@ -1,0 +1,882 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 273,
+  "previous_gallery_prefix_sha256": "cb02c3fcdd880f2f7d1b82897b27e9954ec431469ba61c82de77cac35818cc0e",
+  "new_gallery_count": 298,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "akhilandeshwari-devi-devi-shakti",
+      "title": "Akhilandeshwari Devi (alternate general Shakti entry)",
+      "catalogue_label": "AKHILANDESHWARI / DEVI - DEVI / SHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living empathetic Tamil goddess seated on an ornate brass lotus, deep emerald and burgundy silk, distinct face, chakra-shaped thadangam earrings. Four arms, upper right and upper left each hold a pink lotus, lower right upright protection, lower left holds a small gold vessel as a clearly artistic alternate to traditional varada. Ancient Tiruvanaikaval temple corridor, full crown and hands. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://mahaperiyavaa.blog/wp-content/uploads/2024/10/Adi-Shankara-Charitam-Shankaropadesham.pdf#page=132"
+      ],
+      "original_sha256": "662da8b5b02f4c943eb90430ec2a3161563c700b70761e2e2370630af8a89078",
+      "responsive_assets": [
+        {
+          "path": "akhilandeshwari-devi-devi-shakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21148,
+          "sha256": "6baf0186ad68b5e4bd0e145c22a695873272127d7aef5fbe37c12f72130c47b9"
+        },
+        {
+          "path": "akhilandeshwari-devi-devi-shakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 140066,
+          "sha256": "6f5800532884d969c35ec4dea7e858a7c94705f79dd140b2c6810cfab8eb280c"
+        },
+        {
+          "path": "akhilandeshwari-devi-devi-shakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 484708,
+          "sha256": "960af1749a2f650a21eba053b9f12e94dfe8c34689ff6dc66ca38550a4f6fe6f"
+        }
+      ]
+    },
+    {
+      "catalogue": "manikeswari-manikeshvari-mata",
+      "title": "Manikeswari Mata (Kalahandi)",
+      "catalogue_label": "MANIKESWARI / MANIKESHVARI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Reverent living-face portrait of Kalahandi's powerful regional Adi Shakti, mature adult Odia woman with regal complexion and warm expression, elegant vermilion and black Odisha handloom silk, gold and silver crown, red hibiscus and jasmine offering garlands. Shrine-inspired backdrop with ceremonial Chhatar umbrella, not exact murti. Garlands obscure hands naturally; no invented arms. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://magazines.odisha.gov.in/Orissareview/2009/September/engpdf/121-125.pdf#page=3",
+        "https://odishatourism.gov.in/en/destinations/bhabanipatana"
+      ],
+      "original_sha256": "68618fd1aeca07730a493752b6d752b2d5c5099c093a29636291470e4747c1bf",
+      "responsive_assets": [
+        {
+          "path": "manikeswari-manikeshvari-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26508,
+          "sha256": "8a9b74de71dff52220e2c9ed06144c421f49939551f0b88d9f2ee444329859ff"
+        },
+        {
+          "path": "manikeswari-manikeshvari-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 173452,
+          "sha256": "235ecc4d8afee401819110b9456cea13a8791c97a572ba8e8ca9f65d191fdc35"
+        },
+        {
+          "path": "manikeswari-manikeshvari-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 560362,
+          "sha256": "3f0c7623910b128c969280e4902af17f6ed5ec1e729318c35fe93ae070824cd3"
+        }
+      ]
+    },
+    {
+      "catalogue": "patan-devi-patneshwari",
+      "title": "Patan Devi (Badi Patan Devi, Patna)",
+      "catalogue_label": "PATAN DEVI / PATNESHWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Respectful living artistic group portrait of exactly three distinct goddesses, central Mahakali in dark sapphire complexion and red sari, Mahalakshmi gold-pink on one side, Mahasaraswati ivory on other. Three separate living adult Indian female faces, separate sitting figures and colorful sacred garlands within Patna Shakti temple setting. Hands largely concealed beneath flowers and not invented. Exactly three distinct complete crowns and faces, spacious margins, no other behind them. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://tourism.bihar.gov.in/in/en/home/destinations/patna/badi-patan-devi",
+        "https://www.incredibleindia.gov.in/en/bihar/patna/patan-devi-mandir"
+      ],
+      "original_sha256": "22c2513fee34a1c46cc3aa56afb28b102303df22d2dc72f8d304a89f6bc636fc",
+      "responsive_assets": [
+        {
+          "path": "patan-devi-patneshwari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 27166,
+          "sha256": "15e59a70b5e337a9516f8cc35b6d51603d293b6607e447667b593d9887bd434f"
+        },
+        {
+          "path": "patan-devi-patneshwari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 191250,
+          "sha256": "07ee6b3f1d6e0bc9c1d86d47d23ba5c212dcbcd28a05f82763a71db26b69482d"
+        },
+        {
+          "path": "patan-devi-patneshwari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 655044,
+          "sha256": "030dc2d47f1d03188f60c0500f175040376491c2b27e74c26329ce6c0bd60e9d"
+        }
+      ]
+    },
+    {
+      "catalogue": "mhasoba-mhaskoba-gramadevata",
+      "title": "Mhasoba (Mhaskoba Grama Devata)",
+      "catalogue_label": "MHASOBA / MHASKOBA GRAMADEVATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Traditional Marathi village guardian aniconic devotional symbolic depiction: a central vermilion-coated irregular sacred stone at a small protective shrine under village banyan, oil diya, floral offerings, subtle rocky Deccan rural context. The worshipped stone is the direct foreground focus, not landscape; avoid inventing an anthropomorphic deity or making a fake documentary claim. Intricate lifelike materials. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona/PART%20III/Chap%20%283%29/Hindu%20Religious%20Practices.htm",
+        "https://dspace.gipe.ac.in/xmlui/bitstream/handle/10973/45500/GIPE-019729.pdf?isAllowed=y&sequence=3#page=296"
+      ],
+      "original_sha256": "ab5df8ef2525e38d0e3bf5a11cce624c8c2e12b940ae19ef9f814688cd920a0a",
+      "responsive_assets": [
+        {
+          "path": "mhasoba-mhaskoba-gramadevata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24150,
+          "sha256": "2f7629c99c601fe5bbc2663c381c8968cbf63560d1767689a6bcd5580fc3f7f6"
+        },
+        {
+          "path": "mhasoba-mhaskoba-gramadevata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172354,
+          "sha256": "de7446744a277d8ffba3d75ecf1184af51cdfbbe367fa712e351cf5863a53cf7"
+        },
+        {
+          "path": "mhasoba-mhaskoba-gramadevata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 594598,
+          "sha256": "5d4de047824aef06623f52e24817f034cc7490664f09111e91d97390e6816821"
+        }
+      ]
+    },
+    {
+      "catalogue": "poleramma-poleramma-thalli",
+      "title": "Poleramma Thalli",
+      "catalogue_label": "POLERAMMA / POLERAMMA THALLI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Contemporary living form of rural Andhra maternal village guardian, natural strong middle-aged adult woman, bright turmeric yellow and deep crimson woven sari, traditional village ornament and red kumkum, neem leaves and sacred pottery in background small village temple. Two arms only; right protective upright palm, left holds a small brass kalasha with neem leaves, symbolic artistic choice not an exact shrine claim. Full body, respectful and photorealistic. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.srimatham.com/uploads/5/5/4/9/5549439/village_gods_of_south_india.pdf#page=12",
+        "https://eastwestinitiatives.org/wp-content/uploads/2023/06/Sree-Padma-Chapters-23-of-Vicissitudes-of-the-Goddess-1.pdf#page=6"
+      ],
+      "original_sha256": "1f8cbd6ce870a314f917c77cd59a1572f0e16191ec75065c5b58e63b53ab7c3c",
+      "responsive_assets": [
+        {
+          "path": "poleramma-poleramma-thalli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21104,
+          "sha256": "9b685f70aa6e6f3e1675f1b8a88de2381f7c9aedc384b5732e392556bee406ae"
+        },
+        {
+          "path": "poleramma-poleramma-thalli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 126108,
+          "sha256": "cc3352c1d54afe846cc507f5cd518e94ca288bea9383f612dd00b0ab07de37d2"
+        },
+        {
+          "path": "poleramma-poleramma-thalli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 399110,
+          "sha256": "c28be83a60183b82c2e3d8a258bac1c1089b930275e92db4c52ea20aedd86cb1"
+        }
+      ]
+    },
+    {
+      "catalogue": "tirupati-gangamma-tatayyagunta-gangamma",
+      "title": "Tatayyagunta Gangamma (Tirupati)",
+      "catalogue_label": "TIRUPATI GANGAMMA / TATAYYAGUNTA GANGAMMA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living maternal personification of Sri Tatayyagunta Gangamma, regional Tirupati folk goddess in magenta and gold South Indian silk, bright yellow turmeric forehead and festive jasmine, close frontal iconic portrait with generous headroom. Colorful Gangamma Jathara festival-associated flower decorations, shrine background, face natural. Hands concealed by ritual garlands; no invented exact iconographic weapons. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.utsav.gov.in/view-event/tirupati-ganagnamma-jathara-1",
+        "https://news.tirumala.org/"
+      ],
+      "original_sha256": "767f187a64b1918d40ad61b02b171a9fc04d1c06b99f32271dedc78e0aaa3cf1",
+      "responsive_assets": [
+        {
+          "path": "tirupati-gangamma-tatayyagunta-gangamma-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26752,
+          "sha256": "32020e63c0eef8de1c752a38e39809fe9212ad35410be1c579a62511692f2c2d"
+        },
+        {
+          "path": "tirupati-gangamma-tatayyagunta-gangamma-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 164268,
+          "sha256": "e1e301ea126b5a0d26fdc8ceee7eef0d77d9f308b44287ff6664212bc22dfbc7"
+        },
+        {
+          "path": "tirupati-gangamma-tatayyagunta-gangamma-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 529298,
+          "sha256": "85247eb8bef0f2bd488d4f0c8e64e0cd46783a67b9d37d03324172f7636bbb4a"
+        }
+      ]
+    },
+    {
+      "catalogue": "navdurga-of-madkai-shree-navdurga-saunsthan",
+      "title": "Navdurga of Madkai (Goa)",
+      "catalogue_label": "NAVDURGA OF MADKAI / SHREE NAVDURGA SAUNSTHAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Goan Shakti maternal artistic representation of the Madkai Navdurga tradition (name does not mean depict nine separate figures). A single noble living deity in dark crimson and emerald handloom sari, ornate traditional crown, gold nose ring, thick flower garlands at a Goan Konkani Hindu temple with wooden carved pillars and oil lamps; close or waist portrait, arms concealed by ceremonial garlands. Not literal murti; do not mix other temple names. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.trawell.in/goa/panjim/shri-navadurga-temple-madkai"
+      ],
+      "original_sha256": "736992635718fa4717058393f4e9dc6bf60ed0a2429ca09d3d9e336279605d89",
+      "responsive_assets": [
+        {
+          "path": "navdurga-of-madkai-shree-navdurga-saunsthan-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23994,
+          "sha256": "126cc5c30d9b1efb2010b7e42698926df59e31dd9019295032fdd5220d01d167"
+        },
+        {
+          "path": "navdurga-of-madkai-shree-navdurga-saunsthan-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149214,
+          "sha256": "5482cc5dba81f9bfd540a6f84af4eb3726d70b851d4621d2a79401e58ca9cc8f"
+        },
+        {
+          "path": "navdurga-of-madkai-shree-navdurga-saunsthan-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 488538,
+          "sha256": "addb8d7b18a99bbb17279c94ade9fc31f28d284561041479c4706d2c12179ee6"
+        }
+      ]
+    },
+    {
+      "catalogue": "saptamatrikas-seven-mother-goddesses",
+      "title": "Saptamatrikas (Seven Mother Goddesses)",
+      "catalogue_label": "SAPTAMATRIKAS (SEVEN MOTHER GODDESSES)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "One square wide ceremonial group portrait of EXACTLY SEVEN distinct living mother goddesses in one clearly spaced row, iconic sequence Brahmani (gold), Maheshwari (white), Kaumari (red), Vaishnavi (sapphire blue), Varahi (boar-headed goddess with maroon silk, one distinct head), Indrani (green), Chamunda (dark complexion, violet sari, fierce but non-graphic). Exactly seven faces and seven seated separate crowned figures, no extra heads, no eighth deity; full row and crowns entirely inside frame. Chest-up/waist group with ritual garlands over concealed hands to avoid inaccurate anatomy, distinct respectful visual identities, fine authentic silk, realistic human and boar facial texture, documented collective artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.nationalmuseumindia.gov.in/uploads/collections/1611221928_Saptamatrika.pdf#page=1",
+        "https://ignca.gov.in/Asi_data/52987.pdf#page=80"
+      ],
+      "original_sha256": "734dc12f7df567947fd3e7a44a98a92c7681002edd618c15bd6fb73e6718864a",
+      "responsive_assets": [
+        {
+          "path": "saptamatrikas-seven-mother-goddesses-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26224,
+          "sha256": "e9eb64309de0386ff908408c759df336beeb4e106f52e5016125291e1fee746b"
+        },
+        {
+          "path": "saptamatrikas-seven-mother-goddesses-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172650,
+          "sha256": "3182db263eabbddbacdf852d7a560bd17099f219f0c056fa88622eaefb319f6f"
+        },
+        {
+          "path": "saptamatrikas-seven-mother-goddesses-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 576288,
+          "sha256": "b1d75ab96df5f22220e139a54ca591ad8fdc2af9a0ebdc51f722958f750e80c3"
+        }
+      ]
+    },
+    {
+      "catalogue": "maharajni-rajarajeshwari",
+      "title": "Maharajni (Ragnya Devi, Kheer Bhawani)",
+      "catalogue_label": "MAHARAJNI / RAJARAJESHWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Kashmiri mother goddess as artistic personification of Ragnya Devi, living adult face, pale saffron and ivory embroidered Kashmiri silk with shawl, delicate gold and pearl crown, a shallow bowl of kheer in her left hand and sole upright right blessing. Two human arms. Sacred spring and chinar trees at Tulmulla in background, temple inspiration, natural human rather than statue, distinct Kashmiri portrait. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ganderbal.nic.in/tourist-place/kheer-bhawani-temple/",
+        "https://www.kashmirtourismofficial.com/kheer-bhawani-temple.html"
+      ],
+      "original_sha256": "e4831693a2999b2d7990d4a5df643b0c1cdd91883fb4cf0e174f58d736bea9a9",
+      "responsive_assets": [
+        {
+          "path": "maharajni-rajarajeshwari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22274,
+          "sha256": "a8b876557911f470e288efb7e84c02974b2598fdf135a2361ee2c60f13473a8b"
+        },
+        {
+          "path": "maharajni-rajarajeshwari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 153170,
+          "sha256": "83a36e10d0c5b1c06fd31a623fc39d817057e5dba55496cecad5ed798162de1f"
+        },
+        {
+          "path": "maharajni-rajarajeshwari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 505654,
+          "sha256": "c3a5f633d289b364b72d4ee0e24cdec697988fbe64b87703dae08fc22ec44826"
+        }
+      ]
+    },
+    {
+      "catalogue": "machail-chandi-mata-paddar",
+      "title": "Machail Chandi Mata (Paddar)",
+      "catalogue_label": "MACHAIL CHANDI MATA / PADDAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living adult Himalayan Durga artistic guardian of Machail shrine, rich red and antique gold silk with regional embroidered shawl, gold crown, serene strong expression in front of snow mountains and small pilgrimage shrine. Four arms: upper right gold upright sword, upper left golden trishul pointing UP and tilted outward, lower left pink lotus, sole lower right upright outward blessing. No empty left hand, exact four limbs, all implements clear and complete. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://kishtwar.nic.in/tourist-place/machail-mata/",
+        "https://kishtwar.nic.in/event/machail-mata-yatra/"
+      ],
+      "original_sha256": "3c9f632a35fc9a839316971d599ae5fb09632e220744631ca76f409e5935a593",
+      "responsive_assets": [
+        {
+          "path": "machail-chandi-mata-paddar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23962,
+          "sha256": "72b7fd4a92df71c28a8ea1957c825c1c86d46b05e2059371b5e625f06d9b36f7"
+        },
+        {
+          "path": "machail-chandi-mata-paddar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 165586,
+          "sha256": "6864657b27a63d5ca2a67123cd7903d3f02dc2a17b7102bf293d151c9e2394c0"
+        },
+        {
+          "path": "machail-chandi-mata-paddar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 553550,
+          "sha256": "501203a4542d6b2b7065a9d8eec3fb5c64097ae02a2ace1722ff8e962996ebe1"
+        }
+      ]
+    },
+    {
+      "catalogue": "pingla-mata-jammu",
+      "title": "Pingla Mata (Jammu)",
+      "catalogue_label": "PINGLA MATA / JAMMU",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Reverent living portrayal of Jammu region Pingla Mata associated with Akhand Jyoti pilgrimage. A mature divine mother with real face, red and golden embroidered shawl, delicate silver crown; two hands, right upright protective palm, left safely cupping a small brass diya with soft sacred flame. Rocky hill shrine and gentle sunrise behind, artistic not exact iconography. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.dailyexcelsior.com/shri-adi-shakti-sewak-sanstha-organises-pingla-mata-akhand-jyoti-yatra/amp"
+      ],
+      "original_sha256": "14674bcf2ed6396b6f02c96c722eff6201a4bdee95ec30e184bf14146af46aea",
+      "responsive_assets": [
+        {
+          "path": "pingla-mata-jammu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20144,
+          "sha256": "3b2f6315e8da43058dc3da30a699898255eccc45b887e0dcc5cac144f13e0703"
+        },
+        {
+          "path": "pingla-mata-jammu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 151204,
+          "sha256": "f9bf5b87d0f6c4699ccfc68de18129f4365d1827e1621a4c2a113d0d22a1346c"
+        },
+        {
+          "path": "pingla-mata-jammu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 532194,
+          "sha256": "68d095509e3f8f34acfe9b5a2d2ef60bd779e608f05c25cead2d5195b0cf6b88"
+        }
+      ]
+    },
+    {
+      "catalogue": "thillai-sivakami-amman",
+      "title": "Thillai Sivakami Amman (Chidambaram)",
+      "catalogue_label": "THILLAI SIVAKAMI AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living standing Chola consort artistic interpretation, serene graceful Tamil adult woman in muted strawberry and sapphire silk, distinct gold ornament and jasmine braid, soft tribhanga posture with right hand holding one lotus by stem and left hand hanging naturally in classic pendant gesture; exactly two arms. Chidambaram Nataraja temple carved corridor, no statue texture. Full crown and feet. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://govtmuseumchennai.org/uploads/topics/16702341195416.pdf#page=168",
+        "https://www.tnarch.gov.in/Library%20BOOk%20PDF/Chola%20Bronzes.pdf#page=40"
+      ],
+      "original_sha256": "e16c21ddf14c8ca1156c2d813e46da4575bab948d6d0c183e0b01414f8e8cdf9",
+      "responsive_assets": [
+        {
+          "path": "thillai-sivakami-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16848,
+          "sha256": "2b3f0b67fbc727efb27965952581c360c142256f5bf3198c5570e6f136a2e036"
+        },
+        {
+          "path": "thillai-sivakami-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 111862,
+          "sha256": "6fefee3aca8eee09baed53b3c3f006c5b5e54ce2c3d8d160ece25f6d79653ff7"
+        },
+        {
+          "path": "thillai-sivakami-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 388086,
+          "sha256": "c9dab38542fad9a57c47fb33141863bea49cfa4e1a6be61828cfc426af13d3d3"
+        }
+      ]
+    },
+    {
+      "catalogue": "puduvai-tripurasundari",
+      "title": "Puduvai Tripurasundari (Puducherry)",
+      "catalogue_label": "PUDUVAI TRIPURASUNDARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living adult goddess in Tripurasundari-inspired symbolic four-arm figure with rosy silk and gold crown, upper right golden goad, upper left noose, lower left holds sugarcane bow (not downward mudra), lower right holds five flower arrows, all four occupied as conventional Sri Vidya motif. Warm Puducherry Tamil temple stone court setting, all items separated and clearly held; no extra arms, single distinct living face, not actual temple replica. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.astroved.com/astropedia/en/temples/south-india/vedapureeswarar-temple-puducherry",
+        "https://www.sahapedia.org/temples-puducherry"
+      ],
+      "original_sha256": "0919898260f2f1c5c14d80332711cf9e01dfc96468b5964657ff3caaafe1038d",
+      "responsive_assets": [
+        {
+          "path": "puduvai-tripurasundari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19158,
+          "sha256": "10b24327e339e5ca73b72aca8aba47a1b6972a289634c2ec9ab15f79bf70e504"
+        },
+        {
+          "path": "puduvai-tripurasundari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 112722,
+          "sha256": "4a8d52c852f80eae6e2591f25068a374bc28aa4e8fcb4edcdde97c0ca1e204e3"
+        },
+        {
+          "path": "puduvai-tripurasundari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 366010,
+          "sha256": "26de19647341cd7b3dff22b6e34f71836c0d5e336d27ab0d7dc80c1469434a0d"
+        }
+      ]
+    },
+    {
+      "catalogue": "tiruveezhimizhalai-azhagiyamamullai-amman",
+      "title": "Azhagiyamamullai Amman (Tiruveezhimizhalai)",
+      "catalogue_label": "TIRUVEEZHIMIZHALAI AZHAGIYAMAMULLAI AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Tamil Shaiva consort goddess interpretation in cream and forest green silk with jasmine flowers, fine gold crown and temple jewelry, distinct peaceful adult woman standing beside the ancient temple tulasi courtyard, two arms: right holding a white jasmine flower stem and left relaxed at side, narrative regional symbolism, not a replica of murti. Complete crown and feet. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.shivatemples.com/sofc/sc061.php",
+        "https://tntemplesproject.in/2017/12/28/veezhinatheswarar-tiruveezhimizhalai-tiruvarur/"
+      ],
+      "original_sha256": "eb12e0d2196fb67cc314eda791d3335ba2e7afeb88af94407cbd162203366830",
+      "responsive_assets": [
+        {
+          "path": "tiruveezhimizhalai-azhagiyamamullai-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22430,
+          "sha256": "d43942ffe70f95954980d57295e958d1f7a9cff37e2725e67033b7c588d6f9d0"
+        },
+        {
+          "path": "tiruveezhimizhalai-azhagiyamamullai-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 147782,
+          "sha256": "b011d3d6a02b5a5eae7f661c3580b804c1c120204d5e63162c43e6ff3f773d38"
+        },
+        {
+          "path": "tiruveezhimizhalai-azhagiyamamullai-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 506480,
+          "sha256": "7da6b229ee47248a5de01e46443c02ee628509d74412d76681187531a00eeb1d"
+        }
+      ]
+    },
+    {
+      "catalogue": "sornapuri-ambikai",
+      "title": "Sornapuri Ambikai",
+      "catalogue_label": "SORNAPURI AMBIKAI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living radiant compassionate Tamil mother goddess inspired by Swarnapuri Ambikai Pillaittamizh devotion. Adult woman in rich golden-yellow silk with deep purple border, polished gold crown and fine jewelry, seated on an intricately carved wooden seat in a warm temple courtyard, two arms with right protective upright palm and left holding a single golden lotus, artistic symbolism, not exact idol. Full crown, hands and lotus clear. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0751.html",
+        "https://projectmadurai.org/pm_etexts/pdf/pm0751.pdf#page=2"
+      ],
+      "original_sha256": "6722f664812bf1dc4089c288c3ef1b365c2f778f274494d635b1e111eb776a02",
+      "responsive_assets": [
+        {
+          "path": "sornapuri-ambikai-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22340,
+          "sha256": "c5e1307c69c74203d0b5bbaa2257bd824873b95b0896a26afc0c3eb659848a14"
+        },
+        {
+          "path": "sornapuri-ambikai-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142740,
+          "sha256": "a48e3c7817cbe9e66455ca737b3a9538d2fd30a190f5d65efffa902b4c0b94c6"
+        },
+        {
+          "path": "sornapuri-ambikai-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 477206,
+          "sha256": "2b7a46c003b00537fa54a3d3698fa799c30b0e8b44178b6579ccacc7750e3bad"
+        }
+      ]
+    },
+    {
+      "catalogue": "tirukokarnam-periyanayaki",
+      "title": "Periyanayaki (Tirukokarnam / Bragathambal)",
+      "catalogue_label": "TIRUKOKARNAM PERIYANAYAKI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living mother consort artistic interpretation, rich violet and gold Tamil silk, mature realistic queenly face and temple ornaments, standing at the rock-cut temple setting in Pudukkottai. Two arms, right protective palm upright, left holds pink lotus. Keep regional dress, distinct kind face, no exact murti claim, full crown and feet. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://pudukkottai.nic.in/tourist-place/thirugokarnam/",
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=25497"
+      ],
+      "original_sha256": "aac41d520da34bbbe8b9664b6295f57666fe5afeed18ac72450c6fa73ca7d7b2",
+      "responsive_assets": [
+        {
+          "path": "tirukokarnam-periyanayaki-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22216,
+          "sha256": "0188d90eeefc1e59647fbd257609935946963329b1810bb927024436188f2fc4"
+        },
+        {
+          "path": "tirukokarnam-periyanayaki-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 165596,
+          "sha256": "4e22ca10caf4ec5bab19587663592f4148b48f6c67ce39ccc8d94ae649d6bfe2"
+        },
+        {
+          "path": "tirukokarnam-periyanayaki-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 533344,
+          "sha256": "b63dfcb69f86120c0ce39d5dc227c3bebe1f912217e7a77a3e43dc5fc4aa6149"
+        }
+      ]
+    },
+    {
+      "catalogue": "animamalar-mangai-thayar-tiruneermalai",
+      "title": "Animamalar Mangai Thayar (Tiruneermalai)",
+      "catalogue_label": "ANIMAMALAR MANGAI THAYAR - TIRUNEERMALAI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Tamil Lakshmi-consort goddess artistic portrait, pale pink and emerald silk, gold crown and Vaishnava style subtle sacred forehead mark, goddess seated upon lotus in ancient temple courtyard with distant Tiruneermalai hill. Four arms, upper right lotus, upper left lotus, lower right sole protection upright, lower left holds a small gold kalasha as artistic variation, not prescribed shrine attribute. All three held objects separate and four arms visible. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://temple.dinamalar.com/en/new_en.php?id=497",
+        "https://thedal.info/thiruneermalai-temple/"
+      ],
+      "original_sha256": "078c48c0b92dea821e3d4a28e4ea1f1ed19e4cb4e52279d2c45bc885fb70ae3c",
+      "responsive_assets": [
+        {
+          "path": "animamalar-mangai-thayar-tiruneermalai-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22902,
+          "sha256": "762450f9c4a4feda4e32b4f288b8755bf0da2f1e35d2490a697e938d8608e633"
+        },
+        {
+          "path": "animamalar-mangai-thayar-tiruneermalai-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150270,
+          "sha256": "d1f0167ebdb1837b9bc0d0a575ef88dad25fbf9590a2afa87d50233705655501"
+        },
+        {
+          "path": "animamalar-mangai-thayar-tiruneermalai-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 486822,
+          "sha256": "e3b509f4b32d7fb3520319a1bb5a77a379fe9389dbceda3d1b25ae0458e539bd"
+        }
+      ]
+    },
+    {
+      "catalogue": "ekvira-aai-karla-kuladevi",
+      "title": "Ekvira Aai (Karla)",
+      "catalogue_label": "EKVIRA AAI / KARLA KULADEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Real living motherly Maharashtrian guardian goddess interpretation, distinct warm mature face, crimson and green Paithani silk, traditional nath nose ring and ornate silver crown, colorful floral garlands. Karla hills and rocky cave-temple approach as background, upper-body living darshan portrait with hands naturally hidden under ritual garlands. Keep complete crown and natural skin. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://shriekviradevsthan.com/",
+        "https://www.maharashtratourism.gov.in/wp-content/uploads/2024/07/MH-Leaflet-Buddhist-Heritage-Circuit-Slides.pdf#page=5"
+      ],
+      "original_sha256": "091118e1e799cce69fd27c51fa04834501cb5cf248d843da96e8397349f7e540",
+      "responsive_assets": [
+        {
+          "path": "ekvira-aai-karla-kuladevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25296,
+          "sha256": "33cfe3350f64a3f448f98cc2fc9d80459dc7cd7508f2dac785ff7e562fe11d25"
+        },
+        {
+          "path": "ekvira-aai-karla-kuladevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158148,
+          "sha256": "a8a5ebc0e7987d476adc9a1966073bc14fda8677627a2a8dc870a40b46fa4f02"
+        },
+        {
+          "path": "ekvira-aai-karla-kuladevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 523786,
+          "sha256": "36575c4ab9973cc6953595f1e8ad94b7c08a220381409beb8d419045976cda3f"
+        }
+      ]
+    },
+    {
+      "catalogue": "aram-valartta-nayaki",
+      "title": "Aram Valartta Nayaki (Dharmasamvardhini)",
+      "catalogue_label": "ARAM VALARTTA NAYAKI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living benevolent Tamil consort goddess artistic form, elegant golden-yellow and leaf-green silk sari, jasmine hair and kind mature face, two arms, right upright blessing and left supporting a bowl of flowers symbolizing nurturing dharma. Standing by Thiruvaiyaru ancient temple courtyard with Kaveri landscape visible, no assertion of exact shrine iconography. Full crown and feet. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://dharumapuramadheenam.org/thiruvaiyaru-iyarappar-temple.php",
+        "https://ecoheritage.cpreec.org/thiruvaiyaru/"
+      ],
+      "original_sha256": "57dccebde9c72fee0d12549f69a25437670d5d319789f60db60ac3dc1ef6866d",
+      "responsive_assets": [
+        {
+          "path": "aram-valartta-nayaki-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19068,
+          "sha256": "962173a4399307bfb726a1fb10c8c87e7d7df3caafc07144a3721eb03c2bcdf3"
+        },
+        {
+          "path": "aram-valartta-nayaki-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 131576,
+          "sha256": "6825136486b766734f9efb8b3be4794efe37ccfb1fa0e0cd356b1621309f5bcb"
+        },
+        {
+          "path": "aram-valartta-nayaki-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 452570,
+          "sha256": "4827a5dab6cc27928bfb0f03e307f5eeb7eed5953a995e30d227980845ba8d2d"
+        }
+      ]
+    },
+    {
+      "catalogue": "neelayadakshi-shakti",
+      "title": "Neelayadakshi Shakti (Nagapattinam)",
+      "catalogue_label": "NEELAYADAKSHI / SHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living beautiful adult Tamil goddess with dark blue expressive eyes as a poetic name allusion, natural human complexion; muted turquoise and rich maroon Kanchipuram silk, jasmine and temple jewelry, golden crown, two arms, right upright blessing and left holding a blue lotus, symbolic variation. Nagapattinam Shaiva temple corridor, a subtle coastal sky glimpsed in distance, no exact murti claim. Entire crown and feet. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=14608",
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?action=contact_us&tid=14608"
+      ],
+      "original_sha256": "966f6b53f491fab7dedd4054030b30872973e1e610a0a6150f8549ecdb96a117",
+      "responsive_assets": [
+        {
+          "path": "neelayadakshi-shakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18620,
+          "sha256": "91af2a651562cdc81e0b18b3c10e99541d9e2ade4c90e5a83dccd3d252243cd1"
+        },
+        {
+          "path": "neelayadakshi-shakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 125758,
+          "sha256": "81fd082e141286729894c7cf9d2f96937f741ff0b2bcedc480a2a0ada1602b56"
+        },
+        {
+          "path": "neelayadakshi-shakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 434782,
+          "sha256": "e2febd12865342e2cfd8bad7fee70517105ba7ac83be45baf4a12b9018eb87f4"
+        }
+      ]
+    },
+    {
+      "catalogue": "brihadeeswari-shakti",
+      "title": "Brihadeeswari Shakti (Thanjavur)",
+      "catalogue_label": "BRIHADEESWARI / SHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Chola temple consort-goddess artistic portrait, adult Indian woman with stately dignified face, deep garnet and gold woven silk, intricate gold crown, jasmine braid, two hands, right upright protective blessing, left holding a single lotus. The monumental Thanjavur Brihadisvara temple architecture behind, deep warm light and full standing figure, not a shrine replica. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://asi.nic.in/pages/WorldHeritageCholaTemples",
+        "https://www.incredibleindia.gov.in/en/tamil-nadu/thanjavur/brihadeeswarar-temple"
+      ],
+      "original_sha256": "0f0eeac5ffe88ef34227cd98a05d68d7dd2e82d4441f7ac672033c668b0822fb",
+      "responsive_assets": [
+        {
+          "path": "brihadeeswari-shakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17004,
+          "sha256": "7ffb411645290bae28875a3400525c3b149223d229947bbeb40c452dfb80c78a"
+        },
+        {
+          "path": "brihadeeswari-shakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 130254,
+          "sha256": "1c0b08542b83f9cf20765cdee7024ac2dbcebcc69578dfcac5fa4a18d666d9e7"
+        },
+        {
+          "path": "brihadeeswari-shakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 472820,
+          "sha256": "f93e53e41e468d478ea2d34535739aacd0b4dc72ae15e83f379b3b5603aff5df"
+        }
+      ]
+    },
+    {
+      "catalogue": "naganatha-shiva",
+      "title": "Naganatha Shiva",
+      "catalogue_label": "NAGANATHA / SHIVA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Lifelike sacred aniconic worship portrayal of Naganatha Shiva: single central polished dark stone Shiva lingam on a grounded yoni base with sculptural bronze cobra hood, bel leaves, oil lamps, water offerings and ancient stone sanctum inspired by Aundha Nagnath. The sacred form dominates, no fabricated human representation, no documentary claim, whole sacred object and hood inside frame. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://maharashtratourism.gov.in/temple/aundha-nagnath/",
+        "https://aundhanagnath.in/about/"
+      ],
+      "original_sha256": "8d24803b3cd066cb0c3da2fe9043a50b3a396fe39e36452ae841fff603823887",
+      "responsive_assets": [
+        {
+          "path": "naganatha-shiva-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22526,
+          "sha256": "e3bf0937a20aadef43d1281823e01dd8b986d5d6579989dbd3a7772f4dc9fb73"
+        },
+        {
+          "path": "naganatha-shiva-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 155822,
+          "sha256": "8b660aaba860b03bb54c934c2a3d55d352d928a6ffba92e089a75eb86c7934ba"
+        },
+        {
+          "path": "naganatha-shiva-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 496144,
+          "sha256": "409e5fc80e95cea9f570594499e88fba1971b7704bb0ee7f8c908f5155619c00"
+        }
+      ]
+    },
+    {
+      "catalogue": "panchanana",
+      "title": "Panchanana Shiva",
+      "catalogue_label": "PANCHANANA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "A living divine five-faced Shiva artistic form inspired by Panchanana tradition, EXACTLY five distinct faces visible and connected to one body, three-quarter heads arranged harmoniously, central face serene with a distinct third eye, natural human stone-free skin with subtle sacred ash, four arms only as artistic interpretation: upper right golden trishul prongs facing UP, upper left damaru drum, lower left rosary, sole lower right upright outward blessing. Seated in mountain hermitage, tiger-pattern cloth wrapped modestly, full five heads and all four arms and implements with wide margin. Anatomical coherence and photorealistic, no extra face or arms. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.uwa.edu.au/lwag/-/media/documents/berndt-museum-of-anthropology_expressions-of-india_occasional-paper-no17.pdf#page=22",
+        "https://ignca.gov.in/Asi_data/18120.pdf#page=11"
+      ],
+      "original_sha256": "8b51c48bfa6835674aab14fd3c772abcf8aca60ca86457b25431d9017577c97c",
+      "responsive_assets": [
+        {
+          "path": "panchanana-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24670,
+          "sha256": "4639e99953a499c255252efd2c8f67b8eeef25d7ed86e997cd1c76cd82156af4"
+        },
+        {
+          "path": "panchanana-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 156300,
+          "sha256": "f1d53585705be04fbf36f76dbea6721028821387ee5aedba4599c06d268c478e"
+        },
+        {
+          "path": "panchanana-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 509556,
+          "sha256": "f433036b696c1c526840db973067fd679f613463e80ef70568f91749cb6ae1ca"
+        }
+      ]
+    },
+    {
+      "catalogue": "sharika-devi",
+      "title": "Sharika Devi (Hari Parbat)",
+      "catalogue_label": "SHARIKA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Artistic reverent representation of Hari Parbat's sacred Sharika worship through a carefully rendered sacred naturally colored hillside stone with geometrical Sri Chakra-inspired yantra, vermilion, saffron silk cloth, elegant flowers and brass lamps, softly lit small shrine context. Foreground sacred object, NOT a landscape-only view. No claim of exact yantra geometry or documentary shrine photo; intentionally avoid inaccurately inventing an eighteen-arm icon. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ikashmir.net/chanderbhat/docs/placesofworship.pdf#page=18",
+        "https://www.vedantabharati.org/shaankara-jyoti-prakasha/locations/loc-sharika-mata-srinagar"
+      ],
+      "original_sha256": "deee0fb39d862bfcc9794deef52ab66b78b8185b5b73430f07afbf4a08654302",
+      "responsive_assets": [
+        {
+          "path": "sharika-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21290,
+          "sha256": "7762e458b04975de0f01fb9bc0473df22a29760d2c2de116e7781dd6d9e87f70"
+        },
+        {
+          "path": "sharika-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 140796,
+          "sha256": "4f7062fd28398c20e40ac298c4aa6edb7d2d48b75bd819ec63307d5442257602"
+        },
+        {
+          "path": "sharika-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 474988,
+          "sha256": "3557f9f9948652d0ec8e4e0a3ae7e157f53c60ce005f95b4bb1c9a8b6ed90ffa"
+        }
+      ]
+    },
+    {
+      "catalogue": "muthyalamma-thalli-muthyalamma",
+      "title": "Muthyalamma Thalli",
+      "catalogue_label": "MUTHYALAMMA THALLI / MUTHYALAMMA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living adult Telangana local mother goddess artistic personification, delicate gold jewelry and pearly ornaments, vibrant mustard yellow and scarlet woven sari, natural compassionate motherly face. Exactly two arms, sole upright right protection palm and left holding a brass Bonalu offering pot adorned with neem leaves. Regional shrine and festive flowers behind, no exact murti claim. Full crown and feet, physical realistic warmth. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://hyderabadpolice.gov.in/assets/news/2024/11Nov/03112024.pdf#page=3",
+        "https://hyderabad.telangana.gov.in/festival/bonalu/"
+      ],
+      "original_sha256": "0e27c0e8efc2113cee7dc1ad77f8c9f450e6676ccff924c9e70844ca730c98d8",
+      "responsive_assets": [
+        {
+          "path": "muthyalamma-thalli-muthyalamma-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25144,
+          "sha256": "89b48741faa28ee6200f82874a65b4d99cb061e00b167ea27d3c9b2d51fd1ccd"
+        },
+        {
+          "path": "muthyalamma-thalli-muthyalamma-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 145584,
+          "sha256": "2f197a82f5a56c3600a45eaf5abdad9e51ed8f85826ec66857ed6c5f4921356e"
+        },
+        {
+          "path": "muthyalamma-thalli-muthyalamma-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 468046,
+          "sha256": "384d8febfa23ad0a3ca8f637cc4a508017fec6513056d168d127669521288e25"
+        }
+      ]
+    }
+  ]
+}

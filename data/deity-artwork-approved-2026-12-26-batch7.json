@@ -1,0 +1,861 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 298,
+  "previous_gallery_prefix_sha256": "ab3b2879bf32e774c67fa1cb4f2b3b103c55b9beeb10ee296c0ee4b38f2deb1f",
+  "new_gallery_count": 323,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "bahu-river-devi",
+      "title": "Bahu River Devi",
+      "catalogue_label": "BAHU RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living divine river personification, aquamarine silk, right abhaya blessing and left kalash; Bahu/Bahuda identity treated as an artistic interpretation without claiming exact historical geography. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/definition/bahuda"
+      ],
+      "original_sha256": "c6b584fe1f6727d18a9e6ea63fe749efe4db900a881cbe4fd819a0bcb9c6713d",
+      "responsive_assets": [
+        {
+          "path": "bahu-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22062,
+          "sha256": "2c8d382392f110e1f82d74e1c04d840b4b736dc37915506ba46ab2ebcdc5154e"
+        },
+        {
+          "path": "bahu-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 148520,
+          "sha256": "97d33c3c500cb70a0504d18c5fc6234a8683bf419448131bdf262317090fbd2e"
+        },
+        {
+          "path": "bahu-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 491220,
+          "sha256": "b40a8c96103f762a245dc4c565f65b96384403d8281d269da81c6a3440269971"
+        }
+      ]
+    },
+    {
+      "catalogue": "balambika-shakti",
+      "title": "Balambika",
+      "catalogue_label": "BALAMBIKA / SHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Respectful age-appropriate divine nine-year-old Bala Tripurasundari in modest red silk, seated on pink lotus, four arms holding book, rosary, and two clearly separate ritual flowers; one upright right blessing if natural. Child fully clothed, innocent serene face. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://malurbalambikatemple.com/temple-home.html"
+      ],
+      "original_sha256": "cd56e3d7c6dceb41dff219f94dc6b93c5c551635c1dc49420b2b0f548bd6106a",
+      "responsive_assets": [
+        {
+          "path": "balambika-shakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22774,
+          "sha256": "fe4368fefcdb25b233be5f8f2f460aeec1661694cfefba032c870fa4988e15ad"
+        },
+        {
+          "path": "balambika-shakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 140168,
+          "sha256": "164abc4efc126a1906e8fa5e3a1fdae7a41790da2085416640362c67eabb4b1a"
+        },
+        {
+          "path": "balambika-shakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 474622,
+          "sha256": "aac8dd6e6cf6dcf362e366753a7a3f7e15c3c612527d1c50c9cbc179e9dc7623"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhumiyal-devta",
+      "title": "Bhumiyal Devta",
+      "catalogue_label": "BHUMIYAL DEVTA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Himalayan village guardian, mature noble face, traditional Uttarakhand wool tunic and red-gold cap, right hand blessing, left holding a ceremonial staff, stone temple and pale Himalayan light. Source-inspired symbolic portrait, not literal shrine icon. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ich.unesco.org/en/decisions/4.COM/13.43"
+      ],
+      "original_sha256": "167e138f040110f259fb5702190d3bbb3dd32aeb552527b31562cdbbc1e2eb91",
+      "responsive_assets": [
+        {
+          "path": "bhumiyal-devta-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24344,
+          "sha256": "64cf8e415fd0bab2da434f76a52132cdfca2fb41516ec843a028516e1cd5817a"
+        },
+        {
+          "path": "bhumiyal-devta-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 169242,
+          "sha256": "fc8baadb132f0cc5d188f26f64a1caf8c12f9454d535a5e2047540801310d10c"
+        },
+        {
+          "path": "bhumiyal-devta-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 607452,
+          "sha256": "7fc327ca1fbbe6bcb259e308ad25dca2f6b1211ec05c4727daf15224b90a8850"
+        }
+      ]
+    },
+    {
+      "catalogue": "badari-devi",
+      "title": "Badari Devi",
+      "catalogue_label": "BADARI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living compassionate Himalayan goddess in rich cream and ruby sari beneath a badari tree, full figure holding lotus and offering gentle right blessing, snow peaks and temple courtyard; imaginative sacred personification. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://badrinath-kedarnath.gov.in/AboutUs/shri-badrinath.aspx"
+      ],
+      "original_sha256": "844844561ae9a7f743574842b2b945be73b4f9736b360e75bc447567fe3c6ab4",
+      "responsive_assets": [
+        {
+          "path": "badari-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 27888,
+          "sha256": "98407bf5a17472050f72a932c882386ef4ab6fa8ae6760c989400058fc0249d4"
+        },
+        {
+          "path": "badari-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 191842,
+          "sha256": "ebb292d5a96914c4a17ff57db3b2f7626bf68c45ca4a8d429cd7c0e28883b8d8"
+        },
+        {
+          "path": "badari-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 598546,
+          "sha256": "daf4d10a3fc2977c76b01cc122bc3fc35c0e16d4ba19de4ea52b5c78bb0c62a7"
+        }
+      ]
+    },
+    {
+      "catalogue": "badari-devi-and-badrinath-kshetra",
+      "title": "Badari Devi and Badrinath Kshetra",
+      "catalogue_label": "BADARI DEVI AND BADRINATH KSHETRA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living compassionate Badari goddess and serene blue Vishnu/Narayana seated side by side at Badrinath sacred courtyard, two hands each clearly visible and natural, Vishnu holds conch and lotus; goddess holds flowers and gives blessing. No additional figures. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://badrinath-kedarnath.gov.in/AboutUs/shri-badrinath.aspx"
+      ],
+      "original_sha256": "5c4d0751141a7b66871dd5af318c529ded98de4e892e1ecd9d7bcf6afd2a68d7",
+      "responsive_assets": [
+        {
+          "path": "badari-devi-and-badrinath-kshetra-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 29736,
+          "sha256": "d4f67473c40b6e77c393a4dee968e2b69391373ee0b5ad71e9bd1f64724bcf2d"
+        },
+        {
+          "path": "badari-devi-and-badrinath-kshetra-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 197904,
+          "sha256": "3c4a7a28294ae8669e2ee2b77ef34c8bf111725cd88f597c09eda9b5d3f56ea3"
+        },
+        {
+          "path": "badari-devi-and-badrinath-kshetra-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 664876,
+          "sha256": "9cbb90ba385f31bb58aa31df9a4d9ddedac74905ccc5aee4267a3b3e72536517"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhadariya-rai-aayal-mata",
+      "title": "Bhadariya Rai Aayal Mata",
+      "catalogue_label": "BHADARIYA RAI / AAYAL MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living radiant Rajasthani mother goddess wearing rust red and gold odhni and regional jewelry, right palm upright blessing, left holds blossoming lotus, golden sandstone shrine and desert sunlight. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://forest.rajasthan.gov.in/content/dam/raj/forest/ForestDepartment/PDFs/Department%20Wing/Forest%20Development/Sacred%20Groves%20of%20Rajasthan/Chapters%201%20to%206.pdf#page=106"
+      ],
+      "original_sha256": "d3872130ec95efb6a401b631066ec8b0ef603988c161bd447f9f6d96c4301dc4",
+      "responsive_assets": [
+        {
+          "path": "bhadariya-rai-aayal-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24900,
+          "sha256": "2ec76491b5ce4f98b97a50b3a38b72fbad7bc08853151bc66972793e2f38332b"
+        },
+        {
+          "path": "bhadariya-rai-aayal-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 167392,
+          "sha256": "98c61a182458bbf66e3751e23ff91cc19f6ec5d8315b3c61bb719a06b421c87a"
+        },
+        {
+          "path": "bhadariya-rai-aayal-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 548198,
+          "sha256": "4ea52d8ef1b649cdd1d7b49c4a57284865c57233b98d56c85680925a6fcab099"
+        }
+      ]
+    },
+    {
+      "catalogue": "khinvaj-khiwaj-mata",
+      "title": "Khinvaj Mata",
+      "catalogue_label": "KHINVAJ / KHIWAJ MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Rajasthani Kuldevi, vivid emerald and crimson royal odhni, youthful adult face, right upright blessing, left holds golden ritual kalash, sandstone temple. Distinct face and fabric. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.missionkuldevi.in/2016/02/khinwaj-mata-temple-kathoti-nagaur.html/"
+      ],
+      "original_sha256": "c740520d66449248d4df2a9f5b1c5b13848058c08a4cb9942094abe1f4d2abe5",
+      "responsive_assets": [
+        {
+          "path": "khinvaj-khiwaj-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26538,
+          "sha256": "e83eab600bd440057e715f14bc3fddb9ef6a58c7b6e691894870ab7a464b0b9d"
+        },
+        {
+          "path": "khinvaj-khiwaj-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 173804,
+          "sha256": "ff13d67f349b7d40b9c31fa379baad1aff1fc8221bc23c25cf48437212718a6e"
+        },
+        {
+          "path": "khinvaj-khiwaj-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 594766,
+          "sha256": "138729e7a64504446df07fb1780cea9ccd9cb3d6ae1c779592eff6ca4a9cc4b0"
+        }
+      ]
+    },
+    {
+      "catalogue": "mundal-mata-brahmani-mundal-mata",
+      "title": "Mundal Mata / Brahmani",
+      "catalogue_label": "MUNDAL MATA / BRAHMANI MUNDAL MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living dignified Brahmani mother in pale yellow and maroon Rajasthani silk, silver-gold jewelry, seated on ornate wooden seat, right upright blessing, left holds lotus; warm shrine light. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.missionkuldevi.in/2015/11/mundal-mata-mundiyad-nagaur.html/"
+      ],
+      "original_sha256": "5b37e479ca452e2670ebd4a8e0fc5db0fe28be4124dca50aee4de71f0f682c2a",
+      "responsive_assets": [
+        {
+          "path": "mundal-mata-brahmani-mundal-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22240,
+          "sha256": "43e47cc900ef764a511a79aef6d7fa617b18df182a0f1b08ea29fb4b18442a69"
+        },
+        {
+          "path": "mundal-mata-brahmani-mundal-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 152782,
+          "sha256": "cb800b9c0d71eaa74c364fef2fbff9ff3311c6e1bc9c7a3aa79fa4fd8703e29c"
+        },
+        {
+          "path": "mundal-mata-brahmani-mundal-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 503214,
+          "sha256": "bfbb4daaacab538eb4ddffd006bdf76faef6ff86b59a3d734eec86fbc9fd8fb8"
+        }
+      ]
+    },
+    {
+      "catalogue": "suswani-sushwani-mata",
+      "title": "Suswani Mata",
+      "catalogue_label": "SUSWANI / SUSHWANI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living beautiful Rajasthani goddess in deep crimson and gold sari and veil, right blessing, left lotus, carved Morkhana temple surroundings, restrained devotional grandeur. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://foundation.rajasthan.gov.in/rf/pdf/Bikaner.pdf#page=26"
+      ],
+      "original_sha256": "0adaf240f9086b3e3ef7702c1806c1d5fdf725928a29f6d35cc1ddb21bc0cc9c",
+      "responsive_assets": [
+        {
+          "path": "suswani-sushwani-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23756,
+          "sha256": "45027265a309d431241030ac8e9c77ac715db3a4d943c0b9698ac3da5e9e01fe"
+        },
+        {
+          "path": "suswani-sushwani-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150194,
+          "sha256": "e4f0f3eb4e627b06f0e4bfee2736e2e8d7416d2ee1eedf7e01f24a0736e5a84e"
+        },
+        {
+          "path": "suswani-sushwani-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 513698,
+          "sha256": "4418b8d92d83f9bfdde4046e7328a452d6a82aa552c5bd86f03d623bf6d890ce"
+        }
+      ]
+    },
+    {
+      "catalogue": "nagnechi-nagnechiyan-mata",
+      "title": "Nagnechi Mata",
+      "catalogue_label": "NAGNECHI / NAGNECHIYAN MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Respectful close devotional portrait of living Rathore Kuldevi, majestic red-gold odhni and radiant face, Chakreshwari-inspired crown with subtle chakra motif; shoulders and face only, hands outside frame to avoid asserting inaccurate arm count. Jewel-toned traditional temple illumination. Refined human face with realistic skin, no statue appearance; hands deliberately out of frame. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.nagnechimata.in/faq"
+      ],
+      "original_sha256": "11e55f9a5487439341833d3abee3a4b9bd31e81da50ff7e1189654678cd6d996",
+      "responsive_assets": [
+        {
+          "path": "nagnechi-nagnechiyan-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21922,
+          "sha256": "5556665ebca392f55efd36c7d7b101db936bf43d49f4b4ff6fb28af7a1f5245c"
+        },
+        {
+          "path": "nagnechi-nagnechiyan-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149156,
+          "sha256": "bd2c74d2cb477e582b00db4a3af7f1f8d5661ad0e80bc5d2d7516bcf5305c5bc"
+        },
+        {
+          "path": "nagnechi-nagnechiyan-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 527370,
+          "sha256": "dd57041438de86941a6fd91ed4b7a5d4afe30d20c907a3acc5f5c3ca85e8383c"
+        }
+      ]
+    },
+    {
+      "catalogue": "domakonda-chamundeshwari",
+      "title": "Domakonda Chamundeshwari",
+      "catalogue_label": "DOMAKONDA CHAMUNDESHWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living fierce but benevolent dark-complexioned Chamundeshwari in Telangana temple, red and black silk, four arms: upper right sword upright, upper left trident upright, lower right upright blessing, lower left ritual shield; no gore. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://endowments.ts.nic.in/images/6a%266b_transfer_list_MZ1.pdf#page=25"
+      ],
+      "original_sha256": "fcefb13a8ff17e875cc1494ff4400f52b9bdf345df558e2a623045877ee845ce",
+      "responsive_assets": [
+        {
+          "path": "domakonda-chamundeshwari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24632,
+          "sha256": "70c101442b3ef25a03cc4b75c863d0ab1143504f5d0d880f8002394c1e143084"
+        },
+        {
+          "path": "domakonda-chamundeshwari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 169872,
+          "sha256": "1093f809b34c57541dfad0f8c66ecc4493f3c43e0b15f0227ba83fdc426ae3c2"
+        },
+        {
+          "path": "domakonda-chamundeshwari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 578464,
+          "sha256": "9468936e9bb2199c3a9c5a2e2c9a5f159995a293551a620361ae2d7ba552f571"
+        }
+      ]
+    },
+    {
+      "catalogue": "sarthal-shristhala-devi",
+      "title": "Sarthal Devi",
+      "catalogue_label": "SARTHAL / SHRISTHALA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living majestic face-focused portrait of Sarthal Mata, traditional jewel-encrusted Himalayan Durga crown, rich burgundy and gold textiles. Crop respectfully from head to chest with all arms out of frame (traditional form is eighteen-armed; do not falsely show a four-arm form), temple carved wood and flowers. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.utsav.gov.in/view-event/shri-sarthal-devi-ji-yatra-2024"
+      ],
+      "original_sha256": "ade7ba8dfcfd7f9af87256dd05eaf5d4cfe402692731bccc8598c1c169f5ede6",
+      "responsive_assets": [
+        {
+          "path": "sarthal-shristhala-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24724,
+          "sha256": "2c570d5c9fdeb08a4175efd2f508a968f91448150deb357175ecaae947770b93"
+        },
+        {
+          "path": "sarthal-shristhala-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 163464,
+          "sha256": "80119a67d6b306d38ae436750cc1a5487a40187953b9c975a914369c6d8d1811"
+        },
+        {
+          "path": "sarthal-shristhala-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 577952,
+          "sha256": "6bbb8ef1b9aed0d87fe0475881ac71610eff51f23368bd759c0b65421b17b4b4"
+        }
+      ]
+    },
+    {
+      "catalogue": "devi-talab-mandir-jalandhar",
+      "title": "Devi Talab Mandir Jalandhar",
+      "catalogue_label": "DEVI TALAB MANDIR / JALANDHAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Goddess Durga with golden crown, rich red Punjabi ceremonial silk, four arms upper right trident upright, upper left lotus, lower right blessing, lower left shield, beautiful lake and golden temple behind. No text. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.incredibleindia.gov.in/en/punjab/jalandhar/devi-talab-temple"
+      ],
+      "original_sha256": "0fcf9e8dec18e9706451765972b679fea5ad650d448cc52a2daf70914cd4d899",
+      "responsive_assets": [
+        {
+          "path": "devi-talab-mandir-jalandhar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25252,
+          "sha256": "bb614641e2da8228e30597fdc4b022b4074eef21fd1448351d818e25bbb99453"
+        },
+        {
+          "path": "devi-talab-mandir-jalandhar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172606,
+          "sha256": "2ad67c2db4489dd4eeae6593570f0ea2ba5daa2543ef83f612e8df06ff0da2ca"
+        },
+        {
+          "path": "devi-talab-mandir-jalandhar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 584986,
+          "sha256": "67d14cc953d1d72b786aa2d33045f7e432978eb6396c4ae9ba33dc5d54cadd75"
+        }
+      ]
+    },
+    {
+      "catalogue": "tripurmalini-mata-jalandhar",
+      "title": "Tripurmalini Mata",
+      "catalogue_label": "TRIPURMALINI MATA / JALANDHAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living compassionate goddess Tripurmalini in saffron and rose silk, jeweled crown, intimate realistic face with elaborate flowers, two hands right blessing left pink lotus, sanctum with warm light. Distinct from Durga artwork. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://shreedevitalabmandir.org/maa-tripurmalini.php"
+      ],
+      "original_sha256": "e12ae2f22435475b353193ccbfd8db93e9c7b02d98f9b4105ed301a70a4d0d47",
+      "responsive_assets": [
+        {
+          "path": "tripurmalini-mata-jalandhar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25258,
+          "sha256": "3540c7f41565576a00e3c18b0b8b55a6ed7d520535a039805aaf78d980a00655"
+        },
+        {
+          "path": "tripurmalini-mata-jalandhar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 165016,
+          "sha256": "243bd0467218a7ad3d203b53b1df33a06a3066d8f874181a1c0081afd5ca9836"
+        },
+        {
+          "path": "tripurmalini-mata-jalandhar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 540662,
+          "sha256": "93d19932a0268b6c2865cd89dc19c24fd4716f18c5b5c9bdcf53d946826ac33c"
+        }
+      ]
+    },
+    {
+      "catalogue": "kartavirya-arjuna",
+      "title": "Kartavirya Arjuna",
+      "catalogue_label": "KARTAVIRYA ARJUNA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Majestic living ancient king Kartavirya Arjuna, royal gold crown and crimson dhoti, powerful but peaceful seated portrait, two primary visible hands holding ceremonial sword upright and shield; many-arm supernatural boon symbolized by engraved golden sunburst behind rather than spurious extra limbs. No battle. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/hinduism/book/harivamsha-purana-dutt/d/doc485510.html"
+      ],
+      "original_sha256": "d08fbeea6ee061593394410fd23161dbcb4928838e424782be4139d38fa5a0a6",
+      "responsive_assets": [
+        {
+          "path": "kartavirya-arjuna-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26216,
+          "sha256": "ce52767b3e3a65f66755bc8b87f3db6d000c8864edf784bae64a462a41a361da"
+        },
+        {
+          "path": "kartavirya-arjuna-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 186856,
+          "sha256": "b574f7c455892fb0d965c0c8a384fc7787030aff2cf4613f057bbc34c5170044"
+        },
+        {
+          "path": "kartavirya-arjuna-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 634150,
+          "sha256": "8691afe283252cb830db6f4fb72fe5f36773d73dadae936738a8951bfc42d0ae"
+        }
+      ]
+    },
+    {
+      "catalogue": "dharma-devata-varaha-purana",
+      "title": "Dharma Devata",
+      "catalogue_label": "DHARMA DEVATA (VARAHA PURANA)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living dignified personification of Dharma, mature serene masculine rishi-like deity in white and gold, right blessing, left holds a symbolic book of sacred law, bull peacefully beside him, quiet sunlit ancient sanctuary. Artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://stotranidhi.com/en/dharma-devata-stotram-varaha-puranam-in-english/"
+      ],
+      "original_sha256": "e850f0df8c32f6265e0b576212697fee879ee07342ebcc99fc06f59f7a377314",
+      "responsive_assets": [
+        {
+          "path": "dharma-devata-varaha-purana-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21166,
+          "sha256": "f9f60d7aa0ff671a38b765e5b7d1768a7baa889b7ad28b032ead3f784c87d202"
+        },
+        {
+          "path": "dharma-devata-varaha-purana-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 134570,
+          "sha256": "ee4e7054092872021bb8bd71a436e07372812d1e14e15e918c6053545cbec303"
+        },
+        {
+          "path": "dharma-devata-varaha-purana-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 458452,
+          "sha256": "59191e7c6c7e1df7bf8bbec30914bb5c69471467c2944c099d5e9ce767d4fb48"
+        }
+      ]
+    },
+    {
+      "catalogue": "jogulamba-devi-alampur",
+      "title": "Jogulamba Devi",
+      "catalogue_label": "JOGULAMBA DEVI (ALAMPUR)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Reverent living fierce mother Jogulamba with dark glowing skin, gentle prominent tongue as traditional fierce Shakti motif, fully dressed in deep red and black sari, crowned with tiny animal motifs including scorpion and owl as ornaments. Face-focused portrait framing out arms, no gore. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://gadwal.telangana.gov.in/tourist-place/jogulamba-devi/"
+      ],
+      "original_sha256": "5ea4bb2ef8854a2cd6e7115f39b1c6213afad0d77c216966421909c49491320a",
+      "responsive_assets": [
+        {
+          "path": "jogulamba-devi-alampur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21770,
+          "sha256": "ff488efe14c9c879613a46090adecb58408741550d42f2cf20a4549cc1d34e8b"
+        },
+        {
+          "path": "jogulamba-devi-alampur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 145138,
+          "sha256": "be9be3ba04c330fb840f0612dcbd95d7d6939f62ea5f1e4cbe3f769c8bf3d399"
+        },
+        {
+          "path": "jogulamba-devi-alampur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 520098,
+          "sha256": "28879ae3f1f29826548f627957c4c206021dee659b3694d885ddcbb76de54e39"
+        }
+      ]
+    },
+    {
+      "catalogue": "baali-bali-theyyam",
+      "title": "Baali / Bali Theyyam",
+      "catalogue_label": "BAALI / BALI THEYYAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living ritual artist embodying Bali Theyyam, northern Kerala sacred grove, elaborate red and white Theyyam face painting, round woven palm-leaf headdress and red costume, two hands visible in dignified ritual pose. Authentic devotional performance-inspired, not a literal idol. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.hindu-blog.com/2022/12/bali-theyyam-information-story.html"
+      ],
+      "original_sha256": "c43c2258211a9763b81cf5fb08944b4d71abf21a93bd0a7e560a29fd49e1b28a",
+      "responsive_assets": [
+        {
+          "path": "baali-bali-theyyam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25578,
+          "sha256": "afcaa3838bc94e60aff7a3b228f7a1344af257daaccae689d1069ae72b7d4238"
+        },
+        {
+          "path": "baali-bali-theyyam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 167096,
+          "sha256": "fa74091e0d47a2d09ec4f89be26e77e32d06af2b86cb9d50120b23bdb87d0039"
+        },
+        {
+          "path": "baali-bali-theyyam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 574846,
+          "sha256": "022c06953724f0e53d451c80bbe6030c654df67f965781d84bb72b097bf30149"
+        }
+      ]
+    },
+    {
+      "catalogue": "kunjikoran-korachan-theyyam",
+      "title": "Kunjikoran / Korachan Theyyam",
+      "catalogue_label": "KUNJIKORAN / KORACHAN THEYYAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living reverential North Malabar Korachan ritual hero in regional red-orange ceremonial dress, distinct painted face and modest woven headdress, torchlit grove, holding ceremonial staff in left, right upright blessing. No self-harm or blood, artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatheyyam.com/theyyam/korachan-theyyam/"
+      ],
+      "original_sha256": "d8aa93b78e1753cf56be78c8f4cb3925a28777eca38c9026b34adfcc8d286dd3",
+      "responsive_assets": [
+        {
+          "path": "kunjikoran-korachan-theyyam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21102,
+          "sha256": "707c0cff7190f8bd97abc9fdf43c9f6088fd88732cd85e7fab19d0419ced6fe9"
+        },
+        {
+          "path": "kunjikoran-korachan-theyyam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142438,
+          "sha256": "511a4436e6cdb82d73517a83ff2c96d3ea424030d42b6ad5065213bc56420709"
+        },
+        {
+          "path": "kunjikoran-korachan-theyyam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 506286,
+          "sha256": "4989c94d79b3ff15af98b61db822b9975593c7ddc312fb09d6910595cfcfb63d"
+        }
+      ]
+    },
+    {
+      "catalogue": "makkam-bhagavathy-kadangot-makkam",
+      "title": "Makkam Bhagavathy",
+      "catalogue_label": "MAKKAM BHAGAVATHY / KADANGOT MAKKAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living mother goddess represented through traditional Kadangot Maakkam Bhagavathy Theyyam ritual attire; colourful circular headdress, red facial ceremonial markings on a human face, layered palm-leaf ornaments and red silk skirt, compassionate expression, hands in reverent natural pose. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatourism.org/theyyamcalendar/temple.php?id=7"
+      ],
+      "original_sha256": "95f7f0d8cc6bd92a6848328a6e1a1d2ce2b59323a2437f4f3351657f5c20994a",
+      "responsive_assets": [
+        {
+          "path": "makkam-bhagavathy-kadangot-makkam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 27780,
+          "sha256": "d41b378552f9a87221cd95686c196cd4bc990fd49240dc858f457729982320fe"
+        },
+        {
+          "path": "makkam-bhagavathy-kadangot-makkam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 167600,
+          "sha256": "5de0de3ff29ca4c8e30f2dfdda869bb5602282c4a463c4098760075d69c0c02b"
+        },
+        {
+          "path": "makkam-bhagavathy-kadangot-makkam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 552424,
+          "sha256": "cd08600e7b80f80c734727858f3afd98ff5cdd279e25db78fa352c06f437b989"
+        }
+      ]
+    },
+    {
+      "catalogue": "marakkalathamma-marakalathamma",
+      "title": "Marakkalathamma",
+      "catalogue_label": "MARAKKALATHAMMA / MARAKALATHAMMA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living female divine presence in Kerala ritual-inspired red and ivory textile layers, intricately woven palm crown with gold edging, beautiful realistic features and carefully painted traditional face, blessing right palm, left holds small sacred flower offering. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatheyyam.com/theyyam/marakalathamma-theyyam/"
+      ],
+      "original_sha256": "43123ff95012d7b39a97f52e462896f352ec488735fb49ac503d7d06addfe63b",
+      "responsive_assets": [
+        {
+          "path": "marakkalathamma-marakalathamma-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24640,
+          "sha256": "f38f789f57c303d750401d2613c4c159cdb6029a98ac4ea7203636bceec91a84"
+        },
+        {
+          "path": "marakkalathamma-marakalathamma-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 157354,
+          "sha256": "76aba710a5d173cb6989b7863e39d8537d9c95ed84b86bd0afc8666b126739c4"
+        },
+        {
+          "path": "marakkalathamma-marakalathamma-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 541558,
+          "sha256": "8530f20b7377e4d3f2460033dab34d424cd2d2f25b555614d06bc38cfee054bd"
+        }
+      ]
+    },
+    {
+      "catalogue": "neeliyar-bhagavathy-neeli",
+      "title": "Neeliyar Bhagavathy",
+      "catalogue_label": "NEELIYAR BHAGAVATHY / NEELI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Neeliyar goddess in a North Malabar sacred grove, deep red and black ritual face makeup, curved elaborate palm-leaf crown, full red and gold layered costume, right palm blessing and left ritual flower, natural firelight. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatourism.org/theyyamcalendar/temple.php?id=17"
+      ],
+      "original_sha256": "bfcb2152527f7552b2acebf1f23231692677b389864528c397bcd3e422c1bf01",
+      "responsive_assets": [
+        {
+          "path": "neeliyar-bhagavathy-neeli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23506,
+          "sha256": "c3d6f9e1c2089a9f035435e5256c400bee15ec8eeab40cd1aa3b3320c989d265"
+        },
+        {
+          "path": "neeliyar-bhagavathy-neeli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150840,
+          "sha256": "f3609d9363e591f6d11065abd8d1b593ca4c317e9bf24500c4ba0e92e2d779d5"
+        },
+        {
+          "path": "neeliyar-bhagavathy-neeli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 504474,
+          "sha256": "f4bdfb02fc22e60fa8138919667a4ae76718bd5cbb24bb591c5d147a0c9b223e"
+        }
+      ]
+    },
+    {
+      "catalogue": "thottumkara-bhagavathy",
+      "title": "Thottumkara Bhagavathy",
+      "catalogue_label": "THOTTUMKARA BHAGAVATHY",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Bhagavathy in distinct Kerala Theyyam-inspired elaborate red-orange costume, realistic facial makeup, large ornate crown, two arms with right blessing palm and left holding ceremonial flower. Sacred forest shrine in warm lamplight. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatheyyam.com/theyyam/thottumkara-bhagavathi-theyyam/"
+      ],
+      "original_sha256": "3bc6c76b1e378cfdb39da7a279790437df5228267ae8eebace4f42cce78bd44a",
+      "responsive_assets": [
+        {
+          "path": "thottumkara-bhagavathy-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26498,
+          "sha256": "cb6349c16ea72e6dff46319e12c262fc4322311fe757309eaa86b54b3122cc4c"
+        },
+        {
+          "path": "thottumkara-bhagavathy-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 175132,
+          "sha256": "2fa48a8bffe9534bba6ecaeffe303b9e7e0b4896b75754f9741be0e1dd77e97e"
+        },
+        {
+          "path": "thottumkara-bhagavathy-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 588520,
+          "sha256": "75e0e7290e7b4aa9c9e3dacba0dff311b832237c11c805921a6428b7a977f207"
+        }
+      ]
+    },
+    {
+      "catalogue": "moovalam-kuzhichamundi-chamundi-theyyam",
+      "title": "Moovalam Kuzhichamundi",
+      "catalogue_label": "MOOVALAM KUZHICHAMUNDI / CHAMUNDI THEYYAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Chamundi in dramatic red-black traditional ritual costume, richly ornate palm-leaf headdress and bold sacred face painting, fierce but peaceful expression, hands holding ritual sword upright and small shield, no gore. Photorealistic sacred grove. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatheyyam.com/theyyam/moovalamkuzhi-chamundi-theyyam/"
+      ],
+      "original_sha256": "a819867345d85a7567387713146b3b06cc25a8c366d78a607137e1b58889b929",
+      "responsive_assets": [
+        {
+          "path": "moovalam-kuzhichamundi-chamundi-theyyam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25942,
+          "sha256": "87e30d877909df868ecb73351e7626deb3d225a9b812bd2d1697feba5ee9a13d"
+        },
+        {
+          "path": "moovalam-kuzhichamundi-chamundi-theyyam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 164352,
+          "sha256": "c896c790128a305f98e4434eb76a2e6b545aa6d67f0943cf73511d8ed5a63f9a"
+        },
+        {
+          "path": "moovalam-kuzhichamundi-chamundi-theyyam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 538006,
+          "sha256": "6a5ff01874085624fa962795402c80dc9a95f21f861ac0850fa61690b2a5a198"
+        }
+      ]
+    },
+    {
+      "catalogue": "vainya-river-devi",
+      "title": "Vainya River Devi",
+      "catalogue_label": "VAINYA RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Vainaganga/Wainganga river personification; teal and blue silk, right blessing and left flower-filled bronze vessel. Artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://sanskritdocuments.org/doc_devii/vainyAstotram.html",
+        "https://cwc.gov.in/sites/default/files/status_trace_toxic_materials_indian_rivers.pdf#page=92"
+      ],
+      "original_sha256": "79d811862ab720bf1c690f72660c36bf739d33ead5cdea540ce4cdc3965b56b1",
+      "responsive_assets": [
+        {
+          "path": "vainya-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25938,
+          "sha256": "ca10e616f7c12694bfc9778aed79ea345cd613aef0404f14a12c277eba8bb3c4"
+        },
+        {
+          "path": "vainya-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 188178,
+          "sha256": "6f7dd9f9440c807fc78f0c55a9463fae0d1d867f09c736a2b00e25141f4ce5cb"
+        },
+        {
+          "path": "vainya-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 618480,
+          "sha256": "f758960d2135b7ea73b61f7b02f8dfaf75c2177a4fface9683e5f70624eea92f"
+        }
+      ]
+    }
+  ]
+}
