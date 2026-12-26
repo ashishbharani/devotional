@@ -67,20 +67,26 @@ from hooks.devotional_artwork import (  # noqa: E402
     CATEGORY_1_PROFILE_PREFIX, _artwork_collection, _unified_gallery,
     category_profile, category_profile_asset, category_profile_thumbnail, pages,
 )
-review = json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text())
+reviews = [
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch2.json").read_text()),
+]
 collection = _artwork_collection()
-assert len(collection) == review["new_gallery_count"] == 174
-assert len(category["merged"]) == review["category_one_catalogue_count"] == 348
-assert len(review["portraits"]) == 25
-assert hashlib.sha256(json.dumps(collection[:149], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() == review["previous_gallery_prefix_sha256"]
-assert len({row["catalogue"] for row in collection}) == 174
-assert {row["catalogue"] for row in collection[149:]} == {row["catalogue"] for row in review["portraits"]}
-assert 348 - 174 == 174
+assert len(collection) == 198 == reviews[-1]["new_gallery_count"]
+assert len(category["merged"]) == 348
+assert len({row["catalogue"] for row in collection}) == 198
+assert 348 - len(collection) == 150
+assert [(r["previous_gallery_count"], r["new_gallery_count"], len(r["portraits"])) for r in reviews] == [(149, 174, 25), (174, 198, 24)]
+for review in reviews:
+    assert review["category_one_catalogue_count"] == 348
+    start, end = review["previous_gallery_count"], review["new_gallery_count"]
+    assert hashlib.sha256(json.dumps(collection[:start], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() == review["previous_gallery_prefix_sha256"]
+    assert {row["catalogue"] for row in collection[start:end]} == {row["catalogue"] for row in review["portraits"]}
 gallery_pages = {route: body for route, _, body in pages()}
 index = gallery_pages["tools/art-gallery/index.md"]
 category_by_slug = {g["slug"]: g for g in category["merged"]}
 with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "1"}):
-    for row in review["portraits"]:
+    for row in [row for review in reviews for row in review["portraits"]]:
         slug, title = row["catalogue"], row["title"]
         group = category_by_slug[slug]
         profile = category_profile(group["url"])
@@ -108,4 +114,4 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
                 assert v["size"] <= 45_000, asset
             if v["width"] == 1254:
                 assert v["size"] < 800_000, asset
-print("PASS 26 December: 25 accepted exact new profiles, 75 verified assets, 174 gallery entries, 174 remaining; all prior entries unchanged.")
+print("PASS 26 December: 49 accepted exact new profiles in two batches, 147 verified assets, 198 gallery entries, 150 remaining; all prior prefixes unchanged.")
