@@ -1,0 +1,882 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 149,
+  "previous_gallery_prefix_sha256": "683d1d494c0a9a6267d5bcd20bf8cf81039821f050b5fe5c9147dd0ec9adcd59",
+  "new_gallery_count": 174,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "kamalamba-tiruvarur",
+      "title": "Kamalamba (Tiruvarur)",
+      "catalogue_label": "KAMALAMBA (TIRUVARUR)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Tiruvarur yogic seated form; right lotus, left hand at hip. Revised full crown framing.",
+      "iconography_references": [
+        "https://ierj.in/journal/index.php/ierj/article/download/1491/1501/2848#page=1",
+        "https://www.shakthionline.com/news/must-read/7158-thiruvarur-thiyagarajar-temple-2.html"
+      ],
+      "original_sha256": "3c31111bb5416776247f822e802d954e9750406725dafbec8ebcfa755fd7594e",
+      "responsive_assets": [
+        {
+          "path": "kamalamba-tiruvarur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19070,
+          "sha256": "b44e417ec0054c3e8f43ce7ade76a0bafba5f5b8ae5f2bfa952856f0fb805688"
+        },
+        {
+          "path": "kamalamba-tiruvarur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 139522,
+          "sha256": "212fc6bd2193315a080d75bf5a0647e64391a9493eba43df07400769de1cad5a"
+        },
+        {
+          "path": "kamalamba-tiruvarur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 498448,
+          "sha256": "dfd6fe955b68a36dc8c43dd555f8a9d262dec6a625601ce9aca22c837bf12f5d"
+        }
+      ]
+    },
+    {
+      "catalogue": "vikhanasa",
+      "title": "Vikhanasa",
+      "catalogue_label": "VIKHANASA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Tirumala four-armed iconography interpreted as living presence; chakra, conch, right abhaya and left varada.",
+      "iconography_references": [
+        "https://www.ibiblio.org/sripedia/oppiliappan/archives/nov08/pdfe6Te2bdH5f.pdf#page=88"
+      ],
+      "original_sha256": "bba62969d45090ba1dea8f2df13be5162df955f8d755f39a2e5d6fb57c179560",
+      "responsive_assets": [
+        {
+          "path": "vikhanasa-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22516,
+          "sha256": "d0cb96a56bd6c353ae7a476bd29695b21146dfca5684ad33a68079739871e0c0"
+        },
+        {
+          "path": "vikhanasa-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 151010,
+          "sha256": "0d7d7f25a48ea3995be4fbe25aa4e4ea039494face44d9434fe68c122b087ec8"
+        },
+        {
+          "path": "vikhanasa-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 529342,
+          "sha256": "8cba45f8a583eb998d2b9c3c8f147b6f67ba284d92efbaa89ae8ba650d8e10e6"
+        }
+      ]
+    },
+    {
+      "catalogue": "narada",
+      "title": "Narada",
+      "catalogue_label": "NARADA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Veena in left, rosary in right.",
+      "iconography_references": [
+        "https://museumsofindia.gov.in/repository/record/nat_del-60-140-38038"
+      ],
+      "original_sha256": "d13f0df408d822da634b3d28f85519c2f015f6851510e037f0114653345cc9c2",
+      "responsive_assets": [
+        {
+          "path": "narada-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23486,
+          "sha256": "3b478a578da048232c338bd841f6bc81edec1d128bcb5475ca993e5c1311e109"
+        },
+        {
+          "path": "narada-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149694,
+          "sha256": "949193864f948bb02096bbf7f51a754d032eb5fd1a4821b33cf6608b2a819483"
+        },
+        {
+          "path": "narada-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 502438,
+          "sha256": "50037da1749aa0b3c81372c23dedd11f1697d4a7da5cf5013779eb3f2485a31b"
+        }
+      ]
+    },
+    {
+      "catalogue": "madurai-veeran",
+      "title": "Madurai Veeran",
+      "catalogue_label": "MADURAI VEERAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional guardian warrior with horse, sword and shield; living interpretation.",
+      "iconography_references": [
+        "https://www.tamilartsacademy.com/books/Facets/index.html",
+        "https://researchspace.ukzn.ac.za/server/api/core/bitstreams/90a750f0-e3a6-42d8-a142-740708af905b/content#page=118"
+      ],
+      "original_sha256": "c18618cfc1d4adb55fc658219b7bc75a6ad2b5b331f29830137533320beea276",
+      "responsive_assets": [
+        {
+          "path": "madurai-veeran-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24426,
+          "sha256": "414e6279379f2a009359c277e0ba43b8b0535f346852bf23175244c389c6388d"
+        },
+        {
+          "path": "madurai-veeran-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 164512,
+          "sha256": "d1d684d1ada7f2e18b977cc99b40c4e5122aedf4a9cf450154804f8597ff1ca0"
+        },
+        {
+          "path": "madurai-veeran-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 533024,
+          "sha256": "e7c6c28777c242811291b86f0acd53c2c704508596d7c72d1d78c9172b7f815b"
+        }
+      ]
+    },
+    {
+      "catalogue": "kathavarayan",
+      "title": "Kathavarayan",
+      "catalogue_label": "KATHAVARAYAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional folk guardian and aruval; exact stance is artistic, not a standardized temple icon.",
+      "iconography_references": [
+        "https://irjt.iorpress.com/index.php/irjt/article/download/580/299#page=1",
+        "https://www.kuladeyvam.com/listing/shri-kathavarayan-temple/"
+      ],
+      "original_sha256": "622b4bfabe73539c621b93c2afbce6439a247bb20a24f0523c28f482998fc0a9",
+      "responsive_assets": [
+        {
+          "path": "kathavarayan-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25780,
+          "sha256": "ef127f856a4bc7ca0366bdf7dc3ceb29d873250615360c4b6bfafcac3be92fa2"
+        },
+        {
+          "path": "kathavarayan-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 162384,
+          "sha256": "1f7fa05335225fabe4b53d18e329ede7977daf387e3ccf9ac73b32e0e1f4b84a"
+        },
+        {
+          "path": "kathavarayan-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 510698,
+          "sha256": "ac4091a8426e7c7db4833a0bb91914a87b3169581a7b46e8142cc32e424f90f3"
+        }
+      ]
+    },
+    {
+      "catalogue": "devasena",
+      "title": "Devasena",
+      "catalogue_label": "DEVASENA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "ASI Hampi reference supports a two-armed form with right flower and relaxed left.",
+      "iconography_references": [
+        "https://www.asihampicircle.in/kartikeya-with-valli-and-devasena/"
+      ],
+      "original_sha256": "20b3c95b17a9d98860b4d341d976622aa8dc82d6d61ea2124cbf232ea7fe4c18",
+      "responsive_assets": [
+        {
+          "path": "devasena-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21026,
+          "sha256": "6c5104e35884919c44e0c5f245b6ad7b18fb1f89fba8c451261f19b09c955316"
+        },
+        {
+          "path": "devasena-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 136978,
+          "sha256": "ce3e0e23b7e9b2a8556d3048987ee5ebea0656bfb8b03b2879361681208043a8"
+        },
+        {
+          "path": "devasena-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 457324,
+          "sha256": "89972337954054c31d3f64f836e455b1a67a1889190d2da971d82d2bd0c8a56c"
+        }
+      ]
+    },
+    {
+      "catalogue": "annanmar-swamigal-ponnar-shankar",
+      "title": "Annanmar Swamigal / Ponnar–Shankar",
+      "catalogue_label": "ANNANMAR SWAMIGAL / PONNAR-SHANKAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Ponnar and Shankar as two distinct folk warrior heroes; ordinary natural hands and symbolic swords.",
+      "iconography_references": [
+        "https://ngmtamil.in/kalanjiyam-tamil/index.php/kalanjiyam/article/view/951",
+        "https://journal.southindianhistorycongress.org/journals/articles/2018/SIHC_2018_209.pdf#page=4"
+      ],
+      "original_sha256": "be8240fb2fb8ddbf29fc8494467b2a739025bf8c8eed4860121af4c0381b5095",
+      "responsive_assets": [
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21950,
+          "sha256": "becd725a76b1a5f772114fe30fc1254e98b12ee8c4a769a492205236e7b37cc6"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 147372,
+          "sha256": "f210efcc696c3c943ba3b7f4f7fb49b783af51d84b6f3897963abd69d1d49a6d"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 491516,
+          "sha256": "e078cccc028d8ccf2f4f7b8b77a64020dc27c215c339330b07ca47bcb013e25a"
+        }
+      ]
+    },
+    {
+      "catalogue": "saptashrungi-devi",
+      "title": "Saptashrungi Devi",
+      "catalogue_label": "SAPTASHRUNGI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eighteen visible separate hands and implements; arrangement is an artistic interpretation, not a prescribed correspondence.",
+      "iconography_references": [
+        "https://nashik.gov.in/en/tourist-place/shree-saptshrungi-gad-vani/",
+        "https://www.incredibleindia.gov.in/en/maharashtra/nashik/shri-saptashrungi-gad"
+      ],
+      "original_sha256": "cff0742a4db92fd4960b4d2cf4cb4ceb9ead59d44bd23aed0b9f03262f8d4dc0",
+      "responsive_assets": [
+        {
+          "path": "saptashrungi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22772,
+          "sha256": "73242adcb8ee292667d464708e98aede34992150c28f5bc344adde14118bac24"
+        },
+        {
+          "path": "saptashrungi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 147992,
+          "sha256": "8bbc2efbdee0f9e6728107505d05e36772913520fec9a43f202f94bd0a7c6c79"
+        },
+        {
+          "path": "saptashrungi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 499648,
+          "sha256": "ba83dc281544119eb24ab026513c5216e6c97b6dff7a9153a5fd052511af2296"
+        }
+      ]
+    },
+    {
+      "catalogue": "mumbadevi-mumbai-gramadevi",
+      "title": "Mumbadevi / Mumbai Gramadevi",
+      "catalogue_label": "MUMBADEVI / MUMBAI GRAMADEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "The historic shrine icon is mouthless; this is explicitly a living personification with silver crown and tiger, not a depiction of the actual murti.",
+      "iconography_references": [
+        "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/greater_bombay/places.html"
+      ],
+      "original_sha256": "4d2b13cf5e4612e3319d64a75d85cf6d8f4dfad5b22eee98004dfa4109f495a8",
+      "responsive_assets": [
+        {
+          "path": "mumbadevi-mumbai-gramadevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24298,
+          "sha256": "f0541d9266b87206be09f263dba36e6e707387acad5b4d8063433d14a06f99d9"
+        },
+        {
+          "path": "mumbadevi-mumbai-gramadevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 169260,
+          "sha256": "38f25c9458b1db748971e829682ddaaeb3435b69db1116d90baf27fb0fb4a400"
+        },
+        {
+          "path": "mumbadevi-mumbai-gramadevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 555872,
+          "sha256": "2e9349e295c0282b9cb4abd65c60e098efddd5ef140f3c54335a181471ca48ba"
+        }
+      ]
+    },
+    {
+      "catalogue": "jeen-mata-jeen-bhavani",
+      "title": "Jeen Mata / Jeen Bhavani",
+      "catalogue_label": "JEEN MATA / JEEN BHAVANI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight-armed Mahishasuramardini interpretation; arrangement of attributes is artistic.",
+      "iconography_references": [
+        "https://www.tourism.rajasthan.gov.in/shekhawati.html",
+        "https://www.templesofindia.org/temples/jeenmataji-temple-sikar-rajasthan-959tgt"
+      ],
+      "original_sha256": "9c5b4bc7d96c08b77db63b198e2bb985783983208b63777122000cf02627fe3f",
+      "responsive_assets": [
+        {
+          "path": "jeen-mata-jeen-bhavani-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25132,
+          "sha256": "509e078ad43057db8ce279dccb57a4699b22ed3a18484b8e9d829e676b786ef5"
+        },
+        {
+          "path": "jeen-mata-jeen-bhavani-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 175560,
+          "sha256": "d82fe990bf8a5a92051d862b2d153a00b2974805bef92a24baf78e9396767605"
+        },
+        {
+          "path": "jeen-mata-jeen-bhavani-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 609702,
+          "sha256": "76231d3a563e432764707567a59069453b7a64c8c57edcc2a90bf32a7d07f29d"
+        }
+      ]
+    },
+    {
+      "catalogue": "meldi-mata-meladi-mata",
+      "title": "Meldi Mata / Meladi Mata",
+      "catalogue_label": "MELDI MATA / MELADI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Kadi regional eight-armed depiction with black goat; one right abhaya and seven held attributes.",
+      "iconography_references": [
+        "https://pilgrimdata.in/temple/meldi-mata-temple-kadi-tal-kadi-dist-mehsana/",
+        "https://www.sahapedia.org/kalamkari-of-gujarat-mata-ni-pachhedi"
+      ],
+      "original_sha256": "dd4694dee827d8103b5f11faf65fd3e32d0d6d7063a1189e09036f1dbf60c7ff",
+      "responsive_assets": [
+        {
+          "path": "meldi-mata-meladi-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23766,
+          "sha256": "42155b782a3a174e5d0c7ab4fa4e35e1d61d74211193addb80ea51bc5b2b5c1b"
+        },
+        {
+          "path": "meldi-mata-meladi-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158702,
+          "sha256": "7ae0261ecee310b8418b256c0ac9f8246dbe6a684dbab430f239339945da77fb"
+        },
+        {
+          "path": "meldi-mata-meladi-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 532090,
+          "sha256": "d11a5baf75fa85cb424faca2863e21ebefdeca96d791b6066d33bc2ec4000a6b"
+        }
+      ]
+    },
+    {
+      "catalogue": "sikotar-mata",
+      "title": "Sikotar Mata",
+      "catalogue_label": "SIKOTAR MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Ambe-like maritime guardian interpretation; lion and vessel, two visibly depicted hands.",
+      "iconography_references": [
+        "https://heritageuniversityofkerala.com/JournalPDF/Volume9/23.pdf",
+        "https://asi.gov.in/admin/publications/ePublicationReportsDetails/download/38#page=146"
+      ],
+      "original_sha256": "05ace5119cedfb53f63ac0d3fe11284a0706b6b544ca7e52a0355626e54391d2",
+      "responsive_assets": [
+        {
+          "path": "sikotar-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18538,
+          "sha256": "c81c8ed8e4457b27a8333b85e1bf4f0ca8b82601dd5e22530688e2f1e075fc71"
+        },
+        {
+          "path": "sikotar-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 133088,
+          "sha256": "a8e73e3013a19f0254eeff0389f8b53c6e8b31ca8e029a4d5b497b67f78f6679"
+        },
+        {
+          "path": "sikotar-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 488692,
+          "sha256": "503ac74c1f89ca299a6a8184f29df57b634ded597c1b739aba3a0668213a925d"
+        }
+      ]
+    },
+    {
+      "catalogue": "dadhimati-mata",
+      "title": "Dadhimati Mata",
+      "catalogue_label": "DADHIMATI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Head-and-shoulders personification respecting forehead shrine tradition; no invented hand gestures.",
+      "iconography_references": [
+        "https://www.apnisanskriti.com/temple/dadhimati-mata-temple-jayal-nagaur-rajasthan-2769",
+        "https://www.jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/ArchaeologyandMuseum/Monuments.html"
+      ],
+      "original_sha256": "e7f84d65d3b205e98d4433ec30984895a3f774405d8f2316058b74fc0126892b",
+      "responsive_assets": [
+        {
+          "path": "dadhimati-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 15334,
+          "sha256": "1429186053c5b76f02075c0b922ab87facabfce04d3c5013d49954b54eb06b45"
+        },
+        {
+          "path": "dadhimati-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 99668,
+          "sha256": "6cca1b40d6de9d0269e53451566f7d0eaa2a2653ca7e4836807e3d4a6298cb2b"
+        },
+        {
+          "path": "dadhimati-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 347822,
+          "sha256": "0b2a2579c82766d248babf59369b023d92fee8778ce3abcf02012e6a5c5bb769"
+        }
+      ]
+    },
+    {
+      "catalogue": "ashapura-mata",
+      "title": "Ashapura Mata",
+      "catalogue_label": "ASHAPURA MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four-armed Ghumli regional interpretation, not the aniconic Mata-no-Madh shrine.",
+      "iconography_references": [
+        "https://www.manidvipa.in/3rd-page-regional-goddesses",
+        "https://utsav.gov.in/public/view-darshan/shri-matanamadh-live-darshan"
+      ],
+      "original_sha256": "08a003a2fbec792186bf713fb4159b7176f98c01bfd8d65f5183386a46073b5a",
+      "responsive_assets": [
+        {
+          "path": "ashapura-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22804,
+          "sha256": "f983e82524213d6907911265a1b4ced352633ae61e01f04927b1145f27d438ae"
+        },
+        {
+          "path": "ashapura-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 168136,
+          "sha256": "b1a60474d6f3e197c746dab5e06c76b2a9ef3add4cd583902f3beedf4c0d8b0d"
+        },
+        {
+          "path": "ashapura-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 567456,
+          "sha256": "1c86971eabac8d14cc647165e9f28ef9f116a9a161f9eff9b22bef7a92e8e19e"
+        }
+      ]
+    },
+    {
+      "catalogue": "rani-bhatiyani-jasol-majisa",
+      "title": "Rani Bhatiyani / Jasol Majisa",
+      "catalogue_label": "RANI BHATIYANI / JASOL MAJISA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Historical queen Swarup Kanwar as a devotional personification; natural two-hand pose, not an actual portrait.",
+      "iconography_references": [
+        "https://jasoldham.org/about-us/",
+        "https://foundation.rajasthan.gov.in/rf/pdf/Barmer.pdf#page=12"
+      ],
+      "original_sha256": "6ead627bec5e424ffb67538bf5742113d60eefb08bbbb59d89a50f63f309805f",
+      "responsive_assets": [
+        {
+          "path": "rani-bhatiyani-jasol-majisa-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17586,
+          "sha256": "ba9a420bc1359b633ff0d039329c66d944cdd7971938d21515c36cda873449bb"
+        },
+        {
+          "path": "rani-bhatiyani-jasol-majisa-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 126066,
+          "sha256": "f23d89b855428dc75e3fe701c41f7b9f6efb34efbedd297fe404273860ba4b09"
+        },
+        {
+          "path": "rani-bhatiyani-jasol-majisa-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 443074,
+          "sha256": "70fd49557a32232d687d48cd23afefb27848ed72f43dee6695239155dbcd25f0"
+        }
+      ]
+    },
+    {
+      "catalogue": "batuka-bhairava",
+      "title": "Batuka Bhairava",
+      "catalogue_label": "BATUKA BHAIRAVA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Modestly clothed, youthful adult living artistic interpretation of the four-armed South Indian guardian with dog, trident, drum, noose and symbolic cup.",
+      "iconography_references": [
+        "https://ignca.gov.in/Asi_data/18141.pdf#page=96",
+        "https://museumsofindia.gov.in/repository/record/im_kol-6152-1-378"
+      ],
+      "original_sha256": "588f04c83023eb0c98193ad678cd1bc3a63a837570dcafa32f851145fb8a5796",
+      "responsive_assets": [
+        {
+          "path": "batuka-bhairava-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21684,
+          "sha256": "218c55928380cb2d8aaf5db525f2b3ead49213e890b70c76ab0d1fa3f3e74781"
+        },
+        {
+          "path": "batuka-bhairava-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 134794,
+          "sha256": "ac927ffc2e224a0304072c9fba437dd5d34784bf74598cda97efbf96505ee6ef"
+        },
+        {
+          "path": "batuka-bhairava-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 440406,
+          "sha256": "53d6baf258f92567a5ab09a4533d6a7fd3ee947a7d4b7fbdc9b6d5aff9e0d686"
+        }
+      ]
+    },
+    {
+      "catalogue": "shanmukha",
+      "title": "Shanmukha",
+      "catalogue_label": "SHANMUKHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Six-faced, twelve-armed South Indian form. Revised to twelve distinct hands; separate discus and noose; right abhaya and left varada.",
+      "iconography_references": [
+        "https://www.murugan.org/research/kalidos-1989.htm",
+        "https://www.dlshq.org/download/lord-shanmukha-and-his-worship/"
+      ],
+      "original_sha256": "e72ad23f699e05b1f8f9416f0f4bad10991778b610ef68a1931c4807fb06c538",
+      "responsive_assets": [
+        {
+          "path": "shanmukha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18926,
+          "sha256": "06d44915ec4144f8425bf7a78a19bd9a38cdccaab15712efd0902ad5eaea1b96"
+        },
+        {
+          "path": "shanmukha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 125712,
+          "sha256": "96213f5d9cb72e89a5dfc934ce7df348f04df46646acfd2dfc4b2530bad1336f"
+        },
+        {
+          "path": "shanmukha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 449608,
+          "sha256": "007e89b9904469dab004960a802fb7b4cfc3e21d193c7b9bc6f6b6b54f1fed4a"
+        }
+      ]
+    },
+    {
+      "catalogue": "tara-tarini-devi",
+      "title": "Tara Tarini Devi",
+      "catalogue_label": "TARA TARINI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Two living sister goddesses as an artistic interpretation of the twin-shrine tradition; no invented weapons or ritual mudras.",
+      "iconography_references": [
+        "https://hinduendowments.odisha.gov.in/temples/taratarini-temple/",
+        "https://taratarini.nic.in/tt/history.htm"
+      ],
+      "original_sha256": "ff4fe60afd06ef5a0789238c9c48db6d3f4c550cbb28b0a0fdba1af74d7af417",
+      "responsive_assets": [
+        {
+          "path": "tara-tarini-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20798,
+          "sha256": "21b446bbbd9d9da4051a1b8452cb2e2bcb5a2330820644162e17db6110576652"
+        },
+        {
+          "path": "tara-tarini-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142428,
+          "sha256": "cf4594759a38811ea6a5f4a24e23824639636012d1e1993d351b3ae15216af1f"
+        },
+        {
+          "path": "tara-tarini-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 493034,
+          "sha256": "34d0f1cb8ac55c79de14fb5d7166e7dd39ffacaf9755fd1d9472e9ff8b76c670"
+        }
+      ]
+    },
+    {
+      "catalogue": "mogal-mata-mogal-maa",
+      "title": "Mogal Mata / Mogal Maa",
+      "catalogue_label": "MOGAL MATA / MOGAL MAA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Western Gujarat Charan goddess with red dress, black veil, sword and snake; artistic pose.",
+      "iconography_references": [
+        "https://the-epoch-institute.org/god/mogal-maa",
+        "https://charanshakti.com/2017/08/03/bhaguda-maa-mogal-dhaam/"
+      ],
+      "original_sha256": "ed405b35291aad10529dd26e38af9e61e34620e92106b1d0d9d4b4bb927f6ecf",
+      "responsive_assets": [
+        {
+          "path": "mogal-mata-mogal-maa-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24058,
+          "sha256": "8317afd9f2d635425b976521b158b34665a087464a57dde053b3f151365bc51e"
+        },
+        {
+          "path": "mogal-mata-mogal-maa-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 155898,
+          "sha256": "e3ffa3aa7a9f32fbd0118ac8808e63c042e3cf1fc15411a472260877ad60036b"
+        },
+        {
+          "path": "mogal-mata-mogal-maa-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 517440,
+          "sha256": "51fc4eb26cd0be4141b19b4030e249d1721ff5cacef15f841916283d5ad4adb7"
+        }
+      ]
+    },
+    {
+      "catalogue": "dashama-dasha-mata",
+      "title": "Dashama / Dasha Mata",
+      "catalogue_label": "DASHAMA / DASHA MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four-arm camel-mounted regional form; shield is an artistic interpretation of protective armour. Distinct catalogue identity, not a separate Momai portrait.",
+      "iconography_references": [
+        "https://deshgujarat.com/2025/07/23/dashama-vrat-2025-dates-vrat-katha-significance-rituals/",
+        "https://hindupad.com/momai-maa/"
+      ],
+      "original_sha256": "eaafdb69d2e65145dbaacb9bf16ebd715e1cba005f5d3576b70efbf5d566d6be",
+      "responsive_assets": [
+        {
+          "path": "dashama-dasha-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19884,
+          "sha256": "f35dc5aaaf85e6832bc03644e9255f496c332bc7ada408ca2480066d5da78b8f"
+        },
+        {
+          "path": "dashama-dasha-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 135454,
+          "sha256": "c246b1df4e7da6c600f26013c98a416ce3559e4f376b242420b94678360ebf94"
+        },
+        {
+          "path": "dashama-dasha-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 465642,
+          "sha256": "f7ccc476126de4c46bc0138e6c8c38b6254329ec7f35f9e605cdc88c557a0aaa"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhramaramba",
+      "title": "Bhramaramba",
+      "catalogue_label": "BHRAMARAMBA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight arms, non-graphic buffalo symbolism and bees; secondary hand assignments are illustrative.",
+      "iconography_references": [
+        "https://v1.srisailadevasthanam.org/en-in/about/the-temple-history/mythology",
+        "https://tirumalahills.wordpress.com/2016/03/04/srisailam-lord-sri-bhramarambha-mallikharjuna-swami-temple/",
+        "https://templesinindiainfo.com/about-srisailam-bhramarambha-mallikarjuna-swamy-temple-main-temple/"
+      ],
+      "original_sha256": "fc3269c626053db8f4cc7559a0bf46856ac96b3d8e0037ce1e5fc8500ff4a28d",
+      "responsive_assets": [
+        {
+          "path": "bhramaramba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25736,
+          "sha256": "086d9cc0f01cbf6c3a06f9dee3715a425508aa286a6ac235b5a255b7c5b78da4"
+        },
+        {
+          "path": "bhramaramba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172552,
+          "sha256": "ce02d7d03d553f8a32fa21cd80dd016957ec97aa572f071059527e777bce1e28"
+        },
+        {
+          "path": "bhramaramba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 566694,
+          "sha256": "4c259069e6efcbcf618b35d15985abc9fe20020d2490f6aea359ee482a19c8a6"
+        }
+      ]
+    },
+    {
+      "catalogue": "jagaddhatri-devi",
+      "title": "Jagaddhatri Devi",
+      "catalogue_label": "JAGADDHATRI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Chandannagar four-armed form: right chakra and arrow, left conch and bow, lion and symbolic elephant.",
+      "iconography_references": [
+        "https://utsav.gov.in/view-event/jagaddhatri-puja-1",
+        "https://www.metmuseum.org/art/collection/search/849488"
+      ],
+      "original_sha256": "28a405c72e5ca94e5bc13914b8b9119b8857c2c187340b63911f9e6492781145",
+      "responsive_assets": [
+        {
+          "path": "jagaddhatri-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19828,
+          "sha256": "31055734ee41522fdd6748abda3f3c6897cb6c6b06a62feecbb31a8bb0e52c5b"
+        },
+        {
+          "path": "jagaddhatri-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 136596,
+          "sha256": "03620a1bdb81edc5e4d872ea3d1db63c489edce16d08b1410d109a963ffdcfeb"
+        },
+        {
+          "path": "jagaddhatri-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 480400,
+          "sha256": "7058bbc63558fef44fea9b59e95e66bdc4122c620ce5fac90602381d1ed030a0"
+        }
+      ]
+    },
+    {
+      "catalogue": "umiya-mata-umiya-mataji",
+      "title": "Umiya Mata / Umiya Mataji",
+      "catalogue_label": "UMIYA MATA / UMIYA MATAJI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Six-armed regional depiction, white bovine, right sword, shield and abhaya, left chakra, trident and lotus.",
+      "iconography_references": [
+        "https://pilgrimdata.in/temple/umiya-mata-temple-umiya-dham-surat-tal-surat-dist-surat/",
+        "https://cincinnatitemple.com/wp-content/uploads/2022/08/August-2022-Aradhana.pdf#page=17"
+      ],
+      "original_sha256": "baf07ea247bb31cd409289a7325c9d75b1c8963c796ae4239a06781d3f90c81a",
+      "responsive_assets": [
+        {
+          "path": "umiya-mata-umiya-mataji-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25242,
+          "sha256": "d7f566d5e136ab6a22a2952493d8484ff4c5f739950bd56c144ee3e3734367b4"
+        },
+        {
+          "path": "umiya-mata-umiya-mataji-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 161630,
+          "sha256": "deb9b6c213f64638e550b686fb89586598b130166e5559d47e7c471a43499442"
+        },
+        {
+          "path": "umiya-mata-umiya-mataji-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 533336,
+          "sha256": "0371ad32c09934dfbf6eb091d53c86d5fa2025abf7b8c6d12be51e09a66b96ba"
+        }
+      ]
+    },
+    {
+      "catalogue": "anasuya-devi-dattatreya-janani",
+      "title": "Anasuya Devi / Dattatreya Janani",
+      "catalogue_label": "ANASUYA DEVI / DATTATREYA JANANI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Maternal narrative scene with swaddled infant Dattatreya and two ordinary hands, not a standard temple icon.",
+      "iconography_references": [
+        "https://www.dlshq.org/saints/dattatreya/",
+        "https://www.itbpolice.nic.in/Home/DownloadPressRelease/2113#page=61"
+      ],
+      "original_sha256": "c1346cbbcb2b89ef802c57751f9ea3c5ae27b03d305ac154b7a11cc89d283aa1",
+      "responsive_assets": [
+        {
+          "path": "anasuya-devi-dattatreya-janani-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18982,
+          "sha256": "c4942d089100bd99632c0c63833349cc825906183c3365f9f9f605ca724728eb"
+        },
+        {
+          "path": "anasuya-devi-dattatreya-janani-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 122598,
+          "sha256": "82857d5aafc448e1db3a9a5c6b06e06d924e771ca39e2c1830d21cc7df28bca4"
+        },
+        {
+          "path": "anasuya-devi-dattatreya-janani-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 411462,
+          "sha256": "041b565af9653f59f61611e4efc5f7e53a09a04b41a2f9200aefe9cb24a4089b"
+        }
+      ]
+    },
+    {
+      "catalogue": "valli-murugan-consort",
+      "title": "Valli / Murugan Consort",
+      "catalogue_label": "VALLI / MURUGAN CONSORT",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Tamil two-armed form: left lotus, right relaxed down, crown and graceful standing form.",
+      "iconography_references": [
+        "https://nmma.nic.in/nmma/antiqDetail.do?object=12&refId=1357436",
+        "https://nmma.nic.in/nmma/antiqDetail.do?object=12&refId=1357177"
+      ],
+      "original_sha256": "f773b0e28057a3dbfb70e8b1c10152c6c5767f450cc04e61f8e1bdec84275df2",
+      "responsive_assets": [
+        {
+          "path": "valli-murugan-consort-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22028,
+          "sha256": "14939450846b4c38f22df434e83124ff76903bdb1ffe483eb0451638907732b3"
+        },
+        {
+          "path": "valli-murugan-consort-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 162862,
+          "sha256": "f4a2500f73b29bea522f493b60be7f11fc34dc4fd91b9f1ff418ade4647378a8"
+        },
+        {
+          "path": "valli-murugan-consort-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 521804,
+          "sha256": "84bcc05523c41d7571e036288826ace3250a2e255410ba430dd0ee55f9f1f10f"
+        }
+      ]
+    }
+  ]
+}

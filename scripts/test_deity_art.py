@@ -56,3 +56,56 @@ for slug in ("ganesha", "shiva"):
     assert f'assets/images/deities/{slug}-1254.webp' in guardians
     assert f'assets/images/royal-home/{slug}.webp' not in home
 print("PASS approved deity art: 55 exact identities, 110 responsive assets, revised lifelike selections, all Category 1 mappings and section endpoints, ten homepage portraits; unavailable art excluded")
+
+# 26 December review: verify exactly the accepted identities, asset digests and
+# scoped insertion without treating names/aliases as visual permissions.
+import hashlib
+import json
+import os
+from unittest.mock import patch
+from hooks.devotional_artwork import (  # noqa: E402
+    CATEGORY_1_PROFILE_PREFIX, _artwork_collection, _unified_gallery,
+    category_profile, category_profile_asset, category_profile_thumbnail, pages,
+)
+review = json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text())
+collection = _artwork_collection()
+assert len(collection) == review["new_gallery_count"] == 174
+assert len(category["merged"]) == review["category_one_catalogue_count"] == 348
+assert len(review["portraits"]) == 25
+assert hashlib.sha256(json.dumps(collection[:149], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() == review["previous_gallery_prefix_sha256"]
+assert len({row["catalogue"] for row in collection}) == 174
+assert {row["catalogue"] for row in collection[149:]} == {row["catalogue"] for row in review["portraits"]}
+assert 348 - 174 == 174
+gallery_pages = {route: body for route, _, body in pages()}
+index = gallery_pages["tools/art-gallery/index.md"]
+category_by_slug = {g["slug"]: g for g in category["merged"]}
+with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "1"}):
+    for row in review["portraits"]:
+        slug, title = row["catalogue"], row["title"]
+        group = category_by_slug[slug]
+        profile = category_profile(group["url"])
+        assert group["name"] == row["catalogue_label"], slug
+        assert profile == {"catalogue": slug, "gallery": slug, "title": title, "original": None, "owner_generated": True}, slug
+        assert category_profile_asset(profile) == slug and category_profile_thumbnail(profile) == 256
+        assert index.count(f'id="gallery-card-{slug}"') == 1
+        assert f'/deity-gallery/{slug}-256.webp' in index
+        assert f'/deity-gallery/{slug}-1254.webp' not in index
+        assert f'/{slug}-256.webp' in generate.category_group_portrait(category, group)
+        detail = gallery_pages[f"tools/art-gallery/{slug}/index.md"]
+        assert detail.count("<figure") == 1 and 'data-gallery-edition="original"' not in detail
+        assert f'/deity-gallery/{slug}-1254.webp' in detail
+        assert "Owner-approved AI-generated devotional illustration" in detail
+        assert f'../index.md#gallery-card-{slug}' in detail
+        assert f'/categories/01-deities-sub-deities-and-divine-forms/{slug}/' in detail
+        assert row["iconography_references"] and row["artistic_note"]
+        for v in row["responsive_assets"]:
+            asset = ROOT / "docs/assets/images/deity-gallery" / v["path"]
+            built = ROOT / "site/assets/images/deity-gallery" / v["path"]
+            assert asset.read_bytes() == built.read_bytes(), asset
+            assert hashlib.sha256(asset.read_bytes()).hexdigest() == v["sha256"], asset
+            assert asset.stat().st_size == v["size"], asset
+            if v["width"] == 256:
+                assert v["size"] <= 45_000, asset
+            if v["width"] == 1254:
+                assert v["size"] < 800_000, asset
+print("PASS 26 December: 25 accepted exact new profiles, 75 verified assets, 174 gallery entries, 174 remaining; all prior entries unchanged.")

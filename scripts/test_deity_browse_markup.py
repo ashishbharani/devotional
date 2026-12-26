@@ -30,6 +30,39 @@ class DeityBrowseMarkup(unittest.TestCase):
             self.assertIn(f'<noscript><img src="{thumbnail}"', card.group())
             self.assertEqual(card.group().count(f'href="{slug}/"'), 1)
 
+    def test_26_december_accepted_portraits_in_compiled_gallery(self):
+        import json
+        manifest = json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text())
+        site = ROOT / "site"
+        gallery = site / "tools/art-gallery"
+        category = site / "categories/01-deities-sub-deities-and-divine-forms"
+        gallery_html = (gallery / "index.html").read_text(encoding="utf-8")
+        category_html = (category / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 174)
+        self.assertEqual(len(re.findall(r'id="deity-card-[^"]+"', category_html)), 348)
+        self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 174)
+        for row in manifest["portraits"]:
+            slug = row["catalogue"]
+            gallery_card = re.search(rf'<figure id="gallery-card-{re.escape(slug)}".*?</figure>', gallery_html, re.S)
+            category_card = re.search(rf'<section class="abp-group" id="deity-card-{re.escape(slug)}".*?</section>', category_html, re.S)
+            self.assertIsNotNone(gallery_card, slug)
+            self.assertIsNotNone(category_card, slug)
+            for card in (gallery_card.group(), category_card.group()):
+                self.assertIn(f'/deity-gallery/{slug}-256.webp', card)
+                self.assertIn('data-gallery-variants="1"', card)
+                self.assertNotIn('No artwork yet', card)
+                self.assertNotIn('-1254.webp', card)
+            profile = (category / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'/tools/art-gallery/{slug}/', profile)
+            detail = (gallery / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'../#gallery-card-{slug}', detail)
+            self.assertIn(f'/categories/01-deities-sub-deities-and-divine-forms/{slug}/', detail)
+            self.assertEqual(detail.count('data-gallery-edition="additional"'), 1)
+            self.assertNotIn('data-gallery-edition="original"', detail)
+            self.assertIn(f'/deity-gallery/{slug}-640.webp', detail)
+            self.assertIn(f'/deity-gallery/{slug}-1254.webp', detail)
+            self.assertIn("Owner-approved AI-generated devotional illustration", detail)
+
     def test_exact_options_and_future_legacy_srcset_protection(self):
         for mode in ('gallery', 'category'):
             panel = deity_browse_controls(mode)
