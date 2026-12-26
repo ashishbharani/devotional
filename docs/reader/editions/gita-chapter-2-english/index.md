@@ -15,4 +15,4 @@ search:
 
 **Review:** The repository owner reviewed and approved all 66 new passages with the edition notes on 26 December 2026. This is an explicit editorial review decision, not a certification of independent scholarly credentials or whole-book completeness.
 
-[Return to Chapter 2](../../bhagavad-gita/chapter-2/) · [Separate review of verse 2.47](../gita-2-47/)
+[Return to Chapter 2](../../bhagavad-gita/chapter-2/) · [Separate review of verse 2.47](../../review/gita-2-47/)

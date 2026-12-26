@@ -119,9 +119,11 @@ const press = async(p,loc)=>{await loc.focus();await p.keyboard.press("Enter");}
 const activate=async(loc,touch)=>touch?loc.tap():loc.click();
 async function changeLanguage(p,test){
   const next=test.lang==="en"?(test.width===1440?"ta":"ml"):"en";
-  // Actual picker, opened in compact directory or directly from desktop.
-  if(test.width<960){await activate(p.locator(MENU),test.touch);await menuOpen(p);}
-  const picker=p.locator(".abp-language-btn:visible").first();
+  // The directory uses its own 1200px/short-touch breakpoint; Material
+  // search becomes desktop at 960px. Exercise the actual language location.
+  const directoryMode=await p.evaluate(()=>matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches);
+  if(directoryMode){await activate(p.locator(MENU),test.touch);await menuOpen(p);}
+  const picker=p.locator(directoryMode?".hdc-mobile-utilities .abp-language-btn:visible":".hdc-header .abp-language-btn:visible").first();
   await picker.waitFor({state:"visible"});
   await activate(picker,test.touch);
   const dialog=p.locator(".abp-language-dialog[open]");
