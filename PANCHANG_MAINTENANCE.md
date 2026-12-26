@@ -162,3 +162,43 @@ versions together. Do not replace the bundle from an unpinned CDN.
 The exact site before this feature is tagged `PRE-PANCHANG-STABLE`. The tag
 must not be moved or deleted. See the pull request report for safe preview,
 merge and restore commands.
+
+## Moonrise observance and historical timezone correction (26 December 2026)
+
+Sankashti Chaturthi is evaluated separately from the sunrise Tithi markers.
+Sri Kanchi Kamakoti Peetham publishes V.D.N. Rao's condensed Dharma Sindhu,
+[Chapter 5](https://www.kamakoti.org/kamakoti/dharmasindhu/bookview.php?chapnum=5),
+which uses Chandrodaya (moonrise) vyapti for Sankata Chaturthi. The current
+rule implements the **ordinary unique eligible local moonrise** only, not a
+universal interpretation of competing tradition-specific exceptions. The
+exact Krishna Chaturthi interval is compared with every local civil date it
+touches, using the existing pinned rise/set and unrounded Tithi calculations.
+The sole moonrise must occur on or after the selected local sunrise. Generic
+bundled Sankashti sunrise labels are replaced, not combined or duplicated.
+Other bundled observances (including Sakat Chauth and Karwa Chauth) retain
+their previous status and require their own separate regional-rule review.
+
+If two moonrises, no eligible moonrise, an eligible pre-sunrise moonrise, or an
+unavailable complete comparison prevents selection, display an explicit
+review marker distinct from astronomy and confirmed observances. Such a marker
+has no follow/calendar export/reminder control. Published 2027 Delhi calendar
+selects May 23 while a condensed Dharma Sindhu tie description may support
+Chaturthi proper; no single date is asserted on either May 23/24. February
+23/24 has no eligible moonrise; no exception is inferred automatically.
+See [Delhi published references](https://www.drikpanchang.com/vrats/sankashti-chaturthi-dates.html?year=2027),
+recorded only in development fixtures. Tests compare 14 ordinary published
+date rows across Delhi, Mumbai, Chennai, Pune plus adjacent/civil/month
+boundaries, both month conventions and explicit exception disclosures.
+No external date list is imported by runtime, no changed astronomical engine
+or acceptance tolerance.
+
+Historical IANA offsets now retain their original whole-second precision,
+represented as fractional minutes at the existing vendor interface, instead
+of rounding to whole minutes. Historic 1850 Kolkata, New York, London and
+Kathmandu exact offsets were independently cross-checked using Python
+zoneinfo. Browser historical timezone data can vary; older regional time
+records may still require professional review, geographic/timezone data
+correction or explicit historical offsets. Date-line skipped dates and DST
+gaps remain rejected without fabricating a civil date; 23/25-hour DST civil
+day lengths remain supported. No full ancient-date or high-latitude
+certification is asserted.

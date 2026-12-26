@@ -301,7 +301,7 @@ async function testMonthlyFestivalLabels() {
       assert.match(await index.innerText(), /not festival rulings/);
       async function checkMonth() {
         const actual = await page.locator("[data-calendar-grid] .abp-panchang-calendar__day[href]").evaluateAll(days=>days.flatMap(day=>{
-          const names=[...day.querySelectorAll("[data-calendar-festival],[data-calendar-tithi-marker]")];
+          const names=[...day.querySelectorAll("[data-calendar-festival],[data-calendar-tithi-marker],[data-calendar-review-marker]")];
           const card=day.getBoundingClientRect();
           if(!names.length)return [];
           return [{date:new URL(day.href).searchParams.get("date"), names:names.map(el=>el.textContent),
@@ -316,6 +316,10 @@ async function testMonthlyFestivalLabels() {
         await checkLayout(page,`monthly festivals ${width}`);
       }
       await checkMonth();
+      const corrected=page.locator(".abp-panchang-calendar__day[href*='date=2026-12-26']");
+      assert.ok((await corrected.locator("[data-calendar-festival]").allTextContents()).includes("Sankashti Chaturthi"));
+      const old=page.locator(".abp-panchang-calendar__day[href*='date=2026-12-27']");
+      assert.ok(!(await old.locator("[data-calendar-festival]").allTextContents()).includes("Sankashti Chaturthi"));
       await page.getByRole("button",{name:/next month/i}).click();
       await page.waitForFunction(()=>document.querySelector("[data-calendar-month]")?.value==="1"&&document.querySelector("[data-panchang-status]")?.dataset.state==="ready"&&document.querySelector("[data-calendar-observance-index] li a")?.href.includes("2027-01"));
       assert.equal(await index.evaluate(el=>el.open),true);
@@ -324,6 +328,28 @@ async function testMonthlyFestivalLabels() {
       assert.deepEqual(await january.locator("[data-calendar-tithi-marker]").allTextContents(),["Purnima Tithi"]);
       assert.equal(await index.locator("a[href*='2026-12']").count(),0);
       await checkMonth();
+      await page.goto(base+"hindu-calendar/?date=2027-05-23");
+      await ready(page);
+      if (!(await index.evaluate(el=>el.open))) await index.locator("summary").press("Enter");
+      for(const date of ["2027-05-23","2027-05-24"]) {
+        const card=page.locator(`.abp-panchang-calendar__day[href*='date=${date}']`);
+        assert.deepEqual(await card.locator("[data-calendar-review-marker]").allTextContents(),["Sankashti date requires regional review"]);
+        assert.ok(!(await card.locator("[data-calendar-festival]").allTextContents()).includes("Sankashti Chaturthi"));
+      }
+      assert.match(await index.innerText(),/Unresolved observance dates: Sankashti date requires regional review/);
+      await checkMonth();
+      await page.goto(base+"panchang/?date=2027-05-23");
+      await ready(page);
+      const review=page.locator("[data-panchang-festivals] li").filter({hasText:"Sankashti date requires regional review"});
+      assert.equal(await review.count(),1);
+      assert.equal(await review.locator("a[download],button").count(),0);
+      await page.goto(base+"panchang/?date=2026-12-26");
+      await ready(page);
+      const confirmed=page.locator("[data-panchang-festivals] li").filter({has:page.locator("strong", {hasText:"Sankashti Chaturthi"})});
+      assert.equal(await confirmed.count(),1);
+      assert.equal(await confirmed.locator("a[download]").count(),1);
+      assert.match(await confirmed.getByRole("link",{name:"Traditional rule reference"}).getAttribute("href"),/kamakoti/);
+      await checkLayout(page,`confirmed Sankashti ${width}`);
       assert.deepEqual(errors,[]);
     } finally { await context.close(); }
   }

@@ -61,14 +61,15 @@ export function monthlyObservanceGroups(day) {
   const seen = new Set();
   const names = (items) => (items || []).map((item) => item?.name)
     .filter((name) => typeof name === "string" && name.trim() && !seen.has(name) && seen.add(name));
-  return day.error ? { festivals: [], markers: [] } : {
-    festivals: names(day.festivals),
-    markers: names(day.observances),
-  };
+  if (day.error) return { festivals: [], markers: [] };
+  const festivals = names(day.festivals);
+  const markers = names((day.observances || []).filter(item => item.validation !== "unresolved-regional-rule"));
+  const reviews = names((day.observances || []).filter(item => item.validation === "unresolved-regional-rule"));
+  return {festivals, markers, ...(reviews.length ? {reviews} : {})};
 }
 
 export function monthlyObservanceRows(days) {
   return days.filter((day) => !day.error).map((day) => ({
     date: day.date, ...monthlyObservanceGroups(day),
-  })).filter((row) => row.festivals.length || row.markers.length);
+  })).filter((row) => row.festivals.length || row.markers.length || row.reviews?.length);
 }

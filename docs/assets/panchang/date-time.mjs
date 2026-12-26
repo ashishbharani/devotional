@@ -82,7 +82,9 @@ export function timezoneOffsetForInstant(value, timeZone, fallbackMinutes = 0) {
       parts.year, parts.month - 1, parts.day,
       parts.hour, parts.minute, parts.second,
     );
-    return Math.round((wallClockAsUtc - date.getTime()) / MINUTE_MS);
+    // Intl civil fields have whole-second resolution. Preserve historical
+    // IANA offsets (including seconds), and remove only sub-second input.
+    return (wallClockAsUtc - Math.floor(date.getTime() / 1000) * 1000) / MINUTE_MS;
   } catch (_) {
     if (!Number.isFinite(fallbackMinutes)) throw _;
     return fallbackMinutes;
@@ -102,7 +104,7 @@ export function instantForLocalTime(dateKey, time, timeZone, fallbackMinutes = 0
   let guess = new Date(wallClockAsUtc - fallbackMinutes * MINUTE_MS);
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const offset = timezoneOffsetForInstant(guess, timeZone, fallbackMinutes);
-    const next = new Date(wallClockAsUtc - offset * MINUTE_MS);
+    const next = new Date(wallClockAsUtc - Math.round(offset * MINUTE_MS));
     if (next.getTime() === guess.getTime()) break;
     guess = next;
   }
