@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-12",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-12-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 178–185. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 14 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "be9bcc3240afbe55152494cae2f2894cbc6d7c3c4492bccdf7e5f17f38a2607c"
+  },
+  "translations": {
+    "gita-12-1": {
+      "sourceSha256": "cbcb60e7794aaba6652c02f5c6b751fd6e32fc2ed86962a6f0011d4012f519e2",
+      "text": "Arjuna said: Those devotees who ever harmonised worship Thee, and those also who worship the Indestructible, the Unmanifested, whether of these is the more learned in yoga?",
+      "printedPages": [
+        178
+      ],
+      "sourceLeaves": [
+        188
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Printed separate speaker heading; archaic whether of these retained rather than silently modernizing to which of these."
+    },
+    "gita-12-2": {
+      "sourceSha256": "75a34ab523bce8ef9c0a92fe33cfff3bd0dc2a13477afa9ff764fa32198a9f23",
+      "text": "The Blessed Lord said: They who with mind fixed on Me ever harmonised worship Me, with faith supreme endowed, these, in My opinion, are best in yoga.",
+      "printedPages": [
+        178
+      ],
+      "sourceLeaves": [
+        188
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Printed separate speaker heading; footnote p178 Manah, separated from verse."
+    },
+    "gita-12-3": {
+      "sourceSha256": "084114152c4d4682192886b3f4110004557de85c66cc97d7249ca5b32bd1c410",
+      "text": "They who worship the Indestructible, the Ineffable, the unmanifested, Omnipresent, and Unthinkable, the Unchanging, Immutable, Eternal,",
+      "printedPages": [
+        179
+      ],
+      "sourceLeaves": [
+        189
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Printed lowercase unmanifested; comma retained as syntax continues in 12.4."
+    },
+    "gita-12-5": {
+      "sourceSha256": "fac1ac1dab995495f6682d24439b9493e4d75b8c44e8534558e7e0737a1dfe17",
+      "text": "The difficulty of those whose minds are set on the Unmanifested is greater; for the path of the Unmanifested is hard for the embodied to reach.",
+      "printedPages": [
+        179
+      ],
+      "sourceLeaves": [
+        189
+      ],
+      "reviewId": "besant-1922-chapter-12"
+    },
+    "gita-12-6": {
+      "sourceSha256": "66e8bbc2065bdc130cf89771230689f88d0fa94c69ed849b77aa1dd9ffa03b5b",
+      "text": "Those verily who, renouncing all actions in Me and intent on Me, worship meditating on Me, with whole-hearted yoga,",
+      "printedPages": [
+        180
+      ],
+      "sourceLeaves": [
+        190
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Whole-hearted yoga is historical interpretation of अनन्येनैव योगेन (exclusive/undivided yoga); comma continues verse 12.7."
+    },
+    "gita-12-7": {
+      "sourceSha256": "87ddd41c3a196f6b4d12b2d27e209be4e4d358bf6968a2832493f66c4194b4d6",
+      "text": "These I speedily lift up from the ocean of death and existence, O Pârtha, their minds being fixed on Me.",
+      "printedPages": [
+        180
+      ],
+      "sourceLeaves": [
+        190
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Footnote p180 Chetah; ocean of death and existence historically renders मृत्युसंसारसागरात्."
+    },
+    "gita-12-9": {
+      "sourceSha256": "e8fb20c0f9fefbf3efd25e82548247f08d1950e1712879c57da80da8b22f95c4",
+      "text": "And if thou art not able firmly to fix thy mind on Me, then by the yoga of practice seek to reach Me, O Dhananjaya.",
+      "printedPages": [
+        180,
+        181
+      ],
+      "sourceLeaves": [
+        190,
+        191
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "English crosses p180–181; footnote p180 Chitta. Dhananjaya historical spelling; canonical धनञ्जय unchanged."
+    },
+    "gita-12-10": {
+      "sourceSha256": "887064c90c31a084392eb1fa989a3d1a2fc4da6eaff9c6c5e9ccef0154d8f284",
+      "text": "If also thou art not equal to constant practice, be intent on My service; performing actions for My sake, thou shalt attain perfection.",
+      "printedPages": [
+        181
+      ],
+      "sourceLeaves": [
+        191
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Historical My service is interpretive rendering of मत्कर्मपरमो भव."
+    },
+    "gita-12-11": {
+      "sourceSha256": "2264eb32f45e67dffffc92f9c122b5e04e2493c912fb1410e84652e0497814af",
+      "text": "If even to do this thou hast not strength, then, taking refuge in union with Me, renounce all fruit of action with the self controlled.",
+      "printedPages": [
+        181
+      ],
+      "sourceLeaves": [
+        191
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Printed self controlled without hyphen retained."
+    },
+    "gita-12-12": {
+      "sourceSha256": "a36a751cb87381282ebbc096f467f2618f56cb8313e673a3a472edeccfec8058",
+      "text": "Better indeed is wisdom than constant-practice; than wisdom, meditation is better; than meditation, renunciation of the fruit of action; on renunciation follows peace.",
+      "printedPages": [
+        181,
+        182
+      ],
+      "sourceLeaves": [
+        191,
+        192
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "English crosses p181–182. Printed constant-practice split at line end, hyphen retained as visible. Historical peace follows interprets अनन्तरम् without explicit immediately."
+    },
+    "gita-12-13": {
+      "sourceSha256": "7e21c7563588349e408515ac75a155eecb28ca39e306b06f94122fae48194fdc",
+      "text": "He who beareth no ill-will to any being, friendly and compassionate, without attachment and egoism, balanced in pleasure and pain, and forgiving,",
+      "printedPages": [
+        182
+      ],
+      "sourceLeaves": [
+        192
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Historical without attachment renders निर्ममः; more literally absence of possessiveness. Comma continues 12.14."
+    },
+    "gita-12-16": {
+      "sourceSha256": "b0991d104fada2c4d7d673fd675094c802f1a07782cc4ce59df8fcbf7ecd7466",
+      "text": "He who wants nothing, is pure, expert, passionless, untroubled, renouncing every undertaking, he, My devotee, is dear to Me.",
+      "printedPages": [
+        183
+      ],
+      "sourceLeaves": [
+        193
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Historical passionless renders उदासीनः; separate from untroubled (गतव्यथः)."
+    },
+    "gita-12-18": {
+      "sourceSha256": "aee7081717e2acfc78015cbf2c2c0c0112e025072cacd0aad0846ea506715400",
+      "text": "Alike to foe and friend, and also in fame and ignominy, alike in cold and heat, pleasures and pains, destitute of attachment,",
+      "printedPages": [
+        183,
+        184
+      ],
+      "sourceLeaves": [
+        193,
+        194
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Sanskrit p183, English p184. Historical fame and ignominy renders मानापमानयोः; comma continues 12.19."
+    },
+    "gita-12-19": {
+      "sourceSha256": "6b2afbff44af76d4bd4e4d8513591e485e4c8cec4a3158a80bd6ff05f17914e2",
+      "text": "Taking equally praise and reproach, silent, wholly content with what cometh, homeless, firm in mind, full of devotion, that man is dear to Me.",
+      "printedPages": [
+        184
+      ],
+      "sourceLeaves": [
+        194
+      ],
+      "reviewId": "besant-1922-chapter-12",
+      "editionNote": "Historical homeless for अनिकेतः is source-specific; not a modern instruction to abandon housing. Canonical भक्ितमान्मे typographic form retained; printed भक्तिमान्मे."
+    }
+  }
+}

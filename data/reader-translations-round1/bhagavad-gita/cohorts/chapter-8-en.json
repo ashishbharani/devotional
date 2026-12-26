@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-8",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-8-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 114–125. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 23 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "78b155a7cb47014c235b70edcb723d83684dd19cfc7a7af55b297c6eefeb8336"
+  },
+  "translations": {
+    "gita-8-1": {
+      "sourceSha256": "1a18fcc5d3c25a1a441287bc20cf4a30970c17e3ffaa959d1778a23832307030",
+      "text": "Arjuna said: What is that ETERNAL, what SELF-knowledge, what Action, O Purushottama? And what is declared to be the knowledge of the Elements, what is called the knowledge of the Shining Ones?",
+      "printedPages": [
+        114
+      ],
+      "sourceLeaves": [
+        124
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnotes p114: ETERNAL = Brahman; SELF-knowledge = Adhyâtma; Action = Karma; Elements = Adhibhûta; Shining Ones = Adhidaiva. Historical terms preserved, not a modern scientific classification."
+    },
+    "gita-8-3": {
+      "sourceSha256": "72c072532f0a1b497faed0e6e55bc30d957f7e7ea596c1a2db4ae1a846bcbe0b",
+      "text": "The Blessed Lord said: The indestructible, the supreme is the ETERNAL; His essential nature is called SELF-knowledge; the emanation that causes the birth of beings is named Action;",
+      "printedPages": [
+        115
+      ],
+      "sourceLeaves": [
+        125
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnotes p115: Brahman; Adhyâtma; Karma. Terminal semicolon retained."
+    },
+    "gita-8-5": {
+      "sourceSha256": "860ba52d3dd0081ffafd659a65a54e174d966974a22df22cc8b4951ea81bc0ae",
+      "text": "And he who, casting off the body, goeth forth thinking upon Me only at the time of the end, he entereth into My being: there is no doubt of that.",
+      "printedPages": [
+        116
+      ],
+      "sourceLeaves": [
+        126
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Faint glyphs in thinking, but full word clear in context. No material Sanskrit variation identified."
+    },
+    "gita-8-6": {
+      "sourceSha256": "998f117cb8836dca02c228d1b9caa789b97c61a0d7e2185a30f01a571fd9a517",
+      "text": "Whosoever at the end abandoneth the body, thinking upon any being, to that being only he goeth, O Kaunteya, ever to that conformed in nature.",
+      "printedPages": [
+        116
+      ],
+      "sourceLeaves": [
+        126
+      ],
+      "reviewId": "besant-1922-chapter-8"
+    },
+    "gita-8-8": {
+      "sourceSha256": "faa1884412b8567e242ebd1a7d2665f351c9e6bc9f65b74e2445651c2717472d",
+      "text": "With the mind not wandering after aught else, harmonised by continual practice, constantly meditating, O Pârtha, one goeth to the Spirit supreme, divine.",
+      "printedPages": [
+        117
+      ],
+      "sourceLeaves": [
+        127
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnote p117: Chetah."
+    },
+    "gita-8-9": {
+      "sourceSha256": "3db5371b0485e1f3f1a7a4badd9906256bac719948f14b9886f0ca9d575d5233",
+      "text": "He who thinketh upon the Ancient, the Omniscient, the All-Ruler, minuter than the minute, the supporter of all, of form unimaginable, refulgent as the sun beyond the darkness,",
+      "printedPages": [
+        117
+      ],
+      "sourceLeaves": [
+        127
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Printed Sanskrit splits अनुशासितार-मणोः and अचिन्त्यरूप-मादित्यवर्णं at line wraps, with hyphens; canonical line splits preserved unchanged. Historical “Ancient, the Omniscient” reverses surface order कविं पुराणम्; translation is edition-specific."
+    },
+    "gita-8-10": {
+      "sourceSha256": "869779550051f18d03309bba7bb506c37e3e2af3420254d773a02cd20f1a6f59",
+      "text": "In the time of forthgoing, with unshaken mind, fixed in devotion, by the power of yoga drawing together his life-breath in the centre of the two eyebrows, he goeth to this Spirit, supreme, divine.",
+      "printedPages": [
+        117,
+        118
+      ],
+      "sourceLeaves": [
+        127,
+        128
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Sanskrit first two lines on p117, last two and English on p118. Footnote p118: Manah. Traditional contemplative text, not medical instructions."
+    },
+    "gita-8-11": {
+      "sourceSha256": "4c93c83d2435801538ed22cb45aa0da8dedd2a63bb772e1d59824efa73f4bc6b",
+      "text": "That which is declared indestructible by the Veda-knowers, that which the controlled and passion-free enter, that desiring which Brahmacharya is performed, that path I will declare to thee with brevity.",
+      "printedPages": [
+        118
+      ],
+      "sourceLeaves": [
+        128
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Print सङ्ग्रहेण versus canonical संग्रहेण (nasal notation). Footnote p118: The vow of continence."
+    },
+    "gita-8-12": {
+      "sourceSha256": "74c04158c3b2295bddfef9ec27e42fea4d088f9e098c7110735fe5e3c4729cad",
+      "text": "All the gates closed, the mind confined in the heart, the life-breath fixed in his own head, concentrated by yoga,",
+      "printedPages": [
+        119
+      ],
+      "sourceLeaves": [
+        129
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnote p119: The gates of the body, i.e., the sense-organs. Dependent clause continues into verse 13."
+    },
+    "gita-8-13": {
+      "sourceSha256": "435af8f91a149b7ff53c061008ce11dc6221c9b14f6543de7908f9cde335330f",
+      "text": "“Aum!” the one-syllabled ETERNAL, reciting, thinking upon Me, he who goeth forth, abandoning the body, he goeth on the highest path.",
+      "printedPages": [
+        119
+      ],
+      "sourceLeaves": [
+        129
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Historical Aum preserved. No additional phonetic or ritual claim."
+    },
+    "gita-8-14": {
+      "sourceSha256": "cd1811e06ddf19291c42a93b864771be9b4b5765782ef3d77415b7f18be97605",
+      "text": "He who constantly thinketh upon Me, not thinking ever of another, of him I am easily reached, O Pârtha, of this ever-harmonised Yogî.",
+      "printedPages": [
+        119
+      ],
+      "sourceLeaves": [
+        129
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Printed historical syntax “of him I am easily reached” preserved."
+    },
+    "gita-8-15": {
+      "sourceSha256": "eac5a34472469fbb986b01185d4c4a489f48a61f5e259fcabaa97e315c53c54e",
+      "text": "Having come to Me, these Mahâtmâs come not again to birth, the place of pain, non-eternal; they have gone to the highest bliss.",
+      "printedPages": [
+        120
+      ],
+      "sourceLeaves": [
+        130
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Historical “highest bliss” interprets संसिद्धिं परमाम् (supreme perfection); not a new literal translation."
+    },
+    "gita-8-16": {
+      "sourceSha256": "2be62fd3a933196220c3fe66a6d8923d113bde10709f66344974b29eca9b9c4a",
+      "text": "The worlds, beginning with the world of Brahmâ, they come and go, O Arjuna; but he who cometh unto Me, O Kaunteya, he knoweth birth no more.",
+      "printedPages": [
+        120
+      ],
+      "sourceLeaves": [
+        130
+      ],
+      "reviewId": "besant-1922-chapter-8"
+    },
+    "gita-8-17": {
+      "sourceSha256": "6677c324d4bd17a249e2cd96d261fb6336352c7a9d62227c10e3fea213e0c4c0",
+      "text": "The people who know the day of Brahmâ, a thousand ages in duration, and the night a thousand ages in ending, they know day and night.",
+      "printedPages": [
+        120
+      ],
+      "sourceLeaves": [
+        130
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnote p120: Yugas. Traditional cosmological time reference, not modern astronomical measurement."
+    },
+    "gita-8-19": {
+      "sourceSha256": "e81422ff1cff9e7702a2c7eacc20fc7e59d8d320e41794d81e8b43720c36af14",
+      "text": "This multitude of beings, going forth repeatedly, is dissolved at the coming of night: by ordination, O Pârtha, it streams forth at the coming of day.",
+      "printedPages": [
+        121
+      ],
+      "sourceLeaves": [
+        131
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Historical phrase “by ordination” for अवशः is interpretive, not a modern literal gloss. Colon after night visually present."
+    },
+    "gita-8-20": {
+      "sourceSha256": "a33408c6d3075b6ccc66014b64d872708d9c1cb46b9390de71923cbdb72aa08e",
+      "text": "Therefore verily there existeth, higher than that unmanifested, another unmanifested, eternal, which in the destroying of all beings, is not destroyed.",
+      "printedPages": [
+        121
+      ],
+      "sourceLeaves": [
+        131
+      ],
+      "reviewId": "besant-1922-chapter-8"
+    },
+    "gita-8-21": {
+      "sourceSha256": "04d93da6046e3f020a21cd4daf419331b0164ebc91b74c74ec4beb166b4eee98",
+      "text": "That unmanifested, “the Indestructible,” It is called; It is named the highest Path. They who reach It return not. That is My supreme abode.",
+      "printedPages": [
+        122
+      ],
+      "sourceLeaves": [
+        132
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Print uses comma within quotations after Indestructible; retains historical capitalization of It/Path."
+    },
+    "gita-8-22": {
+      "sourceSha256": "69ecae158f41284c9bacc891d4d41477c853797373cfe153254fa01969f75a9c",
+      "text": "He, the highest Spirit, O Pârtha, may be reached by unswerving devotion to Him alone, in whom all beings abide, by whom all This is pervaded.",
+      "printedPages": [
+        122
+      ],
+      "sourceLeaves": [
+        132
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnotes p122: Purusha; This, the universe, in opposition to THAT, the source of all. Historical metaphysical commentary distinguished."
+    },
+    "gita-8-23": {
+      "sourceSha256": "d938319e2ad5c04f2ede350424bbe6dbd9548c3b864c03bd8858d998adb102a0",
+      "text": "That time wherein going forth Yogis return not, and also that wherein going forth they return, that time shall I declare to thee, O prince of the Bhâratas.",
+      "printedPages": [
+        122,
+        123
+      ],
+      "sourceLeaves": [
+        132,
+        133
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Source English order return not / return is faithful to the printed edition; no timing guidance or scientific claim."
+    },
+    "gita-8-24": {
+      "sourceSha256": "82680262a4a2fb71e56a2b061cd8e44e8da21b419c17b0c42af7b7a5ba742f83",
+      "text": "Fire, light, day-time, the bright fortnight, the six months of the northern path—then, going forth, the men who know the ETERNAL go to the ETERNAL.",
+      "printedPages": [
+        123
+      ],
+      "sourceLeaves": [
+        133
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnote p123: Of the sun. Traditional interpretive calendar path, not scientific verification."
+    },
+    "gita-8-25": {
+      "sourceSha256": "1e88866653256d3428f966f2a81598661069d0163b611503d0216afa5ef0959a",
+      "text": "Smoke, night-time, the dark fortnight also, the six months of the southern path—then the Yogî, obtaining the moonlight, returneth.",
+      "printedPages": [
+        123
+      ],
+      "sourceLeaves": [
+        133
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Footnotes p123: Of the sun; The Lunar, or astral body. Until this is slain the soul returns to birth. Edition-specific metaphysical commentary; keep separate from verse and do not present as medical or scientific instruction."
+    },
+    "gita-8-26": {
+      "sourceSha256": "39b63758538edd0774dd336a49c556a06f13ea91c31a9c3faf5f43d7d2598fab",
+      "text": "Light and darkness, these are thought to be the world’s everlasting paths; by the one he goeth who returneth not, by the other he who returneth again.",
+      "printedPages": [
+        123,
+        124
+      ],
+      "sourceLeaves": [
+        133,
+        134
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "The English begins next page after source Sanskrit. Historical paths metaphor preserved."
+    },
+    "gita-8-27": {
+      "sourceSha256": "558833c195dedd6303901ce44c0d0b545f1c814f8609a22cd63c9684100dce4c",
+      "text": "Knowing these paths, O Pârtha, the Yogi is nowise perplexed. Therefore in all times be firm in yoga, O Arjuna.",
+      "printedPages": [
+        124
+      ],
+      "sourceLeaves": [
+        134
+      ],
+      "reviewId": "besant-1922-chapter-8",
+      "editionNote": "Print Yogi without circumflex retained."
+    }
+  }
+}

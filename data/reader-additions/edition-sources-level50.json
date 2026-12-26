@@ -380,6 +380,32 @@
         12,
         9
       ]
+    },
+    "kaivalya-upanishad-aiyar-1914": {
+      "languageLabel": "Historical English translation (1914)",
+      "credit": "K. Nārāyaṇasvāmi Aiyar, Thirty Minor Upanishads, Madras, 1914, pp31–33, originally published by Annie Besant at Vasanta Press per catalogue.",
+      "sourceUrl": "https://ignca.gov.in/Asi_data/16305.pdf",
+      "sourceFile": "kaivalya-upanishad-aiyar-1914-print-witness.json",
+      "sourceSha256": "7e5a2d22dff4e42de60f71dc16e039d76f7f4ba25210da21d367b18ea9a7e30c",
+      "originalPdfSha256": "756605622c989bfe326b59c22b4574802cad363f3b71d20b033e74b1a3e3e0e7",
+      "license": "Public domain (historical English translation)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "Five unnumbered prose paragraphs, separate closing formula and three source footnotes, printed pp. 31–33. Owner approved this normalized 1914 historical English edition only. Four fine glyph readings (Hariḥ-Om, Parameshṭi, Vishṇu, Sāḍhana-Chaṭushṭaya) remain provisional at the source scan resolution; no claim of diplomatic exactness. Historical transliteration and paragraph order retained; line-wrap whitespace and split-word hyphens adapted. This is not a Sanskrit original, modern translation, parallel rendering of the separate Adyar Sanskrit, an authenticated recording or independent scholarly certification. Historical religious claims are source text, not modern endorsement or legal exemption.",
+      "download": "kaivalya-upanishad-aiyar-1914.json",
+      "sha256": "38c1bf1771db34a8969adf2cbb88324dad4fcbcb679b20bd69a0a07cb324d2aa",
+      "displayScript": "source",
+      "printedPages": [
+        31,
+        32,
+        33
+      ],
+      "numberedPassages": 0,
+      "proseParagraphs": 5,
+      "ancillaryUnits": 1,
+      "historicalFootnotes": 3,
+      "chapterCounts": [
+        5
+      ]
     }
   }
 }

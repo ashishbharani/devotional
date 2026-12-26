@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-14",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-14-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 199–208. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 20 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "a6267717933bc73280ce5f81d84394030009cfd5d7525db0933c9d8793ca5261"
+  },
+  "translations": {
+    "gita-14-2": {
+      "sourceSha256": "e9eaecddcf38ca61cd0a6af72066e6d1317eb3334fe60f396adc2391066fadc6",
+      "text": "Having taken refuge in this Wisdom and being assimilated to My own nature, they are not re-born even in the emanation of a universe, nor are disquieted in the dissolution.",
+      "printedPages": [
+        199
+      ],
+      "sourceLeaves": [
+        209
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Historical emanation and dissolution metaphysical terminology; capital Wisdom and re-born retained."
+    },
+    "gita-14-3": {
+      "sourceSha256": "c58a4ef511dd0628977e60380f9c56b6517d3691a6e8f890c5bf2e2d17506b0a",
+      "text": "My womb is the great ETERNAL; in that I place the germ; thence cometh the birth of all beings, O Bhârata.",
+      "printedPages": [
+        199,
+        200
+      ],
+      "sourceLeaves": [
+        209,
+        210
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Sanskrit p199; English p200. ETERNAL small caps represented uppercase. Great ETERNAL is Besant’s historical interpretation of महद्ब्रह्म; not presented as a unique theological reading."
+    },
+    "gita-14-5": {
+      "sourceSha256": "270c698e459f63f8031691b5da3e63a422cb885aa8acd93b8c3c0a54e00fe2a3",
+      "text": "Harmony, Motion, Inertia, such are the qualities, Matter-born; they bind fast in the body, O great-armed one, the indestructible dweller in the body.",
+      "printedPages": [
+        200
+      ],
+      "sourceLeaves": [
+        210
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnotes p200: More strictly Rhythm; Gunas; Prakriti. Historical Harmony, Motion, Inertia and Matter render sattva, rajas, tamas and prakriti respectively; these are traditional philosophical categories, not modern physics."
+    },
+    "gita-14-6": {
+      "sourceSha256": "cb1446dd970abc32105789294848ba5db373844f0852bedfbce3c75e84473c53",
+      "text": "Of these Harmony from its stainlessness, luminous and healthy, bindeth by the attachment to bliss and the attachment to wisdom, O sinless one.",
+      "printedPages": [
+        200,
+        201
+      ],
+      "sourceLeaves": [
+        210,
+        211
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "English crosses p200–201; historical healthy renders अनामयम्; Harmony render of sattva as introduced at 14.5."
+    },
+    "gita-14-9": {
+      "sourceSha256": "093814fa0eec25c1d92e41a46cee5d2c287ec7175aee572a2312638cc19e7683",
+      "text": "Harmony attacheth to bliss, Motion to action O Bharata. Inertia, verily, having shrouded wisdom, attacheth on the contrary to heedlessness.",
+      "printedPages": [
+        201,
+        202
+      ],
+      "sourceLeaves": [
+        211,
+        212
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "English crosses p201–202. Printed action at end of p201 without comma before O Bharata. Historical bliss and heedlessness retained."
+    },
+    "gita-14-10": {
+      "sourceSha256": "f684e909bf3dfa891b346fa98c566a69e6a84fd3c750e9d8e941c4e093ddd0f5",
+      "text": "Now Harmony prevaileth, having overpowered Motion and Inertia, O Bhârata; now Motion, having overpowered Harmony and Inertia; and now Inertia, having overpowered Harmony and Motion.",
+      "printedPages": [
+        202
+      ],
+      "sourceLeaves": [
+        212
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Historical Bhârata circumflex retained. Capitalized guna rendering throughout."
+    },
+    "gita-14-11": {
+      "sourceSha256": "cb7401ced82b237305b5a04b21c7f1703a0833ccac785eec06ef546689fa7f26",
+      "text": "When the wisdom-light streameth forth from all the gates of the body, then it may be known that Harmony is increasing.",
+      "printedPages": [
+        202
+      ],
+      "sourceLeaves": [
+        212
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Wisdom-light is historical compound rendering प्रकाश/ज्ञान."
+    },
+    "gita-14-12": {
+      "sourceSha256": "476ad65f3bf7865fbf21b885b9b056c7159e98ceaf5b833fc5a9c60af4f808a8",
+      "text": "Greed, outgoing energy, undertaking of actions, restlessness, desire—these are born of the increase of Motion, O best of the Bhâratas.",
+      "printedPages": [
+        202,
+        203
+      ],
+      "sourceLeaves": [
+        212,
+        213
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "English crosses p202–203; dash before these and historic Bhâratas retained."
+    },
+    "gita-14-14": {
+      "sourceSha256": "cd87ce2e2e9790c59d596ac64252f1c484c5f9a0468966342477fbdec95790d1",
+      "text": "If Harmony verily prevaileth when the embodied goeth to dissolution, then he goeth forth to the spotless worlds of the great Sages.",
+      "printedPages": [
+        203
+      ],
+      "sourceLeaves": [
+        213
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Historical dissolution for प्रलयम् in context of embodied death, and great Sages for उत्तमविदाम् (knowers of the highest)."
+    },
+    "gita-14-16": {
+      "sourceSha256": "a0138f02924c4bc5a0cce0edd53620279625f2b6943a3cb707306f643bca6aba",
+      "text": "It is said the fruit of a good action is harmonious and spotless; verily the fruit of Motion is pain, and the fruit of Inertia unwisdom",
+      "printedPages": [
+        204
+      ],
+      "sourceLeaves": [
+        214
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "No clearly visible terminal punctuation in source; no addition."
+    },
+    "gita-14-17": {
+      "sourceSha256": "89f96601912c66ea8e37021a12a6cbfc1099ff393bd626168b51022ac1c8e398",
+      "text": "From Harmony wisdom is born, and also greed from Motion; heedlessness and delusion are of Inertia and also unwisdom.",
+      "printedPages": [
+        204
+      ],
+      "sourceLeaves": [
+        214
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Historical unwisdom renders अज्ञानम्, and Motion etc. as introduced at 14.5."
+    },
+    "gita-14-19": {
+      "sourceSha256": "537fc013c7c9ef2fb5a12ea37385f4ed24e131a6de17dacdb943b498d50832bc",
+      "text": "When the Seer perceiveth no agent other than the qualities, and knoweth THAT which is higher than the qualities, he entereth into My Nature:",
+      "printedPages": [
+        205
+      ],
+      "sourceLeaves": [
+        215
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnote p205 Gunas. Small-cap THAT uppercase; source terminal colon retained. Historical Nature renders मद्भावम्."
+    },
+    "gita-14-20": {
+      "sourceSha256": "f616636de088a0290d8f9eef983271cb72e3df5124460534605c7ea97f13cd29",
+      "text": "When the dweller in the body hath crossed over these three qualities, whence all bodies have been produced, liberated from birth, death, old age and sorrow, he drinketh the nectar of immortality.",
+      "printedPages": [
+        205
+      ],
+      "sourceLeaves": [
+        215
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnotes p205: Gunas; The Amrita. Historical nectar of immortality renders अमृतम्; no physical or medical promise implied."
+    },
+    "gita-14-21": {
+      "sourceSha256": "e9ed80e3e3ac2687ee776d50dac16b3f61c84678297e235a7d8992fc5ab6f97b",
+      "text": "Arjuna said: What are the marks of him who hath crossed over the three qualities, O Lord? How acteth he, and how doth he go beyond these three qualities?",
+      "printedPages": [
+        205,
+        206
+      ],
+      "sourceLeaves": [
+        215,
+        216
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Sanskrit p205, English and speaker p206; repeated Gunas footnote markers omitted from text."
+    },
+    "gita-14-22": {
+      "sourceSha256": "b28fad8315f6ad8ad92892c17bb97db2cc9ec9d98c50b52294f89caf8a1cca1f",
+      "text": "The Blessed Lord said: He, O Pândava, who hateth not radiance, nor outgoing energy, nor even delusion, when present, nor longeth after them, absent;",
+      "printedPages": [
+        206
+      ],
+      "sourceLeaves": [
+        216
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Separate printed speaker heading. Source terminal semicolon retained."
+    },
+    "gita-14-23": {
+      "sourceSha256": "1f47409b91026d25b1ebf729264b7f8c2491434cb36746afc0a10381be23b22c",
+      "text": "He who, seated as a neutral, is unshaken by the qualities; who, saying, “The qualities revolve,” standeth apart immovable.",
+      "printedPages": [
+        206
+      ],
+      "sourceLeaves": [
+        216
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnote p206 Gunas. Typographic quotation marks normalized and printed inner whitespace normalized."
+    },
+    "gita-14-24": {
+      "sourceSha256": "81d8df95ea01b65fb5cb7b9dba084feda5b3050402be56276cca1d8a68534d52",
+      "text": "Balanced in pleasure and pain, self-reliant, to whom a lump of earth, a rock and gold are alike, the same to loved and unloved, firm, the same in censure and in praise,",
+      "printedPages": [
+        207
+      ],
+      "sourceLeaves": [
+        217
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Historical loved and unloved for प्रियाप्रियो (pleasant and unpleasant/dear and not dear); comma continues 14.25."
+    },
+    "gita-14-25": {
+      "sourceSha256": "5aaa4b12539e6badd4f266391ea4d13e12e65cc7d81e9181750dc42340c448af",
+      "text": "The same in honour and ignominy, the same to friend and foe, abandoning all undertakings—he is said to have crossed over the qualities.",
+      "printedPages": [
+        207
+      ],
+      "sourceLeaves": [
+        217
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnote p207 Gunas; source dash retained. Abandoning all undertakings is source rendering, not an instruction to abandon necessary care or duties."
+    },
+    "gita-14-26": {
+      "sourceSha256": "f5577474f5a4e51c23324f6fdee0fe97f91ad5c99a94a3b2e741f8a7b09e5766",
+      "text": "And he who serveth Me exclusively by the Yoga of devotion, he, crossing beyond the qualities, he is fit to become the ETERNAL.",
+      "printedPages": [
+        207
+      ],
+      "sourceLeaves": [
+        217
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnote p207 Gunas. Exclusively renders अव्यभिचारेण (unwavering); historical become ETERNAL theological rendering. Canonical भक्ितयोगेन typography unchanged; print भक्तियोगेन."
+    },
+    "gita-14-27": {
+      "sourceSha256": "3d1744f7d8a157df717afa46c5f6044ded8b316c0b09680f44b6d2e6216f1ae5",
+      "text": "For I am the abode of the ETERNAL, and of the indestructible nectar of immortality, of immemorial righteousness, and of unending bliss.",
+      "printedPages": [
+        208
+      ],
+      "sourceLeaves": [
+        218
+      ],
+      "reviewId": "besant-1922-chapter-14",
+      "editionNote": "Footnote p208 Dharma; unending bliss is historical interpretive rendering of एकान्तिक सुख. Separate colophon THE YOGA OF SEPARATION FROM THE THREE QUALITIES, p208, excluded."
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-6",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-6-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 87–102. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 36 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "0ef9dc74fcf91aa7f3cbd98331f10e7002f502f2e4a12ae54998fb7b6ce32f0e"
+  },
+  "translations": {
+    "gita-6-1": {
+      "sourceSha256": "4705a74eaab1675f164b7cf32c651a571cdd3d9d848dc93168245e4b5c70821b",
+      "text": "The Blessed Lord said: He that performeth such action as his duty, independently of the fruit of action, he is an ascetic, he is a Yogî, not he that is without fire, and without rites.",
+      "printedPages": [
+        87
+      ],
+      "sourceLeaves": [
+        97
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Historical footnote printed p87: The ascetic, the Sannyâsî, lights no sacrificial fire and performs no sacrifices nor ceremonies; but merely to omit these, without true renunciation, is not to be a real ascetic."
+    },
+    "gita-6-2": {
+      "sourceSha256": "7d576a6279401145d5ccb73b70eaf77bf1d898b39dbe57cf86e7211ebb77b0f2",
+      "text": "That which is called renunciation, know thou that as yoga, O Pândava; nor doth any one become a Yogî with the formative will unrenounced.",
+      "printedPages": [
+        87
+      ],
+      "sourceLeaves": [
+        97
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote printed p87: Sankalpa, the imaginative faculty that makes plans for the future."
+    },
+    "gita-6-3": {
+      "sourceSha256": "079f3cbc1a091fce3906bd52ed8a8f75630e9e2035c803efc0884be800c8eb93",
+      "text": "For a Sage who is seeking Yoga, action is called the means; for the same Sage, when he is enthroned in yoga, serenity is called the means.",
+      "printedPages": [
+        88
+      ],
+      "sourceLeaves": [
+        98
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-4": {
+      "sourceSha256": "f81ede0de2e8ab0d4ce03e3c0f287028109174b0bae13e644d1c3f3f447e4ab2",
+      "text": "When a man feeleth no attachment either for the objects of sense or for actions, renouncing the formative will, then, he is said to be enthroned in yoga.",
+      "printedPages": [
+        88
+      ],
+      "sourceLeaves": [
+        98
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote printed p88: Sankalpa."
+    },
+    "gita-6-5": {
+      "sourceSha256": "b3a46452abaeda97530ca1db21fe9a7e05f3a82e0b83f208bcc5d8b6fc763946",
+      "text": "Let him raise the self by the SELF and not let the self become depressed; for verily is the SELF the friend of the self, and also the SELF the self’s enemy;",
+      "printedPages": [
+        88
+      ],
+      "sourceLeaves": [
+        98
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Printed terminal semicolon preserved."
+    },
+    "gita-6-9": {
+      "sourceSha256": "3e098a7d19d21dfabdad0da6be9b91faff7cded959970766052db61b98506534",
+      "text": "He who regards impartially lovers, friends, and foes, strangers, neutrals, foreigners and relatives, also the righteous and unrighteous, he excelleth.",
+      "printedPages": [
+        90
+      ],
+      "sourceLeaves": [
+        100
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Historical wording foreigners for द्वेष्य reflects editor’s interpretive choice; note does not claim literal equivalence."
+    },
+    "gita-6-10": {
+      "sourceSha256": "5266c246af515adc693eac2e0a59d8c956d82963b28f0ff9f5fbeaf4e5f0b7ff",
+      "text": "Let the Yogî constantly engage himself in yoga, remaining in a secret place by himself, with thought and self subdued, free from hope and greed.",
+      "printedPages": [
+        90
+      ],
+      "sourceLeaves": [
+        100
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-14": {
+      "sourceSha256": "2ec3ca60084562206839b0c18cc94a1437f3e2478d3747c4bc8f9999b4f8d301",
+      "text": "The self serene, fearless, firm in the vow of the Brahmachâri, the mind controlled, thinking on Me, harmonised, let him sit aspiring after Me.",
+      "printedPages": [
+        91,
+        92
+      ],
+      "sourceLeaves": [
+        101,
+        102
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnotes p92: A Brahmachârî is a man who is keeping the vow of continence, a celibate. Manah."
+    },
+    "gita-6-15": {
+      "sourceSha256": "4c9b7f7ad72730095289085d5811a96329ac435ef03bf08c49c2427fca482451",
+      "text": "The Yogî ever united thus with the SELF, with the mind controlled, goeth to Peace, to the supreme Bliss that abideth in Me.",
+      "printedPages": [
+        92
+      ],
+      "sourceLeaves": [
+        102
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnotes p92: Manah. Nirvana."
+    },
+    "gita-6-16": {
+      "sourceSha256": "ba3c8e183ffa58f889555419a455c8bc6fe2e90433f59bdce9a4bb401be04312",
+      "text": "Verily yoga is not for him who eateth too much, nor who abstaineth to excess, nor who is too much addicted to sleep, nor even to wakefulness, O Arjuna.",
+      "printedPages": [
+        92
+      ],
+      "sourceLeaves": [
+        102
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-17": {
+      "sourceSha256": "e01842784f1870830b47f981d9a7a66168b9bd14114fc5a12959e2d2182cab14",
+      "text": "Yoga killeth out all pain for him who is regulated in eating and amusement, regulated in performing actions, regulated in sleeping and waking.",
+      "printedPages": [
+        92,
+        93
+      ],
+      "sourceLeaves": [
+        102,
+        103
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Historical phrasing is scripture translation, not medical efficacy claim."
+    },
+    "gita-6-18": {
+      "sourceSha256": "47bab30aecee517dc0b453a045bc7b2e65e0a53fe13aa81383cda89461ca991d",
+      "text": "When his subdued thought is fixed on the SELF, free from longing after all desirable things, then it is said, “he is harmonised.”",
+      "printedPages": [
+        93
+      ],
+      "sourceLeaves": [
+        103
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Faint print but “said” and “harmonised” contextually legible."
+    },
+    "gita-6-20": {
+      "sourceSha256": "8edbb06ff7258042620293754856f15aafbf9f86e86c44121fadfe63f4048423",
+      "text": "That in which the mind finds rest, quieted by the practice of yoga: that in which he, seeing the SELF by the SELF, in the SELF is satisfied;",
+      "printedPages": [
+        93
+      ],
+      "sourceLeaves": [
+        103
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-21": {
+      "sourceSha256": "d70e3c8bd03e7bf240b89c62beeae73eb1e9cbb96fa73b3da3f0e62bc5fea330",
+      "text": "That in which he findeth the supreme delight which the Reason can grasp beyond the senses, wherein established he moveth not from the Reality;",
+      "printedPages": [
+        94
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Print यत्तद् बुद्धि and चैवाऽयं versus canonical joined यत्तद्बुद्धि and चैवायं (spacing/avagraha). Footnote p94: Buddhi."
+    },
+    "gita-6-22": {
+      "sourceSha256": "5537cb4f58c8904f324e3a4865ec6dc393f27895facc173374229c987b0f45f3",
+      "text": "Which, having obtained, he thinketh there is no greater gain beyond it; wherein, established, he is not shaken even by heavy sorrow;",
+      "printedPages": [
+        94
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-23": {
+      "sourceSha256": "a30d58781ad0d1168e127f394bdf7380730813081a5c8d418a13be4454179574",
+      "text": "That should be known by the name of yoga, this disconnection from the union with pain. This yoga must be clung to with a firm conviction and with undesponding mind.",
+      "printedPages": [
+        94
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p94: Chetah."
+    },
+    "gita-6-24": {
+      "sourceSha256": "23693489dfc95f324cd4146835b6002b7a965edc5037473c59e568a59715c657",
+      "text": "Abandoning without reserve all desires born of the imagination, by the mind curbing in the aggregate of the senses on every side,",
+      "printedPages": [
+        95
+      ],
+      "sourceLeaves": [
+        105
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnotes p95: Sankalpa. Manah."
+    },
+    "gita-6-26": {
+      "sourceSha256": "f5ae5bbee2391dc60a0dffef21f0fada3fc4714202995aec2471bb4a9ac66b47",
+      "text": "As often as the wavering and unsteady mind goeth forth, so often reining it in, let him bring it under the control of the SELF.",
+      "printedPages": [
+        95
+      ],
+      "sourceLeaves": [
+        105
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p95: Manah."
+    },
+    "gita-6-27": {
+      "sourceSha256": "385cb5c3259e08c4f1c5bdfc648194da260f6a1a78078ba5718c752926fd7605",
+      "text": "Supreme joy is for this Yogi whose mind is peaceful, whose passion-nature is calmed, who is sinless and of the nature of the ETERNAL.",
+      "printedPages": [
+        95,
+        96
+      ],
+      "sourceLeaves": [
+        105,
+        106
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p95: Manah."
+    },
+    "gita-6-28": {
+      "sourceSha256": "1790c8a3a89f14cf89fdeda94e9c5ce37d8331b775835e8e745ac84baa291d9f",
+      "text": "The Yogî who thus, ever harmonising the self, hath put away sin, he easily enjoyeth the infinite bliss of contact with the ETERNAL.",
+      "printedPages": [
+        96
+      ],
+      "sourceLeaves": [
+        106
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Print सदाऽऽत्मानं separated before avagraha and अत्यन्तं-सुखम् with dash; canonical continuous typography."
+    },
+    "gita-6-29": {
+      "sourceSha256": "45d54e0c2f871890a92ca5b99e02bb8242d346074a2f305d0cc44bfd681be503",
+      "text": "The self, harmonised by yoga, seeth the SELF abiding in all beings, all beings in the SELF; everywhere he seeth the same.",
+      "printedPages": [
+        96
+      ],
+      "sourceLeaves": [
+        106
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-30": {
+      "sourceSha256": "a6b172f633929c3e2de9bc110edbb50c586ba4c99db29cd9351edb6d078a5d4c",
+      "text": "He who seeth Me everywhere, and seeth everything in Me, of him will I never lose hold, and he shall never lose hold of Me,",
+      "printedPages": [
+        96
+      ],
+      "sourceLeaves": [
+        106
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Visible terminal comma retained rather than silently changing punctuation."
+    },
+    "gita-6-31": {
+      "sourceSha256": "803bffdfe1b0acf6ee82ff2ee6e33dedcfa49215ae0bb76f3042044bf35daa16",
+      "text": "He who, established in unity, worshippeth Me abiding in all beings, that Yogi liveth in Me, whatever his mode of living.",
+      "printedPages": [
+        97
+      ],
+      "sourceLeaves": [
+        107
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-32": {
+      "sourceSha256": "2afe4d9aaebf87f34b1a48cd208f31a8c6821cb40649c4dcbec1134d882ac92c",
+      "text": "He who, through the likeness of the SELF, O Arjuna, seeth equality in everything, whether pleasant or painful, he is considered a perfect Yogî.",
+      "printedPages": [
+        97
+      ],
+      "sourceLeaves": [
+        107
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Print स योगी versus canonical सः योगी, sandhi difference. Footnote p97: The same SELF shining in the heart of each."
+    },
+    "gita-6-34": {
+      "sourceSha256": "db13380c78f165efcfeb6ee7fc88e41c9aced57f01e6b1de3bbaf4de734175a2",
+      "text": "For the mind is verily restless, O Krishna; it is impetuous, strong and difficult to bend. I deem it as hard to curb as the wind.",
+      "printedPages": [
+        98
+      ],
+      "sourceLeaves": [
+        108
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p98: Manah. Print तस्याऽहं versus canonical तस्याहं (avagraha)."
+    },
+    "gita-6-36": {
+      "sourceSha256": "ada7d661ebca0ad1da0d6f43501295398b863acd9b275194e468502b07ff95c7",
+      "text": "Yoga is hard to attain, methinks, by a self that is uncontrolled; but by the SELF-controlled it is attainable by properly directed energy.",
+      "printedPages": [
+        98
+      ],
+      "sourceLeaves": [
+        108
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-37": {
+      "sourceSha256": "188f5f9d372f100c67e0632e4941f79ed3877bdb869237a3f9eddb6228e38e21",
+      "text": "Arjuna said: He who is unsubdued but who possesseth faith, with the mind wandering away from yoga, failing to attain perfection in yoga, what path doth he tread, O Krishna?",
+      "printedPages": [
+        99
+      ],
+      "sourceLeaves": [
+        109
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p99: Manah."
+    },
+    "gita-6-38": {
+      "sourceSha256": "f8b1f854d9eeb950d2538dc221b14aca86c32ceec9ca6845a591a5f936c5a1a5",
+      "text": "Fallen from both, is he destroyed like a rent cloud, unsteadfast, O mighty-armed, deluded in the path of the ETERNAL?",
+      "printedPages": [
+        99
+      ],
+      "sourceLeaves": [
+        109
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-39": {
+      "sourceSha256": "8da1401bbb9badb8dc7c32c1e714c4d2ca0446235b97c754ebdfeb07bb72fafa",
+      "text": "Deign, O Krishna, to completely dispel this doubt of mine; for there is none to be found save Thyself able to destroy this doubt.",
+      "printedPages": [
+        99,
+        100
+      ],
+      "sourceLeaves": [
+        109,
+        110
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-40": {
+      "sourceSha256": "ffd7a1acc9cd99d98b7f4fe36356f48a1c3ac2f2589231616fad12620b3b09fb",
+      "text": "The Blessed Lord said: O son of Prithâ, neither in this world nor in the life to come is there destruction for him; never doth any who worketh righteousness, O beloved, tread the path of woe.",
+      "printedPages": [
+        100
+      ],
+      "sourceLeaves": [
+        110
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Print कश्चिद् versus canonical कश्िचद्; vowel sign placement in canonical; unchanged."
+    },
+    "gita-6-41": {
+      "sourceSha256": "28ac99dabbb98ba7d50e951eef3c407ae73b745953df69709081fe1b3e382e07",
+      "text": "Having attained to the worlds of the pure-doing, and having dwelt there for immemorial years, he who fell from yoga is reborn in a pure and blessed house;",
+      "printedPages": [
+        100
+      ],
+      "sourceLeaves": [
+        110
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-42": {
+      "sourceSha256": "8b8c2173615ba3c9ce5e54cc2f8c1ec9096ff99a6d1c7720ce1f8833933b885c",
+      "text": "Or he may even be born into a family of wise Yogîs; but such a birth as that is most difficult to obtain in this world.",
+      "printedPages": [
+        100,
+        101
+      ],
+      "sourceLeaves": [
+        110,
+        111
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-44": {
+      "sourceSha256": "9e8d1e33fdd3fe769ba067aa01d45ed7fb93f54a97dc347302b0f267c1762c7a",
+      "text": "By that former practice he is irresistibly swept away. Only wishing to know yoga, even the seeker after yoga goeth beyond the Brâhmic world;",
+      "printedPages": [
+        101
+      ],
+      "sourceLeaves": [
+        111
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Footnote p101 on Brâhmic world: The Vedas. Historical interpretive rendering retained, not substituted with a modern translation of शब्दब्रह्म."
+    },
+    "gita-6-45": {
+      "sourceSha256": "c93b5716e8dd99df52890769ed418420e2d4cc4f98e8ed96f81e6e05365b0d44",
+      "text": "But the Yogî, labouring with assiduity, purified from sin, fully perfected through manifold births, he reacheth the supreme goal.",
+      "printedPages": [
+        101,
+        102
+      ],
+      "sourceLeaves": [
+        111,
+        112
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-46": {
+      "sourceSha256": "dbb1989900d13af8ec0599b3a8754a30ff025f7aa859e10812b19c5b2b1a68fe",
+      "text": "The Yogî is greater than the ascetics; he is thought to be greater than even the wise; the Yogî is greater than the men of action; therefore become thou a Yogî, O Arjuna!",
+      "printedPages": [
+        102
+      ],
+      "sourceLeaves": [
+        112
+      ],
+      "reviewId": "besant-1922-chapter-6"
+    },
+    "gita-6-47": {
+      "sourceSha256": "40d76591d7ce3411e65a4170a6e11dc486756db1bb23e4cfffca0af98ca04bfb",
+      "text": "And among all Yogîs, he who, full of faith, with the inner SELF abiding in Me, adoreth Me, he is considered by Me to be the most completely harmonised.",
+      "printedPages": [
+        102
+      ],
+      "sourceLeaves": [
+        112
+      ],
+      "reviewId": "besant-1922-chapter-6",
+      "editionNote": "Separate unnumbered colophon printed p102, THE YOGA OF SELF-SUBDUAL; not a numbered verse."
+    }
+  }
+}

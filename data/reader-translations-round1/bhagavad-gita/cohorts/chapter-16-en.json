@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-16",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-16-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 218–226. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 16 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "13843f187e8b4f151375f49472e78afd1ab38e702254f06b65667caea67448fb"
+  },
+  "translations": {
+    "gita-16-1": {
+      "sourceSha256": "2a1c736232251d37ee5b26516d6881adfa4053d5fead7e7941ace9c3241681e2",
+      "text": "The Blessed Lord said: Fearlessness, cleanness of life, steadfastness in the Yoga of wisdom, almsgiving, self-restraint and sacrifice and study of the Scriptures, austerity and straightforwardness,",
+      "printedPages": [
+        218
+      ],
+      "sourceLeaves": [
+        228
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Separate printed speaker heading. Cleanness of life for सत्त्वसंशुद्धिः is historical interpretation; comma continues into 16.2 and 16.3."
+    },
+    "gita-16-3": {
+      "sourceSha256": "21ddd5b18dc3ac723dbce9a46c4e40fca42b9d380ac8b4a87e3196453e089060",
+      "text": "Vigour, forgiveness, fortitude, purity, absence of envy and pride—these are his who is born with the divine properties, O Bhârata.",
+      "printedPages": [
+        218,
+        219
+      ],
+      "sourceLeaves": [
+        228,
+        229
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Sanskrit on p218 and English on p219. Absence of envy and pride reflects historical interpretation of अद्रोहो नातिमानिता; completes list."
+    },
+    "gita-16-4": {
+      "sourceSha256": "4f3e52e12c776864ae2cda8981b28b6cad81fb00969f011bd9eba36f2169ff0e",
+      "text": "Hypocrisy, arrogance and conceit, wrath and also harshness and unwisdom are his who is born; O Pârtha, with demoniacal properties.",
+      "printedPages": [
+        219
+      ],
+      "sourceLeaves": [
+        229
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Footnote p219: Asuric; the Asuras were the enemies of the Suras or Gods. Historical demoniacal refers to a category in this text, not to a modern people, religion or identity. Source appears to print a semicolon after born."
+    },
+    "gita-16-5": {
+      "sourceSha256": "137a9a9d99147a3cdafd7450dfbd71219e29d915d9bcd0533461c9cc03f51dcd",
+      "text": "The divine properties are deemed to be for liberation, the demoniacal for bondage. Grieve not, thou art born with divine properties, O Pândava.",
+      "printedPages": [
+        219
+      ],
+      "sourceLeaves": [
+        229
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical divine/demoniacal describes properties in this teaching; not a basis for categorizing living people."
+    },
+    "gita-16-10": {
+      "sourceSha256": "d297d0828b27edcd437d0def610d9320e434053c837e314ef13eb8e7c8c500ba",
+      "text": "Surrendering themselves to insatiable desires, possessed with vanity, conceit and arrogance, holding evil ideas through delusion, they engage in action with impure resolves.",
+      "printedPages": [
+        221
+      ],
+      "sourceLeaves": [
+        231
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical evil ideas (असद्ग्राहान्) and impure resolves (अशुचिव्रताः) retained as moral teaching in context, not applied to a modern group."
+    },
+    "gita-16-11": {
+      "sourceSha256": "dc0d9600361aa877524697708af6adcd593d7e7f3a26046fd4183ec27bbfcab3",
+      "text": "Giving themselves over to unmeasured thought whose end is death, regarding the gratification of desires as the highest, feeling sure that this is all,",
+      "printedPages": [
+        221
+      ],
+      "sourceLeaves": [
+        231
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Whose end is death renders प्रलयान्ताम् historically. Canonical निश्िचताः typographic form retained; printed निश्चिताः. Terminal comma links 16.12."
+    },
+    "gita-16-12": {
+      "sourceSha256": "4dd027892df10f7a1475c0d2d6e437768c25cba13f71d0e5b54f4435322124dd",
+      "text": "Held in bondage by a hundred ties of expectation, given over to lust and anger, they strive to obtain by unlawful means hoards of wealth for sensual enjoyments.",
+      "printedPages": [
+        222
+      ],
+      "sourceLeaves": [
+        232
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical unlawful means renders अन्यायेन, not a legal determination about any modern factual situation."
+    },
+    "gita-16-13": {
+      "sourceSha256": "b420f7693974e63e4b242f7a645fccdceeb891a04f6b94be3863654d2c739cd2",
+      "text": "“This to-day by me hath been won, that purpose I shall gain; this wealth is mine already, and also this shall be mine in future.",
+      "printedPages": [
+        222
+      ],
+      "sourceLeaves": [
+        232
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Printed opening quotation retained, not closed; continues as multi-verse quotation through 16.15. Describes a criticized attitude rather than advice."
+    },
+    "gita-16-14": {
+      "sourceSha256": "2daf700f3bc2760a4e8d14f9c3322da9b818c5b3135e296193c1646dd59e4776",
+      "text": "“I have slain this enemy, and others also I shall slay. I am the Lord, I am the enjoyer, I am perfect, powerful, happy;",
+      "printedPages": [
+        222
+      ],
+      "sourceLeaves": [
+        232
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Printed new opening quotation and terminal semicolon retained; continuation of criticized voice, not an instruction or endorsement of violence."
+    },
+    "gita-16-15": {
+      "sourceSha256": "e5a58bb13ce033f63813710517a9e5feff6113fca9d421ab85c8b883345b73c8",
+      "text": "“I am wealthy, well-born; what other is there that is like unto me? I will sacrifice, I will give alms, I will rejoice.” Thus deluded by unwisdom,",
+      "printedPages": [
+        222,
+        223
+      ],
+      "sourceLeaves": [
+        232,
+        233
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Sanskrit p222 and English p223. Printed quotation closes mid-verse. Historical well-born reflects wording in criticized speaker’s claim; not ranking human worth."
+    },
+    "gita-16-16": {
+      "sourceSha256": "b6a489ea6d386dffa96f3520c20fdb03624276aa09d97caf5434cd22e5cc6330",
+      "text": "Bewildered by numerous thoughts, enmeshed in the web of delusion, addicted to the gratification of desire, they fall downwards into a foul hell.",
+      "printedPages": [
+        223
+      ],
+      "sourceLeaves": [
+        233
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical foul hell renders नरकेऽशुचौ; religious teaching, not an empirical proposition."
+    },
+    "gita-16-17": {
+      "sourceSha256": "440de26d38090b0268efefa1e8bd89ffed741c3d3a057831e762a3eeedfc6fdc",
+      "text": "Self-glorifying, stubborn, filled with the pride and intoxication of wealth, they perform lip-sacrifices for ostentation, contrary to scriptural ordinance.",
+      "printedPages": [
+        223
+      ],
+      "sourceLeaves": [
+        233
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Lip-sacrifices is historical rendering of नामयज्ञैः (sacrifices only in name); not a general evaluation of modern practitioners."
+    },
+    "gita-16-21": {
+      "sourceSha256": "8bba30924ed64a17cadfa90dbd5251024df6a7021b4a37e426a7fb8ea4b827b6",
+      "text": "Triple is the gate of this hell, destructive of the self—lust, wrath, and greed; therefore let man renounce these three.",
+      "printedPages": [
+        224
+      ],
+      "sourceLeaves": [
+        234
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Hell is historical religious imagery; text is a moral exhortation to renounce lust, wrath and greed."
+    },
+    "gita-16-22": {
+      "sourceSha256": "e509ecfd836aa74375fa14b228ae1c089e02f2fe2c1d19f788d8abbfc5ff20de",
+      "text": "A man liberated from these three gates of darkness, O son of Kunti, accomplisheth his own welfare, and thus reacheth the highest goal.",
+      "printedPages": [
+        225
+      ],
+      "sourceLeaves": [
+        235
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical son of Kunti renders कौन्तेय; highest goal is devotional, not a promised material outcome."
+    },
+    "gita-16-23": {
+      "sourceSha256": "292d1d69e894b93b2a6e1d3f18fec79f51a1f76812db90b611f04ff5cc49d950",
+      "text": "He who, having cast aside the ordinances of the Scriptures, followeth the promptings of desire, attaineth not to perfection, nor happiness, nor the highest goal.",
+      "printedPages": [
+        225
+      ],
+      "sourceLeaves": [
+        235
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "Historical Scriptures and ordinances are theological context, not a modern legal ruling."
+    },
+    "gita-16-24": {
+      "sourceSha256": "699b2f98c64c8b979f12c82cbb92f6604702ab948acf7ec73818d59820e597bf",
+      "text": "Therefore let the Scriptures be thy authority, in determining what ought to be done, or what ought not to be done. Knowing what hath been declared by the ordinances of the Scriptures, thou oughtest to work in this world.",
+      "printedPages": [
+        225,
+        226
+      ],
+      "sourceLeaves": [
+        235,
+        236
+      ],
+      "reviewId": "besant-1922-chapter-16",
+      "editionNote": "English crosses p225–226; left edge of p225 slightly cropped but text continuity clear. Separate colophon THE YOGA OF DIVISION BETWEEN THE DIVINE AND THE DEMONIACAL p226; excluded. Scriptural authority is source-specific religious guidance, not modern legal authority."
+    }
+  }
+}
