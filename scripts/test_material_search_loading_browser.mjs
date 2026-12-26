@@ -235,16 +235,18 @@ try {
   }}finally{await direct.close();}
   const journeys=await context({serviceWorkers:'block'}),jp=await journeys.newPage(),seen=[],jerrors=[];
   jp.on('request',r=>seen.push(new URL(r.url()).pathname));jp.on('pageerror',e=>jerrors.push(e.message));
-  const navigate=async(p,path,marker)=>{await p.evaluate(url=>{const a=document.createElement('a');a.id='route-feature-qa';a.href=url;a.textContent='Route qualification';document.querySelector('.md-content__inner').append(a);},base+path);await p.locator('#route-feature-qa').click();await p.waitForURL(base+path);await p.locator(marker).waitFor({state:'attached'});};
+  let navOrigin;
+  const navigate=async(p,path,marker)=>{await p.evaluate(url=>{const a=document.createElement('a');a.id='route-feature-qa';a.href=url;a.textContent='Route qualification';document.querySelector('.md-content__inner').append(a);},base+path);await p.locator('#route-feature-qa').click();await p.waitForURL(base+path);await p.locator(marker).waitFor({state:'attached'});assert.equal(await p.evaluate(()=>performance.timeOrigin),navOrigin,'expected Material instant navigation to '+path);};
   try{
     await jp.goto(base+'find/',{waitUntil:'load'});await jp.waitForFunction(()=>!!window.document$&&performance.getEntriesByType('resource').some(e=>e.name.endsWith('/sitemap.xml')&&e.responseEnd>0));
     assert(!seen.some(u=>featureFiles.some(n=>u.endsWith('/'+n))),'cold unrelated route requests no feature module');
     await jp.evaluate(()=>{window.__routeFeatureLoads=[];document.addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')window.__routeFeatureLoads.push(e.target.src)},true)});
-    const origin=await jp.evaluate(()=>performance.timeOrigin);
-    let release,started;const gate=new Promise(r=>release=r),first=new Promise(r=>started=r);
+    const origin=await jp.evaluate(()=>performance.timeOrigin);navOrigin=origin;
+    let release,started,pending;const gate=new Promise(r=>release=r),first=new Promise(r=>started=r);
     const routePattern='**/javascripts/abp-ask-library.js';
-    await jp.route(routePattern,async route=>{started();await gate;return route.continue();});
-    try{await navigate(jp,featureRoutes[0],featureRoots[0]);await first;await navigate(jp,'find/','#abp-q');await navigate(jp,featureRoutes[0],featureRoots[0]);assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[0])).length,1);}finally{release();await jp.unroute(routePattern);}
+    const handler=route=>{pending=(async()=>{await gate;await route.continue();})();started();return pending;};
+    await jp.route(routePattern,handler);
+    try{await navigate(jp,featureRoutes[0],featureRoots[0]);let timer;try{await Promise.race([first,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('feature request was not intercepted')),15000);})]);}finally{clearTimeout(timer);}await navigate(jp,'find/','#abp-q');await navigate(jp,featureRoutes[0],featureRoots[0]);assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[0])).length,1);}finally{release();if(pending)await pending;await jp.unroute(routePattern,handler);}
     await jp.locator('[data-ask-library][data-ready]').waitFor();await act(jp,0);
     const pattern='**/javascripts/abp-directory.js';await jp.route(pattern,r=>r.abort());
     await navigate(jp,featureRoutes[1],featureRoots[1]);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).waitFor();await jp.unroute(pattern);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).click();await jp.locator('.abp-directory[data-ready]').waitFor();await act(jp,1);
