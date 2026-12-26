@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1", HDC_CINEMATIC_REVIEW="1", HDC_ROUND1
 from hooks.reader_books import load_books, pages, render, saved_passage_index, addition_assets, contents
 from hooks.reader_corpus_level10 import PA, ML, SPECS, validate, supplement
 from hooks.reader_translations import review_inventory
-books_all=load_books()
+books_current=load_books()
+assert len(books_current)==33 and books_current[-1]["id"]=="maitri-upanishad-muller-1884"
+books_all=books_current[:-1]
 assert len(books_all)==32 and books_all[-1]["id"]=="sanatsujatiya-telang-1882" and [b["id"] for b in books_all[-7:-1]]==["kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884"]
 books=books_all[:-7]
 assert len(books)==25 and [b["id"] for b in books[-2:]]==[PA,ML]

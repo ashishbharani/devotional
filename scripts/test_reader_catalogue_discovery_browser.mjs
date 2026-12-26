@@ -68,10 +68,16 @@ try {
       assert.equal(muller.language,'en');
       assert.deepEqual(muller.translations,[]);
     }
+    const maitri=metadata.find(row=>row.id==='maitri-upanishad-muller-1884');
+    assert.ok(maitri,"Maitri historical English edition must be discoverable");
+    assert.equal(maitri.language,"en");
+    assert.deepEqual(maitri.translations,[]);
     const telang=metadata.find(row=>row.id==='sanatsujatiya-telang-1882');
     assert.ok(telang,'Telang historical English edition must be discoverable');
     assert.equal(telang.language,'en');
     assert.deepEqual(telang.translations,[]);
+    await input.fill('Maitri Müller');
+    assert.deepEqual(await ids(page),['maitri-upanishad-muller-1884']);
     await input.fill('Sanatsujatiya Telang');
     assert.deepEqual(await ids(page),['sanatsujatiya-telang-1882']);
     await input.fill('Gītā');

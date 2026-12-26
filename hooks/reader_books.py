@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
 ADDITIONS = ROOT / "data" / "reader-additions"
-HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884, "sanatsujatiya-telang-1882": 1882}
+HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884, "sanatsujatiya-telang-1882": 1882, "maitri-upanishad-muller-1884": 1884}
 UNNUMBERED_HISTORICAL_ENGLISH = frozenset({"sanatsujatiya-telang-1882"})
 
 
@@ -208,6 +208,8 @@ def load_books():
             from hooks.reader_corpus_muller1884 import validate
         elif slug == "sanatsujatiya-telang-1882":
             from hooks.reader_corpus_telang1882 import validate
+        elif slug == "maitri-upanishad-muller-1884":
+            from hooks.reader_corpus_maitri1884 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -517,6 +519,8 @@ def contents(book):
         else:
             out.append(f'<p>Read all {count} numbered English translation passages as printed in {HISTORICAL_ENGLISH[book["id"]]}. '
                        'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
+    if book["id"] == "maitri-upanishad-muller-1884":
+        out.append('<p>All seven prapâthakas are included. The translator notes that VI and VII are regarded as supplementary in the commentator’s tradition, and that his historical rendering is often tentative. Chapter VI continues on a second reading page.</p>')
     if book["id"] == "shvetashvatara-upanishad" and "shvetashvatara-upanishad-muller-1884" in addition_metadata():
         out.append('<p><a href="../shvetashvatara-upanishad-muller-1884/">Read Müller’s separate 1884 historical English translation</a>. Numbering follows its own edition.</p>')
     if book["id"] == "shvetashvatara-upanishad-muller-1884":
@@ -986,6 +990,9 @@ def render(book, page, all_pages, meanings=None):
             source += print_credit(book, passage)
         elif book["id"] == "sanatsujatiya-telang-1882":
             from hooks.reader_corpus_telang1882 import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "maitri-upanishad-muller-1884":
+            from hooks.reader_corpus_maitri1884 import passage_credit as print_credit
             source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"
