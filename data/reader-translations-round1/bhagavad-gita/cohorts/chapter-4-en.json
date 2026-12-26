@@ -1,0 +1,474 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-4",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-4-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, October 1922, printed pp. 61–75. Public-domain historical English translation; verse labels and layout normalized. The owner approved the 38 candidate passages with historical notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "0bbf6bca5aa3ab04be9ea90b902c5ccb47607effcba3f2f723d769b38801ad5f"
+  },
+  "translations": {
+    "gita-4-1": {
+      "sourceSha256": "2a35401350048d58f2312d1f4ead7881be340b42fc9fca35b7aed8f6358a68a1",
+      "text": "The Blessed Lord said: This imperishable yoga I declared to Vivasvân; Vivasvân taught it to Manu; Manu to Ikshvâku told it.",
+      "printedPages": [
+        61
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print विवस्वान्मनवे versus canonical विवस्वान् मनवे; spacing only. Historical transliteration retained."
+    },
+    "gita-4-2": {
+      "sourceSha256": "7267a3b4aecc1aa0b810f26c1c989ada27e4bbc0fdaef525c65a4ecbbe20c9de",
+      "text": "This, handed on down the line, the King-Sages knew. This yoga by great efflux of time decayed in the world, O Parantapa.",
+      "printedPages": [
+        61
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-3": {
+      "sourceSha256": "62024be16da3cea879e02b1e5a156f6cfd8801103b5bdc00b6d9c3d26bbfdfef",
+      "text": "This same ancient yoga hath been to-day declared to thee by Me, for thou art My devotee and My friend; it is the supreme Secret,",
+      "printedPages": [
+        61
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print स एवाऽयं (avagraha) versus canonical स एवायं. Zoom crop shows terminal comma after Secret, retained as printed."
+    },
+    "gita-4-4": {
+      "sourceSha256": "51e03acc1d20049b92f8146b488411714ab8f22b3c72baa12f0ea2bf7647ea98",
+      "text": "Arjuna said: Later was Thy birth, earlier the birth of Vivasvân; how then am I to understand that Thou declaredst it in the beginning?",
+      "printedPages": [
+        62
+      ],
+      "sourceLeaves": [
+        72
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-5": {
+      "sourceSha256": "7e50bfdf888cd809c3e6b05ccfb4004287412d624bfe5bee2af7708de5403c42",
+      "text": "The Blessed Lord said: Many births have been left behind by Me and by thee, O Arjuna. I know them all, but thou knowest not thine, O Parantapa.",
+      "printedPages": [
+        62
+      ],
+      "sourceLeaves": [
+        72
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-6": {
+      "sourceSha256": "332d9c328e073baaaabec918230ba3d0ba7fc225a55e68943d73fd2b66efe2f7",
+      "text": "Though unborn, the imperishable SELF, and also the Lord of all beings, brooding over nature which is Mine own, yet I am born through My own Power.",
+      "printedPages": [
+        62,
+        63
+      ],
+      "sourceLeaves": [
+        72,
+        73
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print सम्भवाम्यात्ममायया versus canonical संभवाम्यात्ममायया, nasal orthography. Source footnote on Mâyâ as power of thought, form, illusion is separate."
+    },
+    "gita-4-7": {
+      "sourceSha256": "ed68f0bb887b6199613fe4c1406e4ade6622fe1c40357fefe552a1861346dc2c",
+      "text": "Whenever there is decay of righteousness, O Bhârata, and there is exaltation of unrighteousness, then I Myself come forth;",
+      "printedPages": [
+        63
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Dharma and Adharma footnotes distinguish historical gloss of righteous/unrighteous conduct."
+    },
+    "gita-4-8": {
+      "sourceSha256": "a7cc0d2ea1edd4e42b82b59d9b71e81fa5ad6f9d28eb64e974850d5e15adf744",
+      "text": "For the protection of the good, for the destruction of evil-doers, for the sake of firmly establishing righteousness, I am born from age to age.",
+      "printedPages": [
+        63
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Historical Dharma footnote. Print सम्भवामि versus canonical संभवामि nasal orthography."
+    },
+    "gita-4-9": {
+      "sourceSha256": "62f9bafff24f744e248c344a5b77f63c6d109d85ecc5e0fdde4a823b2ffe9932",
+      "text": "He who thus knoweth My divine birth and action, in its essence, having abandoned the body, cometh not to birth again, but cometh unto Me, O Arjuna.",
+      "printedPages": [
+        63,
+        64
+      ],
+      "sourceLeaves": [
+        73,
+        74
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-10": {
+      "sourceSha256": "a85921b173c8c7e3bd5303659312847d004ecd661a4c22b16ca9315e6ba46d04",
+      "text": "Freed from passion, fear and anger, filled with Me, taking refuge in Me, purified in the fire of wisdom, many have entered into My Being.",
+      "printedPages": [
+        64
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Tapas footnote: “from tap, blazing like fire.”"
+    },
+    "gita-4-11": {
+      "sourceSha256": "af1c0afdaa32972c5c1daf14568acd8b3ca11d68f64571bfee45421ea5d420a0",
+      "text": "However men approach Me, even so do I welcome them, for the path men take from every side is Mine, O Pârtha.",
+      "printedPages": [
+        64
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-12": {
+      "sourceSha256": "8a9973eb5289046ae43228e22dc23b7e312caf97adeb2720afe6e3b6efb89b1c",
+      "text": "They who long after success in action on earth worship the Shining Ones; for in brief space verily, in this world of men, success is born of action.",
+      "printedPages": [
+        65
+      ],
+      "sourceLeaves": [
+        75
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-13": {
+      "sourceSha256": "b1faa2242a2452a4263133dd4c02f49e6ec4d1de55e7dda12958c8350d6e5230",
+      "text": "The four castes were emanated by Me, by the different distribution of qualities and actions; know Me to be the author of them, though the actionless and inexhaustible.",
+      "printedPages": [
+        65
+      ],
+      "sourceLeaves": [
+        75
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Historical “four castes” translation is an edition-specific witness, not a modern endorsement. Gunas footnote separate."
+    },
+    "gita-4-14": {
+      "sourceSha256": "6c3302eb9c80833424a620b5d1050d3b1d9569d4bb96800944b1921ca5be67ea",
+      "text": "Nor do actions affect Me, nor is the fruit of action desired by Me. He who thus knoweth Me is not bound by actions.",
+      "printedPages": [
+        65
+      ],
+      "sourceLeaves": [
+        75
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-15": {
+      "sourceSha256": "dee40dad67bf05b0faa8f22fad9153e9adf99bcac5020635f436ab0cafca582a",
+      "text": "Having thus known, our forefathers, ever seeking liberation, performed action; therefore do thou also perform action, as did our forefathers in the olden time.",
+      "printedPages": [
+        66
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-16": {
+      "sourceSha256": "ff1b15652e0279b83ea6cab1c343c11a3afbbe21a961f43ef8ed91faf8e55193",
+      "text": "“What is action, what inaction”? Even the wise are herein perplexed. Therefore I will declare to thee the action by knowing which thou shalt be loosed from evil.",
+      "printedPages": [
+        66
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Original question mark after closing quotation retained."
+    },
+    "gita-4-17": {
+      "sourceSha256": "76e995b67639d67d762a3362845b0a6a9825f1699ebdd85fffdb91b86b2c8aaf",
+      "text": "It is needful to discriminate action, to discriminate unlawful action, and to discriminate inaction; mysterious is the path of action.",
+      "printedPages": [
+        66
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-18": {
+      "sourceSha256": "0026b6d1d437835a93dd71594ffe923e8170f33551dc9c56e274166deb87f0f8",
+      "text": "He who seeth inaction in action, and action in inaction, he is wise among men, he is harmonious, even while performing all action.",
+      "printedPages": [
+        67
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print बुद्धिमान्मनुष्येषु compound without space versus canonical बुद्धिमान् मनुष्येषु; spacing."
+    },
+    "gita-4-20": {
+      "sourceSha256": "05ba602b74a70252104ae339fd7eb5cb0a49703d303f03dace3676e4afaaf75f",
+      "text": "Having abandoned attachment to the fruit of action, always content, nowhere seeking refuge, he is not doing anything, although doing actions.",
+      "printedPages": [
+        67
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-21": {
+      "sourceSha256": "90cd57f6bc7fe7efd7d5348477dce89baffb7037e9fec556625f1288bed3da07",
+      "text": "Hoping for naught, his mind and self controlled, having abandoned all greed, performing action by the body alone, he doth not commit sin.",
+      "printedPages": [
+        67,
+        68
+      ],
+      "sourceLeaves": [
+        77,
+        78
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "English spans p67 Sanskrit to p68 English; not lost."
+    },
+    "gita-4-23": {
+      "sourceSha256": "0f7e6b3066d0ede5f7889dfa03499d6c98d01d21a53e4f51ee6b1a691b434935",
+      "text": "Of one with attachment dead, harmonious, with his thoughts established in wisdom, his works sacrifices, all action melts away.",
+      "printedPages": [
+        68
+      ],
+      "sourceLeaves": [
+        78
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Source renders मुक्तस्य “harmonious”; explicit historical interpretive choice, not literal gloss. No change to original Sanskrit."
+    },
+    "gita-4-24": {
+      "sourceSha256": "77b8a7cc2b7a52c31ecd6f11092f11d714b5e0e2ba53985fd512b0309243ec58",
+      "text": "The ETERNAL the oblation, the ETERNAL the clarified butter, are offered in the ETERNAL the fire by the ETERNAL; unto the ETERNAL verily shall he go who in his action meditateth wholly upon the ETERNAL.",
+      "printedPages": [
+        68,
+        69
+      ],
+      "sourceLeaves": [
+        78,
+        79
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "ETERNAL small caps reproduced uppercase throughout. Source footnote on perceiving eternal beneath transitory separate."
+    },
+    "gita-4-25": {
+      "sourceSha256": "9376216b53c4e0c73b7a8e767c3bb051a7c02b1704593c43f46fa8d17cc267d9",
+      "text": "Some Yogis offer up sacrifice to the Shining Ones; others sacrifice only by pouring sacrifice into the fire of the ETERNAL;",
+      "printedPages": [
+        69
+      ],
+      "sourceLeaves": [
+        79
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Source footnote “Literally, divine sacrifice.”"
+    },
+    "gita-4-26": {
+      "sourceSha256": "58d86643f2d5d96edd7f7bd9c61883cda5efea65058937e568769c6d36cb7ad8",
+      "text": "Some pour as sacrifice hearing and the other senses into the fires of restraint; some pour sound and the other objects of sense into the fires of the senses as sacrifice;",
+      "printedPages": [
+        69
+      ],
+      "sourceLeaves": [
+        79
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-27": {
+      "sourceSha256": "5f1f8751d44e1c2394772b4dcea8e6c09c7be6e9c107d704f77215bd132c6f6f",
+      "text": "Others again into the wisdom-kindled fire of union attained by self-control, pour as sacrifice all the functions of the senses and the functions of life;",
+      "printedPages": [
+        70
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-28": {
+      "sourceSha256": "cf091ad83610647f12cf9d1add818225a17946864d3e568b034f0e248a55d6fb",
+      "text": "Yet others the sacrifice of wealth, the sacrifice of austerity, the sacrifice of yoga, the sacrifice of silent reading and wisdom, men concentrated and of effectual vows;",
+      "printedPages": [
+        70
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print तथाऽपरे vs canonical तथापरे; avagraha orthography."
+    },
+    "gita-4-30": {
+      "sourceSha256": "ffa9e461a035bb59171cd74d600f40bf43ae6d4f6f940a75c32bf64cd8ffb68b",
+      "text": "Others regular in food, pour as sacrifice their life-breaths in life-breaths. All these are knowers of sacrifice, and by sacrifice have destroyed their sins.",
+      "printedPages": [
+        71
+      ],
+      "sourceLeaves": [
+        81
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-31": {
+      "sourceSha256": "a84956bef1b630a5a02ff0fe4152c681c1b80be52c56c356571676d00c2ecc8b",
+      "text": "The eaters of the life-giving remains of sacrifice go to the changeless ETERNAL. This world is not for the non-sacrificer, much less the other, O best of the Kurus.",
+      "printedPages": [
+        71
+      ],
+      "sourceLeaves": [
+        81
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Canonical कुतो़ऽन्यः contains extra nukta not visible in print. Historical Amrita explanatory footnote not part of numbered body."
+    },
+    "gita-4-32": {
+      "sourceSha256": "0cebbc2fbe640c809b45e93991e09567034c13db41971ce61465626715c519ef",
+      "text": "Many and various sacrifices are thus spread out before the ETERNAL. Know thou that all these are born of action, and thus knowing thou shalt be free.",
+      "printedPages": [
+        72
+      ],
+      "sourceLeaves": [
+        82
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Alternative “In the Vedas” in original footnote, not substituted."
+    },
+    "gita-4-33": {
+      "sourceSha256": "7d2a54b5a7513a51a7ccd1c0d31f5b9bdd3d6532be088c002e2435bd2d1f9a03",
+      "text": "Better than the sacrifice of any objects is the sacrifice of wisdom, O Parantapa. All actions in their entirety, O Pârtha, culminate in wisdom.",
+      "printedPages": [
+        72
+      ],
+      "sourceLeaves": [
+        82
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-34": {
+      "sourceSha256": "84dd05aea3c3d10d8bb2cefedcdc79978fb68d919be633efcc4f67eff8aa5401",
+      "text": "Learn thou this by discipleship, by investigation, and by service. The wise, the seers of the essence of things, will instruct thee in wisdom.",
+      "printedPages": [
+        72,
+        73
+      ],
+      "sourceLeaves": [
+        82,
+        83
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Footnote “Literally, falling at the feet, i.e., the feet of the teacher.”"
+    },
+    "gita-4-35": {
+      "sourceSha256": "e05173e104ffe3108b93260d2e7860b854baf8c5322eac472934afa5549e2938",
+      "text": "And having known this, thou shalt not again fall into this confusion, O Pândava; for by this thou wilt see all beings without exception in the SELF, and thus in Me.",
+      "printedPages": [
+        73
+      ],
+      "sourceLeaves": [
+        83
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Source small caps SELF retained."
+    },
+    "gita-4-36": {
+      "sourceSha256": "6e8a843630d3eec30e03c8d3dfcdb921ff630652c41d7c7210f32731934614df",
+      "text": "Even if thou art the most sinful of all sinners, yet shalt thou cross over all sin by the raft of wisdom.",
+      "printedPages": [
+        73
+      ],
+      "sourceLeaves": [
+        83
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-37": {
+      "sourceSha256": "d717166d7a7e89ee53959ac0949d40761d13c0aea6376f0340feb3fcf61de4db",
+      "text": "As the burning fire reduces fuel to ashes, O Arjuna, so doth the fire of wisdom reduce all actions to ashes.",
+      "printedPages": [
+        73
+      ],
+      "sourceLeaves": [
+        83
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-38": {
+      "sourceSha256": "f45753a12386f8a8948efe26e937b91b729b2e9a5eff2856511b3ac3e6674d0c",
+      "text": "Verily there is no purifier in this world like wisdom; he that is perfected in yoga finds it in the SELF in due season.",
+      "printedPages": [
+        74
+      ],
+      "sourceLeaves": [
+        84
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Small caps SELF retained."
+    },
+    "gita-4-40": {
+      "sourceSha256": "65f778426a67aed6dba289363f6fda9950728eb2cd428110eaa5d4b6f967e653",
+      "text": "But the ignorant, faithless, doubting self goeth to destruction; nor this world, nor that beyond, nor happiness, is there for the doubting self.",
+      "printedPages": [
+        74
+      ],
+      "sourceLeaves": [
+        84
+      ],
+      "reviewId": "besant-1922-chapter-4"
+    },
+    "gita-4-41": {
+      "sourceSha256": "de64e663ab8e6dbe5bea35f43207a9cf0f9a69f3ab1fe2f9aba7cebe8752631e",
+      "text": "He who hath renounced actions by yoga, who hath cloven asunder doubt by wisdom, who is ruled by the SELF, actions do not bind him, O Dhananjaya.",
+      "printedPages": [
+        75
+      ],
+      "sourceLeaves": [
+        85
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print ज्ञानसञ्छिन्नसंशयम् appears versus canonical ज्ञानसंछिन्नसंशयम् (nasal orthography). Historical footnote: Madhusûdana explains âtmavantam as “always watchful.”"
+    },
+    "gita-4-42": {
+      "sourceSha256": "e08c61ee124f674ee872b5e64b2a281393d52ea89bfc62cba261a06ec0df2ec5",
+      "text": "Therefore, with the sword of the wisdom of the SELF cleaving asunder this ignorance-born doubt dwelling in thy heart, be established in yoga, Stand up, O Bhârata.",
+      "printedPages": [
+        75
+      ],
+      "sourceLeaves": [
+        85
+      ],
+      "reviewId": "besant-1922-chapter-4",
+      "editionNote": "Print अज्ञानसम्भूतं vs canonical अज्ञानसंभूतं nasal orthography. Verse ends on p75 before unnumbered colophon; source capital Stand after punctuation retained. Enlarged crop confirms comma after yoga; Stand uppercase as printed."
+    }
+  }
+}

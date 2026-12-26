@@ -25,7 +25,7 @@ expected,locators=project((directory/SOURCE).read_bytes())
 assert expected=={k:b[k] for k in expected}
 assert [len(p['passages']) for p in pages(b)]==[3,12,13,7,5,9]
 assert coverage_for_book(b,pages(b))['state']=='unavailable'
-assert not any(v['reviewedPassages'] for v in review_inventory(books)['books'][SLUG]['languages'].values())
+assert not any(v['reviewedPassages'] for v in review_inventory(all_with_kena)['books'][SLUG]['languages'].values())
 assert SLUG not in verse_index_form(books)
 assert b["edition"]["numberedPassages"]==0 and b["edition"]["readingSegments"]==49
 assert b["edition"]["license"]==RIGHTS

@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "book": "shvetashvatara-upanishad",
+  "language": "en",
+  "sourceSha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/shvetashvatara-chapter-1-english/",
+    "rightsNote": "Owner-approved partial parallel historical public-domain translation, Max Müller 1884; edition notes preserve distinct source traditions. Not independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceBook": "shvetashvatara-upanishad-muller-1884",
+    "sourceBookSha256": "04bc775ce656223d265c0bf439b6c572a2c932f1e58741f55cc913bfbbc44e3d",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sanskritEdition": "Bombay Nirnaya Sagara Press 1917"
+  },
+  "translations": {
+    "shvetashvatara-upanishad-1917-1-1": {
+      "sourceSha256": "a7a1464ff2ede562e5b52e946cad9b31a1b4a44f2feb8ed2a805fd37f92c4d15",
+      "text": "The Brahma-students say: Is Brahman the cause? Whence are we born? Whereby do we live, and whither do we go? O ye who know Brahman, (tell us) at whose command we abide, whether in pain or in pleasure?",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-1",
+      "historicalTextSha256": "269871d91aec7f017f7a5a03a8f553523af576b342a974c2cb9a0cf97f55617e",
+      "printedPages": [
+        231,
+        231
+      ],
+      "sourceLeaves": [
+        289,
+        289
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Current 1917 edition puts brahmavādino vadanti in a separately numbered ancillary preface, while 1884 incorporates it as the opening rubric of historical 1.1. The questions of origin, life, destination, ruling agency and happiness/pain correspond. The 1884 p231 note 1 explicitly supports saṃpratiṣṭhāḥ and vyavasthām, matching current readings. Keep the preface as its separate Sanskrit unit and mark it as already represented in the English verse; do not invent another English verse or claim exact unit boundaries."
+    },
+    "shvetashvatara-upanishad-1917-1-3": {
+      "sourceSha256": "c90a830a77c3c25df0d78dbae4850313880eb759b8838ea5c1f627385dbdafaa",
+      "text": "The sages, devoted to meditation and concentration, have seen the power belonging to God himself, hidden in its own qualities (gu*n*a). He, being one, superintends all those causes, time, self, and the rest.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-3",
+      "historicalTextSha256": "9f4c6612ae17eff1ae437094910512fae80817c472150627d0c135fc385a559d",
+      "printedPages": [
+        232,
+        232
+      ],
+      "sourceLeaves": [
+        290,
+        290
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Meditative yoga, devātmaśakti veiled by its own guṇas, and the single overseer governing all causes including time and self correspond. “Sages” and “God himself” interpret pronoun and compound; p232 notes 4–5 explain this particular Vedānta interpretation. Historical text retained as edition-specific."
+    },
+    "shvetashvatara-upanishad-1917-1-4": {
+      "sourceSha256": "0019f0f9c0c2a8e9c9bc1aec8fced6316bc3c1f43256fdde506fd16b0c4369e0",
+      "text": "We meditate on him who (like a wheel) has one felly with three tires, sixteen ends, fifty spokes, with twenty counter-spokes, and six sets of eight; whose one rope is manifold, who proceeds on three different roads, and whose illusion arises from two causes.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-4",
+      "historicalTextSha256": "07a1b8825f569093641c0cb0e42d2e65df4149c6b757f9206c6074b80316d19b",
+      "printedPages": [
+        232,
+        233
+      ],
+      "sourceLeaves": [
+        290,
+        291
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "One felly/rim, threefold tire, sixteen ends, fifty spokes, twenty counterspokes, six eights, one varied cord, three ways, and illusion of two causes all correspond. The opening “We meditate” is supplied from adhīmaḥ in 1.5; the long historical p232 note 6 and pp233–234 explain the wheel through philosophical categories. The source translator expressly acknowledges uncertainty in symbolic interpretation, not in the numbers. Do not claim the symbolism is uniquely authoritative."
+    },
+    "shvetashvatara-upanishad-1917-1-5": {
+      "sourceSha256": "166325dc1d597b23902d51df4f8327f9123731d5be400a70c49f5dc18220648e",
+      "text": "We meditate on the river whose water consists of the five streams, which is wild and winding with its five springs, whose waves are the five vital breaths, whose fountain head is the mind, the course of the five kinds of perceptions. It has five whirlpools, its rapids are the five pains; it has fifty kinds of suffering, and five branches.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-5",
+      "historicalTextSha256": "e606413028f5bb8faf0434c2700ea3ec7eb9193ef04862708768fcc6fb23bfd5",
+      "printedPages": [
+        234,
+        234
+      ],
+      "sourceLeaves": [
+        292,
+        292
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Five streams, sources, vital-breath waves, fivefold perceptual origin, whirlpools, pains, fifty divisions, and five branches correspond. “mind, the course of the five kinds of perceptions” and “fifty kinds of suffering” are historical glosses on pañcabuddhyādimūlām and pañcāśadbhedām; p234 note 1 discusses alternative explanations. Keep note rather than universalizing."
+    },
+    "shvetashvatara-upanishad-1917-1-6": {
+      "sourceSha256": "43a16370715439931c0d7df46a06de4a3b5381cce5206c38bdf2d9cba7c162ca",
+      "text": "In that vast Brahma-wheel, in which all things live and rest, the bird flutters about, so long as he thinks that the self (in him) is different from the mover (the god, the lord). When he has been blessed by him, then he gains immortality.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-6",
+      "historicalTextSha256": "78b9cba7fe2a709e331b03fafe6f6235376c8b0e86ce3c3ae19fb7e61829da4a",
+      "printedPages": [
+        234,
+        234
+      ],
+      "sourceLeaves": [
+        292,
+        292
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Brahma-wheel, all lives/rests, haṃsa, distinct individual self and mover, grace and immortality correspond. “bird” for haṃsa and “blessed by him” for juṣṭas are historical choices; p234 note 2 explains the particular phenomenal-world theological framing."
+    },
+    "shvetashvatara-upanishad-1917-1-7": {
+      "sourceSha256": "16a989c573a328b946f7ad69841a228b8b87b145c9e4a5a8109db410af192c55",
+      "text": "But what is praised (in the Upanishads) is the Highest Brahman, and in it there is the triad. The Highest Brahman is the safe support, it is imperishable. The Brahma-students, when they have known what is within this (world), are devoted and merged in the Brahman, free from birth.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-7",
+      "historicalTextSha256": "8538087c2e0bf28a3c54578e9c35c2095fbc5d63083929c022cdfb969e31b722",
+      "printedPages": [
+        234,
+        235
+      ],
+      "sourceLeaves": [
+        292,
+        293
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Highest Brahman praised, triad, stable imperishable support, Brahman-knowers devoted and merged, freed from birth correspond. P235 notes 1–3 explain triad, report manuscript B has Vedavido rather than Brahmavido, and interpret absorption. Current brahmavido unchanged; historical reading matches it."
+    },
+    "shvetashvatara-upanishad-1917-1-8": {
+      "sourceSha256": "769dcb00fb6ec210d3858cb9286fc178f3af0057656444b51d5d910f2e0c550d",
+      "text": "The Lord (î*s*a) supports all this together, the perishable and the imperishable, the developed and the undeveloped. The (living) self, not being a lord, is bound, because he has to enjoy (the fruits of works); but when he has known the god (deva), he is freed from all fetters.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-8",
+      "historicalTextSha256": "626b7e4575f907ec0fe1fce702ec42b970e137f95d96cbacd3fc702989f4d5dd",
+      "printedPages": [
+        235,
+        235
+      ],
+      "sourceLeaves": [
+        293,
+        293
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Lord supports perishable and imperishable, manifest/unmanifest; powerless self bound as enjoyer, freed by knowing God. Historical “fruits of works” supplies interpretive detail for bhoktṛbhāva. P235 note 4 adopts badhyate, which agrees with current बध्यते."
+    },
+    "shvetashvatara-upanishad-1917-1-10": {
+      "sourceSha256": "cce0fb6ae65303e5a6f7ca791ab118556f38756b43162ced87dc749c7f75f813",
+      "text": "That which is perishable is the Pradhâna (the first), the immortal and imperishable is Hara. The one god rules the perishable (the pradhâna) and the (living) self. From meditating on him, from joining him, from becoming one with him there is further cessation of all illusion in the end.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-10",
+      "historicalTextSha256": "93c782cd5362d5ea2af2e24892a0737b2f4f0be3878b6b1752c7c6dfa3fd2ae4",
+      "printedPages": [
+        235,
+        236
+      ],
+      "sourceLeaves": [
+        293,
+        294
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Perishable Pradhāna, imperishable immortal Hara, one ruling God, concentration/union/becoming one, cessation of world-māyā correspond. Historical translation treats kṣara and individual self as two governed objects; p235 notes 8–10 and p236 note 1 explain this distinction. Keep Hara and Pradhāna distinct, no new theological claim."
+    },
+    "shvetashvatara-upanishad-1917-1-11": {
+      "sourceSha256": "6851ec18296e788f8f562c6939980dbcede01dbab7b80743759d822cd87c9810",
+      "text": "When that god is known, all fetters fall off, sufferings are destroyed, and birth and death cease. From meditating on him there arises, on the dissolution of the body, the third state, that of universal lordship; but he only who is alone, is satisfied.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-11",
+      "historicalTextSha256": "6b4a702243468239be4c2ff9ab9b120fef1f2cd76b315ccbd7f1e83acbb38fae",
+      "printedPages": [
+        236,
+        236
+      ],
+      "sourceLeaves": [
+        294,
+        294
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Release from fetters, destruction of afflictions and birth/death, meditation, third state after dissolution of body, universal sovereignty, kevala and fulfilled desire correspond. “he only who is alone, is satisfied” is Müller’s historically conditioned interpretation of kevala āptakāma; p236 notes 2–3 distinguish universal lordship from perfect liberation."
+    },
+    "shvetashvatara-upanishad-1917-1-12": {
+      "sourceSha256": "545d1587b8edcd8993f72567f546038bbc03b083785a5cc0600d420e998eeab4",
+      "text": "This, which rests eternally within the self, should be known; and beyond this not anything has to be known. By knowing the enjoyer, the enjoyed, and the ruler, everything has been declared to be threefold, and this is Brahman.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-12",
+      "historicalTextSha256": "27e4c52978fdb55fad174d7a6fa325293b733fe22c835961eecb8daf90709389",
+      "printedPages": [
+        236,
+        236
+      ],
+      "sourceLeaves": [
+        294,
+        294
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Eternal self-ground, nothing further to know, enjoyer/enjoyed/mover, and triadic Brahman correspond. P236 note 4 notes bhoktā potentially read bhoktrā; English uses “enjoyer” with literal current भोक्ता and applies particular subject-object-ruler interpretation."
+    },
+    "shvetashvatara-upanishad-1917-1-13": {
+      "sourceSha256": "ba732cb35ee66b24612ba9b6f6fcb8f0371d5319397a989879dd506be843253a",
+      "text": "As the form of fire, while it exists in the under-wood, is not seen, nor is its seed destroyed, but it has to be seized again and again by means of the stick and the under-wood, so it is in both cases, and the Self has to be seized in the body by means of the pra*n*ava (the syllable Om).",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-13",
+      "historicalTextSha256": "8419360df9f086b27ea981507da9e398efe26b8355e318b1fd29f3dd8b2401f0",
+      "printedPages": [
+        236,
+        237
+      ],
+      "sourceLeaves": [
+        294,
+        295
+      ],
+      "sanskritPrintedPages": [
+        121
+      ],
+      "editionNote": "Unseen fire in its source, intact subtle sign, reappearance through fuel/source, and body-praṇava analogy correspond. “seed” for liṅga and “stick/under-wood” are historical explanatory choices, explained in p236 note 5 continuing p237. No change to original."
+    },
+    "shvetashvatara-upanishad-1917-1-15": {
+      "sourceSha256": "a2557e9d53c9fa52e370dd73a82273b1664f18211d04ea1950cde1da73bcbc74",
+      "text": "As oil in seeds, as butter in cream, as water in (dry) river-beds, as fire in wood, so is the Self seized within the self, if man looks for him by truthfulness and penance;",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-1-15",
+      "historicalTextSha256": "4f045595774a3fde9f42601210b025c63d47bd1bb615da80b3740970cf5ff6d1",
+      "printedPages": [
+        237,
+        237
+      ],
+      "sourceLeaves": [
+        295,
+        295
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Oil in tila (sesame), fat/butter in dadhi (curd), water in streams and fire in firesticks, Self discerned through truth and tapas correspond. Historical “seeds,” “cream,” and “(dry) river-beds” are not exact material equivalents; p237 note 2 explains riverbed and note 3 proposes reading alternatives, including a plural final phrase, but main English still uses singular “man.” Current singular and original tokens preserved. The English clause continues into 1.16 syntactically, both verse boundaries clear."
+    }
+  }
+}
