@@ -1,0 +1,619 @@
+{
+  "source_url": "https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@500;600;700&display=swap",
+  "source_user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "source_css_sha256": "34569f797ac87e4244bdf1fd8dd4cfaaf1b51ebe6cc9971d37845908730cd113",
+  "license": "OFL-1.1",
+  "reviewedOn": "2026-12-26",
+  "fonts": [
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aPdu2ui.woff2",
+      "bytes": 70680,
+      "sha256": "82ff72b28e6610f2c62de49d0f295c160a157b2718fa814bb6c512ebfdebb31d",
+      "file": "82ff72b28e6610f2c62de49d0f295c160a157b2718fa814bb6c512ebfdebb31d.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "cyrillic-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 348
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5ardu2ui.woff2",
+      "bytes": 20080,
+      "sha256": "6ab64433de6077ca5ad31b05420450ce986a616a4ea47b6ad16f3217055dafc3",
+      "file": "6ab64433de6077ca5ad31b05420450ce986a616a4ea47b6ad16f3217055dafc3.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "cyrillic",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 106
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a_du2ui.woff2",
+      "bytes": 99236,
+      "sha256": "ea6a530b75d93de7dde68b1271c5b67a1af45031810db7cd4883f6620b7b1d3d",
+      "file": "ea6a530b75d93de7dde68b1271c5b67a1af45031810db7cd4883f6620b7b1d3d.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "devanagari",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "supplemental_license_file": "OFL-Noto-Devanagari.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 142
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aLdu2ui.woff2",
+      "bytes": 10760,
+      "sha256": "790b255c10c32e0b10bdcd961abad098c9697b7ffbabc1b09aca0b17af3201fd",
+      "file": "790b255c10c32e0b10bdcd961abad098c9697b7ffbabc1b09aca0b17af3201fd.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "greek-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 237
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a3du2ui.woff2",
+      "bytes": 21776,
+      "sha256": "7f655207c2f6c140c327d6bd263bccc7a11833084f4fb0c51d9a24b7cd753651",
+      "file": "7f655207c2f6c140c327d6bd263bccc7a11833084f4fb0c51d9a24b7cd753651.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "greek",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 125
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aHdu2ui.woff2",
+      "bytes": 14456,
+      "sha256": "791e3f213c155a5b1f4bbe4cbf8e33f321cfb7f46248a5ed11077dc79209a63c",
+      "file": "791e3f213c155a5b1f4bbe4cbf8e33f321cfb7f46248a5ed11077dc79209a63c.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "vietnamese",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 115
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aDdu2ui.woff2",
+      "bytes": 167960,
+      "sha256": "6d5a79315528df191b9d86f97b0c4272a8b588fcb166773fe6588ac795de0613",
+      "file": "6d5a79315528df191b9d86f97b0c4272a8b588fcb166773fe6588ac795de0613.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "latin-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 1138
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2",
+      "bytes": 35820,
+      "sha256": "51ca196f49a33e79e7870ff88ebd2829a3f627a51e7d690986618f0e7ad2b52d",
+      "file": "51ca196f49a33e79e7870ff88ebd2829a3f627a51e7d690986618f0e7ad2b52d.woff2",
+      "family": "Noto Sans",
+      "style": "normal",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "subset": "latin",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 232
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2V3SyFtY.woff2",
+      "bytes": 24408,
+      "sha256": "74c34f5ce7414f353e4d5beba0dc4ef173bc3e930d628c51d785e1b8fbda629c",
+      "file": "74c34f5ce7414f353e4d5beba0dc4ef173bc3e930d628c51d785e1b8fbda629c.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "cyrillic-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 348
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2VTSyFtY.woff2",
+      "bytes": 8696,
+      "sha256": "8d37eb626fdbb4188026558df33ea1d5c62c96e630f2ef367e9c370adf48a8e7",
+      "file": "8d37eb626fdbb4188026558df33ea1d5c62c96e630f2ef367e9c370adf48a8e7.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "cyrillic",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 106
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2VHSyFtY.woff2",
+      "bytes": 42880,
+      "sha256": "39e78b404324be6e38a725af394e51125f6750a995d9c1c3ab6e8b3c0a8daef9",
+      "file": "39e78b404324be6e38a725af394e51125f6750a995d9c1c3ab6e8b3c0a8daef9.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "devanagari",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "supplemental_license_file": "OFL-Noto-Devanagari.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 142
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2VzSyFtY.woff2",
+      "bytes": 5440,
+      "sha256": "f0930caef373fad465aff18f4952941f1faad487ccfbe589555646253c848b91",
+      "file": "f0930caef373fad465aff18f4952941f1faad487ccfbe589555646253c848b91.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "greek-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 237
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2VPSyFtY.woff2",
+      "bytes": 8528,
+      "sha256": "083cf480ee5b05d7c210d5a736d72bdf6ce173b79687a34ffdca6b88f7299d8b",
+      "file": "083cf480ee5b05d7c210d5a736d72bdf6ce173b79687a34ffdca6b88f7299d8b.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "greek",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 125
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2V_SyFtY.woff2",
+      "bytes": 5336,
+      "sha256": "36e30fbf2839f9e2bee84697e8e5cf859b6714f63da244ac7fb26fc6a1bdc0c5",
+      "file": "36e30fbf2839f9e2bee84697e8e5cf859b6714f63da244ac7fb26fc6a1bdc0c5.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "vietnamese",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 115
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2V7SyFtY.woff2",
+      "bytes": 57224,
+      "sha256": "8931874d4c940ef6eed0e231e74e3048fdd36eb5333246235aeb2b0113a8b361",
+      "file": "8931874d4c940ef6eed0e231e74e3048fdd36eb5333246235aeb2b0113a8b361.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "latin-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 1137
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce2VDSyA.woff2",
+      "bytes": 13888,
+      "sha256": "c302cbfdd98d628d60b6ef8de3c8459c70449df3a5ff2baacfa7481d95e79f4c",
+      "file": "c302cbfdd98d628d60b6ef8de3c8459c70449df3a5ff2baacfa7481d95e79f4c.woff2",
+      "family": "Noto Sans",
+      "style": "italic",
+      "weights": [
+        400
+      ],
+      "subset": "latin",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 232
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf3D33Esw.woff2",
+      "bytes": 89100,
+      "sha256": "7c7afb20d33e30ec38245187464419281115615db288f294414f49802396b612",
+      "file": "7c7afb20d33e30ec38245187464419281115615db288f294414f49802396b612.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "cyrillic-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 348
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf-D33Esw.woff2",
+      "bytes": 24572,
+      "sha256": "54e3bd0c4a002b0f76bf9c758507fe9bb170f9e364ea4ecc85fc8b22819bca7e",
+      "file": "54e3bd0c4a002b0f76bf9c758507fe9bb170f9e364ea4ecc85fc8b22819bca7e.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "cyrillic",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 106
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf2D33Esw.woff2",
+      "bytes": 12704,
+      "sha256": "9b3f4c4ff3adefd2476a2ac234ac3c72bea116c21a6f98dbe5d524c38b239c46",
+      "file": "9b3f4c4ff3adefd2476a2ac234ac3c72bea116c21a6f98dbe5d524c38b239c46.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "greek-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 237
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf5D33Esw.woff2",
+      "bytes": 27844,
+      "sha256": "1252037b6f1d6e86c49f59cd4b2cc953413fcad1fc3659a55aacfb4ae5f42531",
+      "file": "1252037b6f1d6e86c49f59cd4b2cc953413fcad1fc3659a55aacfb4ae5f42531.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "greek",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 125
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYeGD33Esw.woff2",
+      "bytes": 65124,
+      "sha256": "d4a6aba2cb4636b371991a197aed964f2308b7e3d5f5748bfe8d1b9af191f3a7",
+      "file": "d4a6aba2cb4636b371991a197aed964f2308b7e3d5f5748bfe8d1b9af191f3a7.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "math",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 316
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf1D33Esw.woff2",
+      "bytes": 14704,
+      "sha256": "fb6a5ed734c2fbe39794a1e11ea075c70676ed82b8e8cd57c175ebbb4af805c1",
+      "file": "fb6a5ed734c2fbe39794a1e11ea075c70676ed82b8e8cd57c175ebbb4af805c1.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "vietnamese",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 115
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf0D33Esw.woff2",
+      "bytes": 186552,
+      "sha256": "2654f8d1261a420fc81628122bee9d494b493227e3d7d9baa4238360b92b11d3",
+      "file": "2654f8d1261a420fc81628122bee9d494b493227e3d7d9baa4238360b92b11d3.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "latin-ext",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 1138
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+      "bytes": 36756,
+      "sha256": "46281456234014ceb2a79bff447245de0f76b8d803be0738972ed374c3206c5b",
+      "file": "46281456234014ceb2a79bff447245de0f76b8d803be0738972ed374c3206c5b.woff2",
+      "family": "Noto Serif",
+      "style": "normal",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "subset": "latin",
+      "license_file": "OFL-Noto-Latin-Greek-Cyrillic.txt",
+      "embedded_copyright": [
+        "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+      ],
+      "embedded_version": [
+        "Version 2.015"
+      ],
+      "embedded_license_url": [
+        "https://openfontlicense.org"
+      ],
+      "cmap_entries": 232
+    }
+  ],
+  "licenses": {
+    "OFL-Noto-Latin-Greek-Cyrillic.txt": {
+      "urls": [
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/OFL.txt",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/OFL.txt"
+      ],
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+    },
+    "OFL-Noto-Devanagari.txt": {
+      "urls": [
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/OFL.txt"
+      ],
+      "sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331",
+      "supplementary": true
+    }
+  }
+}

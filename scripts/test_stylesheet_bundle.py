@@ -158,3 +158,50 @@ if manifest_file.exists():
             assert 'crossorigin="anonymous"' in styles[-1][0].group()
         assert [name for _, name in styles] == expected_styles, target
 print('PASS stylesheet delivery: original bytes/order, rebased paths, nested links, external fonts, cascade guards and generated audit')
+
+# Exact, owner-approved same-origin typography. Reverse only the pinned URL
+# rewrites and prove every original provider declaration/Unicode range unchanged.
+font_path = 'assets/fonts/noto-34569f797ac87e42'
+source_fonts = Path(__file__).resolve().parent.parent / 'docs' / font_path
+font_manifest = json.loads((source_fonts / 'font-provenance.json').read_text(encoding='utf-8'))
+font_css = (source_fonts / 'noto.css').read_bytes()
+assert b'fonts.googleapis.com' not in font_css and b'fonts.gstatic.com' not in font_css
+assert font_css.count(b'@font-face') == 64
+reconstructed = font_css
+faces = font_manifest['fonts']
+assert len(faces) == 24 and len({f['file'] for f in faces}) == 24
+assert sum(f['bytes'] for f in faces) == 1064524
+for f in faces:
+    raw = (source_fonts / f['file']).read_bytes()
+    assert raw[:4] == b'wOF2' and len(raw) == f['bytes']
+    assert hashlib.sha256(raw).hexdigest() == f['sha256']
+    assert f['sha256'] + '.woff2' == f['file']
+    assert f['url'].startswith('https://fonts.gstatic.com/s/noto')
+    assert f['license_file'] in font_manifest['licenses']
+    assert f['embedded_license_url'] == ['https://openfontlicense.org']
+    assert f['file'].encode() in reconstructed
+    reconstructed = reconstructed.replace(f['file'].encode(), f['url'].encode())
+assert hashlib.sha256(reconstructed).hexdigest() == font_manifest['source_css_sha256'] == '34569f797ac87e4244bdf1fd8dd4cfaaf1b51ebe6cc9971d37845908730cd113'
+for filename, info in font_manifest['licenses'].items():
+    assert hashlib.sha256((source_fonts / filename).read_bytes()).hexdigest() == info['sha256']
+# No external font link or automatic preconnect shall survive any generated HTML.
+# The literal final Home and standalone Recitation Studio deliberately differ.
+if site.is_dir():
+    published = site / font_path
+    for filename in ['noto.css', 'font-provenance.json', *font_manifest['licenses'], *(f['file'] for f in faces)]:
+        assert (published / filename).read_bytes() == (source_fonts / filename).read_bytes()
+    for target in site.rglob('*.html'):
+        text = target.read_text(encoding='utf-8')
+        import re
+        for link in re.findall(r'<link\b[^>]*>', text, flags=re.I):
+            assert 'fonts.googleapis.com' not in link and 'fonts.gstatic.com' not in link, target
+    if manifest_file.exists():
+        assert font_path + '/noto.css' in [x['path'] for x in manifest['sources']]
+        bundle_css = (site / manifest['bundle']).read_text(encoding='utf-8')
+        for f in faces:
+            assert '../' + font_path + '/' + f['file'] in bundle_css
+    # Binaries load on demand; none are eagerly added to the shell list.
+    sw = (site / 'sw.js').read_text(encoding='utf-8')
+    for f in faces:
+        assert f['file'] not in sw
+print('PASS same-origin Noto assets: 24 exact OFL payloads, 64 original declarations, correct bundling and no eager font cache')
