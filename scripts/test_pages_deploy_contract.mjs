@@ -20,13 +20,13 @@ function contract(s) {
     deploy.includes("    needs: [base-grade, build]\n") &&
     verify.includes("    needs: deploy\n") &&
     deploy.includes('artifact_name: ${{ needs.build.outputs.pages_artifact_name }}') &&
-    ordered(deploy, ['pages_catalogue_provenance.py preflight', 'actions/deploy-pages@v4']) &&
+    ordered(deploy, ['pages_catalogue_provenance.py preflight', 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e']) &&
     verify.includes("pages_release_smoke.py verify --commit") &&
     [base, final].every(j => j.includes('ref: ${{ github.sha }}') && !j.includes('continue-on-error:')) &&
     base.includes('node scripts/test_feedback_browser.mjs') &&
     !base.includes('upload-pages-artifact') && !base.includes('pages_release_smoke.py capture') &&
     ordered(final, ['scripts/test_protected_catalogue_links.py', 'scripts/check_public_boundary.py site',
-      'pages_release_smoke.py capture', 'actions/upload-pages-artifact@v3', 'pages_catalogue_provenance.py record', 'name: pages-release-witnesses-']);
+      'pages_release_smoke.py capture', 'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', 'pages_catalogue_provenance.py record', 'name: pages-release-witnesses-']);
 }
 const mutations = [
   ['cancel-in-progress: false', 'cancel-in-progress: true'],
@@ -38,7 +38,7 @@ const mutations = [
   ['ref: ${{ github.sha }}', 'ref: main'],
   ['scripts/check_public_boundary.py site', 'scripts/disabled.py site'],
   ['pages_release_smoke.py capture', 'pages_release_smoke.py disabled'],
-  ['actions/upload-pages-artifact@v3', 'actions/upload-artifact@v4'],
+  ['actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'],
   ['pages_catalogue_provenance.py record', 'pages_catalogue_provenance.py bypass'],
   ['pages_catalogue_provenance.py preflight', 'pages_catalogue_provenance.py bypass'],
   ['artifact_name: ${{ needs.build.outputs.pages_artifact_name }}', 'artifact_name: github-pages'],
