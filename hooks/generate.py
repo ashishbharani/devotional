@@ -1697,10 +1697,9 @@ def works_index(d) -> str:
 def on_config(config, **kw):
     global SITE_NAME, PRACTICE_PREVIEW, LIVING_FESTIVAL_PREVIEW, LIVING_FESTIVAL_RELEASE
     global MATERIAL_SEARCH_VARIANT
-    MATERIAL_SEARCH_VARIANT = None
-    if os.environ.get("HDC_LAZY_MATERIAL_SEARCH") == "1":
-        material_source = resource_files("material").joinpath("templates", material_search_loading.UPSTREAM)
-        MATERIAL_SEARCH_VARIANT = material_search_loading.prepare(material_source.read_bytes())
+    material_source = resource_files("material").joinpath("templates", material_search_loading.UPSTREAM)
+    MATERIAL_SEARCH_VARIANT = material_search_loading.prepare(
+        material_source.read_bytes(), lazy=os.environ.get("HDC_LAZY_MATERIAL_SEARCH") == "1")
     SITE_NAME = config["site_name"]
     PRACTICE_PREVIEW = os.environ.get("HDC_PRACTICE_PREVIEW") == "1"
     config["extra"]["hdc_practice_preview"] = PRACTICE_PREVIEW
@@ -2356,7 +2355,8 @@ def on_post_page(output, **kw):
     if MATERIAL_SEARCH_VARIANT is None:
         return output
     output = material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
-    if (getattr(kw.get("page"), "url", None) == "find/"
+    if (os.environ.get("HDC_LAZY_MATERIAL_SEARCH") == "1"
+            and getattr(kw.get("page"), "url", None) == "find/"
             and round1_preview_enabled() and offline_shelf_enabled()
             and str(kw.get("config", {}).get("extra", {}).get("hdc_cinematic_review")) == "1"):
         output = material_search_loading.preload_find_startup(output)
@@ -2367,7 +2367,16 @@ def on_post_build(config, **kw):
     """Publish a versioned shell; preview adds bounded Material search helpers."""
     site = Path(config["site_dir"])
     if MATERIAL_SEARCH_VARIANT is not None:
-        material_search_loading.publish(site, MATERIAL_SEARCH_VARIANT)
+        material_search_loading.publish(
+            site, MATERIAL_SEARCH_VARIANT, lazy=os.environ.get("HDC_LAZY_MATERIAL_SEARCH") == "1")
+        # Material's generated 404 is a theme template, not an MkDocs Page;
+        # its native search must use the same input-aware profile as pages.
+        not_found = site / "404.html"
+        if not_found.is_file():
+            raw = not_found.read_text(encoding="utf-8")
+            updated = material_search_loading.rewrite_page(raw, MATERIAL_SEARCH_VARIANT[0])
+            if updated != raw:
+                not_found.write_text(updated, encoding="utf-8")
     if LIVING_FESTIVAL_RELEASE:
         policy_path = site / "assets" / "festivals" / "living-policy.json"
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
@@ -2437,6 +2446,12 @@ def on_post_build(config, **kw):
         "assets/stylesheets/main.*.min.css", "assets/stylesheets/palette.*.min.css",
         "assets/javascripts/bundle.*.min.js",
     ) for path in sorted(site.glob(pattern)))
+    # The eager variant replaces the native URL in every generated page. Cache
+    # only that active bundle to avoid expanding the base offline shell; the
+    # original Material file remains available for old addresses. The released
+    # lazy profile retains its existing precache inventory unchanged.
+    if MATERIAL_SEARCH_VARIANT and os.environ.get("HDC_LAZY_MATERIAL_SEARCH") != "1":
+        shell = [path for path in shell if path != material_search_loading.UPSTREAM]
     shell = [path for path in dict.fromkeys(shell) if path == "" or (site / path).exists()]
     reader_book_ids = []
     if PRACTICE_PREVIEW:
