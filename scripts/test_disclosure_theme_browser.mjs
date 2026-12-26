@@ -53,7 +53,31 @@ try{
      assert.ok(rec.controls.every(e=>e.ratio>=4.5),JSON.stringify({route,w,mode,txt,failed:rec.controls.filter(e=>e.ratio<4.5)}));
      assert.ok(rec.placeholders.every(e=>e.ratio>=4.5),JSON.stringify({route,w,mode,txt,failed:rec.placeholders.filter(e=>e.ratio<4.5)}));
      await p.keyboard.press('Space');assert.equal(await node.evaluate(e=>e.open),false,txt+' Space closes');
-     if(w<768){await s.tap();assert.ok(await node.evaluate(e=>e.open),txt+' touch opens');await s.tap();assert.equal(await node.evaluate(e=>e.open),false,txt+' touch closes');}
+     if(w<768){
+      async function touch(expected){
+       // A single actual tap must reach this summary. Native details default
+       // action can settle on a later browser task; observe its exact state,
+       // never retry the gesture or assign `open` in the test.
+       await s.evaluate(el=>{
+        el.__hdcTouchWitness={clicks:0,touches:0};
+        el.addEventListener('pointerup',e=>{if(e.isTrusted&&e.pointerType==='touch')el.__hdcTouchWitness.touches++},{once:true,capture:true});
+        el.addEventListener('click',e=>{if(e.isTrusted)el.__hdcTouchWitness.clicks++},{once:true,capture:true});
+       });
+       await s.tap();
+       const state=await node.evaluate((el,expected)=>new Promise(resolve=>{
+        const summary=el.querySelector(':scope>summary');
+        let observer,timer;
+        function finish(){observer?.disconnect();clearTimeout(timer);resolve({open:el.open,connected:el.isConnected,...summary?.__hdcTouchWitness});}
+        if(el.open===expected){finish();return;}
+        observer=new MutationObserver(()=>{if(el.open===expected||!el.isConnected)finish()});
+        observer.observe(el,{attributes:true,attributeFilter:['open']});
+        timer=setTimeout(finish,1000);
+       }),expected);
+       assert.deepEqual(state,{open:expected,connected:true,clicks:1,touches:1},JSON.stringify({route,w,mode,txt,expected,state}));
+       assert.equal(await node.evaluate(e=>e.open),expected,txt+(expected?' touch opens':' touch closes'));
+      }
+      await touch(true);await touch(false);
+     }
      if(before)await p.keyboard.press('Enter');
      all.push({route,w,mode,txt,focus,...rec});
     }
