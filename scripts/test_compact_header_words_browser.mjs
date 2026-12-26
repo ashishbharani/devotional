@@ -3,6 +3,7 @@
    Tests the actual built HTML/CSS/JS, no injected CSS or mocked translations.
    Guest context only, no auth, external network or PWA installation. */
 import assert from "node:assert/strict";
+import {captureResponsiveFailure} from "./qa-responsive-evidence.mjs";
 import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
@@ -36,6 +37,8 @@ const url = origin+prefix+"tools/";
 const widths = (process.env.HDC_HEADER_WIDTHS || "320,390,768,844,1440").split(",").map(Number);
 const languages = (process.env.HDC_HEADER_LANGS || "en,hi,mr,gu,bn,pa,te,kn,ml,ta").split(",");
 const sizes = (process.env.HDC_HEADER_SIZES || "0,3").split(",").map(Number);
+const display=process.env.HDC_HEADER_DISPLAY||"";
+assert(["","light","dark"].includes(display));
 const A = ".hdc-header .abp-a11y-btn";
 const SEARCH = '.hdc-header label.md-header__button[for="__search"]';
 const MENU = ".abp-menu-toggle";
@@ -199,20 +202,24 @@ async function runBatch(width, batch, touch, doActions){
         const test={width,lang,size,touch};
         const c=await browser.newContext({viewport:{width,height:width===844?390:800},
           hasTouch:touch,isMobile:width<960,reducedMotion:"reduce",serviceWorkers:"block"});
+        let p;
         try{
           // Persisted preferences are legitimate page inputs, not mocked UI.
-          await c.addInitScript(({lang,size})=>{
+          await c.addInitScript(({lang,size,display})=>{
+            if(display)localStorage.setItem("dhc-blend-display",display);
             localStorage.setItem("abp-language",lang);
             localStorage.setItem("abp-a11y",JSON.stringify({text:size,contrast:Boolean(size)}));
-          },{lang,size});
+          },{lang,size,display});
           await c.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
-          const p=await c.newPage();
+          p=await c.newPage();
           assert((await p.goto(url,{waitUntil:"domcontentloaded"})).ok(),"built Tools page returned 200");
-          await ready(p,lang);await geometry(p,test);geometryCount++;
+          await ready(p,lang);
+          if(display)assert.equal(await p.locator("body").getAttribute("data-md-color-scheme"),display==="dark"?"abp-dark":"abp-light");
+          await geometry(p,test);geometryCount++;
           if(doActions&&(width<960?size===3&&["en","ml"].includes(lang):["en","ta"].includes(lang))){
             await actions(p,test);actionsCount++;
           }
-        }finally{await c.close();}
+        }catch(e){await captureResponsiveFailure(p,"header-"+width+"-"+lang+"-"+size+"-"+(display||"default"),e);throw e;}finally{await c.close();}
       }
     }
   }finally{await browser?.close();}

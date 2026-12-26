@@ -1,6 +1,7 @@
 /* Post-audit regression: real calculated labels, scrollable legal table, and
    hit-tested catalogue actions. No credentials or external requests. */
 import assert from "node:assert/strict";
+import {captureResponsiveFailure} from "./qa-responsive-evidence.mjs";
 import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
@@ -128,6 +129,7 @@ try {
     const label=width+"-"+mode+"-"+text;
     const touch=width<768;
     const p=await browser.newPage({viewport:{width,height:width===320?700:900},hasTouch:touch,isMobile:touch,serviceWorkers:"block",reducedMotion:"reduce"});
+    try{
     const errors=[];p.on("pageerror",e=>errors.push(e.message));
     await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
     await p.addInitScript(({mode,text})=>{localStorage.setItem("dhc-blend-display",mode);localStorage.setItem("abp-a11y",JSON.stringify({text,motion:true}))},{mode,text});
@@ -186,7 +188,8 @@ try {
         }
       }
     }
-    assert.deepEqual(errors,[],label+" page errors"); await p.close();
+    assert.deepEqual(errors,[],label+" page errors");
+    }catch(e){await captureResponsiveFailure(p,"a11y-"+label,e);throw e;}finally{await p.close();}
   }
   if(browser)await browser.close();
   browser=await launch();
