@@ -32,16 +32,17 @@ class DeityBrowseMarkup(unittest.TestCase):
 
     def test_26_december_accepted_portraits_in_compiled_gallery(self):
         import json
-        manifest = json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text())
+        manifests = [json.loads((ROOT / "data" / name).read_text()) for name in ("deity-artwork-approved-2026-12-26.json", "deity-artwork-approved-2026-12-26-batch2.json")]
+        self.assertEqual([len(m["portraits"]) for m in manifests], [25, 24])
         site = ROOT / "site"
         gallery = site / "tools/art-gallery"
         category = site / "categories/01-deities-sub-deities-and-divine-forms"
         gallery_html = (gallery / "index.html").read_text(encoding="utf-8")
         category_html = (category / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 174)
+        self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 198)
         self.assertEqual(len(re.findall(r'id="deity-card-[^"]+"', category_html)), 348)
-        self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 174)
-        for row in manifest["portraits"]:
+        self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 150)
+        for row in [row for manifest in manifests for row in manifest["portraits"]]:
             slug = row["catalogue"]
             gallery_card = re.search(rf'<figure id="gallery-card-{re.escape(slug)}".*?</figure>', gallery_html, re.S)
             category_card = re.search(rf'<section class="abp-group" id="deity-card-{re.escape(slug)}".*?</section>', category_html, re.S)

@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "scope": "Existing owner-approved identities only; earlier approvals and source claims preserved separately. Corrections supersede selected artwork bytes, not canonical IDs.",
+  "refinements": [
+    {
+      "catalogue": "annanmar-swamigal-ponnar-shankar",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Complete feet and sword scabbards framed; both original figures preserved.",
+      "superseded_original_sha256": "be8240fb2fb8ddbf29fc8494467b2a739025bf8c8eed4860121af4c0381b5095",
+      "superseded_responsive_assets": [
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21950,
+          "sha256": "becd725a76b1a5f772114fe30fc1254e98b12ee8c4a769a492205236e7b37cc6"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 147372,
+          "sha256": "f210efcc696c3c943ba3b7f4f7fb49b783af51d84b6f3897963abd69d1d49a6d"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 491516,
+          "sha256": "e078cccc028d8ccf2f4f7b8b77a64020dc27c215c339330b07ca47bcb013e25a"
+        }
+      ],
+      "revised_original_sha256": "ed17238bb90fc6a83d1559a8e2af67499a7dcaee75dd27224a55b4006f6ad9ae",
+      "responsive_assets": [
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23190,
+          "sha256": "3bcf3eec85890183ab1532f8e0b7ac577b6a085a9a609f9699b3aa41ffb934b3"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 164672,
+          "sha256": "2dd0e88ec5592a1d12fb35f41dd3d15b1a2d29d8f568a3b61404db2db6b44239"
+        },
+        {
+          "path": "annanmar-swamigal-ponnar-shankar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 544384,
+          "sha256": "cc4f5786662e2ae36aeee8df5ec7a12776b65907041a91e5be1a0a546e7b45b6"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhramaramba",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Complete crown framed and trident corrected upright at owner request; eight arms and existing attributes preserved.",
+      "superseded_original_sha256": "fc3269c626053db8f4cc7559a0bf46856ac96b3d8e0037ce1e5fc8500ff4a28d",
+      "superseded_responsive_assets": [
+        {
+          "path": "bhramaramba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25736,
+          "sha256": "086d9cc0f01cbf6c3a06f9dee3715a425508aa286a6ac235b5a255b7c5b78da4"
+        },
+        {
+          "path": "bhramaramba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172552,
+          "sha256": "ce02d7d03d553f8a32fa21cd80dd016957ec97aa572f071059527e777bce1e28"
+        },
+        {
+          "path": "bhramaramba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 566694,
+          "sha256": "4c259069e6efcbcf618b35d15985abc9fe20020d2490f6aea359ee482a19c8a6"
+        }
+      ],
+      "revised_original_sha256": "7ded6908106f5d584294baaae5c7913a9f81030fa73f885f2b57a81b7b37c4f1",
+      "responsive_assets": [
+        {
+          "path": "bhramaramba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25604,
+          "sha256": "16d7bca0c30bb0de636712a0e8b7daf5633657ecbdb4f4b909dbd44b70f9e7ca"
+        },
+        {
+          "path": "bhramaramba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 157142,
+          "sha256": "d601b2013c6a1e789808c2d22961a701451a0dad4dd66bef7ce97860e1c505c8"
+        },
+        {
+          "path": "bhramaramba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 489886,
+          "sha256": "417aa161ad6506c05015b4c28beb423d0e50ad40b8c3922c395117759a6d6394"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhramari-devi",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Full crown framed; approved upright blessing and bee symbolism preserved.",
+      "superseded_original_sha256": "13a9b4ccb5d2b7d409964b630487f37a5e2ad24344cce5f7032f1a2af032f125",
+      "superseded_responsive_assets": [
+        {
+          "path": "bhramari-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20470,
+          "sha256": "8d26998ceb748fe956108ccecaf9b37f7170343e72def08c3462ba8cd8ce7063"
+        },
+        {
+          "path": "bhramari-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 121828,
+          "sha256": "2b0ee4ea652b096213da281c46f3856ed8430972cf38e97f872e2439c1455015"
+        },
+        {
+          "path": "bhramari-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 397568,
+          "sha256": "ec2a5db495d8116b88cd1d3444ba2f4b58b244f3bec649ba1aea0ad4dd964224"
+        }
+      ],
+      "revised_original_sha256": "e9b8ab55ca4af980b047579bdd1d0a969c086d68f42a26969b4e8217ac4f8fec",
+      "responsive_assets": [
+        {
+          "path": "bhramari-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20770,
+          "sha256": "a7fa9f66ed43c82b8949fbf3ec5993c372186d768bb8f0889285c3373ef06945"
+        },
+        {
+          "path": "bhramari-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 119086,
+          "sha256": "2b8c0663b02b78ead3402d25c86be913569d606b68f146f3d539b016255b0ab2"
+        },
+        {
+          "path": "bhramari-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 400838,
+          "sha256": "5d4545c063c7093a944f7667974eb4ac1aae196e9fb23987806ffa889f362dcc"
+        }
+      ]
+    },
+    {
+      "catalogue": "vaishnavi-devi",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Complete lotus halo and crown framed; approved dancing pose and four arms preserved.",
+      "superseded_original_sha256": "96b2eb8d0d24b025b8437fe0dc0b0cfd2960587c3e7f802d3649c35070453360",
+      "superseded_responsive_assets": [
+        {
+          "path": "vaishnavi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22990,
+          "sha256": "99c1ad50e190abb977e35bec5b1c293102cb396c5d149ba33aa06121002a0d3f"
+        },
+        {
+          "path": "vaishnavi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 144378,
+          "sha256": "92c16cbbb599f1511b5e537fce2b44f296135af80a09cbf641cf911ead1a39d9"
+        },
+        {
+          "path": "vaishnavi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 473534,
+          "sha256": "8d5d6a9839b6f35f5e3678ff6b202ac3572e695ef891bde6b567a80c3715118c"
+        }
+      ],
+      "revised_original_sha256": "6fe56c956ff3fd125136fa44ffe2733e3cab5ef4f730857780673951b9237d34",
+      "responsive_assets": [
+        {
+          "path": "vaishnavi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23938,
+          "sha256": "a1212b999dcd78d4b55c91ccc9a2eda136ae58dc7fe045d06be1d1ab99849fc8"
+        },
+        {
+          "path": "vaishnavi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 148826,
+          "sha256": "8795d6f407fb933a95f2b6efd72acfe33fc4f43d2586d1b223324b18a585e2c5"
+        },
+        {
+          "path": "vaishnavi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 477928,
+          "sha256": "e7e5463936af10ece07624e1cff8e153b67de446cd2eaaacd8328bb14d577421"
+        }
+      ]
+    }
+  ]
+}

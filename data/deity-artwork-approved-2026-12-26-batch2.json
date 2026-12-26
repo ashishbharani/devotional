@@ -1,0 +1,844 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 174,
+  "previous_gallery_prefix_sha256": "4f6f1279cf37769cb4519bf09d476355d9f4269a7b273e95e6c485b066222891",
+  "new_gallery_count": 198,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "harsiddhi-harsidhi-mata",
+      "title": "Harsiddhi Mata",
+      "catalogue_label": "HARSIDDHI / HARSIDHI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four-armed figurative interpretation with sword, drum, vessel and cup; not literal Ujjain shrine face-form.",
+      "iconography_references": [
+        "https://jainqq.org/booktext/Devta_Murti_Prakaran/002234",
+        "https://ujjain.nic.in/en/tourist-place/harsiddhi/"
+      ],
+      "original_sha256": "1806796ebaf29d278dafb40ea11267602dc1c210b17a743ee5fd087687cf072b",
+      "responsive_assets": [
+        {
+          "path": "harsiddhi-harsidhi-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20020,
+          "sha256": "c028d77aaaee83482cf105c5a9fcc728a3bc83031617f1d9b75468d561fecc44"
+        },
+        {
+          "path": "harsiddhi-harsidhi-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 124642,
+          "sha256": "b595a0d157196dc505d4e3a5a82721966cfd9c11fada25c5ac68fb26bfd9c83f"
+        },
+        {
+          "path": "harsiddhi-harsidhi-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 441690,
+          "sha256": "ec74bc03b15e49019fa3d5fbd5415cfbdd8a1c9a0c0265a6ed69d303e4b6843a"
+        }
+      ]
+    },
+    {
+      "catalogue": "angalamman-melmalayanur-angalamman",
+      "title": "Angalamman (Melmalayanur)",
+      "catalogue_label": "ANGALAMMAN / MELMALAYANUR ANGALAMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Anthill-seated form, trident, sword, ritual skull-shaped bowl and drum.",
+      "iconography_references": [
+        "https://melmalayanurangalamman.hrce.tn.gov.in/hrcehome/history.php?tid=20342",
+        "https://etd.library.emory.edu/downloads/7m01bm36f?locale=zh#page=197"
+      ],
+      "original_sha256": "311caa5afefb6df047d57a19a923bc904c873a98d6237a32fd44cc329aacf717",
+      "responsive_assets": [
+        {
+          "path": "angalamman-melmalayanur-angalamman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21008,
+          "sha256": "1f9483ddd19245d83c18da1862e859c9d9133b2fbfd3ebf923619e9b3f3fd765"
+        },
+        {
+          "path": "angalamman-melmalayanur-angalamman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 139358,
+          "sha256": "0b4029d1b6e52f408a4d3f4d2d8c2ed1da6985a96144ccb5032de4506a3309bd"
+        },
+        {
+          "path": "angalamman-melmalayanur-angalamman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 473208,
+          "sha256": "55b5c56d7a5092ece73d328d4b8ce52ecf7a5dcf75dc47423ec4a34e6eb15da8"
+        }
+      ]
+    },
+    {
+      "catalogue": "jnanaprasunamba",
+      "title": "Jnanaprasunamba",
+      "catalogue_label": "JNANAPRASUNAMBA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Standing two-arm regional form; right protection, left relaxed, regional waist emblem.",
+      "iconography_references": [
+        "https://www.alayathuligal.com/blog/wjk3c9cw4c4j8mb4mlwwd8j8d7t295",
+        "https://www.srikalahasthitemple.org/history"
+      ],
+      "original_sha256": "13a111be2dddcd87e53bf7e3d1772a03c5ca0a10b372c48f569e69c30ddf92e1",
+      "responsive_assets": [
+        {
+          "path": "jnanaprasunamba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19652,
+          "sha256": "1cafb4c9122390d930be7151bfed3efd770c696c6f79e92c298a0d6ae9426022"
+        },
+        {
+          "path": "jnanaprasunamba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149224,
+          "sha256": "702e236ebb32b10080ca84f5175aec813dbee6bd01eaccc9c6425cf06077f1af"
+        },
+        {
+          "path": "jnanaprasunamba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 516018,
+          "sha256": "efec7bfd2f6f8fdd3aaf67eba49209e2e24429d3188d83ff4ef5d05dbd195099"
+        }
+      ]
+    },
+    {
+      "catalogue": "akhilandeshwari-tiruvanaikaval",
+      "title": "Akhilandeshwari (Tiruvanaikaval)",
+      "catalogue_label": "AKHILANDESHWARI (TIRUVANAIKAVAL)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Standing two lotuses, two distinct traditional mudras and chakra thadangam earrings; artistic interpretation.",
+      "iconography_references": [
+        "https://mahaperiyavaa.blog/wp-content/uploads/2024/10/Adi-Shankara-Charitam-Shankaropadesham.pdf#page=132"
+      ],
+      "original_sha256": "1772be594ab662c9e49b22ef72a29bcabc1340fe8ebb2e16547d8c33240c64a1",
+      "responsive_assets": [
+        {
+          "path": "akhilandeshwari-tiruvanaikaval-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21110,
+          "sha256": "c26a464e73b545938b1fe078b33b61103ad26e96f0f890ab1889ab34d6a98918"
+        },
+        {
+          "path": "akhilandeshwari-tiruvanaikaval-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158212,
+          "sha256": "a77b9b69a1725bc8b503c3b9aa7fefada53a9889a4bd9718d4cad015a6bb50a8"
+        },
+        {
+          "path": "akhilandeshwari-tiruvanaikaval-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 529978,
+          "sha256": "b33364668078fdb359784f9d233cae27f1e18043f8663112f2a8c8e06cdd19bd"
+        }
+      ]
+    },
+    {
+      "catalogue": "garbha-rakshambika-thirukarukavur",
+      "title": "Garbha Rakshambika (Thirukarukavur)",
+      "catalogue_label": "GARBHA RAKSHAMBIKA (THIRUKARUKAVUR)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Two-arm form, right protection and left hand near womb.",
+      "iconography_references": [
+        "https://yensures.com/2023/06/16/shri-garbharakshambika-protector-of-creation/",
+        "https://www.papanasamsabarimala.org/temple3.php"
+      ],
+      "original_sha256": "fb57851521b97db097947d36bab61822c5245b59caa358e80866baca9c1b9652",
+      "responsive_assets": [
+        {
+          "path": "garbha-rakshambika-thirukarukavur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16804,
+          "sha256": "2c315305aabeee08aa521e1e366832661f6db75a078c8a64182b34fc2e4d30fc"
+        },
+        {
+          "path": "garbha-rakshambika-thirukarukavur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 115484,
+          "sha256": "a4cd2b299913abc66e6d3ea252755ec9ba2750ae7033d5c9e58e9698587fcbcc"
+        },
+        {
+          "path": "garbha-rakshambika-thirukarukavur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 393876,
+          "sha256": "6d66e73d1fc91e9a3d92389311fe5213c529408225ba78e2fdf0187cfca64de1"
+        }
+      ]
+    },
+    {
+      "catalogue": "vasavi-kanyaka-parameshwari",
+      "title": "Vasavi Kanyaka Parameshwari",
+      "catalogue_label": "VASAVI KANYAKA PARAMESHWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Lotus, parrot and distinct right protection and left giving mudras; full crown preserved.",
+      "iconography_references": [
+        "https://inbrindavan.com/vasavi-kanyaka-parameshwari/",
+        "https://vasavitempleuppal.org/about_temple.php"
+      ],
+      "original_sha256": "89a1944a136f9a8218cd25835f6acfe77d36eb243306c6b1524af4c8b1c15a31",
+      "responsive_assets": [
+        {
+          "path": "vasavi-kanyaka-parameshwari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21174,
+          "sha256": "2ab8da6bd2b419600c4773acffc802b8e1ec0b03498e887a0d2a27b034752078"
+        },
+        {
+          "path": "vasavi-kanyaka-parameshwari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 145570,
+          "sha256": "0fa5fb1444d94f5f0e1fca4413443cf796b0a59f519792493c194f3341c5fbe7"
+        },
+        {
+          "path": "vasavi-kanyaka-parameshwari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 507962,
+          "sha256": "719b59a45674b77f8c9c6db13ad92668be2037ca40b0ce0b767422c6707700da"
+        }
+      ]
+    },
+    {
+      "catalogue": "kashi-vishalakshi-devi",
+      "title": "Kashi Vishalakshi Devi",
+      "catalogue_label": "KASHI VISHALAKSHI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Standing four-arm tribhanga variant: lotus seats with Shiva and Ganesha, rosary and vessel; not literal shrine replica.",
+      "iconography_references": [
+        "https://www.manidvipa.in/shakti-peethas",
+        "https://kashi.gov.in/listing-details/vishalakshi-devi-temple"
+      ],
+      "original_sha256": "7e4b181af9a1e09f5b3e679cbca07022b9109cfe790e6881d074bfc376de44d6",
+      "responsive_assets": [
+        {
+          "path": "kashi-vishalakshi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18700,
+          "sha256": "2871c144288bf61a2462c1cac4609563dde3ca226cc715a43befdbad80c3a9bf"
+        },
+        {
+          "path": "kashi-vishalakshi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 124730,
+          "sha256": "e94646cb0bff2723c999d63997bb013aa16c52a7a09f80008c0c7039a72b72d1"
+        },
+        {
+          "path": "kashi-vishalakshi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 408166,
+          "sha256": "54e0f0fbf5c84e5e55048890656125dd126836f0b74e854baf733c5be9231100"
+        }
+      ]
+    },
+    {
+      "catalogue": "sankata-devi-kashi",
+      "title": "Sankata Devi (Kashi)",
+      "catalogue_label": "SANKATA DEVI (KASHI)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Ten arms and nine sacred attributes, one upright blessing; scripture-inspired rather than literal shrine silver image.",
+      "iconography_references": [
+        "https://www.shastras.com/devi-stotras/sankata-devi-namashtakam/",
+        "https://kashi.gov.in/listing-details/sankatha-devi-temple"
+      ],
+      "original_sha256": "398aa9c955d9114e544b60d0ce4e89560eb747ef4568822051cb280df5221ffa",
+      "responsive_assets": [
+        {
+          "path": "sankata-devi-kashi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21464,
+          "sha256": "43b9dcfda9969a7f86feac5a8d0a222cd1a53b3ea650a42dfe9e37ca529b1015"
+        },
+        {
+          "path": "sankata-devi-kashi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 145896,
+          "sha256": "b9c0d3a164a910bec7078012724da26d2477e948420e9bb908488b3fb82cc4e4"
+        },
+        {
+          "path": "sankata-devi-kashi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 495862,
+          "sha256": "a8aa6680726d84c9f1dfd95c15208556fdd2e24bbc506431a0f1fc0cd12b815b"
+        }
+      ]
+    },
+    {
+      "catalogue": "arbudabhagavati-arbuda-mata-mount-abu",
+      "title": "Arbuda Mata (Mount Abu)",
+      "catalogue_label": "ARBUDABHAGAVATI / ARBUDA MATA (MOUNT ABU)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Katyayani-inspired creative variation: owner-selected trident, sword, lotus and sole lower right upright blessing. This differs from the source variant's two traditional mudras; not a literal shrine representation.",
+      "iconography_references": [
+        "https://www.adhardevi.org/",
+        "https://varanasitemples.in/devi-temples/katyayani/"
+      ],
+      "original_sha256": "36ace31a7b13f66825415b260b3278ea77776bb7af53a12fc61eaa0bb028fa63",
+      "responsive_assets": [
+        {
+          "path": "arbudabhagavati-arbuda-mata-mount-abu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23248,
+          "sha256": "76ad0cd3a44ac1762437eebd320f9d45c531a0208ffc3bef009075dd2dba67a1"
+        },
+        {
+          "path": "arbudabhagavati-arbuda-mata-mount-abu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 155090,
+          "sha256": "5f5f8ff19ff027d26fdec872d01d79871796bba39c75f9f155ea60e2d64eea2e"
+        },
+        {
+          "path": "arbudabhagavati-arbuda-mata-mount-abu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 502058,
+          "sha256": "2564d7b639cd00832c4a450d3f2201beabe9f0c5ede81cc5a1bc57ba95f82c7f"
+        }
+      ]
+    },
+    {
+      "catalogue": "anagha-devi",
+      "title": "Anagha Devi",
+      "catalogue_label": "ANAGHA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Two arms, protection and lotus, serpent canopy; open eyes are an artistic choice.",
+      "iconography_references": [
+        "https://www.dycusa.org/media/audio/PerformAnaghaVratam/KannadaAnaghaVratamScript.pdf#page=8",
+        "https://anaghadatta.com/about/"
+      ],
+      "original_sha256": "9c86f660a37570e4bc6acf9943d6c9a42a0f36513b94a0abb16d6862bca6fe71",
+      "responsive_assets": [
+        {
+          "path": "anagha-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19990,
+          "sha256": "7e22a9ae0962d4caec8b2ffab02f950d032a588554425009f4483bca97549284"
+        },
+        {
+          "path": "anagha-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 130922,
+          "sha256": "bc50aca73ae41e25e9664cc5ed4645230c8c8d38dbed0597fc69c8dc667055d3"
+        },
+        {
+          "path": "anagha-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 442872,
+          "sha256": "9091dc1ab4c399ef2099d1cfe51d8b596a2bfbf3eeba93745cf0df630e7d8d67"
+        }
+      ]
+    },
+    {
+      "catalogue": "indrakshi-devi",
+      "title": "Indrakshi Devi",
+      "catalogue_label": "INDRAKSHI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Two-arm transmitted dhyana form with vajra; owner-selected upright protective blessing is an artistic variation on the textual downward boon gesture.",
+      "iconography_references": [
+        "https://jainqq.org/booktext/Descriptive_Catalogue_of_Sanskrit_Manuscripts_in_Madras_Vol_19/020204",
+        "https://srimaharudram.bayareahindutemple.org/pdf/Mahaanyaasam_%26_Krama_Archana/English_Veda.pdf#page=85"
+      ],
+      "original_sha256": "b6083eae354d965fce414f25c3a944116528eba9836852e63e140f8e1b84f950",
+      "responsive_assets": [
+        {
+          "path": "indrakshi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20976,
+          "sha256": "103383f069af5b17ca4f03a42d4037996d3f06fe595c829583300a533ef311f5"
+        },
+        {
+          "path": "indrakshi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 141454,
+          "sha256": "903a95a55db91cb2ff45c72968044c0e9be61441e7112070a159a3bf51bf65c8"
+        },
+        {
+          "path": "indrakshi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 448970,
+          "sha256": "8920bb7169deed25ae3297e35c8e5fd69263d6beeda4869a22b5592bfc387c68"
+        }
+      ]
+    },
+    {
+      "catalogue": "shivakamasundari",
+      "title": "Shivakamasundari",
+      "catalogue_label": "SHIVAKAMASUNDARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Two-arm Chola consort-inspired form, lotus grip and relaxed lowered hand.",
+      "iconography_references": [
+        "https://govtmuseumchennai.org/uploads/topics/16702341195416.pdf#page=166",
+        "https://aims.vmis.in/caa-exhibitions/exhibition/changing-iconography-changing-identity/"
+      ],
+      "original_sha256": "5d3b829762cc31f94dc83c6837ee881d9028a3de08cf458f30c8438e6fb3ada8",
+      "responsive_assets": [
+        {
+          "path": "shivakamasundari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17788,
+          "sha256": "df9f64e7fad9dbd20d9c30950b904fc177205ff950f63be6bd7eef4daade742d"
+        },
+        {
+          "path": "shivakamasundari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 116608,
+          "sha256": "fadaa01eacd8afad1ecb10366946229cd8d51e97c66e42e3c53414389959cc8f"
+        },
+        {
+          "path": "shivakamasundari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 388792,
+          "sha256": "70fbd04442aa3005f2c094e46aede47d330a70388ff27adf1af118577f340ae4"
+        }
+      ]
+    },
+    {
+      "catalogue": "shulini-durga",
+      "title": "Shulini Durga",
+      "catalogue_label": "SHULINI DURGA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight distinct occupied hands, lion and attendants, cloud-dark living complexion; literature-inspired interpretation.",
+      "iconography_references": [
+        "https://shivashakti.com/wp-content/uploads/2021/07/sharada.pdf#page=16"
+      ],
+      "original_sha256": "58dede59dd9e0564a30db950153e5810d7ec243247b27cb78e27b2b3b7caf296",
+      "responsive_assets": [
+        {
+          "path": "shulini-durga-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22234,
+          "sha256": "0804247fdfde877284e830c20df4e675bef98d908660add31e66c3b4a05a7626"
+        },
+        {
+          "path": "shulini-durga-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150208,
+          "sha256": "90102ee460fb371308fb633ba3733d5cbdb47b808bbc73539ccc65ec868d711c"
+        },
+        {
+          "path": "shulini-durga-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 509232,
+          "sha256": "78f5e18521ddf0ebbb9896703b11168bd6611e915d592496c7b96563836cdd26"
+        }
+      ]
+    },
+    {
+      "catalogue": "abhirami-amman",
+      "title": "Abhirami Amman",
+      "catalogue_label": "ABHIRAMI AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Lotus, rosary, protection and giving gestures; moonlight alludes to Abhirami Bhattar tradition.",
+      "iconography_references": [
+        "https://thirucadaiyurtemple.org/",
+        "https://lists.advaita-vedanta.org/archives/advaita-l/2003-September/012185.html"
+      ],
+      "original_sha256": "12dc9481c3295de053bb801c0b9fa345e01e8e4414b9deb13ad910852b5b1b3f",
+      "responsive_assets": [
+        {
+          "path": "abhirami-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21566,
+          "sha256": "085cdd6e5a2cb3671e7a6b11bfe2fc02e097c0e7ce2f10bf59cee49a95aff6c9"
+        },
+        {
+          "path": "abhirami-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149072,
+          "sha256": "951dd2b6e6cb61f6e43fda43a9b8f935fa35d19166670e67f13ae8e942dfea7e"
+        },
+        {
+          "path": "abhirami-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 516808,
+          "sha256": "a8dfbdaaca70ff4701e16d2ff7b9315d61de0d391498b415ab6fb1783a0243aa"
+        }
+      ]
+    },
+    {
+      "catalogue": "apitakuchamba",
+      "title": "Apitakuchamba",
+      "catalogue_label": "APITAKUCHAMBA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional two-arm standing consort form, flower and pendant relaxed hand, Deepam-inspired background.",
+      "iconography_references": [
+        "https://arunachalasamudra.in/prakarams/prakaram-3",
+        "https://www.dinamani.com/weekly-supplements/vellimani/2021/mar/12/devi-thirutallangal-14-thiruvannamalai-unnamulai-amman-3579808.html"
+      ],
+      "original_sha256": "8c2068f7251d394008b8ac18d4cd7545b8b12fe6cec1bbcc8defb264ad9cf5bb",
+      "responsive_assets": [
+        {
+          "path": "apitakuchamba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18596,
+          "sha256": "6de4439d49ad37612f3c1cb3edaae3c0de1bebfe799edddecfc6dcd24426da33"
+        },
+        {
+          "path": "apitakuchamba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 137628,
+          "sha256": "f1b99744720537730125c1ea5a58d75109fac32e8202d0be685929f11277b1f3"
+        },
+        {
+          "path": "apitakuchamba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 469582,
+          "sha256": "75171aa1ee72e3b2f5aa7dbec46fea064987d85bd19fc26580cdc0cc25c93da9"
+        }
+      ]
+    },
+    {
+      "catalogue": "vimala-devi-puri",
+      "title": "Vimala Devi (Puri)",
+      "catalogue_label": "VIMALA DEVI (PURI)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Rosary, serpent noose and covered vessel; owner-selected upright right blessing replaces the source-specific downward varada in this artistic interpretation.",
+      "iconography_references": [
+        "https://magazines.odisha.gov.in/orissareview/2018/Sept-Oct/engpdf/sept-oct-2018.pdf#page=20"
+      ],
+      "original_sha256": "59c562c7fcde79101a7796b0764d96adcf2780b3fce4946cba68550dda7dc1d7",
+      "responsive_assets": [
+        {
+          "path": "vimala-devi-puri-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18084,
+          "sha256": "7df9d7024b9841e64a3964b2009afc8d8a14801b5bdad876210aa9f1460011d9"
+        },
+        {
+          "path": "vimala-devi-puri-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 116772,
+          "sha256": "7be7c4a28bf5f5db4777f95c7f6f259b10f9fc61644145fa8bb975d315caf472"
+        },
+        {
+          "path": "vimala-devi-puri-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 384968,
+          "sha256": "0f7863bacb75db39c569caa6d5db557e4af455182db02657fe8b2ec95cdf32bc"
+        }
+      ]
+    },
+    {
+      "catalogue": "bhramari-devi",
+      "title": "Bhramari Devi",
+      "catalogue_label": "BHRAMARI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Bee-associated form; owner-selected upright right hand and bees in left are an artistic variation on the Purana's description of bees in the fists.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/hinduism/book/devi-bhagavata-purana/d/doc57377.html"
+      ],
+      "original_sha256": "13a9b4ccb5d2b7d409964b630487f37a5e2ad24344cce5f7032f1a2af032f125",
+      "responsive_assets": [
+        {
+          "path": "bhramari-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20470,
+          "sha256": "8d26998ceb748fe956108ccecaf9b37f7170343e72def08c3462ba8cd8ce7063"
+        },
+        {
+          "path": "bhramari-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 121828,
+          "sha256": "2b0ee4ea652b096213da281c46f3856ed8430972cf38e97f872e2439c1455015"
+        },
+        {
+          "path": "bhramari-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 397568,
+          "sha256": "ec2a5db495d8116b88cd1d3444ba2f4b58b244f3bec649ba1aea0ad4dd964224"
+        }
+      ]
+    },
+    {
+      "catalogue": "vaishnavi-devi",
+      "title": "Vaishnavi Devi",
+      "catalogue_label": "VAISHNAVI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Museum-inspired dancing mother-goddess form, discus, conch-topped club, conch and hand at hip; no added blessing.",
+      "iconography_references": [
+        "https://cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2022/beyond-bollywood-2000-years-of-dance-in-art/beyond-bollywood-audio-exhibition/the-mother-goddess-vaishnavi-dancing/"
+      ],
+      "original_sha256": "96b2eb8d0d24b025b8437fe0dc0b0cfd2960587c3e7f802d3649c35070453360",
+      "responsive_assets": [
+        {
+          "path": "vaishnavi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22990,
+          "sha256": "99c1ad50e190abb977e35bec5b1c293102cb396c5d149ba33aa06121002a0d3f"
+        },
+        {
+          "path": "vaishnavi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 144378,
+          "sha256": "92c16cbbb599f1511b5e537fce2b44f296135af80a09cbf641cf911ead1a39d9"
+        },
+        {
+          "path": "vaishnavi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 473534,
+          "sha256": "8d5d6a9839b6f35f5e3678ff6b202ac3572e695ef891bde6b567a80c3715118c"
+        }
+      ]
+    },
+    {
+      "catalogue": "sundararaja",
+      "title": "Sundararaja Perumal",
+      "catalogue_label": "SUNDARARAJA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Conch, discus, hand at waist; owner-selected upright right blessing is artistic variation on the traditional downward boon posture.",
+      "iconography_references": [
+        "https://alagarkoilkallalagar.hrce.tn.gov.in/",
+        "https://www.hindu-blog.com/2023/08/thirumaliruncholai-kallazhagar-temple-idols.html"
+      ],
+      "original_sha256": "3f9dc852c7c5082028be9a170489b47990c2573ad2401e0755ba079caf6f95ff",
+      "responsive_assets": [
+        {
+          "path": "sundararaja-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25858,
+          "sha256": "5d0fb92404c812c1679fb0bb8b00562c450d385d7094636a60735465965b8bd7"
+        },
+        {
+          "path": "sundararaja-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 161378,
+          "sha256": "f4e583693afc332bf8455429d1e6bd5a947c224ee0f255c251c89fe5efd9b5a0"
+        },
+        {
+          "path": "sundararaja-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 486320,
+          "sha256": "c2ec37a2f9ed56345da8001851cde84b2480ac99802725cbf70fbe4579ae96ca"
+        }
+      ]
+    },
+    {
+      "catalogue": "naga-devata",
+      "title": "Naga Devata",
+      "catalogue_label": "NAGA DEVATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Museum-inspired anthropomorphic naga beneath cobra canopy with raised right palm and rounded sacred vessel.",
+      "iconography_references": [
+        "https://www.metmuseum.org/art/collection/search/38196"
+      ],
+      "original_sha256": "094166a3f2b2ef22c556473b294698cd64007cada1763a0132a5f638c4d5288e",
+      "responsive_assets": [
+        {
+          "path": "naga-devata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25020,
+          "sha256": "4179f2aa463e1ed0e6ebbda41f860f00b0c5dfc44ad1349212d85581b8b8f9ac"
+        },
+        {
+          "path": "naga-devata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 170826,
+          "sha256": "f64fb79b24add9dd03837759a13a041c5d2aa9f384f9ee36ee77d7df64f2079a"
+        },
+        {
+          "path": "naga-devata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 540796,
+          "sha256": "8f6b41997925756c04e386b44d60480a9397824b78560cf4377e7f89cd7163a6"
+        }
+      ]
+    },
+    {
+      "catalogue": "dandayudhapani",
+      "title": "Dandayudhapani",
+      "catalogue_label": "DANDAYUDHAPANI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Young renunciate, shaved head, staff and hand at waist, modest cloth, not elaborate royal form.",
+      "iconography_references": [
+        "https://dindigul.nic.in/tourist-place/arulmigu-dhandayuthapani-swamy-temple-palani/",
+        "https://saacsdma.org/wp-content/uploads/2019/09/Iconography-of-southern-India.pdf#page=177"
+      ],
+      "original_sha256": "8dfc55f67afabef18654192eb142066e3177c5605a1408debaadaba1dc2e6c83",
+      "responsive_assets": [
+        {
+          "path": "dandayudhapani-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17500,
+          "sha256": "25c933adc6eb6ca467b24ff2ae590bd5aca77029425ff66b86ee3a536fc528c7"
+        },
+        {
+          "path": "dandayudhapani-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 131990,
+          "sha256": "2d4e85f4de06de4c7809460f79dafd5726b40b5896e04cedc15084a046de0cf6"
+        },
+        {
+          "path": "dandayudhapani-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 451562,
+          "sha256": "24ab1f4269a17d5035ad1b2e9a102c0c938845d0c2fadc10cfeb9dbacc3f1a3f"
+        }
+      ]
+    },
+    {
+      "catalogue": "satyanarayana-vishnu",
+      "title": "Satyanarayana (Vishnu)",
+      "catalogue_label": "SATYANARAYANA / VISHNU",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four occupied hands: discus, conch, mace and lotus, vanamala; scriptural form rather than Annavaram composite.",
+      "iconography_references": [
+        "https://verseandplace.com/read/skanda-purana/961",
+        "https://artsandculture.google.com/asset/collage-depicting-deity-satyanarayan-and-jawaharlal-nehru-unknown-artist/XAHIZrG12F1eUw"
+      ],
+      "original_sha256": "bb304fb55a36cc23d6aac2681fb871f5bdc22cc563b9b36c92f4e28053d38667",
+      "responsive_assets": [
+        {
+          "path": "satyanarayana-vishnu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 28144,
+          "sha256": "6ceb0ad949127a31d0eeea4a8c16997e2c21d6d894096883867fc891f0b6ccbf"
+        },
+        {
+          "path": "satyanarayana-vishnu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 180618,
+          "sha256": "7a8bf04590361922c88c329ca84a24f0edfa65c7c369c7c9e09cb772978f411a"
+        },
+        {
+          "path": "satyanarayana-vishnu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 580396,
+          "sha256": "377f204ff74d0f076da257d418f8e23608a28b682386f3f1915e2ee285d279f8"
+        }
+      ]
+    },
+    {
+      "catalogue": "indrani-devi",
+      "title": "Indrani Devi",
+      "catalogue_label": "INDRANI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Museum-informed two-arm mother goddess with vajra and child, elephant mount.",
+      "iconography_references": [
+        "https://www.biharmuseum.org/indrani/",
+        "https://nmma.nic.in/nmma/antiqDetail.do?object=12&refId=1372390"
+      ],
+      "original_sha256": "c5ef5563b5a43c9a49fc300aba3679b29e0ef5ba321c81843963a24656755343",
+      "responsive_assets": [
+        {
+          "path": "indrani-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25382,
+          "sha256": "2e07b15e022339d06fbbbc2161b99a62563eaa1c8bf40a340e5b57f644145289"
+        },
+        {
+          "path": "indrani-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 176172,
+          "sha256": "cd1b9e622a483fd379ef38547ebb1ad9ab8071a58f251c25406f83b67f407bed"
+        },
+        {
+          "path": "indrani-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 590134,
+          "sha256": "438f35b32285589bded3d92b29d1b58b7434eead3e5a0e3979b913da05a626bf"
+        }
+      ]
+    },
+    {
+      "catalogue": "tripureswari-matabari",
+      "title": "Tripureswari (Matabari)",
+      "catalogue_label": "TRIPURESWARI / MATABARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Goad, noose and non-graphic ceremonial bronze effigy, reclining Shiva motif; owner-selected upright blessing differs from traditional downward varada.",
+      "iconography_references": [
+        "https://matabaritemple.in/page/matabari-temple/about-matabari-temple",
+        "https://repository.tribal.gov.in/upload/bitstream/123456789/61500/1/TR%26CI_1997_book.pdf#page=66"
+      ],
+      "original_sha256": "348a2fb85da30bc076f366c3b23651cf430605cc9d693abac7235b2d9a081dd6",
+      "responsive_assets": [
+        {
+          "path": "tripureswari-matabari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21856,
+          "sha256": "a70b7235e624b3d139af2b6d037b169ae74435cb047fb69faa782904f446fd37"
+        },
+        {
+          "path": "tripureswari-matabari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 126194,
+          "sha256": "f81ff03cb032efa1e2ebd72dc694df47bb55d552174f93b3bf6dc88e3afab25f"
+        },
+        {
+          "path": "tripureswari-matabari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 372708,
+          "sha256": "019d666893578b191e5763a8e79a86016f9ff102cf884178d456247dad85ac7a"
+        }
+      ]
+    }
+  ]
+}
