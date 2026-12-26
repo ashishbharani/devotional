@@ -337,9 +337,30 @@
       if(cover>0.||act.a>0.)scene=mix(aartiBase(uv),scene,max(mask,moving));
       gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(max(mask,moving),max(cover,act.a)));
     }`;
+  // Relight the same stationary observatory with the source's chromatic
+  // sky matte and retained cloud luminance, rather than inserting new pixels.
+  // Both the still and animated layers use this identical transfer. High-day
+  // is calculated solar altitude, not the interface's light/dark preference.
+  const observatoryDay=`
+   uniform float dayNeutral;
+   vec3 observatoryRelight(vec3 original,vec3 nightOrTwilight,float y){
+    if(dayNeutral<=0.)return nightOrTwilight;
+    // Source sky is blue/cobalt; bronze, stone and foreground remain their
+    // original hues and receive only a gentle exposure lift. Keep edges soft.
+    float blue=smoothstep(.065,.17,original.b-original.r)*smoothstep(.022,.072,original.b-original.g);
+    float skyMask=blue*(1.-smoothstep(.62,.79,y));
+    float luma=dot(original,vec3(.2126,.7152,.0722));
+    // Retain the painted cloud texture and horizon perspective.
+    vec3 sky=clamp(vec3(.43,.65,.86)+vec3(.90,.76,.53)*(luma-.17)
+             +vec3(.08,.06,.025)*smoothstep(.08,.55,y),0.,1.);
+    vec3 lit=pow(clamp(original,0.,1.),vec3(.74))*vec3(1.09,1.07,1.035);
+    vec3 day=mix(clamp(lit,0.,1.),sky,skyMask);
+    return mix(nightOrTwilight,day,dayNeutral);
+   }`;
   const skySource=`
    precision mediump float;
    varying vec2 uv; uniform sampler2D surface; uniform float phase; uniform vec3 colorGrade; uniform vec3 cloudGrade;
+   ${observatoryDay}
    void main(){
     float x=uv.x,y=1.-uv.y;
     // The crescent, architecture and bronze observatory remain untouched.
@@ -360,7 +381,7 @@
     // within a feathered sky mask. No painted-on blobs or synthetic clouds.
     float mask=edge*smoothstep(.05,.12,y)*moonKeep;
     vec3 rgb=texture2D(surface,vec2(sx,1.-sy)).rgb;
-    gl_FragColor=vec4(rgb*colorGrade*cloudGrade,mask*.94);
+    gl_FragColor=vec4(observatoryRelight(rgb,rgb*colorGrade*cloudGrade,sy),mask*.94);
    }
   `;
   const instrumentSource=`
@@ -425,6 +446,7 @@
   const homeStatic=`precision mediump float; varying vec2 uv; uniform sampler2D surface; ${homeColor}
     void main(){gl_FragColor=vec4(homePixel(uv),1.);}`;
   const panchangStatic=`precision mediump float; varying vec2 uv; uniform sampler2D surface; uniform vec3 colorGrade,cloudGrade;
+    ${observatoryDay}
     void main(){float x=uv.x,y=1.-uv.y;
      float sky=(1.-smoothstep(.275,.320,x))*(1.-smoothstep(mix(.247,.372,smoothstep(.10,.23,x))-.035,mix(.247,.372,smoothstep(.10,.23,x)),y));
      vec3 rgb=texture2D(surface,uv).rgb;
@@ -433,7 +455,7 @@
      float repair=1.-smoothstep(.68,1.,length((vec2(x,y)-vec2(.235,.163))/vec2(.030,.043)));
      vec3 local=mix(texture2D(surface,vec2(.200,uv.y)).rgb,texture2D(surface,vec2(.270,uv.y)).rgb,clamp((x-.200)/.070,0.,1.));
      rgb=mix(rgb,local,repair);
-     gl_FragColor=vec4(rgb*colorGrade*mix(vec3(1.),cloudGrade,sky),1.);}`;
+     gl_FragColor=vec4(observatoryRelight(rgb,rgb*colorGrade*mix(vec3(1.),cloudGrade,sky),y),1.);}`;
   const frag=compile(gl.FRAGMENT_SHADER,({panchang:skySource,find:instrumentSource,library:librarySource,reader:readerSource,
     "welcome-static":homeStatic,"panchang-static":panchangStatic,"aarti-static":aartiStatic,"aarti":aartiMotion,"matched-quiet":matchedQuietMotion,"matched-quiet-static":aartiStatic})[scene]||riverSource);
   if(!vert||!frag)return null;
@@ -796,6 +818,35 @@
   disk.addColorStop(0,"#fff6cb");disk.addColorStop(.60,low>.60?"#ffc45b":"#ffe497");disk.addColorStop(1,low>.60?"#f69736":"#f9c75b");
   ctx.fillStyle=disk;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
  }
+ // The WebGL scene may be unavailable on restricted GPU or older phones.
+ // In that case still provide a genuine calculated daytime appearance once
+ // per sky update, not an animation-frame pixel loop. Night stays untouched.
+ function paintObservatoryDay(canvas,source,state){
+  if(!(state.highDay>0)||!source?.naturalWidth)return false;
+  const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)return false;
+  const w=canvas.width,h=canvas.height;if(!w||!h)return false;
+  try{
+   ctx.drawImage(source,0,0,w,h);
+   const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,weight=state.highDay;
+   const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+   const clamp=v=>Math.max(0,Math.min(1,v));
+   // Precompute the exposure curve for each byte rather than three pow calls per pixel.
+   const lift=Array.from({length:256},(_,i)=>Math.pow(i/255,.74));
+   for(let y=0;y<h;y++){
+    const yn=(y+.5)/h,vertical=1-smooth(.62,.79,yn),horizon=smooth(.08,.55,yn);
+    for(let x=0;x<w;x++){
+     const k=(y*w+x)*4,ri=d[k],gi=d[k+1],bi=d[k+2],r=ri/255,g=gi/255,b=bi/255;
+     const mask=smooth(.065,.17,b-r)*smooth(.022,.072,b-g)*vertical;
+     const luma=.2126*r+.7152*g+.0722*b-.17;
+     const rd=clamp(lift[ri]*1.09)*(1-mask)+clamp(.43+.90*luma+.08*horizon)*mask;
+     const gd=clamp(lift[gi]*1.07)*(1-mask)+clamp(.65+.76*luma+.06*horizon)*mask;
+     const bd=clamp(lift[bi]*1.035)*(1-mask)+clamp(.86+.53*luma+.025*horizon)*mask;
+     d[k]=ri*(1-weight)+255*rd*weight;d[k+1]=gi*(1-weight)+255*gd*weight;d[k+2]=bi*(1-weight)+255*bd*weight;
+    }
+   }
+   ctx.putImageData(pixels,0,0);return true;
+  }catch{return false;}
+ }
  function layoutMoon(record,element){
   const source=record.activeAarti?record.aartiImage:record.quietImage?.naturalWidth?record.quietImage:record.image||record.textureImage,canvas=record.phaseCanvas;
   if(!canvas||!source?.naturalWidth||!record.cleanReady||!record.phase){if(canvas)canvas.hidden=true;return;}
@@ -817,12 +868,26 @@
   const artState=state;
   if(record.gradeCanvas&&!state){record.gradeCanvas.hidden=true;element.removeAttribute("data-sky-no-glow");}
   if(record.gradeCanvas&&state){
-   const gc=record.gradeCanvas;for(const [k,val] of Object.entries({x,y,w,h}))gc.style.setProperty("--moon-"+k,val.toFixed(2)+"px");
+   let gc=record.gradeCanvas;for(const [k,val] of Object.entries({x,y,w,h}))gc.style.setProperty("--moon-"+k,val.toFixed(2)+"px");
    const ss=Math.min(1.5,(innerWidth>=1100?1536:900)/w,(innerWidth>=1100?1024:600)/h),gw=Math.max(1,Math.round(w*ss)),gh=Math.max(1,Math.round(h*ss));
    if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh;}
-   if(!record.gradeTexture&&!record.gradeAttempted){record.gradeAttempted=true;record.gradeTexture=buildSceneTexture(gc,source,record.activeAarti?"aarti-static":record.quietImage?.naturalWidth?"matched-quiet-static":record.scene+"-static",record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage);}
-   gc.hidden=!(record.gradeTexture?.draw(0,artState)||false);
-   if(!gc.hidden)record.lastGradeState=artState;
+   if(!record.gradeCpu&&!record.gradeTexture&&!record.gradeAttempted){record.gradeAttempted=true;record.gradeTexture=buildSceneTexture(gc,source,record.activeAarti?"aarti-static":record.quietImage?.naturalWidth?"matched-quiet-static":record.scene+"-static",record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage);}
+   let painted=!!record.gradeTexture?.draw(0,artState);
+   if(!painted&&record.scene==="panchang"&&state.highDay>0){
+    // Use a separate canvas because an attempted WebGL context cannot be
+    // converted to a 2D context even when shader compilation fails.
+    if(!record.gradeCpu){
+     const cpu=document.createElement("canvas");cpu.className=gc.className;
+     cpu.setAttribute("aria-hidden","true");cpu.style.cssText=gc.style.cssText;
+     cpu.width=gw;cpu.height=gh;cpu.hidden=true;
+     record.gradeTexture?.dispose();record.gradeTexture=null;
+     gc.replaceWith(cpu);gc=cpu;record.gradeCanvas=cpu;record.gradeCpu=true;
+    }
+    painted=paintObservatoryDay(gc,source,state);
+   }
+   gc.hidden=!painted;
+   if(painted)gc.dataset.skyBackend=record.gradeCpu?"canvas2d":"webgl";else delete gc.dataset.skyBackend;
+   if(painted)record.lastGradeState=artState;
    element.toggleAttribute("data-sky-no-glow",state.reflectionKeep<.45);
   }
   const ctx=canvas.getContext("2d",{alpha:true});
@@ -943,8 +1008,8 @@
    grade=mix([.36,.47,.69],[1.,1.,1.],state.daylight);
    grade=mix(grade,[1.03,1.04,1.07],state.highDay);
   }else{
-   // The observatory was painted at evening. Keep its bronze shading stable;
-   // daytime adds only restrained diffuse light, not a fabricated blue sky.
+   // Night and twilight retain the approved evening grade. The shared
+   // observatory transfer adds daylight to actual source colors at highDay.
    grade=mix([.86,.92,1.02],[1,1,1],state.daylight);
    grade=mix(grade,[1.16,1.16,1.11],state.highDay);
   }

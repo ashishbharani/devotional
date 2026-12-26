@@ -348,6 +348,38 @@
         38,
         11
       ]
+    },
+    "kena-upanishad-muller-1879": {
+      "languageLabel": "Historical English translation (1879)",
+      "credit": "F. Max Müller, The Upanishads, Part I, Sacred Books of the East I, Oxford: Clarendon Press, 1879, Talavakâra-upanishad, printed pp. 147–153.",
+      "sourceUrl": "https://archive.org/download/upanishads01mluoft/upanishads01mluoft.pdf",
+      "sourceFile": "kena-upanishad-muller-1879-print-witness.json",
+      "sourceSha256": "08b773b4157463ad3b112b83152bf37a84a1dc2da001ee485b84c55635604569",
+      "originalPdfSha256": "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9",
+      "secondPhysicalScanSha256": "93ea52e870ede16f6787939995a6686263232fddd5d8349fc773ef8b88f2e0b5",
+      "license": "Public domain (historical English translation)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "Historical public-domain English translation by F. Max Müller (1823–1900), The Upanishads, Part I, Sacred Books of the East I, Oxford: Clarendon Press, 1879. Complete 35 numbered English translation passages, four khandas, printed pp. 147–153. The primary print has been directly checked in full; a second physical copy confirms selected disputed typography. The translator describes competing explanations (p.147 note 1), possible interpolation and variant readings (p.148 note 2), and reports that the third chapter is generally treated as a later addition (p.149 note 2); all four chapters are included in full. Müller expressly calls his rendering of IV.4–5 hypothetical (p.152 note 1). This separate historical English edition is not a Sanskrit original, modern translation or parallel rendering of the separate Sanskrit Kena. Historical spelling, accents and italics retained; expanded print letterspacing in IV.7 and IV.9 is adapted to semantic emphasis, not a facsimile. Running headings, line wraps and typographic quotation glyphs adapted. Twelve original footnote pointers are mapped in the print witness, but pointers and original footnote body are omitted in the reading view; linked primary scan has them. This is not independent scholarly certification, an authenticated recording or an aligned translation.",
+      "download": "kena-upanishad-muller-1879.json",
+      "sha256": "e1bf80d8a9909ab939d645c3aeea59c9aa3a59daab0bcf66586e2e2813219147",
+      "displayScript": "source",
+      "printedPages": [
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "numberedPassages": 35,
+      "ancillaryUnits": 0,
+      "chapterCounts": [
+        9,
+        5,
+        12,
+        9
+      ]
     }
   }
 }

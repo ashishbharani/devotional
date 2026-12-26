@@ -13,7 +13,7 @@ await new Promise((resolve,reject)=>{
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:'+port+'/devotional/';
 const route='reader/source-explorer/';
-const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kaushitaki-upanishad-cowell-1861","kena-upanishad","mahabharata","maitri-upanishad-muller-1884","manache-shlok","mundaka-upanishad","narayana-upanishad","paduka-panchaka","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","sanatsujatiya-telang-1882","shvetashvatara-upanishad","shvetashvatara-upanishad-muller-1884","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
+const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kaushitaki-upanishad-cowell-1861","kena-upanishad","kena-upanishad-muller-1879","mahabharata","maitri-upanishad-muller-1884","manache-shlok","mundaka-upanishad","narayana-upanishad","paduka-panchaka","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","sanatsujatiya-telang-1882","shvetashvatara-upanishad","shvetashvatara-upanishad-muller-1884","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
 try {
   for (const [width,javaScriptEnabled] of [[320,true],[768,true],[390,false]]) {
     const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:'block'});
@@ -61,6 +61,12 @@ try {
     assert.match(await maitri.textContent(),/often purely tentative/);
     assert.match(await maitri.textContent(),/Complete 72 numbered English translation passages/);
     assert.equal(new URL(await maitri.getByRole('link',{name:'Open Maitri Upanishad — Müller (1884) in Sacred Reader',exact:true}).getAttribute('href'),p.url()).href,root+'reader/maitri-upanishad-muller-1884/');
+    const kena=p.locator('#source-kena-upanishad-muller-1879');
+    await kena.locator('summary').focus();await p.keyboard.press('Enter');
+    assert.equal(await kena.getAttribute('open'),'');
+    assert.match(await kena.textContent(),/Complete 35 numbered English translation passages/);
+    assert.match(await kena.textContent(),/hypothetical/);
+    assert.equal(new URL(await kena.getByRole('link',{name:'Open Kena Upanishad — Müller (1879) in Sacred Reader',exact:true}).getAttribute('href'),p.url()).href,root+'reader/kena-upanishad-muller-1879/');
     const narayana=p.locator('#source-narayana-upanishad');
     await narayana.locator('summary').focus();
     await p.keyboard.press('Enter');

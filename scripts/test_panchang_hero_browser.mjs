@@ -39,6 +39,48 @@ try{
  const chosen=d.p.locator('[data-panchang-date]');assert.equal(await chosen.inputValue(),'2026-12-23');
  assert.equal(await d.p.locator(directNote).getAttribute('data-moon-instant'),new Date('2026-12-23T12:00:00+05:30').toISOString());
  await chosen.fill('2027-01-07');await chosen.dispatchEvent('change');await d.p.waitForFunction(()=>document.querySelector('.sc-room-gateway.sc-room-calendar .hdc-moon-phase-note')?.dataset.moonInstant==='2027-01-07T06:30:00.000Z');assert.equal(await chosen.inputValue(),'2027-01-07');assert.equal(await d.p.locator('.sc-room-gateway.sc-room-calendar .hdc-hero-light[data-running]').count(),0);await d.done();
+ // Genuine noon daylight, independent of the UI theme; inspect the exact
+ // rendered pixels in both normal and forced GPU-unavailable conditions.
+ for(const [path,viewport,forceCpu] of [
+  ['#panchang',{width:390,height:844},false],
+  ['panchang/',{width:1440,height:900},false],
+  ['#panchang',{width:390,height:844},true],
+  ['panchang/',{width:1440,height:900},true]
+ ]){
+  const q=await context(path,{viewport,reducedMotion:'reduce'});
+  await clock(q.p,'2026-12-26T12:00:00+05:30');
+  await q.p.addInitScript(forceCpu=>{
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,options){
+    if(/^webgl/.test(type)){if(forceCpu)return null;return get.call(this,type,{...options,preserveDrawingBuffer:true})}
+    return get.call(this,type,options)
+   }
+  },forceCpu);
+  await q.go();
+  const scope=path.startsWith('#')?'#panchang .feature-art':'.sc-room-gateway.sc-room-calendar .sc-rail-art';
+  await q.p.locator(scope).scrollIntoViewIfNeeded();
+  await q.p.waitForFunction(scope=>!!document.querySelector(scope+' .hdc-sky-grade-canvas:not([hidden])'),scope);
+  const grade=q.p.locator(scope+' .hdc-sky-grade-canvas');
+  assert.equal(await grade.count(),1,'exactly one grade canvas');
+  const evidence=await grade.evaluate(c=>{
+   const copy=document.createElement('canvas');copy.width=c.width;copy.height=c.height;
+   const ctx=copy.getContext('2d');ctx.drawImage(c,0,0);
+   const {data}=ctx.getImageData(0,0,c.width,c.height);
+   let total=0,sky=0,n=0;
+   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+    const k=(y*c.width+x)*4,l=.2126*data[k]+.7152*data[k+1]+.0722*data[k+2];
+    total+=l;if(x/c.width<.18&&y/c.height<.12){sky+=l;n++}
+   }
+   return {average:total/(c.width*c.height),sky:sky/n,backend:c.dataset.skyBackend}
+  });
+  assert(evidence.average>85&&evidence.sky>115,'noon must visibly relight sky: '+JSON.stringify(evidence));
+  if(forceCpu)assert.equal(evidence.backend,'canvas2d');
+  const data=await q.p.locator(path.startsWith('#')?note:directNote).evaluate(e=>({...e.dataset}));
+  assert.equal(data.skyState,'Daylight');assert.equal(data.sunInScene,'true');
+  assert.equal(data.moonInScene,'false');assert(Number(data.sunAltitude)>30);
+  assert.equal(await q.p.locator(scope+' .hdc-hero-light[data-running]').count(),0,'reduced motion remains still');
+  await q.done();
+ }
  for(const path of ['#panchang','panchang/']){
   const q=await context(path);await q.p.addInitScript(()=>Object.defineProperty(navigator,'connection',{get:()=>({saveData:true,effectiveType:'4g',addEventListener(){}})}));await q.go();await q.p.locator(path.startsWith('#')?'#panchang .feature-art':'.sc-room-gateway.sc-room-calendar .sc-rail-art').scrollIntoViewIfNeeded();await q.p.waitForTimeout(500);assert(!q.requests.some(u=>/hdc-panchang-hero-motion|hero-sky-state/.test(u)));await q.done();
  }

@@ -85,6 +85,18 @@ try {
     assert(geometry.y<=1,label+" should show room from page top: "+JSON.stringify(geometry));
     assert(geometry.art>=geometry.header-1,label+" shrine must be clear of taskbar: "+JSON.stringify(geometry));
   };
+  // The cold-launch/no-script canvas must match the manifest colour even
+  // before the saved display preference and data-tone have been applied.
+  for(const width of [320,1440]){
+    const cold=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block",javaScriptEnabled:false});
+    try{
+      const cp=await cold.newPage();
+      await cp.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await cp.goto(base,{waitUntil:"load"});
+      assert.equal(await cp.locator("html").getAttribute("data-tone"),null);
+      assert.equal(await cp.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(155, 183, 208)",`Cold launch canvas at ${width}px`);
+    }finally{await cold.close();}
+  }
   for(const width of [320,390,768,1440]){
     for(const largest of [false,true]){
       const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
@@ -215,7 +227,7 @@ try {
       return response.json();
     });
     assert.equal(manifest.theme_color,'#aebed1');
-    assert.equal(manifest.background_color,'#e2eaf0');
+    assert.equal(manifest.background_color,'#9bb7d0');
     assert.equal(manifest.name,title);
     assert.equal(manifest.short_name,title);
     assert.equal(manifest.id,'/devotional/');

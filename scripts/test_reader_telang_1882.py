@@ -10,7 +10,9 @@ from hooks.reader_translations import review_inventory
 from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
-all_books=load_books()
+all_with_kena=load_books()
+assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
+all_books=all_with_kena[:-1]
 assert len(all_books)==33 and all_books[-1]["id"]=="maitri-upanishad-muller-1884"
 books=all_books[:-1]
 assert len(books)==32 and books[-1]["id"]==SLUG
