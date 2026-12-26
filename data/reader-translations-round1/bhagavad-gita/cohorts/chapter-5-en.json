@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-5",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-5-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 76–86. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 27 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "6f49770e9b0373409c7dd43b259aa15ea62e1baa78a7c70ba686626fe606d27c"
+  },
+  "translations": {
+    "gita-5-1": {
+      "sourceSha256": "0ade7e7e809fa3ac32b602dc09a0d27c724c2b28c5633ac5adfaecf3bdebaad6",
+      "text": "Arjuna said: Renunciation of actions Thou praisest, O Krishna, and then also yoga. Of the two which one is the better? That tell me conclusively.",
+      "printedPages": [
+        76
+      ],
+      "sourceLeaves": [
+        86
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Print सुनिश्‍चितम् versus canonical सुनिश्िचतम् (placement of vowel sign in canonical text); retain original canonical characters; owner may review orthography separately."
+    },
+    "gita-5-2": {
+      "sourceSha256": "d5e41c9e8421b6d10b11f9b2f7a92622283fc6880457d44226f953a3310bb449",
+      "text": "The Blessed Lord said: Renunciation and yoga by action both lead to the highest bliss; of the two, yoga by action is verily better than renunciation of action.",
+      "printedPages": [
+        76
+      ],
+      "sourceLeaves": [
+        86
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-3": {
+      "sourceSha256": "3db948fc5a52ea41ea1404afdbad6e493cafd38a2b4bd6f39bb592ae6625343e",
+      "text": "He should be known as a perpetual ascetic, who neither hateth nor desireth; free from the pairs of opposites, O mighty-armed, he is easily set free from bondage.",
+      "printedPages": [
+        76,
+        77
+      ],
+      "sourceLeaves": [
+        86,
+        87
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnote to ascetic: “Sannyâsi; one who renounces all.” Printed p77."
+    },
+    "gita-5-4": {
+      "sourceSha256": "d2c6faec417fbc6eb5a721ed9bb3fb7e82536c7095ba5c28c9dbc412ccc23103",
+      "text": "Children, not sages, speak of the Sânkhya and the Yoga as different; he who is duly established in one obtaineth the fruits of both.",
+      "printedPages": [
+        77
+      ],
+      "sourceLeaves": [
+        87
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Print साङ्ख्ययोगौ versus canonical सांख्ययोगौ, a nasal orthographic difference. Footnotes to Sânkhya and Yoga refer back to printed p32 (“See footnote, page 32.” and “Ibid.”); pointer preserved."
+    },
+    "gita-5-5": {
+      "sourceSha256": "5705f50c494dce294db6cbcd0148f9d77645d6fb653d2cae535f871303ae8246",
+      "text": "That place which is gained by the Sânkhyas is reached by the Yogîs also. He seeth, who seeth that the Sânkhya and the Yoga are one.",
+      "printedPages": [
+        77
+      ],
+      "sourceLeaves": [
+        87
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Print साङ्ख्यैः / साङ्ख्यं versus canonical सांख्यैः / सांख्यं; nasal orthography. Historical transliteration retained."
+    },
+    "gita-5-6": {
+      "sourceSha256": "5e7fa8f7e41a1cccf8e627cf6ee6ea8b02a00bc72f257540750afb7c7b435a20",
+      "text": "But without yoga, O mighty-armed, renunciation is hard to attain to; the yoga-harmonised Muni swiftly goeth to the ETERNAL.",
+      "printedPages": [
+        77,
+        78
+      ],
+      "sourceLeaves": [
+        87,
+        88
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-7": {
+      "sourceSha256": "f1a4b2f6df117cd58910a3ccc2f432da605d2c46c8738245430fb28739acbe94",
+      "text": "He who is harmonised by yoga, the self purified, SELF-ruled, the senses subdued, whose SELF is the SELF of all beings, although acting he is not affected.",
+      "printedPages": [
+        78
+      ],
+      "sourceLeaves": [
+        88
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-9": {
+      "sourceSha256": "f7c9108d1787d2faa8a70f0bbca495c8c674450e6bfd17931a65b2d68a0fa863",
+      "text": "Speaking, giving, grasping, opening and closing the eyes, he holdeth: “The senses move among the objects of the senses.”",
+      "printedPages": [
+        78,
+        79
+      ],
+      "sourceLeaves": [
+        88,
+        89
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Historical rendering “giving” for विसृजन् retained, not newly retranslated. This verse continues the thought of verse 8."
+    },
+    "gita-5-10": {
+      "sourceSha256": "3bc21ca014ca50798ac45b7db2af29af4cfd278b72ec00d92ed2c41d65f15909",
+      "text": "He who acteth, placing all actions in the ETERNAL, abandoning attachment, is unaffected by sin as a lotus leaf by the waters.",
+      "printedPages": [
+        79
+      ],
+      "sourceLeaves": [
+        89
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Print सङ्गं appears as संगं (nasal notation), canonical सङ्गं. Keep source wording and canonical text unchanged."
+    },
+    "gita-5-11": {
+      "sourceSha256": "26ba79b111ca5416e99679dcdb8b2a253bf02800d3b38a0242c46bd4c8ab72e0",
+      "text": "Yogis, having abandoned attachment, perform action only by the body, by the mind, by the Reason, and even by the senses, for the purification of the self.",
+      "printedPages": [
+        79
+      ],
+      "sourceLeaves": [
+        89
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Print shows कायेन-मनसा with short divider; canonical spaces. Footnotes mind = “Manah.”, Reason = “Buddhi.” printed p79."
+    },
+    "gita-5-12": {
+      "sourceSha256": "6db87e969bf46729de18700ebf0f9663b7340335ca645d2eb99b8c5040288485",
+      "text": "The harmonised man, having abandoned the fruit of action, attaineth to the eternal Peace; the non-harmonised, impelled by desire, attached to fruit, are bound.",
+      "printedPages": [
+        79,
+        80
+      ],
+      "sourceLeaves": [
+        89,
+        90
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-13": {
+      "sourceSha256": "3ee8be383bd13df9422be6d188bebb87e81282689f187069a293ff42daab2192",
+      "text": "Mentally renouncing all actions, the sovereign dweller in the body resteth serenely in the nine-gated city, neither acting nor causing to act.",
+      "printedPages": [
+        80
+      ],
+      "sourceLeaves": [
+        90
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnote on nine-gated city: “The body, often called the city of the ETERNAL.” printed p80."
+    },
+    "gita-5-14": {
+      "sourceSha256": "c1a46b2c441743fdb9d37c4d7abc6d39ec257367ed663a8bf1ac72cdc8316686",
+      "text": "The Lord of the world produceth not the idea of agency, nor actions, nor the union together of action and its fruit; nature, however, manifesteth.",
+      "printedPages": [
+        80
+      ],
+      "sourceLeaves": [
+        90
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-15": {
+      "sourceSha256": "08578eff77adba682f71863a1f28c905639ffe44158cef10c946981d2c848774",
+      "text": "The Lord accepteth neither the evil-doing nor yet the well-doing of any. Wisdom is enveloped by unwisdom; therewith mortals are deluded.",
+      "printedPages": [
+        80,
+        81
+      ],
+      "sourceLeaves": [
+        90,
+        91
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-16": {
+      "sourceSha256": "b6a98debd32d04cc1df207641a4e06c70c12d3e5d5a7829959345d538774e7a3",
+      "text": "Verily, in whom unwisdom is destroyed by the wisdom of the SELF, in them wisdom, shining as the sun, reveals the Supreme.",
+      "printedPages": [
+        81
+      ],
+      "sourceLeaves": [
+        91
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-17": {
+      "sourceSha256": "d38cfcb0dbe06c891518183bed07a86305cb9337ea48ae068cff9ac51c1d83dd",
+      "text": "Thinking on THAT, merged in THAT, established in THAT, solely devoted to THAT, they go whence there is no return, their sins dispelled by wisdom.",
+      "printedPages": [
+        81
+      ],
+      "sourceLeaves": [
+        91
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-19": {
+      "sourceSha256": "7386786cb11c467ef6a99f7a67df9c75b441b4c62f10e620d0d60d77588afbb7",
+      "text": "Even here on earth everything is overcome by those whose mind remains balanced; the ETERNAL is incorruptible and balanced; therefore they are established in the ETERNAL.",
+      "printedPages": [
+        82
+      ],
+      "sourceLeaves": [
+        92
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Historical “everything” for सर्गो and “balanced” for समं are interpretive choices. Footnote mind = “Manah.” printed p82."
+    },
+    "gita-5-20": {
+      "sourceSha256": "290ac998fe5f50e97c3ca083e14b176f33724f8f1d34face47a8e4bfa8afde71",
+      "text": "With Reason firm, unperplexed, the knower of the ETERNAL established in the ETERNAL, neither rejoiceth on obtaining what is pleasant, nor sorroweth on obtaining what is unpleasant.",
+      "printedPages": [
+        82
+      ],
+      "sourceLeaves": [
+        92
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnote Reason = “Buddhi.” printed p82."
+    },
+    "gita-5-21": {
+      "sourceSha256": "bd4353368f4b8902feba7b262a20c12953b36295f4c1591a02c2dcf49520e339",
+      "text": "He, whose self is unattached to external contacts and findeth joy in the SELF, having the self harmonised with the ETERNAL by yoga, enjoys imperishable bliss.",
+      "printedPages": [
+        82,
+        83
+      ],
+      "sourceLeaves": [
+        92,
+        93
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-22": {
+      "sourceSha256": "2608ccc4ad4cfda938032afe3fa85abb8ae97fc25fb8fbd8c9664f784f251565",
+      "text": "The delights that are contact-born, they are verily wombs of pain, for they have beginning and ending, O Kaunteya; not in them may rejoice the wise.",
+      "printedPages": [
+        83
+      ],
+      "sourceLeaves": [
+        93
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-23": {
+      "sourceSha256": "d42ca5d79f9f1f9692b7a4d256bef175080ff379ea256c79c4b523d32a741858",
+      "text": "He who is able to endure here on earth, ere he be liberated from the body, the force born from desire and passion, he is harmonised, he is a happy man.",
+      "printedPages": [
+        83
+      ],
+      "sourceLeaves": [
+        93
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Historical “passion” for क्रोध retained; not silently modernized to anger."
+    },
+    "gita-5-24": {
+      "sourceSha256": "cfebe2a8ddffed18306226824fe4fdc44618b0afb8509f7adc9dee1f511874ae",
+      "text": "He who is happy within, who rejoiceth within, who is illuminated within, that Yogî, becoming the ETERNAL, goeth to the Peace of the ETERNAL.",
+      "printedPages": [
+        83,
+        84
+      ],
+      "sourceLeaves": [
+        93,
+        94
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnote to Peace: “Nirvâna.” printed p84, shared by vv24–26."
+    },
+    "gita-5-25": {
+      "sourceSha256": "3dc61b216e02d1dce633d43784418fa1ed3321ad30f4fb4e8296a6f47bd6cba7",
+      "text": "Rishis, their sins destroyed, their duality removed, their selves controlled, intent upon the welfare of all beings, obtain the Peace of the ETERNAL,",
+      "printedPages": [
+        84
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Terminal comma after ETERNAL appears printed rather than a period; preserved as visually read. Footnote to Peace: “Nirvâna.” printed p84."
+    },
+    "gita-5-26": {
+      "sourceSha256": "dad862ca16d376827d91c0f099200013ee715b48ca27003c4e28004c339ce6c6",
+      "text": "The Peace of the ETERNAL lies near to those who know themselves, who are disjoined from desire and passion, subdued in nature, of subdued thoughts.",
+      "printedPages": [
+        84
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnote to Peace: “Nirvâna.” printed p84."
+    },
+    "gita-5-27": {
+      "sourceSha256": "b1f7b0c84593f0a325050eff5591a2b7a582e1c6493574c7709340520d629b86",
+      "text": "Having external contacts excluded, and with gaze fixed between the eyebrows; having made equal the outgoing and ingoing breaths moving within the nostrils;",
+      "printedPages": [
+        85
+      ],
+      "sourceLeaves": [
+        95
+      ],
+      "reviewId": "besant-1922-chapter-5"
+    },
+    "gita-5-28": {
+      "sourceSha256": "153d77a4b9f83d83e705c0ed914bf1f3c835f8e89eed88f8b138a27251aa0902",
+      "text": "With senses, mind, and Reason ever controlled, solely pursuing liberation, the Sage, having for ever cast away desire, fear and passion, verily is liberated.",
+      "printedPages": [
+        85
+      ],
+      "sourceLeaves": [
+        95
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Footnotes mind = “Manah.” and Reason = “Buddhi.” printed p85."
+    },
+    "gita-5-29": {
+      "sourceSha256": "d2e6372edd3400c0b592be47e900ec8e4398a2738d002b39cd4ec4f69f20882b",
+      "text": "Having known Me, as the Enjoyer of sacrifice and of austerity, the mighty Ruler of all the worlds, and the Lover of all beings, he goeth to Peace.",
+      "printedPages": [
+        85,
+        86
+      ],
+      "sourceLeaves": [
+        95,
+        96
+      ],
+      "reviewId": "besant-1922-chapter-5",
+      "editionNote": "Separate unnumbered colophon follows on printed p86; title THE YOGA OF THE RENUNCIATION OF ACTION. Not a numbered verse."
+    }
+  }
+}

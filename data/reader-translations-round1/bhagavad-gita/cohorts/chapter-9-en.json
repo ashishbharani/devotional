@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-9",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-9-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 126–137. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 26 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "eafa813dc0fa815fdd0e1ada84bec36f6a2f9484c042685b5a91df3670471fa9"
+  },
+  "translations": {
+    "gita-9-1": {
+      "sourceSha256": "5f4184c1c51bc9e6975e4513bae633c5cfb81c06f8b1bd5f958990351a1fe6ab",
+      "text": "The Blessed Lord said: To thee, the uncarping, verily shall I declare this profoundest Secret, wisdom with knowledge combined, which, having known, thou shalt be freed from evil.",
+      "printedPages": [
+        126
+      ],
+      "sourceLeaves": [
+        136
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-2": {
+      "sourceSha256": "17332a2dd7abf14d5e92ebd528dea4abbb308e287e6ff4b86c3e504027b4bf36",
+      "text": "Kingly Science, kingly Secret, supreme Purifier, this; intuitional, according to righteousness, very easy to perform, imperishable.",
+      "printedPages": [
+        126
+      ],
+      "sourceLeaves": [
+        136
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p126: Dharma. Historical adjective “intuitional” retained."
+    },
+    "gita-9-4": {
+      "sourceSha256": "70fde0671cec1e9486388e32cb39e7456511aa4872ca57648092f58dc701d032",
+      "text": "By Me all this world is pervaded in My unmanifested aspect; all beings have root in Me, I am not rooted in them.",
+      "printedPages": [
+        127
+      ],
+      "sourceLeaves": [
+        137
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-5": {
+      "sourceSha256": "9ed8ae76975a5a0164e3af593281a47ace46e028718735dc02fb6b4ae1fcf6b2",
+      "text": "Nor have beings root in Me; behold My sovereign Yoga! The support of beings, yet not rooted in beings, My SELF their efficient cause.",
+      "printedPages": [
+        127
+      ],
+      "sourceLeaves": [
+        137
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-6": {
+      "sourceSha256": "db2b9440c9438e9993189156e5009315c99157172e3605a624315d979da6788a",
+      "text": "As the mighty air everywhere moving is rooted in the Ether, so all beings rest rooted in Me—thus know thou.",
+      "printedPages": [
+        127
+      ],
+      "sourceLeaves": [
+        137
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p127: Akâsha. Ether is historical metaphysical term, not scientific assertion."
+    },
+    "gita-9-7": {
+      "sourceSha256": "1b64c95963c2eedee81bfa5f60ceb331adfe557c2ec4c141548b83377392b3da",
+      "text": "All beings, O Kaunteya, enter my lower nature at the end of a world-age; at the beginning of a world-age again I emanate them.",
+      "printedPages": [
+        128
+      ],
+      "sourceLeaves": [
+        138
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnotes p128: Prakriti; Kalpa, a period of activity, of manifestation. Historical lower-case my retained."
+    },
+    "gita-9-8": {
+      "sourceSha256": "5e095e8e99c74a27651807a76e8178af8c7780f0ec7e6da864d21ada32766fa2",
+      "text": "Hidden in Nature, which is mine own, I emanate again and again all this multitude of beings, helpless, by the force of Nature.",
+      "printedPages": [
+        128
+      ],
+      "sourceLeaves": [
+        138
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p128: Prakriti. “Hidden in Nature” is historical interpretive choice for अवष्टभ्य."
+    },
+    "gita-9-9": {
+      "sourceSha256": "87ae614651bf9dc67ab06215c62e1851c9c965047ead1e4e5efae5406b1bff84",
+      "text": "Nor do these works bind me, O Dhananjaya, enthroned on high unattached to actions.",
+      "printedPages": [
+        128
+      ],
+      "sourceLeaves": [
+        138
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Print धनञ्जय; lowercase me preserved. “Enthroned on high” renders उदासीनवदासीनम् interpretively."
+    },
+    "gita-9-10": {
+      "sourceSha256": "2c399df98adb534a5bf52e90059c048ce7558ecfb5f8ff7efee5f5e45c49c1ce",
+      "text": "Under Me as supervisor, Nature sends forth the moving and unmoving: because of this, O Kaunteya, the universe revolves.",
+      "printedPages": [
+        128,
+        129
+      ],
+      "sourceLeaves": [
+        138,
+        139
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p128: Prakriti."
+    },
+    "gita-9-11": {
+      "sourceSha256": "2a10df91a220a21ae54ba5eeb44371141d2b8c058e476082b516c9bcecd85085",
+      "text": "The foolish disregard Me, when clad in human semblance, ignorant of My supreme nature, the great Lord of beings;",
+      "printedPages": [
+        129
+      ],
+      "sourceLeaves": [
+        139
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Terminal semicolon retained."
+    },
+    "gita-9-12": {
+      "sourceSha256": "38495567234008362ab23ac64d585e7ed3990bedd627e627928ce12a37509c85",
+      "text": "Empty of hope, empty of deeds, empty of wisdom, senseless, partaking of the deceitful, brutal and demoniacal nature.",
+      "printedPages": [
+        129
+      ],
+      "sourceLeaves": [
+        139
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p129: Prakriti. The Tamasic Guna, or the dark quality of Prakriti, characterises the beings here spoken of as rakshasic and asuric. Rakshasas were semi-human beings, brutal and bloodthirsty; Asuras were the opponents of the Devas. Historical mythological commentary, not independently verified history or language to apply to modern peoples; keep separate."
+    },
+    "gita-9-13": {
+      "sourceSha256": "9cf62817c1b7fe8c41c47f177f4450815e4899e43184c939fe5808e157a1300e",
+      "text": "Verily the Mahâtmâs, O Partha, partaking of My divine nature, worship with unwavering mind, having known Me, the imperishable source of beings.",
+      "printedPages": [
+        129,
+        130
+      ],
+      "sourceLeaves": [
+        139,
+        140
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnotes pp129–130: Prakriti; Manah. Historical Partha without circumflex retained."
+    },
+    "gita-9-14": {
+      "sourceSha256": "6401d56d698e8f259ae0013ffb45b09c9daf33ed0bb0101d42c154c62cc6c8b1",
+      "text": "Always magnifying Me, strenuous, firm in vows, prostrating themselves before Me, they worship Me with devotion ever harmonised.",
+      "printedPages": [
+        130
+      ],
+      "sourceLeaves": [
+        140
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "The terminal parenthesis of the printed English verse label is faint/absent; number still unambiguous, label removed from body."
+    },
+    "gita-9-15": {
+      "sourceSha256": "3664fb3d601a29320d44426b901a381cd84ee27e52ad51ee3bfcafa9c8a10f98",
+      "text": "Others also, sacrificing with the sacrifice of wisdom, worship Me as the One and the Manifold everywhere present.",
+      "printedPages": [
+        130
+      ],
+      "sourceLeaves": [
+        140
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "The historical “One and the Manifold” combines पृथक्त्वेन बहुधा; interpretation rather than literal gloss."
+    },
+    "gita-9-17": {
+      "sourceSha256": "9a6f6ebd4ee114e4bff652c2d2d1b984f44e115941b5190e3724e9457e4a1bfb",
+      "text": "I the Father of this universe, the Mother, the Supporter, the Grandsire, the Holy one to be known, the Word of Power, and also the Rik, Sâma, and Yajur,",
+      "printedPages": [
+        131
+      ],
+      "sourceLeaves": [
+        141
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnotes p131: Aumkara, the Sacred Word, Aum; The Three Vedas. Print ओङ्कार versus canonical ओंकार within compound (nasal spelling); comma retained at end."
+    },
+    "gita-9-18": {
+      "sourceSha256": "8b21a745734f9dfbf7d1341e48904c2ad300ee9da3f0f986703be91296578de0",
+      "text": "The Path, Husband, Lord, Witness, Abode, Shelter, Lover, Origin, Dissolution, Foundation, house, Seed imperishable.",
+      "printedPages": [
+        131
+      ],
+      "sourceLeaves": [
+        141
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Printed lower-case “house” and historical “Husband”/“Lover” for भर्ता/सुहृत् retained; edition-specific choices."
+    },
+    "gita-9-19": {
+      "sourceSha256": "0ab64ca707157a008fcef06ca7e0f0815c49fc6540e5227c86b97400ea0ed5c3",
+      "text": "I give heat; I hold back and send forth the rain; immortality and also death, being and non-being am I, Arjuna.",
+      "printedPages": [
+        131
+      ],
+      "sourceLeaves": [
+        141
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p131: Sat and Asat, the final pair of opposites, beyond which is only the One. Source Arjuna lacks O; Sanskrit vocative expressed by name."
+    },
+    "gita-9-20": {
+      "sourceSha256": "41f4b073a49ac5e96d1abbdb1eff8c0cf7d9812f209c7b4fbec3e84c187f9cdc",
+      "text": "The knowers of the three, the Soma-drinkers, the purified from sin, worshipping Me with sacrifice, pray of Me the way to heaven; they, ascending to the holy world of the Ruler of the Shining Ones, eat in heaven the divine feasts of the Shining Ones.",
+      "printedPages": [
+        132
+      ],
+      "sourceLeaves": [
+        142
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnote p132: The Three Vedas. Sanskrit spans four lines; third/fourth print hyphen in सुरेन्द्रलोक-मश्नन्ति is line split."
+    },
+    "gita-9-22": {
+      "sourceSha256": "4cbd42f81933849501d4fca49deb1d5dcdce455f2a651eb5fd45c181012fb670",
+      "text": "To those men who worship Me alone thinking of no other, to those ever harmonious, I bring full security.",
+      "printedPages": [
+        133
+      ],
+      "sourceLeaves": [
+        143
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Historical “full security” compresses योगक्षेमं; not a practical guarantee."
+    },
+    "gita-9-25": {
+      "sourceSha256": "fe9f7791f01b8f3d1f3cfc028d1724c268a5187b7b028fa9f573441b4dd0cb28",
+      "text": "They who worship the Shining Ones go to the Shining Ones; to the Ancestors go the Ancestor-worshippers; to the Elements go those who sacrifice to Elementals; but My worshippers come unto Me.",
+      "printedPages": [
+        134
+      ],
+      "sourceLeaves": [
+        144
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Footnotes p134: Pitris; Bhutas, Elementals or nature-spirits. Source पितॄन्यान्ति versus canonical पितृ़न्यान्ति includes a canonical nukta/long-vowel difference; original unchanged. Dated terminology retained."
+    },
+    "gita-9-26": {
+      "sourceSha256": "d0e65b28914ea2c77b30c38576c435562e5b69d71bad87c5baf7f31095bb7ae6",
+      "text": "He who offereth to Me with devotion a leaf, a flower, a fruit, water, that I accept from the striving self, offered as it is with devotion.",
+      "printedPages": [
+        134
+      ],
+      "sourceLeaves": [
+        144
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-27": {
+      "sourceSha256": "36ef588ed770baf7063cd7c8794314c7b271403b0aa7d325d6b9227bd0eea0e5",
+      "text": "Whatsoever thou doest, whatsoever thou eatest, whatsoever thou offerest, whatsoever thou givest, whatsoever thou doest of austerity, O Kaunteya, do thou that as an offering unto Me.",
+      "printedPages": [
+        134,
+        135
+      ],
+      "sourceLeaves": [
+        144,
+        145
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-28": {
+      "sourceSha256": "6ae72c8e47938e20ed65d45b35df44c47c6dda51793bf3476981d67cc0f9b4fe",
+      "text": "Thus shalt thou be liberated from the bonds of action, yielding good and evil fruits; thyself harmonised by the yoga of renunciation, thou shalt come unto Me when set free.",
+      "printedPages": [
+        135
+      ],
+      "sourceLeaves": [
+        145
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-29": {
+      "sourceSha256": "146ee47d58004377e1e371e330edb1e3850aad7fb3a059cbe60abcad5dc531ef",
+      "text": "The same am I to all beings; there is none hateful to Me nor dear. They verily who worship Me with devotion, they are in Me, and I also in them.",
+      "printedPages": [
+        135
+      ],
+      "sourceLeaves": [
+        145
+      ],
+      "reviewId": "besant-1922-chapter-9"
+    },
+    "gita-9-30": {
+      "sourceSha256": "df39c75f8a284d0179b19af8757fe1e3da864ca9a5a4c17c266f23594353eed0",
+      "text": "Even if the most sinful worship Me, with undivided heart, he too must be accounted righteous, for he hath rightly resolved;",
+      "printedPages": [
+        135,
+        136
+      ],
+      "sourceLeaves": [
+        145,
+        146
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Terminal semicolon continues thought into 31."
+    },
+    "gita-9-31": {
+      "sourceSha256": "c4e79b8937a2cee1d2bf8880e014dcf1ee46c8e9ab408f0d183d17fc91ff907d",
+      "text": "Speedily he becometh dutiful and goeth to eternal peace; O Kaunteya, know thou for certain that My devotee perisheth never.",
+      "printedPages": [
+        136
+      ],
+      "sourceLeaves": [
+        146
+      ],
+      "reviewId": "besant-1922-chapter-9",
+      "editionNote": "Historical “know thou for certain” interprets प्रतिजानीहि (declare/affirm)."
+    }
+  }
+}

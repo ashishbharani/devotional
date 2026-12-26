@@ -11,7 +11,7 @@ from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
 
-all_with_kena = load_books()
+all_with_kena = load_books()[:-1]
 assert len(all_with_kena) == 34 and all_with_kena[-1]["id"] == "kena-upanishad-muller-1879"
 books = all_with_kena[:-1]
 assert len(books) == 33 and books[-1]["id"] == SLUG

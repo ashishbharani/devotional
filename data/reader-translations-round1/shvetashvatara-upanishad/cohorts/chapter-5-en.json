@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "book": "shvetashvatara-upanishad",
+  "language": "en",
+  "sourceSha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+  "status": "reviewed",
+  "reviewId": "muller-1884-chapter-5",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/shvetashvatara-chapter-5-english/",
+    "rightsNote": "Owner-approved partial historical public-domain translation, Max Müller 1884, Chapter 5; edition notes preserve distinct source traditions. Not independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceBook": "shvetashvatara-upanishad-muller-1884",
+    "sourceBookSha256": "04bc775ce656223d265c0bf439b6c572a2c932f1e58741f55cc913bfbbc44e3d",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sanskritEdition": "Bombay Nirnaya Sagara Press 1917"
+  },
+  "translations": {
+    "shvetashvatara-upanishad-1917-5-1": {
+      "sourceSha256": "f963d04173ce880220ef16f6d72416b457feb753af55a35d9b010622320ee134",
+      "text": "In the imperishable and infinite Highest Brahman, wherein the two, knowledge and ignorance, are hidden, the one, ignorance, perishes, the other, knowledge, is immortal; but he who controls both, knowledge and ignorance, is another.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-1",
+      "historicalTextSha256": "a217b47aa5fb3e41cf229d703535919f0c2bd7c6ac31242bed8933d539a4caf7",
+      "printedPages": [
+        255,
+        255
+      ],
+      "sourceLeaves": [
+        313,
+        313
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Knowledge and ignorance as two hidden principles in the infinite highest Brahman; ignorance perishable, knowledge immortal, and a distinct governor over both correspond. P255 n1 expressly identifies ambiguity of termination -e (locative singular or nominative dual), so the “imperishable” qualifier in Müller’s rendering is applied to Brahman, rather than the two principles. The verse elsewhere describes avidyā as perishable; this is an explicit grammatical interpretation, not inserted text. Nn2–4 discuss secrecy, liberation, and witness interpretation.",
+      "reviewId": "muller-1884-chapter-5"
+    },
+    "shvetashvatara-upanishad-1917-5-7": {
+      "sourceSha256": "66e418ca0ed04f6eed62bcd853fd750b52755011109c760e567a35cf271488b1",
+      "text": "But he who is endowed with qualities, and performs works that are to bear fruit, and enjoys the reward of whatever he has done, migrates through his own works, the lord of life, assuming all forms, led by the three Gu*n*as, and following the three paths.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-7",
+      "historicalTextSha256": "95ab5421e281722ea55e195a127bbf07c20a20d62e8feae9f867b6ed8c4c8351",
+      "printedPages": [
+        257,
+        257
+      ],
+      "sourceLeaves": [
+        315,
+        315
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Connection with qualities, performing fruit-bearing works, enjoying their fruits, manifold forms, three guṇas, three paths, master of life, and migration by one’s works correspond. P257 n1 identifies this as the particular individual-self passage, and n2 glosses the three paths as vice, virtue and knowledge. The historic gloss does not replace Sanskrit or imply a universal translation of trivartman.",
+      "reviewId": "muller-1884-chapter-5"
+    },
+    "shvetashvatara-upanishad-1917-5-9": {
+      "sourceSha256": "719b9762d57dcd6514b9a31e4aa1e2f615466cda48c42ec0cbf89209e3bce34f",
+      "text": "That living soul is to be known as part of the hundredth part of the point of a hair, divided a hundred times, and yet it is to be infinite.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-9",
+      "historicalTextSha256": "c7888bac889837e07216ed13cb2736a33647202f1796c5c625b0bd77e92f8d0f",
+      "printedPages": [
+        257,
+        257
+      ],
+      "sourceLeaves": [
+        315,
+        315
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "The jīva described as the portion of the hundredth part of the hair-tip further divided a hundred times, and yet capable of infinitude, corresponds. “Is to be infinite” renders anantyāya kalpate. P257 n4 notes parallels to the expression in Buddhist sources; no religious identity or literal scientific measurement is asserted.",
+      "reviewId": "muller-1884-chapter-5"
+    },
+    "shvetashvatara-upanishad-1917-5-10": {
+      "sourceSha256": "f0a1f2ebad2a83371e6cfbb2864efae0be968771dbb6df00109476f8eedc16f0",
+      "text": "It is not woman, it is not man, nor is it neuter; whatever body it takes, with that it is joined (only).",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-10",
+      "historicalTextSha256": "9d725811a502c9d03e64fa13f42289462e3a5f52d2ad601807adaebe88e10bf4",
+      "printedPages": [
+        257,
+        257
+      ],
+      "sourceLeaves": [
+        315,
+        315
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Neither female, male nor neuter, joined to whatever body it assumes, corresponds. The current युज्यते is supported by the manuscript yugyate in p257 n5; competing explanations relate joining or protection. Historical “only” is parenthetical emphasis, not an added Sanskrit token. This is a textual religious-philosophical proposition, not a modern medical or identity classification.",
+      "reviewId": "muller-1884-chapter-5"
+    },
+    "shvetashvatara-upanishad-1917-5-13": {
+      "sourceSha256": "517854b57fb3fd40ae528c014c72b61e4f8e04580f4968a19d362436bb705d25",
+      "text": "He who knows him who has no beginning and no end, in the midst of chaos, creating all things, having many forms, alone enveloping everything, is freed from all fetters.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-13",
+      "historicalTextSha256": "0d29d06ddeee9bd93c54d7ebc18da4e7b30cd560756de8d5e33f298c88c0db4a",
+      "printedPages": [
+        258,
+        258
+      ],
+      "sourceLeaves": [
+        316,
+        316
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Beginningless and endless, amid tangled creation, creator of all and many forms, one universal enveloper, knowing the deity and release from all bonds correspond. “Chaos” interprets kalila; p258 n3 cross-refers 3.7 and 4.14,16. These parallels are kept as comparisons, not combined texts.",
+      "reviewId": "muller-1884-chapter-5"
+    },
+    "shvetashvatara-upanishad-1917-5-14": {
+      "sourceSha256": "e8e72e141a96e7c699dcfec2c8227a23e905db04a3ba3b1f81a7ee1868646981",
+      "text": "Those who know him who is to be grasped by the mind, who is not to be called the nest (the body), who makes existence and non-existence, the happy one (*S*iva), who also creates the elements, they have left the body.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-5-14",
+      "historicalTextSha256": "bb6d67a3f7e478cb2882af28f46e1b0e8ce69fb37594cc5d98e51c9305dd760e",
+      "printedPages": [
+        258,
+        259
+      ],
+      "sourceLeaves": [
+        316,
+        317
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Accessible to inner feeling/mind (bhāva), not called a nest (anīḍākhyam), creating existence and non-existence, Śiva and creator of divisions/parts, knowing this deity and leaving body correspond. P258 n4 explains the nest as the body and records a different wind-related reading; p259 n1 explains kalā-sarga as sixteen kalās or alternate power/knowledge explanations. “Elements,” “mind,” and “happy one” are historical interpretive terms, not uniquely literal glosses. No practical instruction or scientific assertion is supplied.",
+      "reviewId": "muller-1884-chapter-5"
+    }
+  }
+}

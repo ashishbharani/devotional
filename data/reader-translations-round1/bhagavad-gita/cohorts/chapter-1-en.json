@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-1",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-1-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922 (final printed imprint p. 264, PDF leaf 274), printed pp. 1–17. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 36 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "83a2c0a0b444bd01b4b6b0096a98530a1bb1d5fdd94aa10b60a08bfd88ddb8f5"
+  },
+  "translations": {
+    "gita-1-3": {
+      "sourceSha256": "d4745b13c77e9eccba29c116acf4b24dbd6e249c3ed0c3a8825ba1f7171d8074",
+      "text": "“Behold this mighty host of the sons of Pându, O teacher, arrayed by the son of Drupada, thy wise disciple.",
+      "printedPages": [
+        2
+      ],
+      "sourceLeaves": [
+        12
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Printed opening quotation mark begins multi-verse speech; no closing mark inside this verse."
+    },
+    "gita-1-4": {
+      "sourceSha256": "29c114aeea1fa1e8c879944e47741988d9dff253f73be3887da7dea76f256bfe",
+      "text": "Heroes are these, mighty bowmen, to Bhîma and Arjuna equal in battle; Yuyudhâna, Virâta, and Drupada of the great car.",
+      "printedPages": [
+        2
+      ],
+      "sourceLeaves": [
+        12
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Historical epic car = chariot; footnote explains mahāratha as one able to fight alone ten thousand bowmen. Not contemporary combat instruction."
+    },
+    "gita-1-5": {
+      "sourceSha256": "36d28bb04181f0400849c0c4f7fa3a8cf3a72333910d221971e7015dfd15cd09",
+      "text": "Drishtaketu, Chekitâna and the valiant King of Kâshi, Purujit and Kuntibhoja, and Shaivya, bull among men;",
+      "printedPages": [
+        2,
+        3
+      ],
+      "sourceLeaves": [
+        12,
+        13
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Historical epithet; source note bull symbolizes manly strength and vigour as an epithet of honour."
+    },
+    "gita-1-7": {
+      "sourceSha256": "d2598398abbeec170d8210953e23eae8ef9b7be00f85e01f472cbbd9e24cd97e",
+      "text": "Know further all those who are our chiefs, O best of the twice-born, the leaders of my army; these I name to thee for thy information:",
+      "printedPages": [
+        3
+      ],
+      "sourceLeaves": [
+        13
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Historical epic twice-born social/religious epithet, not present-day status or entitlement."
+    },
+    "gita-1-8": {
+      "sourceSha256": "5fb99a49f289b037396d83342c8a542465c4b1122ed16536239f9de6785268a0",
+      "text": "Thou, Lord, and Bhîshma, and Karna and Kripa, conquering in battle; Ashvatthâmâ, Vikarna, and Saumadatti also;",
+      "printedPages": [
+        3,
+        4
+      ],
+      "sourceLeaves": [
+        13,
+        14
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Saumadatti is son of Somadatta. Historic honorific Lord renders bhavān in address to Drona."
+    },
+    "gita-1-9": {
+      "sourceSha256": "93f57980b6f1004e65dcd74022e69ba1b45750353fd5b89790419d99a02c343b",
+      "text": "And many others, heroes, for my sake renouncing their lives, with divers weapons and missiles, and all well-skilled in war.",
+      "printedPages": [
+        4
+      ],
+      "sourceLeaves": [
+        14
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Ancient epic description, not practical present-day advice."
+    },
+    "gita-1-11": {
+      "sourceSha256": "876888b76564e4843934e920640d3ea5322c0c56461834eb2a01cb2b0a0eb92c",
+      "text": "Therefore in the rank and file let all, standing firmly in their respective divisions, guard Bhîshma, even all ye generals.",
+      "printedPages": [
+        5
+      ],
+      "sourceLeaves": [
+        15
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Historical epic scene, not contemporary combat instruction."
+    },
+    "gita-1-12": {
+      "sourceSha256": "4bc11c66612f43fc5a462c717e536eb5e44d7359f65b9340330a4ac0547fa76e",
+      "text": "To enhearten him, the Ancient of the Kurus, the Grandsire, the glorious, blew his conch, sounding on high a lion's roar.",
+      "printedPages": [
+        5
+      ],
+      "sourceLeaves": [
+        15
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Grandsire = Bhîshma."
+    },
+    "gita-1-13": {
+      "sourceSha256": "9b8a9d8ba1293abed0eda7a66c5c2f4706ed59998845364a6b3c8bb860174b4d",
+      "text": "Then conches and kettledrums, tabors and drums and cowhorns, suddenly blared forth, and the sound was tumultuous.",
+      "printedPages": [
+        5
+      ],
+      "sourceLeaves": [
+        15
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-14": {
+      "sourceSha256": "731f428e63aef27b86f56ebc45d6825b1ae90721f966daa5ae01030e6838a957",
+      "text": "Then, stationed in their great war-chariot, yoked to white horses, Mâdhava and the son of Pându blew their divine conches.",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        16
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source notes Mâdhava = Shri Krishna; son of Pându = Arjuna."
+    },
+    "gita-1-15": {
+      "sourceSha256": "48a465546038807b16e972af2457b78f254f85e9f299c15be61a5fe4414df59d",
+      "text": "Pânchajanya by Hrishîkesha, and Devadatta by Dhananjaya. Vrikodara of terrible deeds blew his mighty conch, Paundra;",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        16
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source notes conch traditions: Pânchajanya is Krishna's conch, said made from Panchajana's bones; Hrishîkesha = Lord of senses; Dhananjaya = conqueror of wealth, Arjuna, with God-given conch; Vrikodara = Bhîma, conch-name meaning doubtful. Historical myth/etymology, not empirical claim."
+    },
+    "gita-1-16": {
+      "sourceSha256": "62a1eeeaa8905f46452eae13c80a16d93f4c58f11864f26dfd5f1320408f37c2",
+      "text": "The King Yudhishthira, the son of Kuntî, blew Anantavijaya; Nakula and Sahadeva, Sughosha and Manipushpaka",
+      "printedPages": [
+        6,
+        7
+      ],
+      "sourceLeaves": [
+        16,
+        17
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note conch names respectively endless victory, honey-tone, jewel-blossom. No terminal punctuation apparent before footnote marker; preserve."
+    },
+    "gita-1-17": {
+      "sourceSha256": "e3e8650f2fd08c65d80a83532f6ef38495bd05d816faad0069b0c96ae18d9b72",
+      "text": "And Kâshya, of the great bow and Shikhandî, the mighty car-warrior, Drishtadyumna and Virâta and Sâtyaki, the unconquered.",
+      "printedPages": [
+        7
+      ],
+      "sourceLeaves": [
+        17
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Kâshya = King of Kâshi, modern Benares."
+    },
+    "gita-1-18": {
+      "sourceSha256": "0fcbb18603f74938a2f08c57ec3eb307e49f8f6070c6a5d876b42d0d3751c72c",
+      "text": "Drupada and the Draupadeyas, O Lord of earth, and Saubhadra, the mighty-armed, on all sides their several conches blew.",
+      "printedPages": [
+        7
+      ],
+      "sourceLeaves": [
+        17
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source's epic genealogical terminology retained."
+    },
+    "gita-1-19": {
+      "sourceSha256": "1ae6511fd687ee7576bf832d41687d14e7f9e48a9278cd95545dccc035ed589a",
+      "text": "That tumultuous uproar rent the hearts of the sons of Dhritarâshtra, filling the earth and sky with sound.",
+      "printedPages": [
+        7,
+        8
+      ],
+      "sourceLeaves": [
+        17,
+        18
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-21": {
+      "sourceSha256": "53973b707c9b0f538c4b363090831062e663167ca03996eafbd1ff3f0115272c",
+      "text": "And spake this word to Hrishîkesha, O Lord of Earth:\nArjuna said:\nIn the midst, between the two armies, stay my chariot, O Achyuta,",
+      "printedPages": [
+        8
+      ],
+      "sourceLeaves": [
+        18
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Printed speaker heading comes between first and second Sanskrit and English halves; canonical places heading first. Exact verse scope retained; source note Achyuta = changeless, immovable."
+    },
+    "gita-1-22": {
+      "sourceSha256": "d7e589f1b4fd77ca25cb15cdfa2e0ff55b2b68b0e46c26fcd18dfbc3d195a72b",
+      "text": "That I may behold these standing, longing for battle, with whom I must strive in this outbreaking war,",
+      "printedPages": [
+        9
+      ],
+      "sourceLeaves": [
+        19
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-23": {
+      "sourceSha256": "d52fd1f35f13daa078e8038de7994f80eaad75dbe9c302ce6f729a839b9d668c",
+      "text": "And gaze on those here gathered together ready to fight, desirous of pleasing in battle the evil-minded son of Dhritarâshtra.",
+      "printedPages": [
+        9
+      ],
+      "sourceLeaves": [
+        19
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-24": {
+      "sourceSha256": "088cb7ffe460c0f652b134bb2dd14313a7f4bc7556b9168eaaab0ba1de8d24ac",
+      "text": "Sanjaya said:\nThus addressed by Gudâkesha, Hrishîkesha, O Bhârata, having stayed that best of chariots in the midst, between the two armies,",
+      "printedPages": [
+        9
+      ],
+      "sourceLeaves": [
+        19
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Gudâkesha = lord of sleep, Arjuna; sentence carries into 25."
+    },
+    "gita-1-25": {
+      "sourceSha256": "b3bb7a617f01ee58234fe7c28557c6d146832e5d0534e62f6e6fc3f62b27a87c",
+      "text": "Over against Bhîshma, Drona and all the rulers of the world, said: “O Pârtha, behold these Kurus gathered together.”",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        20
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Continues sentence from verse 24."
+    },
+    "gita-1-27": {
+      "sourceSha256": "e56ca3302cb80486fbc3238b68e4a7645d25e90e4884276a6a064733519fdaaa",
+      "text": "Fathers-in-law and benefactors also in both armies; seeing all these kinsmen thus standing arrayed, Kaunteya,",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        20
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Kaunteya = son of Kuntî, Arjuna. Sentence continues in 28."
+    },
+    "gita-1-28": {
+      "sourceSha256": "acb537caf16fad4a98bdb66b03fcea727d1fcf07b04b6e2c4c23d192c26b36f0",
+      "text": "Deeply moved to pity, thus uttered in sadness:\nArjuna said:\nSeeing these my kinsmen, O Krishna, arrayed, eager to fight,",
+      "printedPages": [
+        10,
+        11
+      ],
+      "sourceLeaves": [
+        20,
+        21
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Printed speaker heading occurs between Sanskrit halves, canonical first. Exact wording and verse scope retained."
+    },
+    "gita-1-29": {
+      "sourceSha256": "488a1ec6011eb1c4ff6c61948984a5fee487bf95293fd3ece1a11c0993d3c207",
+      "text": "My limbs fail and my mouth is parched, my body quivers, and my hair stands on end,",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        21
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-30": {
+      "sourceSha256": "fcb3744a0191002bfa626998b8a57559391f4d7115fbcea88c33d04713e51b41",
+      "text": "Gândîva slips from my hand, and my skin burns all over, I am not able to stand, my mind is whirling,",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        21
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-31": {
+      "sourceSha256": "0636496d63ba4fa54bafb5d1ccd3b98e16199d5ea965e67a17f21830b967be49",
+      "text": "And I see adverse omens, O Keshava. Nor do I foresee any advantage from slaying kinsmen in battle.",
+      "printedPages": [
+        11,
+        12
+      ],
+      "sourceLeaves": [
+        21,
+        22
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Keshava “He who has luxurious hair,” or “He who sleeps on the waters.” Historical interpretive glosses; omens expressed by epic character, not scientific prediction."
+    },
+    "gita-1-32": {
+      "sourceSha256": "80842689ec31daf4b4557f41c12ae5e89614a9832a8d9644b0e69c5e57014aa8",
+      "text": "For I desire not victory, O Krishna, nor kingdom, nor pleasures; what is kingdom to us, O Govinda, what enjoyment or even life?",
+      "printedPages": [
+        12
+      ],
+      "sourceLeaves": [
+        22
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-33": {
+      "sourceSha256": "b4ea74e45f0df58ef73af67ccda97cd14c544e95701b99852515a2944e0f41d5",
+      "text": "Those for whose sake we desire kingdom, enjoyments and pleasures, they stand here in battle, abandoning life and riches—",
+      "printedPages": [
+        12
+      ],
+      "sourceLeaves": [
+        22
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-35": {
+      "sourceSha256": "010d6330e53d8bfdf369fa7de135bba1627dc1ac669ecd158e4e6c40693fe87d",
+      "text": "These I do not wish to kill, though myself slain, O Madhusûdana, even for the sake of the kingship of the three worlds; how then for earth?",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        23
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note slayer of Madhu, a demon; epic mythic setting."
+    },
+    "gita-1-36": {
+      "sourceSha256": "15e06bd7606206959842ef5d961c781bfb6ab6bc33819233506be944724ff210",
+      "text": "Slaying these sons of Dhritarâshtra, what pleasure can be ours, O Janârdana? Killing these desperadoes, sin will but take hold of us.",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        23
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source note Janârdana as Destroyer of the people, Krishna as warrior conquering evil; historical interpretation, not modern instruction."
+    },
+    "gita-1-37": {
+      "sourceSha256": "d55f3353909fb6b67ef7f3158e3db66eb45a71d325425dbb82e1e8d46d9c6e74",
+      "text": "Therefore we should not kill the sons of Dhritarâshtra, our relatives; for how, killing our kinsmen, may we be happy, O Mâdhava?",
+      "printedPages": [
+        13,
+        14
+      ],
+      "sourceLeaves": [
+        23,
+        24
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-38": {
+      "sourceSha256": "7c7a0cf63d19232522e2091ba2a480b0733644d8242cd1fcf2e9d95726934839",
+      "text": "Although these, with intelligence overpowered by greed, see no guilt in the destruction of a family, no crime in hostility to friends,",
+      "printedPages": [
+        14
+      ],
+      "sourceLeaves": [
+        24
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-39": {
+      "sourceSha256": "29785e0f182c8684e58b733edf8e842e009b6f7dd7bf01e35184040731b32d99",
+      "text": "Why should not we learn to turn away from such a sin, O Janârdana, who see the evils in the destruction of a family?",
+      "printedPages": [
+        14
+      ],
+      "sourceLeaves": [
+        24
+      ],
+      "reviewId": "besant-1922-chapter-1"
+    },
+    "gita-1-40": {
+      "sourceSha256": "81916554200a406cc7f40ade6909a8f6a15aa43e7d9516261818901ac721a54c",
+      "text": "In the destruction of a family the immemorial family traditions perish; in the perishing of tradition, lawlessness overcomes the whole family;",
+      "printedPages": [
+        14,
+        15
+      ],
+      "sourceLeaves": [
+        24,
+        25
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source gloss Dharma as essential nature, laws of being, duty, religious rites, customs, righteousness; historical interpretive vocabulary."
+    },
+    "gita-1-45": {
+      "sourceSha256": "4e3f43ac3d786766529cb994b4af4468e27a70234ed9a61634c54194a866abf2",
+      "text": "Alas! in committing a great sin are we engaged, we who are endeavouring to kill our kindred from greed of the pleasures of kingship.",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        26
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Arjuna's moral dilemma, epic context."
+    },
+    "gita-1-46": {
+      "sourceSha256": "c06efd5b6e1da9871b933bb5e0db79a53a9e99850cdb908883c3d019052e1f20",
+      "text": "If the sons of Dhritarâshtra, weapon in hand, should slay me, unresisting, unarmed, in the battle, that would for me be the better.",
+      "printedPages": [
+        16,
+        17
+      ],
+      "sourceLeaves": [
+        26,
+        27
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Arjuna's epic speech and refusal of violence, not advice for present-day self-harm or surrender to danger."
+    },
+    "gita-1-47": {
+      "sourceSha256": "a4b72104d831e37654bcfa987e6638b228163476abc6c515611b63ac286c174d",
+      "text": "Sanjaya said:\nHaving thus spoken on the battle-field, Arjuna sank down on the seat of the chariot, casting away his bow and arrow, his mind overborne by grief.",
+      "printedPages": [
+        17
+      ],
+      "sourceLeaves": [
+        27
+      ],
+      "reviewId": "besant-1922-chapter-1",
+      "editionNote": "Source chapter-ending unnumbered colophon, The Despondency of Arjuna, excluded; speaker heading retained."
+    }
+  }
+}

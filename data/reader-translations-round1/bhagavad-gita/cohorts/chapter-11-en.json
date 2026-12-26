@@ -1,0 +1,579 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-11",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-11-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 153–177. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 45 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "3c2d6168892aec94a77a77bafcfaaad0728396320931b7ddeed65d0b3da20b49"
+  },
+  "translations": {
+    "gita-11-1": {
+      "sourceSha256": "07f6e1139362f859756d3cc6200260a4bdd23f6ef9d674c8267eef4b7ba38dbf",
+      "text": "Arjuna said: This word of the supreme Secret concerning the Self, Thou hast spoken out of compassion; by this my delusion is taken away.",
+      "printedPages": [
+        153
+      ],
+      "sourceLeaves": [
+        163
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Besant renders madanugrahāya as “out of compassion”; historical phrasing. Arjuna speaker is printed separately."
+    },
+    "gita-11-2": {
+      "sourceSha256": "cd8c786a715a3a07a13f89487f97ac09e43107a1d75912b2c5333d05334eb237",
+      "text": "The production and destruction of beings have been heard by me in detail from Thee, O Lotus-eyed, and also Thy imperishable greatness.",
+      "printedPages": [
+        153
+      ],
+      "sourceLeaves": [
+        163
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-3": {
+      "sourceSha256": "00af30003ff64fb43357d90a92feec7a904f9b921963dc77ab47153dc79c8e0f",
+      "text": "O supreme Lord, even as Thou describest Thyself, O best of beings, I desire to see Thy Form omnipotent.",
+      "printedPages": [
+        153,
+        154
+      ],
+      "sourceLeaves": [
+        163,
+        164
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Printed note p153: “Ishvara, the Creator and Ruler of a Universe.” Source shows graphic double avagraha यथाऽऽत्थ; canonical यथात्थ. The historical wording interprets aiśvaram as omnipotent."
+    },
+    "gita-11-4": {
+      "sourceSha256": "fd166afa0ddbeee754dd681bf01aadf0780a7e2f946d4ac59a15919839fcf2e6",
+      "text": "If Thou thinkest that by me It can be seen, O Lord, Lord of Yoga, then show me Thine imperishable Self.",
+      "printedPages": [
+        154
+      ],
+      "sourceLeaves": [
+        164
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-5": {
+      "sourceSha256": "0c16d7b471920b12df659e77fb6f51f3d8a3a9eb1b7e906fd3193becdf46d931",
+      "text": "The Blessed Lord said: Behold, O Pârtha, a Form of Me, a hundredfold, a thousandfold, various in kind, divine, various in colours and shapes.",
+      "printedPages": [
+        154
+      ],
+      "sourceLeaves": [
+        164
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical singular “a Form ... a hundredfold” for plural rūpāṇi. Speaker printed separately."
+    },
+    "gita-11-6": {
+      "sourceSha256": "d365a7ba23af7dd65aa112060e6d8d691b51a17189c9f8d44f1d8f6882ae603a",
+      "text": "Behold the Âdityas, the Vasus, the Rudras, the two Ashvins and also the Maruts; behold many marvels never seen ere this, O Bhârata.",
+      "printedPages": [
+        154,
+        155
+      ],
+      "sourceLeaves": [
+        164,
+        165
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Source note p155: “Various classes of Celestial Beings.” Source अश्विनौ and पश्याश्चर्याणि differ from canonical apparent malformed vowel order अश्िवनौ and explicit avagraha; retain canonical unchanged."
+    },
+    "gita-11-7": {
+      "sourceSha256": "81f040b160018d91161ce7332723b167996bec8f37d42b9e76ff07e936626eb5",
+      "text": "Here, to-day, behold the whole universe, movable and immovable, standing in one in My body, O Gudâkesha, with aught else thou desirest to see.",
+      "printedPages": [
+        155
+      ],
+      "sourceLeaves": [
+        165
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-8": {
+      "sourceSha256": "cb216e69d0e65a1f6ff1ee615f80e25d17b0b2428e3a16f473752e2f207ae617",
+      "text": "But verily thou art not able to behold Me with these thine eyes; the divine eye I give unto thee. Behold My sovereign Yoga.",
+      "printedPages": [
+        155
+      ],
+      "sourceLeaves": [
+        165
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Printed Sanskrit number 8 immediately above English prose; English number not printed."
+    },
+    "gita-11-9": {
+      "sourceSha256": "5118449929abcafae5cf46a0cd8729148b0346a9bb90649ffda15fd97c8e1322",
+      "text": "Sanjaya said: Having thus spoken, O King, the great Lord of Yoga, Hari, showed to Pârtha His supreme Form as Lord.",
+      "printedPages": [
+        155,
+        156
+      ],
+      "sourceLeaves": [
+        165,
+        166
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Printed note p156: “Ishvara.” Sanjaya speaker separately printed."
+    },
+    "gita-11-10": {
+      "sourceSha256": "f99f4ff6def8942833e9d2866abe77081b368f66edc51eb5467127ec644d273c",
+      "text": "With many mouths and eyes, with many visions of marvel, with many divine ornaments, with many upraised divine weapons;",
+      "printedPages": [
+        156
+      ],
+      "sourceLeaves": [
+        166
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Sentence continues into verse 11; do not combine passage identities."
+    },
+    "gita-11-11": {
+      "sourceSha256": "a7dc0177488e1491691fc84b63ec2d974a08c77b792d9ce5090d25e57c08f7b5",
+      "text": "Wearing divine necklaces and vestures, anointed with divine unguents, the God all-marvellous, boundless, with face turned everywhere.",
+      "printedPages": [
+        156
+      ],
+      "sourceLeaves": [
+        166
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historically interprets mālya as necklaces. Continues grammatical sequence from verse 10."
+    },
+    "gita-11-12": {
+      "sourceSha256": "3afa6b5cf762e6698abfcc38c4bad978870b18a7a989c44bec76db473b1580b1",
+      "text": "If the splendour of a thousand suns were to blaze out together in the sky, that might resemble the glory of that Mahâtman.",
+      "printedPages": [
+        156,
+        157
+      ],
+      "sourceLeaves": [
+        166,
+        167
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-13": {
+      "sourceSha256": "9e9a6cbb658f10c68b6ed4e4aa99c8a3099d3aa2842d4a09f5e1a73e87a6d960",
+      "text": "There Pândava beheld the whole universe, divided into manifold parts, standing in one in the body of the Deity of Deities.",
+      "printedPages": [
+        157
+      ],
+      "sourceLeaves": [
+        167
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-14": {
+      "sourceSha256": "d6ebd4d386d2446ec1698e68eeb6213002dcfce8c215b12c07350ff1d7bc8798",
+      "text": "Then he, Dhananjaya, overwhelmed with astonishment, his hair upstanding, bowed down his head to the Shining One, and with joined palms spake.",
+      "printedPages": [
+        157
+      ],
+      "sourceLeaves": [
+        167
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-15": {
+      "sourceSha256": "8f89635fa689dbc0afc10762ddfc3964d1efa66be02a40b8b8b4ae606362216c",
+      "text": "Arjuna said: Within Thy Form, O God, the Gods I see,\nAll grades of beings with distinctive marks;\nBrahmâ, the Lord, upon His lotus-throne,\nThe Rishis all, and Serpents, the Divine.",
+      "printedPages": [
+        157,
+        158
+      ],
+      "sourceLeaves": [
+        167,
+        168
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Arjuna heading printed separately; switches to verse-form English poetry."
+    },
+    "gita-11-17": {
+      "sourceSha256": "26512531cab0d489fae501c4549d4acf38d4fd8493a5a9044e3fde41da221e81",
+      "text": "Shining, a mass of splendour everywhere,\nWith discus, mace, tiara, I behold:\nBlazing as fire, as sun dazzling the gaze,\nFrom all sides in the sky, immeasurable.",
+      "printedPages": [
+        158,
+        159
+      ],
+      "sourceLeaves": [
+        168,
+        169
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "“In the sky” is poetic elaboration; not a separate Sanskrit phrase."
+    },
+    "gita-11-19": {
+      "sourceSha256": "1e2c5d6bb838a475c690636c639baa46be6a4423b109ca25f34746f5d1b732c0",
+      "text": "Nor source, nor midst, nor end; infinite force,\nUnnumbered arms, the sun and moon Thine eyes\nI see Thy face, as sacrificial fire\nBlazing, its splendour burneth up the worlds.",
+      "printedPages": [
+        159,
+        160
+      ],
+      "sourceLeaves": [
+        169,
+        170
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical “worlds” for viśvam idam and “face” for vaktram."
+    },
+    "gita-11-20": {
+      "sourceSha256": "10d1bcd8ab142477cbe5987847afb5652e376e82932bf1326aff6ffc036a9e83",
+      "text": "By Thee alone are filled the earth, the heavens,\nAnd all the regions that are stretched between;\nThe triple worlds sink down, O mighty One,\nBefore Thine awful manifested Form.",
+      "printedPages": [
+        160
+      ],
+      "sourceLeaves": [
+        170
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Poetic “sink down” for pravyathitam (disturbed/affrighted), not astronomical."
+    },
+    "gita-11-21": {
+      "sourceSha256": "682f55144145e3e25ce8e353301b72c89069860399cc88b593240961b2e950da",
+      "text": "To Thee the troops of Suras enter in,\nSome with joined palms in awe invoking Thee;\nBanded Maharshis, Siddhas, cry: “All hail”!\nChanting Thy praises with resounding songs.",
+      "printedPages": [
+        160
+      ],
+      "sourceLeaves": [
+        170
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-22": {
+      "sourceSha256": "64d9cf4a1a79051bb5b8e04ee46f2d425c1d1538c862eeb65361dabc5db7c1fd",
+      "text": "Rudras, Vasus, Sâdhyas and Adityas,\nVishvas, the Ashvins, Maruts, Ushmapas,\nGandharvas, Yakshas, Siddhas, Asuras,\nIn wondering multitudes beholding Thee.",
+      "printedPages": [
+        161
+      ],
+      "sourceLeaves": [
+        171
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Printed note: “Names of various grades of super-physical beings.” Historical theological description. Printed Sanskrit reorders no list but English varies ordering; canonical अश्िवनौ has apparent malformed vowel order."
+    },
+    "gita-11-24": {
+      "sourceSha256": "6dcd006e978e9d72b171fef8c241ffed683c7f95cca5eff22d87326f144bdc1a",
+      "text": "Radiant, Thou touchest heaven, rainbow-hued,\nWith opened mouths and shining vast-orbed eyes.\nMy inmost self is quaking, having seen,\nMy strength is withered, Vishnu, and my peace.",
+      "printedPages": [
+        162
+      ],
+      "sourceLeaves": [
+        172
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Poetic “rainbow-hued” for anekavarṇam, “strength” for dhṛti."
+    },
+    "gita-11-26": {
+      "sourceSha256": "789ffc5f78ba33e00ad505ae0f8bae76c6238c270c0cad69efdae6ecc52236c4",
+      "text": "The sons of Dhritarâshtra, and with them\nThe multitude of all these kings of earth,\nBhîshma, and Drona, Sûta’s royal son,\nAnd all the noblest warriors of our hosts,",
+      "printedPages": [
+        163
+      ],
+      "sourceLeaves": [
+        173
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Sûta's royal son is historical wording for Karna; royal is interpretive. Grammar continues verse 27."
+    },
+    "gita-11-27": {
+      "sourceSha256": "b9501c3b521ce9046b40d2edb5132448181592d81355d7c79a372dd83cce15a8",
+      "text": "Into Thy gaping mouths they hurrying rush,\nTremendous-toothed and terrible to see;\nSome caught within the gaps between Thy teeth\nAre seen, their heads to powder crushed and ground.",
+      "printedPages": [
+        163
+      ],
+      "sourceLeaves": [
+        173
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Continues verse 26; poetic battlefield vision, not a present-day instruction."
+    },
+    "gita-11-28": {
+      "sourceSha256": "b6e634c4654743839ad6767893ec74d2f9423077aba2ba6979b59ccede25d866",
+      "text": "As river-floods impetuously rush,\nHurling their waters into ocean’s lap,\nSo fling themselves into Thy flaming mouths,\nIn haste, these mighty men, these lords of earth.",
+      "printedPages": [
+        164
+      ],
+      "sourceLeaves": [
+        174
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Poetic “lords of earth” is elaboration for mortal heroes."
+    },
+    "gita-11-29": {
+      "sourceSha256": "7371b94023193b4a06489668cbbe9afe78e7d37dd1c77f844f84be550d1b4c32",
+      "text": "As moths with quickened speed will headlong fly\nInto a flaming light, to fall destroyed,\nSo also these, in haste precipitate,\nEnter within Thy mouths destroyed to fall.",
+      "printedPages": [
+        164
+      ],
+      "sourceLeaves": [
+        174
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-31": {
+      "sourceSha256": "1870bd137fd0fe6e34a0df49ae033d1532132138bcd5ceec1726c94e904aaa2d",
+      "text": "Reveal Thy Self; what awful Form art Thou?\nI worship Thee! Have mercy, God supreme!\nThine inner Being I am fain to know;\nThis Thy forth-streaming Life bewilders me.",
+      "printedPages": [
+        165
+      ],
+      "sourceLeaves": [
+        175
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical poetic interpretation of ādyam and pravṛttim, not literal lexical gloss."
+    },
+    "gita-11-33": {
+      "sourceSha256": "a2eb430a27d0fd880f610e11550ca5acd6e00e5a6fcc18ddee664cbdd6c7d807",
+      "text": "Therefore stand up! win for thyself renown,\nConquer thy foes, enjoy the wealth-filled realm,\nBy Me they are already overcome,\nBe thou the outward cause, left-handed one.",
+      "printedPages": [
+        166
+      ],
+      "sourceLeaves": [
+        176
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical savyasācin wording “left-handed one” refers to Arjuna's archery epithet; nimittamātram “outward cause” is interpretive. Narrative battle context only."
+    },
+    "gita-11-34": {
+      "sourceSha256": "9bff04b9d27ab6b2b2558fcc16fc08a14ff1a89effc095cf85c1a21dae5c249d",
+      "text": "Drona and Bhîshma and Jayadratha,\nKarna, and all the other warriors here,\nAre slain by Me. Destroy them fearlessly.\nFight! thou shalt crush thy rivals in the field.",
+      "printedPages": [
+        167
+      ],
+      "sourceLeaves": [
+        177
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical battlefield dialogue, not present-day advice."
+    },
+    "gita-11-35": {
+      "sourceSha256": "95bbcbff5502c2a820da1eba55ab95fc4995f43bc6c3c746b69821416a64c952",
+      "text": "Sanjaya said: Having heard these words of Keshava, he who weareth a diadem, with joined palms, quaking and prostrating himself, spake again to Krishna, stammering with fear, casting down his face.",
+      "printedPages": [
+        167,
+        168
+      ],
+      "sourceLeaves": [
+        177,
+        178
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Sanjaya heading printed separately."
+    },
+    "gita-11-36": {
+      "sourceSha256": "e23aeaeea746821f003a4252440b92cb0f1f8751620600ce2cfeb085ab0294db",
+      "text": "Arjuna said: Hrishîkesha! in Thy magnificence\nRightly the world rejoiceth, hymning Thee;\nThe Râkshasas to every quarter fly\nIn fear; the hosts of Siddhas prostrate fall.",
+      "printedPages": [
+        168
+      ],
+      "sourceLeaves": [
+        178
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Arjuna speaker printed separately."
+    },
+    "gita-11-37": {
+      "sourceSha256": "47da09ed316f6c60dc62dfd32477092bb01be05d5aaf24f691d4417e6cbc949e",
+      "text": "How should they otherwise, O loftiest Self!\nFirst Cause! Brahmâ Himself less great than Thou.\nInfinite, God of Gods, home of all worlds,\nUnperishing, Sat, Asat, THAT supreme!",
+      "printedPages": [
+        168,
+        169
+      ],
+      "sourceLeaves": [
+        178,
+        179
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Printed note p169: “Being, Non-Being.” THAT set in small caps. Historical poetic wording renders first cause in relation to Brahmâ."
+    },
+    "gita-11-39": {
+      "sourceSha256": "5eadac7c40af63e313dd02e610e749f9529d120ec74f9ccb05d6cc9809c63fcb",
+      "text": "Thou art Vâyu and Yama, Agni, moon,\nVaruna, Father, Grandsire of all;\nHail, hail to Thee! a thousand times all hail!\nHail unto Thee! again, again all hail!",
+      "printedPages": [
+        169,
+        170
+      ],
+      "sourceLeaves": [
+        179,
+        180
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical “Father” for Prajāpati, “Grandsire of all” for prapitāmaha."
+    },
+    "gita-11-40": {
+      "sourceSha256": "d357149bc22399ec9102238f83e16479395c2aebf8c66630d8a0603b78963a45",
+      "text": "Prostrate in front of Thee, prostrate behind;\nProstrate on every side to Thee, O All.\nIn power boundless, measureless in strength,\nThou holdest all: then Thou Thyself art All.",
+      "printedPages": [
+        170
+      ],
+      "sourceLeaves": [
+        180
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-41": {
+      "sourceSha256": "00161a191b4d0033a7101af45e4651c91d324129b2ce72214ac1cf061d644066",
+      "text": "If, thinking Thee but friend, importunate,\nO Krishna! or O Yâdava! O friend!\nI cried, unknowing of Thy majesty,\nAnd careless in the fondness of my love;",
+      "printedPages": [
+        170,
+        171
+      ],
+      "sourceLeaves": [
+        180,
+        181
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical “importunate” for prasabham; transition into verse 42."
+    },
+    "gita-11-43": {
+      "sourceSha256": "cc42dd9e685f170e07d2863e1ad74717514703a5ce8045276c18e396ce8a4d2d",
+      "text": "Father of worlds, of all that moves and stands,\nWorthier of reverence than the Guru’s self,\nThere is none like to Thee. Who passeth Thee?\nPre-eminent Thy power in all the worlds.",
+      "printedPages": [
+        171,
+        172
+      ],
+      "sourceLeaves": [
+        181,
+        182
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "“Guru’s self” is historical poetic rendering of guru-garīyān."
+    },
+    "gita-11-44": {
+      "sourceSha256": "94aa4bc1b3670b17f8afa5448cae1ae6c29a2f5371eea61a54f8a52779a46c10",
+      "text": "Therefore I fall before Thee; with my body\nI worship as it fitting; bless Thou me.\nAs father with the son, as friend with friend,\nWith the beloved as lover, bear with me.",
+      "printedPages": [
+        172
+      ],
+      "sourceLeaves": [
+        182
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Source reads “as it fitting”, retained as printed rather than silently corrected. Historical poetic expression."
+    },
+    "gita-11-47": {
+      "sourceSha256": "00c7da5c0d5d3b4c3627b866412401ae4b8ba7e7cb21dadd54971ef373fa0cbb",
+      "text": "The Blessed Lord said: Arjuna, by My favour thou hast seen,\nThis loftiest Form by yoga’s self revealed!\nRadiant, all-penetrating, endless, first,\nThat none except thyself hath ever seen.",
+      "printedPages": [
+        173,
+        174
+      ],
+      "sourceLeaves": [
+        183,
+        184
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "“Yoga’s self” and all-penetrating are historical interpretive choices for ātmayoga and viśvam. Blessed Lord speaker separately printed."
+    },
+    "gita-11-48": {
+      "sourceSha256": "59999d83e80f652ea0b6aca4c245f7e46fc46736bb5065cf144ada8329191b0e",
+      "text": "Nor sacrifice, nor Vedas, alms, nor works,\nNor sharp austerity, nor study deep,\nCan win the vision of this Form for man,\nForemost of Kurus, thou alone hast seen.",
+      "printedPages": [
+        174
+      ],
+      "sourceLeaves": [
+        184
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical poetic syntax and ordering."
+    },
+    "gita-11-49": {
+      "sourceSha256": "2a0c143439fe780cb87e5589547675fbdc3d8ebc2468b266aed23660b56fbe4c",
+      "text": "Be not bewildered, be thou not afraid,\nBecause thou hast beheld this awful Form;\nCast fear away, and let thy heart rejoice;\nBehold again Mine own familiar shape.",
+      "printedPages": [
+        174
+      ],
+      "sourceLeaves": [
+        184
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-50": {
+      "sourceSha256": "b853faa1b3974c6f0c0106620b4d732814ba83ee05003d2a8e7f14b64e7e5c6e",
+      "text": "Sanjaya said: Vâsudeva, having thus spoken to Arjuna, again manifested His own Form, and consoled the terrified one, the Mahâtman again assuming a gentle form.",
+      "printedPages": [
+        175
+      ],
+      "sourceLeaves": [
+        185
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Sanjaya speaker printed separately."
+    },
+    "gita-11-51": {
+      "sourceSha256": "ca421f62af8193a64cada391cc8055c51701df7ec6819806bae77515ef786a90",
+      "text": "Arjuna said: Beholding again Thy gentle human Form, O Janârdana, I am now collected, and am restored to my own nature.",
+      "printedPages": [
+        175
+      ],
+      "sourceLeaves": [
+        185
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "“Again” is supplied in historical rendering; Arjuna speaker separately printed."
+    },
+    "gita-11-52": {
+      "sourceSha256": "ae83cfe3018dd1af2d48bdbd3a412e0deca8442da9567920de3d4aff09b151c5",
+      "text": "The Blessed Lord said: This Form of Mine beholden by thee is very hard to see. Verily the Shining Ones ever long to behold this form.",
+      "printedPages": [
+        176
+      ],
+      "sourceLeaves": [
+        186
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical Shining Ones for devāḥ; Blessed Lord speaker printed separately."
+    },
+    "gita-11-53": {
+      "sourceSha256": "9883ca2369a5d7275e1faa6b2f5aeeed4c6fd4fbc6484836a6e99def4b0d9530",
+      "text": "Nor can I be seen as thou hast seen Me by the Vedas, nor by austerities, nor by alms, or by offerings;",
+      "printedPages": [
+        176
+      ],
+      "sourceLeaves": [
+        186
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-54": {
+      "sourceSha256": "602f131351e27ebf6401082cf1620f6f5afd3936beb740e0193404164db1d69d",
+      "text": "But by devotion to Me alone I may thus be perceived, Arjuna, and known and seen in essence, and entered, O Parantapa.",
+      "printedPages": [
+        176
+      ],
+      "sourceLeaves": [
+        186
+      ],
+      "reviewId": "besant-1922-chapter-11"
+    },
+    "gita-11-55": {
+      "sourceSha256": "4bc68befb5b51b6a9ff7e992b6943e1d622352a579de8954521713467c25f2f8",
+      "text": "He who doeth actions for Me, whose supreme good I am, My devotee, freed from attachment without hatred of any being, he cometh unto Me, O Pândava.",
+      "printedPages": [
+        177
+      ],
+      "sourceLeaves": [
+        187
+      ],
+      "reviewId": "besant-1922-chapter-11",
+      "editionNote": "Historical “supreme good” for mat-paramaḥ. Colophon excluded from numbered passages."
+    }
+  }
+}

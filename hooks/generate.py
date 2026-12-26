@@ -676,6 +676,10 @@ def library_moved_index(d, hosted, reader_base, moved):
                    f'href="{esc(reader_base + "sanatsujatiya-telang-1882/")}">'
                    '<span>Telang’s 1882 English translation</span><small>Separate historical edition</small></a>'
                    if title == "Sanatsujatiya" and "sanatsujatiya-telang-1882" in hosted.values() else "")
+        if title == "Kaivalya Upanishad" and "kaivalya-upanishad-aiyar-1914" in hosted.values():
+            related = ('<a class="hdc-library-read-here" data-library-related-reader '
+                       f'href="{esc(reader_base + "kaivalya-upanishad-aiyar-1914/")}">'
+                       '<span>Aiyar’s 1914 English translation</span><small>Separate historical edition</small></a>')
         if title == "Kena Upanishad" and "kena-upanishad-muller-1879" in hosted.values():
             related = ('<a class="hdc-library-read-here" data-library-related-reader '
                        f'href="{esc(reader_base + "kena-upanishad-muller-1879/")}">'
@@ -2170,7 +2174,7 @@ def on_files(files, config, **kw):
 
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
-        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/editions/gita-chapter-2-english/index.md", "reader/editions/gita-chapter-3-english/index.md", "reader/editions/gita-chapter-4-english/index.md", "reader/editions/kena-english/index.md", "reader/editions/isha-english/index.md", "reader/editions/shvetashvatara-chapter-1-english/index.md", "javascripts/hdc-reading-plans.js"})
+        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/editions/gita-chapter-1-english/index.md", "reader/editions/gita-chapter-2-english/index.md", "reader/editions/gita-chapter-3-english/index.md", "reader/editions/gita-chapter-4-english/index.md", "reader/editions/gita-chapter-5-english/index.md", "reader/editions/gita-chapter-6-english/index.md", "reader/editions/gita-chapter-7-english/index.md", "reader/editions/gita-chapter-8-english/index.md", "reader/editions/gita-chapter-9-english/index.md", "reader/editions/gita-chapter-10-english/index.md", "reader/editions/gita-chapter-11-english/index.md", "reader/editions/gita-chapter-12-english/index.md", "reader/editions/gita-chapter-13-english/index.md", "reader/editions/gita-chapter-14-english/index.md", "reader/editions/gita-chapter-15-english/index.md", "reader/editions/gita-chapter-16-english/index.md", "reader/editions/gita-chapter-17-english/index.md", "reader/editions/gita-chapter-18-english/index.md", "reader/editions/kena-english/index.md", "reader/editions/isha-english/index.md", "reader/editions/shvetashvatara-chapter-1-english/index.md", "reader/editions/shvetashvatara-chapters-2-3-english/index.md", "reader/editions/shvetashvatara-chapter-4-english/index.md", "reader/editions/shvetashvatara-chapter-5-english/index.md", "reader/editions/shvetashvatara-chapter-6-english/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):

@@ -29,7 +29,7 @@ try {
   p.on('request',r=>{if(r.url().includes('/reader-translations/'))requests.push(r.url());});
   const pack=await(await p.request.get(base+packPath)).json();
   assert.equal(pack.review.reviewer,'Independent reviewer (name withheld at their request)');
-  assert.equal(Object.keys(pack.translations).length,145);
+  assert.equal(Object.keys(pack.translations).length,582);
   assert.equal(pack.reviewCohorts['besant-1922-chapter-2'].review.reviewedOn,'2026-12-26');
   for(const n of [3,26,33,41,64])assert(!Object.hasOwn(pack.translations,'gita-2-'+n));
   await p.goto(verseURL);
@@ -96,6 +96,19 @@ try {
   assert.match(await v4.locator('[data-reader-translation-context]').textContent(),/Edition note:/);
   assert(await v4.locator('a[href*="gita-chapter-4-english"]').count());
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  for(const [ch,count,held,note] of [[5,27,[8, 18],1],[6,36,[6, 7, 8, 11, 12, 13, 19, 25, 33, 35, 43],1],[7,24,[5, 8, 11, 14, 25, 29],1],[8,23,[2, 4, 7, 18, 28],1]]){
+   await p.goto(base+'reader/bhagavad-gita/chapter-'+ch+'/#gita-'+ch+'-1');
+   await p.locator('[data-reader-parallel]').selectOption('en');
+   const v=p.locator('#gita-'+ch+'-1');
+   await v.locator('[data-reader-translation]').waitFor({state:'visible'});
+   assert.equal(await p.locator('[data-reader-translation]:visible').count(),count);
+   assert.equal(await v.locator('[data-reader-translation-text]').textContent(),pack.translations['gita-'+ch+'-1'].text);
+   for(const n of held)assert.equal(await p.locator('#gita-'+ch+'-'+n+' [data-reader-translation]').isVisible(),false);
+   const noteElement=p.locator('#gita-'+ch+'-'+note+' [data-reader-translation-context]');
+   assert.match(await noteElement.textContent(),/Edition note:/);
+   assert(await noteElement.locator('a[href*="gita-chapter-'+ch+'-english"]').count());
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
