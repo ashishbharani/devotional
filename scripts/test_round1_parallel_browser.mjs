@@ -29,7 +29,9 @@ try {
   p.on('request',r=>{if(r.url().includes('/reader-translations/'))requests.push(r.url());});
   const pack=await(await p.request.get(base+packPath)).json();
   assert.equal(pack.review.reviewer,'Independent reviewer (name withheld at their request)');
-  assert.deepEqual(Object.keys(pack.translations),['gita-2-47']);
+  assert.equal(Object.keys(pack.translations).length,67);
+  assert.equal(pack.reviewCohorts['besant-1922-chapter-2'].review.reviewedOn,'2026-12-26');
+  for(const n of [3,26,33,41,64])assert(!Object.hasOwn(pack.translations,'gita-2-'+n));
   await p.goto(verseURL);
   const selector=p.locator('[data-reader-parallel]');
   const verse=p.locator('#gita-2-47'), original=verse.locator('p.hdc-verse');
@@ -43,8 +45,12 @@ try {
   assert.equal(await original.textContent(),source);
   assert.equal(await translated.locator('[data-reader-translation-text]').textContent(),pack.translations['gita-2-47'].text);
   assert.equal(await translated.locator('[data-reader-translation-text]').getAttribute('lang'),'en');
-  assert.equal(await p.locator('[data-reader-translation]:visible').count(),1);
-  assert.equal(await p.locator('#gita-2-46 [data-reader-translation]').isVisible(),false);
+  assert.equal(await p.locator('[data-reader-translation]:visible').count(),67);
+  for(const n of [3,26,33,41,64])assert.equal(await p.locator('#gita-2-'+n+' [data-reader-translation]').isVisible(),false);
+  const v46=p.locator('#gita-2-46 [data-reader-translation]');
+  assert.equal(await v46.locator('[data-reader-translation-text]').textContent(),pack.translations['gita-2-46'].text);
+  assert.match(await v46.locator('[data-reader-translation-context]').textContent(),/Edition note:/);
+  assert(await v46.locator('a[href*="gita-chapter-2-english"]').count());
   const geometry=await verse.evaluate(a=>{
    const one=a.querySelector('.hdc-verse').getBoundingClientRect(), two=a.querySelector('[data-reader-translation]').getBoundingClientRect();
    return {one:{top:one.top,bottom:one.bottom,right:one.right},two:{top:two.top,left:two.left},layout:getComputedStyle(a).display};

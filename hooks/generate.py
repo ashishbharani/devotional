@@ -2170,7 +2170,7 @@ def on_files(files, config, **kw):
 
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
-        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/editions/isha-english/index.md", "javascripts/hdc-reading-plans.js"})
+        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/review/gita-chapter-2-english/index.md", "reader/editions/isha-english/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):

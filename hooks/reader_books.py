@@ -840,6 +840,26 @@ def isha_historical_context(pack, passage_id, dynamic=False):
             + '</div>')
 
 
+def gita_historical_context(pack, passage_id, dynamic=False):
+    """Identify the separately reviewed Besant cohort without changing 2.47."""
+    if not pack or pack.get("book") != "bhagavad-gita" or pack.get("language") != "en":
+        return ""
+    unit = pack.get("translations", {}).get(passage_id, {})
+    cohort = pack.get("reviewCohorts", {}).get(unit.get("reviewId"))
+    if not cohort:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English translation" hidden' if dynamic else ''
+    note = unit.get("editionNote")
+    review = esc(cohort["review"]["evidence"])
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Annie Besant, 1922 · historical English translation · printed p. {pages} · '
+            f'<a href="{review}">Source and editorial review</a>.</p>'
+            + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
+            + '</div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -849,7 +869,7 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            historical = isha_historical_context(pack, passage_id)
+            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id)
             if historical:
                 parts.append(
                     '<details class="hdc-practice-details"><summary>Historical English rendering</summary>'
@@ -970,6 +990,7 @@ def render(book, page, all_pages, meanings=None):
             review = relative("reader/review/gita-2-47")
             translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
         translation_credit += isha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += gita_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
