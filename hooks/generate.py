@@ -50,7 +50,7 @@ from hooks.catalogue_legacy import historical_html, previous_edition  # noqa: E4
 from hooks import material_search_loading
 from hooks import catalogue_country as country  # noqa: E402
 from hooks.find_browse import browse_panel  # noqa: E402
-from hooks.find_forms import form_panel  # noqa: E402
+from hooks.find_forms import form_panel, form_directory_pages  # noqa: E402
 from hooks.find_occasion import occasion_panel  # noqa: E402
 from hooks.find_work_identity import HANUMAN_CHALISA_ID, HANUMAN_CHALISA_SOURCES, find_work_identity  # noqa: E402
 
@@ -672,10 +672,14 @@ def library_moved_index(d, hosted, reader_base, moved):
     links = []
     for title, slug in sorted(titles.items(), key=lambda item: item[0].casefold()):
         kind = "Epic section" if "/" in slug else "Original text"
+        related = ('<a class="hdc-library-read-here" data-library-related-reader '
+                   f'href="{esc(reader_base + "sanatsujatiya-telang-1882/")}">'
+                   '<span>Telang’s 1882 English translation</span><small>Separate historical edition</small></a>'
+                   if title == "Sanatsujatiya" and "sanatsujatiya-telang-1882" in hosted.values() else "")
         links.append(
             f'<div data-library-moved-title><a class="hdc-library-read-here" '
             f'href="{esc(reader_base + slug + "/")}" aria-label="Read {esc(title)} in Sacred Reader">'
-            f'<span>{esc(title)}</span><small>{kind}</small></a></div>'
+            f'<span>{esc(title)}</span><small>{kind}</small></a>{related}</div>'
         )
     return (
         '<div data-library-moved-shell><details class="hdc-practice-details" data-library-moved-list>'
@@ -2258,6 +2262,15 @@ def on_files(files, config, **kw):
         meta = {k: v for k, v in meta.items() if v is not None}
         files.append(File.generated(config, src, content=front_matter(**meta) + body))
 
+    # Complete on-demand form directories are plain static navigation, not
+    # a second search index or duplicate catalogue content.
+    for src, title, body in form_directory_pages(d, section_anchors, titlebar, title_case):
+        if files.get_file_from_path(src):
+            raise ValueError(f"form directory collides with a manual page: {src}")
+        files.append(File.generated(config, src, content=front_matter(
+            title=title, hide=["navigation", "toc"], search={"exclude": True}, robots="noindex,follow"
+        ) + body))
+
     for page_url, previous in legacy.items():
         src = page_url.rstrip("/") + ".md"
         if files.get_file_from_path(src):
@@ -2413,7 +2426,10 @@ def on_post_build(config, **kw):
         "navigation-corner-light.webp", "navigation-corner-dark.webp", "navigation-lotus-clear.webp",
         "navigation-corner-light-right.webp", "navigation-corner-dark-right.webp",
         "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-512-v2.png", "apple-touch-icon.png",
-        "pwa-sapphire-192-31adb186-v1.png", "pwa-sapphire-512-31adb186-v1.png",
+        # Keep browser/fallback and any-purpose app icons in the existing shell.
+        # Maskable variants are versioned and fetched on demand by install clients.
+        "pwa-sapphire-192-31adb186-v2.png", "pwa-sapphire-512-31adb186-v2.png",
+        "favicon-sapphire-48-31adb186-v2.png", "apple-touch-sapphire-180-31adb186-v2.png",
     ))
     if PRACTICE_PREVIEW:
         shell.extend([bundle, "assets/stylesheet-bundle.json"])

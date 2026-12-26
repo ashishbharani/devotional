@@ -91,7 +91,7 @@ for book in books:
             for verse in page["passages"]:
                 lang = verse.get("language", book["language"])
                 original = "<br>".join(html.escape(line) for line in verse["text"].split("\n"))
-                if book["id"] in {"kaushitaki-upanishad-cowell-1861", "shvetashvatara-upanishad-muller-1884"}:
+                if book["id"] in {"kaushitaki-upanishad-cowell-1861", "shvetashvatara-upanishad-muller-1884", "sanatsujatiya-telang-1882"}:
                     # Only the exact historical English transcription uses paired
                     # asterisks to represent printed emphasis. Require the
                     # complete escaped text with semantic markup, not raw marks.
@@ -102,5 +102,5 @@ for book in books:
                     original = "".join(f"<em>{part}</em>" if i % 2 else part
                                        for i, part in enumerate(parts))
                 assert f'<p class="hdc-verse notranslate" lang="{lang}" translate="no">{original}</p>' in body
-assert historical_english_emphases == {"kaushitaki-upanishad-cowell-1861":12, "shvetashvatara-upanishad-muller-1884":38}
+assert historical_english_emphases == {"kaushitaki-upanishad-cowell-1861":12, "shvetashvatara-upanishad-muller-1884":38, "sanatsujatiya-telang-1882":122}
 print("PASS 11 IAST witnesses: 3,332 round-tripped passages, two exact-source holds, 43 opening/closing notes, hashed anchors and unchanged other scripts")

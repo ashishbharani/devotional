@@ -14,7 +14,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "reader-books"
 ADDITIONS = ROOT / "data" / "reader-additions"
-HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884}
+HISTORICAL_ENGLISH = {"kaushitaki-upanishad-cowell-1861": 1861, "shvetashvatara-upanishad-muller-1884": 1884, "sanatsujatiya-telang-1882": 1882}
+UNNUMBERED_HISTORICAL_ENGLISH = frozenset({"sanatsujatiya-telang-1882"})
 
 
 
@@ -205,6 +206,8 @@ def load_books():
             from hooks.reader_corpus_cowell1861 import validate
         elif slug == "shvetashvatara-upanishad-muller-1884":
             from hooks.reader_corpus_muller1884 import validate
+        elif slug == "sanatsujatiya-telang-1882":
+            from hooks.reader_corpus_telang1882 import validate
         else:
             from hooks.reader_corpus_level10 import validate
         validate(book, edition, ADDITIONS)
@@ -450,7 +453,7 @@ def hub(external_resources=""):
         status = "; ".join(reviewed) if reviewed else "No reviewed translation hosted"
         edition_status = ('<p data-reader-edition-status><strong>Historical English translation hosted here.</strong> '
                           + html.escape(quantity_label(len(book["chapters"]), "chapter") + ", " +
-                                        quantity_label(row["sourcePassages"], "numbered passage") + "; not aligned to Sanskrit.") + "</p>"
+                                        quantity_label(row["sourcePassages"], "page-based reading segment" if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH else "numbered passage") + "; not aligned to Sanskrit.") + "</p>"
                           if book["language"] == "en" else
                           '<p data-reader-edition-status><strong>Original text hosted here.</strong> '
                           + html.escape(status) + '.</p>')
@@ -467,9 +470,11 @@ def hub(external_resources=""):
                    '<h2>Read complete sections within the epics</h2>'
                    '<p>Open the existing Sanskrit edition at the precise section. Other editions may number chapters differently.</p><ul>')
         for item in embedded_sections(books):
+            related = (' · <a href="sanatsujatiya-telang-1882/">Telang’s separate 1882 historical English edition</a>'
+                       if item["title"] == "Sanatsujatiya" and "sanatsujatiya-telang-1882" in addition_metadata() else "")
             out.append(f'<li><a href="{html.escape(item["start"])}">{html.escape(item["title"])}</a> · '
                        f'{html.escape(item["description"])} · <a href="{html.escape(item["end"])}">Last chapter</a> · '
-                       f'<a href="{html.escape(item["book"])}">Full epic contents</a></li>')
+                       f'<a href="{html.escape(item["book"])}">Full epic contents</a>{related}</li>')
         out.append('</ul></section>')
     if external_resources:
         out.append(external_resources)
@@ -483,7 +488,7 @@ def hub(external_resources=""):
         row = inventory[book["id"]]
         coverage = [f'{labels[code]}: {value["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages'
                     for code, value in row["languages"].items() if value["reviewedPassages"]]
-        status = ("Historical English translation: " + quantity_label(row["sourcePassages"], "numbered passage") + "; separate edition, not aligned"
+        status = ("Historical English translation: " + quantity_label(row["sourcePassages"], "page-based reading segment" if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH else "numbered passage") + "; separate edition, not aligned"
                   if book["language"] == "en" else "; ".join(coverage) or "No reviewed on-site passage translations yet")
         out.append(f'<li><strong>{html.escape(book["title"])}</strong> · {html.escape(status)}</li>')
     out.append('</ul></details><p>Open chapters online before reading them offline.</p></section>')
@@ -503,8 +508,15 @@ def contents(book):
         out.append('<p>Read in Devanagari or open the credited source IAST on each reading page.</p>')
     if book["language"] == "en":
         count = sum(len(chapter["passages"]) for chapter in book["chapters"])
-        out.append(f'<p>Read all {count} numbered English translation passages as printed in {HISTORICAL_ENGLISH[book["id"]]}. '
-                   'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
+        if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH:
+            out.append(f'<p>Read the complete six-chapter 1882 historical English translation in {count} page-based reading segments. '
+                       'These are reading segments, not printed verse numbers. This is a separate historical edition, '
+                       'not a Sanskrit original or a parallel translation.</p>'
+                       '<p><a href="../mahabharata/chapter-704/">Read Sanatsujatiya within the separate Sanskrit Mahabharata</a>. '
+                       'No passage-by-passage alignment is implied.</p>')
+        else:
+            out.append(f'<p>Read all {count} numbered English translation passages as printed in {HISTORICAL_ENGLISH[book["id"]]}. '
+                       'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
     if book["id"] == "shvetashvatara-upanishad" and "shvetashvatara-upanishad-muller-1884" in addition_metadata():
         out.append('<p><a href="../shvetashvatara-upanishad-muller-1884/">Read Müller’s separate 1884 historical English translation</a>. Numbering follows its own edition.</p>')
     if book["id"] == "shvetashvatara-upanishad-muller-1884":
@@ -972,6 +984,9 @@ def render(book, page, all_pages, meanings=None):
         elif book["id"] == "shvetashvatara-upanishad-muller-1884":
             from hooks.reader_corpus_muller1884 import passage_credit as print_credit
             source += print_credit(book, passage)
+        elif book["id"] == "sanatsujatiya-telang-1882":
+            from hooks.reader_corpus_telang1882 import passage_credit as print_credit
+            source += print_credit(book, passage)
         if book["id"] == "atharvaveda-paippalada" and passage["id"] == "atharvaveda-paippalada-20-51-9":
             ref = "atharvaveda-paippalada-8-16-8"
             target = next(p["path"] for p in all_pages if any(v["id"] == ref for v in p["passages"]))
@@ -1013,7 +1028,10 @@ def render(book, page, all_pages, meanings=None):
         out.append(f'<p class="hdc-reader-credit"><a href="{chapter["sourceUrl"]}">The Sanskrit Library — Scharf / Ahlborn (2010)</a> · <a href="{asset}MAHABHARATA-LICENCE.txt">CC BY-NC-SA 3.0 and full credits</a> · SLP1 transcribed into Devanagari · <a href="{asset}mahabharata.json">Database copy</a></p>')
     elif book['id']=='valmiki-ramayana':
         out.append(f'<p class="hdc-reader-credit"><a href="https://sa.wikisource.org/w/index.php?oldid={chapter["sourceRevision"]}">Sanskrit Wikisource contributors — source revision {chapter["sourceRevision"]}</a> · <a href="{asset}VALMIKI-LICENCE.txt">CC BY-SA 4.0</a> · Formatting adapted · <a href="{asset}valmiki-ramayana.json">Database copy</a></p>')
-    out.append('<noscript>The complete original text and reading-order links on this page work without JavaScript. Private progress controls require JavaScript.</noscript>')
+    if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH:
+        out.append('<noscript>The historical English translation and reading-order links on this page work without JavaScript. Private progress controls require JavaScript.</noscript>')
+    else:
+        out.append('<noscript>The complete original text and reading-order links on this page work without JavaScript. Private progress controls require JavaScript.</noscript>')
     return '\n'.join(out)
 
 

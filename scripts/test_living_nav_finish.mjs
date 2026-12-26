@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {createReadStream, statSync} from "node:fs";
 import {resolve, sep, extname} from "node:path";
@@ -56,7 +57,26 @@ try{
    const newIcon=p.locator(".hdc-emblem-living-light");
    assert.equal(await newIcon.count(),1); if(width>380)assert(await newIcon.isVisible(),route+" emblem not visible");
    assert.equal(await newIcon.evaluate(async x=>{await x.decode();return x.naturalWidth}),256);
-   assert.equal(await p.locator('link[rel="icon"][href$="31adb186ec68cff4.png"]').count(),1);
+   // The approved sapphire tab/launcher treatment does not replace the
+   // separate original Living Light header emblem.
+   assert.equal(await newIcon.evaluate(x=>x.src),base+"assets/living-light/31adb186ec68cff4.png",route+" original header emblem");
+   const activeIcons=[
+    {rel:"icon",href:base+"assets/images/hdc-brand/favicon-sapphire-48-31adb186-v2.png",sizes:"48x48",type:"image/png"},
+    {rel:"icon",href:base+"assets/images/hdc-brand/pwa-sapphire-192-31adb186-v2.png",sizes:"192x192",type:"image/png"},
+    {rel:"apple-touch-icon",href:base+"assets/images/hdc-brand/apple-touch-sapphire-180-31adb186-v2.png",sizes:"180x180",type:""}
+   ];
+   assert.deepEqual(await p.locator('head link[rel="icon"],head link[rel="apple-touch-icon"]').evaluateAll(links=>links.map(x=>({rel:x.rel,href:x.href,sizes:x.sizes.value,type:x.type}))),activeIcons,route+" exact approved browser and Apple icons");
+   if(width===320&&route==="about/"){
+    // The exact URLs are checked on every route; fetch the served bytes once
+    // through the test's own server, including the unchanged header emblem.
+    const pinned=[
+     [activeIcons[0].href,"5121de76c580fc50ba504512e7237d58db9745e1e80b276e6f7085ccca955e75"],
+     [activeIcons[1].href,"8f99ebbb163965b205185083b0663f2bc42712f248317300435573340f5f45ee"],
+     [activeIcons[2].href,"05afd22275a8f0fa1c4dc2bad50b2fccdcdb0a6ccdff18c184ad21310f658e7a"],
+     [base+"assets/living-light/31adb186ec68cff4.png","31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c"]
+    ];
+    for(const [url,digest] of pinned){const response=await p.request.get(url);assert.equal(response.status(),200,url);assert.equal(createHash("sha256").update(await response.body()).digest("hex"),digest,url);}
+   }
    assert.equal(await p.locator(".hdc-emblem-desktop,.hdc-emblem-light,.hdc-emblem-dark").count(),0);
    for(const mode of ["abp-light","abp-dark"]){
     await p.evaluate(m=>document.body.setAttribute("data-md-color-scheme",m),mode);

@@ -6,6 +6,7 @@ from collections import Counter
 import html
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -232,8 +233,8 @@ def main() -> int:
         require(pixels[:4] == bytes((*BACKGROUND, 255)),
                 "maskable icon must retain the full-bleed burgundy background", errors)
     manifest = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8"))
-    # Android install choices match the owner's approved browser-tab artwork.
-    # It uses the full motif; don't label it maskable and let Android clip it.
+    # Retain the original full-motif launcher bytes for compatibility. Active
+    # v2 any/maskable variants retain the approved source in tested safe zones.
     from hashlib import sha256
     tab_asset = "assets/living-light/31adb186ec68cff4.png"
     tab_source = site / tab_asset
@@ -241,7 +242,7 @@ def main() -> int:
     if tab_source.is_file():
         require(sha256(tab_source.read_bytes()).hexdigest() == "31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c",
                 "browser-tab artwork changed, review launcher artwork", errors)
-    expected_icons = [
+    legacy_icons = [
         ("pwa-sapphire-192-31adb186-v1.png", 192, "359337f74493aafa455f79e48e9ab2c0e54a76f38183174942903e29a388e804"),
         ("pwa-sapphire-512-31adb186-v1.png", 512, "214794dc2b6f2abeb2af0107a9d01901da0ef56ff9b4f426541c1fd7bc96a9cd"),
     ]
@@ -250,14 +251,47 @@ def main() -> int:
     worker = (site / "sw.js").read_text(encoding="utf-8")
     actual = [(icon.get("src"), icon.get("sizes"), icon.get("type"), icon.get("purpose", "any"))
               for icon in manifest.get("icons", [])]
-    require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", "any")
-                       for name, size, _ in expected_icons],
-            "PWA manifest must point to only the approved tab emblem on sapphire", errors)
-    for name, size, digest in expected_icons:
+    active_icons = [
+        ("pwa-sapphire-192-31adb186-v2.png", 192, "any", "8f99ebbb163965b205185083b0663f2bc42712f248317300435573340f5f45ee"),
+        ("pwa-sapphire-512-31adb186-v2.png", 512, "any", "920e0d0045fecddfa3373d00606cc34388bcad6dbb49d66e03240c42e28b0e9f"),
+        ("pwa-sapphire-maskable-192-31adb186-v2.png", 192, "maskable", "f99cddf0d39c72a0bb3d12c2f4a7f36641cb7a2e5c2a38ba52f5c528a5b9c0f4"),
+        ("pwa-sapphire-maskable-512-31adb186-v2.png", 512, "maskable", "7075d41c2f2087de9db071546accec3a56ff138024d73a519671959789a8488b"),
+    ]
+    require(actual == [(f"assets/images/hdc-brand/{name}", f"{size}x{size}", "image/png", purpose)
+                       for name, size, purpose, _ in active_icons],
+            "PWA manifest must point to the exact approved safe-zone sapphire variants", errors)
+    icon_assets = active_icons + [
+        ("apple-touch-sapphire-180-31adb186-v2.png", 180, "apple", "05afd22275a8f0fa1c4dc2bad50b2fccdcdb0a6ccdff18c184ad21310f658e7a"),
+        ("favicon-sapphire-48-31adb186-v2.png", 48, "favicon", "5121de76c580fc50ba504512e7237d58db9745e1e80b276e6f7085ccca955e75"),
+    ]
+    for name, size, purpose, digest in icon_assets:
         file = brand / name
-        require(file.is_file(), f"new PWA icon missing: {name}", errors)
-        require(f"assets/images/hdc-brand/{name}" in worker,
-                f"new PWA icon missing from offline shell: {name}", errors)
+        require(file.is_file(), f"active PWA icon missing: {name}", errors)
+        in_shell = f"assets/images/hdc-brand/{name}" in worker
+        require(in_shell == (purpose != "maskable"),
+                f"active icon cache policy differs from the reviewed shell/demand split: {name}", errors)
+        if not file.is_file():
+            continue
+        data = file.read_bytes()
+        width, height, pixels = decode_rgba_png(data)
+        require((width, height) == (size, size), f"bad active PWA icon dimensions: {name}", errors)
+        require(sha256(data).hexdigest() == digest and all(a == 255 for a in pixels[3::4]),
+                f"active icon must match reviewed opaque sapphire rendition: {name}", errors)
+        blue = sum(b > r and b > g and b-r > 20 for r,g,b in zip(pixels[::4],pixels[1::4],pixels[2::4]))/(width*height)
+        require(blue > .68, f"active icon is no longer sapphire-dominant: {name}", errors)
+    source_path = brand / "pwa-tab-512-31adb186-v1.png"
+    require(source_path.is_file(), "approved original transparent emblem missing", errors)
+    if source_path.is_file():
+        source_bytes = source_path.read_bytes()
+        require(sha256(source_bytes).hexdigest() == "f3f53797044176717ae598699fc5be4d574e07b682fe93c19d8cdc08228dbd6c",
+                "approved source emblem bytes changed", errors)
+        w,h,source = decode_rgba_png(source_bytes)
+        radius = max(math.hypot(i%w+.5-w/2,i//w+.5-h/2)/w for i,alpha in enumerate(source[3::4]) if alpha)
+        require((w,h)==(512,512) and radius*.76+2/512<.5 and radius*.64+2/512<.4,
+                "approved scaled emblem fails conservative any/maskable safe circle", errors)
+    for name, size, digest in legacy_icons:
+        file = brand / name
+        require(file.is_file(), f"legacy PWA icon missing: {name}", errors)
         require((brand / f"pwa-shrine-{size}-burgundy-v2.png").is_file(),
                 f"previous launcher artwork must remain available: {size}", errors)
         if not file.is_file():

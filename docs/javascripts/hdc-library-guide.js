@@ -63,7 +63,8 @@
       });
       if (!input || !status || !shelves.length) return;
       const movedTitles = [...(moved?.querySelectorAll("[data-library-moved-title]") || [])]
-        .map(row => ({row, title: normalize(row.querySelector("a > span")?.textContent || "")}));
+        .map(row => ({row, access: {original: true, related: accessFor(row).related},
+          title: normalize(row.querySelector("a > span")?.textContent || "")}));
       // The migrated dedicated Library alone combines two shelves. Preserve
       // the original Home and feature-disabled Library filter.
       const accessFacet = moved && movedShell ? addAccessFacet(guide) : null;
@@ -88,8 +89,8 @@
           const filtering = terms.length > 0 || accessType !== "all";
           if (filtering && !previousFilter) wasOpen = moved.open;
           let readerCount = 0;
-          for (const {row, title} of movedTitles) {
-            row.hidden = !["all", "original"].includes(accessType) || !terms.every(term => title.includes(term));
+          for (const {row, access, title} of movedTitles) {
+            row.hidden = (accessType !== "all" && !access[accessType]) || !terms.every(term => title.includes(term));
             if (!row.hidden) readerCount++;
           }
           movedShell.hidden = readerCount === 0;
