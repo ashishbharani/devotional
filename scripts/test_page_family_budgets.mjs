@@ -64,6 +64,8 @@ try {
       await page.waitForLoadState('networkidle',{timeout:30000});
       const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
         errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
+      for (const name of ['abp-ask-library.js','abp-directory.js','abp-gita-picker.js'])
+        assert(!resources.some(r=>r.path.endsWith('/'+name)), 'irrelevant page omitted feature script '+name);
       if(f.name==='search'){
         const sharedCss=receipt.resources.filter(r=>/\/stylesheets\/hdc-preview-[a-f0-9]{16}\.css$/.test(r.path));
         assert.equal(sharedCss.length,1,'cold guest requests the stable shared stylesheet exactly once');
