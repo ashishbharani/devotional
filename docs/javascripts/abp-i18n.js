@@ -54,6 +54,7 @@
     findFullOffline: "You’re offline. Reconnect and retry. Your search is still here.",
     findOriginalOther: "See the original reference above. Search the full catalogue for other editions and variants.",
     findNoExact: "No exact title found. Press Search for related works and other spellings.",
+    findPossibleTitle: "Possible work-title match (one-letter spelling difference; review title)",
     favouritesReviewHeading: "Review older unsynchronized favourites",
     favouritesReviewExplanation: "An earlier version may have saved these entries from another device’s old cache. Restore a favourite only if you still want it. Discard removes only its uncertain local copy; it does not delete anything on your account.",
     favouritesRestore: "Restore favourite",

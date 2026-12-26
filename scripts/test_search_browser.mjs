@@ -97,8 +97,23 @@ try {
     await page.waitForFunction(() => document.querySelector('#abp-q')?.value === 'Banke Bihari');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const link = page.locator('#abp-results .where a').first();
-    assert.ok(new URL(await link.getAttribute('href')).pathname.startsWith('/devotional/categories/'));
-    assert.equal((await context.request.get(await link.getAttribute('href'))).status(), 200);
+    const target = new URL(await link.getAttribute('href'));
+    assert.ok(target.pathname.startsWith('/devotional/categories/'));
+    assert.equal(target.origin, new URL(base).origin, 'catalogue link remains on the local test server');
+    // One retry only for ECONNRESET on this idempotent localhost GET; Playwright
+    // does not retry HTTP failures. Retain the required real 200 and validate
+    // the exact served route and fragment rather than accepting a redirect.
+    const response = await context.request.get(target.href, { maxRetries: 1, maxRedirects: 0 });
+    assert.equal(response.status(), 200);
+    const served = new URL(response.url());
+    assert.equal(served.origin + served.pathname + served.search, target.origin + target.pathname + target.search);
+    if (target.hash) {
+      assert(await page.evaluate(({html, anchor}) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return !!doc.getElementById(anchor) || doc.getElementsByName(anchor).length > 0;
+      }, { html: await response.text(), anchor: decodeURIComponent(target.hash.slice(1)) }),
+      'the actual returned category HTML contains the linked fragment');
+    }
     assert.equal(indexes.length, 2, 'indexes loaded once across queries');
     if (screenshots) await page.screenshot({ path: path.join(screenshots, `find-${scheme}-${width}.png`), fullPage: true });
     if (width===320 && scheme==='abp-light') {

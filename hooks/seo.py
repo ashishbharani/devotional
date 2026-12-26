@@ -1,5 +1,7 @@
 """Metadata-only title differentiation and an indexable-only sitemap."""
 from collections import Counter
+from datetime import date, datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 import json
 from xml.etree import ElementTree as ET
@@ -168,11 +170,57 @@ def on_post_build(*, config):
         target.write_bytes(content)
 
 
+def sitemap_revision_date(page, *, today=None):
+    """A reviewed significant content revision, not a build/publish timestamp.
+
+    Require the declared canonical URL and exact rendered content body digest.
+    The editorial review reference must substantiate the date of the significant
+    change. No page metadata exists today that meets this explicit contract.
+    Unknown, stale, malformed, or future evidence is held (no lastmod).
+    """
+    revision = page.meta.get("hdc_content_revision")
+    if not isinstance(revision, dict) or page.is_homepage or page.is_link or noindex(page.meta):
+        # The Living Light homepage is replaced after the normal MkDocs render;
+        # its final content cannot be bound by this pre-install contract.
+        return None
+    if not page.canonical_url or revision.get("canonical_url") != page.canonical_url:
+        return None
+    evidence = revision.get("review_reference")
+    digest = revision.get("body_sha256")
+    body = page.content
+    if not isinstance(evidence, str) or not evidence.strip():
+        return None
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        return None
+    if not isinstance(body, str) or not body.strip() or sha256(body.encode("utf-8")).hexdigest() != digest:
+        return None
+    value = revision.get("date")
+    if type(value) is date:
+        revision_date = value
+    elif isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            revision_date = date.fromisoformat(value)
+        except ValueError:
+            return None
+    else:
+        return None
+    if revision_date > (today if today is not None else datetime.now(timezone.utc).date()):
+        return None
+    return revision_date.isoformat()
+
+
 def on_template_context(context, *, template_name, config):
     if template_name == "sitemap.xml":
-        # Stock MkDocs still writes XML, lastmod and the matching gzip.
+        # Preserve the exact stock page order and existing noindex filter.
+        # The theme template emits only explicitly supported content dates;
+        # stock MkDocs still writes XML and the matching gzip.
         context["pages"] = [
             file for file in context["pages"]
             if file.page is not None and not noindex(file.page.meta)
         ]
+        context["sitemap_revision_dates"] = {}
+        for file in context["pages"]:
+            revision = sitemap_revision_date(file.page)
+            if revision is not None:
+                context["sitemap_revision_dates"][file.src_uri] = revision
     return context
