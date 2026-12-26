@@ -22,7 +22,7 @@ additional text.
 
 ## Reviewed pack format
 
-A single reviewed passage (Bhagavad Gita 2.47, Annie Besant’s English) is kept in the separately gated Round 1 directory. The reviewer’s identity and review correspondence are not included in public assets.
+Bhagavad Gita 2.47 retains its original separate reviewed pack. The gated Chapter 2 historical cohort adds 66 owner-reviewed English passages with source and edition notes; the five unresolved passages remain original-only. The builder validates the pinned cohort and rejects overlap. No private review correspondence is published.
 
 Place a JSON file at `data/reader-translations/<book-id>/<language>.json`
 only after human review and source/rights clearance. The builder accepts
