@@ -154,32 +154,86 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(await recent.evaluate(el=>el.open),false);
     assert.ok(!requests.some(u=>u.endsWith('/assets/saved-passages.json')),'read-mark history does not load any passage index until the disclosure is opened');
-    const resume=recent.locator('summary');
+    const resume=recent.locator('summary'),links=recent.locator('li a');
+    // Native <details> dispatches toggle asynchronously and may coalesce rapid
+    // toggles. A ready status from a previous open can remain in the closed
+    // DOM. Wait for the actual new toggle, not that stale text.
+    await recent.evaluate(el=>{
+      el.__catalogueTestToggles=0;
+      el.addEventListener('toggle',()=>el.__catalogueTestToggles++);
+    });
+    const toggleRecent=async(open,keyboard=false)=>{
+      const before=await recent.evaluate(el=>el.__catalogueTestToggles);
+      assert.equal(await recent.evaluate(el=>el.open),!open,'disclosure starts in the opposite state');
+      await resume.focus();
+      if(keyboard)await page.keyboard.press('Enter');else await resume.click();
+      await page.waitForFunction(({open,before})=>{
+        const el=document.querySelector('[data-reader-recent]');
+        return el?.open===open&&el.__catalogueTestToggles>before;
+      },{open,before},{timeout:10000});
+      assert.equal(await resume.evaluate(el=>document.activeElement===el),true,'summary retains keyboard focus');
+      if(!open)assert.equal(await links.first().isVisible(),false,'closed disclosure hides its passage links');
+    };
+    const expectedRecent=[routeFor('manas-7-130'),routeFor('gita-2-48')];
+    const waitRecentReady=async(expected)=>{
+      await page.waitForFunction(expected=>{
+        const el=document.querySelector('[data-reader-recent]');
+        const nodes=[...(el?.querySelectorAll('li a')||[])];
+        return el?.open&&el.querySelector('[role=status]')?.textContent.trim()==='2 editions ready to resume.'
+          && nodes.length===expected.length&&nodes.every((a,i)=>
+            a.href===expected[i]&&a.getClientRects().length>0&&getComputedStyle(a).visibility==='visible');
+      },expected,{timeout:10000});
+      assert.deepEqual(await links.evaluateAll(els=>els.map(a=>a.href)),expected);
+    };
     if(width===320){
       const abortIndex=route=>route.abort();
       await ctx.route('**/assets/saved-passages.json',abortIndex);
-      await resume.focus();await page.keyboard.press('Enter');
+      await toggleRecent(true,true);
       await recent.getByRole('status').filter({hasText:'Passage links are unavailable.'}).waitFor();
-      await resume.click();
+      await toggleRecent(false);
       await ctx.unroute('**/assets/saved-passages.json',abortIndex);
     }
-    await resume.focus();await page.keyboard.press('Enter');
-    await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
-    const links=recent.locator('li a');
-    assert.deepEqual(await links.evaluateAll(els=>els.map(a=>a.href)),[routeFor('manas-7-130'),routeFor('gita-2-48')]);
+    await toggleRecent(true,true);
+    await waitRecentReady(expectedRecent);
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),initial,'view and filtering never mutate Reader marks');
     if(width===320){
       requests.length=0;
-      await ctx.setOffline(true);await resume.click();await resume.click();
-      await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
+      await ctx.setOffline(true);
+      // Exercise repeated user-visible close/reopen actions on the cached
+      // index, including both pointer and keyboard paths. A genuinely stuck
+      // disclosure or a missing link must still fail the bounded wait.
+      for(let cycle=0;cycle<3;cycle++){
+        await toggleRecent(false,cycle===1);
+        await toggleRecent(true,cycle===1);
+        await waitRecentReady(expectedRecent);
+        assert.equal(await resume.evaluate(el=>document.activeElement===el),true,'offline reopening keeps summary focus');
+      }
       assert.ok(!requests.some(u=>u.endsWith('/assets/saved-passages.json')),'already-loaded exact passage links work without another index request offline');
       await ctx.setOffline(false);
+      await waitRecentReady(expectedRecent);
+      await resume.focus();await page.keyboard.press('Tab');
+      assert.equal(await links.first().evaluate(el=>document.activeElement===el),true,'first resumed passage is keyboard reachable');
+      await resume.focus();
     }
     for(const mode of ['abp-light','abp-dark']){
       await page.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
+      await waitRecentReady(expectedRecent);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-      for(const control of [resume,links.first(),links.nth(1),recent.getByRole('link',{name:'Open Personal Saved Shelf'})]){
-        assert.ok((await control.boundingBox()).height>=44,'recent-edition touch target '+width+' '+mode);
+      // Measure the same current DOM snapshot in one browser task. The app
+      // legitimately replaces link nodes during refresh; a detached handle
+      // between separate Playwright boundingBox calls is not a size reading.
+      const measurements=await recent.evaluate(el=>[
+        el.querySelector('summary'),...el.querySelectorAll('li a'),
+        el.querySelector('.hdc-reader-recent-manage')
+      ].map(node=>{
+        if(!node)return null;
+        const r=node.getBoundingClientRect();
+        return {visible:node.getClientRects().length>0&&getComputedStyle(node).visibility==='visible',height:r.height,width:r.width};
+      }));
+      assert.equal(measurements.length,4,'summary, two passage links and Saved Shelf are present');
+      for(const box of measurements){
+        assert.ok(box&&box.visible&&box.width>=44&&box.height>=44,
+          'visible recent-edition 44px touch target '+width+' '+mode+': '+JSON.stringify(box));
       }
     }
     await page.evaluate(()=>document.documentElement.classList.add('abp-hc','abp-text-3'));

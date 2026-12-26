@@ -39,14 +39,35 @@ try{
   },width,{polling:100});
   assert.equal(await input.inputValue(),'Ganesha');assert.equal(await input.evaluate(el=>el===document.activeElement),true,'search focus survives keyboard-sized viewport reduction');
   await page.locator('.md-search-result__list a[href]').first().waitFor();
+  // The worker is now definitely ready. A second input-only edit covers
+  // paste/dictation/fill (no keyup), including when the native results are
+  // already mounted. Wait for the actual new native result, not optional
+  // universal suggestions or the stale first result.
+  await input.fill('panchang');
+  await page.locator('.md-search-result__list a[href*="h=panchang"]').first().waitFor();
+  assert.equal(await input.inputValue(),'panchang');
+  assert.equal(await input.evaluate(el=>el===document.activeElement),true);
+  assert.equal(await page.locator('#__search').isChecked(),true);
+
   await page.screenshot({path:`work/mobile-keyboard/search-${width}-${theme}.png`});
   await page.keyboard.press('Escape');if(await page.locator('#__search').isChecked())await page.keyboard.press('Escape');assert.equal(await page.locator('#__search').isChecked(),false);
   const compact=await page.locator('.abp-menu-toggle').isVisible();
   if(compact){await page.locator('.abp-menu-toggle').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'true');await page.locator('#abp-navigation .abp-menu-close').click();assert.equal(await page.locator('.abp-menu-toggle').getAttribute('aria-expanded'),'false');}
   await page.setViewportSize({width,height:900});
   // Match the full path segment; Ask the Library is a separate route.
-  if(await page.locator('.hdc-bottom-navigation').isVisible())await page.locator('.hdc-bottom-navigation a[href$="/library/"]').click();
-  else{await page.locator('#abp-navigation .abp-navigation__section').nth(2).click();await page.locator('#abp-navigation a[href$="/library/"]').first().click();}
+  const bottomLibrary=page.locator('.hdc-bottom-navigation a[href$="/library/"]');
+  const desktopLibrary=page.locator('.ll-primary-rail a[href$="/library/"]');
+  if(await bottomLibrary.isVisible())await bottomLibrary.click();
+  else if(await desktopLibrary.isVisible())await desktopLibrary.click();
+  else{
+   // Non-cinematic navigation exposes Library through its legacy section.
+   // The compact menu was deliberately closed above; reopen it if required.
+   const menu=page.locator('.abp-menu-toggle');
+   if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')==='false')await menu.click();
+   const section=page.locator('#abp-navigation .abp-navigation__section').nth(2);
+   await section.waitFor({state:'visible'});await section.click();
+   await page.locator('#abp-navigation a[href$="/library/"]').first().click();
+  }
   await page.waitForURL(/\/library\/$/);
   // Instant navigation can update the URL before attaching the new header.
   await page.locator('#__search').first().waitFor({state:'attached'});
