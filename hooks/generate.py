@@ -2374,6 +2374,8 @@ def on_page_content(html, page, config, **kw):
 
 
 def on_post_page(output, **kw):
+    from hooks.route_features import rewrite as route_features
+    output = route_features(output)
     if MATERIAL_SEARCH_VARIANT is None:
         return output
     output = material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
