@@ -33,7 +33,7 @@ def strict_json(text):
 
 
 GITA_COHORT = ROOT / "data" / "reader-translations-round1" / "bhagavad-gita" / "cohorts" / "chapter-2-en.json"
-GITA_COHORT_SHA256 = "4854f10079e5ea015d47ac012b992a017ef0fdcf55bb63f9b3ff1547dae184ea"
+GITA_COHORT_SHA256 = "644ea8cce95d3b1bd4f9039e33fa7aea543f3cfaeb3251bb9ab1538c551aa546"
 GITA_COHORT_ID = "besant-1922-chapter-2"
 GITA_HELD = {3, 26, 33, 41, 64}
 GITA_VARIANTS = {1, 4, 5, 6, 7, 8, 9, 21, 29, 31, 34, 39, 44, 46, 62, 63, 71}
