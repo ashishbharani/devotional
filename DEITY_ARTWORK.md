@@ -114,3 +114,7 @@ The owner approved all 25 reviewed artworks, including sacred aniconic and narra
 ## 26 December 2026: owner-approved visual quality refinements (9 existing identities)
 
 The [refinement overlay](data/deity-artwork-refinements-2026-12-26.json) records the prior exact approval records and replacement image hashes. The owner approved the identified framing and iconography corrections after reviewing the individual revised PNGs. This changes only the named existing gallery image bytes, not identity, catalogue coverage, existing scripture/recordings/Darshan or navigation. Superseded approval metadata remains unchanged.
+
+## 26 December 2026: fourth batch of 25 individually approved artworks
+
+Owner reviewed and approved all 25 exact images, including living river/mountain personifications and requested artistic hand-gesture refinements. Coverage becomes 248 of 348, 100 remain. The [edition manifest](data/deity-artwork-approved-2026-12-26-batch4.json) records exact original and responsive hashes, source references and artistic limitations. These are contemporary AI-generated devotional interpretations, not documentary shrine photographs. No previous artwork or canonical identity changed by this addition; the separately recorded nine owner-approved refinements remain intact.

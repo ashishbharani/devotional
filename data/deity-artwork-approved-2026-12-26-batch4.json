@@ -1,0 +1,877 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 223,
+  "previous_gallery_prefix_sha256": "f905a38b4e32b39e79bcb0e387c35371b8868f2c69e4d4ebab51ca19efe5e207",
+  "new_gallery_count": 248,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "varaha-vishnu-vishnu-lakshmi-and-forms",
+      "title": "Varaha Vishnu (Pralaya form)",
+      "catalogue_label": "VARAHA / VISHNU - VISHNU / LAKSHMI AND FORMS",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Pralayavaraha regional boar-headed seated Vishnu with Bhudevi, protective gesture and conch/discus.",
+      "iconography_references": [
+        "https://ignca.gov.in/Asi_data/52987.pdf#page=53"
+      ],
+      "original_sha256": "1a54c1aa54e5a82db7f51c75a718e7b782fc6012f1e8ae7e72911243dff5f4a5",
+      "responsive_assets": [
+        {
+          "path": "varaha-vishnu-vishnu-lakshmi-and-forms-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26896,
+          "sha256": "6422415fd69a0d3305d81a3236519d2cb3f92c357bcb3103635dda1620f277ef"
+        },
+        {
+          "path": "varaha-vishnu-vishnu-lakshmi-and-forms-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 193598,
+          "sha256": "aefcf75d8eab5dde7794679defdc76a58422b411f87bb612fe7c9e58a70ebcf3"
+        },
+        {
+          "path": "varaha-vishnu-vishnu-lakshmi-and-forms-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 711080,
+          "sha256": "9b309bcdcfe115aefc512c528eca1883807c50541a46557375a423e7b594f57f"
+        }
+      ]
+    },
+    {
+      "catalogue": "alamelu-manga-lakshmi-vishnu-lakshmi-and-forms",
+      "title": "Alamelu Manga",
+      "catalogue_label": "ALAMELU MANGA / LAKSHMI - VISHNU / LAKSHMI AND FORMS",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four-arm living interpretation of Padmavati, lotus attributes and two traditional gestures.",
+      "iconography_references": [
+        "https://ebooks.tirumala.org/downloads/tirumala_tirupati_tiruchanur.pdf#page=57",
+        "https://ebooks.tirumala.org/downloads/english_oct-19.pdf#page=2"
+      ],
+      "original_sha256": "2090e4697258e39b8d787514e4693ede3a3e4b559d4917bcaaa513596671511f",
+      "responsive_assets": [
+        {
+          "path": "alamelu-manga-lakshmi-vishnu-lakshmi-and-forms-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23700,
+          "sha256": "9b6bcaaa7970971faaa41fe06ecde0d467777635ff77bf794636aa27e71c927f"
+        },
+        {
+          "path": "alamelu-manga-lakshmi-vishnu-lakshmi-and-forms-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 151096,
+          "sha256": "b7d1fe51d41872ae1792760898446d0adc8c2e4cff53d123456a8e93d63a0775"
+        },
+        {
+          "path": "alamelu-manga-lakshmi-vishnu-lakshmi-and-forms-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 504592,
+          "sha256": "f7100c5bd9683cd125461881f164c504846e6d267743b7c02e5715b4225504f8"
+        }
+      ]
+    },
+    {
+      "catalogue": "venkateshwara-vishnu-vishnu-lakshmi-and-forms",
+      "title": "Venkateshwara (Vishnu form)",
+      "catalogue_label": "VENKATESHWARA / VISHNU - VISHNU / LAKSHMI AND FORMS",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Owner-selected upward protection palm replaces documented downward varada as an artistic variant; other sacred attributes preserved.",
+      "iconography_references": [
+        "https://ebooks.tirumala.org/downloads/the_tirumala_temple.pdf#page=197"
+      ],
+      "original_sha256": "81261805e637abc866fb18fd97067eb3ea2538b443172db22ff541f5e269468b",
+      "responsive_assets": [
+        {
+          "path": "venkateshwara-vishnu-vishnu-lakshmi-and-forms-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20176,
+          "sha256": "fe6b0fbc0a243c5b0ca3f38fc10bd3c73b5230aefa32c97655403ed9c1680601"
+        },
+        {
+          "path": "venkateshwara-vishnu-vishnu-lakshmi-and-forms-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 137430,
+          "sha256": "0bbb4a816d7dd530d87ddf20b8e8c4025b16a324bdd86f15a831da1c351581ff"
+        },
+        {
+          "path": "venkateshwara-vishnu-vishnu-lakshmi-and-forms-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 472440,
+          "sha256": "05f417497e215b87f6067b0ea7f073d77796a1eba0bf2af00500dd7da2329ce3"
+        }
+      ]
+    },
+    {
+      "catalogue": "krishna-vittala-krishna-vittala",
+      "title": "Krishna Vittala",
+      "catalogue_label": "KRISHNA / VITTALA - KRISHNA / VITTALA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living human interpretation of two-arm waist posture, conch and lotus, standing on brick.",
+      "iconography_references": [
+        "https://www.jnanapravaha.org/download/research/gbd02.pdf#page=4",
+        "https://maharashtratourism.gov.in/temple/pandharpur/"
+      ],
+      "original_sha256": "dc58346055a754381bbf3dd005fc6210231a2504d856c46e0e980e8cc3621e28",
+      "responsive_assets": [
+        {
+          "path": "krishna-vittala-krishna-vittala-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20818,
+          "sha256": "ff7f8210660c389d79358220c0e00c94cf815878445ca454f43a3dce85f7b353"
+        },
+        {
+          "path": "krishna-vittala-krishna-vittala-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 141488,
+          "sha256": "34a3bf87e86ca190b5006ec533323f097e5c1111600bfe432b8159b6a9d91b56"
+        },
+        {
+          "path": "krishna-vittala-krishna-vittala-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 498076,
+          "sha256": "d892d0f1450fb9fe542274bcf9ddef29661332960d0377dcd12f7272b45ec680"
+        }
+      ]
+    },
+    {
+      "catalogue": "chandrabhaga-river-pandharpur",
+      "title": "Chandrabhaga Devi",
+      "catalogue_label": "CHANDRABHAGA RIVER (PANDHARPUR)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Owner-approved living river personification in Maharashtrian setting, crescent and lotus symbolic rather than exact prescribed form.",
+      "iconography_references": [
+        "https://www.utsav.gov.in/public/view-darshan/shri-vitthal-rukmini-temple-pandharpur-1",
+        "https://solapur.gov.in/en/tourist-place/pandharpur/"
+      ],
+      "original_sha256": "6b6918bc1f5dd5461a759a33914b90759afe45ddd27336487094e1c41b650cf2",
+      "responsive_assets": [
+        {
+          "path": "chandrabhaga-river-pandharpur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 13294,
+          "sha256": "15da972bcc11bf363e2636ad14afdbdf52c43c58ff644ebf64ebf56c2c690eb4"
+        },
+        {
+          "path": "chandrabhaga-river-pandharpur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 89956,
+          "sha256": "962ac72ed74c209eb2640c3eb64b42c6fbfca2ac6329cfbdfed7c8bdd3bb78c7"
+        },
+        {
+          "path": "chandrabhaga-river-pandharpur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 316338,
+          "sha256": "c89148e32a3039fe326f6910a51be952859fc0e7de02a3ca4aa24da6d9dae9f1"
+        }
+      ]
+    },
+    {
+      "catalogue": "dharma-thakur",
+      "title": "Dharma Thakur",
+      "catalogue_label": "DHARMA THAKUR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Aniconic sacred stone, grove and votive terracotta horses from Bengal; not an invented human form.",
+      "iconography_references": [
+        "https://heritageuniversityofkerala.com/JournalPDF/Volume9/60.pdf#page=8",
+        "https://indica.akshara.ink/archives/district-gazetteers-bengal/in.ernet.dli.2015.206864?part=2"
+      ],
+      "original_sha256": "8fce4731cc650076b235022ea3ceed2d82da55bb7fc3fd44979f56053618ba5d",
+      "responsive_assets": [
+        {
+          "path": "dharma-thakur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22298,
+          "sha256": "c561d75a2002210ddcc03c7163ff3352c1340b1101a7beea736476753e489bd5"
+        },
+        {
+          "path": "dharma-thakur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 160378,
+          "sha256": "164d88edf519f0784d42c95f6f20c7cc15ffc6c874c189bfe5f66a9d8a88ca5c"
+        },
+        {
+          "path": "dharma-thakur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 549852,
+          "sha256": "129c74f9de669bbed2bb36723d8b7434eb82819861185a8e1005101091d4d41a"
+        }
+      ]
+    },
+    {
+      "catalogue": "vankal-mata-vankeshwari-mata",
+      "title": "Vankal Mata",
+      "catalogue_label": "VANKAL MATA / VANKESHWARI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Artistic sacred hill shrine and grove interpretation, not an exact documentary photograph or anthropomorphic icon.",
+      "iconography_references": [
+        "https://forest.rajasthan.gov.in/content/dam/raj/forest/ForestDepartment/PDFs/Department%20Wing/Forest%20Development/Sacred%20Groves%20of%20Rajasthan/Chapters%201%20to%206.pdf#page=69",
+        "https://www.devalayam.org/temple/viratra-mata-chohtan/"
+      ],
+      "original_sha256": "3892eecd220d171cbcd86ed6b576468d23dc8bd78468ab485871d051cef47227",
+      "responsive_assets": [
+        {
+          "path": "vankal-mata-vankeshwari-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21534,
+          "sha256": "4be1a0ea7e63a5918a04ad9d5c0402fe725ae19756eca94b7a431237ce3d65e5"
+        },
+        {
+          "path": "vankal-mata-vankeshwari-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172504,
+          "sha256": "9aac18d530d1bbfdb7ae2fd0a00c12cd032542c0dfd93688df8616e473e92240"
+        },
+        {
+          "path": "vankal-mata-vankeshwari-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 672152,
+          "sha256": "19eae984b8da384fc00c7d3c5b484faffb553d5ab07425f71e71b8871245c3dc"
+        }
+      ]
+    },
+    {
+      "catalogue": "aghoramurti",
+      "title": "Aghoramurti",
+      "catalogue_label": "AGHORAMURTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight occupied hands interpreted from the documented Brhadisvara iconography; ceremonial non-graphic attributes.",
+      "iconography_references": [
+        "https://ignca.gov.in/brhadisvaratemple/VIMAN/ICONOGRAPHY/ICONS/explorationgf/21.html"
+      ],
+      "original_sha256": "4eee54a128c83afb77142aee78b1f05ce52356b8cecbd18bbf69a880c0252e76",
+      "responsive_assets": [
+        {
+          "path": "aghoramurti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21556,
+          "sha256": "32b37956ab4110ae225b231fbedf9176c4ca02f31f60166fc1ab74c3737974df"
+        },
+        {
+          "path": "aghoramurti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 146988,
+          "sha256": "0281aa84ae25558ba901df0872f652a8b44061b03de8c87b5df97b16eb83200d"
+        },
+        {
+          "path": "aghoramurti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 492926,
+          "sha256": "3d88574da4446b0fc98cf2737856380d84f1159379ea61dab70430ab6e57f07d"
+        }
+      ]
+    },
+    {
+      "catalogue": "samaleswari-samalei-mata",
+      "title": "Samaleswari",
+      "catalogue_label": "SAMALESWARI / SAMALEI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Aniconic stone worship with golden eyes; regional form, not an invented living idol.",
+      "iconography_references": [
+        "https://sambalpur.odisha.gov.in/sites/default/files/2023-08/CHAPTER-XIX_8.pdf#page=43",
+        "https://magazines.odisha.gov.in/orissareview/dec2004/englishPdf/deceng04-pdf.pdf#page=59"
+      ],
+      "original_sha256": "1153cf2043d0e424492ec3203c311c77738dc589bde11e7c9719cd347e8be613",
+      "responsive_assets": [
+        {
+          "path": "samaleswari-samalei-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23220,
+          "sha256": "d3ef6cfb5267e4b286323ef0c470fd701c653606f42f443f01bda034f7cbd01e"
+        },
+        {
+          "path": "samaleswari-samalei-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 180870,
+          "sha256": "94161ecfc9f460ab40022d6a8fdb00d67beba57779cfe73434f8418cce5944ec"
+        },
+        {
+          "path": "samaleswari-samalei-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 631296,
+          "sha256": "a5bc8694166874eed493a5bea3fb1ec7f59110feae74aa0f692a474b51f65dd4"
+        }
+      ]
+    },
+    {
+      "catalogue": "panjurli-panjarli-daiva",
+      "title": "Panjurli Daiva",
+      "catalogue_label": "PANJURLI / PANJARLI DAIVA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Museum-informed ritual boar mask, eleven-headed cobra crown and umbrella.",
+      "iconography_references": [
+        "https://nationalcraftsmuseum.nic.in/artifacts-detail/27131"
+      ],
+      "original_sha256": "8bd0b726c396195512e25855aa989dd7f872fc030b8501e0c5c131b30b224e09",
+      "responsive_assets": [
+        {
+          "path": "panjurli-panjarli-daiva-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23114,
+          "sha256": "6c53b61cea54c8b0366beba37de2ab3cd5b0f0672a8d1d7aec8183d9a2e38916"
+        },
+        {
+          "path": "panjurli-panjarli-daiva-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 160294,
+          "sha256": "0f3f4e839c841bcc721b65f4bd6f3dfdba7047aec3f59788a63b813533555900"
+        },
+        {
+          "path": "panjurli-panjarli-daiva-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 540618,
+          "sha256": "08ca5c179448ba4ddfe4b90545d3a85427bd56d3196e5644ffb5909fb2dc4d12"
+        }
+      ]
+    },
+    {
+      "catalogue": "pottan-theyyam",
+      "title": "Pottan Theyyam",
+      "catalogue_label": "POTTAN THEYYAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living ritual performer, two arms at hips and regionally documented costume; not a literal deity photograph.",
+      "iconography_references": [
+        "https://www.keralatourism.org/campaigns/kerala365/pottan-theyyam-kolam"
+      ],
+      "original_sha256": "95b6f5d2997196565931e188b6406201bf775b46f77e5228995b821caab51782",
+      "responsive_assets": [
+        {
+          "path": "pottan-theyyam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21392,
+          "sha256": "00a6e7e5da9bddc3961b5a05f9e5dcb59f5807ea9109adb63bba267e7371eda9"
+        },
+        {
+          "path": "pottan-theyyam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 143042,
+          "sha256": "91781b814fe0e33ed0d506c28fc4f63c6d84eb8558fe1162934e17fcc42d125d"
+        },
+        {
+          "path": "pottan-theyyam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 476890,
+          "sha256": "cc7511c3f86d690530e6cebaf5d90f548027e184ae452ca21efc6ed89699d130"
+        }
+      ]
+    },
+    {
+      "catalogue": "kathivanoor-veeran-manthappan",
+      "title": "Kathivanoor Veeran",
+      "catalogue_label": "KATHIVANOOR VEERAN / MANTHAPPAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional Theyyam performance-inspired portrayal with shield and torch.",
+      "iconography_references": [
+        "https://www.keralatourism.org/images/ebooks/dance-of-divine/the-dance-of-the-divine10-11-2017.pdf#page=82"
+      ],
+      "original_sha256": "cfc90cdd70c2f0fd920838d425cc9fc8a3312df4cf492fbdf59b60213acfb2d2",
+      "responsive_assets": [
+        {
+          "path": "kathivanoor-veeran-manthappan-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20916,
+          "sha256": "162e889453f6419de1dee251ecaf75ad12d38c843b39d9fe86422d6883f5961d"
+        },
+        {
+          "path": "kathivanoor-veeran-manthappan-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142970,
+          "sha256": "0661889ac6f48824d94fd8e9c1555e23cd0495f1d9ab401bdbc727704e526b66"
+        },
+        {
+          "path": "kathivanoor-veeran-manthappan-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 491812,
+          "sha256": "1568950a20926f8984d1e6d908611e24a628a4a5af947723aed51dfc44f05a79"
+        }
+      ]
+    },
+    {
+      "catalogue": "muchilottu-bhagavathy",
+      "title": "Muchilottu Bhagavathy",
+      "catalogue_label": "MUCHILOTTU BHAGAVATHY",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Traditional performance-inspired costume and two ceremonial torches.",
+      "iconography_references": [
+        "https://www.keralatourism.org/1000festivals/assets/uploads/pdf/1507887933-0.pdf#page=1"
+      ],
+      "original_sha256": "b1e1e883f2b568d25bd0c8528bbd455d945d1ae8820bb0aa1789226bdbc562f8",
+      "responsive_assets": [
+        {
+          "path": "muchilottu-bhagavathy-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23024,
+          "sha256": "ad9fc35bced0108a7c527813d415ab73b2ebf960f6b94be5b670a3b680278a70"
+        },
+        {
+          "path": "muchilottu-bhagavathy-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 170612,
+          "sha256": "ecc663430e25864c0b1c6490f4e403fe98bb9f213289ab1860acd6c95d1cf853"
+        },
+        {
+          "path": "muchilottu-bhagavathy-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 605564,
+          "sha256": "9e68f45c39fbfb871382639589a4a6a1e9f334ad863b43583dd13ad79c69b5e5"
+        }
+      ]
+    },
+    {
+      "catalogue": "sammakka-sammakka-thalli",
+      "title": "Sammakka Thalli",
+      "catalogue_label": "SAMMAKKA / SAMMAKKA THALLI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Formless festival worship: sacred casket and gadde under forest tree, not invented anthropomorphic goddess.",
+      "iconography_references": [
+        "https://scert.telangana.gov.in/pdf/publication/ebooks2019/7%20social%20em-21.pdf#page=194",
+        "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=103394"
+      ],
+      "original_sha256": "1353d4f203d85cb2eababf1607aae5a4ca5c61775a09ff54e9945dd06de52d77",
+      "responsive_assets": [
+        {
+          "path": "sammakka-sammakka-thalli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24046,
+          "sha256": "162eeb3ad82b53ed9b66c1d1fc77ec57aace1cba727a189fb1c8f2c236ec59e2"
+        },
+        {
+          "path": "sammakka-sammakka-thalli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 181322,
+          "sha256": "172de27728098b19534b6dc6225a6bfa65d4bc931e8175ed12b993f75bf263d9"
+        },
+        {
+          "path": "sammakka-sammakka-thalli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 628968,
+          "sha256": "92172b84ac49f2bd9f1e73989fd6dbe2ed74ead0630128578fcd68ad4dc2ef86"
+        }
+      ]
+    },
+    {
+      "catalogue": "saralamma-sarakka-mata",
+      "title": "Saralamma Mata",
+      "catalogue_label": "SARALAMMA / SARAKKA MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Distinct festival gadde and sacred casket in Kannepalli arrival tradition; no invented human figure.",
+      "iconography_references": [
+        "https://endowments.ts.nic.in/Temple-content/medaram/content.pdf#page=3",
+        "https://scert.telangana.gov.in/pdf/publication/ebooks2019/7%20social%20em-21.pdf#page=194"
+      ],
+      "original_sha256": "40fdf583f2e76e58e64df68fdced7c811badbd523bde5bf81bb7f5a319dcf978",
+      "responsive_assets": [
+        {
+          "path": "saralamma-sarakka-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22746,
+          "sha256": "8b8d29d39a5517eddeb3a878c3b937dd67ae107d2ae45d45b0c970048e3552a8"
+        },
+        {
+          "path": "saralamma-sarakka-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 168206,
+          "sha256": "338d43d16aa49bb6f5b777775efbc1a0ccc9bf1f708a3a1ea9d69bf08a15b973"
+        },
+        {
+          "path": "saralamma-sarakka-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 570890,
+          "sha256": "ab881b8280be8fb1c6eac9ae0c5bfa46e1222b3ea4223c478935f1fef65d4691"
+        }
+      ]
+    },
+    {
+      "catalogue": "kalahastishvara",
+      "title": "Kalahastishvara",
+      "catalogue_label": "KALAHASTISHVARA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Vayu Lingam sacred aniconic worship interpretation with symbolic serpent, tusk and spider motifs.",
+      "iconography_references": [
+        "https://www.srikalahasthitemple.org/history",
+        "https://prakashan.vrmvk.org/media/wysiwyg/ipaper_pdf/Pilgrims.pdf#page=142"
+      ],
+      "original_sha256": "652d746bd87d59ff465281540d086458bd2279a953f9214d382dc838f6e664d2",
+      "responsive_assets": [
+        {
+          "path": "kalahastishvara-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18412,
+          "sha256": "ef27b93adc8a028794c77caef4c3c3b3ba956a547d6f0e5a4a73da2b1b2c7f40"
+        },
+        {
+          "path": "kalahastishvara-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 129138,
+          "sha256": "7707e6d1afcec2744030d06ceab1d66b533041f3bfaf9b6449f985b1f91691bc"
+        },
+        {
+          "path": "kalahastishvara-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 429618,
+          "sha256": "790140279d7c0bdb123cfe04ff4c5d5c6c8c2085ec34ecb16a158a864baeb202"
+        }
+      ]
+    },
+    {
+      "catalogue": "kumbheshwara",
+      "title": "Kumbheshwara",
+      "catalogue_label": "KUMBHESHWARA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Earthen pot-form Shiva lingam interpretation, not documentary shrine photograph.",
+      "iconography_references": [
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=18019",
+        "https://www.kumbakonam.info/index.php?Itemid=65&id=50&option=com_content&view=article"
+      ],
+      "original_sha256": "6bda196f96d139808f9c5b89af60c1d4485561b9daa99917e2396052dd80ad39",
+      "responsive_assets": [
+        {
+          "path": "kumbheshwara-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20858,
+          "sha256": "c76228b7a0b2113eabce01301f05067ac26835054bd071f0376b7383f8349e6f"
+        },
+        {
+          "path": "kumbheshwara-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 147032,
+          "sha256": "647c50a17717a7c960f982dd37eeb6d7ce60f91bb0120d6b3b1e03a0de77b52e"
+        },
+        {
+          "path": "kumbheshwara-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 511902,
+          "sha256": "6dae056623371e1116ab1014a9be2a137ed04b4d470cec0721c49808bf69f28c"
+        }
+      ]
+    },
+    {
+      "catalogue": "chandralamba-devi",
+      "title": "Chandralamba",
+      "catalogue_label": "CHANDRALAMBA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Garlanded living-face darshan interpretation of Sannati goddess, hands intentionally concealed.",
+      "iconography_references": [
+        "https://kalaburagi.nic.in/en/places-of-interest/",
+        "https://www.chandralambatempleblr.in/about/history"
+      ],
+      "original_sha256": "d650a3d4cdc731c03b8b69e06f76334e893fdaca46b6213d6b8e637f8bf5f282",
+      "responsive_assets": [
+        {
+          "path": "chandralamba-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 30362,
+          "sha256": "0e03d0d821e87088c2d60a9770a5eade51993ede5208dd66aef19e137e78ddb8"
+        },
+        {
+          "path": "chandralamba-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 202102,
+          "sha256": "7ce77c0048190243d8f7ddfec28542fddd45ad22acc246d5f19f3255a0709839"
+        },
+        {
+          "path": "chandralamba-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 674264,
+          "sha256": "3dfa52bd76053b9241e39e6f3714c79ae5a323223a2ea0f78360e8223647cfd2"
+        }
+      ]
+    },
+    {
+      "catalogue": "ashtalakshmi-eight-forms",
+      "title": "Ashtalakshmi (Eight Forms)",
+      "catalogue_label": "ASHTALAKSHMI (EIGHT FORMS)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight symbolic living portraits of collective Lakshmi traditions; not all attributes claimed exact.",
+      "iconography_references": [
+        "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/ashtalakshmi-temple",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2081705&lang=2&reg=48"
+      ],
+      "original_sha256": "bb34dd65c72cee317778a6dbe4cae534b1458dece1404284ba5e453ace2dbb1e",
+      "responsive_assets": [
+        {
+          "path": "ashtalakshmi-eight-forms-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25352,
+          "sha256": "dd5e8d68bb486ccb071380f56d292cea8afb092b081b118f523aaac7d4f26cc4"
+        },
+        {
+          "path": "ashtalakshmi-eight-forms-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158988,
+          "sha256": "20da8c6f45f15f513a6f398350fb131d9f4570255e50946041ec373daa88b413"
+        },
+        {
+          "path": "ashtalakshmi-eight-forms-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 517294,
+          "sha256": "c43ba5ad23b2565c98d57804a6caef52c45466a2808121a2a5ba0a60251f08eb"
+        }
+      ]
+    },
+    {
+      "catalogue": "sarayu-river-devi",
+      "title": "Sarayu Devi",
+      "catalogue_label": "SARAYU RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Owner-approved living river personification with Ayodhya ghat setting, right protection and vessel, contemporary symbolic image.",
+      "iconography_references": [
+        "https://www.utsav.gov.in/view-event/the-great-aarti-on-the-ghats-of-mother-saryu-river-1",
+        "https://www.incredibleindia.gov.in/en/uttar-pradesh/ayodhya/ram-ki-paidi"
+      ],
+      "original_sha256": "99709c784de4a56fed1e6cc6fe7057a2226ce6f15199ebe9d2098057339ab37e",
+      "responsive_assets": [
+        {
+          "path": "sarayu-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 13330,
+          "sha256": "f4fe97031832aca303d94ea5b0343d89eee12784bcda3c4a22273bd8c0af71ea"
+        },
+        {
+          "path": "sarayu-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 86922,
+          "sha256": "21097907d9b3c199b31876ab5dd514f3620ce35130c728fd0e719f5f45f49e20"
+        },
+        {
+          "path": "sarayu-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 300340,
+          "sha256": "6e3e9ab77435b7758cb0a27d25cda00019dd93e2d6fa61dfcec47b923724dd2a"
+        }
+      ]
+    },
+    {
+      "catalogue": "mundeshwari-devi-kaimur",
+      "title": "Mundeshwari",
+      "catalogue_label": "MUNDESHWARI DEVI / KAIMUR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living-face shrine-inspired portrait with garlanded hands intentionally concealed, not an exact murti.",
+      "iconography_references": [
+        "https://kaimur.nic.in/tourist-place/maa-mundeshwari-temple-bhagwanpur/"
+      ],
+      "original_sha256": "a4aad61c352baa8b70abfe9216c62ebd0e12f80e702b9113a4f58afc11f0ac49",
+      "responsive_assets": [
+        {
+          "path": "mundeshwari-devi-kaimur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21666,
+          "sha256": "e1c3704344fc132374a467556ba7167bca616a3f6497c2fceebb732fe9922aed"
+        },
+        {
+          "path": "mundeshwari-devi-kaimur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 160022,
+          "sha256": "3ac9d601ececb7c386dedd3e4d517bce056e28e7a5d0a69e1c8d114f050bd42d"
+        },
+        {
+          "path": "mundeshwari-devi-kaimur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 561430,
+          "sha256": "68372834ac87cc0aea7524c1104f67875c2de435448cb50ce36b8760e9acb022"
+        }
+      ]
+    },
+    {
+      "catalogue": "baba-mastnath-asthal-bohar",
+      "title": "Baba Mastnath",
+      "catalogue_label": "BABA MASTNATH / ASTHAL BOHAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living artistic narrative of Nath ascetic, not an authentic historical portrait.",
+      "iconography_references": [
+        "https://bmu.ac.in/about-mastnath-math",
+        "https://bmu.ac.in/files/Final%20Prospectus%20Combined.pdf#page=5"
+      ],
+      "original_sha256": "1c50d0896725aed5bd54c78be908274d684aada5d57900def5afd8d89fd58114",
+      "responsive_assets": [
+        {
+          "path": "baba-mastnath-asthal-bohar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16888,
+          "sha256": "0c193073ac9b17574ae6fdfabf5ddc3908240569d5189aa024689d7582b595bc"
+        },
+        {
+          "path": "baba-mastnath-asthal-bohar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 118312,
+          "sha256": "f1020186e9f7528e989058645461eef59aee4510c6a3d4122b018a37d9a1d3b7"
+        },
+        {
+          "path": "baba-mastnath-asthal-bohar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 459284,
+          "sha256": "a27b571c1a179ec7e5cce0a06da13058ae719f4de72878ccd49a5a9655422312"
+        }
+      ]
+    },
+    {
+      "catalogue": "mahasu-devta-jaunsar-bawar",
+      "title": "Mahasu Devta",
+      "catalogue_label": "MAHASU DEVTA / JAUNSAR-BAWAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Botha Mahasu artistic seated depiction inspired by specific Hanol tradition, not a claimed exact idol.",
+      "iconography_references": [
+        "https://www.nma.gov.in/showfile.php?lang=1&level=2&lid=1458&ls_id=1189&nma_type=0#page=9",
+        "https://utsav.gov.in/view-event/jagra-festival"
+      ],
+      "original_sha256": "0abf71fdf8224471af2da873402d5edfdd14513bdfb00fb471ee8c0293137198",
+      "responsive_assets": [
+        {
+          "path": "mahasu-devta-jaunsar-bawar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24284,
+          "sha256": "2a39bf5959400d2edfb5fa23e4bdbf058bb0f91d02f633d984410b27a9b26b0c"
+        },
+        {
+          "path": "mahasu-devta-jaunsar-bawar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 172232,
+          "sha256": "cef46d67a28dd4a05c2417e4c755fdfbdec5ac49e54cd13b01b0784b51c300f5"
+        },
+        {
+          "path": "mahasu-devta-jaunsar-bawar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 561272,
+          "sha256": "fd360b3d2b66949095ddd68a6edc9ae489a82c68aea380b80c13c8a40f91aefb"
+        }
+      ]
+    },
+    {
+      "catalogue": "vishnu-chakrapani",
+      "title": "Vishnu Chakrapani",
+      "catalogue_label": "VISHNU CHAKRAPANI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Eight-armed Kumbakonam interpretation; sacred attributes and third-eye artistic detail not an exact replica.",
+      "iconography_references": [
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=18017",
+        "https://www.wisdomlib.org/gallery/sculptures-in-temples-in-kumbakonam/2853"
+      ],
+      "original_sha256": "2cd54d069e916fcc7946e63fdaf75b83c0dc204d9498c63f082efd05a07b83ce",
+      "responsive_assets": [
+        {
+          "path": "vishnu-chakrapani-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18866,
+          "sha256": "999c65366654a5874d3057a9f60f4722d207e2e74e8be6c3abca0b222b82b764"
+        },
+        {
+          "path": "vishnu-chakrapani-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 126728,
+          "sha256": "f5f21491e97dce356049e1e1709f2c9bb9881f112cb4e5e8a3be541f9e9591db"
+        },
+        {
+          "path": "vishnu-chakrapani-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 414498,
+          "sha256": "36bf6765c2287676c668ea3070650c0e3d76dfe46569cafdb3cfd7470eb5b356"
+        }
+      ]
+    },
+    {
+      "catalogue": "vishnu-gadadhara",
+      "title": "Vishnu Gadadhara",
+      "catalogue_label": "VISHNU GADADHARA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Gaya Vishnu narrative mace-right-hand artistic interpretation, two visible arms.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/hinduism/book/the-agni-purana/d/doc1083344.html",
+        "https://jainqq.org/booktext/Indian_Antiquary_Vol_31/032523"
+      ],
+      "original_sha256": "ddbe6058882794aeb89aa2eefdbbeef5b32747621d71de3e3ce9b0d96b38a334",
+      "responsive_assets": [
+        {
+          "path": "vishnu-gadadhara-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18558,
+          "sha256": "97e9d69c1766227e8e6dcbea9d27d91f20849caf5a8414e3b15729314e602fd4"
+        },
+        {
+          "path": "vishnu-gadadhara-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 112402,
+          "sha256": "1860b565f989f1e795ab3c24a8acd5144e58a00995ba1c833c5dd3b5ac23fdd0"
+        },
+        {
+          "path": "vishnu-gadadhara-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 371806,
+          "sha256": "3fb4faa625aa5bf9faf6d56cc1a272d7fe85ae3ffe1ac6bfaa96d2e7ce72ade8"
+        }
+      ]
+    }
+  ]
+}

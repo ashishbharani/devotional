@@ -71,6 +71,7 @@ reviews = [
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text()),
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch2.json").read_text()),
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch3.json").read_text()),
+    json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch4.json").read_text()),
 ]
 # Owner-approved visual refinements are an exact overlay on immutable review records.
 refinement_doc = json.loads((ROOT / "data/deity-artwork-refinements-2026-12-26.json").read_text())
@@ -90,11 +91,11 @@ for slug, revised in refined_by_slug.items():
     assert [(v["path"], v["width"]) for v in revised["responsive_assets"]] == [(v["path"], v["width"]) for v in previous["responsive_assets"]]
     assert all(a["sha256"] != b["sha256"] for a, b in zip(revised["responsive_assets"], previous["responsive_assets"])), slug
 collection = _artwork_collection()
-assert len(collection) == 223 == reviews[-1]["new_gallery_count"]
+assert len(collection) == 248 == reviews[-1]["new_gallery_count"]
 assert len(category["merged"]) == 348
-assert len({row["catalogue"] for row in collection}) == 223
-assert 348 - len(collection) == 125
-assert [(r["previous_gallery_count"], r["new_gallery_count"], len(r["portraits"])) for r in reviews] == [(149, 174, 25), (174, 198, 24), (198, 223, 25)]
+assert len({row["catalogue"] for row in collection}) == 248
+assert 348 - len(collection) == 100
+assert [(r["previous_gallery_count"], r["new_gallery_count"], len(r["portraits"])) for r in reviews] == [(149, 174, 25), (174, 198, 24), (198, 223, 25), (223, 248, 25)]
 for review in reviews:
     assert review["category_one_catalogue_count"] == 348
     start, end = review["previous_gallery_count"], review["new_gallery_count"]
@@ -132,6 +133,6 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
                 assert v["size"] <= 45_000, asset
             if v["width"] == 1254:
                 assert v["size"] < 800_000, asset
-print("PASS 26 December: 74 accepted exact new profiles in three batches, 222 verified assets, 223 gallery entries, 125 remaining; all prior prefixes unchanged.")
+print("PASS 26 December: 99 accepted exact new profiles in four batches, 297 verified assets, 248 gallery entries, 100 remaining; all prior prefixes unchanged.")
 
 print("PASS owner-approved scoped visual refinements: 9 identities, exact active image hashes and immutable superseded approval records.")
