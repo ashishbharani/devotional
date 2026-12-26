@@ -1,0 +1,860 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 323,
+  "previous_gallery_prefix_sha256": "9c4aff362dde811611f730e750f43141c3061111fa2715b0625d80c79527f2f0",
+  "new_gallery_count": 348,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "rajrappa-chhinnamastika-jharkhand",
+      "title": "Rajrappa Chhinnamastika",
+      "catalogue_label": "RAJRAPPA CHHINNAMASTIKA / JHARKHAND",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Respectful portrayal of the sacred Rajrappa headless goddess shrine, focus on her draped, richly ornamented aniconic sanctum worship representation, red silk flowers and gold, no exposed injury, blood, violence or depiction of severed head. Sacred object as focal center, confluence stone temple background; no invention of a human face in contradiction to the traditional headless icon. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://cm.jharkhand.gov.in/maa-chhinmastika-devi-mandir-rajrappa"
+      ],
+      "original_sha256": "8fe71b3538da1c8329f782356795e4d632ed010fbb8f8ffcf9cf4c14b779aa3a",
+      "responsive_assets": [
+        {
+          "path": "rajrappa-chhinnamastika-jharkhand-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26796,
+          "sha256": "86a5d00f6e447d780e445d8eeed7a6c95945686f049859de431378c3f66cd9d5"
+        },
+        {
+          "path": "rajrappa-chhinnamastika-jharkhand-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 177922,
+          "sha256": "ee4329516335a982a63b557471e14d2fc9908bd7a5691de875c2b1897ecf1e5f"
+        },
+        {
+          "path": "rajrappa-chhinnamastika-jharkhand-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 571282,
+          "sha256": "923bd78138b70a5576ab35a6027f3c4866f0e6797b0235c8981fd122ec014247"
+        }
+      ]
+    },
+    {
+      "catalogue": "mallaraya-daiva",
+      "title": "Mallaraya Daiva",
+      "catalogue_label": "MALLARAYA DAIVA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Tulu Nadu regional guardian divinity, artistic personification inspired by Daiva Kola, dignified mature human face with restrained ritual red-white makeup, majestic woven ceremonial crown, red and ivory costume, two hands, right blessing and left ceremonial staff. No claim of exact regional costume. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.jstor.org/stable/j.ctvc16s25"
+      ],
+      "original_sha256": "2a30c179b60a1fd1998aff9e2072b461c02ca057de22e73db72757a29bf58e97",
+      "responsive_assets": [
+        {
+          "path": "mallaraya-daiva-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24128,
+          "sha256": "f8179e662a84a6ee34cad3ca9a1a0232a97ed83fefd97e13abcf1cf71025b67c"
+        },
+        {
+          "path": "mallaraya-daiva-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149342,
+          "sha256": "ebb3f1418141f65ff9d9847c83ece59427dac5d8d9d14bbcfff7bc927aaa50b5"
+        },
+        {
+          "path": "mallaraya-daiva-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 499562,
+          "sha256": "2f9a6b116f5d8ac86a7712d3a77290fa4f235d7c238bd76c8383347c747f18d5"
+        }
+      ]
+    },
+    {
+      "catalogue": "kantana-atikari-daiva",
+      "title": "Kantana Atikari Daiva",
+      "catalogue_label": "KANTANA ATIKARI DAIVA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living dignified Tulu regional divine guardian, a distinct mature male face, deep maroon and gold traditional ritual garments, ornate but distinct low ceremonial headdress, holds small ritual sword and shield, both hands clearly gripping. No gore, no battle. Artistic interpretation rather than exact ritual reenactment. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.jstor.org/stable/j.ctvc16s25"
+      ],
+      "original_sha256": "fcee5e9e42b0f26f34534fbf9493aeeef1bd4dd51860b9bddc848c71863c6490",
+      "responsive_assets": [
+        {
+          "path": "kantana-atikari-daiva-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23706,
+          "sha256": "352de2f17e6c1cc3776dbfec405ddb65e86ca86ebadb133c4d761bba70ed70fd"
+        },
+        {
+          "path": "kantana-atikari-daiva-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 138110,
+          "sha256": "e82813a0be6b1813c7ba86f620c4e9042e7cce345318d1b59a70ebe54b2f5675"
+        },
+        {
+          "path": "kantana-atikari-daiva-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 436758,
+          "sha256": "18912fa1516f46f0b28e8e402649cbc6698ccd2793b25a02a00537bd1bae999d"
+        }
+      ]
+    },
+    {
+      "catalogue": "aippalli-daivam",
+      "title": "Aippalli Daivam",
+      "catalogue_label": "AIPPALLI DAIVAM",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living North Malabar sacred guardian figure, red and ochre ritual-inspired attire, distinctive round palm-leaf headdress, naturally human face with ritual makeup, right blessing and left holds long ceremonial staff. Unverified exact deity-specific costume, artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.keralatourism.org/theyyamcalendar/"
+      ],
+      "original_sha256": "b10bca642d37cea9da28dd347a40112fabe9e620e7e540b0a7cb489c8eec32f5",
+      "responsive_assets": [
+        {
+          "path": "aippalli-daivam-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24184,
+          "sha256": "c0e39e8f24d4b3d4e42f1dd05d96a7fd8ab19d5c19cce328660392d9f7c55382"
+        },
+        {
+          "path": "aippalli-daivam-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142754,
+          "sha256": "2ab256db9777539d14a665177782be4ca0042be656f0d2fc62e4c3f30966da36"
+        },
+        {
+          "path": "aippalli-daivam-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 455968,
+          "sha256": "dcdbe75e68566485ba6ac88f3336e4c1b58498bc349c18a2b3d6d4cbc2875930"
+        }
+      ]
+    },
+    {
+      "catalogue": "madayi-karikurikkal-karikurikkal",
+      "title": "Madayi Karikurikkal",
+      "catalogue_label": "MADAYI KARIKURIKKAL / KARIKURIKKAL",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living regional ritual guardian, Kerala traditional ceremonial red and black face paint, distinct crescent-shaped palm headdress and layered red-and-white costume, two hands right open blessing left holds ceremonial flower and staff, sacred grove lamplight. No claims beyond source-inspired interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://scholar.uoc.ac.in/bitstream/handle/20.500.12818/110/1342.pdf?isAllowed=y&sequence=1#page=154"
+      ],
+      "original_sha256": "5e9722d2e6b58327b3b51a3abc79f986ff664077e4a935de8a0b720243bdec10",
+      "responsive_assets": [
+        {
+          "path": "madayi-karikurikkal-karikurikkal-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23012,
+          "sha256": "2fcf36c44cdfaf740f78e895a3b4ea99d10730a320d58e4e79463635bfdbc558"
+        },
+        {
+          "path": "madayi-karikurikkal-karikurikkal-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 139748,
+          "sha256": "83310f8ff0fcdb9d7f6a15bac93c945eba4b43fc279aecd98cfdaed0c51acdfc"
+        },
+        {
+          "path": "madayi-karikurikkal-karikurikkal-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 447690,
+          "sha256": "d1b2c61644f50b25880a4d0b3a9dfcee9901d320ab5dcb754d39ef5f759635c1"
+        }
+      ]
+    },
+    {
+      "catalogue": "mahamari-devi",
+      "title": "Mahamari Devi",
+      "catalogue_label": "MAHAMARI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living powerful protective Shakti goddess, deep red sari with midnight-black trim, compassionate fierce adult face. Exactly four arms, upper right trident upright, upper left sword upright, lower right blessing, lower left shield grasped. No gore. Imaginative interpretation not exclusive iconography. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://sanskritdocuments.org/doc_devii/mahAmArIsahasranAmastotram.html"
+      ],
+      "original_sha256": "cf700c4f934390be08a6d118828d3356c5d0f88d5f23e748f270bcd2fa7251a4",
+      "responsive_assets": [
+        {
+          "path": "mahamari-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24132,
+          "sha256": "7290666de7b9568585993369ad982b1c7d5540a8612bd133124b94b9a3fbb715"
+        },
+        {
+          "path": "mahamari-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 155354,
+          "sha256": "5a5eeb7c67d0860fceab1cc87b963fccfd65a579fc42bec8cbf0e1b3117ae65b"
+        },
+        {
+          "path": "mahamari-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 542410,
+          "sha256": "276fc3b409330137a148cf9e1d331ce13cc0b74fbd981454c9c2c5d54681460d"
+        }
+      ]
+    },
+    {
+      "catalogue": "dharma-devi",
+      "title": "Dharma Devi",
+      "catalogue_label": "DHARMA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living feminine symbolic personification of Dharma, serene mature woman, pure ivory and saffron silk, exactly two hands, right upright blessing and left holding sacred palm-leaf manuscript, warm ancient temple setting. Explicitly symbolic artistic interpretation; precise traditional iconography not established. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/dharma-devi/"
+      ],
+      "original_sha256": "5147e9db7f93eb80602c0ef97b5c5dc6b3af98cfb894895b4f5edacac3f466c3",
+      "responsive_assets": [
+        {
+          "path": "dharma-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20610,
+          "sha256": "d897816c034aa0bb16cf9f5b90a4edf0c2b69a0620cd8213729ecb8a96a912fc"
+        },
+        {
+          "path": "dharma-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 127492,
+          "sha256": "11f5938e0efc4cfab6e52cd48c746d64d0fef24d725870adafa63562dd779fdb"
+        },
+        {
+          "path": "dharma-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 438198,
+          "sha256": "88423923ccaf6cf2bbbee8a56bf142341f83bb14058321360280af7207b4d829"
+        }
+      ]
+    },
+    {
+      "catalogue": "manikya-devi",
+      "title": "Manikya Devi",
+      "catalogue_label": "MANIKYA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living graceful goddess, symbolic ruby-red sari and richly jeweled ruby crown, natural clear human face, exactly two arms right upright blessing, left holding a lotus with ruby-centered floral ornament. Artistic interpretation from catalogue identity, no verified exact attributes. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/manikya-devi/"
+      ],
+      "original_sha256": "4ab738106d0477a12da69acd4aba09769f8c9d25b4d268845fca46b4cace89c9",
+      "responsive_assets": [
+        {
+          "path": "manikya-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26650,
+          "sha256": "f1ea72e748f1ac2bdd60b16fd38b052d61eb85029f169bc20da6eadff2a480d5"
+        },
+        {
+          "path": "manikya-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 170954,
+          "sha256": "01b703bf9683842070797dfea2e9d9e6fd01209ee560587b436f25e8b3539807"
+        },
+        {
+          "path": "manikya-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 550652,
+          "sha256": "8c1d1c5005efab27cc93fb323f5421759bce6e0aec91c2508a71146aa029c31f"
+        }
+      ]
+    },
+    {
+      "catalogue": "lekhini-devi",
+      "title": "Lekhini Devi",
+      "catalogue_label": "LEKHINI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living goddess of writing, cream and deep violet silk, serene Indian face, two hands actively holding reed writing stylus in right and palm-leaf manuscript in left, no blessing needed. Ancient writing room and beautiful lamps, not Saraswati veena. Source-inspired artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://sanskritdocuments.org/doc_devii/lekhinIshvarItrishati.html"
+      ],
+      "original_sha256": "0a5d0b294f4f48fa35f50930dda0b5cc069bbe8b0e0975c2ae0a39a7d36eb3a3",
+      "responsive_assets": [
+        {
+          "path": "lekhini-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24142,
+          "sha256": "ad6d0d16aee13450b1e6fb5d1822da463eacce9e51054ae10e91070fe473a228"
+        },
+        {
+          "path": "lekhini-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 161350,
+          "sha256": "f1720b2493b197652511d091a2f3c749fe831472ba41c97d181228ef503a6443"
+        },
+        {
+          "path": "lekhini-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 554584,
+          "sha256": "b4d859150c873ccde87b6e0db445cbcd9a38e7c6c0041a8e6639623cadaaeff9"
+        }
+      ]
+    },
+    {
+      "catalogue": "mahasiddhi-devi",
+      "title": "Mahasiddhi Devi",
+      "catalogue_label": "MAHASIDDHI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living luminous symbolic goddess of spiritual accomplishment, marigold and deep crimson silk, seated on pink lotus. Four arms upper right rosary, upper left lotus, lower right blessing, lower left holds sacred kalash. Artistic interpretation; no exclusive verified iconography. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/mahasiddhi-devi/"
+      ],
+      "original_sha256": "de2ed989ca9d80df0bbe5bca8cb4361d4ce8181077209df72267164cb2e4819c",
+      "responsive_assets": [
+        {
+          "path": "mahasiddhi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22786,
+          "sha256": "49cf774fa8a6102de16d0d15082c0a25506d55b50d252a3c70c7b37cd64666d3"
+        },
+        {
+          "path": "mahasiddhi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150736,
+          "sha256": "6b218a3cd035edd648fd6ad2bfd84c712aa414dc5540d49c8d8dcd7d854ff67f"
+        },
+        {
+          "path": "mahasiddhi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 521136,
+          "sha256": "3ff0deb00431f57ea2dc397591b7e37100ac343a79983ebb57c91d245a96f4dd"
+        }
+      ]
+    },
+    {
+      "catalogue": "mahabuddhi-devi",
+      "title": "Mahabuddhi Devi",
+      "catalogue_label": "MAHABUDDHI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living symbolic goddess of great wisdom, tranquil scholarly face, ivory and deep sapphire silk, seated on carved wooden seat, two hands hold palm-leaf scripture and crystal rosary. Realistic temple library setting, artistic interpretation. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/mahabuddhi-devi/"
+      ],
+      "original_sha256": "632e6dde90f3a3ef30cea61cbd27abf00888b3a3161b1f18f55977a21109c467",
+      "responsive_assets": [
+        {
+          "path": "mahabuddhi-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24462,
+          "sha256": "f571aa2dee148cba996513f841519aad9beda34dc7323edcf39cf486d03e48a4"
+        },
+        {
+          "path": "mahabuddhi-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 161338,
+          "sha256": "e26536f95349cde0c213ea91fb1acb7a4a2a044f5192a8facf0f199fe936b5f1"
+        },
+        {
+          "path": "mahabuddhi-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 522698,
+          "sha256": "9547cdc15a8f95ddf16d3d9739e3b5c38a28344615260e4ccf04e4349c4f8eb6"
+        }
+      ]
+    },
+    {
+      "catalogue": "parabrahma",
+      "title": "Parabrahma",
+      "catalogue_label": "PARABRAHMA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Formless supreme reality, contemplative original sacred art: breathtaking central luminous golden-white point of light expanding as subtle concentric cosmic radiance, infinite deep sapphire space and delicate stars, sacred mandala-like beams without claim of literal divine face; no person, no written text or modern graphics. Transcendent sacred symbol and cinematic realism. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gitasupersite.iitk.ac.in/"
+      ],
+      "original_sha256": "f40b93dbac7be4d6fadf32715c399a0415d43fd378e03992101f36f2e1e8fd11",
+      "responsive_assets": [
+        {
+          "path": "parabrahma-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 14596,
+          "sha256": "41a8114dda2c15abdc19e25dd9284506cdea91d62efba7e2eeb425357d56a32c"
+        },
+        {
+          "path": "parabrahma-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 128538,
+          "sha256": "844f1df06237dafed4ee3adf5c1a487fb331eb4571f90b1bf4d81f9a3592eff7"
+        },
+        {
+          "path": "parabrahma-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 517018,
+          "sha256": "a8842e5afe9c6f0c4a0af5d77f17bd20fbfd354a378e327deda045f0ad03416e"
+        }
+      ]
+    },
+    {
+      "catalogue": "thoothukudi-bhagampiriya-amman",
+      "title": "Thoothukudi Bhagampiriya Amman",
+      "catalogue_label": "THOOTHUKUDI BHAGAMPIRIYA AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Tamil mother goddess in sumptuous green and coral red silk, graceful realistic woman, right upright blessing and left holds lotus, Tamil coastal temple courtyard. Artistic depiction, specific local iconography not established. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/thoothukudi-bhagampiriya-amman/"
+      ],
+      "original_sha256": "1206ee64bb6002805beb26fc15e993783e4888610ce4e6e76fc8c9791f7ae5e1",
+      "responsive_assets": [
+        {
+          "path": "thoothukudi-bhagampiriya-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24624,
+          "sha256": "1c795a740a9e3eaef7f6585d753498d1fbf7dc5bc4cf7bdb8edb997319cb94d9"
+        },
+        {
+          "path": "thoothukudi-bhagampiriya-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 157740,
+          "sha256": "75eaf9e6055393c98100c2a6b2df09b15aefe82ef8b14cc375c1e6f3d3a87ed1"
+        },
+        {
+          "path": "thoothukudi-bhagampiriya-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 524506,
+          "sha256": "1d3a1fb8d9b5b0bc32ab4d8c861cfcc006151a52873bf88af6852c8bec4a6557"
+        }
+      ]
+    },
+    {
+      "catalogue": "koovalur-maragathavalli",
+      "title": "Koovalur Maragathavalli",
+      "catalogue_label": "KOOVALUR MARAGATHAVALLI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Tamil goddess with emerald green silk and gold, natural graceful face, two arms right blessing and left holding pink lotus, serene Tamil stone temple and delicate jasmine flowers. Artistic interpretation, not claim of exact Koovalur idol. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/koovalur-maragathavalli/"
+      ],
+      "original_sha256": "55626a65d5ca8b50e658ea20c3c9c7f4ef8202b3974b5fded453d08be6ce186a",
+      "responsive_assets": [
+        {
+          "path": "koovalur-maragathavalli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25072,
+          "sha256": "3a9419f594e1da48fee5e0c7416be938cdb436b24c4dbae1d13934f2232e277e"
+        },
+        {
+          "path": "koovalur-maragathavalli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 153270,
+          "sha256": "e563c4346c912dae5e4cbf19362bcc857fb27f02e4180e8c3a5262dd537b578c"
+        },
+        {
+          "path": "koovalur-maragathavalli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 510858,
+          "sha256": "29aacf466ea2731ab8c5b2faa98ededb4408c2421cbe7102d6d94bc5da0dde34"
+        }
+      ]
+    },
+    {
+      "catalogue": "muktipurastha-devi-malabar",
+      "title": "Muktipurastha Devi",
+      "catalogue_label": "MUKTIPURASTHA DEVI / MALABAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living Malabar goddess in traditional ivory kasavu silk with rich crimson border, real human serene face; right blessing and left holds brass lamp. Kerala wood-roof temple courtyard. Interpretive illustration; exact local iconography unverified. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ashishbharani.github.io/devotional/categories/01-deities-sub-deities-and-divine-forms/muktipurastha-devi-malabar/"
+      ],
+      "original_sha256": "02888fceb1cd4d39d73e0cc2b3f8c493aed456e99891c71c93e0441e5c95c568",
+      "responsive_assets": [
+        {
+          "path": "muktipurastha-devi-malabar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20594,
+          "sha256": "86e211c610b3fd7d1a4616e21195207b9300f3d7b53d225ca0d015ad52670714"
+        },
+        {
+          "path": "muktipurastha-devi-malabar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 124364,
+          "sha256": "61026d480210b9686d8bb1deee5b571cd4faff716a37150c5d528b86369504d5"
+        },
+        {
+          "path": "muktipurastha-devi-malabar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 426214,
+          "sha256": "435c13b0f595c40d722a4a251fa5bd65c73f8270021810f8ddcd76b63abe7783"
+        }
+      ]
+    },
+    {
+      "catalogue": "guhyeshwari-devi-kathmandu",
+      "title": "Guhyeshwari Devi",
+      "catalogue_label": "GUHYESHWARI DEVI / KATHMANDU",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living dignified divine Shakti mother as interpretive portrait, rich Newar-inspired crimson and golden silk, graceful human facial features, right blessing and left lotus, carved wooden shrine setting. Respectful uncluttered portrait not literal idol, no geographical claim other than existing catalogue identity. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.greenmesg.org/bharatavarsha/pilgrimages/nepal/kathmandu-guhyeshwari.php"
+      ],
+      "original_sha256": "c6ca7dd11fcd8bee162701e71e43db23ef703eb3ad71055ea11c19ffee8b556b",
+      "responsive_assets": [
+        {
+          "path": "guhyeshwari-devi-kathmandu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20476,
+          "sha256": "62a78d894a22649abc7af21f9e661c774a6d0e3d2450934faf11a63ba2055dca"
+        },
+        {
+          "path": "guhyeshwari-devi-kathmandu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 138128,
+          "sha256": "186aad9473b60cb0bcd1c986b9edc128421415349ae1b547542b5998e13e6455"
+        },
+        {
+          "path": "guhyeshwari-devi-kathmandu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 475380,
+          "sha256": "90d4b88389b2c2ed9d04f24dd3217bafc5c76ff1d32af137f0642687a50352b8"
+        }
+      ]
+    },
+    {
+      "catalogue": "dashamahavidya-collective",
+      "title": "Dashamahavidya Collective",
+      "catalogue_label": "DASHAMAHAVIDYA - COLLECTIVE",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Grand symbolic composite with exactly ten distinct living divine feminine presences arranged five above five, varied traditional complexions and crowns: Kali, Tara, Tripurasundari, Bhuvaneshwari, Bhairavi, Chhinnamasta represented symbolically by a veiled radiant halo rather than violent imagery, Dhumavati elderly dignified, Bagalamukhi yellow, Matangi green, Kamala pink. Face and shoulders only, no hands, no gore, no incorrect arms, ten distinct figures, dignified cinematic high definition. An interpretive collective not complete iconographic guide. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.metmuseum.org/art/collection/search/"
+      ],
+      "original_sha256": "7e806aa50afbe63d77ca06020136c239f01b28fb3fd8d59ee1220209c754e454",
+      "responsive_assets": [
+        {
+          "path": "dashamahavidya-collective-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25718,
+          "sha256": "93b978ddd88f88d2a5a26387170aece39063325c314f56ef65a9fabac0b33435"
+        },
+        {
+          "path": "dashamahavidya-collective-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 179906,
+          "sha256": "eda4cff35a624a0dcb74f1b0eefada644c42f9aae41b7204ca432790eb31ce85"
+        },
+        {
+          "path": "dashamahavidya-collective-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 671280,
+          "sha256": "387edd1e4c262710e66b118f8166519818186978cfbecf5c60a450b3809201e9"
+        }
+      ]
+    },
+    {
+      "catalogue": "uchchhishta-ganapati",
+      "title": "Uchchhishta Ganapati",
+      "catalogue_label": "UCHCHHISHTA GANAPATI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Respectful traditional tantric Ganapati as living elephant-headed deity with four visible clearly grasping hands, natural elephant head and trunk, blue-toned skin, modest red silk dhoti, seated with fully clothed feminine Shakti beside/on left thigh in nonsexual devotional composition. Upper hands lotus and noose, lower hands fruit and rosary, no sexual contact or nudity. Exact arm count and attributes artistic variant, not literal museum sculpture. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://artsandculture.google.com/asset/uchchhishta-ganapati-statue-unknown/3QGMiV0bIxk0dQ?hl=en"
+      ],
+      "original_sha256": "895445dc1f725e48bb0c7b386cf016ca80f72b2890bcdb7f830c9c266ff1a458",
+      "responsive_assets": [
+        {
+          "path": "uchchhishta-ganapati-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24458,
+          "sha256": "27040269a0ef68b60739e29fbc83a79719b7f6e9b83df85c7d53913371ee20f0"
+        },
+        {
+          "path": "uchchhishta-ganapati-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158966,
+          "sha256": "ef614cb23752a397115d3d0a99a8b8c97501b954f8d2cfb1d772bee710503a74"
+        },
+        {
+          "path": "uchchhishta-ganapati-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 514734,
+          "sha256": "851f4b5534d9f5e724859b4094a8f454df74e8f8b10a8acf7a914327fa7412fe"
+        }
+      ]
+    },
+    {
+      "catalogue": "tamraparni-river-devi",
+      "title": "Tamraparni River Devi",
+      "catalogue_label": "TAMRAPARNI RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "REUSE exact previously approved Tamraparni Devi (Tamil Nadu) original; do not generate a duplicate. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://tnrajbhavantour.tn.gov.in/tnrb-website-archive/Archives/Website1621/PressReleases/2018/PR111018-1.pdf#page=2"
+      ],
+      "original_sha256": "6e6ec2a3c4d0f617120a2f81e89aec8f796741c957c298dd7177187e63e61610",
+      "responsive_assets": [
+        {
+          "path": "tamraparni-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21820,
+          "sha256": "85f01786cb6adf6c9d642b09e04dd17ae2c8c9d9e06df0382941332289d49777"
+        },
+        {
+          "path": "tamraparni-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 163792,
+          "sha256": "c76d7ac358a82d9942e8405c5910e600e249d76b4a50b2ffb77dc40207744a38"
+        },
+        {
+          "path": "tamraparni-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 526778,
+          "sha256": "22757401ae926611080f4fcde6fa204bf22370f988d8b77b16f7ecbbcaac139e"
+        }
+      ]
+    },
+    {
+      "catalogue": "vedic-devatas-collective",
+      "title": "Vedic Devatas Collective",
+      "catalogue_label": "VEDIC DEVATAS - COLLECTIVE",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "A solemn collective of seven representative Vedic divine presences, distinct Agni with sacred flame, Surya with sun halo, Indra with stylized thunderbolt, Varuna water, Vayu flowing cloth, Soma lunar radiance, Ushas dawn. Seven living visible figures, all with arms out of frame or occupied, face-to-waist composition, warm and cool natural light; representative selection not exhaustive 33 devatas. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gitasupersite.iitk.ac.in/"
+      ],
+      "original_sha256": "a4e051a258c0be1ef48732bd3e8f28606f540d6c7ec51c66fb3ad48d9dbf78fd",
+      "responsive_assets": [
+        {
+          "path": "vedic-devatas-collective-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25746,
+          "sha256": "2a0fa27bcf53f53ecd678aa5304ef5478e0bd8f4d9b741921abb39fbc7dc33ba"
+        },
+        {
+          "path": "vedic-devatas-collective-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 176660,
+          "sha256": "ca28b9622dffd3ab8b58a851aac1b4c6e2e187e5bc9bef0ecf946895df333b16"
+        },
+        {
+          "path": "vedic-devatas-collective-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 658374,
+          "sha256": "660c9a142286e4353e06939de4061d1ba320e81adc440f21441b1a2c182a393c"
+        }
+      ]
+    },
+    {
+      "catalogue": "sacred-regional-river-deities",
+      "title": "Sacred Regional River Deities",
+      "catalogue_label": "SACRED REGIONAL RIVER DEITIES",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Five distinct living regional river goddesses as group, each in different rich regional silk colors, natural individual faces, all standing by river confluence, each safely holds brass water vessel in left and right hand rests naturally or gives blessing. Wide composition inside square, nature background only. Representative collective, not literal named individual icon map. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://cwc.gov.in/"
+      ],
+      "original_sha256": "5562f2f4af79c8e8d13c4b5c68ca879757623c2c1124798265eb81790ad57e45",
+      "responsive_assets": [
+        {
+          "path": "sacred-regional-river-deities-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26972,
+          "sha256": "d007eab992c5c78e4dbbd38774e6cf64e6a88fe3b0de1428c48aefa16f6010a1"
+        },
+        {
+          "path": "sacred-regional-river-deities-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 199140,
+          "sha256": "bbef7da9d78e54ace660285b15a6f33cc952ed414e371002d4bf3f60b37ea98c"
+        },
+        {
+          "path": "sacred-regional-river-deities-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 776538,
+          "sha256": "c065635a72413bc0878b130ef66d338a8be24becfd18635c477c231ed0f15935"
+        }
+      ]
+    },
+    {
+      "catalogue": "sacred-rivers-devotional-compositions",
+      "title": "Sacred Rivers — Devotional Compositions",
+      "catalogue_label": "SACRED RIVERS - DEVOTIONAL COMPOSITIONS",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living divine river mother surrounded by three other personified river goddesses in graceful silk; one central goddess holds ancient manuscript to symbolize devotional compositions, others have lotus and water vessels, natural human faces, balanced composition, luminous riverbank in distance. Symbolic collective, not landscape alone. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gitasupersite.iitk.ac.in/"
+      ],
+      "original_sha256": "244194ad69fab7e5e0657717d26aae3e0c23d59af5c92fbb507b62283247cc26",
+      "responsive_assets": [
+        {
+          "path": "sacred-rivers-devotional-compositions-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26852,
+          "sha256": "155c0cd0e590c0974bce14765f2759c28fb9ccc2309116e748c4ee4040a21296"
+        },
+        {
+          "path": "sacred-rivers-devotional-compositions-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 188044,
+          "sha256": "8ea7eada5384c9f4731ad421d21d27f828ac28dfeaf122b1231e5c0d24f2299c"
+        },
+        {
+          "path": "sacred-rivers-devotional-compositions-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 651192,
+          "sha256": "c3656342e146539427117f68427604bef3309ca3db4a39cc37b06ea5529f070a"
+        }
+      ]
+    },
+    {
+      "catalogue": "river-mahatmyas-and-sacred-tirthas",
+      "title": "River Mahatmyas and Sacred Tirthas",
+      "catalogue_label": "RIVER MAHATMYAS & SACRED TIRTHAS",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river goddess central portrait beside reverent ancient sage in simple ochre robe respectfully reading a palm-leaf manuscript, riverbank temple ghats behind with soft sunset. Goddess's right palm blessing and left kalash, sage's hands hold manuscript. Symbolic portrayal of sacred crossings and river traditions. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gitasupersite.iitk.ac.in/"
+      ],
+      "original_sha256": "d70a9cf27625ab2ddbeacd805d84466d55962e24e7fbb42bcb8b8c73aa4b73a4",
+      "responsive_assets": [
+        {
+          "path": "river-mahatmyas-and-sacred-tirthas-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24034,
+          "sha256": "b3959127d79450879cbc1b94528fb60d795dfb4d4de2d34d7edaa226ef100f8f"
+        },
+        {
+          "path": "river-mahatmyas-and-sacred-tirthas-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 167172,
+          "sha256": "82216fff8ce85e2cd76e1b81aa27d00860e78e1ec7b27ba74324eea7f35702dd"
+        },
+        {
+          "path": "river-mahatmyas-and-sacred-tirthas-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 562710,
+          "sha256": "2cce64bed4c2ab545e7e6f2716ec0db6b933837180db544490ad5176d1756a58"
+        }
+      ]
+    },
+    {
+      "catalogue": "sacred-mountain-deities",
+      "title": "Sacred Mountain Deities",
+      "catalogue_label": "SACRED MOUNTAIN DEITIES",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Personified living male Himavat-inspired mountain lord wearing rich Himalayan royal wool robes, beside living mountain goddess in bright cream and red silk, both realistic; right blessing left holds ceremonial lotus or staff. Himalayan snow peaks behind as secondary setting, no landscape-only image, interpretive collective. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://www.gitasupersite.iitk.ac.in/"
+      ],
+      "original_sha256": "6a31d8bcbfbbcd11bc45c1faf867e22b79595717dd39006d02185f4ee96c77e9",
+      "responsive_assets": [
+        {
+          "path": "sacred-mountain-deities-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26334,
+          "sha256": "cb44ec61f60d40f02d6c914b32ccda7494fa273e39828a6a7de861697f940fbc"
+        },
+        {
+          "path": "sacred-mountain-deities-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 189020,
+          "sha256": "1a65ec550b14995c42528a2df5b2e9b32b24dd91af853cbb3f76f6a951f7ae1a"
+        },
+        {
+          "path": "sacred-mountain-deities-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 702894,
+          "sha256": "6c74447bdaa916cd3e6c385f2eb4c02850fa4c012f465799858d7001898591e3"
+        }
+      ]
+    },
+    {
+      "catalogue": "regional-kumaon-garhwal-kula-grama-deities",
+      "title": "Regional Kumaon-Garhwal Kula and Grama Deities",
+      "catalogue_label": "REGIONAL KUMAON-GARHWAL KULA/GRAMA DEITIES",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four dignified living regional guardian divinities (two women and two men), distinct Himalayan Kumaoni and Garhwali clothing including wool and traditional ornaments, one holds staff, one holds bell, one holds flower vessel, one gives blessing; natural human faces and sunlight, stone shrine and terraced hills behind. Representative group, not claims of named exact ritual icons. Contemporary AI-generated artistic interpretation; not a certified idol reproduction.",
+      "iconography_references": [
+        "https://ich.unesco.org/en/decisions/4.COM/13.43"
+      ],
+      "original_sha256": "d2e18f6ff7d4b825a1ac442f484807ed948f3154cfd4f297da2257c1588d184c",
+      "responsive_assets": [
+        {
+          "path": "regional-kumaon-garhwal-kula-grama-deities-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 27520,
+          "sha256": "0ecdbcd7de3e92f92303f302312cb97efb9ad9ff4f9c841e9df77b56db06779d"
+        },
+        {
+          "path": "regional-kumaon-garhwal-kula-grama-deities-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 182032,
+          "sha256": "1c001dc3dc6d3a223edcba056e066354155cf0af0c2013c13528c2829a4ec0ef"
+        },
+        {
+          "path": "regional-kumaon-garhwal-kula-grama-deities-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 601258,
+          "sha256": "fdea8dd8be97d0b279a3033d2856647e19a51b906d16109ba8cc87eaf45faa5e"
+        }
+      ]
+    }
+  ]
+}

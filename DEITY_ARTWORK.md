@@ -130,3 +130,7 @@ The owner reviewed and approved all 25 exact originals. Coverage becomes 298 of 
 ## Seventh approved artwork edition — 26 December 2026
 
 The owner approved all 25 exact final originals after correction and duplicate replacement. Coverage becomes 323 of 348, with 25 catalogue entries remaining. The [seventh edition manifest](data/deity-artwork-approved-2026-12-26-batch7.json) records exact original and responsive hashes, source references and interpretive limitations. Contemporary AI-generated devotional artwork is not a documentary shrine photograph. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.
+
+## Final approved artwork edition — 26 December 2026
+
+The owner approved every final artwork on 26 December. Coverage reaches 348 of 348 Category 1 catalogue entries. The [eighth edition manifest](data/deity-artwork-approved-2026-12-26-batch8.json) records 24 new original illustrations and one explicit reuse of the previously approved Tamraparni Tamil Nadu artwork, with original and responsive-file hashes. The eight batches provide 199 new route placements from 198 new original illustrations and one reused assignment. Collective and poorly documented regional representations are interpretive, not certified ritual iconography. Existing gallery editions, Darshan, canonical IDs, scripture and computation remain unchanged.
