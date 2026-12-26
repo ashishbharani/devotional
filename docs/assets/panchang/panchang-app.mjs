@@ -12,7 +12,7 @@ import {
   parseDateKey,
   shiftDateKey,
 } from "./date-time.mjs";
-import { FESTIVAL_POLICY_NOTE, observanceNames } from "./festival-rules.mjs";
+import { FESTIVAL_POLICY_NOTE, SANKASHTI_RULE_SOURCE, observanceNames } from "./festival-rules.mjs";
 import { formatTime, formatMoonEvent, renderTimingSections, monthlyObservanceGroups, monthlyObservanceRows } from "./panchang-display.mjs";
 import { festivalList, connectFestivalList } from "./festival-list.mjs";
 import { festivalCalendar } from "./calendar-export.mjs";
@@ -190,7 +190,10 @@ function renderCommon(root, result) {
   setText(root, "masa", `${result.masa.isAdhika ? "Adhika " : ""}${result.masa.name}`);
   setText(root, "nakshatra", result.sunriseNakshatra.name);
   setText(root, "nakshatra-end", shortTime(result.nakshatraTransitions[0]?.end, root._panchangSettings.location, result.date));
-  setText(root, "festival", events.join("; ") || "No major observance identified in the current ruleset.");
+  const reviews = (result.observances || []).filter(item => item.validation === "unresolved-regional-rule");
+  const eventText = events.join("; ") || "No major observance identified in the current ruleset.";
+  setText(root, "festival", eventText + (reviews.length
+    ? " · Unresolved observance dates: " + reviews.map(item => item.name).join("; ") : ""));
   setText(root, "sunrise-sunset", `${shortTime(result.sunrise, root._panchangSettings.location)} / ${shortTime(result.sunset, root._panchangSettings.location)}`);
   for (const field of ["sunrise", "sunset", "moonrise", "moonset"]) {
     setText(root, field, field.startsWith("moon")
@@ -291,6 +294,12 @@ async function renderFull(root, state, isCurrent = () => true) {
     const qualification = document.createElement("small");
     qualification.textContent = " Rule-based observance; verify the applicable regional tradition.";
     item.append(qualification);
+    if (festival.source === "local-moonrise-chaturthi" && festival.sourceUrl === SANKASHTI_RULE_SOURCE) {
+      const source = document.createElement("a");
+      source.href = SANKASHTI_RULE_SOURCE;
+      source.textContent = "Traditional rule reference";
+      item.append(" ", source);
+    }
     try {
       const source = new URL("panchang/", root._siteRoot);
       source.searchParams.set("date", selected);
@@ -353,6 +362,12 @@ async function renderFull(root, state, isCurrent = () => true) {
     followButtons.set(festival.name, follow);
     return item;
   })));
+  for (const marker of result.observances || []) {
+    if (marker.validation !== "unresolved-regional-rule") continue;
+    const item = document.createElement("li");
+    item.textContent = marker.name + " — " + marker.description;
+    festivals.append(item);
+  }
   if (!festivals.children.length) {
     const item = document.createElement("li");
     item.textContent = "No major observance identified in the current ruleset.";
@@ -398,14 +413,14 @@ function renderCalendarObservanceIndex(root, monthDays, state) {
   }
   if (rows.length) {
     const list = document.createElement("ul");
-    list.setAttribute("aria-label", "Monthly festivals, astronomical markers and published regional references by date");
+    list.setAttribute("aria-label", "Monthly festivals, astronomical markers, unresolved observance dates and published regional references by date");
     for (const row of rows) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.href = new URL(`panchang/?date=${row.date}`, root._siteRoot).href;
       link.textContent = longDate(row.date, state.location);
       item.append(link);
-      for (const [label, values] of [["Festivals & vratas", row.festivals], ["Astronomical tithi markers", row.markers]]) {
+      for (const [label, values] of [["Festivals & vratas", row.festivals], ["Astronomical tithi markers", row.markers], ["Unresolved observance dates", row.reviews || []]]) {
         if (!values.length) continue;
         const group = document.createElement("p");
         const title = document.createElement("strong");
@@ -480,9 +495,11 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       tithi.textContent = `${result.paksha} ${result.sunriseTithi.name} · At sunrise`;
       link.append(number, tithi);
       const { festivals, markers } = monthlyObservanceGroups(result);
+      const reviews = (result.observances || []).filter(item => item.validation === "unresolved-regional-rule").map(item => item.name);
       for (const [names, className, attribute] of [
         [festivals, "abp-panchang-calendar__festival", "data-calendar-festival"],
         [markers, "abp-panchang-calendar__astronomical-marker", "data-calendar-tithi-marker"],
+        [reviews, "abp-panchang-calendar__astronomical-marker", "data-calendar-review-marker"],
       ]) {
         for (const name of names) {
           const marker = document.createElement("small");
@@ -507,7 +524,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
         transition.textContent = `${segment.name}: ${segment.presentAtSunrise ? "until" : `from ${shortTime(segment.start, state.location, value)}; ends`} ${shortTime(segment.end, state.location, value)}${segment.skippedAtSunrise ? " · Kshaya" : ""}${segment.repeatedAtSunrise ? " · Vriddhi" : ""}`;
         link.append(transition);
       }
-      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${festivals.length ? `; Festivals and vratas: ${festivals.join(", ")}` : ""}${markers.length ? `; Astronomical tithi markers: ${markers.join(", ")}` : ""}${references.length ? `; Published regional references: ${references.map(row => row.name + " (" + row.locality + ")").join(", ")}` : ""}`);
+      link.setAttribute("aria-label", `${longDate(value, state.location)}: ${result.sunriseTithi.name} at sunrise; ${firstNakshatra} Nakshatra${festivals.length ? `; Festivals and vratas: ${festivals.join(", ")}` : ""}${markers.length ? `; Astronomical tithi markers: ${markers.join(", ")}` : ""}${reviews.length ? `; Unresolved observance dates: ${reviews.join(", ")}` : ""}${references.length ? `; Published regional references: ${references.map(row => row.name + " (" + row.locality + ")").join(", ")}` : ""}`);
       const card = document.createElement("div");
       card.className = "abp-panchang-calendar__card";
       card.append(link);

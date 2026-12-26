@@ -30,6 +30,9 @@ import { formatTime, formatMoonEvent, tithiRows, muhurtaRows, monthlyObservanceG
 import { INDEPENDENT_DAYS } from "./fixtures/panchang-independent.mjs";
 import { MOON_REFERENCES } from "./fixtures/moon-reference.mjs";
 
+import { observanceNames } from "../docs/assets/panchang/festival-rules.mjs";
+import { SANKASHTI_DATES, SANKASHTI_UNRESOLVED } from "./fixtures/sankashti-independent.mjs";
+
 const DELHI = INDIAN_CITIES.find((city) => city.id === "delhi");
 const settings = (location = DELHI, convention = "amanta") => ({ location, convention });
 const city = (id) => {
@@ -314,6 +317,57 @@ test("monthly festival labels retain every supported name without inventing date
       });
       assert.ok(!rows.find(row=>row.date==="2027-01-14").festivals.some(name=>/Makar Sankranti/.test(name)));
     }
+  }
+});
+
+test("historical IANA offsets preserve seconds, independently checked Python zoneinfo", async () => {
+  for (const [zone, expected, seconds] of [
+    ["Asia/Kolkata", "1850-01-01T06:06:32.000Z", 21208],
+    ["Europe/London", "1850-01-01T12:00:00.000Z", 0],
+    ["America/New_York", "1850-01-01T16:56:02.000Z", -17762],
+    ["Asia/Kathmandu", "1850-01-01T06:18:44.000Z", 20476],
+  ]) {
+    const instant = instantForLocalTime("1850-01-01", {hour:12}, zone);
+    assert.equal(instant.toISOString(), expected, zone);
+    assert.equal(Math.round(timezoneOffsetForInstant(new Date(+instant+789),zone)*60), seconds, zone);
+  }
+  const historical = await calculatePanchangDay("1850-01-01", settings(DELHI));
+  assert.equal(historical.locationDate, "1850-01-01");
+  assert.equal(Math.round(historical.timezoneOffset*60), 21208);
+  for (const [date,hours] of [["2026-03-08",23],["2026-11-01",25]]) {
+    const bounds = localDayBounds(date,"America/New_York");
+    assert.equal((bounds.end-bounds.start)/3600000,hours);
+  }
+  assert.throws(() => instantForLocalTime("2026-03-08",{hour:2,minute:30},"America/New_York"), /does not exist/);
+  assert.throws(() => localDayBounds("2011-12-30","Pacific/Apia"), /does not exist/);
+});
+
+test("Sankashti ordinary moonrise dates: independent city reference fixtures and convention parity", async () => {
+  for (const fixture of SANKASHTI_DATES) {
+    for(const convention of ["amanta","purnimanta"]) {
+      const location = city(fixture.city);
+      const day = await calculatePanchangDay(fixture.date, settings(location,convention));
+      assert.equal(tithiIndex(limbAngle("tithi",day.moonrise)),18, fixture.source);
+      const labels = day.festivals.filter(item=>item.name==="Sankashti Chaturthi");
+      assert.equal(labels.length,1, fixture.source+" "+fixture.date+" "+convention);
+      assert.equal(labels[0].source,"local-moonrise-chaturthi");
+      for (const delta of [-1,1]) {
+        const neighbor = await calculatePanchangDay(shiftDateKey(fixture.date,delta), settings(location,convention));
+        assert.ok(!neighbor.festivals.some(item=>item.name==="Sankashti Chaturthi"),fixture.source+" adjacent dates");
+      }
+    }
+  }
+});
+
+test("Sankashti unresolved no-eligible and dual-moonrise cases are separate review markers", async () => {
+  for(const fixture of SANKASHTI_UNRESOLVED) for(const date of fixture.dates) {
+    const day = await calculatePanchangDay(date, settings(city(fixture.city)));
+    assert.ok(!day.festivals.some(item=>item.name==="Sankashti Chaturthi"));
+    const marker=day.observances.find(item=>item.validation==="unresolved-regional-rule");
+    assert.ok(marker?.description.includes(fixture.reason));
+    assert.deepEqual(monthlyObservanceGroups(day).reviews, ["Sankashti date requires regional review"]);
+    assert.ok(!monthlyObservanceGroups(day).markers.includes(marker.name));
+    assert.ok(!observanceNames(day).includes(marker.name), "review markers are not ordinary Home events");
   }
 });
 

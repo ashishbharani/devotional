@@ -15,16 +15,17 @@ import {
   shiftDateKey,
   timezoneOffsetForInstant,
 } from "./date-time.mjs";
-import { applyFestivalRules } from "./festival-rules.mjs";
-import { solarEvents, moonEvents, longitudes, julianDate, normalize360 } from "./astronomy.mjs";
-import { limbSegments, nextTithi } from "./tithi.mjs";
+import { applyFestivalRules, isSankashti } from "./festival-rules.mjs";
+import { solarEvents, moonEvents, longitudes, julianDate, normalize360, limbAngle } from "./astronomy.mjs";
+import { limbSegments, nextTithi, tithiIndex, boundary } from "./tithi.mjs";
 import { calculateShubhMuhurtas } from "./muhurta.mjs";
 
-export const CALCULATION_VERSION = "sunrise-intervals-v3-moon-civil-lahiri-ae2.1.19";
+export const CALCULATION_VERSION = "sunrise-intervals-v4-local-moonrise-sankashti-lahiri-ae2.1.19";
 
 const rawCache = new Map();
 const dayCache = new Map();
 const solarCache = new Map();
+const moonCache = new Map();
 
 function locationKey(location) {
   return [
@@ -79,6 +80,53 @@ function solarForDate(dateKey, settings) {
   return solarCache.get(key);
 }
 
+function moonForDate(dateKey, settings) {
+  const key = cacheKey(dateKey, settings);
+  if (!moonCache.has(key)) moonCache.set(key, moonEvents(dateKey, settings.location));
+  return moonCache.get(key);
+}
+
+function sankashtiForDate(dateKey, settings, tithis, moonrise, rawFestivals) {
+  const previouslyLabelled = (Array.isArray(rawFestivals) ? rawFestivals : []).some(isSankashti);
+  const ownEligible = moonrise && tithiIndex(limbAngle("tithi", moonrise)) === 18;
+  let interval = tithis.find(segment => segment.index === 18);
+  if (!interval && ownEligible) {
+    const angleAt = instant => limbAngle("tithi", instant);
+    interval = {start: boundary(moonrise, 216, -1, angleAt), end: boundary(moonrise, 228, 1, angleAt)};
+  }
+  if (!interval) return previouslyLabelled
+    ? {status: "review", reason: "The bundled label could not be reconciled to a local Chaturthi interval."}
+    : null;
+
+  // The exact tithi interval may cross a civil or month/year boundary. Enumerate
+  // only local civil dates touched by it; never borrow an adjacent day's event.
+  const startDate = localDateKey(interval.start, settings.location.timezone);
+  const endDate = localDateKey(interval.end, settings.location.timezone);
+  const eligible = [];
+  try {
+    for (let d = startDate, count = 0; d <= endDate; d = shiftDateKey(d, 1)) {
+      if (++count > 4) throw new Error("Unusual Chaturthi civil date span.");
+      const rise = moonForDate(d, settings).moonrise;
+      if (rise && rise >= interval.start && rise < interval.end && tithiIndex(limbAngle("tithi", rise)) === 18) {
+        eligible.push({date: d, rise, sunrise: solarForDate(d, settings).sunrise});
+      }
+    }
+  } catch {
+    return previouslyLabelled || ownEligible ? {status: "review", reason: "A complete local moonrise comparison is unavailable."} : null;
+  }
+  if (eligible.length === 1 && eligible[0].sunrise && eligible[0].rise >= eligible[0].sunrise) {
+    return eligible[0].date === dateKey ? {status: "confirmed"} : null;
+  }
+  // The reference confirms the ordinary moonrise rule, not one universally
+  // accepted exception rule. Do not choose between divergent traditions.
+  if (!previouslyLabelled && !ownEligible && eligible.length > 0) return null;
+  return {status: "review", reason: eligible.length > 1
+    ? "Chaturthi prevails at two local moonrises; observance selection differs by tradition."
+    : eligible.length === 1
+      ? "The eligible moonrise precedes local sunrise or sunrise is unavailable; verify the Hindu-day convention."
+      : "No local moonrise falls within this Chaturthi interval; verify the applicable exception rule."};
+}
+
 function nameAt(names, index) {
   return names?.[index] || String(index ?? "Not available");
 }
@@ -101,10 +149,11 @@ export async function calculatePanchangDay(dateKey, settings) {
   const shubhMuhurtas = calculateShubhMuhurtas(sunrise, sunset, previousSunset);
   // Calculate once for the selected civil date. Daily/monthly/home renderers
   // consume these same cached values; no whole-Panchanga fallback probes.
-  const { moonrise, moonset } = moonEvents(dateKey, settings.location);
+  const { moonrise, moonset } = moonForDate(dateKey, settings);
   if (!moonrise) warnings.push("No Moonrise occurs on this location-local civil date.");
   if (!moonset) warnings.push("No Moonset occurs on this location-local civil date.");
-  const rules = applyFestivalRules(raw.festivals, tithis[0].index);
+  const sankashti = sankashtiForDate(dateKey, settings, tithis, moonrise, raw.festivals);
+  const rules = applyFestivalRules(raw.festivals, tithis[0].index, sankashti);
   const parts = parseDateKey(dateKey);
   const weekdayIndex = new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay();
   const eighth = (part) => ({ start: new Date(+sunrise + (sunset - sunrise) * (part - 1) / 8), end: new Date(+sunrise + (sunset - sunrise) * part / 8) });
@@ -175,6 +224,7 @@ export function clearPanchangCache() {
   rawCache.clear();
   dayCache.clear();
   solarCache.clear();
+  moonCache.clear();
 }
 
 // Opt-in diagnostics; called only by developers, never rendered in the UI.
