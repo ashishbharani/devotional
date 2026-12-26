@@ -1,0 +1,884 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 248,
+  "previous_gallery_prefix_sha256": "3a476c66538fccec98c0cdc58bd971aeb5f58031db517c45556d0b9713918f11",
+  "new_gallery_count": 273,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "tapi-tapti-river",
+      "title": "Tapti Devi",
+      "catalogue_label": "TAPI / TAPTI RIVER",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification; solar ornament alludes to Tapti as daughter of Surya.",
+      "iconography_references": [
+        "https://www.suratmunicipal.gov.in/TheCity/History",
+        "https://kosha.app/word/sa/तपती"
+      ],
+      "original_sha256": "1fff39a03756dd1c9d06aa5e3a9f7aeab88b8a1b49c7d979821d27559538ebad",
+      "responsive_assets": [
+        {
+          "path": "tapi-tapti-river-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16048,
+          "sha256": "d887165f207a1eba7c5549ba710d17415b827bf07352d23639a441f0682050b0"
+        },
+        {
+          "path": "tapi-tapti-river-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 125096,
+          "sha256": "93f6d4025a5fed8a5f22573a736cf36be0b7d3830f4ea06963f57c32ccb9e626"
+        },
+        {
+          "path": "tapi-tapti-river-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 452082,
+          "sha256": "adf9b05dc954b1f348ab1b50e6b029cc4cd0e2f731f499657b02e7b982cb2b8b"
+        }
+      ]
+    },
+    {
+      "catalogue": "pinakini-river",
+      "title": "Pinakini Devi",
+      "catalogue_label": "PINAKINI RIVER",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification, Pennar landscape and regional dress as inspiration.",
+      "iconography_references": [
+        "https://spsnellore.ap.gov.in/water-resources-dept-se-somasila-project-circle/",
+        "https://spsnellore.ap.gov.in/nellore-district-profile/"
+      ],
+      "original_sha256": "3a0ac88dadc1975c4185e4d7d425e73990b98f6d5c0c846927ba72be268f979d",
+      "responsive_assets": [
+        {
+          "path": "pinakini-river-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18124,
+          "sha256": "73618a7a2deb30441ca5ef2a5083871e68ba27738ede0e65996f77fa628878dd"
+        },
+        {
+          "path": "pinakini-river-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 142084,
+          "sha256": "032ad9514e81209add17eff8e87b4e5bd68b6c24c84e60dc10fc8815e9e7bbce"
+        },
+        {
+          "path": "pinakini-river-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 509118,
+          "sha256": "91541569b03fd91b64fe188f842de787306e5d9698551e683608a7cd786a35cb"
+        }
+      ]
+    },
+    {
+      "catalogue": "tunga-tungabhadra-river",
+      "title": "Tungabhadra Devi",
+      "catalogue_label": "TUNGA / TUNGABHADRA RIVER",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification inspired by Tungabhadra sacred geography and Kannada dress.",
+      "iconography_references": [
+        "https://tbboard.gov.in/80-2/",
+        "https://www.tourism.telangana.gov.in/page/alampur-somasila"
+      ],
+      "original_sha256": "813d14e6e3f432b50f87a023412faa2d32a1cb48587304f28a8a297d89780e0b",
+      "responsive_assets": [
+        {
+          "path": "tunga-tungabhadra-river-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18030,
+          "sha256": "da31d15245e6f8bc0b56274f5d9e0570a1bf0670763938b464f75762711e77f0"
+        },
+        {
+          "path": "tunga-tungabhadra-river-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 122098,
+          "sha256": "dab8e570302886bb3ff8ff043cd8af4ad9dba4e2e13d215f35607481fd872816"
+        },
+        {
+          "path": "tunga-tungabhadra-river-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 444030,
+          "sha256": "9df87a8717b8c5183a8725677008f1db48acf18da700aa5ffda875f2079e5ac9"
+        }
+      ]
+    },
+    {
+      "catalogue": "krishna-krishnaveni-river-devi",
+      "title": "Krishnaveni Devi",
+      "catalogue_label": "KRISHNA / KRISHNAVENI RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification inspired by the Krishna river and Andhra regional dress.",
+      "iconography_references": [
+        "https://krishna.ap.gov.in/engineering-tourism/",
+        "https://krmb.gov.in/html/project37.html"
+      ],
+      "original_sha256": "e68bfa1d1a1293a5782e13a89c4fa1d63e79540fa726e767e46bae1e0ffc778f",
+      "responsive_assets": [
+        {
+          "path": "krishna-krishnaveni-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 15298,
+          "sha256": "1d5b247e919a4fa57e89b6bd55fa1bc87921b0085b428ff7134f2b18787c2b03"
+        },
+        {
+          "path": "krishna-krishnaveni-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 97480,
+          "sha256": "5a77362e4b1f3b6ea45be921c87ce8726d419ea030db25f41a2c30b90cddee62"
+        },
+        {
+          "path": "krishna-krishnaveni-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 320118,
+          "sha256": "9baaf4ce9e90527e043b95d487a46aa17ff9e7746e689abd164fdd469cf8f1fd"
+        }
+      ]
+    },
+    {
+      "catalogue": "tamraparni-river-devi-tamil-nadu",
+      "title": "Tamraparni Devi (Tamil Nadu)",
+      "catalogue_label": "TAMRAPARNI RIVER DEVI / TAMIL NADU",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification inspired by the documented Tamraparni geography; distinct Tamil Nadu catalogue entry.",
+      "iconography_references": [
+        "https://nwm.gov.in/sites/default/files/Thamirabarani_report-26.07.17.pdf#page=1",
+        "https://www.tnurbantree.tn.gov.in/tirunelveli/about-city-2/"
+      ],
+      "original_sha256": "6e6ec2a3c4d0f617120a2f81e89aec8f796741c957c298dd7177187e63e61610",
+      "responsive_assets": [
+        {
+          "path": "tamraparni-river-devi-tamil-nadu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21820,
+          "sha256": "85f01786cb6adf6c9d642b09e04dd17ae2c8c9d9e06df0382941332289d49777"
+        },
+        {
+          "path": "tamraparni-river-devi-tamil-nadu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 163792,
+          "sha256": "c76d7ac358a82d9942e8405c5910e600e249d76b4a50b2ffb77dc40207744a38"
+        },
+        {
+          "path": "tamraparni-river-devi-tamil-nadu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 526778,
+          "sha256": "22757401ae926611080f4fcde6fa204bf22370f988d8b77b16f7ecbbcaac139e"
+        }
+      ]
+    },
+    {
+      "catalogue": "karatoya-river-devi-north-bengal",
+      "title": "Karatoya Devi (North Bengal)",
+      "catalogue_label": "KARATOYA RIVER DEVI / NORTH BENGAL",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification inspired by historical North Bengal river geography; not prescribed iconography.",
+      "iconography_references": [
+        "https://karatoya.nbu.ac.in/doc/Karatoya_2007_Volume_1.pdf#page=8",
+        "https://en.banglapedia.org/index.php?title=Karatoya_River"
+      ],
+      "original_sha256": "e2c4a5f321d1ed6af27f3c6e385c7d63c3b5b4b9689403edea1c328066f470d9",
+      "responsive_assets": [
+        {
+          "path": "karatoya-river-devi-north-bengal-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21724,
+          "sha256": "540a463cd06f08e6093d8028bf89c6dfa85d41e28bd9083e9f0ce2853abcdfc6"
+        },
+        {
+          "path": "karatoya-river-devi-north-bengal-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 139070,
+          "sha256": "8a027d6840291641b6f92fb17afc05fa4bb6f441ed9dd8f287cbcfb179154059"
+        },
+        {
+          "path": "karatoya-river-devi-north-bengal-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 449268,
+          "sha256": "d949262050533a88a19c131e3d06ba370928423e2299d3d979f022d4040e55a7"
+        }
+      ]
+    },
+    {
+      "catalogue": "payoshni-river-devi-vidarbha",
+      "title": "Payoshni Devi (Vidarbha)",
+      "catalogue_label": "PAYOSHNI RIVER DEVI / VIDARBHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living artistic personification of historical Payoshni in Vidarbha; no assertion of a single precise modern river identification.",
+      "iconography_references": [
+        "https://digicoll.lib.berkeley.edu/record/206463/files/b22240057_C005389884.pdf#page=341"
+      ],
+      "original_sha256": "5baf773f40b9599db70b6d9e87ed7ca529c6cd469c96349565df63066a9c4636",
+      "responsive_assets": [
+        {
+          "path": "payoshni-river-devi-vidarbha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22576,
+          "sha256": "56e48bbdc5ef936287b58642225bb0e74314c9216b8d5365cb05d5285aea7450"
+        },
+        {
+          "path": "payoshni-river-devi-vidarbha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150650,
+          "sha256": "1130382db84e892b1971d495dab512ab51e67be27b1c14b75ad16f6c210d099d"
+        },
+        {
+          "path": "payoshni-river-devi-vidarbha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 502986,
+          "sha256": "69c4bfc6bf2a629d5c20d06c3e6b1f4fd921ad40e13059d23f7d617973c4cfb3"
+        }
+      ]
+    },
+    {
+      "catalogue": "mandakini-river",
+      "title": "Mandakini Devi",
+      "catalogue_label": "MANDAKINI RIVER",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living personification of the glacier-fed Mandakini, Himalayan landscape as inspiration.",
+      "iconography_references": [
+        "https://rudraprayag.gov.in/river-system/",
+        "https://www.uttarakhandtourism.gov.in/destination/kedarnath"
+      ],
+      "original_sha256": "4c8243a8949f5c1d667a00ce681f8e24ff271b60325c0e1071228a1a16834125",
+      "responsive_assets": [
+        {
+          "path": "mandakini-river-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21492,
+          "sha256": "b1637913575d5cff6935c2d75223104c335d323b39d1b98854d5bb94f1a3cd2a"
+        },
+        {
+          "path": "mandakini-river-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 156924,
+          "sha256": "c5298226c7e93bdbd45a38971c8bf7b88608b7ad1976923b56ed81a84b9c7eb7"
+        },
+        {
+          "path": "mandakini-river-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 519628,
+          "sha256": "020822cef0216d0934c3be2efb2538388316691940326dcbcb8d2e84ad555bc3"
+        }
+      ]
+    },
+    {
+      "catalogue": "vishvamitri-river-devi",
+      "title": "Vishvamitri Devi",
+      "catalogue_label": "VISHVAMITRI RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living river personification inspired by documented Vishwamitri geography in Vadodara.",
+      "iconography_references": [
+        "https://cdn.s3waas.gov.in/s3b2f627fff19fda463cb386442eac2b3d/uploads/2023/07/2023072621.pdf#page=46"
+      ],
+      "original_sha256": "be752215c5c172f9a9838f7a61fca4e19af06318600055169d21277ec759c5c1",
+      "responsive_assets": [
+        {
+          "path": "vishvamitri-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 25038,
+          "sha256": "cecc3c6a3f815222aa9e3a31dfc7e3c7619a69b25dcc544f28364932d72bd221"
+        },
+        {
+          "path": "vishvamitri-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 166504,
+          "sha256": "3b7612bc8dc30863a0fc8a3bcc17e8eb3a269cc89eee142d2042e813b26cf1c3"
+        },
+        {
+          "path": "vishvamitri-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 524406,
+          "sha256": "b3da7cf00fd826f2af636abe511cb78228ce1f08ed9090ddc9ef8290b700b790"
+        }
+      ]
+    },
+    {
+      "catalogue": "vetravati-river-devi",
+      "title": "Vetravati Devi",
+      "catalogue_label": "VETRAVATI RIVER DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living personification of Vetravati (Betwa) inspired by historical river geography and Orchha.",
+      "iconography_references": [
+        "https://iwai.nic.in/sites/default/files/NW-19%20Final%20FR%20BETWA.pdf#page=7",
+        "https://www.wisdomlib.org/definition/vetravati"
+      ],
+      "original_sha256": "d03b1390a2e45dfd9a6210aec4e5030a7c4e198bd31f49658bfec7f0ebd5d362",
+      "responsive_assets": [
+        {
+          "path": "vetravati-river-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17798,
+          "sha256": "0853f2e74fb8b98331ae8619b00106924500a3ced974ea1b9f09c14f44dca3e9"
+        },
+        {
+          "path": "vetravati-river-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 123452,
+          "sha256": "23fc2b22ecf449d9f1687a039a3cb0a93b13b3d99b4f990c8fa0050bc9b6c0aa"
+        },
+        {
+          "path": "vetravati-river-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 430354,
+          "sha256": "02c7d3888012d101152e2e89d0b6125b656b2fa48dd7cb8b7c42e8508f3c0f34"
+        }
+      ]
+    },
+    {
+      "catalogue": "uttarakhand-nanda-devi-jagar",
+      "title": "Nanda Devi (Uttarakhand Jagar)",
+      "catalogue_label": "UTTARAKHAND NANDA DEVI / JAGAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living mountain goddess in Nanda Devi devotional pilgrimage tradition; distant procession and sacred peak are illustrative.",
+      "iconography_references": [
+        "https://garhwal.uk.gov.in/nanda-devi-raj-jat/",
+        "https://kumaon.gov.in/nanda-devi-fair/",
+        "https://rashtraparv.mod.gov.in/files/field-event-program-schedule/republice_day_parade_2005.pdf#page=18"
+      ],
+      "original_sha256": "8c9c278a9a794b38aa1feb8c22f422d19b2ffec16ee3e6cf16abe12db4c3f8c9",
+      "responsive_assets": [
+        {
+          "path": "uttarakhand-nanda-devi-jagar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20254,
+          "sha256": "eecc51c531b37508df0cf9efc8d003d652f49b1228f79e2c3c82ac1c619e3cfb"
+        },
+        {
+          "path": "uttarakhand-nanda-devi-jagar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 143854,
+          "sha256": "0d5c3fd768306784d03541a88b382b07cd16863ccf5f038a0ab58212f58a451e"
+        },
+        {
+          "path": "uttarakhand-nanda-devi-jagar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 488428,
+          "sha256": "01a5d71f9978fd2748660356a75f05192a2ce4b720888975ec2de5b1ddf77cdc"
+        }
+      ]
+    },
+    {
+      "catalogue": "naina-devi-bilaspur",
+      "title": "Naina Devi (Bilaspur)",
+      "catalogue_label": "NAINA DEVI / BILASPUR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living-face personification of Shri Naina Devi, prominent eyes inspired by the documented sacred pindi; not a literal shrine image.",
+      "iconography_references": [
+        "https://srinainadevi.com/important-places-at-temple-site/",
+        "https://srinainadevi.com/mythology-legends/"
+      ],
+      "original_sha256": "a2cb6b8043217fd4f7e045b64afe7558fb1f0611a3e63ce8003e4ae617c31e7a",
+      "responsive_assets": [
+        {
+          "path": "naina-devi-bilaspur-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24000,
+          "sha256": "e4736adf70139918640c81dc8f5699b25dc14fe18bd42a18b283ea9ca8ebeddf"
+        },
+        {
+          "path": "naina-devi-bilaspur-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 166130,
+          "sha256": "ab7a8cfe2260980b97d680af5230f8cb55052ccead0ab70a4d209f7241701bcd"
+        },
+        {
+          "path": "naina-devi-bilaspur-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 564106,
+          "sha256": "07ffcadc224b8a0ef8c677176be3ac46aa850049c0a089f3918be7644294f1a8"
+        }
+      ]
+    },
+    {
+      "catalogue": "danteshwari-bastar",
+      "title": "Danteshwari Devi (Bastar)",
+      "catalogue_label": "DANTESHWARI / BASTAR",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living artistic personification of Bastar Shakti tradition, two-hand protection/lotus symbolic and not exact idol.",
+      "iconography_references": [
+        "https://www.maadanteshwari.in/about-history",
+        "https://bastar.gov.in/en/tourism/places-of-interest/"
+      ],
+      "original_sha256": "b8f31560e343b51cb5b50500dcb75351ffa954fd804f8fffce5a98c5e2f8a16a",
+      "responsive_assets": [
+        {
+          "path": "danteshwari-bastar-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16588,
+          "sha256": "cd9ad29fa7f2cb13b7ab5875f37b1263f6a05ce4a9070f2024a9f8a09647fce9"
+        },
+        {
+          "path": "danteshwari-bastar-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 105254,
+          "sha256": "10fd94e3d63037d6849d1fd3e0a53e3a3d2611d768790657c268a663c6fc4ed5"
+        },
+        {
+          "path": "danteshwari-bastar-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 331296,
+          "sha256": "53f5d222e442871b89ec9ec77a50d2bf9a8025f695924c82cce3a820b7a53309"
+        }
+      ]
+    },
+    {
+      "catalogue": "bamleshwari-dongargarh",
+      "title": "Bamleshwari Devi (Dongargarh)",
+      "catalogue_label": "BAMLESHWARI / DONGARGARH",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living artistic personification of Dongargarh hilltop Shakti; two-hand protection/lotus symbolic, not exact idol.",
+      "iconography_references": [
+        "https://www.incredibleindia.gov.in/en/chhattisgarh/rajnandgaon/maa-bamleshwari-devi-temple",
+        "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/"
+      ],
+      "original_sha256": "89e7fec879f2c72b47b54c99217124152683f7fc6933a209bfd52839cbfe5c36",
+      "responsive_assets": [
+        {
+          "path": "bamleshwari-dongargarh-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21818,
+          "sha256": "13345138f47d15378fd9543c3329c90c3d9d13552554b895d79729e8bd3a62d4"
+        },
+        {
+          "path": "bamleshwari-dongargarh-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 150406,
+          "sha256": "f86fe33c777b24984c48bc5da3dc8edb88bca355197b7276a570ad9ea2e28c89"
+        },
+        {
+          "path": "bamleshwari-dongargarh-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 496950,
+          "sha256": "1b53a98159e4af2ed207590a45b31a79ec05a1cc4b33da5bb302519857dd887f"
+        }
+      ]
+    },
+    {
+      "catalogue": "yogeshwari-devi-ambajogai-kuladevi",
+      "title": "Yogeshwari Devi (Ambajogai)",
+      "catalogue_label": "YOGESHWARI DEVI / AMBAJOGAI KULADEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living maternal darshan interpretation of Ambajogai Yogeshwari; hands concealed rather than invented.",
+      "iconography_references": [
+        "https://maharashtratourism.gov.in/temple/ambajogai/",
+        "https://beed.gov.in/en/tourist-place/yogeshwari-mata-mandir/"
+      ],
+      "original_sha256": "f20adf4ee62f427e4db96bda945f8b6a5cecdc4454aa764d3fa2f339c1251641",
+      "responsive_assets": [
+        {
+          "path": "yogeshwari-devi-ambajogai-kuladevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20184,
+          "sha256": "460eff7ce8bee9cc2ee408920aca818d1f0ac82a16b486b032c216927b74b154"
+        },
+        {
+          "path": "yogeshwari-devi-ambajogai-kuladevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 134766,
+          "sha256": "458216a291321a3b6d20cdaa85b42c04fa30908190b02d17d702c7cd6fc0a870"
+        },
+        {
+          "path": "yogeshwari-devi-ambajogai-kuladevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 507710,
+          "sha256": "65cdfa6f966f5230a6701d480019c84febee22d8a592aecd12b99ccfeab80795"
+        }
+      ]
+    },
+    {
+      "catalogue": "kalubai-devi-mandhardevi",
+      "title": "Kalubai Devi (Mandhardevi)",
+      "catalogue_label": "KALUBAI DEVI / MANDHARDEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living maternal darshan interpretation of Mandhardevi Kalubai; regional dress and sacred setting, hands concealed.",
+      "iconography_references": [
+        "https://www.satara.gov.in/en/tourist-place/wai-taluka/",
+        "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/SATARA/places_Mandhardev.html"
+      ],
+      "original_sha256": "3416ac2747f5e53885c2c5e8cdb1eed037a10f50e17a691de3de14f0648bfa89",
+      "responsive_assets": [
+        {
+          "path": "kalubai-devi-mandhardevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22928,
+          "sha256": "a40bf73d59de099aa55afe44911f25e44cee2e58f974491c0c74665f5f8fea8d"
+        },
+        {
+          "path": "kalubai-devi-mandhardevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 152646,
+          "sha256": "933dcbebd7bffee8e51be103bb55d9dda97dc757a2b97da4e8dd0d2f6c427406"
+        },
+        {
+          "path": "kalubai-devi-mandhardevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 511816,
+          "sha256": "44b481d71f12c43aeda8550dba0a8803c52a71e767a2f7b1eb3aebbad44f1c2d"
+        }
+      ]
+    },
+    {
+      "catalogue": "mohata-devi-pathardi",
+      "title": "Mohata Devi (Pathardi)",
+      "catalogue_label": "MOHATA DEVI / PATHARDI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living maternal darshan interpretation of Mohata Renuka Mata; hands concealed, not exact self-manifested idol.",
+      "iconography_references": [
+        "https://amc.gov.in/wp-content/uploads/2024/05/Nagar-Historical-English.pdf#page=29",
+        "https://ahilyanagar.maharashtra.gov.in/en/tourist-place/mohata-devi-2/"
+      ],
+      "original_sha256": "1e9f54b82daff3164dabc07f6279f57d88541d72340854c933ba8e2fdb23b651",
+      "responsive_assets": [
+        {
+          "path": "mohata-devi-pathardi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18990,
+          "sha256": "7b1a19da4e4257f631a35a13632f7ef1e0ca894b7bc164652943c403e09102cf"
+        },
+        {
+          "path": "mohata-devi-pathardi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 126556,
+          "sha256": "bc0cb688eff6d023fda8be5ed2454538ab1dd1b78d4a8189098129bdb1e67af2"
+        },
+        {
+          "path": "mohata-devi-pathardi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 427534,
+          "sha256": "9603b1661fd2e30de961a699288932f9696d1c6f9efe8afd93457f3b9f0847a3"
+        }
+      ]
+    },
+    {
+      "catalogue": "tiruvuttarakosamangai-mangaleswari",
+      "title": "Mangaleswari (Uthirakosamangai)",
+      "catalogue_label": "TIRUVUTTARAKOSAMANGAI MANGALESWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living two-arm lotus-and-protection consort-goddess artistic interpretation, not exact shrine idol.",
+      "iconography_references": [
+        "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=35905",
+        "https://hrce.tn.gov.in/hrcehome/history.php?tid=35905"
+      ],
+      "original_sha256": "170450b8c7f3d4e89819e92f2bd2871cddd5928be8a54b30ac1e82e8f167dbc1",
+      "responsive_assets": [
+        {
+          "path": "tiruvuttarakosamangai-mangaleswari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20012,
+          "sha256": "3afc204f56f9e5ea44da587a6a9835dbc7aa344d93d48171ebc7dd3a86b4baff"
+        },
+        {
+          "path": "tiruvuttarakosamangai-mangaleswari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 124318,
+          "sha256": "488d73837c2620e2550b4cee44e54abcbe91c173bae04438e22d0e35b92b2415"
+        },
+        {
+          "path": "tiruvuttarakosamangai-mangaleswari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 430718,
+          "sha256": "470edefca36eb9b18b2ca72db3853735546edb8f05fdd101a5de2c19ba1c4b6b"
+        }
+      ]
+    },
+    {
+      "catalogue": "kantimati-amman-tirunelveli",
+      "title": "Kanthimathi Amman",
+      "catalogue_label": "KANTIMATI AMMAN / TIRUNELVELI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Standing living regional consort portrait with lotus and pendant hand; source-inspired, not exact shrine photograph.",
+      "iconography_references": [
+        "https://tvlnellaiapparkanthimathiamman.hrce.tn.gov.in/hrcehome/history.php?tid=37881",
+        "https://shrisainathmaharajtrust-sharing.blogspot.com/2022/05/sri-thirunellaiappar-kovil-at.html"
+      ],
+      "original_sha256": "a5a1633486dd69c42ce33db68877257e3c116e53e2e40813554be61c77858f49",
+      "responsive_assets": [
+        {
+          "path": "kantimati-amman-tirunelveli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20470,
+          "sha256": "2aa21c5e373085e16df3e9985468b46f3baccdb1bda5f8dc9b586f5aa2d54c4e"
+        },
+        {
+          "path": "kantimati-amman-tirunelveli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 135926,
+          "sha256": "57dccccdaa54d966ab24b2024d6201d203c0bb89571613ea477036fbbf98ab7a"
+        },
+        {
+          "path": "kantimati-amman-tirunelveli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 445054,
+          "sha256": "7d872efb8bac32bfd594e4e750d73846247e803bfdf1a598f74fa15bba53c4c7"
+        }
+      ]
+    },
+    {
+      "catalogue": "huligemma-devi-huligamba",
+      "title": "Huligemma Devi (Huligi)",
+      "catalogue_label": "HULIGEMMA DEVI / HULIGAMBA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Living darshan portrait of Huligemma as Renuka Yellamma aspect; hands concealed rather than invented.",
+      "iconography_references": [
+        "https://koppal.nic.in/en/tourist-place/huligemma-temple-huligi/",
+        "https://itms.kar.nic.in/hrcehome/history.php?tid=93"
+      ],
+      "original_sha256": "a734ab0699c3ff0b9d688e37a69158f01ab845378ac152fdfde46a6fda4c535b",
+      "responsive_assets": [
+        {
+          "path": "huligemma-devi-huligamba-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21894,
+          "sha256": "c350bc82ec9223bab09ddebcf37f3d49e66da2e0e8632b1e18398723f5f35e64"
+        },
+        {
+          "path": "huligemma-devi-huligamba-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 130060,
+          "sha256": "9927150243139bd2efaa05cbee65305b1fbcc4a79d80f6673ee433888451a4f0"
+        },
+        {
+          "path": "huligemma-devi-huligamba-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 447646,
+          "sha256": "e083c12914fb00c6b0f5e2dedd6efd6eafd7b948115f76bad6222cfa658b6c32"
+        }
+      ]
+    },
+    {
+      "catalogue": "jayanti-shaktipeeth-nartiang",
+      "title": "Jayanti Durga (Nartiang)",
+      "catalogue_label": "JAYANTI SHAKTIPEETH / NARTIANG",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional Jayanti Durga artistic four-arm variation; owner-approved lower-left shield replaces traditional downward varada, lower-right protection.",
+      "iconography_references": [
+        "https://www.incredibleindia.gov.in/en/meghalaya/shillong/the-monoliths-and-old-tales-of",
+        "https://www.vedantabharati.org/shaankara-jyoti-prakasha/locations/loc-jayanti-shakti-peeth-nartiang"
+      ],
+      "original_sha256": "19c27af42dad618e83cdc7d035c09c6da8d3e17a0e8a071c3293d9db009edcb5",
+      "responsive_assets": [
+        {
+          "path": "jayanti-shaktipeeth-nartiang-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26368,
+          "sha256": "d2c37cb3d564bd680a8384059cbee080d51b5c91a9d6b56519337b468903bea1"
+        },
+        {
+          "path": "jayanti-shaktipeeth-nartiang-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 171960,
+          "sha256": "a5776f475590716342c2ef98af917b1c2d61b8e4e701cee3cc066bc9288a22b4"
+        },
+        {
+          "path": "jayanti-shaktipeeth-nartiang-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 536202,
+          "sha256": "ca8fc09ae1b8c00cb8a8f143d30f2c66a6eab3cb708a35d7a67c1914759e7529"
+        }
+      ]
+    },
+    {
+      "catalogue": "katyayani",
+      "title": "Katyayani",
+      "catalogue_label": "KATYAYANI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Distinct general Katyayani entry, living lion-associated four-arm form; owner-approved lower-left upright trident replaces traditional downward varada; sword and lotus retained.",
+      "iconography_references": [
+        "https://culturalsamvaad.com/wp-content/uploads/2024/10/Nava-Durga-9-forms-of-Goddess-Durga-Cultural-Samvaad.pdf#page=8",
+        "https://www.drikpanchang.com/hindu-goddesses/parvati/durga/navdurga-katyayani.html"
+      ],
+      "original_sha256": "4c07d346545718f728a40d90ee0dab38492ff5db8fc51a1c67542ddd470054aa",
+      "responsive_assets": [
+        {
+          "path": "katyayani-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23232,
+          "sha256": "e0d699ce78f8b54ff7a4eaa6f93f4be9f6033cb766f2adfe25af41418633ab8b"
+        },
+        {
+          "path": "katyayani-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 144972,
+          "sha256": "d3f8ade53d7ac2752c8cddd3269966afcaae8484f7027367692f39f94d96ab6d"
+        },
+        {
+          "path": "katyayani-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 483310,
+          "sha256": "3d4fcf0a28cdd23b95cdbf3800cbaac82d12a9178768a75eb9d4caaaaecad969"
+        }
+      ]
+    },
+    {
+      "catalogue": "parashakti",
+      "title": "Parashakti",
+      "catalogue_label": "PARASHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Devi Bhagavata-inspired supreme World Mother with noose and goad; owner-approved lotus replaces lower-left varada, upright right protection; not exact prescribed iconography.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/hinduism/book/devi-bhagavata-purana/d/doc57422.html",
+        "https://www.anantasatsang.org/scripture/radha-bhakti/devi-bhagavata/seventh-skandha-chapter-030"
+      ],
+      "original_sha256": "3e6a3747526354d9238910b3428de09e0e8a09499c00d8950e3231607049b411",
+      "responsive_assets": [
+        {
+          "path": "parashakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19170,
+          "sha256": "f6544bba7d9f37314b9c98bfc6502a2188eb160ee0f1d3a4ebd4928ae158036d"
+        },
+        {
+          "path": "parashakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 123204,
+          "sha256": "625084ae5abcdcfec90a13e8b40a1373069320607e9dad5a87548078c731152c"
+        },
+        {
+          "path": "parashakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 394160,
+          "sha256": "94c2ec61782369addeec99324503f0208b2030996eaefb71335802ece2c2015c"
+        }
+      ]
+    },
+    {
+      "catalogue": "devi-shakti",
+      "title": "Devi / Shakti",
+      "catalogue_label": "DEVI / SHAKTI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "General Devi/Shakti collective symbolic portrait with lion, upright trident, lotus and shield; one upright protection hand, not specific Mahatmya 18-arm form.",
+      "iconography_references": [
+        "https://www.britishmuseum.org/sites/default/files/2020-09/Tantra_enlightenment_to_revolution_large_print_guide_web.pdf#page=24",
+        "https://devimahatmyam.aurobharati.in/"
+      ],
+      "original_sha256": "014d509767a3db314072491ef3baed5012d9389b27e21c2b904655814ecfe75b",
+      "responsive_assets": [
+        {
+          "path": "devi-shakti-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 24092,
+          "sha256": "c4cecbc71966f0687faa37ff94b150aa61edbea18583c5e890688fd9788d5425"
+        },
+        {
+          "path": "devi-shakti-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 153158,
+          "sha256": "42fe6ee37994caf6649221efa870d5a14a941f42426743361b396f4dc35e59a6"
+        },
+        {
+          "path": "devi-shakti-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 535872,
+          "sha256": "a77da20b7f53bcda7da35ba5290226d9d1a96711cd850dd280de8645e1b4e5f5"
+        }
+      ]
+    },
+    {
+      "catalogue": "dakshina-devi",
+      "title": "Dakshina Devi",
+      "catalogue_label": "DAKSHINA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Devi Bhagavata-inspired living Dakshina with golden silk and Malati braid, symbolic gift offering; no claim of prescribed hand attributes.",
+      "iconography_references": [
+        "https://verseandplace.com/read/devi-bhagavata/262",
+        "https://eternalraga.com/en/scriptures/puranas/devi-bhagavatam/9/45"
+      ],
+      "original_sha256": "81fdf3aef734b244d0546cb418d19055fb145e3c40d4cbc418b659d7a48971d1",
+      "responsive_assets": [
+        {
+          "path": "dakshina-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19046,
+          "sha256": "e7f90e85c1a080ba395d9e592bce7bc3e29d4a4ccae6194f4b8d3742dd1ecd7b"
+        },
+        {
+          "path": "dakshina-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 114860,
+          "sha256": "ee629ee395ca34211fd2cc81e80ff6d86b307af2124e0c6cd72f52876b3df9b9"
+        },
+        {
+          "path": "dakshina-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 372778,
+          "sha256": "37ef3d6b9f2c433c18283223c3e11995cf5b0fd030c74199597dad3059648078"
+        }
+      ]
+    }
+  ]
+}

@@ -32,16 +32,16 @@ class DeityBrowseMarkup(unittest.TestCase):
 
     def test_26_december_accepted_portraits_in_compiled_gallery(self):
         import json
-        manifests = [json.loads((ROOT / "data" / name).read_text()) for name in ("deity-artwork-approved-2026-12-26.json", "deity-artwork-approved-2026-12-26-batch2.json", "deity-artwork-approved-2026-12-26-batch3.json", "deity-artwork-approved-2026-12-26-batch4.json")]
-        self.assertEqual([len(m["portraits"]) for m in manifests], [25, 24, 25, 25])
+        manifests = [json.loads((ROOT / "data" / name).read_text()) for name in ("deity-artwork-approved-2026-12-26.json", "deity-artwork-approved-2026-12-26-batch2.json", "deity-artwork-approved-2026-12-26-batch3.json", "deity-artwork-approved-2026-12-26-batch4.json", "deity-artwork-approved-2026-12-26-batch5.json")]
+        self.assertEqual([len(m["portraits"]) for m in manifests], [25, 24, 25, 25, 25])
         site = ROOT / "site"
         gallery = site / "tools/art-gallery"
         category = site / "categories/01-deities-sub-deities-and-divine-forms"
         gallery_html = (gallery / "index.html").read_text(encoding="utf-8")
         category_html = (category / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 248)
+        self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 273)
         self.assertEqual(len(re.findall(r'id="deity-card-[^"]+"', category_html)), 348)
-        self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 100)
+        self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 75)
         for row in [row for manifest in manifests for row in manifest["portraits"]]:
             slug = row["catalogue"]
             gallery_card = re.search(rf'<figure id="gallery-card-{re.escape(slug)}".*?</figure>', gallery_html, re.S)
