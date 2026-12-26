@@ -318,20 +318,23 @@
     };
     if (edition && image) {
       let observer;
-      function showEdition(announce) {
+      function showEdition(announce, explicit = false) {
         observer?.disconnect();
         const option = edition.selectedOptions[0];
         if (!option?.dataset.artSrc || !option.dataset.artAlt) return;
         image.alt = option.dataset.artAlt;
+        // A visitor choosing or focusing the viewer needs the selected image now.
+        // Passive page entry still uses the original lazy loading boundary.
+        if (explicit) image.loading = 'eager';
         if (image.getAttribute('src') !== option.dataset.artSrc) {
           image.setAttribute('src', option.dataset.artSrc);
           requestAnimationFrame(center);
         }
         if (announce) status.textContent = `${option.textContent.trim()} selected. Artwork zoom ${scale.value}%.`;
       }
-      edition.addEventListener('change', () => showEdition(true));
-      scale.addEventListener('focus', () => showEdition(false));
-      stage.addEventListener('focus', () => showEdition(false));
+      edition.addEventListener('change', () => showEdition(true, true));
+      scale.addEventListener('focus', () => showEdition(false, true));
+      stage.addEventListener('focus', () => showEdition(false, true));
       if ('IntersectionObserver' in window) {
         observer = new IntersectionObserver(entries => {
           if (entries.some(entry => entry.isIntersecting)) showEdition(false);

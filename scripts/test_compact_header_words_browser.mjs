@@ -3,6 +3,7 @@
    Tests the actual built HTML/CSS/JS, no injected CSS or mocked translations.
    Guest context only, no auth, external network or PWA installation. */
 import assert from "node:assert/strict";
+import {captureResponsiveFailure} from "./qa-responsive-evidence.mjs";
 import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
@@ -36,6 +37,8 @@ const url = origin+prefix+"tools/";
 const widths = (process.env.HDC_HEADER_WIDTHS || "320,390,768,844,1440").split(",").map(Number);
 const languages = (process.env.HDC_HEADER_LANGS || "en,hi,mr,gu,bn,pa,te,kn,ml,ta").split(",");
 const sizes = (process.env.HDC_HEADER_SIZES || "0,3").split(",").map(Number);
+const display=process.env.HDC_HEADER_DISPLAY||"";
+assert(["","light","dark"].includes(display));
 const A = ".hdc-header .abp-a11y-btn";
 const SEARCH = '.hdc-header label.md-header__button[for="__search"]';
 const MENU = ".abp-menu-toggle";
@@ -116,9 +119,11 @@ const press = async(p,loc)=>{await loc.focus();await p.keyboard.press("Enter");}
 const activate=async(loc,touch)=>touch?loc.tap():loc.click();
 async function changeLanguage(p,test){
   const next=test.lang==="en"?(test.width===1440?"ta":"ml"):"en";
-  // Actual picker, opened in compact directory or directly from desktop.
-  if(test.width<960){await activate(p.locator(MENU),test.touch);await menuOpen(p);}
-  const picker=p.locator(".abp-language-btn:visible").first();
+  // The directory uses its own 1200px/short-touch breakpoint; Material
+  // search becomes desktop at 960px. Exercise the actual language location.
+  const directoryMode=await p.evaluate(()=>matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches);
+  if(directoryMode){await activate(p.locator(MENU),test.touch);await menuOpen(p);}
+  const picker=p.locator(directoryMode?".hdc-mobile-utilities .abp-language-btn:visible":".hdc-header .abp-language-btn:visible").first();
   await picker.waitFor({state:"visible"});
   await activate(picker,test.touch);
   const dialog=p.locator(".abp-language-dialog[open]");
@@ -199,20 +204,24 @@ async function runBatch(width, batch, touch, doActions){
         const test={width,lang,size,touch};
         const c=await browser.newContext({viewport:{width,height:width===844?390:800},
           hasTouch:touch,isMobile:width<960,reducedMotion:"reduce",serviceWorkers:"block"});
+        let p;
         try{
           // Persisted preferences are legitimate page inputs, not mocked UI.
-          await c.addInitScript(({lang,size})=>{
+          await c.addInitScript(({lang,size,display})=>{
+            if(display)localStorage.setItem("dhc-blend-display",display);
             localStorage.setItem("abp-language",lang);
             localStorage.setItem("abp-a11y",JSON.stringify({text:size,contrast:Boolean(size)}));
-          },{lang,size});
+          },{lang,size,display});
           await c.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
-          const p=await c.newPage();
+          p=await c.newPage();
           assert((await p.goto(url,{waitUntil:"domcontentloaded"})).ok(),"built Tools page returned 200");
-          await ready(p,lang);await geometry(p,test);geometryCount++;
+          await ready(p,lang);
+          if(display)assert.equal(await p.locator("body").getAttribute("data-md-color-scheme"),display==="dark"?"abp-dark":"abp-light");
+          await geometry(p,test);geometryCount++;
           if(doActions&&(width<960?size===3&&["en","ml"].includes(lang):["en","ta"].includes(lang))){
             await actions(p,test);actionsCount++;
           }
-        }finally{await c.close();}
+        }catch(e){await captureResponsiveFailure(p,"header-"+width+"-"+lang+"-"+size+"-"+(display||"default"),e);throw e;}finally{await c.close();}
       }
     }
   }finally{await browser?.close();}

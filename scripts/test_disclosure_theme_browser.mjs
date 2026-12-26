@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {captureResponsiveFailure} from './qa-responsive-evidence.mjs';
 const {chromium}=createRequire(path.join(process.cwd(),'package.json'))(process.env.HDC_PLAYWRIGHT||'playwright');
 const out=process.argv[2]||'/tmp/dhc-disclosure-integrated';
 await mkdir(out,{recursive:true});
@@ -31,6 +32,7 @@ try{
  for(let i=0;i<configs.length;i+=2){
   await Promise.all(configs.slice(i,i+2).map(async({w,mode})=>{
    const p=await b.newPage({viewport:{width:w,height:900},hasTouch:w<768,isMobile:w<768,deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce',forcedColors:mode.startsWith('forced')?'active':'none',colorScheme:mode==='forced-dark'?'dark':'light'});
+   try{
    await p.addInitScript(mode=>{localStorage.setItem('dhc-blend-display',mode==='soft'||mode==='high-soft'?'light':'dark');if(mode.startsWith('high'))localStorage.setItem('abp-a11y',JSON.stringify({contrast:true}))},mode);
    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
    for(const route of ['find/','tools/','library/','panchang/','hindu-calendar/','date-converter/']){
@@ -105,8 +107,10 @@ try{
     if(route==='date-converter/'||route==='hindu-calendar/')for(const d of await p.locator('details.abp-location-manual').all())if(await d.locator(':scope>summary').isVisible())await verify(d);
     await verify(p.locator('.hdc-share-kit>details').first());
    }
-   await p.close();console.log('PASS',w,mode);
+   console.log('PASS',w,mode);
+   }catch(e){await captureResponsiveFailure(p,'disclosure-'+w+'-'+mode,e);throw e;}finally{await p.close();}
   }));
+  await writeFile(path.join(out,'results.json'),JSON.stringify(all));
  }
  await writeFile(path.join(out,'results.json'),JSON.stringify(all));
  assert.ok(all.length>=configs.length*15,'Expected targeted disclosure inventory is present');

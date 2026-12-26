@@ -404,6 +404,7 @@ jobs:
         with:
           enable-cache: true
       - name: Build the approved Living Light site and verify real route handoffs
+        id: living-light-standard
         env:
           SITE_URL: https://ashishbharani.github.io/devotional/
           HDC_PRACTICE_PREVIEW: '1'
@@ -498,6 +499,87 @@ jobs:
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_living_motion_tools.mjs
           node scripts/test_dhc_practice_companions.mjs
+      - name: Verify supplemental audit scope
+        id: responsive-scope
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/phase2-responsive-layout' && steps.living-light-standard.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$HDC_QA_BASE" = 4d7e30a9a648946e0f4a6aa32bdfa89d3c26f2d5
+          mkdir -p work/responsive-qa
+          printf 'base=%s\nhead=%s\ncheckout=%s\n' "$HDC_QA_BASE" "$HDC_QA_HEAD" "$GITHUB_SHA" > work/responsive-qa/exact-identity.txt
+      - name: Expanded header widths and ten languages
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_HEADER_WIDTHS: '320,360,375,390,414,430,600,768,820,844,1024,1280,1440,1536,1920,2560'
+          HDC_HEADER_LANGS: 'en,hi,mr,gu,bn,pa,te,kn,ml,ta'
+          HDC_HEADER_SIZES: '0,3'
+          HDC_HEADER_DISPLAY: 'light'
+        run: |
+          set -euo pipefail
+          node scripts/test_compact_header_words_browser.mjs 2>&1 | tee work/responsive-qa/header-light.log
+      - name: Targeted dark header geometry and language
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_HEADER_WIDTHS: '320,390,768,1440'
+          HDC_HEADER_LANGS: 'en,hi,mr,gu,bn,pa,te,kn,ml,ta'
+          HDC_HEADER_SIZES: '0,3'
+          HDC_HEADER_DISPLAY: 'dark'
+        run: |
+          set -euo pipefail
+          node scripts/test_compact_header_words_browser.mjs 2>&1 | tee work/responsive-qa/header-dark.log
+      - name: Expanded responsive accessibility matrix
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_A11Y_WIDTHS: '320,360,375,390,414,430,600,768,820,1024,1280,1440,1536,1920,2560'
+        run: |
+          set -euo pipefail
+          node scripts/test_post_audit_accessibility_browser.mjs 2>&1 | tee work/responsive-qa/accessibility.log
+      - name: Disclosure semantics theme and forced colors
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_DISCLOSURE_WIDTHS: '320,390,768,1440'
+          HDC_DISCLOSURE_MODES: 'soft,dark,high,high-soft,forced,forced-dark'
+        run: |
+          set -euo pipefail
+          node scripts/test_disclosure_theme_browser.mjs work/responsive-qa/disclosure 2>&1 | tee work/responsive-qa/disclosure.log
+      - name: Bounded family geometry and landscape reflow
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+        run: |
+          set -euo pipefail
+          node scripts/test_responsive_family_geometry_browser.mjs 2>&1 | tee work/responsive-qa/family.log
+      - name: Preserve expanded qualification receipts and failure screenshots
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'fix/phase2-responsive-layout' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: expanded-responsive-qa-${{ github.sha }}
+          path: work/responsive-qa/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Explain problems in plain language
         if: failure()
         shell: bash
