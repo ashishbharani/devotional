@@ -229,3 +229,10 @@ html.abp-hc .abp-navigation { background: var(--abp-paper); color: var(--abp-ink
   grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(54px,1.24fr) minmax(44px,1fr);
  }
 }
+
+/* Material desktop search starts at 960px, not 1200px. Keep the target comfortable throughout. */
+@media(min-width:960px) and (max-width:1199px){
+ .hdc-header .md-search__form,.hdc-header .md-search__input{min-block-size:44px}
+ .hdc-header .md-search__input{min-inline-size:44px}
+ .hdc-header .md-search__icon{top:11px}
+}

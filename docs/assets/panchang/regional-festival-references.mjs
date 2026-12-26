@@ -1,11 +1,25 @@
-// Jan 2027 published references, deliberately distinct from astronomical and ritual rules.
-// Source review: 2026-12-24. No new timing, calendar event, location inference, or network request.
+// Jan and Apr 2027 published references, deliberately distinct from astronomical and ritual rules.
+// Source review: 2026-12-24 and 2026-12-26. No new timing, calendar event, location inference, or runtime network request.
 import { INDIAN_CITIES } from "./settings.mjs";
 
 const source = (label, url, locator, reviewedOn = "2026-12-24") =>
   Object.freeze({ label, url, locator, reviewedOn });
 const imd = (row) => source("IMD Rashtriya Panchanga — festivals",
   "https://packolkata.imd.gov.in/panchang/en/festivals", "Row " + row);
+const imdDec26 = (row) => source("IMD Rashtriya Panchanga — festivals",
+  "https://packolkata.imd.gov.in/panchang/en/festivals", "Row " + row, "2026-12-26");
+const tamilHolidayDec26 = (page, entry) => source("Tamil Nadu Gazette — civil holiday corroboration only",
+  "https://stationeryprinting.tn.gov.in/extraordinary/2026/437_Ex_II_1_2026.pdf#page=" + page,
+  "G.O.Ms. 613, 6 Oct 2026; annexure entry " + entry, "2026-12-26");
+const delhiHoliday = source("Delhi GAD 2027 restricted holiday schedule — civil date only",
+  "https://gad.delhi.gov.in/sites/default/files/gad/circulars-orders/holidays_2027_gnctd_1.pdf#page=2",
+  "Page 2; restricted holidays entry 13 (11 Dec 2026)", "2026-12-26");
+const assamBohag = source("Assam GAD 2027 holiday notification — civil date only",
+  "https://gad.assam.gov.in/sites/default/files/public_utility/Holiday%20List%202027%20Assam.pdf#page=3",
+  "Pages 1 and 3; office holiday entries 11–13 and N.I. Act entries 5–7", "2026-12-26");
+const thaiPoosam = source("Drik Panchang — Chennai Thai Poosam published date",
+  "https://www.drikpanchang.com/festivals/thaipusam/tamil-thaipusam-date.html?geoname-id=1264527&year=2027",
+  "Chennai · 22 January 2027", "2026-12-26");
 const imdCalendar = source("IMD Rashtriya Panchanga — regional month tables",
   "https://packolkata.imd.gov.in/panchang/en/regional-calendars", "Tamil Nadu and Kerala");
 const chennai = source("Reviewed 2027 Chennai calendar (existing site reference)",
@@ -50,6 +64,26 @@ const rows = [
   { id: "pongal-2027-chennai-kaanum-pongal", date: "2027-01-17", region: "IN-TN", name: "Kaanum Pongal",
     locality: "Chennai, Tamil Nadu (reviewed city reference)", cities: ["chennai"],
     aliases: ["Kaanum Pongal", "Kanum Pongal"], sources: [kaanum] },
+  // These four additions are a civil-date reference cohort, not ritual rules.
+  // Vishu remains unresolved: IMD row 94 lists Apr 14; the Kerala government
+  // 2027 diary (first draft, p.183) lists Apr 15. No definitive marker pending
+  // final Kerala-local source and convention review. See https://gad.kerala.gov.in/sites/default/files/inline-files/diary27.pdf#page=183.
+  { id: "imd-2027-01-22-thai-poosam-tn", date: "2027-01-22", region: "IN-TN", name: "Thai Poosam",
+    locality: "Chennai, Tamil Nadu (published regional civil-date reference)", cities: ["chennai"],
+    note: "The cited calendars identify the published festival date. No local puja time or independent ritual rule is asserted.",
+    aliases: ["Thai Poosam", "Thaipusam", "Thai Pusam", "Tai Poosam"], sources: [imdDec26(70), tamilHolidayDec26(1, 5), thaiPoosam] },
+  { id: "imd-2027-04-14-vaisakhi-dl", date: "2027-04-14", region: "IN-DL", name: "Vaisakhi",
+    locality: "Delhi (published regional civil-date reference)", cities: ["delhi"],
+    note: "IMD includes Delhi in its regional description; Delhi's restricted-holiday schedule corroborates the civil date, not a calculated ritual time.",
+    aliases: ["Vaisakhi", "Vaishakhi", "Baisakhi"], sources: [imdDec26(94), delhiHoliday] },
+  { id: "imd-2027-04-14-tamil-new-year-tn", date: "2027-04-14", region: "IN-TN", name: "Tamil New Year's Day",
+    locality: "Chennai, Tamil Nadu (published regional civil-date reference)", cities: ["chennai"],
+    note: "IMD and Tamil Nadu's gazette agree on the published date. No calculated ritual time is asserted.",
+    aliases: ["Tamil New Year's Day", "Tamil New Year", "Puthandu", "Meshadi"], sources: [imdDec26(94), tamilHolidayDec26(2, 11)] },
+  { id: "imd-2027-04-15-bohag-bihu-as", date: "2027-04-15", region: "IN-AS", name: "Bohag Bihu",
+    locality: "Guwahati, Assam (published regional civil-date reference)", cities: ["guwahati"],
+    note: "IMD lists Apr 15. Assam’s office-closure and N.I. Act holiday schedules cover Apr 14–16, including Apr 15 (1 Bohag). These civil dates do not create extra calculated ritual markers.",
+    aliases: ["Bohag Bihu", "Bahag Bihu", "Rongali Bihu"], sources: [imdDec26(95), assamBohag] },
 ];
 const REFERENCES = Object.freeze(rows.map((row) => Object.freeze({
   ...row, cities: Object.freeze(row.cities), aliases: Object.freeze(row.aliases),

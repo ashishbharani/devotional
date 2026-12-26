@@ -121,3 +121,15 @@
  .md-typeset .dhc-art-unified .dhc-deity-tile-link { color:LinkText; }
  .dhc-deity-pagination > button { border:1px solid ButtonText; color:ButtonText; background:ButtonFace; }
 }
+
+/* Reserve an entire row for the live page status, preserving words and equal controls. */
+@media(max-width:600px){
+ .dhc-deity-pagination{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ .dhc-deity-pagination>span{grid-column:1/-1;grid-row:2;overflow-wrap:normal;word-break:normal}
+ .dhc-deity-pagination>button{grid-row:1;min-width:0;overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:430px){
+ html:is(.abp-text-2,.abp-text-3,.abp-spacing) .dhc-deity-pagination{grid-template-columns:minmax(0,1fr)}
+ html:is(.abp-text-2,.abp-text-3,.abp-spacing) .dhc-deity-pagination>button,
+ html:is(.abp-text-2,.abp-text-3,.abp-spacing) .dhc-deity-pagination>span{grid-row:auto}
+}
