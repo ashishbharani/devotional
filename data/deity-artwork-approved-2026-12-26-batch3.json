@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "approval_date": "2026-12-26",
+  "previous_gallery_count": 198,
+  "previous_gallery_prefix_sha256": "7812397224b09bc15ee5abb9133bcd9f02188a6eb7eeccbc56758d1f82c80ec4",
+  "new_gallery_count": 223,
+  "category_one_catalogue_count": 348,
+  "portraits": [
+    {
+      "catalogue": "baan-mata-baneshwari-mata",
+      "title": "Baan Mata (Baneshwari)",
+      "catalogue_label": "BAAN MATA / BANESHWARI MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Mewar seated four-arm lotus form, goad, noose, bow and arrow; exact laterality artistic, no invented vehicle.",
+      "iconography_references": [
+        "https://banmataji.com/बाणमाताजी_आयुध/",
+        "https://www.eternalmewar.in/media/newsletter/templates/2024/nl242/vol242_8.html"
+      ],
+      "original_sha256": "7b60b81bfacf344ec754b19dd11265f2e44ca34db77fc93078a16af5c8561d1d",
+      "responsive_assets": [
+        {
+          "path": "baan-mata-baneshwari-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23348,
+          "sha256": "5540845760aa81f060421634755dacf7766e2c0533f6330f6a6c8879b8d72bc2"
+        },
+        {
+          "path": "baan-mata-baneshwari-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 149760,
+          "sha256": "d572af8d34594ceb2cc117b3724f84511d128d15fda5cd082e05ad086980c327"
+        },
+        {
+          "path": "baan-mata-baneshwari-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 495874,
+          "sha256": "68f48aac3cf8790befa45348a2c172833471b2d7f99174714c973ef7f8d5716c"
+        }
+      ]
+    },
+    {
+      "catalogue": "kedarnatha",
+      "title": "Kedarnatha",
+      "catalogue_label": "KEDARNATHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Shrine-inspired aniconic sacred hump-shaped stone, not an anthropomorphic Shiva or a photograph of restricted sanctum.",
+      "iconography_references": [
+        "https://www.uttarakhandtourism.gov.in/tourism-circuit-details/panch-kedar-circuit",
+        "https://badrinath-kedarnath.gov.in/AboutUs/shri-kedarnath.aspx"
+      ],
+      "original_sha256": "bb7aeeafa28991ce55fda6d1898084c8273d76fb9aace0afba06b49c115f6f77",
+      "responsive_assets": [
+        {
+          "path": "kedarnatha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23476,
+          "sha256": "0ae59d49f6601929752b9446adfb992e19ea2d09baa1fcd432f67a2ad3309220"
+        },
+        {
+          "path": "kedarnatha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 180464,
+          "sha256": "da785a0f6eeec24de5732c7cc5b7a2fa151d940a668b5f3b818a64ddb91747f4"
+        },
+        {
+          "path": "kedarnatha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 638396,
+          "sha256": "dd7f27dfc50aa5ffcbe09bcae9ee01f885a521b319397b1cde8ecab0b487e015"
+        }
+      ]
+    },
+    {
+      "catalogue": "vachhraj-vachhara-dada",
+      "title": "Vachhraj Dada",
+      "catalogue_label": "VACHHRAJ / VACHHARA DADA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Gujarati protective hero narrative and figurative shrine tradition: sword and reins, white horse.",
+      "iconography_references": [
+        "https://yappe.in/gujarat/bhavpara/jay-vachhraj-dada/2031278",
+        "https://thereadingcommons.com/folk-lore-notes-vol-igujarat/chapter-3/"
+      ],
+      "original_sha256": "fb44c893143d38f7c70eae5855df3d337a0b84c9824d2c101d14820943245eed",
+      "responsive_assets": [
+        {
+          "path": "vachhraj-vachhara-dada-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19358,
+          "sha256": "cd06fe22432daee2e818250225bc18f74281e436d90187d030563933b13c0e2d"
+        },
+        {
+          "path": "vachhraj-vachhara-dada-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 123494,
+          "sha256": "6162a615fcbf4319dd59406d40b7c0bc485a2947ca6b6d84dcf9bcc823929bd1"
+        },
+        {
+          "path": "vachhraj-vachhara-dada-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 408104,
+          "sha256": "f39cb43e671cb974c5f024f42b1401f142774370ee4789cdd510154ce47e8080"
+        }
+      ]
+    },
+    {
+      "catalogue": "amarnatha",
+      "title": "Amarnatha",
+      "catalogue_label": "AMARNATHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Natural sacred ice formation, original cave-inspired artwork not literal shrine photo.",
+      "iconography_references": [
+        "https://jksasb.nic.in/holy_shrine.html",
+        "https://anantnag.nic.in/tourist-place/amarnath/"
+      ],
+      "original_sha256": "5ea5c0ff9a97f0dcb648f91dbfd8668fa210b61bb5900cfc5d6d7e1f6c58d6ae",
+      "responsive_assets": [
+        {
+          "path": "amarnatha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 16696,
+          "sha256": "c7dd5dcbe6e4545b752b75922e7caf24c2bd32aa5506ded6007c08a47dc2e8ad"
+        },
+        {
+          "path": "amarnatha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 127962,
+          "sha256": "5500a759eee6f1cbce7018da4d7e51bc5f571951a672d5a5281e7ad800d8d2c0"
+        },
+        {
+          "path": "amarnatha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 455130,
+          "sha256": "5d6f02aa5e6b2d5767cde0c8cba32ed0fafd931a078a0a67efa43e68b898231f"
+        }
+      ]
+    },
+    {
+      "catalogue": "pochamma-thalli-pochamma-gramadevi",
+      "title": "Pochamma Thalli",
+      "catalogue_label": "POCHAMMA THALLI / POCHAMMA GRAMADEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Baddi Pochamma regional four-arm sculpture interpretation, trident, broom, ritual fire and drum, attendant child.",
+      "iconography_references": [
+        "https://ijrcs.org/wp-content/uploads/IJRCS201811014.pdf#page=3"
+      ],
+      "original_sha256": "6861c38a8547e84183a8858b97b64b818c351cc383f96d1295e2e0eddc783580",
+      "responsive_assets": [
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20314,
+          "sha256": "e42c49252a50fbee53cbda4803946fc24d7990357632c58f6eb0922adbc885e4"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 127968,
+          "sha256": "8bb2517273f6d17fdc75b2a554636aaa01985efade97dc2ce61ed8d925183c20"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 428962,
+          "sha256": "c8daa547b3a4000f785f38b22ceab6745ea3d51aa0b79e18aef5eb0e399b922a"
+        }
+      ]
+    },
+    {
+      "catalogue": "maisamma-mysamma-gramadevi",
+      "title": "Maisamma",
+      "catalogue_label": "MAISAMMA / MYSAMMA GRAMADEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Maisigandi regional four-arm shrine-inspired form, sword, trident, symbolic non-graphic bronze effigy, offering bowl, blue complexion.",
+      "iconography_references": [
+        "https://x.com/kishanreddybjp/status/1564565778804150272",
+        "https://www.manatelangana.news/tag/maisigandi-kadthal"
+      ],
+      "original_sha256": "05d0ed24e4d65385673041cf20a0055a4471274fda6f7d10a1977846c6fcf442",
+      "responsive_assets": [
+        {
+          "path": "maisamma-mysamma-gramadevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19914,
+          "sha256": "d08feb2d061e4cef33fe8deabeeaeee70d960b7565b86c168c57a545a8c9eedb"
+        },
+        {
+          "path": "maisamma-mysamma-gramadevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 122830,
+          "sha256": "b976f19489aade2b522ee3efb35530dadbeb1b18a9d1c05f9e3c81f02f0a0518"
+        },
+        {
+          "path": "maisamma-mysamma-gramadevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 415982,
+          "sha256": "b65a623c6d7cace5f5dee87a29297276d76396536c66a98d65a344ae3f703a99"
+        }
+      ]
+    },
+    {
+      "catalogue": "momai-mata-momai-maa",
+      "title": "Momai Mata",
+      "catalogue_label": "MOMAI MATA / MOMAI MAA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Kutch camel-mounted four-object artistic variant, sword, trident, lotus, shield.",
+      "iconography_references": [
+        "https://rcin.org.pl/dlibra/publication/59891/edition/43348",
+        "https://www.exoticindiaart.com/product/paintings/momai-maa-devi-of-gujerat-wl87/"
+      ],
+      "original_sha256": "8df7a0a431df6abd712bd59c0d2532450f0a3b9e37a2a5adf7e6dc8a6e33366e",
+      "responsive_assets": [
+        {
+          "path": "momai-mata-momai-maa-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19344,
+          "sha256": "5fcf8e1cafdc8e4b1503413b8d72b1b4ca31eeeca88a987ab30d802cec6aa1da"
+        },
+        {
+          "path": "momai-mata-momai-maa-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 129924,
+          "sha256": "d294cf80aa08b168b4c6bb1f2554937e47d4abbc86bf826592efa50a7c1b5b2b"
+        },
+        {
+          "path": "momai-mata-momai-maa-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 451936,
+          "sha256": "ca13d7ba8a7dab9f5b5a641696336657ae98786e138744feae83ce761ac6f100"
+        }
+      ]
+    },
+    {
+      "catalogue": "randal-mata-rannaa-devi",
+      "title": "Randal Mata (Rannadevi)",
+      "catalogue_label": "RANDAL MATA / RANNAA DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Named inscribed 1363 bronze regional form, two arms, citron and triple stalk lotus, reinterpretation in living human form.",
+      "iconography_references": [
+        "https://www.jnanapravaha.org/download/research/als05.pdf#page=10"
+      ],
+      "original_sha256": "22af2e18be6df25e1db8ff08d3818160afa108e8b2ed089d3dc505c24fdaab2d",
+      "responsive_assets": [
+        {
+          "path": "randal-mata-rannaa-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17190,
+          "sha256": "b1ebee62ac65838be20473b83dde0ba07ab26a409857522ed827675e0c6f53eb"
+        },
+        {
+          "path": "randal-mata-rannaa-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 103968,
+          "sha256": "fd3839af524f063f8a158f7fc1de30383d41589b940b002312f9bb390dbfc0a4"
+        },
+        {
+          "path": "randal-mata-rannaa-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 343068,
+          "sha256": "0e23909a653ff0810322491ab31faed5acd0859c510d6c4608ae20966c852781"
+        }
+      ]
+    },
+    {
+      "catalogue": "ankalamma-ankamma-thalli",
+      "title": "Ankalamma / Ankamma Thalli",
+      "catalogue_label": "ANKALAMMA / ANKAMMA THALLI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Srisailam regional four-arm seated form, knife, serpent and drum, cup and trident.",
+      "iconography_references": [
+        "https://darshanalerts.com/srisailam-guide/ankalamma-grama-devata",
+        "https://assets.hmtvlive.com/amp/telugu-news/kurnool/friday-abhishekam-for-srisailam-village-deity-226978"
+      ],
+      "original_sha256": "480d5f17a05e85edec0d967f2cd52dc4c462e9b6f15a4e7191f5dd6e22c836b4",
+      "responsive_assets": [
+        {
+          "path": "ankalamma-ankamma-thalli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22304,
+          "sha256": "fe5e1204e643bea35e31c0c4049c82d31e3c1360b68f2f8e3f19785e3f2a5d42"
+        },
+        {
+          "path": "ankalamma-ankamma-thalli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 151720,
+          "sha256": "2fc7ad0f727cbe321f7f00ba22af317a045f51ec23fbe435d1d4298ed35784cb"
+        },
+        {
+          "path": "ankalamma-ankamma-thalli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 527586,
+          "sha256": "dd07a33dc8e83c3708df73ef7e964771d2f5eba48903d8780abe304243bdce46"
+        }
+      ]
+    },
+    {
+      "catalogue": "nookalamma-nookambika-anakapalli",
+      "title": "Nookalamma (Nookambika Anakapalli)",
+      "catalogue_label": "NOOKALAMMA / NOOKAMBIKA (ANAKAPALLI)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Four occupied hands with trident, sword, drum and vessel, lion armrests on throne, not animal mount.",
+      "iconography_references": [
+        "https://anakapalli.ap.gov.in/culture-tourism/",
+        "https://www.rvatemples.com/listings/nookambika-temple/"
+      ],
+      "original_sha256": "b0f872b10159e232c2d44a5d11b50f92f78c55725be188a79bee5cfdba664425",
+      "responsive_assets": [
+        {
+          "path": "nookalamma-nookambika-anakapalli-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26644,
+          "sha256": "f258a94e021800206095a5c6214e19e053a1ef1a42fef09d07db02ce2f3d5eae"
+        },
+        {
+          "path": "nookalamma-nookambika-anakapalli-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 179704,
+          "sha256": "f897828ebc99b58a1e0cfa69f5f720265a61beb322538ac823e95ebbb4277f90"
+        },
+        {
+          "path": "nookalamma-nookambika-anakapalli-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 610418,
+          "sha256": "7526bdd4f271464026e67f602f6cf6ab83f2b023263acc473b03d998ed5e1c4b"
+        }
+      ]
+    },
+    {
+      "catalogue": "peddamma-thalli-jubilee-hills",
+      "title": "Peddamma Thalli (Jubilee Hills)",
+      "catalogue_label": "PEDDAMMA THALLI (JUBILEE HILLS)",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Regional four-arm lion-mounted form with discus, sword, conch, kumkum vessel, separate trident.",
+      "iconography_references": [
+        "https://www.tourism.telangana.gov.in/attractions/peddamma-temple",
+        "https://hindupad.com/devi-sharan-navaratri-at-peddamma-thalli-temple-in-hyderabad/peddamma-temple-goddess-peddamma/"
+      ],
+      "original_sha256": "e5b99d38a06c176d74afb83e49c4dc637f10fe5ffb885bf12c0aea21579037a7",
+      "responsive_assets": [
+        {
+          "path": "peddamma-thalli-jubilee-hills-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22300,
+          "sha256": "383a4f7f0be4a767ef19da94db49cd1552d3282f7e8e1a77839bed40b949b253"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158578,
+          "sha256": "98169063d16003ac5948905dd7aa5924ed5f031f30f41242e025a2787d58ba60"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 577558,
+          "sha256": "1adc0c6aae869ab4ff89e05dc3bd129b8087a18cb6989b42d0797867afd46604"
+        }
+      ]
+    },
+    {
+      "catalogue": "kashi-vishwanath",
+      "title": "Kashi Vishwanath",
+      "catalogue_label": "KASHI VISHWANATH",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Sacred black stone Shiva lingam on silver altar. Aniconic shrine-inspired illustration, not actual sanctum photo.",
+      "iconography_references": [
+        "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/varanasi/vishwanath-khand.html",
+        "https://kashi.gov.in/listing-details/shri-kashi-vishwanath"
+      ],
+      "original_sha256": "95c8d3f34b456e63448645a59f49a805bf6ff26496dfc05beceb86b8b0e61344",
+      "responsive_assets": [
+        {
+          "path": "kashi-vishwanath-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19932,
+          "sha256": "e105b64086d3c0d5db72c82a217f210432e89b071792270e72c41278b5f250bd"
+        },
+        {
+          "path": "kashi-vishwanath-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 124514,
+          "sha256": "4c3303ef570e1264ba4bf5a342116c96b40f47f3b3f1541976b34c326747ef62"
+        },
+        {
+          "path": "kashi-vishwanath-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 391996,
+          "sha256": "97a40e8efd33978926a56287c70c053783cc4492ffa278ac2520df3eda9d0a18"
+        }
+      ]
+    },
+    {
+      "catalogue": "gomata-gau-mata",
+      "title": "Gomata (Gau Mata)",
+      "catalogue_label": "GOMATA / GAU MATA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Sacred living Indian mother cow and calf rather than anthropomorphic Kamadhenu variant.",
+      "iconography_references": [
+        "https://collections.lacma.org/object/33253",
+        "https://www.metmuseum.org/art/collection/search/935843"
+      ],
+      "original_sha256": "41e6c6813ac6d50f217ac7ac0f35cbd0a30ae5bed493826d4180b43aa40619eb",
+      "responsive_assets": [
+        {
+          "path": "gomata-gau-mata-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22396,
+          "sha256": "de3198507a7163be9f2a65e31cb18808551eac80f55104ac83c816e580422dc7"
+        },
+        {
+          "path": "gomata-gau-mata-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 132890,
+          "sha256": "ac561c4f6ffdcc369060caff312ae9c0d68d15e52bad2f7ceee4d964b88b4108"
+        },
+        {
+          "path": "gomata-gau-mata-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 423236,
+          "sha256": "9203a203d00ca1a963fd89c45a0aaf62d4f2f252df239a46c4af4943c9108ef9"
+        }
+      ]
+    },
+    {
+      "catalogue": "parvatavardhini-ramanatheshwari",
+      "title": "Parvatavardhini (Ramanatheshwari)",
+      "catalogue_label": "PARVATAVARDHINI / RAMANATHESHWARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Rameswaram standing form with two lotuses and distinct protection/boon gestures.",
+      "iconography_references": [
+        "https://www.alayathuligal.com/blog/ncwbrzcj9egeb346a5xefm5b5lrzh5"
+      ],
+      "original_sha256": "bb534d31fe5bdab5dad6582180025d7a28cd011d74890f274de6401c4f122da8",
+      "responsive_assets": [
+        {
+          "path": "parvatavardhini-ramanatheshwari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 19706,
+          "sha256": "f00c52aa09af358857d3d9112b9bf6b89f2ccd8aaa9f5ed3f90b9ccd6412e7d4"
+        },
+        {
+          "path": "parvatavardhini-ramanatheshwari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 128128,
+          "sha256": "2690d121997fa888aee0476a096bcd92f795621a8aca040bbfbd068cd61dddec"
+        },
+        {
+          "path": "parvatavardhini-ramanatheshwari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 428664,
+          "sha256": "5801d1cf898e82d0338de3b997d848ab9cad92a2b880ad29a03df89542494535"
+        }
+      ]
+    },
+    {
+      "catalogue": "kakini-devi",
+      "title": "Kakini Devi",
+      "catalogue_label": "KAKINI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Heart-lotus Shat-chakra-nirupana verse 24 specific tradition, noose, symbolic skull cup, protection and boon. Not a universal chakra interpretation.",
+      "iconography_references": [
+        "https://theemeraldtablet.com/books/woodroffe-serpent-power-1924/shatchakranirupana/",
+        "https://www.aghori.it/woodroffe_the_serpent_power.pdf#page=398"
+      ],
+      "original_sha256": "980bf1fd07d44ed49b815aeb3ad21e4a9b11602c4bef45296ac6f6716c426485",
+      "responsive_assets": [
+        {
+          "path": "kakini-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18722,
+          "sha256": "304a5f7a49b0fda5ba4820d36a8a66617a7d41dcb769b052bf6c9d34bef66def"
+        },
+        {
+          "path": "kakini-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 127572,
+          "sha256": "8e61837961f88ba873ff68797a6ebaabe4aac9a7c7f8f44d64c0fed2c78cc1d0"
+        },
+        {
+          "path": "kakini-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 437318,
+          "sha256": "582e73c39024f457516f8352913ccb9c7ddd34c98281849a6e49519e25e574f2"
+        }
+      ]
+    },
+    {
+      "catalogue": "shakini-devi",
+      "title": "Shakini Devi",
+      "catalogue_label": "SHAKINI DEVI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Throat-lotus Shat-chakra-nirupana verse29 specific tradition, five faces, four occupied hands with bow arrow noose goad. Symbolic non-graphic bone pedestal, not universal chakra interpretation.",
+      "iconography_references": [
+        "https://www.aghori.it/woodroffe_the_serpent_power.pdf#page=411",
+        "https://theemeraldtablet.com/books/woodroffe-serpent-power-1924/shatchakranirupana/"
+      ],
+      "original_sha256": "7b03a52e642068632e15ae43bf9b2361fd95e8857ddc4850e2c5f035f889a17c",
+      "responsive_assets": [
+        {
+          "path": "shakini-devi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 13598,
+          "sha256": "83b8bf9a9b50242635ffb1b06302a90c155ed3b8d62cf195a3b79559369e2c28"
+        },
+        {
+          "path": "shakini-devi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 91516,
+          "sha256": "7e1f243e8951f26349d811eab6d7c83db817d3ca956cc72f4d29206ac352cd46"
+        },
+        {
+          "path": "shakini-devi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 344144,
+          "sha256": "bb2affc90d8343a371b4d58f7e13f307cfd0afdac2fef02cb8b2b676ad71c0f9"
+        }
+      ]
+    },
+    {
+      "catalogue": "viruddhachalam-periyanayaki-amman",
+      "title": "Viruddhachalam Periyanayaki Amman",
+      "catalogue_label": "VIRUDDHACHALAM PERIYANAYAKI AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Narrative living maternal manifestation carrying milk for Kumaradeva; no claim of exact shrine iconography.",
+      "iconography_references": [
+        "https://sriramana.org/ramanafiles/mountainpath/2012%20IV%20Oct.pdf#page=67"
+      ],
+      "original_sha256": "8949c078811c20223e65f796a7a9e3873ee3e4142eda547a517a22d9a552b2eb",
+      "responsive_assets": [
+        {
+          "path": "viruddhachalam-periyanayaki-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18484,
+          "sha256": "58dc4617dadc32d59efa07b478c7c7651c7d0f8d98b71c2357af7d13905af114"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 122328,
+          "sha256": "f3f76f1f48f7debba185dc35db26f3cd66e3dd6e105fa123b6adc7d68a99cdb4"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 435538,
+          "sha256": "e6449a6a1899d87a3433eff1f640c8f515173ae21acb1e27550a5e8c7aee6b05"
+        }
+      ]
+    },
+    {
+      "catalogue": "adipuri-vadivudai-amman",
+      "title": "Adipuri Vadivudai Amman",
+      "catalogue_label": "ADIPURI VADIVUDAI AMMAN",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Narrative human manifestation offering a meal to Vallalar; not an exact shrine icon.",
+      "iconography_references": [
+        "https://www.vallalar.org/English/VORG000000009B",
+        "https://thiruvottiyurvadivudaiamman.hrce.tn.gov.in/"
+      ],
+      "original_sha256": "c142f48b0effa6d781c2c531380f30505c612b3d4009d56c004ad2925b0350fd",
+      "responsive_assets": [
+        {
+          "path": "adipuri-vadivudai-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 15892,
+          "sha256": "d88fc973b0ad96ea69cb89226c5415bf3f437613d55c3e79e7940bad50009f7c"
+        },
+        {
+          "path": "adipuri-vadivudai-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 95772,
+          "sha256": "1912af722be87dfebd15bb740719c98eb3142e01465987a515b86728ab3e9baf"
+        },
+        {
+          "path": "adipuri-vadivudai-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 338908,
+          "sha256": "80790b65f8ef0158102e667ed423237cbfb8271734eba1012b0a3018baaf2e4c"
+        }
+      ]
+    },
+    {
+      "catalogue": "jambunatha",
+      "title": "Jambunatha",
+      "catalogue_label": "JAMBUNATHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Spring-fed Appu Lingam partially submerged, water-element shrine interpretation, no fabricated anthropomorphic figure.",
+      "iconography_references": [
+        "https://thiruvanaikavaljambukeswarar.hrce.tn.gov.in/",
+        "https://www.tnurbantree.tn.gov.in/trichy/en/places-of-interest/"
+      ],
+      "original_sha256": "0ece486bdb42074617f5a5b7d8158bf027ef6e5a8fa5fc9e17817898152acc5a",
+      "responsive_assets": [
+        {
+          "path": "jambunatha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 17836,
+          "sha256": "2cdcb510ae3c38800f16d570b9eaab396ec53e32fe483ac79393d944cbacec6c"
+        },
+        {
+          "path": "jambunatha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 118326,
+          "sha256": "88a9476829d54a92fb1cd3432ab23511c19ec1e152c25164521b0a4e3aafafb1"
+        },
+        {
+          "path": "jambunatha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 369506,
+          "sha256": "2cacea80c8469cb7de9958d2067ebbf2b88cc86efb458d616e82825d0e57e7be"
+        }
+      ]
+    },
+    {
+      "catalogue": "atmanatha",
+      "title": "Atmanatha",
+      "catalogue_label": "ATMANATHA",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Formless Shiva sacred empty pedestal, no lingam or anthropomorphic image; shrine-inspired artwork.",
+      "iconography_references": [
+        "https://govtmuseumchennai.org/uploads/topics/16529639911706.pdf#page=74",
+        "https://www.thenewsminute.com/features/photo-essay-temple-formless-god-avudaiyarkovil-tamil-nadu-39864"
+      ],
+      "original_sha256": "67b0cc9b9f8f26cc90c527b0a7213fdf323d810b2aed373c42ae3bb89e72195d",
+      "responsive_assets": [
+        {
+          "path": "atmanatha-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 14338,
+          "sha256": "181586b4396c7560371271a2cff26e4d0c9147c3128fddb2147d44870bb9229c"
+        },
+        {
+          "path": "atmanatha-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 131456,
+          "sha256": "b64781cd64cc0387a15826eefcc566e4dceb6c64bde9f3a3213b18eb45a05c27"
+        },
+        {
+          "path": "atmanatha-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 540342,
+          "sha256": "893fb63e87b8eec21487f1b0f5937900e5cac8d4fa20dc588da39c1fe2570f3e"
+        }
+      ]
+    },
+    {
+      "catalogue": "yadugirinayaki-thayar-melkote",
+      "title": "Yadugirinayaki Thayar (Melkote)",
+      "catalogue_label": "YADUGIRINAYAKI THAYAR / MELKOTE",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Documented festival alankaram with gold seven-hood ceremonial canopy, purple silk and dense garlands concealing hands; living-face artistic variant, not exact murti.",
+      "iconography_references": [
+        "https://sadagopan.org/ebook/pdf/Sri%20Suktam%20-%20VS.pdf#page=38"
+      ],
+      "original_sha256": "edf38978fe2277fb1746b803dcbecbe42b06aa060277e8c3350e2d3153268334",
+      "responsive_assets": [
+        {
+          "path": "yadugirinayaki-thayar-melkote-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 26224,
+          "sha256": "0da054d309f466c37a9e4fd789f5ea11666d9fe0c0d74e393230299f471ed862"
+        },
+        {
+          "path": "yadugirinayaki-thayar-melkote-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 180470,
+          "sha256": "a60453cc66874d284a01cd8bd67c303ae325d8af8770cf36450b46a58daad755"
+        },
+        {
+          "path": "yadugirinayaki-thayar-melkote-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 576960,
+          "sha256": "14171a170c98dcb1364e64d3dd6ddd05fcf7c56b97f054eb418c8971ac747f0b"
+        }
+      ]
+    },
+    {
+      "catalogue": "dhumravarna-ganapati",
+      "title": "Dhumravarna Ganapati",
+      "catalogue_label": "DHUMRAVARNA GANAPATI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Peaceful four-arm smoky elephant-headed form with tusk, modaka, spear and noose, mouse; individual side allocation artistic.",
+      "iconography_references": [
+        "https://sanskritdocuments.org/doc_purana/mudgalapurANam8.html",
+        "https://purnanandalahari.org/wp-content/uploads/pdfs/PL-P7D8.pdf#page=87"
+      ],
+      "original_sha256": "78dce22b85220a544d8f7064232b728182ca5133466b32ba2a952154fb201676",
+      "responsive_assets": [
+        {
+          "path": "dhumravarna-ganapati-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20776,
+          "sha256": "075e85d068a46cd016d2d38e8ff801a171fd339bd1793da0d703f0f50c39fd87"
+        },
+        {
+          "path": "dhumravarna-ganapati-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 132236,
+          "sha256": "1e9e820eed876354446123a1551502624f9f09eeb14c4d02b096e6f24493d582"
+        },
+        {
+          "path": "dhumravarna-ganapati-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 447284,
+          "sha256": "17acf0b7bf778355f2edccb3156c8a5e3bafdd854f82889a8c02d5c544186ab4"
+        }
+      ]
+    },
+    {
+      "catalogue": "banashankari-shakambhari",
+      "title": "Banashankari Shakambhari",
+      "catalogue_label": "BANASHANKARI / SHAKAMBHARI",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Devi Bhagavata four occupied arms with arrows lotus bow and produce; symbolic eyes in halo/vegetation, distinct scriptural version, not the eight-arm Badami idol.",
+      "iconography_references": [
+        "https://www.wisdomlib.org/hinduism/book/devi-bhagavata-purana/d/doc57285.html",
+        "https://karnatakatourism.org/wp-content/uploads/2017/08/Karnataka.pdf#page=186"
+      ],
+      "original_sha256": "855ef52f986c71e038d0fe41007d611f10b3f81baae89b561434e6730db16ff2",
+      "responsive_assets": [
+        {
+          "path": "banashankari-shakambhari-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 30698,
+          "sha256": "0f3d5bf0e91806da96ed72e29d690cda7db8c7f177a4561f24e770d4fa363c02"
+        },
+        {
+          "path": "banashankari-shakambhari-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 204070,
+          "sha256": "9ea703d52a46aeca765747ec7962fb0d8f5566a52fa710fa87aba7ab3dc44260"
+        },
+        {
+          "path": "banashankari-shakambhari-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 670464,
+          "sha256": "41ae7bb64b975920c46607d6771aa80918f319f63eb2b72509a524974b25f415"
+        }
+      ]
+    },
+    {
+      "catalogue": "maihar-sharda-devi-madhya-pradesh",
+      "title": "Maihar Sharda Devi",
+      "catalogue_label": "MAIHAR SHARDA DEVI / MADHYA PRADESH",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Local documented garlanded darshan form, silver crown, living dark complexion, hands concealed rather than invented.",
+      "iconography_references": [
+        "https://www.mptourism.com/pdf/Discovering-MP-Final-Book.pdf#page=121",
+        "https://maihar.nic.in/en/tourist-place/maa-sharda-mata/"
+      ],
+      "original_sha256": "c108e21d81f43be8ef3b3bf8e4b8743f62d10540a54f422de549302cc6d862da",
+      "responsive_assets": [
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 28826,
+          "sha256": "61b9737da4ccc32e42c31f50231038faa50487d7e2fd01f0e95d6fdfa08ec5f4"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 186080,
+          "sha256": "accd1c0922aa06c7147f31ba22125d15315118bb30be678855e8d7dbea90f6c7"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 571820,
+          "sha256": "9a8d115aa0376216a5f56698f58462c362940c1ac22411d62c0f9f8ad87d2a55"
+        }
+      ]
+    },
+    {
+      "catalogue": "govindaraja-vishnu",
+      "title": "Govindaraja Vishnu",
+      "catalogue_label": "GOVINDARAJA / VISHNU",
+      "owner_approval_date": "2026-12-26",
+      "artistic_note": "Tirupati narrative reclining yoga-nidra form on Adisesha, right supports head, left rests, Brahma lotus and Sridevi at feet.",
+      "iconography_references": [
+        "https://ebooks.tirumala.org/download?id=839#page=15"
+      ],
+      "original_sha256": "df00685c73c4e6815c90e7666a4e377fee1839680c7ceebf1679af1d10addbfa",
+      "responsive_assets": [
+        {
+          "path": "govindaraja-vishnu-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22062,
+          "sha256": "d07e9b118b3e0a3c1af55e65bfdb4edd262122121f62d05fea975cc7b692e517"
+        },
+        {
+          "path": "govindaraja-vishnu-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 166480,
+          "sha256": "b26110c6999b5c50c97f68657c29f3ee51c44d951a28372ca7786c1744549581"
+        },
+        {
+          "path": "govindaraja-vishnu-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 558660,
+          "sha256": "8ab1d09f980d399a6178a039cfe4d574542dbdf43a6ce6486c3a776d617f596f"
+        }
+      ]
+    }
+  ]
+}

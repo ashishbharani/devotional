@@ -214,6 +214,271 @@
           "sha256": "e7e5463936af10ece07624e1cff8e153b67de446cd2eaaacd8328bb14d577421"
         }
       ]
+    },
+    {
+      "catalogue": "pochamma-thalli-pochamma-gramadevi",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Complete crown and attributes framed; four implements and child retained.",
+      "superseded_original_sha256": "6861c38a8547e84183a8858b97b64b818c351cc383f96d1295e2e0eddc783580",
+      "superseded_responsive_assets": [
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20314,
+          "sha256": "e42c49252a50fbee53cbda4803946fc24d7990357632c58f6eb0922adbc885e4"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 127968,
+          "sha256": "8bb2517273f6d17fdc75b2a554636aaa01985efade97dc2ce61ed8d925183c20"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 428962,
+          "sha256": "c8daa547b3a4000f785f38b22ceab6745ea3d51aa0b79e18aef5eb0e399b922a"
+        }
+      ],
+      "revised_original_sha256": "70e1ad14979b431d570638a4c33c7662843bbff9e725efdd9aaed0ba3c4349f5",
+      "responsive_assets": [
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22352,
+          "sha256": "4e5be5cff5aab7250b36000906038e2b496445938b9f51e563a769071758552a"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 144488,
+          "sha256": "e14d6bb8055540e510d491f1c7bcb82df435f38dc63bbee884fa7eb882c3c899"
+        },
+        {
+          "path": "pochamma-thalli-pochamma-gramadevi-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 487252,
+          "sha256": "3ab1b4684c728d73d70c3fc8507fb6158fda5023459db99df0058221c47d39a4"
+        }
+      ]
+    },
+    {
+      "catalogue": "peddamma-thalli-jubilee-hills",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Complete crown and four occupied hands framed; sacred red complexion retained.",
+      "superseded_original_sha256": "e5b99d38a06c176d74afb83e49c4dc637f10fe5ffb885bf12c0aea21579037a7",
+      "superseded_responsive_assets": [
+        {
+          "path": "peddamma-thalli-jubilee-hills-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 22300,
+          "sha256": "383a4f7f0be4a767ef19da94db49cd1552d3282f7e8e1a77839bed40b949b253"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 158578,
+          "sha256": "98169063d16003ac5948905dd7aa5924ed5f031f30f41242e025a2787d58ba60"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 577558,
+          "sha256": "1adc0c6aae869ab4ff89e05dc3bd129b8087a18cb6989b42d0797867afd46604"
+        }
+      ],
+      "revised_original_sha256": "3a0305b5ea57c995ff47a7dbbcecc92a477e1a7d82d5a197dc01f29fece74986",
+      "responsive_assets": [
+        {
+          "path": "peddamma-thalli-jubilee-hills-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 23580,
+          "sha256": "b79d456ca02110e3d008ae7482bbb525d638d0df8c5abde8b2c30fb5ae35bbe7"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 159510,
+          "sha256": "b18669d87066a0fda9dc44b830371c242cb785d86d05e40793099f60192a7a28"
+        },
+        {
+          "path": "peddamma-thalli-jubilee-hills-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 543160,
+          "sha256": "9c81e7e59c0830869898bb4e7269c0cf6303e47f3538157df65a86d91b62bd1c"
+        }
+      ]
+    },
+    {
+      "catalogue": "viruddhachalam-periyanayaki-amman",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Entire crown restored, original motherly milk-offering narrative retained.",
+      "superseded_original_sha256": "8949c078811c20223e65f796a7a9e3873ee3e4142eda547a517a22d9a552b2eb",
+      "superseded_responsive_assets": [
+        {
+          "path": "viruddhachalam-periyanayaki-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18484,
+          "sha256": "58dc4617dadc32d59efa07b478c7c7651c7d0f8d98b71c2357af7d13905af114"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 122328,
+          "sha256": "f3f76f1f48f7debba185dc35db26f3cd66e3dd6e105fa123b6adc7d68a99cdb4"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 435538,
+          "sha256": "e6449a6a1899d87a3433eff1f640c8f515173ae21acb1e27550a5e8c7aee6b05"
+        }
+      ],
+      "revised_original_sha256": "1e36d49f31d8d8bedacb838c99ab4fbc2888da1a17be93edbb6c66fd10dc0523",
+      "responsive_assets": [
+        {
+          "path": "viruddhachalam-periyanayaki-amman-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 18458,
+          "sha256": "e1f8971ca509013197e0e938dcf212a2f3444ae6c0e54d32f366ac7e2f9826cf"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 119338,
+          "sha256": "db24136a108f6b8eb0728c9ad6cd0137b82946ef684ecdb0193639cbafd0870b"
+        },
+        {
+          "path": "viruddhachalam-periyanayaki-amman-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 417908,
+          "sha256": "6314c0ab02e44faea102ea462ab2b0ba10cf62f4297881b0ac5ca38344df6098"
+        }
+      ]
+    },
+    {
+      "catalogue": "dhumravarna-ganapati",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Mudgala Purana 8.8.7–8 and 8.9.4–6 single intact tusk, short broken stump and held fragment, distinct third eye; ceremonial axe replaces trident in this source-informed artistic variant; four arms and original noose/modaka retained.",
+      "superseded_original_sha256": "78dce22b85220a544d8f7064232b728182ca5133466b32ba2a952154fb201676",
+      "superseded_responsive_assets": [
+        {
+          "path": "dhumravarna-ganapati-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 20776,
+          "sha256": "075e85d068a46cd016d2d38e8ff801a171fd339bd1793da0d703f0f50c39fd87"
+        },
+        {
+          "path": "dhumravarna-ganapati-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 132236,
+          "sha256": "1e9e820eed876354446123a1551502624f9f09eeb14c4d02b096e6f24493d582"
+        },
+        {
+          "path": "dhumravarna-ganapati-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 447284,
+          "sha256": "17acf0b7bf778355f2edccb3156c8a5e3bafdd854f82889a8c02d5c544186ab4"
+        }
+      ],
+      "revised_original_sha256": "f80f28753a0aad0961b81ac372b5ddf3738d640953b44b9773a6a8e828cd55c2",
+      "responsive_assets": [
+        {
+          "path": "dhumravarna-ganapati-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 21374,
+          "sha256": "f33c88c2def7a5a597004573b9a44aeba3ea63a752db7de11b2bf18c86cc25a5"
+        },
+        {
+          "path": "dhumravarna-ganapati-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 137726,
+          "sha256": "d7746efd9f69d1807de46d57e55bac6417437bed114818464d9a4acd5fb48265"
+        },
+        {
+          "path": "dhumravarna-ganapati-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 450526,
+          "sha256": "276da360aacf74012580735067538cfcf488f5def32f8fcc52859298e025a1f6"
+        }
+      ]
+    },
+    {
+      "catalogue": "maihar-sharda-devi-madhya-pradesh",
+      "owner_approval_date": "2026-12-26",
+      "revision_note": "Full silver crown framed; living darshan face and garland arrangement retained.",
+      "superseded_original_sha256": "c108e21d81f43be8ef3b3bf8e4b8743f62d10540a54f422de549302cc6d862da",
+      "superseded_responsive_assets": [
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 28826,
+          "sha256": "61b9737da4ccc32e42c31f50231038faa50487d7e2fd01f0e95d6fdfa08ec5f4"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 186080,
+          "sha256": "accd1c0922aa06c7147f31ba22125d15315118bb30be678855e8d7dbea90f6c7"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 571820,
+          "sha256": "9a8d115aa0376216a5f56698f58462c362940c1ac22411d62c0f9f8ad87d2a55"
+        }
+      ],
+      "revised_original_sha256": "537580fb8a3193b84b126d99c817e94018c306bfeede51c918f3ca35961e9ee3",
+      "responsive_assets": [
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-256.webp",
+          "width": 256,
+          "quality": 82,
+          "size": 29850,
+          "sha256": "2f1cec70fa4fdba7e428f0d29a4021393064cfe6959efc7eb39c9ad5ae152e06"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-640.webp",
+          "width": 640,
+          "quality": 89,
+          "size": 198164,
+          "sha256": "c5015c8d7688bf4e92e339c9f7dd84f985292c3a28202fbfc13051f921512dd5"
+        },
+        {
+          "path": "maihar-sharda-devi-madhya-pradesh-1254.webp",
+          "width": 1254,
+          "quality": 92,
+          "size": 607582,
+          "sha256": "d859401fb7c77dd99348e022e3f94cf183778bbeb453fa69b0e40bf10083a6cd"
+        }
+      ]
     }
   ]
 }
