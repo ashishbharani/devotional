@@ -71,6 +71,23 @@ reviews = [
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26.json").read_text()),
     json.loads((ROOT / "data/deity-artwork-approved-2026-12-26-batch2.json").read_text()),
 ]
+# Owner-approved visual refinements are an exact overlay on immutable review records.
+refinement_doc = json.loads((ROOT / "data/deity-artwork-refinements-2026-12-26.json").read_text())
+assert refinement_doc["format"] == 1 and refinement_doc["approval_date"] == "2026-12-26"
+refinements = refinement_doc["refinements"]
+assert len(refinements) == 4
+refined_by_slug = {row["catalogue"]: row for row in refinements}
+assert sorted(refined_by_slug) == ['annanmar-swamigal-ponnar-shankar', 'bhramaramba', 'bhramari-devi', 'vaishnavi-devi']
+historical_by_slug = {row["catalogue"]: row for review in reviews for row in review["portraits"]}
+for slug, revised in refined_by_slug.items():
+    previous = historical_by_slug[slug]
+    assert revised["superseded_original_sha256"] == previous["original_sha256"], slug
+    assert revised["superseded_responsive_assets"] == previous["responsive_assets"], slug
+    assert revised["revision_note"] and revised["owner_approval_date"] == "2026-12-26"
+    assert revised["revised_original_sha256"] != previous["original_sha256"]
+    assert len(revised["revised_original_sha256"]) == 64
+    assert [(v["path"], v["width"]) for v in revised["responsive_assets"]] == [(v["path"], v["width"]) for v in previous["responsive_assets"]]
+    assert all(a["sha256"] != b["sha256"] for a, b in zip(revised["responsive_assets"], previous["responsive_assets"])), slug
 collection = _artwork_collection()
 assert len(collection) == 198 == reviews[-1]["new_gallery_count"]
 assert len(category["merged"]) == 348
@@ -104,7 +121,7 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
         assert f'../index.md#gallery-card-{slug}' in detail
         assert f'/categories/01-deities-sub-deities-and-divine-forms/{slug}/' in detail
         assert row["iconography_references"] and row["artistic_note"]
-        for v in row["responsive_assets"]:
+        for v in refined_by_slug.get(slug, row)["responsive_assets"]:
             asset = ROOT / "docs/assets/images/deity-gallery" / v["path"]
             built = ROOT / "site/assets/images/deity-gallery" / v["path"]
             assert asset.read_bytes() == built.read_bytes(), asset
@@ -115,3 +132,5 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
             if v["width"] == 1254:
                 assert v["size"] < 800_000, asset
 print("PASS 26 December: 49 accepted exact new profiles in two batches, 147 verified assets, 198 gallery entries, 150 remaining; all prior prefixes unchanged.")
+
+print("PASS owner-approved scoped visual refinements: 4 identities, exact active image hashes and immutable superseded approval records.")
