@@ -318,6 +318,7 @@ try {
   });
   try {
     await authPage.setContent('<div class="md-header__inner"></div>');
+    await authPage.addStyleTag({content: await readFile(path.join(root, "docs/stylesheets/abp.css"), "utf8")});
     await authPage.evaluate((siteRoot) => {
       window.abpSiteRoot = siteRoot;
       window.abpI18n = { t: key => ({account:"Account",signInGoogle:"Sign in with Google",signedOut:"Signed out"}[key] || key) };
@@ -354,6 +355,8 @@ try {
     }
     await authPage.evaluate(name => window.emit({displayName:name,photoURL:"https://lh3.googleusercontent.com/broken.png"}),literalName);
     await button.locator(".abp-google").waitFor();
+    assert.equal(await button.locator("img").count(), 0);
+    assert.equal(await button.locator(".abp-google").evaluate(node => { const rect = node.getBoundingClientRect(); return rect.width > 0 && rect.height > 0; }), true);
     assert.equal(await button.locator("span").last().textContent(), literalName);
     await button.click();
     const menu=authPage.locator(".abp-account-menu");
