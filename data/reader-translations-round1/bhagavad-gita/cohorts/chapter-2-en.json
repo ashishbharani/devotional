@@ -1,0 +1,870 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-2",
+  "review": {
+    "reviewer": "Repository owner (66-passage edition review)",
+    "reviewedOn": "2026-12-26",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/review/gita-chapter-2-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, October 1922, printed pp. 18–44. Public-domain printed English translation; verse labels and layout normalized. The 17 edition differences are explicitly identified. The owner reviewed the 66 passages; independent scholarly credentials have not been independently verified."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "ff7dc6ea8cde4a55145f0c2407768795d0ae5e745f10cb10fe9ddf3696bf361d"
+  },
+  "translations": {
+    "gita-2-1": {
+      "sourceSha256": "236e946686836f257b89d2a565df207111b52bd772ae0346e95456a681488a0c",
+      "text": "Sanjaya said: To him thus with pity overcome, with smarting brimming eyes, despondent, Madhusûdana spake these words:",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        28
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print कृपयाऽऽविष्टम्: double avagraha (orthographic)."
+    },
+    "gita-2-2": {
+      "sourceSha256": "5d2b4527bce704120846d1247b14d81a6b25c161898bdec26feb1241aab13959",
+      "text": "The Blessed Lord said: Whence hath this dejection befallen thee in this perilous strait, ignoble, heaven-closing, infamous, O Arjuna?",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        28
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-4": {
+      "sourceSha256": "1088c8e82813361203df54b02243de6acf3fd1071bb04550f2c2d0139cef3032",
+      "text": "Arjuna said: How, O Madhusûdana, shall I attack Bhîshma and Drona with arrows in battle, they who are worthy of reverence, O slayer of foes?",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        29
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print सङ्ख्ये vs Reader संख्ये: nasal orthography."
+    },
+    "gita-2-5": {
+      "sourceSha256": "b796ccd0172cca77f12387a3e6e5362f6e1d74aa2a36ccff07c878c1980e261d",
+      "text": "Better in this world to eat even the beggar’s crust than to slay these most noble Gurus. Slaying these Gurus, our well-wishers, I should taste of blood-besprinkled feasts.",
+      "printedPages": [
+        19,
+        20
+      ],
+      "sourceLeaves": [
+        29,
+        30
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print हत्वाऽर्थकामां: avagraha."
+    },
+    "gita-2-6": {
+      "sourceSha256": "c01e51fd28ab87530511e83b973341de6e35763894a1d317b0e6ef2b95d36a81",
+      "text": "Nor know I which for us be the better, that we conquer them or they conquer us—these, whom having slain we should not care to live, even these arrayed against us, the sons of Dhritarâshtra.",
+      "printedPages": [
+        20
+      ],
+      "sourceLeaves": [
+        30
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print जिजीविषामः / तेऽवस्थिताः; Reader जिजीविषामस्ते: compatible sandhi. The community transcription omitted a visarga."
+    },
+    "gita-2-7": {
+      "sourceSha256": "738efd125bdaec12cfdec2ceef299d78e3518a1d6806234a2673d7676fc806e0",
+      "text": "My heart is weighed down with the vice of faintness; my mind is confused as to duty. I ask thee which may be the better—that tell me decisively. I am thy disciple, suppliant to Thee; teach me.",
+      "printedPages": [
+        20,
+        21
+      ],
+      "sourceLeaves": [
+        30,
+        31
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print धर्मसम्मूढ, निश्चितं vs Reader धर्मसंमूढ, निश्िचतं: nasal orthography and spelling/encoding."
+    },
+    "gita-2-8": {
+      "sourceSha256": "31cc796f6a2c52bb77392d469a0c9700e591d06dbff8215c89719032b6103c09",
+      "text": "For I see not that it would drive away this anguish that withers up my senses, if I should attain unrivalled monarchy on earth, or even the sovereignty of the Shining Ones.",
+      "printedPages": [
+        21
+      ],
+      "sourceLeaves": [
+        31
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print समृद्धं / राज्यं vs Reader समृद्धम् joined prior राज्यं: sandhi/orthography."
+    },
+    "gita-2-9": {
+      "sourceSha256": "698a6b6301ff5e572a0b41111ff1a1cde0327b955bacb362647dd6f53a6e5629",
+      "text": "Sanjaya said: Gudâkesha, conqueror of his foes, having thus addressed Hrishîkesha and said to Govinda, “I will not fight!”, became silent.",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        32
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print परन्तपः / न योत्स्य इति vs Reader परन्तप before न: visarga/sandhi."
+    },
+    "gita-2-10": {
+      "sourceSha256": "bb04dac0e7ddd6c9197ed4fcafb022ea40fea9b1a144c7eb862403ed3026a2bf",
+      "text": "Then Hrishîkesha, smiling, as it were, O Bhârata, spake these words to him, despondent, in the midst of the two armies:",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        32
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-11": {
+      "sourceSha256": "89b5a9ff413a0cd807ca15abfb4c89222d5d1358fbe7eb2057327afa2f1a78ec",
+      "text": "The Blessed Lord said: Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the dead.",
+      "printedPages": [
+        22,
+        23
+      ],
+      "sourceLeaves": [
+        32,
+        33
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-12": {
+      "sourceSha256": "514e702ae83e7eabb77a754407b8588268d5e811c790be5a916ea99950cda5ac",
+      "text": "Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be, hereafter.",
+      "printedPages": [
+        23
+      ],
+      "sourceLeaves": [
+        33
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-13": {
+      "sourceSha256": "5c7dd2bd8d1e78941897ff942429b0390eae54d9bdb901689909d2eb09f5a9f1",
+      "text": "As the dweller in the body experienceth in the body childhood, youth, old age, so passeth he on to another body; the steadfast one grieveth not thereat.",
+      "printedPages": [
+        23
+      ],
+      "sourceLeaves": [
+        33
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-14": {
+      "sourceSha256": "584692fe5d046214f3000213ecd9424735354e6439af5a50b9013074a3726e02",
+      "text": "The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O Bhârata.",
+      "printedPages": [
+        23,
+        24
+      ],
+      "sourceLeaves": [
+        33,
+        34
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-15": {
+      "sourceSha256": "4c37827fa2d87f1d66d4a396d30f6e9af7e2907c02fd106be50b8ba716507b88",
+      "text": "The man whom these torment not, O chief of men, balanced in pain and pleasure, steadfast, he is fitted for immortality.",
+      "printedPages": [
+        24
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-16": {
+      "sourceSha256": "762f6532459886922435d8d83fbb835d3dbe86f77c895cc0baab169fa5b88f57",
+      "text": "The unreal hath no being; the real never ceaseth to be; the truth about both hath been perceived by the seers of the essence of things.",
+      "printedPages": [
+        24
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-17": {
+      "sourceSha256": "e76b41150ad78715983c3e4bcdd5a395d0ffb65dabb8bc817e3a474477928233",
+      "text": "Know THAT to be indestructible by whom all this is pervaded. Nor can any work the destruction of that imperishable One.",
+      "printedPages": [
+        24,
+        25
+      ],
+      "sourceLeaves": [
+        34,
+        35
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-18": {
+      "sourceSha256": "72e9e5d00740f3a4007512dd8a97b2e207b5c5642f0e9b4ff4b6e1cb0273ae54",
+      "text": "These bodies of the embodied One, who is eternal, indestructible and immeasurable, are known as finite. Therefore fight, O Bhârata.",
+      "printedPages": [
+        25
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-19": {
+      "sourceSha256": "5065fe9a48e5cb1c61db1cbb7af4eeb544bdd03330e0996cd50a4b11cc9f120e",
+      "text": "He who regardeth this as a slayer, and he who thinketh he is slain, both of them are ignorant. He slayeth not, nor is he slain.",
+      "printedPages": [
+        25
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-20": {
+      "sourceSha256": "1171422b16829924a3677d6c8d8845ba3deb4ebd8789839146ddbd85dd384051",
+      "text": "He is not born, nor doth he die; nor having been, ceaseth he any more to be; unborn, perpetual, eternal and ancient, he is not slain when the body is slaughtered.",
+      "printedPages": [
+        25,
+        26
+      ],
+      "sourceLeaves": [
+        35,
+        36
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-21": {
+      "sourceSha256": "c84701b8b7284431dcd0c1da657b2487dec6bb88fa5cf86d7a94ba2d9ee0d450",
+      "text": "Who knoweth him indestructible, perpetual, unborn, undiminishing, how can that man slay, O Pârtha, or cause to be slain?",
+      "printedPages": [
+        26
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print वेदाऽविनाशिनं: avagraha."
+    },
+    "gita-2-22": {
+      "sourceSha256": "695e0af7732f402d5f80e8588158dba097c25661ac5ddc5c34fa7e88916a7ab0",
+      "text": "As a man, casting off worn-out garments, taketh new ones, so the dweller in the body, casting off worn-out bodies, entereth into others that are new,",
+      "printedPages": [
+        26
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-23": {
+      "sourceSha256": "c4bbbed73f6e47d2a1fc8f9c04f1dffa5921ecebf910454397bef9fb56bd31c3",
+      "text": "Weapons cleave him not, nor fire burneth him, nor waters wet him, nor wind drieth him away.",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-24": {
+      "sourceSha256": "1b69bb1971fa38323645e1ed0954ae82c1d0a7e0f1a627d1561fb13c95c45857",
+      "text": "Uncleavable he, incombustible he, and indeed neither to be wetted nor dried away; perpetual, all-pervasive, stable, immovable, ancient.",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-25": {
+      "sourceSha256": "4c54e60ee8066322456678e0ecc55449b4b3871c0370c7e46d91289e89406a41",
+      "text": "Unmanifest, unthinkable, immutable, he is called; therefore knowing him as such, thou shouldst not grieve.",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-27": {
+      "sourceSha256": "fce3da8dcc0c3a95aa1ea1e0fc99677b48e0dbe97b819b0b715b1c57ac3f5d7b",
+      "text": "For certain is death for the born, and certain is birth for the dead; therefore over the inevitable thou shouldst not grieve.",
+      "printedPages": [
+        28
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-28": {
+      "sourceSha256": "c253d1ab6c7e1949341f1953238ba9f8c4646e881ad56b9262325a88f9acc029",
+      "text": "Beings are unmanifest in their origin, manifest in their midmost state, O Bhârata, unmanifest likewise are they in dissolution. What room then for lamentation?",
+      "printedPages": [
+        28
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-29": {
+      "sourceSha256": "6c223ce1e6edcd7a1444d3e3727a8b82fe9f11a67495e98a26cb399572ed4e30",
+      "text": "As marvellous one regardeth him; as marvellous another speaketh thereof; as marvellous another heareth thereof; yet having heard none indeed understandeth.",
+      "printedPages": [
+        28,
+        29
+      ],
+      "sourceLeaves": [
+        38,
+        39
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print शृणोति, श्रुत्वाऽप्येनं vs Reader श्रृणोति, no avagraha."
+    },
+    "gita-2-30": {
+      "sourceSha256": "dca1502bbdad7e7076d144a1f25efc458d01138a07f7b4da77ee22ab00a4e186",
+      "text": "This dweller in the body of everyone is ever invulnerable, O Bhârata; therefore thou shouldst not grieve for any creature.",
+      "printedPages": [
+        29
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-31": {
+      "sourceSha256": "c1224c1340d0a427f9ea680e818042a81a3b8ce48e6c53ba6f1b6251307fe143",
+      "text": "Further, looking to thine own duty thou shouldst not tremble; for there is nothing more welcome to a Kshattriya than righteous war.",
+      "printedPages": [
+        29
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print युद्धाच्छ्रेयो vs Reader युद्धाछ्रेयो: consonant-sandhi spelling."
+    },
+    "gita-2-32": {
+      "sourceSha256": "3572689ffd1b1114ffcf137a8a84e0a1e24d1ebab51d1f2c1a389a99cbb21158",
+      "text": "Happy the Kshattriyas, O Pârtha, who obtain such a fight, offered unsought as an open door to heaven.",
+      "printedPages": [
+        29,
+        30
+      ],
+      "sourceLeaves": [
+        39,
+        40
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-34": {
+      "sourceSha256": "bdb4aa71ba5ecd6e2737bff25618554c7915f521804442856e9644fc624b2a5f",
+      "text": "Men will recount thy perpetual dishonour, and, to one highly esteemed, dishonour exceedeth death.",
+      "printedPages": [
+        30
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print सम्भावितस्य vs Reader संभावितस्य: nasal orthography."
+    },
+    "gita-2-35": {
+      "sourceSha256": "69f2bd0219bae0f310a82479f479988ca7e60a3cf6e76cacc1de39bf890d4ea6",
+      "text": "The great car-warriors will think thee fled from the battle from fear, and thou, that wast highly thought of by them, wilt be lightly held.",
+      "printedPages": [
+        30,
+        31
+      ],
+      "sourceLeaves": [
+        40,
+        41
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-36": {
+      "sourceSha256": "4e9b9726268828970fd08f5de2e13f526c0d10cd2807d61f33276de5e3146470",
+      "text": "Many unseemly words will be spoken by thine enemies, slandering thy strength; what more painful than that?",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-37": {
+      "sourceSha256": "42986593aa6dc45e2039d5c8de46f79e701b165caf013bfbc29f4bc34ef215e1",
+      "text": "Slain, thou wilt obtain heaven; victorious, thou wilt enjoy the earth; therefore stand up, O son of Kuntî, resolute to fight.",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-38": {
+      "sourceSha256": "d3d2c3568b14a4bf9e0d851ee153d0d25fb75c60289640b9e46f09df70772d20",
+      "text": "Taking as equal pleasure and pain, gain and loss, victory and defeat, gird thee for the battle; thus thou shalt not incur sin.",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-39": {
+      "sourceSha256": "899eb0f6c2868d088edc196be65fbfd1a71d39d67866282244138b651fa2dfbc",
+      "text": "This teaching set forth to thee is in accordance with the Sâñkhya; hear it now according to the Yoga, imbued with which teaching, O Pârtha, thou shalt cast away the bonds of action.",
+      "printedPages": [
+        32
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print साङ्ख्ये, शृणु vs Reader सांख्ये, श्रृणु: spelling."
+    },
+    "gita-2-40": {
+      "sourceSha256": "d79d06286c25e2aa638550cbd8cbb06de2adbf1de0b3d5446c6c681600b90ab7",
+      "text": "In this there is no loss of effort, nor is there transgression. Even a little of this knowledge protects from great fear.",
+      "printedPages": [
+        32
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-42": {
+      "sourceSha256": "82cf7152cadf3ec72e3a4c400f4add53c3c7690debae50f5617c525e2358d687",
+      "text": "Flowery speech is uttered by the foolish, rejoicing in the letter of the Vedas, O Pârtha, saying: “There is naught but this”;",
+      "printedPages": [
+        33
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-43": {
+      "sourceSha256": "25c1522e7acfe99bf85b711a33bccbeba7b30a5f1e5185b359699c5c3d304335",
+      "text": "With desire for self, with heaven for goal, they offer birth as the fruit of action, and prescribe many and various ceremonies for the attainment of pleasure and lordship.",
+      "printedPages": [
+        33
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-44": {
+      "sourceSha256": "30cc764c64255280c15828058a4b82f59c73f745e72036a59d09a653f0d08545",
+      "text": "For them who cling to pleasure and lordship, whose minds are captivated by such teaching, is not designed this determinate Reason, on contemplation steadily bent.",
+      "printedPages": [
+        33,
+        34
+      ],
+      "sourceLeaves": [
+        43,
+        44
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print तयाऽपहृत: avagraha. The separate combined English note for 42–44 is not assigned to any individual verse."
+    },
+    "gita-2-45": {
+      "sourceSha256": "eff4f865e04bfef58967d57bfc28251040aaf124e79e6d796c48aa04b1aedf74",
+      "text": "The Vedas deal with the three attributes; be thou above these three attributes, O Arjuna; beyond the pairs of opposites, ever steadfast in purity, careless of possessions, full of the SELF.",
+      "printedPages": [
+        34,
+        35
+      ],
+      "sourceLeaves": [
+        44,
+        45
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-46": {
+      "sourceSha256": "4a6cc2c5918f34f7d8350daa57be9076cad631a92d39c0cbef3fab415f4087f5",
+      "text": "All the Vedas are as useful to an enlightened Brâhmana as is a tank in a place covered all over with water.",
+      "printedPages": [
+        35
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print सम्प्लुतोदके vs Reader संप्लुतोदके: nasal orthography."
+    },
+    "gita-2-48": {
+      "sourceSha256": "5a54a8c96435414a3eac0d2e004dd8bad0bf07c414524199b93bc6139828d415",
+      "text": "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga.",
+      "printedPages": [
+        35,
+        36
+      ],
+      "sourceLeaves": [
+        45,
+        46
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-49": {
+      "sourceSha256": "cc8fa0c85e15942f313c10240e3042fee065213273af7008a6ac3c42ceb278f9",
+      "text": "Far lower than the Yoga of Discrimination is action, O Dhananjaya. Take thou refuge in the Pure Reason; pitiable are they who work for fruit.",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        46
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-50": {
+      "sourceSha256": "8f8d2daf1e63a88fdcad978a3a743104c8f10d61d5458607c42c67cf704b6af7",
+      "text": "United to the Pure Reason one abandoneth here both good and evil deeds; therefore cleave thou to yoga; yoga is skill in action.",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        46
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-51": {
+      "sourceSha256": "d74fb051e1fddefe8d0cc31f641a077b83a2e04cfb91a4cf8880c52091d920b1",
+      "text": "The Sages, united to the Pure Reason, renounce the fruit which action yieldeth, and, liberated from the bonds of birth, they go to the blissful seat.",
+      "printedPages": [
+        36,
+        37
+      ],
+      "sourceLeaves": [
+        46,
+        47
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-52": {
+      "sourceSha256": "501e7c128057e656320bdf0a31a0fb3f8e917a0ff43bc38900123cd34ee6840b",
+      "text": "When thy mind shall escape from this tangle of delusion, then thou shalt rise to indifference as to what has been heard and shall be heard.",
+      "printedPages": [
+        37
+      ],
+      "sourceLeaves": [
+        47
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-53": {
+      "sourceSha256": "6572f16f9f6c40cbd809f8ee13768110dd17c5436a3b242de4d2b95a8d4d57d6",
+      "text": "When thy mind, bewildered by the Scriptures, shall stand immovable, fixed in contemplation, then shalt thou attain unto yoga.",
+      "printedPages": [
+        37
+      ],
+      "sourceLeaves": [
+        47
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-54": {
+      "sourceSha256": "78839af3bf3028d7ce0aa9b2b510ffe2d9478d77de531051c38a844237c857aa",
+      "text": "Arjuna said: What the mark, of him who is stable of mind, steadfast in contemplation, O Keshava? How doth the stable-minded talk, how doth he sit, how walk?",
+      "printedPages": [
+        37,
+        38
+      ],
+      "sourceLeaves": [
+        47,
+        48
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-55": {
+      "sourceSha256": "d7332060ffb9330655375767511b3ec38c96343a79650d7a081dd6d05ac75ed9",
+      "text": "The Blessed Lord said: When a man abandoneth, O Pârtha, all the desires of the heart, and is satisfied in the SELF by the SELF, then is he called stable in mind.",
+      "printedPages": [
+        38
+      ],
+      "sourceLeaves": [
+        48
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-56": {
+      "sourceSha256": "25340675f084146751c979515c6d9ac74edca4f5768547533a8cf39c2887949a",
+      "text": "He whose mind is free from anxiety amid pains, indifferent amid pleasures, loosed from passion, fear and anger, is called a sage of stable mind.",
+      "printedPages": [
+        38,
+        39
+      ],
+      "sourceLeaves": [
+        48,
+        49
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-57": {
+      "sourceSha256": "b15081b0e1ecd9220dc9e2765e65a89816ca2b4020068c5a4a4d5b6c26ccd6a3",
+      "text": "He who on every side is without attachments, whatever hap of fair and foul, who neither likes nor dislikes, of such a one the understanding is well poised.",
+      "printedPages": [
+        39
+      ],
+      "sourceLeaves": [
+        49
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-58": {
+      "sourceSha256": "e110764cab3327e3204db4691963702dfa28e84a6d8eaf6e15a6aa51f962ede6",
+      "text": "When, again, as a tortoise draws in on all sides its limbs, he withdraws his senses from the objects of sense, then is his understanding well poised.",
+      "printedPages": [
+        39
+      ],
+      "sourceLeaves": [
+        49
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-59": {
+      "sourceSha256": "211cd87faf018ffd8fc588bea49da5517d9955f225b35c5d5e8e7fa6ac8c5310",
+      "text": "The objects of sense, but not the relish for them, turn away from an abstemious dweller in the body; and even relish turneth away from him after the Supreme is seen.",
+      "printedPages": [
+        39,
+        40
+      ],
+      "sourceLeaves": [
+        49,
+        50
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-60": {
+      "sourceSha256": "5ca8ffcdd226d22c21a4e65c5419ffd0ce4f3e5e80b3436d1b2d8d9421c37098",
+      "text": "O son of Kuntî, the excited senses of even a wise man, though he be striving, impetuously carry away his mind.",
+      "printedPages": [
+        40
+      ],
+      "sourceLeaves": [
+        50
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-61": {
+      "sourceSha256": "c7b53e33cc9f9148830b93fef8fbc4f16b8587aa9bd77d3f2bf31391ed47b7cb",
+      "text": "Having restrained them all, he should sit harmonised, I his supreme goal; for, whose senses are mastered, of him the understanding is well poised.",
+      "printedPages": [
+        40
+      ],
+      "sourceLeaves": [
+        50
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-62": {
+      "sourceSha256": "b46e8de859e6ea2325ae9511986cc9c4762e51c5a91b5951d2db4965b6f5181a",
+      "text": "Man, musing on the objects of sense, conceiveth an attachment to these; from attachment ariseth desire; from desire anger cometh forth;",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        51
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print सञ्जायते vs Reader संजायते: nasal orthography."
+    },
+    "gita-2-63": {
+      "sourceSha256": "c351ef29aaa31cf173e7b35be79515916a1906e3cb027f4218f152564eba34ca",
+      "text": "From anger proceedeth delusion; from delusion confused memory; from confused memory the destruction of Reason; from destruction of Reason he perishes.",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        51
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print सम्मोहः सम्मोहात् vs Reader संमोहः संमोहात्: nasal orthography."
+    },
+    "gita-2-65": {
+      "sourceSha256": "3f1923a7c21b93e897573c0d794e84fa83f0869562d3d0bac918b0ed4f0c5d0d",
+      "text": "In that Peace the extinction of all pains ariseth for him, for of him whose heart is peaceful the Reason soon attaineth equilibrium.",
+      "printedPages": [
+        42
+      ],
+      "sourceLeaves": [
+        52
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-66": {
+      "sourceSha256": "0a08449bf356137038e14dd71cfa724fa3580aa1678b96c96714faff68d124d2",
+      "text": "There is no Pure Reason for the non-harmonised, nor for the non-harmonised is there concentration; for him without concentration there is no peace, and for the unpeaceful how can there be happiness?",
+      "printedPages": [
+        42
+      ],
+      "sourceLeaves": [
+        52
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-67": {
+      "sourceSha256": "330e599d149a4878fd7ae151a60fc0cb36ccfa295a32880d531fc605462ba897",
+      "text": "Such of the roving senses as the mind yieldeth to, that hurries away the understanding, just as the gale hurries away a ship upon the waters.",
+      "printedPages": [
+        42,
+        43
+      ],
+      "sourceLeaves": [
+        52,
+        53
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-68": {
+      "sourceSha256": "b5bd08aee5e9626ec44683dbb64cc9264c176a77d01457514620db3772720962",
+      "text": "Therefore, O mighty-armed, whose senses are all completely restrained from the objects of sense, of him the understanding is well poised.",
+      "printedPages": [
+        43
+      ],
+      "sourceLeaves": [
+        53
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-69": {
+      "sourceSha256": "f371aa3ff4f5e320299011086c0ed93a2581ead187252815e66de6378afe0d5d",
+      "text": "That which is the night of all beings, for the disciplined man is the time of waking; when other beings are waking, then is it night for the sage who seeth.",
+      "printedPages": [
+        43
+      ],
+      "sourceLeaves": [
+        53
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-70": {
+      "sourceSha256": "3784cdfa1d716ead8e031a0633b7433cc2a24dd7619e5ccef8e6b1f1b73224da",
+      "text": "He attaineth Peace, into whom all desires flow as rivers flow into the ocean, which is filled with water, but remaineth unmoved—not he who desireth desires.",
+      "printedPages": [
+        43,
+        44
+      ],
+      "sourceLeaves": [
+        53,
+        54
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    },
+    "gita-2-71": {
+      "sourceSha256": "d6db72fe32a4f9fae211ce0228adb1c328e75d36a55522a12e14ecbec7eac305",
+      "text": "Whoso forsaketh all desires and goeth onwards free from yearnings, selfless and without egoism—he goeth to Peace.",
+      "printedPages": [
+        44
+      ],
+      "sourceLeaves": [
+        54
+      ],
+      "concordance": "edition-variant",
+      "reviewId": "besant-1922-chapter-2",
+      "editionNote": "Print निरहङ्कारः, शान्तिम् vs Reader निरहंकारः, शांतिम्: nasal orthography."
+    },
+    "gita-2-72": {
+      "sourceSha256": "348a977298c5f278a52fdffdc91abd70e07d8053315c23de11ff754c6546fb7f",
+      "text": "This is the ETERNAL state, O son of Prithâ. Having attained thereto, none is bewildered. Who, even at the death-hour, is established therein, he goeth to the Nirvâna of the ETERNAL.",
+      "printedPages": [
+        44
+      ],
+      "sourceLeaves": [
+        54
+      ],
+      "concordance": "normalized-match",
+      "reviewId": "besant-1922-chapter-2"
+    }
+  }
+}
