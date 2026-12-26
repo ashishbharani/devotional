@@ -6,17 +6,41 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    match /users/{uid}/favourites/{workId} {
-      allow read, delete: if owns(uid);
-      allow create, update: if owns(uid)
-        && request.resource.data.id == workId
-        && request.resource.data.keys().hasOnly([
+    function validText(value, maximum) {
+      return value is string && value.size() <= maximum;
+    }
+
+    function optionalText(data, field, maximum) {
+      return validText(data.get(field, ''), maximum);
+    }
+
+    function optionalMillis(data, field) {
+      let value = data.get(field, 0);
+      return value is int && value >= 0 && value <= 253402300799999;
+    }
+
+    function validFavourite(data, workId) {
+      return data.keys().hasAll(['id', 'title', 'location'])
+        && data.keys().hasOnly([
           'id', 'title', 'category', 'group', 'language', 'form', 'tier',
           'location', 'youtube', 'savedAt', 'updatedAt'
         ])
-        && request.resource.data.id is string
-        && request.resource.data.title is string
-        && request.resource.data.location is string;
+        && validText(data.id, 512) && data.id.size() > 0 && data.id == workId
+        && validText(data.title, 4096)
+        && validText(data.location, 4096)
+        && optionalText(data, 'category', 1024)
+        && optionalText(data, 'group', 2048)
+        && optionalText(data, 'language', 512)
+        && optionalText(data, 'form', 512)
+        && optionalText(data, 'tier', 64)
+        && optionalText(data, 'youtube', 8192)
+        && optionalMillis(data, 'savedAt')
+        && optionalMillis(data, 'updatedAt');
+    }
+
+    match /users/{uid}/favourites/{workId} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid) && validFavourite(request.resource.data, workId);
     }
 
     match /{document=**} {
