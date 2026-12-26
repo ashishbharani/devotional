@@ -83,6 +83,22 @@
     }
   }
 
+  function googleAvatarURL(value) {
+    // Official Google identity examples use these exact profile-photo hosts.
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password && !url.port &&
+        ["lh3.googleusercontent.com", "lh4.googleusercontent.com"].includes(url.hostname) ? url.href : "";
+    } catch (_) { return ""; }
+  }
+
+  function localAccountIcon() {
+    const icon = document.createElement("span");
+    icon.className = "abp-google";
+    icon.setAttribute("aria-hidden", "true");
+    return icon;
+  }
+
   function render() {
     renderAccountPanel();
     const button = document.querySelector(".abp-account-btn");
@@ -102,12 +118,21 @@
       menu.hidden = true;
       return;
     }
-    const name = user.displayName || t("account");
+    const name = String(user.displayName || t("account"));
     button.classList.add("is-signed-in");
     button.setAttribute("aria-label", `${t("account")}: ${name}`);
-    button.innerHTML = user.photoURL
-      ? `<img src="${String(user.photoURL).replace(/[&<>'"]/g, "")}" alt=""><span>${name.replace(/[&<>]/g, "")}</span>`
-      : `<span class="abp-google" aria-hidden="true"></span><span>${name.replace(/[&<>]/g, "")}</span>`;
+    const label = document.createElement("span");
+    label.textContent = name;
+    const avatarURL = googleAvatarURL(user.photoURL);
+    if (!avatarURL) { button.replaceChildren(localAccountIcon(), label); return; }
+    const avatar = document.createElement("img");
+    avatar.alt = "";
+    avatar.referrerPolicy = "no-referrer";
+    avatar.addEventListener("error", () => {
+      if (avatar.parentNode === button) avatar.replaceWith(localAccountIcon());
+    }, { once: true });
+    avatar.src = avatarURL;
+    button.replaceChildren(avatar, label);
   }
 
   function init() {

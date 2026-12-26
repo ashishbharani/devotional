@@ -3,6 +3,9 @@ import {readFile, stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve, extname, sep} from 'node:path';
 import {chromium} from 'playwright';
+import {execFileSync} from 'node:child_process';
+
+execFileSync(process.execPath,['scripts/test_route_features_node.cjs'],{stdio:'inherit'});
 
 const root = resolve('site');
 const types = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'text/xml','.wasm':'application/wasm'};
@@ -213,6 +216,57 @@ try {
     assert.equal(await cachedFind.locator('#abp-q').inputValue(),'Hanuman Chalisa','offline search preserves the original query');
   } finally {rejectOrigin=false;await installedFind.close();}
   console.log('PASS: Find-only preload cache and no-JS boundary; offline retry retains query');
+
+  const featureFiles=['abp-ask-library.js','abp-directory.js','abp-gita-picker.js'];
+  const featureRoutes=['ask-library/','a-z/','tools/'];
+  const featureRoots=['[data-ask-library]','.abp-directory','[data-gita-picker]'];
+  const act=async(p,i)=>{
+    if(i===0){await p.locator('[data-ask-library][data-ready]').waitFor(); await p.getByRole('button',{name:'Hanuman Chalisa in Hindi',exact:true}).click(); await p.getByRole('link',{name:'View catalogue reference',exact:true}).waitFor();}
+    else if(i===1){await p.locator('.abp-directory[data-ready]').waitFor(); await p.locator('.abp-directory [data-letter="A"]').click(); await p.locator('#abp-directory-results li').first().waitFor({timeout:30000}); assert.equal(await p.locator('.abp-directory [data-letter="A"]').getAttribute('aria-pressed'),'true');}
+    else {const chooser=p.locator('[data-gita-open]'); if(await chooser.isVisible())await chooser.click(); await p.locator('[data-gita-chapter] option').first().waitFor({state:'attached'}); await p.locator('[data-gita-chapter]').selectOption('2'); await p.locator('[data-gita-verse]').selectOption('gita-2-47'); assert.match(await p.locator('[data-gita-link]').getAttribute('href'),/#gita-2-47$/);}
+  };
+  const direct=await context({serviceWorkers:'block'});
+  try {for(let i=0;i<3;i++){
+    const p=await direct.newPage(), seen=[]; p.on('request',r=>seen.push(new URL(r.url()).pathname));
+    await p.goto(base+featureRoutes[i],{waitUntil:'load'});
+    assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[i])).length,1);
+    for(let j=0;j<3;j++)if(i!==j)assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[j])).length,0);
+    await act(p,i);await p.close();
+  }}finally{await direct.close();}
+  const journeys=await context({serviceWorkers:'block'}),jp=await journeys.newPage(),seen=[],jerrors=[];
+  jp.on('request',r=>seen.push(new URL(r.url()).pathname));jp.on('pageerror',e=>jerrors.push(e.message));
+  let navOrigin;
+  const navigate=async(p,path,marker)=>{await p.evaluate(url=>{const a=document.createElement('a');a.id='route-feature-qa';a.href=url;a.textContent='Route qualification';document.querySelector('.md-content__inner').append(a);},base+path);await p.locator('#route-feature-qa').click();await p.waitForURL(base+path);await p.locator(marker).waitFor({state:'attached'});assert.equal(await p.evaluate(()=>performance.timeOrigin),navOrigin,'expected Material instant navigation to '+path);};
+  try{
+    await jp.goto(base+'find/',{waitUntil:'load'});await jp.waitForFunction(()=>!!window.document$&&performance.getEntriesByType('resource').some(e=>e.name.endsWith('/sitemap.xml')&&e.responseEnd>0));
+    assert(!seen.some(u=>featureFiles.some(n=>u.endsWith('/'+n))),'cold unrelated route requests no feature module');
+    await jp.evaluate(()=>{window.__routeFeatureLoads=[];document.addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')window.__routeFeatureLoads.push(e.target.src)},true)});
+    const origin=await jp.evaluate(()=>performance.timeOrigin);navOrigin=origin;
+    let release,started,pending;const gate=new Promise(r=>release=r),first=new Promise(r=>started=r);
+    const routePattern='**/javascripts/abp-ask-library.js';
+    const handler=route=>{pending=(async()=>{await gate;await route.continue();})();started();return pending;};
+    await jp.route(routePattern,handler);
+    try{await navigate(jp,featureRoutes[0],featureRoots[0]);let timer;try{await Promise.race([first,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('feature request was not intercepted')),15000);})]);}finally{clearTimeout(timer);}await navigate(jp,'find/','#abp-q');await navigate(jp,featureRoutes[0],featureRoots[0]);assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[0])).length,1);}finally{release();if(pending)await pending;await jp.unroute(routePattern,handler);}
+    await jp.locator('[data-ask-library][data-ready]').waitFor();await act(jp,0);
+    const pattern='**/javascripts/abp-directory.js';await jp.route(pattern,r=>r.abort());
+    await navigate(jp,featureRoutes[1],featureRoots[1]);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).waitFor();await jp.unroute(pattern);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).click();await jp.locator('.abp-directory[data-ready]').waitFor();await act(jp,1);
+    assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[1])).length,2);
+    await navigate(jp,featureRoutes[2],featureRoots[2]);await jp.waitForFunction(()=>window.__routeFeatureLoads.some(s=>s.endsWith('/abp-gita-picker.js')));await act(jp,2);
+    await navigate(jp,'library/','main h1');await jp.goBack();await jp.locator(featureRoots[2]).waitFor({state:'attached'});await act(jp,2);await jp.goForward();await jp.waitForURL(base+'library/');
+    assert.equal(await jp.evaluate(()=>performance.timeOrigin),origin,'all selected route transitions remain Material in-place');
+    assert.deepEqual(featureFiles.map(n=>seen.filter(u=>u.endsWith('/'+n)).length),[1,2,1]);assert.deepEqual(jerrors,[]);
+  }finally{await journeys.close();}
+  console.log('PASS: direct and instant feature loading, rapid navigation, retry, Back/Forward, no duplicates');
+  const kept=await context(),kp=await kept.newPage();
+  try{
+    await kp.goto(base+'find/');await kp.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:60000});
+    for(const n of [...featureFiles,'abp-route-features.js'])assert(await kp.evaluate(async url=>!!(await caches.match(url)),base+'javascripts/'+n),'cold installed shell retains '+n);
+    for(let i=0;i<3;i++){await kp.goto(base+featureRoutes[i],{waitUntil:'load'});await act(kp,i);}
+    for(const route of featureRoutes)assert(await kp.evaluate(async url=>!!(await caches.match(url)),base+route),'visited route cached '+route);
+    await kept.setOffline(true);rejectOrigin=true;
+    for(let i=0;i<3;i++){const result=await kp.goto(base+featureRoutes[i],{waitUntil:'load'});assert(result?.ok()&&result.fromServiceWorker(),'cached feature works offline');await act(kp,i);}
+  }finally{rejectOrigin=false;await kept.close();}
+  console.log('PASS: initial offline shell unchanged; visited Ask, A–Z and Gita controls work with origin unavailable');
 
 } finally {
   await browser.close();

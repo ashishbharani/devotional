@@ -67,6 +67,7 @@
   {% if page and page.url and page.url.startswith('reader/') %}
   <meta name="hdc-reader-release" content="__HDC_READER_RELEASE__">
   {% endif %}
+  <link rel="stylesheet" href="{{ 'assets/fonts/noto-34569f797ac87e42/noto.css' | url }}">
   {% if config.extra.hdc_cinematic_review | string == '1' %}
   {% if page.url == 'tools/puja-companion/' %}
   <script defer src="{{ 'javascripts/dhc-puja-companion.js' | url }}"></script>
@@ -140,9 +141,6 @@
   {% if page and page.url == 'tools/indian-ephemeris/' %}
   <script async src="{{ 'assets/ephemeris/ephemeris-warmup.js' | url }}"></script>
   {% endif %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@500;600;700&display=swap">
 {% endblock %}
 
 {% block header %}

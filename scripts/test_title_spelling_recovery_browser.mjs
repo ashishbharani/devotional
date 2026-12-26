@@ -24,7 +24,10 @@ const catalogue=JSON.parse(await readFile(resolve(site,'assets/i18n.json'),'utf8
 const labels=catalogue.sections.find(s=>s.keys.includes('findPossibleTitle'));
 const expected=code=>labels.values[code][labels.keys.indexOf('findPossibleTitle')];
 const title='Botad Akshar Bhuvan', typo='Botad Aksar Bhuvan';
-const fullMarker='#abp-results .abp-search-reason[data-i18n="findPossibleTitle"]';
+const rowMarker='.abp-search-reason[data-i18n="findPossibleTitle"]';
+const fullMarker='#abp-results '+rowMarker;
+// Exact existing catalogue location for HDL2-CWID-FD07516AA988F8BA034C.
+const categoryHref=origin+prefix+'categories/03-traditions-sampradayas-panthas-and-lineages/swaminarayan/#kirtan';
 const quickMarker='.abp-universal-overlay a:has([data-i18n="findPossibleTitle"],[data-i18n-message="findPossibleTitle"])';
 let browser;
 try{
@@ -43,10 +46,19 @@ try{
    await page.locator(fullMarker).first().waitFor({timeout:90000});
    assert.match(await page.locator('#abp-results tr').first().innerText(),/Botad Akshar Bhuvan/);
    assert.equal(await page.locator(fullMarker).first().textContent(),expected('en'));
-   const row=page.locator('#abp-results tr').filter({has:page.locator(fullMarker)}).first();
-   const resultLink=row.locator('.where a').first();
-   await page.keyboard.press('Tab');await resultLink.focus();
+   // Playwright's has locator is relative to each row, not the document;
+   // repeating #abp-results inside it cannot match a descendant.
+   const row=page.locator('#abp-results tr').filter({has:page.locator(rowMarker)}).first();
+   assert.match(await row.innerText(),/Botad Akshar Bhuvan/);
+   const resultLink=row.locator('.where > a').first();
+   assert.equal(await resultLink.count(),1,'recovered row has its original catalogue link');
+   assert.equal(await resultLink.getAttribute('href'),categoryHref);
+   await resultLink.focus();
    assert(await resultLink.evaluate(e=>document.activeElement===e && e.getBoundingClientRect().width>0));
+   await page.keyboard.press('Shift+Tab');
+   assert(await row.evaluate(e=>e.contains(document.activeElement) && !document.activeElement.matches('.where > a')));
+   await page.keyboard.press('Tab');
+   assert(await resultLink.evaluate(e=>document.activeElement===e),'keyboard returns to the catalogue link');
    for(const code of Object.keys(labels.values)){
     await page.evaluate(async l=>{window.abpI18n.applyLanguage(l);await window.abpI18n.languageReady},code);
     await page.waitForFunction(({sel,value})=>document.querySelector(sel)?.textContent===value,{sel:fullMarker,value:expected(code)});
@@ -66,7 +78,7 @@ try{
     await quick.waitFor({timeout:90000});
     assert.match(await quick.innerText(),/Botad Akshar Bhuvan/);
     assert((await quick.innerText()).includes(expected('en')));
-    const originalHref=await quick.getAttribute('href');assert(new URL(originalHref).pathname.startsWith(prefix+'categories/'));
+    const originalHref=await quick.getAttribute('href');assert.equal(originalHref,categoryHref);
     for(const code of ['hi','ml','ta','en']){
      await page.evaluate(async l=>{window.abpI18n.applyLanguage(l);await window.abpI18n.languageReady},code);
      // Some language switches close/rebuild search. Re-open with actual input

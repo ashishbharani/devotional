@@ -2374,6 +2374,8 @@ def on_page_content(html, page, config, **kw):
 
 
 def on_post_page(output, **kw):
+    from hooks.route_features import rewrite as route_features
+    output = route_features(output)
     if MATERIAL_SEARCH_VARIANT is None:
         return output
     output = material_search_loading.rewrite_page(output, MATERIAL_SEARCH_VARIANT[0])
@@ -2439,6 +2441,8 @@ def on_post_build(config, **kw):
         # Maskable variants are versioned and fetched on demand by install clients.
         "pwa-sapphire-192-31adb186-v2.png", "pwa-sapphire-512-31adb186-v2.png",
         "favicon-sapphire-48-31adb186-v2.png", "apple-touch-sapphire-180-31adb186-v2.png",
+        # Same approved emblem, lossless derivatives for cold guest navigation.
+        "header-living-light-128-77fbaeefa5654685.webp", "header-living-light-256-cb9931cfb9037f4d.webp",
     ))
     if PRACTICE_PREVIEW:
         shell.extend([bundle, "assets/stylesheet-bundle.json"])
