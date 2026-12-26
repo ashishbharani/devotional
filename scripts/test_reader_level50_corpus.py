@@ -7,7 +7,9 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_current_with_muller=load_books()
+all_current_with_telang=load_books()
+assert len(all_current_with_telang)==32 and all_current_with_telang[-1]["id"]=="sanatsujatiya-telang-1882"
+all_current_with_muller=all_current_with_telang[:-1]
 assert len(all_current_with_muller)==31 and all_current_with_muller[-1]["id"]=="shvetashvatara-upanishad-muller-1884"
 all_loaded_books=all_current_with_muller[:-1]
 assert len(all_loaded_books)==30 and all_loaded_books[-1]["id"]=="kaushitaki-upanishad-cowell-1861"

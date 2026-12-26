@@ -68,6 +68,12 @@ try {
       assert.equal(muller.language,'en');
       assert.deepEqual(muller.translations,[]);
     }
+    const telang=metadata.find(row=>row.id==='sanatsujatiya-telang-1882');
+    assert.ok(telang,'Telang historical English edition must be discoverable');
+    assert.equal(telang.language,'en');
+    assert.deepEqual(telang.translations,[]);
+    await input.fill('Sanatsujatiya Telang');
+    assert.deepEqual(await ids(page),['sanatsujatiya-telang-1882']);
     await input.fill('Gītā');
     assert.ok((await ids(page)).includes('bhagavad-gita'));
     await input.fill('bharata maha');

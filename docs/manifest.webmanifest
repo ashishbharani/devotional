@@ -9,7 +9,29 @@
   "background_color": "#e2eaf0",
   "theme_color": "#aebed1",
   "icons": [
-    { "src": "assets/images/hdc-brand/pwa-sapphire-192-31adb186-v1.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/images/hdc-brand/pwa-sapphire-512-31adb186-v1.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "assets/images/hdc-brand/pwa-sapphire-192-31adb186-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/hdc-brand/pwa-sapphire-512-31adb186-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/hdc-brand/pwa-sapphire-maskable-192-31adb186-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/images/hdc-brand/pwa-sapphire-maskable-512-31adb186-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -174,6 +174,7 @@ jobs:
           node scripts/test_reader_first_line_browser.mjs
           node scripts/test_recent_finds.mjs
           node scripts/test_recent_finds_browser.mjs
+          uv run python scripts/test_find_form_directory.py
           node scripts/test_find_browse_browser.mjs
           node scripts/test_calendar_export.mjs
           PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
@@ -196,6 +197,8 @@ jobs:
           uv run python -m unittest discover -s scripts -p test_reader_authentic_recordings.py -v
           uv run python scripts/test_reader_level10_corpus.py
           uv run python scripts/test_reader_level50_corpus.py
+          uv run python scripts/test_reader_telang_1882.py
+          uv run python scripts/test_sapphire_icon_contract.py
           uv run python scripts/test_reader_iast.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs

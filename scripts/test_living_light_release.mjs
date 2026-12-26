@@ -223,9 +223,17 @@ try {
     assert.equal(manifest.scope,'/devotional/');
     assert.equal(manifest.display,'standalone');
     assert.deepEqual(manifest.icons,[
-      {src:'assets/images/hdc-brand/pwa-sapphire-192-31adb186-v1.png',sizes:'192x192',type:'image/png'},
-      {src:'assets/images/hdc-brand/pwa-sapphire-512-31adb186-v1.png',sizes:'512x512',type:'image/png'}
+      {src:'assets/images/hdc-brand/pwa-sapphire-192-31adb186-v2.png',sizes:'192x192',type:'image/png',purpose:'any'},
+      {src:'assets/images/hdc-brand/pwa-sapphire-512-31adb186-v2.png',sizes:'512x512',type:'image/png',purpose:'any'},
+      {src:'assets/images/hdc-brand/pwa-sapphire-maskable-192-31adb186-v2.png',sizes:'192x192',type:'image/png',purpose:'maskable'},
+      {src:'assets/images/hdc-brand/pwa-sapphire-maskable-512-31adb186-v2.png',sizes:'512x512',type:'image/png',purpose:'maskable'}
     ]);
+    assert.deepEqual(await p.locator('head link[rel="icon"]').evaluateAll(icons=>icons.map(icon=>icon.getAttribute('href'))),[
+      'assets/images/hdc-brand/favicon-sapphire-48-31adb186-v2.png',
+      'assets/images/hdc-brand/pwa-sapphire-192-31adb186-v2.png'
+    ]);
+    assert.equal(await p.locator('head link[rel="apple-touch-icon"]').getAttribute('href'),
+      'assets/images/hdc-brand/apple-touch-sapphire-180-31adb186-v2.png');
     }
     assert(await p.locator("html[data-living-light-home]").isVisible());
     assert(await p.locator("#ghat-home-title").isVisible());

@@ -72,6 +72,13 @@ try {
    assert.ok(await relatedCards.getByRole("heading",{name:"Atharva Veda",exact:true}).count());
    assert.ok(await relatedCards.evaluateAll(cards=>cards.every(c=>[...c.querySelectorAll(".abp-book__edition a[href], [data-library-related-reader]")].some(a=>a.href.includes("/devotional/reader/")&&!a.hasAttribute("data-book-reader")))));
    const countRelated=await relatedCards.count();
+   await query.fill("Sanatsujatiya");
+   const sanatsujatiya=moved.locator("[data-library-moved-title]:visible");
+   assert.equal(await sanatsujatiya.count(),1,"One moved original/section title has a separate historical edition");
+   assert.equal(new URL(await sanatsujatiya.locator("[data-library-related-reader]").getAttribute("href"),p.url()).href,base+"reader/sanatsujatiya-telang-1882/");
+   assert.equal(new URL(await sanatsujatiya.getByRole("link",{name:"Read Sanatsujatiya in Sacred Reader",exact:true}).getAttribute("href"),p.url()).href,base+"reader/mahabharata/chapter-704/");
+   assert.equal(await sanatsujatiya.locator("[data-library-related-reader]").getAttribute("data-book-reader"),null);
+   await query.fill("");
    await facet.selectOption("direct");
    const directCards=p.locator(".abp-book:visible");
    assert.ok(await directCards.count()>0);
@@ -150,6 +157,7 @@ try {
   ['paduka-panchaka','paduka-panchaka-1924-1','sa',7],
   ['kaushitaki-upanishad-cowell-1861','kaushitaki-upanishad-cowell-1861-1-1','en',7],
   ['shvetashvatara-upanishad-muller-1884','shvetashvatara-upanishad-muller-1884-1-1','en',16],
+  ['sanatsujatiya-telang-1882','sanatsujatiya-telang-1882-c1-p149','en',3],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
