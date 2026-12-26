@@ -151,6 +151,47 @@ try{
   await ctx.close();
   console.log(`PASS ${width}x${height} all ten compact utility languages, default/largest text and actual touch actions`);
  }
+ // A separate controlled guest test exercises the exact self-hosted font
+ // sources, Unicode-range loading and offline repeat visits, without real sign-in.
+ const fontCtx=await browser.newContext({serviceWorkers:'allow',viewport:{width:390,height:850},reducedMotion:'reduce'});
+ const externalFonts=new Set();
+ await fontCtx.route('**/*',r=>{
+  const url=r.request().url();
+  if(url.startsWith(root))return r.continue();
+  if(/fonts\.(googleapis|gstatic)\.com/.test(url))externalFonts.add(url);
+  return r.abort();
+ });
+ try{
+  const fontPage=await fontCtx.newPage();
+  await fontPage.goto(root+'find/');
+  await fontPage.evaluate(()=>navigator.serviceWorker.ready);
+  await fontPage.reload();
+  await fontPage.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const loadFonts=async()=>fontPage.evaluate(async()=>{
+   const checks=[['400 18px "Noto Sans"','Devotional'],['400 18px "Noto Sans"','ॐ नमः शिवाय'],['italic 400 18px "Noto Sans"','Devotional'],['600 18px "Noto Serif"','Devotional']];
+   const results=await Promise.all(checks.map(async ([descriptor,text])=>{
+    const faces=await document.fonts.load(descriptor,text);
+    return faces.length>0&&faces.every(face=>face.status==='loaded');
+   }));
+   await document.fonts.ready;
+   const seen=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/assets/fonts/noto-34569f797ac87e42/')&&n.endsWith('.woff2'));
+   return {results,seen};
+  });
+  const loaded=await loadFonts();
+  assert.deepEqual(loaded.results,[true,true,true,true]);
+  assert.ok(loaded.seen.length>=4,JSON.stringify(loaded));
+  assert.ok(loaded.seen.every(url=>url.startsWith(root)));
+  // Fetch the loaded local subset URLs once from the controlled page. The
+  // worker writes only already-used assets to runtime cache, not all fonts.
+  await fontPage.evaluate(async urls=>{await Promise.all(urls.map(url=>fetch(url)));},loaded.seen);
+  await fontPage.waitForFunction(async urls=>(await Promise.all(urls.map(url=>caches.match(url)))).every(Boolean),loaded.seen);
+  await fontCtx.setOffline(true);
+  await fontPage.reload();
+  assert.deepEqual((await loadFonts()).results,[true,true,true,true]);
+  assert.equal(await fontPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  assert.deepEqual([...externalFonts],[]);
+  console.log('PASS actual same-origin Latin/Devanagari Noto font loads and offline controlled repeat visit, no Google Fonts requests');
+ }finally{await fontCtx.close();}
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
  const p=await ctx.newPage();
  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
