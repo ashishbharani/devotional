@@ -88,7 +88,7 @@ try {
 
   const index = JSON.parse(await readFile(path.join(site, "assets/works-index.json"), "utf8"));
   const workRoute = index.places[0][0].split("#")[0];
-  await page.goto(base + workRoute);
+  await page.goto(base + workRoute + "?synthetic=omit-query#omit-fragment");
   const reports = page.locator(".abp-feedback-report");
   await reports.first().waitFor();
   const firstLink = page.locator("tr[data-work-id] th.w a").first();
@@ -102,6 +102,8 @@ try {
   await send.click(); await page.getByText("🙏 Thank you. Your feedback has been received.", { exact: true }).waitFor();
   assert.equal(await page.locator("#abp-feedback-count").innerText(), "0 / 3,000 characters");
   assert.ok(requests.at(-1).body.includes(expectedId));
+  assert.ok(requests.at(-1).body.includes(exact));
+  assert.ok(!/omit-query|omit-fragment/.test(requests.at(-1).body));
   for (const key of ["page_url", "page_title", "submitted_at", "anchor_text", "work_title", "category", "section", "cwid"]) assert.ok(requests.at(-1).body.includes(`name="${key}"`), key);
   assert.equal(requests.at(-1).headers.accept, "application/json");
   assert.ok(requests.at(-1).headers["content-type"].startsWith("multipart/form-data"));
@@ -250,7 +252,7 @@ try {
     await route.continue();
   });
   try {
-    await page.goto(base + "panchang/?date=2026-12-14&private=fixture-secret", {waitUntil: "domcontentloaded"});
+    await page.goto(base + "panchang/?date=2026-12-14&private=fixture-secret#synthetic-fragment", {waitUntil: "domcontentloaded"});
     await page.locator("[data-panchang-view='full'][data-panchang-ready='loading']").waitFor();
     await dateInput.fill("2026-12-15");
     assert.equal(await dateInput.inputValue(), "2026-12-15");
@@ -270,7 +272,7 @@ try {
   await page.getByText("🙏 Thank you. Your feedback has been received.", {exact: true}).waitFor();
   assert.ok(requests.at(-1).body.includes('name="panchang_date"'));
   assert.ok(requests.at(-1).body.includes("2026-12-15"));
-  assert.ok(!/fixture-secret|name="(?:location|latitude|longitude|coordinates)"/i.test(requests.at(-1).body));
+  assert.ok(!/fixture-secret|synthetic-fragment|name="(?:location|latitude|longitude|coordinates)"/i.test(requests.at(-1).body));
   await close();
   await dateInput.fill("2026-12-16");
   await dateReport.click();
@@ -298,6 +300,80 @@ try {
   assert.equal(await page.evaluate(() => document.querySelector("dialog").scrollWidth <= document.querySelector("dialog").clientWidth + 1), true);
   await close();
   passed("320–1440px modal containment, mobile fields, light/dark/high-contrast themes");
+  // Separate browser context: no actual account or network request. The real
+  // account-renderer script receives only synthetic provider states.
+  const authContext = await browser.newContext({ serviceWorkers: "block" });
+  const authPage = await authContext.newPage();
+  const avatarRequests = [], unexpectedRequests = [], authErrors = [];
+  authPage.on("pageerror", error => authErrors.push(error.message));
+  await authContext.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (["lh3.googleusercontent.com", "lh4.googleusercontent.com"].includes(url.hostname)) {
+      avatarRequests.push({ url: url.href, referer: route.request().headers().referer });
+      if (url.pathname.endsWith("broken.png")) return route.abort();
+      return route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2" fill="#000"/></svg>' });
+    }
+    unexpectedRequests.push(url.href);
+    return route.abort();
+  });
+  try {
+    await authPage.setContent('<div class="md-header__inner"></div>');
+    await authPage.addStyleTag({content: await readFile(path.join(root, "docs/stylesheets/abp.css"), "utf8")});
+    await authPage.evaluate((siteRoot) => {
+      window.abpSiteRoot = siteRoot;
+      window.abpI18n = { t: key => ({account:"Account",signInGoogle:"Sign in with Google",signedOut:"Signed out"}[key] || key) };
+      window.signIns = 0; window.signOuts = 0;
+      window.abpFirebase = {
+        observe: callback => { window.emit = user => callback({user,configured:true,ready:true}); window.emit(null); },
+        signIn: async () => { window.signIns++; },
+        signOut: async () => { window.signOuts++; window.emit(null); },
+        friendlyError: () => "error",
+      };
+    }, base);
+    await authPage.addScriptTag({ content: await readFile(path.join(root, "docs/javascripts/abp-auth.js"), "utf8") });
+    const button = authPage.locator(".abp-account-btn");
+    await button.focus(); await authPage.keyboard.press("Enter");
+    assert.equal(await authPage.evaluate(() => window.signIns), 1);
+    const literalName = "<em>Mock & user</em>";
+    for (const photoURL of ["https://evil.invalid/pixel", "http://lh3.googleusercontent.com/avatar.png",
+      "https://lh3.googleusercontent.com.evil.invalid/pixel", "https://user:pass@lh3.googleusercontent.com/pixel",
+      "https://lh3.googleusercontent.com:8443/pixel", "data:image/svg+xml,fixture", "javascript:alert(1)", ""]) {
+      await authPage.evaluate(({displayName,photoURL}) => window.emit({displayName,photoURL}), {displayName:literalName,photoURL});
+      assert.equal(await button.locator("img,em").count(), 0);
+      assert.equal(await button.locator("span").last().textContent(), literalName);
+    }
+    assert.deepEqual(unexpectedRequests, []);
+    assert.deepEqual(avatarRequests, []);
+    for (const host of ["lh3.googleusercontent.com","lh4.googleusercontent.com"]) {
+      const photoURL = "https://"+host+"/avatar.png";
+      await authPage.evaluate(({displayName,photoURL}) => window.emit({displayName,photoURL}), {displayName:literalName,photoURL});
+      const avatar = button.locator("img");
+      assert.equal(await avatar.getAttribute("src"), photoURL);
+      assert.equal(await avatar.getAttribute("referrerpolicy"), "no-referrer");
+      await avatar.evaluate(img => img.decode());
+      assert.equal(avatarRequests.at(-1)?.referer, undefined);
+    }
+    await authPage.evaluate(name => window.emit({displayName:name,photoURL:"https://lh3.googleusercontent.com/broken.png"}),literalName);
+    await button.locator(".abp-google").waitFor();
+    assert.equal(await button.locator("img").count(), 0);
+    assert.equal(await button.locator(".abp-google").evaluate(node => { const rect = node.getBoundingClientRect(); return rect.width > 0 && rect.height > 0; }), true);
+    assert.equal(await button.locator("span").last().textContent(), literalName);
+    await button.click();
+    const menu=authPage.locator(".abp-account-menu");
+    assert.equal(await menu.isVisible(),true);
+    await authPage.keyboard.press("End");
+    assert.equal(await authPage.evaluate(() => document.activeElement.hasAttribute("data-sign-out")),true);
+    await authPage.keyboard.press("Escape");
+    assert.equal(await menu.isVisible(),false);
+    assert.equal(await button.evaluate(node => document.activeElement===node),true);
+    await button.click(); await menu.locator("[data-sign-out]").click();
+    assert.equal(await authPage.evaluate(() => window.signOuts),1);
+    assert.equal(await button.getAttribute("aria-label"),"Sign in with Google");
+    assert.equal(await menu.isVisible(),false);
+    assert.deepEqual(unexpectedRequests, []);
+    assert.deepEqual(authErrors, []);
+    passed("synthetic avatar host checks, literal account text, image failure fallback and keyboard account controls");
+  } finally { await authContext.close(); }
   assert.deepEqual(errors, []); passed("no uncaught browser exceptions");
   console.log(`Feedback browser checks passed: ${count} groups (mocked endpoint, no real submissions)`);
 } finally { await browser.close(); await new Promise((resolve) => server.close(resolve)); }
