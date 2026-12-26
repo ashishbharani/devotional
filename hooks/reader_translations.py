@@ -21,6 +21,24 @@ def digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def strict_json(text):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate reviewed Reader JSON key: " + key)
+            result[key] = value
+        return result
+    return json.loads(text, object_pairs_hook=unique)
+
+
+GITA_COHORT = ROOT / "data" / "reader-translations-round1" / "bhagavad-gita" / "cohorts" / "chapter-2-en.json"
+GITA_COHORT_SHA256 = "4854f10079e5ea015d47ac012b992a017ef0fdcf55bb63f9b3ff1547dae184ea"
+GITA_COHORT_ID = "besant-1922-chapter-2"
+GITA_HELD = {3, 26, 33, 41, 64}
+GITA_VARIANTS = {1, 4, 5, 6, 7, 8, 9, 21, 29, 31, 34, 39, 44, 46, 62, 63, 71}
+
+
 def collect(books: list[dict]) -> tuple[dict, dict]:
     """Validate *all* candidate approved assets before returning published data."""
     book_by_id = {book["id"]: book for book in books}
@@ -35,11 +53,19 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+    if verse_index_enabled():
+        if not GITA_COHORT.is_file():
+            raise ValueError("Approved Gita Chapter 2 cohort missing")
+        paths.append(GITA_COHORT)
     for path in paths:
-        book_id, code = path.parent.name, path.stem
+        is_gita_cohort = path == GITA_COHORT
+        book_id, code = ("bhagavad-gita", "en") if is_gita_cohort else (path.parent.name, path.stem)
         if book_id not in book_by_id or code not in CODES:
             raise ValueError("Unexpected reviewed Reader translation pack: " + path.as_posix())
-        document = json.loads(path.read_text(encoding="utf-8"))
+        raw = path.read_bytes()
+        if is_gita_cohort and hashlib.sha256(raw).hexdigest() != GITA_COHORT_SHA256:
+            raise ValueError("Approved Gita cohort bytes changed")
+        document = strict_json(raw.decode("utf-8"))
         original_file = book_id + ".json"
         source_hash = original_hashes.get(original_file) or book_by_id[book_id].get("edition", {}).get("sha256")
         if (document.get("schema") != 1 or document.get("book") != book_id
@@ -89,7 +115,28 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
         key = f"assets/reader-translations/{book_id}/{code}.json"
-        if key in assets:
+        if is_gita_cohort:
+            expected = {f"gita-2-{n}" for n in range(1, 73) if n not in GITA_HELD | {47}}
+            if (key not in assets or set(units) != expected
+                    or document.get("reviewId") != GITA_COHORT_ID
+                    or document.get("edition", {}).get("sourcePDFSha256") != "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f"):
+                raise ValueError("Invalid approved Gita cohort coverage or provenance")
+            base = strict_json(assets[key])
+            if set(base["translations"]) & set(units) or set(base["translations"]) != {"gita-2-47"}:
+                raise ValueError("Overlapping or changed original Gita review cohort")
+            for pid, unit in units.items():
+                n = int(pid.rsplit("-", 1)[1])
+                pages, leaves = unit.get("printedPages"), unit.get("sourceLeaves")
+                if (not isinstance(pages, list) or not pages or not all(type(p) is int and 18 <= p <= 44 for p in pages)
+                        or leaves != [p + 10 for p in pages] or unit.get("reviewId") != GITA_COHORT_ID
+                        or unit.get("concordance") != ("edition-variant" if n in GITA_VARIANTS else "normalized-match")
+                        or ((n in GITA_VARIANTS) != bool(unit.get("editionNote")))):
+                    raise ValueError("Gita edition metadata missing: " + pid)
+            base["reviewCohorts"] = {GITA_COHORT_ID: {"review": review, "edition": document["edition"]}}
+            base["translations"].update(units)
+            document = base
+            units = base["translations"]
+        elif key in assets:
             raise ValueError("Duplicate reviewed Reader pack: " + key)
         # Parse/validate before emitting UTF-8, preserving all original source keys.
         assets[key] = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
