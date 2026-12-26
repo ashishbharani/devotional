@@ -966,10 +966,10 @@ def render(book, page, all_pages, meanings=None):
         if listen:
             hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
             listen_link = (f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
-                           'Jump to listening controls</a> · </span>')
+                           'Jump to listening controls</a></span>')
         shortcuts = (
             '<nav aria-label="Reading shortcuts"><p>'
-            f'<a href="#{first}">Jump to first passage</a> · {listen_link}'
+            f'<a href="#{first}">Jump to first passage</a>{listen_link}'
             '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',

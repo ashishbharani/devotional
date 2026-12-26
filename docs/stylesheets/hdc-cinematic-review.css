@@ -1671,3 +1671,20 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
   margin-inline-start:calc(clamp(64px,11vw,100px) + 3px)
  }
 }
+
+/* Mid-width compact utilities also need whole-word reflow for translated
+   labels and enlarged text. Keep existing native search and visible controls. */
+@media(min-width:960px) and (max-width:1199px){
+ html:is(:not([lang="en"]),.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__inner{
+  flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;
+ }
+ html:is(:not([lang="en"]),.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header :is(.abp-a11y-btn,.md-header__option,.hdc-install-header){
+  width:max-content;min-inline-size:100px;max-inline-size:100%;flex-shrink:0;
+ }
+ html:is(:not([lang="en"]),.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .md-header__option label:not([hidden]){
+  width:auto;min-width:100%;box-sizing:border-box;
+ }
+ html:is(:not([lang="en"]),.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header :is(.hdc-compact-utility-label,.hdc-install-header .hdc-install-label){
+  width:auto;max-width:100%;overflow-wrap:normal;word-break:normal;
+ }
+}

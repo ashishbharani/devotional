@@ -52,10 +52,11 @@
     return "";
   }
   function collect(anchor, correction = false) {
-    // Do not automatically transmit query strings (which may contain account tokens
-    // or precise Panchang coordinates). The explicitly reported URL stays exact.
+    // Automatically captured page context excludes query and fragment.
+    // Explicit link reports retain their intentionally selected target URL.
     const page = new URL(location.href);
     page.search = "";
+    page.hash = "";
     const row = anchor?.closest("tr, li, [data-work-id], [data-cwid], .abp-result, .abp-card");
     const metadata = row?.querySelector(".abp-favourite[data-work-id]");
     const value = (names) => attribute(anchor, names) || clean(names.map((name) => metadata?.getAttribute(name)).find(Boolean));
@@ -64,10 +65,22 @@
     const workTitle = value(["data-title", "data-work-title"]) || text(row?.querySelector(".abp-work-title, th[scope='row'] a"));
     const cwid = value(["data-cwid", "data-work-id"]);
     const sourcePage = correction ? attribute(anchor, ["data-source-page"]) : "";
-    if (correction) {
-      const section = row?.querySelector(".abp-favourite[data-location]")?.getAttribute("data-location");
-      const hash = section?.split("#")[1];
-      page.hash = row?.id === `work-${cwid}` ? row.id : (hash || "");
+    if (correction && cwid && row) {
+      // Only generated catalogue context may reintroduce an anchor.
+      if (row.id === `work-${cwid}` && document.getElementById(row.id) === row) {
+        page.hash = row.id;
+      } else if (metadata?.getAttribute("data-work-id") === cwid) {
+        const section = metadata.getAttribute("data-location");
+        try {
+          const target = section ? new URL(section, window.abpSiteRoot) : null;
+          const canonicalPath = (url) => url.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+          const id = target?.hash ? decodeURIComponent(target.hash.slice(1)) : "";
+          if (target && target.origin === page.origin && !target.username && !target.password && !target.search &&
+              canonicalPath(target) === canonicalPath(page) && id && document.getElementById(id)) {
+            page.hash = target.hash;
+          }
+        } catch (_) { /* Unrecognised context remains fragment-free. */ }
+      }
     }
     return {
       page_url: page.href, page_title: clean(document.title),

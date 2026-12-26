@@ -90,7 +90,7 @@ try{
  const names=(await readdir(path.join(site,'assets/images'))).filter(n=>/^dhc-atlas-(find|reader|panchang)-(320|480|640)-[a-f\d]{16}\.webp$/.test(n));
  assert.equal(names.length,9);
  for(const n of names)assert.ok(await p.evaluate(u=>caches.match(u).then(Boolean),base+'assets/images/'+n),n+' precached for offline');
- for(const approved of ['assets/living-light/31adb186ec68cff4.png','assets/living-light/c143acafc1a27244.webp','assets/living-light/cba36562bab55481.webp','assets/living-light/9c861220c8d146bc.webp'])assert.ok(await p.evaluate(u=>caches.match(u).then(Boolean),base+approved),approved+' precached original');
+ for(const approved of ['assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp','assets/images/hdc-brand/header-living-light-256-cb9931cfb9037f4d.webp','assets/living-light/31adb186ec68cff4.png','assets/living-light/c143acafc1a27244.webp','assets/living-light/cba36562bab55481.webp','assets/living-light/9c861220c8d146bc.webp'])assert.ok(await p.evaluate(u=>caches.match(u).then(Boolean),base+approved),approved+' precached original');
  assert.equal(await p.evaluate(u=>caches.match(u).then(Boolean),base+'assets/living-light/1a4c877e0e4094ea.webp'),false,'full Library manuscript remains demand-only');
  await offline.setOffline(true);
  for(const room of ['darshan','find','reader','panchang']){
