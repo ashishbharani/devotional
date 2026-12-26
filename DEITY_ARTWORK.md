@@ -107,6 +107,10 @@ The owner explicitly approved all 25 reviewed original portraits after the final
 
 The owner accepted the 24 reviewed portraits, including requested photorealistic refinements and hand-gesture corrections. Coverage becomes 198 of 348 Category 1 identities; 150 remain. The [second edition manifest](data/deity-artwork-approved-2026-12-26-batch2.json) records exact selected PNG hashes, each source reference and artistic limitation, and the 72 responsive asset hashes. All drawings are modern AI-generated artistic interpretations, not photographs or certified replicas. Where an owner-selected upright blessing differs from a textual boon gesture, the manifest explicitly records that variation; it is not claimed as prescribed iconography. No old portraits, Darshan, Ganesha artwork, catalogue IDs, recordings, scripts or astronomy changed. Only uncropped responsive WebP renditions are shipped.
 
-## 26 December 2026: owner-approved visual quality refinements (4 existing identities)
+## 26 December 2026: third batch of 25 individually approved artworks
+
+The owner approved all 25 reviewed artworks, including sacred aniconic and narrative interpretations with explicitly documented source limitations. Coverage becomes 223 of 348 Category 1 identities; 125 remain. The [third edition manifest](data/deity-artwork-approved-2026-12-26-batch3.json) records exact selected original hashes, source references, artistic notes and 75 responsive asset hashes. These modern AI-generated works are artistic interpretations, not shrine photographs or certified replicas. Existing gallery editions, Ganesha, Darshan, works, scripture and astronomical data are unchanged.
+
+## 26 December 2026: owner-approved visual quality refinements (9 existing identities)
 
 The [refinement overlay](data/deity-artwork-refinements-2026-12-26.json) records the prior exact approval records and replacement image hashes. The owner approved the identified framing and iconography corrections after reviewing the individual revised PNGs. This changes only the named existing gallery image bytes, not identity, catalogue coverage, existing scripture/recordings/Darshan or navigation. Superseded approval metadata remains unchanged.
