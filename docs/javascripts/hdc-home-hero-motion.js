@@ -75,10 +75,26 @@
     return mix(graded,rgb,lamp*.77);
    }
   `;
+  // Independent slow atmospheric phase; only original open-sky pixels may travel.
+  // Source and destination use the same feathered registration: the tree,
+  // distant skyline, painted horizon sun, people and water remain pinned.
+  const homeCloudMotion=`
+   uniform float cloudPhase;
+   float homeCloudMask(vec2 p){
+    return smoothstep(.58,.65,p.x)*(1.-smoothstep(.94,.99,p.x))
+         *smoothstep(.055,.118,p.y)*(1.-smoothstep(.355,.400,p.y));
+   }
+   vec3 homeCloudSample(vec2 uv){
+    vec2 p=vec2(uv.x,1.-uv.y);
+    float drift=.028*sin(cloudPhase)+.004*sin(cloudPhase*2.+p.y*8.);
+    vec2 sourcePoint=vec2(clamp(p.x+drift,.001,.999),p.y);
+    return vec3(sourcePoint.x,1.-sourcePoint.y,homeCloudMask(p)*homeCloudMask(sourcePoint));
+   }`;
   const riverSource=`
    precision mediump float;
    varying vec2 uv; uniform sampler2D surface; uniform float phase;
    ${homeColor}
+   ${homeCloudMotion}
    void main(){
     float x=uv.x,y=1.-uv.y;
     /* Soft perspective mask follows the shoreline; people, boat, stairs,
@@ -94,11 +110,9 @@
             +.0025*sin(x*11.+y*29.+phase*2.);
     float dy=(.0013+.0014*depth)*sin(y*58.+x*16.-phase*3.);
     vec3 river=homePixel(clamp(vec2(x+dx,uv.y+dy),.001,.999));
-    // The sky's own cloud texture drifts at a much slower continuous rate;
-    // keep its horizon, sun and architecture stationary.
-    float skyMask=smoothstep(.53,.63,x)*(1.-smoothstep(.32,.40,y))*smoothstep(.025,.085,y);
-    float skyShift=.010*sin(phase)+.004*sin(phase*2.+y*8.);
-    vec3 sky=homePixel(vec2(clamp(x+skyShift,.50,.999),uv.y));
+    vec3 cloud=homeCloudSample(uv);
+    float skyMask=cloud.z;
+    vec3 sky=homePixel(cloud.xy);
     float total=max(mask,skyMask);
     gl_FragColor=vec4(mix(river,sky,step(mask,skyMask)),total*.98);
    }
@@ -321,6 +335,7 @@
     ${aartiColor} void main(){vec4 a=activityLayer(uv);gl_FragColor=vec4(mix(aartiBase(uv),a.rgb,a.a),1.);}`;
   const matchedQuietMotion=`precision mediump float; varying vec2 uv; uniform sampler2D surface; uniform float phase;
     ${aartiColor}
+     ${homeCloudMotion}
     void main(){
       float x=uv.x,y=1.-uv.y;
       float shore=mix(.57,.81,smoothstep(.61,1.,y));
@@ -346,8 +361,9 @@
       float localLuma=dot(river,vec3(.2126,.7152,.0722));
       float sourceHighlight=smoothstep(.26,.68,localLuma);
       river*=1.+daylightRipples*sourceHighlight*micro*.065;
-      float skyMask=smoothstep(.53,.63,x)*(1.-smoothstep(.32,.40,y))*smoothstep(.025,.085,y);
-      vec3 sky=aartiBase(vec2(clamp(x+.010*sin(phase)+.004*sin(phase*2.+y*8.),.50,.999),uv.y));
+      vec3 cloud=homeCloudSample(uv);
+       float skyMask=cloud.z;
+       vec3 sky=aartiBase(cloud.xy);
       vec4 act=activityLayer(uv);float cover=activityCover(uv);
       vec3 moving=mix(river,sky,step(mask,skyMask));
       // A tiny source-registered canopy breeze. The branch attachment near
@@ -368,6 +384,7 @@
     }`;
   const aartiMotion=`precision mediump float; varying vec2 uv; uniform sampler2D surface; uniform float phase;
     ${aartiColor}
+     ${homeCloudMotion}
     float nearLamp(vec2 p,vec2 loc,float r){return 1.-smoothstep(r*.4,r,length((p-loc)*vec2(1.,.563)));}
     // Small, coordinated ritual arcs: source-registered actual forearms,
     // hands and lamps pivot together around the painted elbow. The bodies,
@@ -416,8 +433,11 @@
       float moving=max(flame,swingMap.z);
       vec4 act=activityLayer(uv);float cover=activityCover(uv);
       vec3 scene=mix(fire,river,step(moving,mask));
-      if(cover>0.||act.a>0.)scene=mix(aartiBase(uv),scene,max(mask,moving));
-      gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(max(mask,moving),max(cover,act.a)));
+       vec3 cloud=homeCloudSample(uv);
+       if(cloud.z>0.)scene=aartiBase(cloud.xy);
+       float movement=max(max(mask,moving),cloud.z);
+       if(cover>0.||act.a>0.)scene=mix(aartiBase(uv),scene,movement);
+       gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(movement,max(cover,act.a)));
     }`;
   const skySource=`
    precision mediump float;
@@ -576,11 +596,13 @@
   }
   const puja=gl.getUniformLocation(program,"pujaVisible"),actualRitual=gl.getUniformLocation(program,"ritualActive"),gather=gl.getUniformLocation(program,"gatherProgress");
   const activityTime=gl.getUniformLocation(program,"activityPhase"),bath=gl.getUniformLocation(program,"bathersVisible"),boats=gl.getUniformLocation(program,"boatsVisible");
+  const cloudPhase=gl.getUniformLocation(program,"cloudPhase");
   const phase=gl.getUniformLocation(program,"phase"),colorGrade=gl.getUniformLocation(program,"colorGrade"),suppressSun=gl.getUniformLocation(program,"suppressSun"),reflectionKeep=gl.getUniformLocation(program,"reflectionKeep"),cloudGrade=gl.getUniformLocation(program,"cloudGrade"),dayNeutral=gl.getUniformLocation(program,"dayNeutral");gl.clearColor(0,0,0,0);
   return {
    draw(t,state){if(gl.isContextLost())return false;gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);if(quietTexture){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,quietTexture);}if(activityTexture){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,activityTexture);}if(pujaTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,pujaTexture);}if(noonTexture){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,noonTexture);}gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
     if(actualRitual)gl.uniform1f(actualRitual,state?.ritualActive?1:0);if(gather)gl.uniform1f(gather,state?.gatherProgress||0);
     if(puja)gl.uniform1f(puja,pujaTexture&&state?.puja?1:0);if(activityTime)gl.uniform1f(activityTime,(t%24)*tau/24);if(bath)gl.uniform1f(bath,activityTexture&&state?.bathers?1:0);if(boats)gl.uniform1f(boats,activityTexture&&state?.boats?1:0);
+    if(cloudPhase)gl.uniform1f(cloudPhase,(t%28)*tau/28);
     if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},
    dispose(){if(noonTexture)gl.deleteTexture(noonTexture);if(pujaTexture)gl.deleteTexture(pujaTexture);if(activityTexture)gl.deleteTexture(activityTexture);if(quietTexture)gl.deleteTexture(quietTexture);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);}
   };
