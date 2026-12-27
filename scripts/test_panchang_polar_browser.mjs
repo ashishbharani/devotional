@@ -143,6 +143,64 @@ async function exhaustedCalendar() {
   }finally{await context.close();}
 }
 
+async function civilBoundaryBrowser(width, location, convention, dates, skippedDate) {
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
+  await context.route("**/*",r=>r.request().url().startsWith(base)||r.request().url().startsWith("data:")?r.continue():r.abort());
+  await context.addInitScript(state=>localStorage.setItem("abp-panchang-settings-v1",JSON.stringify(state)),{location,convention});
+  const page=await context.newPage();
+  const status=page.locator("[data-panchang-status]").first();
+  const awaitState=state=>page.waitForFunction(state=>document.querySelector("[data-panchang-status]")?.dataset.state===state,state,{timeout:30000});
+  try {
+    // Both valid neighboring civil dates must be usable in the actual daily route.
+    for (const date of dates) {
+      await page.goto(base+"panchang/?date="+date);
+      await page.waitForFunction(date=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready"&&document.querySelector("[data-panchang-date]")?.value===date&&document.querySelector("[data-panchang-tithis] li"),date,{timeout:30000});
+      assert.equal(await page.locator("[data-panchang-date]").inputValue(),date);
+      assert.ok(await page.locator("[data-panchang-tithis] li").count()>0);
+      assert.ok(await page.locator("[data-panchang-muhurtas] dt").count()>0);
+      assert.doesNotMatch(await page.locator("[data-panchang-field=sunrise]").first().innerText(),/Not available|Does not occur/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    if (skippedDate) {
+      await page.goto(base+"panchang/?date="+skippedDate);
+      await awaitState("unsupported");
+      assert.match(await status.innerText(),/Civil date does not exist/);
+      assert.equal(await status.getAttribute("lang"),"en");
+      assert.equal(await page.getByRole("button",{name:"Retry calculation",exact:true}).count(),0);
+      assert.equal(await page.locator("[data-panchang-tithis] li,[data-panchang-muhurtas] dt,[data-panchang-festivals] li").count(),0);
+    }
+    // The actual calendar displays exactly the expected usable/absent dates.
+    await page.goto(base+"hindu-calendar/?date="+dates[0]);
+    await page.waitForFunction(({date,state})=>document.querySelector("[data-panchang-status]")?.dataset.state===state&&[...document.querySelectorAll("a.abp-panchang-calendar__day")].some(a=>a.getAttribute("href")?.endsWith("panchang/?date="+date)),{date:dates[0],state:skippedDate?"partial":"ready"},{timeout:30000});
+    if (skippedDate) {
+      assert.match(await status.innerText(),/30\/31 dates calculated; 0 sunrise-based dates unavailable; 0 calculation errors; 1 nonexistent local civil date/);
+      const skipped=page.locator("[data-panchang-skipped-day]");
+      assert.equal(await skipped.count(),1);
+      assert.match(await skipped.innerText(),/Civil date does not exist/);
+      assert.equal(await skipped.getAttribute("href"),null);
+      assert.equal(await skipped.locator("[data-calendar-festival],[data-calendar-tithi-marker],[data-calendar-review-marker]").count(),0);
+    } else assert.equal(await page.locator(".abp-panchang-calendar__day.is-unavailable").count(),0);
+    for(const date of dates) assert.equal(await page.locator("a.abp-panchang-calendar__day[href$='panchang/?date="+date+"']").count(),1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    // Gregorian conversion uses the same source and must not leak stale
+    // results on a deterministic nonexistent date.
+    await page.goto(base+"date-converter/?date="+dates[1]);
+    await page.waitForFunction(date=>document.querySelector("[data-panchang-view=converter]")?.dataset.panchangReady==="ready"&&document.querySelector("[data-convert-gregorian]")?.value===date,dates[1],{timeout:30000});
+    await page.locator("[data-convert-gregorian-button]").click();
+    await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.textContent==="Date conversion complete.",null,{timeout:30000});
+    assert.ok(await page.locator("[data-converter-output]").isVisible());
+    if(skippedDate) {
+      await page.locator("[data-convert-gregorian]").fill(skippedDate);
+      await page.locator("[data-convert-gregorian-button]").click();
+      await awaitState("unsupported");
+      assert.match(await status.innerText(),/Civil date does not exist/);
+      assert.equal(await page.locator("[data-converter-output]").isVisible(),false);
+    }
+    console.log("PASS actual civil boundaries, calendar and converter",width,location.timezone,convention);
+  } finally {await context.close();}
+}
+const sao={id:"public-sao-fixture",name:"São Paulo (synthetic)",latitude:-23.5505,longitude:-46.6333,altitude:0,timezone:"America/Sao_Paulo",timezoneOffset:-120,source:"search"};
+const apia={id:"public-apia-fixture",name:"Apia (synthetic)",latitude:-13.8333,longitude:-171.75,altitude:0,timezone:"Pacific/Apia",timezoneOffset:840,source:"search"};
 try{
  await delayedCalendar(320);
  await delayedCalendar(1440);
@@ -202,4 +260,8 @@ try{
   console.log("PASS polar daily/ordinary recovery/winter/monthly and honest English fallback",width);
  }
  console.log("PASS all ten interface languages explicit English fallback and two responsive widths; no fabricated timings");
+ for(const [width,location,convention] of [[320,sao,"amanta"],[390,sao,"purnimanta"],[1440,sao,"amanta"],[320,apia,"purnimanta"],[390,apia,"amanta"],[1440,apia,"purnimanta"]]){
+   await civilBoundaryBrowser(width,location,convention,location===sao?["2018-11-03","2018-11-04"]:["2011-12-29","2011-12-31"],location===apia?"2011-12-30":null);
+ }
+
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
