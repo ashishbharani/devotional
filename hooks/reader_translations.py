@@ -354,6 +354,42 @@ def validate_shvet_historical(document, books, path):
             raise ValueError("Invalid Śvetāśvatara historical unit: " + pid)
 
 
+
+YOGA_PACK = ROOT / "data/reader-translations-round1/patanjali-yoga-sutras/en.json"
+YOGA_PACK_SHA256 = "9370828b70c920b809fb9b2003e873cd75f14d4e05bd79cd02b1f564f6618572"
+YOGA_SOURCE_SHA256 = "9170c0ce692fce093bff8b1b50dba8f4426c18959e2df4d08cbb7ce1ea15f164"
+YOGA_PDF_SHA256 = "c7318dfe8e750eee5f7d4d9f8b60cd90692c68b37a25c07a846a1a02d0d88236"
+YOGA_CONCORDANCE_SHA256 = ['cbb94ca15d20dfceed2e2f61f3b07a8a7155c6f56f78623f0ae1d8b138bc498f', '0481e7ff38340766f206067ebf0552e3fa07a1321248c538dba6e57b41e0ccc4', 'c4f34bca5da9778d7a2373eaab7615ebc05f6c8544757e7a8a0f4074a559c7a7', '0d01d441b40f79390c3bc7357ad0685a4a4b0c3e888e39953e2122918afcbacc']
+YOGA_HELD = frozenset(['yoga-1-9', 'yoga-1-10', 'yoga-1-11', 'yoga-1-19', 'yoga-1-29', 'yoga-1-30', 'yoga-1-33', 'yoga-1-34', 'yoga-1-44', 'yoga-2-25', 'yoga-2-29', 'yoga-2-30', 'yoga-2-39', 'yoga-2-47', 'yoga-3-25', 'yoga-3-31', 'yoga-3-33', 'yoga-3-42', 'yoga-3-43', 'yoga-3-48', 'yoga-4-6', 'yoga-4-11', 'yoga-4-12', 'yoga-4-18', 'yoga-4-22', 'yoga-4-24', 'yoga-4-25', 'yoga-4-29', 'yoga-4-31', 'yoga-4-34'])
+
+
+def validate_yoga_historical(document, path, passages, book):
+    """Exact owner-approved Woods correspondences, not a new Sanskrit edition."""
+    if path != YOGA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != YOGA_PACK_SHA256:
+        raise ValueError("Unapproved Yoga historical translation pack")
+    if hashlib.sha256((ROOT / "data/reader-additions/patanjali-yoga-sutras.json").read_bytes()).hexdigest() != YOGA_SOURCE_SHA256:
+        raise ValueError("Changed Yoga original source")
+    edition, units = document.get("edition", {}), document["translations"]
+    if (len(passages) != 195 or set(units) != set(passages) - YOGA_HELD
+            or len(units) != 165 or [len(ch["passages"]) for ch in book["chapters"]] != [51,55,55,34]
+            or book.get("license") != "CC BY-NC-SA 4.0; Philipp A. Maas and GRETIL"
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "James Haughton Woods" or edition.get("year") != 1914
+            or edition.get("sourcePDFSha256") != YOGA_PDF_SHA256
+            or edition.get("concordanceSha256") != YOGA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Yoga approved mapping scope or provenance")
+    for pid, unit in units.items():
+        if (unit.get("historicalPassageId") != "patanjali-yoga-sutras-woods-1914-" + pid.removeprefix("yoga-")
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not unit.get("editionNote")
+                or not unit.get("historicalPrintedSegments")
+                or not unit.get("printedPages")
+                or not unit.get("sourceLeaves")
+                or any(not isinstance(leaf, int) or not 34 <= leaf <= 45 for leaf in unit["sourceLeaves"])):
+            raise ValueError("Changed Yoga passage or locator: " + pid)
+
+
 def collect(books: list[dict]) -> tuple[dict, dict]:
     """Validate *all* candidate approved assets before returning published data."""
     book_by_id = {book["id"]: book for book in books}
@@ -368,6 +404,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+        if YOGA_PACK not in paths:
+            raise ValueError("Approved Yoga historical pack missing")
         if AITAREYA_PACK not in paths:
             raise ValueError("Approved Aitareya historical pack missing")
         if TAITTIRIYA_PACK not in paths:
@@ -512,6 +550,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
+        if book_id == "patanjali-yoga-sutras" and code == "en":
+            validate_yoga_historical(document, path, passages, book_by_id[book_id])
         if book_id == "aitareya-upanishad" and code == "en":
             validate_aitareya_historical(document, path, passages, book_by_id[book_id])
         if book_id == "taittiriya-upanishad" and code == "en":

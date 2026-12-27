@@ -1,0 +1,2357 @@
+{
+  "schema": 1,
+  "book": "patanjali-yoga-sutras",
+  "language": "en",
+  "sourceSha256": "9170c0ce692fce093bff8b1b50dba8f4426c18959e2df4d08cbb7ce1ea15f164",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/yoga-sutras-english/",
+    "rightsNote": "James Haughton Woods, The Yoga-System of Patañjali, Harvard Oriental Series XVII, 1914, printed pp. xxx–xli. Public-domain historical English translation, separately printed sutra bodies only. Owner approved 165 correspondences and edition notes; 30 numbered holds and 34 unnumbered editorial groups remain outside alignment. Historical philosophical, supernatural, physiological, drug and ascetic assertions are not established scientific or medical facts or practice instructions; no scholarly or manuscript certification and no audio added."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "James Haughton Woods",
+    "year": 1914,
+    "sourceURL": "https://archive.org/download/yogasystemofpata00wooduoft/yogasystemofpata00wooduoft.pdf",
+    "sourcePDFSha256": "c7318dfe8e750eee5f7d4d9f8b60cd90692c68b37a25c07a846a1a02d0d88236",
+    "concordanceSha256": [
+      "cbb94ca15d20dfceed2e2f61f3b07a8a7155c6f56f78623f0ae1d8b138bc498f",
+      "0481e7ff38340766f206067ebf0552e3fa07a1321248c538dba6e57b41e0ccc4",
+      "c4f34bca5da9778d7a2373eaab7615ebc05f6c8544757e7a8a0f4074a559c7a7",
+      "0d01d441b40f79390c3bc7357ad0685a4a4b0c3e888e39953e2122918afcbacc"
+    ],
+    "sanskritEdition": "CC BY-NC-SA 4.0; Philipp A. Maas and GRETIL",
+    "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_pataJjali-yogasUtra.xml",
+    "numberedPassages": 195,
+    "reviewedPassages": 165,
+    "heldNumberedPassages": 30,
+    "heldAncillaryUnits": 34,
+    "typographyNote": "Normalized separately printed translation only; bracketed supplements preserved. Book II 2.55 retained complete-mastery and explicit line-break ambiguity; not harmonized with commentary."
+  },
+  "translations": {
+    "yoga-1-1": {
+      "sourceSha256": "7fa7008293fa582a328f599f287aefc31138aa3542243593a2d78ef088c60724",
+      "text": "Now the exposition of yoga [is to be made].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-1",
+      "historicalTextSha256": "602b36e13fdec6249c42a5e232f54956c14e4bb70ffaa72860a929c46f9ed303",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 1",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-2": {
+      "sourceSha256": "c615c02c56bca42a15af558bd481a3048ba0c514a826b622a437478c09d336ce",
+      "text": "Yoga is the restriction of the fluctuations of mind-stuff.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-2",
+      "historicalTextSha256": "4815772000a7eb1b4a1226acf9b6d2edd7431837c42146637265c88a6f729cf6",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 2",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-3": {
+      "sourceSha256": "b76fc7d1bf2bec098994f95206cff6fcd962e8a3c2926f2324036bb5fa8d1cfb",
+      "text": "Then the Seer [that is, the Self] abides in himself.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-3",
+      "historicalTextSha256": "043d65c9e712b65c66092d572c9405cf50eb0a224e26b2c21b42f59e85503b20",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 3",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-4": {
+      "sourceSha256": "d0f0b2fd073eafbdbee2ac80128a90de3b78de58bd877da6634e0d4325f369f3",
+      "text": "At other times it [the Self] takes the same form as the fluctuations [of mind-stuff].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-4",
+      "historicalTextSha256": "6c00cda72b8aee051fa33d247581c4b3b36f3625fdf19804cb4842a6e2fd2a92",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 4",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-5": {
+      "sourceSha256": "f3f81e9551236269dbecd5289e4fe31b532b89f8c9d86080e10e5b14b88ba24e",
+      "text": "The fluctuations are of five kinds and are hindered or unhindered.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-5",
+      "historicalTextSha256": "110eb03537508adcf79a81020483db9f93ea99b7288ddf2bfe358b600899b6a2",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 5",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-6": {
+      "sourceSha256": "83d71fe5f6f2bf766a69848c437ef311f13b0dc3e5ef9e3278479f34b51d07c8",
+      "text": "Sources-of-valid-ideas and misconceptions and predicate-relations and sleep and memory.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-6",
+      "historicalTextSha256": "e40949394646f4e0ee382dca89abfab9b60d8f22717e0e78d485e6acc9406cdd",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 6",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-7": {
+      "sourceSha256": "bb5fae6f8e3db409c34f5b05a726128253b1a1b4b55d5116291c27bd3da28302",
+      "text": "Sources-of-valid-ideas are perception and inference and verbal-communication.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-7",
+      "historicalTextSha256": "9fefb7ca4e7fdc492cb936ab499bcf1faa2e4d9ddce2e9bd80a9e127f3aa6cf6",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 7",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-8": {
+      "sourceSha256": "54fa0e1cc2281e683e6b1c393ebb665b2f338888347748c983484ae8f945588e",
+      "text": "Misconception is an erroneous idea not based on that form [in respect of which the misconception is entertained].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-8",
+      "historicalTextSha256": "94b13a98936264fa841911f5f3d9b70310fd1648f540778255c23b60594f577d",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 8",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-12": {
+      "sourceSha256": "462e518b1cb6ec4d9b67fb4f90257eba2d8d43de88ce975d9727e4886d926a7b",
+      "text": "The restriction of them is by [means] of practice and passionlessness.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-12",
+      "historicalTextSha256": "9637e70a6dfb05b870eebfd4fd43de292546da5b99f73f769bf1b4529461130a",
+      "printedPages": [
+        "xxx"
+      ],
+      "sourceLeaves": [
+        34
+      ],
+      "historicalPrintedSegments": "i. 12",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-13": {
+      "sourceSha256": "b48fd5051c339e5a1dd48f3e4e25e2d32a6fadb8924401bd94b75f59424663fe",
+      "text": "Practice is [repeated] exertion to the end that [the mind-stuff] shall have permanence in this [restricted state].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-13",
+      "historicalTextSha256": "af6444b130b5eaf072490e0922890914ffa8e28be2d1fab2dbc3172c46aae912",
+      "printedPages": [
+        "xxx",
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        34,
+        35
+      ],
+      "historicalPrintedSegments": "i. 13",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-14": {
+      "sourceSha256": "e5cad2f486bde02877f91edd0f3935f4c9e788256f39f9503e00156de9c94e91",
+      "text": "But this [practice] becomes confirmed when it has been cultivated for a long time and uninterruptedly and with earnest attention.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-14",
+      "historicalTextSha256": "1bf481c319c8fcc8f07c358d2543642fd2c3219f253aa8f0f143d1f54522fa1c",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 14",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-15": {
+      "sourceSha256": "c8ada49d75f7dd3b1a8f07ca6871ba66cfa656e55de8c9a2f450f91b2da8f114",
+      "text": "Passionlessness is the consciousness of being master on the part of one who has rid himself of thirst for either seen or revealed objects.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-15",
+      "historicalTextSha256": "2e2e8747c547c8cf07eb36c2d15d599231a813a8591d1792bc0a1f40e8ae4871",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 15",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-16": {
+      "sourceSha256": "f6ad2097180c572e0add4c18cbfffbb68c6b4044701ee786cefb6b87741fd115",
+      "text": "This [passionlessness] is highest when discernment of the Self results in thirstlessness for qualities [and not merely for objects].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-16",
+      "historicalTextSha256": "2e694fdd2c3371338ff97bf3684d987521a6589011f6fde9e776b7eb6bc6f8d5",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 16",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-17": {
+      "sourceSha256": "fd0faef8f79b230c1211f5314282b07274df38448732b00cf85f571f820e65d8",
+      "text": "[Concentration becomes] conscious [of its object] by assuming forms either of deliberation [upon coarse objects] or of reflection upon subtile objects or of joy or of the feeling-of-personality.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-17",
+      "historicalTextSha256": "3c24732dbe02b8c71b8cf794a53f89f79c0aec3ec25733cade2f3bcdc2504629",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 17",
+      "editionNote": "Bracketed coarse objects interpretive; retain as Woods's own brackets, not Sanskrit text or independent equivalence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-18": {
+      "sourceSha256": "6a4c01e155d0f2571118c1e1db51b8ea05a3d9f91605e964a0503f1a1d144645",
+      "text": "The other [concentration which is not conscious of objects] consists of subliminal-impressions only [after objects have merged], and follows upon that practice which effects the cessation [of fluctuations].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-18",
+      "historicalTextSha256": "70e12f31aa5d7d2fdd4e1e85f6e4f08d43dfb884e4a06d55b5009c99773c9e53",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 18",
+      "editionNote": "Explicit bracketed explanatory supplements in historical translation, retained as printed; not original. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-20": {
+      "sourceSha256": "01b94d92b60c6b9f01d3cd1e6f4a743a7d47dd869cbfb3b77eb951b6ecf4c8d7",
+      "text": "[Concentration not conscious of objects,] which follows upon belief [and] energy [and] mindfulness [and] concentration [and] insight, is that to which the others [the yogins] attain.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-20",
+      "historicalTextSha256": "f37f2f281074c682f89358171b6a257b2c57ba9376e19c95a6e001352d78d63a",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 20",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-21": {
+      "sourceSha256": "4e65e5bc9f8e0c8d5a7ab895749f5b1fd631974f07cd114774ec989669364aff",
+      "text": "For the keenly intense, [concentration] is near.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-21",
+      "historicalTextSha256": "897f55cf5add6e3cd44be16add54b956e298b2bee5a8a5d87df033c85cdb1769",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 21",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-22": {
+      "sourceSha256": "7b2c6ca6562aebf1ff3cc9acfbc21b2b81368fdf2fb92ba826986ea8364cbd0b",
+      "text": "Because [this keenness] is gentle or moderate or keen, there is a [concentration] superior even to this [near kind].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-22",
+      "historicalTextSha256": "96b394084b3bb06bc6ed4f4e9a033df60de05df68be9c0201b6d0fb7c0c039f2",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 22",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-23": {
+      "sourceSha256": "943b75e01a7ff2398bd2dbc29f3960dc579f8f9a6b0d8e110c6cb1b39052bc84",
+      "text": "Or [concentration] is attained by devotion to the Içvara.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-23",
+      "historicalTextSha256": "2333384151fd2cdddd42e7c377588676c1280c8fbfaf1bb52cf4caa41e225685",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 23",
+      "editionNote": "Historical Içvara uses ç (not modern normalized Ś); metaphysical devotional terminology, no scientific claim. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-24": {
+      "sourceSha256": "a9d64673db8d0219e963c45525c42b2ac413d44f97aa1690db9f19ff12eb75ad",
+      "text": "Untouched by hindrances or karmas or fruition or by latent-deposits, the Içvara is a special kind of Self.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-24",
+      "historicalTextSha256": "1627e2cc1dc17bb006a2a1f5077573937fb17730359962c4c7f682a0d1548f5a",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 24",
+      "editionNote": "Historical Içvara transliteration retained, karma/latent-deposits are traditional philosophical concepts. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-25": {
+      "sourceSha256": "69a78a74a77c2fcacb2e82d22d67391bb2fa15baf15c164e29e6c2edd4f345bd",
+      "text": "In this [Içvara] the germ of the omniscient is at its utmost excellence.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-25",
+      "historicalTextSha256": "69b3a9df5efa048f910cd697c165ce4f27f89002b3a3ba8d76455e50aa02d19f",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 25",
+      "editionNote": "Historical Içvara transliteration; omniscient germ is traditional philosophical claim. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-26": {
+      "sourceSha256": "562d148d6b795e1a2d76342c1c910e82d16ec51923f7b4caf1a1b43afc299015",
+      "text": "Teacher of the Primal [Sages] also, forasmuch as [with Him] there is no limitation by time.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-26",
+      "historicalTextSha256": "82a7d131f44357475a51936a0bd42e2b0f8aabba55484c791cf2b84628915378",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 26",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-27": {
+      "sourceSha256": "21b5fdaffac0262b0de08fbc89454e00b082cabde4e84ceb948ece968936a7f2",
+      "text": "The word-expressing Him is the Mystic-syllable.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-27",
+      "historicalTextSha256": "bd0d07d7c9c378e067203355e954540abf741ea01d4489d8b40da8d91821d2e1",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 27",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-28": {
+      "sourceSha256": "3fb5db4fac24241a56b2b04b9fc334757c16b76243c23155b3dd0745adcd64ea",
+      "text": "Repetition of it and reflection upon its meaning [should be made].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-28",
+      "historicalTextSha256": "3c855be52d144abcd97348c7fd8a0dc26d2fdee59258b1fd07b8783c10440029",
+      "printedPages": [
+        "xxxi"
+      ],
+      "sourceLeaves": [
+        35
+      ],
+      "historicalPrintedSegments": "i. 28",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-31": {
+      "sourceSha256": "fb3f91cab84449ecf0f838544fed436abbe251a26b565d6cd92a05b8cc19daba",
+      "text": "Pain and despondency and unsteadiness of the body and inspiration and expiration are the accompaniments of the distractions.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-31",
+      "historicalTextSha256": "801356c2620540a3e9083ac398216fc0f35cd407ac876e3e5331307eb0dd3e95",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 31",
+      "editionNote": "Historical list including bodily phenomena; not medical guidance. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-32": {
+      "sourceSha256": "03af48a3046ceac7897cfcf9a66627505e5a45f388f16addf4af83599e1105aa",
+      "text": "To check them [let there be] practice upon a single entity.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-32",
+      "historicalTextSha256": "2168f3b973968bd6bcea464307b01a52ac8485a57c348bba315bb53311d9ecae",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 32",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-35": {
+      "sourceSha256": "24db8aa69ec1162e854f90666c747cea86d2e8701e4c0a7fee7f1b15808edd7c",
+      "text": "Or [he gains stability when] a sense-activity arises connected with an object [and] bringing the central-organ into a relation of stability.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-35",
+      "historicalTextSha256": "c2113c24b46f2c489bc46644eeca75c6ed307893634c34a48137ec5ca5f5d344",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 35",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-36": {
+      "sourceSha256": "db71015c6869756f9325668e9bc6fa2778d4517e156401584da0d35c505aad44",
+      "text": "Or an undistressed [and] luminous [sense-activity when arisen brings the central-organ into a relation of stability].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-36",
+      "historicalTextSha256": "f546b15fb7cd5e15979d3ab4c08122d8d4353a6200b6465030a05bebaf9d1ef1",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 36",
+      "editionNote": "Bracketed sense-activity and central-organ commentary is printed historical supplementation, not Sanskrit words. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-37": {
+      "sourceSha256": "234c6a616ef825ddb046845586b540f6d91b4203388936df7e1865045290cf76",
+      "text": "Or the mind-stuff [reaches the stable state] by having as its object [a mind-stuff] freed from passion.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-37",
+      "historicalTextSha256": "3c3a539fa3d6249c7a379da7befb983931bc5255d93b8e6182649a3ef58fcc31",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 37",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-38": {
+      "sourceSha256": "ad6adddaccbf666f9feca0c15ca8368fc7aca6e753f14306e36102ba5d0f1b4f",
+      "text": "Or [the mind-stuff reaches the stable state] by having as the supporting-object a perception in dream or in sleep.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-38",
+      "historicalTextSha256": "4eb7a4f2456198b40063bc779a07a38700725f5167dd4e8c3fc8ceee967def1e",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 38",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-39": {
+      "sourceSha256": "c1bd191d3bbf7e43b101841bcfef22a1b83c4f2081ed7edfd9ab760c18f82475",
+      "text": "Or [the mind-stuff reaches the stable state] by contemplation upon any such an object as is desired.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-39",
+      "historicalTextSha256": "85682b6a82703afe10377327c6e2a39561c921f769ed1833758d594805026583",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 39",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-40": {
+      "sourceSha256": "5f0045c40aa059177f8110c34eb82cfeeb30c1deed994f92b929666f8cff3473",
+      "text": "His mastery extends from the smallest atom to the greatest magnitude.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-40",
+      "historicalTextSha256": "295fc6ef82309ebae9c6950e382e5dec7ab8e3f7ffa3298aa16b6c16458dbc76",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 40",
+      "editionNote": "Historical philosophical mastery terminology, no scientific empirical claim. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-41": {
+      "sourceSha256": "54ff909f41b49dfc02208ff5eb901fa90556f71a980b64e51e044778a95642ce",
+      "text": "[The mind-stuff] from which, as from a precious gem, fluctuations have dwindled away, reaches the balanced-state, which, in the case of the knower or of the process-of-knowing or of the object-to-be-known, is in the state of resting upon [one] of these [three] and in the state of being tinged by [one] of these [three].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-41",
+      "historicalTextSha256": "ee8e7e02ca4b8f1a396f08f6e24e96a5e82c4176abb48f9aec6a77b79f3460b2",
+      "printedPages": [
+        "xxxii"
+      ],
+      "sourceLeaves": [
+        36
+      ],
+      "historicalPrintedSegments": "i. 41",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-42": {
+      "sourceSha256": "394ae8b549fe02ba8b6f64068bd3c5a768c5a49ca32834f215add5385a86146e",
+      "text": "Of [these balanced-states] the state-balanced with deliberation is confused by reason of predicate-relations between words and intended-objects and ideas.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-42",
+      "historicalTextSha256": "bc386dd2414e001856d914baf6c6f55514286095adea59081a1bbd44a8851cf0",
+      "printedPages": [
+        "xxxii",
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        36,
+        37
+      ],
+      "historicalPrintedSegments": "i. 42",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-43": {
+      "sourceSha256": "4d9ecc46bf559b0df610ee425164b540cb3c4fb2fc361c6c715d9ec81f793f47",
+      "text": "When the memory is quite purified, [that balanced-state]—which is, as it were, empty of itself and which brightens [into conscious knowledge] as the intended-object and nothing more—is super-deliberative.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-43",
+      "historicalTextSha256": "3f28ae831a15fb32b673d6f71a898a07b25b3535aefbfe92f198b2189038b4eb",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 43",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-45": {
+      "sourceSha256": "664766b4c337c4cc70931752f73fc1e5c5d7749d00e31396ca5d43f80d9952d4",
+      "text": "The subtile object also terminates in unresoluble-primary-matter (aliṅga).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-45",
+      "historicalTextSha256": "ddf6cf0e287f5a3282671811247d869297aaa1bc0b21201dcb3c21ebe79a91c0",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 45",
+      "editionNote": "Roman typography aliṅga in parentheses italicized; historical philosophical primary-matter, not modern science. Exact lexical glyph independently recheck. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-46": {
+      "sourceSha256": "6890cd26f710f38e0662c2bba786ed01f339f31557289758ae284192471f826b",
+      "text": "These same [balanced-states] are the seeded concentration.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-46",
+      "historicalTextSha256": "be35b91abdd10f5f05f66ba26369c18f24e98a7eb6e2645a21a2e191bb238044",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 46",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-47": {
+      "sourceSha256": "4234fd0fd2786afaeea874f949c88d9399d33f965f15693bb917ea99150fe2ec",
+      "text": "When there is the clearness of the super-reflective [balanced-state, the yogin gains] internal undisturbed calm.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-47",
+      "historicalTextSha256": "c11383b8ed939adb9e1f9d0c8f0cf0879b94067964be54811b9183e13d8b1da3",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 47",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-48": {
+      "sourceSha256": "8adbce3ec732f58d0468e3420e7e7eba42840047581820538a2ef667650034ca",
+      "text": "In this [concentrated mind-stuff] the insight is truth-bearing.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-48",
+      "historicalTextSha256": "cf18a65af99a235524114bba6c300277fba5090314a27d2fad351009a3eeabe9",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 48",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-49": {
+      "sourceSha256": "1285408a3e79d11f242fb7f9f17bddfd031cc178c1a17405403b0015ce5ed68a",
+      "text": "Has another object than the insight resulting from things heard or from inferences, inasmuch as its intended-object is a particular.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-49",
+      "historicalTextSha256": "da2915a10a1717aeaca8fb1861c206b1c0d347eb538c69cb4a102e24ac5bac9f",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 49",
+      "editionNote": "Standalone printed sentence begins 'Has'; subject carries from previous numbered unit, preserve exact historical sentence boundary. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-50": {
+      "sourceSha256": "4b4271ae8dffd877885532a0f019b757e4dba6888bf9560bdaac04f5cc42a8cf",
+      "text": "The subliminal-impression produced by this [super-reflective balanced-state] is hostile to other subliminal-impressions.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-50",
+      "historicalTextSha256": "ca49742d3b64c36bd33e06a6172b0e044eeea6be1e4740e0a04528e3806adf4f",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 50",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-1-51": {
+      "sourceSha256": "71fcbdc9fda88776a0eb0798b441f1faed8847b62d6ad481a1b29cd44988247d",
+      "text": "When this [subliminal-impression] also is restricted, since all is restricted, [the yogin gains] seedless concentration.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-1-51",
+      "historicalTextSha256": "a77d3e8ebffb1f85bd1b18f7c37108691faafcfb07c1d1a163c015def330aae8",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "i. 51",
+      "editionNote": "Structural/semantic correspondence to current root text; bracketed Woods interpretive supplements retained distinctly; second independent visual proof matched; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-1": {
+      "sourceSha256": "e80ff5077267e579eaf9a751309ef67916209280f824aeb71c65ab9af41b1a17",
+      "text": "Self-castigation and study and devotion to the Içvara are the Yoga of action.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-1",
+      "historicalTextSha256": "14deb24e95fa1184fb646906668e305d0444a9ade4bd71cf40ca8d11790ead6b",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 1",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-2": {
+      "sourceSha256": "8f2271cbaf93e2b9ab3bb967036545ee617dab1469fa297c36a6116d2a17d005",
+      "text": "For the cultivation of concentration and for the attenuation of the hindrances.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-2",
+      "historicalTextSha256": "614362b2b5766c44d71ffd07ce2b84a6313cdd1e0d6dfcc448fcdfef9e46c343",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 2",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-3": {
+      "sourceSha256": "1f78459775ab2ed6ce6053a6bfaa5ab45b0790d3758cdc0a8a8d82949cee2cb7",
+      "text": "Undifferentiated-consciousness (avidyā) and the feeling-of-personality and passion and aversion and the will-to-live are the five hindrances.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-3",
+      "historicalTextSha256": "0c9b3b113569040ed17ac62e58ba190b9a05ae0257ab4a316ef05403f775e9a4",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 3",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-4": {
+      "sourceSha256": "58a2c3aa74fdb03d5ffe6f4ddb90b766d9231f5acb50ce3be64069395e5f6ae3",
+      "text": "Undifferentiated-consciousness is the field for the others whether they be dormant or attenuated or intercepted or sustained.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-4",
+      "historicalTextSha256": "9f9e77f5972308062cbd3643c5f4322e4c49ba20c1069b8461374f8f8e3d583d",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 4",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-5": {
+      "sourceSha256": "83a6a4e12a59487b92dc0549bc856f5bf5ae084dd24a901dad99865c379ace96",
+      "text": "The recognition of the permanent, of the pure, of pleasure, and of a self in what is impermanent, impure, pain, and not-self is undifferentiated-consciousness (avidyā).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-5",
+      "historicalTextSha256": "14f4c214995e26ac4d5818e5c7ddabafc029165b5aea4b9674110c582087d3b1",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 5",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-6": {
+      "sourceSha256": "10ea6523105f58c19c46f47664c5215793d2c4adb42319a95f36889a4500822a",
+      "text": "When the power of seeing and the power by which one sees have the appearance of being a single self, [this is] the feeling-of-personality.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-6",
+      "historicalTextSha256": "c4b05cbc2824a4a2abe557d33540ee177055c444e45c62cd088b57aa1e845c10",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 6",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-7": {
+      "sourceSha256": "78275b38f5f26ade31f2c8610feb0ce84dec183907a8c421b36131de6b3de217",
+      "text": "Passion is that which dwells upon pleasure.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-7",
+      "historicalTextSha256": "df6a4a7d9bcf8ea47c5398f18aa0949815179e6248ca493c927fdbe9250a0261",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 7",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-8": {
+      "sourceSha256": "0dfb7680730be69062f2750026c47648b171eaf3a4bdd3dca84ffb423e49f7be",
+      "text": "Aversion is that which dwells upon pain.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-8",
+      "historicalTextSha256": "8f5ee8c98214718f411ec70c6d8e7493f9ce2f00acd0623207a1bc69a591f370",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 8",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-9": {
+      "sourceSha256": "ed75d4edff7c3d914c4dca6d638de288a7cb8e762518d0e7227d1009a96ce58a",
+      "text": "The will-to-live sweeping on [by the force of] its own nature exists in this form even in the wise.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-9",
+      "historicalTextSha256": "3dc05ef1172622dd4c69b3261863aa98498cc690a7fefafe644996cac9cae3fd",
+      "printedPages": [
+        "xxxiii"
+      ],
+      "sourceLeaves": [
+        37
+      ],
+      "historicalPrintedSegments": "ii. 9",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-10": {
+      "sourceSha256": "60016309cececa6d302b6058262e762f0d5c9ab8bb9dca240cdd05bf72f4cc5c",
+      "text": "These [hindrances when they have become subtile] are to be escaped by the inverse-propagation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-10",
+      "historicalTextSha256": "2cc8ad0cafbbc62d30a0780a8688b79b6fe96fc980841c76e5d38e5c7653e6a7",
+      "printedPages": [
+        "xxxiii",
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        37,
+        38
+      ],
+      "historicalPrintedSegments": "ii. 10",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-11": {
+      "sourceSha256": "80fc6078d75882f9ff084911aecf64d0080e61578cfaa49489568b8ff15d83c7",
+      "text": "The fluctuations of these should be escaped by means of contemplation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-11",
+      "historicalTextSha256": "59abc19f353eb152b3e5404960c5f2ce235f7e42cdc3d158ff16b9204eae4ecb",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 11",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-12": {
+      "sourceSha256": "ee1f6fbd7559acce91355a22286eac9272f92b43034e84a201de9db00ff7c8e1",
+      "text": "The latent-deposit of karma has its root in the hindrances and may be felt in a birth seen or in a birth unseen.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-12",
+      "historicalTextSha256": "2a7cdd1f7040f4744354aeabc2ad6ba25cabef048e7ba6da45a0d9c9684e06d0",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 12",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-13": {
+      "sourceSha256": "16847397cf87918bfa485da7f12f38941e1260f029334c51b49879db4fecedbd",
+      "text": "So long as the root exists, there will be fruition from it [that is] birth [and] length-of-life [and] kind-of-experience.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-13",
+      "historicalTextSha256": "138b608d4131c4c456556c81c279c4d9459e2321d8ebb74e6c28859a62707cf3",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 13",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-14": {
+      "sourceSha256": "2ba87916d5a7f76e16af4129d291439100ee023a5a9b24e056f3d78bd1eccaad",
+      "text": "These [fruitions] have joy or extreme anguish as results in accordance with the quality of their causes whether merit or demerit.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-14",
+      "historicalTextSha256": "9edb7236d7f6105117a2b03e9c096cc49c5ab091a2a8f3eceb98098fb15decca",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 14",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-15": {
+      "sourceSha256": "0fd9aa35200fd71e45462bfafb60b15e345a29dcbdb7ba7bf8164b7ce8b274ca",
+      "text": "As being the pains which are mutations and anxieties and subliminal-impressions, and by reason of the opposition of the fluctuations of the aspects (guṇa),—to the discriminating all is nothing but pain.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-15",
+      "historicalTextSha256": "5a13dfd99a54853309c6f20be4d7e94b1d001b228aa3086947798eb35d4264cb",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 15",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-16": {
+      "sourceSha256": "d4ebba3f26d4036f2469dbf025344d0522e6fc7ab5a7869c9d697a71ccd03f1f",
+      "text": "That which is to be escaped is pain yet to come.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-16",
+      "historicalTextSha256": "298b32ce93750bb84d0c174ec072c5fd20f57222858df4f3871d377665709504",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 16",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-17": {
+      "sourceSha256": "e433812e0aec77a249add8fc38050b6216d6250eb47b7bec46ccdf5d30689e0e",
+      "text": "The correlation of the Seer and the object-of-sight is the cause of that which is to be escaped.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-17",
+      "historicalTextSha256": "e85a73bf23adfb3b29b42b5ce8f48959069723fb3976dfbd5017661ed9e76727",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 17",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-18": {
+      "sourceSha256": "2acdb35c81b79b7d9c68abcc77b60dec31bff6b307877424567d683f51b3a651",
+      "text": "With a disposition to brightness and to activity and to inertia, and with the elements and the organs as its essence, and with its purpose the experience and the liberation [of the Self],—this is the object-of-sight.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-18",
+      "historicalTextSha256": "644e5fe4362c3854df6a62ebd0f8b2d69f6072eef193a1220ae9e05140010699",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 18",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-19": {
+      "sourceSha256": "0ff624d93f3db187769ec042f1d2947b41c361adc8f2f86b72b15cfb9264e27e",
+      "text": "The particularized and the unparticularized [forms] and the resoluble only [into primary matter] and irresoluble-primary-matter—are the divisions of the aspects (guṇa).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-19",
+      "historicalTextSha256": "164d82c0a3003678757d61e19601c3e3a336b546348d69276469fb7685360f33",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 19",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-20": {
+      "sourceSha256": "1b331ca50bdd47c85d08ddc846e3783025fd92b5254c2a042a6d8512ff3e91b5",
+      "text": "The Seer who is nothing but [the power of seeing], although undefiled (çuddha), looks upon the presented idea.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-20",
+      "historicalTextSha256": "2f8bef902ac0546a8927e60bbdbf682b4d6260bb1b6e0b148e3595a7890318c5",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 20",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-21": {
+      "sourceSha256": "7a0debeaba0a611541e4d9dcdea57e0c618f284db754bfd47017dd6f8eade9c8",
+      "text": "The object-of-sight is only for the sake of it [the Self].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-21",
+      "historicalTextSha256": "613fc899487733251ec32767ec2bc1cac91c42bd41168107e54a355723383042",
+      "printedPages": [
+        "xxxiv"
+      ],
+      "sourceLeaves": [
+        38
+      ],
+      "historicalPrintedSegments": "ii. 21",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-22": {
+      "sourceSha256": "6347e303e23af87dd409e1e1b2f26e4f4886d5f0ac2ca196b8807f68ede8f87c",
+      "text": "Though it has ceased [to be seen] in the case of one whose purpose is accomplished, it has not ceased to be, since it is common to others [besides himself].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-22",
+      "historicalTextSha256": "a56e77cdc42df813d0e4937d7a112ffc5984c8c97d369674ccdb4a146548b7d8",
+      "printedPages": [
+        "xxxiv",
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        38,
+        39
+      ],
+      "historicalPrintedSegments": "ii. 22",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-23": {
+      "sourceSha256": "be237a1ecf95311a311ea2bdb81ede3d048d405eadf5efc66e97fe19584b214c",
+      "text": "The reason for the apperception of what the power of the property and of what the power of the proprietor are, is correlation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-23",
+      "historicalTextSha256": "3a2e50d543654dc1dca918987ac8b2467338929d675208c148718645d17b2a0d",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 23",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-24": {
+      "sourceSha256": "d156d26d218ee16f74188531fdf6c5bba8704e2ef5a2100f2875ee67de9f78e1",
+      "text": "The reason for this [correlation] is undifferentiated-consciousness (avidyā).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-24",
+      "historicalTextSha256": "3f6b0f00028492c87193d4e76273b4410f6b7391b8421d6421a57ab06976b13b",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 24",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-26": {
+      "sourceSha256": "ba49bcafd5868499b0cf2e87d9dedccde5c8ed8a69a201c377fde15666b1015a",
+      "text": "The means of attaining escape is unwavering discriminative discernment.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-26",
+      "historicalTextSha256": "1f6fd17d568599e7d64548aad92253b39738431be9e639e8650abc6416c1dcd8",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 26",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-27": {
+      "sourceSha256": "c6ab8bf66e75216ad1696542754bedfa2d183746d1d3c01a9bcbc0710e6ab743",
+      "text": "For him [there is] insight sevenfold and advancing in stages to the highest.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-27",
+      "historicalTextSha256": "23446d49b43d544dd2cf4fc0a35c471bc0917a1b1dfa13ef7512d75ec42b3976",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 27",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-28": {
+      "sourceSha256": "11d95da1466b48d64c2b17bff262ed57ea898d16225abb8a9fab57b0c2e9f364",
+      "text": "After the aids to yoga have been followed up, when the impurity has dwindled, there is an enlightenment of perception reaching up to the discriminative discernment.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-28",
+      "historicalTextSha256": "b256856c0d8ec9cf8e2fa2c7f84677d11c2fea914430c165015c2150138441ea",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 28",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-31": {
+      "sourceSha256": "a6a35d0bf36dd39bcc1175fcaa743c4b0af113ab77f39f81315b0c0acff49e90",
+      "text": "When they are unqualified by species or place or time or exigency and when [covering] all [these] classes—there is the Great Course-of-conduct.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-31",
+      "historicalTextSha256": "85de800657c9bdaea15bb5455002155a43ccaa06a51d480fa566deae533d36de",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 31",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-32": {
+      "sourceSha256": "79cdf9893b0dac24583b0eb5be2d70061eaa68545ae713e98dcd96ae461a71fe",
+      "text": "Cleanliness and contentment and self-castigation and study and devotion to the Içvara are the observances.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-32",
+      "historicalTextSha256": "5a39cb7225bbc2b682644fba0313243fa8752a04bd08be6ab90edd88d285b25b",
+      "printedPages": [
+        "xxxv"
+      ],
+      "sourceLeaves": [
+        39
+      ],
+      "historicalPrintedSegments": "ii. 32",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-33": {
+      "sourceSha256": "4f127007d0a221deb0302917b077dcd34c6dde167a0eb2b2faa2d065f0d506eb",
+      "text": "If there be inhibition by perverse-considerations, there should be cultivation of the opposites.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-33",
+      "historicalTextSha256": "953aa6bf987be45a669637f19206a381e29c24d7d40921c0b1a11d5d77568821",
+      "printedPages": [
+        "xxxv",
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        39,
+        40
+      ],
+      "historicalPrintedSegments": "ii. 33",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-34": {
+      "sourceSha256": "632503122fc1043f38a1121ef9ec0806fe29791ba5424e82dad31192c11da299",
+      "text": "Since perverse-considerations such as injuries, whether done or caused to be done or approved, whether ensuing upon greed or anger or infatuation, whether mild or moderate or vehement, find their unending consequences in pain and lack of thinking, there should be the cultivation of their opposites.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-34",
+      "historicalTextSha256": "f1873b79bf47693d88ea08c527a7ab60aa8a291c1c95a701940155dfc3a9d548",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 34",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-35": {
+      "sourceSha256": "96c1cdf80d340a6b4881b94318e3493977dc3bf5fa8b8502e11f4c8a97322f1e",
+      "text": "As soon as he is grounded in abstinence from injury, his presence begets a suspension of enmity.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-35",
+      "historicalTextSha256": "04cf0660524b99935d773a5eb44158d6f3f1c42635dd74dd5c6967d89a32d29c",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 35",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-36": {
+      "sourceSha256": "bd6268943bc0be4b8edaa752e123aefad9b30af6e806acc3fc55f56f5b07f75a",
+      "text": "As soon as he is grounded in abstinence from falsehood, actions and consequences depend upon him.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-36",
+      "historicalTextSha256": "442c453ef85fed0c4c17aa204d5487a64c54ce9e4a417b896d2e553ab2a80d1b",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 36",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-37": {
+      "sourceSha256": "952bcb4a863277bfad8cd9d082a12f33a6cef86f36f824cc9c8b717772ca1795",
+      "text": "As soon as he is grounded in abstinence from theft, all jewels approach him.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-37",
+      "historicalTextSha256": "b0661968d444850cff2a9a0e2a791868a7a57386d5da8dc1eb81bb89cf8dcaa2",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 37",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-38": {
+      "sourceSha256": "489de2d54f7482ed3900d135e95d079a57c2089e860244d5ae3c7ecc6b6dabfc",
+      "text": "As soon as he is grounded in abstinence from incontinence, he acquires energy.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-38",
+      "historicalTextSha256": "9915670c131a88c6716712ef493c700da4b9c35c85e431c34a4ba8bbe8eef13b",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 38",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-40": {
+      "sourceSha256": "904260a2134f02a667ebdb7c6926cb7cd4967628bca28553b021a9f57998bb21",
+      "text": "As a result of cleanliness there is disgust at one's own body and no intercourse with others.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-40",
+      "historicalTextSha256": "d7fee225698d65527071df5b7a0cfe20de67ca7547d7953cabfa5f3489a99f26",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 40",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-41": {
+      "sourceSha256": "a140b8054be13dd6c4abc76e089d6356d4a6980585c7ec1fb8c7b3b038581d3b",
+      "text": "Purity of sattva and gentleness and singleness-of-intent and subjugation of the senses and fitness for the sight of the self.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-41",
+      "historicalTextSha256": "192d6a59bd1cb2990df8db57286985818d36c1ca4b73888ad6dbae42dc3718e2",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 41",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-42": {
+      "sourceSha256": "6cacca08fc3e1e53ab1be69117c6ce557a2082a2ff334206ec2d4009068ff213",
+      "text": "As a result of contentment there is an acquisition of superlative pleasure.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-42",
+      "historicalTextSha256": "d25b0962c5a1a658fa0e737f6b53db245c9017cb7bb8c7a894d4d162420a6e18",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 42",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-43": {
+      "sourceSha256": "9853765b1b161980c820f60d31a88da6101754c9633eafd15cc43556aa749723",
+      "text": "Perfection in the body and in the organs after impurity has dwindled as a result of self-castigation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-43",
+      "historicalTextSha256": "c4ef70512c747548d285108814ad9b6d9542dabb53ccfc3453f3bf8e345acced",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 43",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-44": {
+      "sourceSha256": "109dc51e54c1b77682aecb4b507d5df502960db06051b72b833ebc1d7a1e1322",
+      "text": "As a result of study there is communion with the chosen deity.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-44",
+      "historicalTextSha256": "4dd5605b861c47ab83f0da9a1e8a76f4e2718609020aaf684627e14d1743f3f7",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 44",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-45": {
+      "sourceSha256": "fb24c36d185425a58f00c987ada3cab1d25b34a9be36139d1d1dfea3958e19ff",
+      "text": "Perfection of concentration as a result of devotion to the Içvara.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-45",
+      "historicalTextSha256": "5db406deb3376e8f437e6b1af5c9370e8f7e7df2005125b97e9357dacbd9cf04",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 45",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-46": {
+      "sourceSha256": "7ea1c88eabcf4f5053f16d34aac6256c21fffd8adf0bbb584622cd51d57c42a8",
+      "text": "Stable-and-easy posture.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-46",
+      "historicalTextSha256": "dd1480fa4e821d3b15ac2afa7b33db4b7ac1017d3e9510055e31c70e87fd8358",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 46",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-48": {
+      "sourceSha256": "26a8139823b3731bf423d4e4bfeb08b7e81de281f48cdf56ef780f1bfe995d88",
+      "text": "Thereafter he is unassailed by extremes.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-48",
+      "historicalTextSha256": "11b97ca0191398d241e261d75ef419e95dfe72365c68a5e8a265bfc4277acd9f",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 48",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-49": {
+      "sourceSha256": "dd683bbed9cc4407e6b7830a73ebf8dab08be1a857006636ba9548cc815b0c3a",
+      "text": "When there is [stability of posture], the restraint of breath, a cutting off of the flow of inspiration and expiration, follows.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-49",
+      "historicalTextSha256": "d0ae6a2976fc753a8f86112dbb1e1c0c71bdc5de70dffc1eb4a700838e0847d9",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 49",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-50": {
+      "sourceSha256": "44d19992151c86fb7bfe0e7fcf3f87517ec3eae9a4cadb8601492641c9a72278",
+      "text": "[This is] external or internal or suppressed in fluctuation and is regulated by place and time and number and is protracted and subtile.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-50",
+      "historicalTextSha256": "2e518f6f9be791710e0aafbdc9f9c6dde7f44f8c9affd5b74a8063070163f7f0",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 50",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-51": {
+      "sourceSha256": "3e0e94c54eff8cce895cf6586e39dfbbe818bcbfbb89d5e5cd4c0958dcf9163f",
+      "text": "The fourth [restraint of the breath] transcends the external and the internal object.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-51",
+      "historicalTextSha256": "1d5e2d1b15cf8f646d8d5d0f2ea9976e946291e80e39ce2b7f2630ee295f9268",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 51",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-52": {
+      "sourceSha256": "87d35b05d4e9b39a84664b9b602f80cb8058b74ddb5b9b6ca1af528ab7a79790",
+      "text": "As a result of this the covering of the light dwindles away.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-52",
+      "historicalTextSha256": "af1b3ff8e640c8cd6d14b36c3d629c5556d73ac01ed6e7041ef149fe1772c4de",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 52",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-53": {
+      "sourceSha256": "68fbef010eb660a7295bd1945939bb22843c5aff0381d380576217d1da9c2a98",
+      "text": "For fixed-attentions also the central organ becomes fit.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-53",
+      "historicalTextSha256": "a50acd7b60f3ce7a3fe20cfab70142c65d77d4556ef235fecaba400fb55ed28c",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 53",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-54": {
+      "sourceSha256": "7790f15e99cae861dfa99bdda138caee54e483679413b9f4c37491e4a261faef",
+      "text": "The withdrawal of the senses is as it were the imitation of the mind-stuff as it is in itself on the part of the organs by disjoining themselves from their object.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-54",
+      "historicalTextSha256": "0b4cd4a7540a62273427afa2b209dcc61de406c901e2520260a684e48339c8ef",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 54",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-2-55": {
+      "sourceSha256": "5be06ddfccd0e2217a78ceb99478e93bd223fbd82542b49a8940ce8fd50fec6a",
+      "text": "As a result of this [withdrawal] there is a complete-mastery of the organs.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-2-55",
+      "historicalTextSha256": "4864e4cbd6f1329013264371d70a7758427ebd0313cd47afa766e136a24d10bb",
+      "printedPages": [
+        "xxxvi"
+      ],
+      "sourceLeaves": [
+        40
+      ],
+      "historicalPrintedSegments": "ii. 55",
+      "editionNote": "Historical interpretive vocabulary/bracket supplements retained; candidate correspondence, independent second visual reading reconciled; owner-approved correspondence. Typographic ambiguity: printed complete- at line end, followed by mastery. First normalized body retains hyphen; lexical status unresolved, no semantic change. Same 1914 scan embedded text on printed pp198–199/leaves244–245 main sutra has ‘there is complete mastery’ without article a; supports typographic joining, but main wording differs from separately printed body. Retain first separate normalized reading and note. No substitution. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-1": {
+      "sourceSha256": "c65dd25399405f533a363a56a22d1fda4a224d6bc96d2c83af9964fdf02206d9",
+      "text": "Binding the mind-stuff to a place is fixed-attention.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-1",
+      "historicalTextSha256": "8975c584db3f8f239a5a3b5c575a0a6a78b427fe297056bc0fc52ecd6597228d",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 1",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-2": {
+      "sourceSha256": "4eea6828eb59f789d2d36359c57fb291c8b1555a58965a206ca5b37c3b110f46",
+      "text": "Focusedness of the presented idea upon that [place] is contemplation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-2",
+      "historicalTextSha256": "18b30222340a04ee989af0777dcc8f385cf9f2c8a4efa0a092b2900803b63a14",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 2",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-3": {
+      "sourceSha256": "62af177244b2f33a0f274006394a4446f030fdf3e786fd6e79feb0faceb2552d",
+      "text": "This same [contemplation], shining forth [in consciousness] as the intended object and nothing more, and, as it were, emptied of itself, is concentration.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-3",
+      "historicalTextSha256": "66b5c3a5166482229ff13468ecde979c51b829baccaa73ebfb84ecc7f21c97aa",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 3",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-4": {
+      "sourceSha256": "3473c65913bb0ec0b12358de9903b3b04046bc08976e38f35f13dbe066e661f3",
+      "text": "The three in one are constraint.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-4",
+      "historicalTextSha256": "ad484c96b25e1f40ccefff323705954b979fb2265d915bedf3a70b3d4dda81ee",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 4",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-5": {
+      "sourceSha256": "b2b07aa66979518cc41b0de248596fa468fdbcd8b22232270e33c39245681f50",
+      "text": "As a result of mastering this constraint, there follows the shining forth of insight.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-5",
+      "historicalTextSha256": "9ff47befffdbc67bc32b86abbe282f3fa94a450af172c9f9ec8eff180255b51f",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 5",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-6": {
+      "sourceSha256": "362cc1d542236fc425427eef841cd69a3ebcb3e7e7307d49c479ebed2d05326d",
+      "text": "Its application is by stages.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-6",
+      "historicalTextSha256": "4f7279326cbf9738bac4f70db0de8094c9fa4157ecb36829d74af256a801c945",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 6",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-7": {
+      "sourceSha256": "5054bf79c2e7284da8197b7e1ad7fcca393ee1696e3b637a66345cfd98ee8376",
+      "text": "The three are direct aids in comparison with the previous [five].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-7",
+      "historicalTextSha256": "7dbf4fd20fdc987def432d3c23f436452ae3df6840ee1e0cc43a06acba855e70",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 7",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-8": {
+      "sourceSha256": "844fc64df3d9d9e437b58b3d5035af0c7295c4f0a580b7c24dd08dcd2c686e09",
+      "text": "Even these [three] are indirect aids to seedless [concentration].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-8",
+      "historicalTextSha256": "44fff37a1ff588a88b9556e275a7435432e63b016bc43e9e57e324f9e7996a73",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 8",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-9": {
+      "sourceSha256": "2b4f1c71a28ed605e27452219efe0990a2414d6a6c4e069a3655503700fb70f9",
+      "text": "When there is a becoming invisible of the subliminal-impression of emergence and a becoming visible of the subliminal-impression of restriction, the mutation of restriction is inseparably connected with mind-stuff in its period of restriction.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-9",
+      "historicalTextSha256": "a26b919463893daaf233f3b0cdf3da8856a1cd51573eaaf7bfaa3020313e0b54",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 9",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-10": {
+      "sourceSha256": "1cbdfeaa4e0de28842681fec54dff33930b0c90d36d2ad82a3791ebffe2c5edd",
+      "text": "This [mind-stuff] flows peacefully by reason of the subliminal-impression.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-10",
+      "historicalTextSha256": "bbcdfde57256bc1c2b405ca30cb878b01d087df542144eae299b165bad42985b",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 10",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-11": {
+      "sourceSha256": "46aeb33a243df859975c2b229482fb41c62421646038f17e91118761b08256fe",
+      "text": "The mutation of concentration is the dwindling of dispersiveness and the uprisal of singleness-of-intent belonging to the mind-stuff.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-11",
+      "historicalTextSha256": "cd3a51172a15f5710903a2ec178440c838c058c921a394df26e01969d60edf9b",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 11",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-12": {
+      "sourceSha256": "aedb0426a4035990432a1838488f500e15a44491c76939e090242d830bd74aa9",
+      "text": "Then again when the quiescent and the uprisen presented-ideas are similar [in respect of having a single object], the mind-stuff has a mutation single-in-intent.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-12",
+      "historicalTextSha256": "a7cef63db2005b52ab3aebe50f8afd66e6e4f5cd6a9a05a194e6155bd74ba5f4",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 12",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-13": {
+      "sourceSha256": "84a78c613b350e08422b61a9635e3db04590fd4fd913bc26fcfc6a15b40be204",
+      "text": "Thus with regard to elements and to organs, mutations of external-aspect and of time-variation and of intensity have been enumerated.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-13",
+      "historicalTextSha256": "f2415b5066ee5752076a68c650db960a96682814e565bf90d6d8d35dc2ad0860",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 13",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-14": {
+      "sourceSha256": "3a4d6e12cd05605c0300df10ad9c84ddb7a3d4d86c9b51d42469997aeb239636",
+      "text": "A substance conforms itself to quiescent and uprisen and indeterminable external-aspects.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-14",
+      "historicalTextSha256": "86eda2fbe33df3dfa66324b0e3b30205cbc436cab9b519c104a4a60b7b092495",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 14",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-15": {
+      "sourceSha256": "1bcc832e16052b076752e869d420cb610be05438fd20cee60565e9bbe2c954d3",
+      "text": "The order of the sequence is the reason for the order of the mutations.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-15",
+      "historicalTextSha256": "947ad1f22e18b943ae837ff8c71750ee7c6dbd11a1b89700239162021ed26464",
+      "printedPages": [
+        "xxxvii"
+      ],
+      "sourceLeaves": [
+        41
+      ],
+      "historicalPrintedSegments": "iii. 15",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-16": {
+      "sourceSha256": "2a166987689773b9148f8e481dd74edf0a599708cf6c6ccecdbfd6efce898698",
+      "text": "As a result of constraint upon the three mutations [there follows] the knowledge of the past and the future.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-16",
+      "historicalTextSha256": "571982bc18060caa688ad7f88e10ea1403ee8ccc5181d255eeca0f4fcdcf0a2e",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 16",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-17": {
+      "sourceSha256": "b065254e3662a32ff445b5e868edccf738f04710442ae74f1d313d00cd806f2f",
+      "text": "Word and intended-object and presented-idea are confused because they are erroneously identified with each other. By constraint upon the distinctions between them [there arises the intuitive] knowledge of the cries of all living beings.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-17",
+      "historicalTextSha256": "d70814171c304865028d9bcfcfd6cb075f42201c8da054663e484a6a18b8a325",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 17",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-18": {
+      "sourceSha256": "ad76cf305c2c095252b0a21aeecb610c0422677a733c019bb76de614ed98e7a5",
+      "text": "As a result of direct perception of subliminal-impressions there is [intuitive] knowledge of previous births.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-18",
+      "historicalTextSha256": "22417761614bc1f66bd196d069d42d67b16e15066fccb26c4f62eb3e964afa46",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 18",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-19": {
+      "sourceSha256": "b1342f8e6c6fa9ddae0e28475fa54f8850337862cda698cababadfeb964ee9cd",
+      "text": "[As a result of constraint] upon a presented-idea [there arises intuitive] knowledge of the mind-stuff of another.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-19",
+      "historicalTextSha256": "f4d79acb73462e6d55f526ee2c9e50cc63b181fe2f769a6d42938077a5f2f29c",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 19",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-20": {
+      "sourceSha256": "9f2a05eba3f234aefe652be95b173e128789711f511acd05db9d0ebc61ac5a8e",
+      "text": "But [the intuitive knowledge of the mind-stuff of another] does not have that [idea] together with that upon which it depends [as its object], since that [upon which it depends] is not-in-the-field [of consciousness].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-20",
+      "historicalTextSha256": "8d2a951e9663c45db1df61d1533a803e39f241af6fb03ae6d715dfaafb0cf324",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 20",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-21": {
+      "sourceSha256": "55d244f307d19222eb625b0bc59da9654400f36c71251da29dad90fe626f1de5",
+      "text": "As a result of constraint upon the [outer] form of the body, when its power to be known is stopped, then as a consequence of the disjunction of the light and of the eye there follows indiscernibility [of the yogin's body].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-21",
+      "historicalTextSha256": "217a731a38f06b11b739f0ead6e25daa66d40d3f1e1d84e17015447394a43734",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 21",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-22": {
+      "sourceSha256": "2ff383e1d60289310e82537d4ced07be36d8e92b36049d9785627804db9fd502",
+      "text": "Advancing and not-advancing is karma; as a result of constraint upon this [two-fold karma] or from the signs of death [there arises an intuitive] knowledge of the latter end.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-22",
+      "historicalTextSha256": "59959d577d01c137f2cbdba08db86b23a6055460abcf0a5d0b5225ce426d7fa4",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 22",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-23": {
+      "sourceSha256": "954aec3769675a60665da6f0b2b469bc55fd1f535df78d51247be6d6c88b6b1e",
+      "text": "[As a result of constraint] upon friendliness and other [sentiments there arise] powers [of friendliness].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-23",
+      "historicalTextSha256": "40ae72d1767d6646b5bc63fbffa1c7026984287c9779d411a41c7dcdd842733c",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 23",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-24": {
+      "sourceSha256": "f05cb50c00321085ea608cf0dc7209fcd7289bbb87bb68b6cca6c08f17273f04",
+      "text": "[As a result of constraint] upon powers [there arise] powers like those of an elephant.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-24",
+      "historicalTextSha256": "336f9426e06ad6e0460b7e20ac749e4c26d0b5b142c1f8f5dd16bda67fecec3e",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 24",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-26": {
+      "sourceSha256": "a1538af6d5b7845f600f79442240dbeca34c04cfdfd6444f8169cc71a65aa9da",
+      "text": "As a result of constraint upon the sun [there arises the intuitive] knowledge of the cosmic-spaces.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-26",
+      "historicalTextSha256": "d694151d794ccee5dbc786e19c3dd550fe1d32de15e9b87aef5ba17d916574e3",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 26",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-27": {
+      "sourceSha256": "2ad1271b6f32a60cd720735d1aa78b74c0e915a13cd9e45b56cc81fbf6cc8ed6",
+      "text": "[As a result of constraint] upon the moon [there arises the intuitive] knowledge of the arrangement of the stars.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-27",
+      "historicalTextSha256": "770936eca8d0365ad36d9d9e43d1da134dbc51911ed63eb2e8ad51f798a86545",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 27",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-28": {
+      "sourceSha256": "1126ca63662d8b459e5af1608eb9085c45833df4dbc7b8f0b882c3b17045f6d0",
+      "text": "[As a result of constraint] upon the pole-star [there arises the intuitive] knowledge of their movements.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-28",
+      "historicalTextSha256": "c295fc6bb7cc1cc22e52b848770b8bc194e475923992eb51b7c14f75d3522ed4",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 28",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-29": {
+      "sourceSha256": "0836d0052174281d36dd167f93d2b73c7db61d93be4c105af0324314978fe3b8",
+      "text": "[As a result of constraint] upon the wheel of the navel [there arises the intuitive] knowledge of the arrangement of the body.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-29",
+      "historicalTextSha256": "ec0e13f3e8d748788714e4e2bd1ed9f6e8661e82d5c2f32247c5493f0eebaaf2",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 29",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-30": {
+      "sourceSha256": "4dae4fd41308b667b77f83c33520eddeeedfff1ca0b6df8b4ef48d53dfa3f787",
+      "text": "[As a result of constraint] upon the well of the throat [there follows] the cessation of hunger and thirst.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-30",
+      "historicalTextSha256": "6364515bdd6a5e5eecbb1b651ddab8f5ee85042b7f223b7ff3cbd01866411224",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 30",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-32": {
+      "sourceSha256": "d1780897d489c1485814d819d0cdcac7678590ac21b1ac4b1489306a484ee385",
+      "text": "[As a result of constraint] upon the radiance in the head [there follows] the sight of the Siddhas.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-32",
+      "historicalTextSha256": "7fc2eebdd7c753a1bcd3cf21fc2815a658824d452eb79e65023d86a04050a889",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 32",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-34": {
+      "sourceSha256": "ece4b6a2af5b52726864f52e4053176a824a69223836927e88766a365e4900ae",
+      "text": "[As a result of constraint] upon the heart [there arises] a consciousness of the mind-stuff.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-34",
+      "historicalTextSha256": "d1bbfb4be7f8adf99f56aff9369539a73e09c51dbb82ce3f8642b7d4caf142be",
+      "printedPages": [
+        "xxxviii"
+      ],
+      "sourceLeaves": [
+        42
+      ],
+      "historicalPrintedSegments": "iii. 34",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-35": {
+      "sourceSha256": "a473094c8fb6bee099be1133bc20934d3561f370aa49214e8247945e346d32e9",
+      "text": "Experience is a presented-idea which fails to distinguish the sattva and the Self, which are absolutely uncommingled [in the presented-idea]. Since the sattva exists as object for another, the [intuitive] knowledge of the Self arises as the result of constraint upon that which exists for its own sake.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-35",
+      "historicalTextSha256": "5a677b123c367010ff275b8164035861157fe1953fec228e0631aff7c94ffe4f",
+      "printedPages": [
+        "xxxviii",
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        42,
+        43
+      ],
+      "historicalPrintedSegments": "iii. 35",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-36": {
+      "sourceSha256": "6da8edd1f2a5322089b3a84c27053b6f3dff63c3df0277d3ad65b740005f01ad",
+      "text": "As a result of this [constraint upon that which exists for its own sake], there arise vividness and the organ-of-[supernal]-hearing and the organ-of-[supernal]-touch and the organ-of-[supernal]-sight and the organ-of-[supernal]-taste and the organ-of-[supernal]-smell.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-36",
+      "historicalTextSha256": "a7dbc05e3014b672dcbefa2dadc21badd3db416537ed8e47b726a2a431f7eaf1",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 36",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-37": {
+      "sourceSha256": "6530aa15a771649029a4a63b74cf79939bc4560d4fbb21d9a6f30ce3ae347432",
+      "text": "In concentration these [supernal activities] are obstacles; in the emergent state they are perfections (siddhi).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-37",
+      "historicalTextSha256": "276be0168d6242ef0722933befe70bceac1b0c92ae94062452f2f97d64d9f064",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 37",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-38": {
+      "sourceSha256": "5d44ba072c8fb59e75bbaf2646e2c33b7de34288c32c8e923c01260e5b77acc6",
+      "text": "As a result of slackening the causes of bondage and as a result of the knowledge of the procedure [of the mind-stuff], the mind-stuff penetrates into the body of another.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-38",
+      "historicalTextSha256": "b2b45af1c09f351aa8f5c882513b2ef1f1e992179227e1417af35eac68e4343e",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 38",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-39": {
+      "sourceSha256": "a6dc3db5d77eeee655c719ee22ce74a9611228c5c671e291af46bbe793488ff5",
+      "text": "As a result of mastering the Udāna there is no adhesion to water or mud or thorns or similar objects, and [at death] the upward flight.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-39",
+      "historicalTextSha256": "977aeeb4db633aaae6b7caf9b950f9084240d1182945661c712735ee6103dbe7",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 39",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-40": {
+      "sourceSha256": "6a4e23529b4158fb1b3eb782d88a497417369501ee539a14972915e0d170b96b",
+      "text": "As a result of mastering the Samāna [there arises] a radiance.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-40",
+      "historicalTextSha256": "ebe07e4daf558ca98cade89e63428fdb29f35b720156e86a6479d360bc3321f7",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 40",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-41": {
+      "sourceSha256": "6067e82c857f19ba26899689a6c9041ab09cad04d30f1ff5b496386c4cc589f3",
+      "text": "As a result of constraint upon the relation between the organ-of-hearing and the air, [there arises] the supernal-organ-of-hearing.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-41",
+      "historicalTextSha256": "9ab4d7ec28cf6cbef903e49a0f890a008cb5757ce241ff78c3ee87cdbf9d5df0",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 41",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-44": {
+      "sourceSha256": "0218d32fabe1ab2f40920f69227c33fcb18769ff1934b9be91c9108f467021f2",
+      "text": "As a result of constraint upon the coarse and the essential-attribute and the subtile and the inherence and purposiveness, there is a mastery of the elements.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-44",
+      "historicalTextSha256": "b6b85244ba5d1a4019a5e4b48a4153f2c2fcb8057bb693e42ee04cb95bdebb8e",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 44",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-45": {
+      "sourceSha256": "58a29d8097c454375cb291a021bc9f59e6fe1571d5f7f62665d76a37137fb510",
+      "text": "As a result of this, atomization and the other [perfections] come about, [there is] perfection of body; and there is no obstruction by the properties of these [elements].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-45",
+      "historicalTextSha256": "1e6ea928b8c66733d66b75ccdf471e5abafb3d4bbeea378454e76363662be329",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 45",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-46": {
+      "sourceSha256": "1999e36c6eefaf145a335c762b5ae56a09995cc1eaa96f0da3aafd1252e59d66",
+      "text": "Beauty and grace and power and compactness of the thunderbolt,—[this is] perfection of body.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-46",
+      "historicalTextSha256": "0a7a42c6b57d967f255fb162303645b41aae0e4463f7ec5eb2c4af807d65ff40",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 46",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-47": {
+      "sourceSha256": "89e95895fd745ad55e05f48d6ab209f255dbfa5feb96534d99797c871666159d",
+      "text": "As a result of constraint upon the process-of-knowing and the essential-attribute and the feeling-of-personality and the inherence and the purposiveness, [there follows] the subjugation of the organs.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-47",
+      "historicalTextSha256": "73249bf8c03d99b5495e5f45fa234202cabebff1a140ca6d70c7be4aae161826",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 47",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-49": {
+      "sourceSha256": "7a410051bbe54c6be61fde7dea16854725acb3729253bde5bc2316b204ea22be",
+      "text": "He who has only the full discernment into the difference between the sattva and the Self is one who has authority over all states-of-existence and is one who knows all.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-49",
+      "historicalTextSha256": "85c8f56746c538ab3f750d6b025b09d92d33c71d9e8f5e92f6edd76d8e9125c1",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 49",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-50": {
+      "sourceSha256": "d19ce4f949f00016bc656b887f6d258d75b9b92773326bfee9b55f35c99df691",
+      "text": "As a result of passionlessness even with regard to these [perfections] there follows, after the dwindling of the seeds of the defects, Isolation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-50",
+      "historicalTextSha256": "ccfce21cc90ae851fce4cc8ae2c6226b1caf2c0a250697e60d94e93e2fb6c85c",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 50",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-51": {
+      "sourceSha256": "14404f832fd0af9350bef258d7f7930284629358c49e71897a16af9a8bb11370",
+      "text": "In case of invitations from those-in-high-places, these should arouse no attachment or pride, for undesired consequences recur.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-51",
+      "historicalTextSha256": "580dfc6671231fed85c107907292214b5d6fd423d8e9642ef5b993cfd4734a9f",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 51",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-52": {
+      "sourceSha256": "80180e3690da33a8d326eed187e3837eb201b5924254d85213530de9d7106123",
+      "text": "As a result of constraint upon moments and their sequence [there arises the intuitive] knowledge proceeding from discrimination.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-52",
+      "historicalTextSha256": "839de50393d7eb17dfddc3ac21410331bbb674904888043b3e26b6c4ec5b2eda",
+      "printedPages": [
+        "xxxix"
+      ],
+      "sourceLeaves": [
+        43
+      ],
+      "historicalPrintedSegments": "iii. 52",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-53": {
+      "sourceSha256": "51ff7d7f309ef559e408a280b28acfdd96bf2b4127fba959b2505bfa99f4a0a0",
+      "text": "As a result of this there arises the deeper-knowledge of two equivalent things which cannot be distinctly qualified in species or characteristic-mark or point-of-space.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-53",
+      "historicalTextSha256": "7eec7883c7d561c16635111867685e54d1d82c12a259a6d2d442e2848ac79519",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iii. 53",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-54": {
+      "sourceSha256": "d014f53aea04710596f94700dac57cb04df2fb46c677b76f73420d83b046a809",
+      "text": "The [intuitive] knowledge proceeding from discrimination is a deliverer, has all things as its object, and has all times for its object, and is an [inclusive whole] without sequence.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-54",
+      "historicalTextSha256": "a2b73614d1a052d8b599d94a74e7fddd4834de596a46d9b646aeba8e0e5c3352",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iii. 54",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-3-55": {
+      "sourceSha256": "0b6b9ddbf04581a8fbe53f57b89472f29f92a931a2630d1723f2f01e9f719442",
+      "text": "When the purity of the sattva and of the Self are equal there is Isolation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-3-55",
+      "historicalTextSha256": "2356b996bc4ca62458b6c8b39476b6654550f6d3196e2cadb93b6528a7f06eb9",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iii. 55",
+      "editionNote": "Historical interpretive vocabulary including saṃyama as constraint and bracketed supplements retained; candidate correspondence subsequently visually proofed and owner-approved. Book III supernatural/physiological assertions are traditional philosophical material, not established scientific/medical claims or practice instructions. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-1": {
+      "sourceSha256": "0592b1151b85589ae3ef20abc4c434172afb5ebf389e01ffee10101c91fe41a9",
+      "text": "Perfections proceed from birth or from drugs or from spells or from self-castigation or from concentration.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-1",
+      "historicalTextSha256": "f0dbda4093495f40da2af340fb2c794f4009a8ac83b557849a9c3f113bb43693",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 1",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-2": {
+      "sourceSha256": "afd8eddc987e1c3cf0b698b484e42174cec2aa3f5a27086eb493325e1403cea0",
+      "text": "The mutation into another birth is the result of the filling in of the evolving-cause.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-2",
+      "historicalTextSha256": "146412ba5822c65968fea96d317b23e0f4cff6bd6a91714ef70c6989612c7968",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 2",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-3": {
+      "sourceSha256": "34c813307962f1c9c432249e7508b3bf4cf44d059f68f07ae20e8321fae9b163",
+      "text": "The efficient cause gives no impulse to the evolving-causes but [the mutation] follows when the barrier [to the evolving-cause] is cut, as happens with the peasant.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-3",
+      "historicalTextSha256": "988cfb4c327ee8774d9f4a9d5cc82a146f00b32154e5694b139392c7aa0a58fe",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 3",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-4": {
+      "sourceSha256": "66637c7a86ccf9eaece7306226003a10d56de5583278baaf88d655ddf939d3e0",
+      "text": "Created mind-stuffs may result from the sense-of-personality and from this alone.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-4",
+      "historicalTextSha256": "d2a9814a5db38fe545558588ffe841ecaa1c1386c5a39b3eb371439d091429b9",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 4",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-5": {
+      "sourceSha256": "a2a26faf1835f7a59d6edd39aa4a49c5db5c479a9f82ab82dbc106c86524715e",
+      "text": "While there is a variety of actions, the mind-stuff which impels the many is one.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-5",
+      "historicalTextSha256": "3f946c780b69d609f01722b2753e5f36538a71fe7977822f503b053967d6e299",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 5",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-7": {
+      "sourceSha256": "1ff18be5a950e82119374a4981bccbf32ba2f51a451399332b4d09c6c49c43d6",
+      "text": "The yogin's karma is neither-white-nor-black; [the karma] of others is of three kinds.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-7",
+      "historicalTextSha256": "732fea6bf92b29c81c8b157558c289e7bfedfb576b73384def732341aa10325e",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 7",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-8": {
+      "sourceSha256": "db9c27716bc25fb3990caca07de5e4869404b7cdaa6b443fd91da63973a6387e",
+      "text": "As a result of this there follows the manifestation of those subconscious-impressions only which correspond to the fruition of their [karma].",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-8",
+      "historicalTextSha256": "d0c9606eab522daa4f2534e79e7196acf06d2cd99553338f16b721911ae59517",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 8",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-9": {
+      "sourceSha256": "38917813a82976ab6b829b348c0fee56da8c25d9a6c762a712868b2a66261cc0",
+      "text": "There is an uninterrupted-causal-relation [of subconscious-impressions], although remote in species and point-of-space and moment-of-time, by reason of the correspondence between memory and subliminal-impressions.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-9",
+      "historicalTextSha256": "c4f0cc2e35b3db9768624019b2ad757ebcfa6a22699c8201686001eadafd03fb",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 9",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-10": {
+      "sourceSha256": "57ef522f5ae9863793a01a50a71646a4afea74282a2bc45347eeedc4f4b62d75",
+      "text": "Furthermore the [subconscious-impressions] have no beginning [that we can set in time], since desire is permanent.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-10",
+      "historicalTextSha256": "2b5b4a0a3a50eb1e364277fd9da752901ea6aa8bd9bf44d25a494f13b7b14abb",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 10",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-13": {
+      "sourceSha256": "96793e0337a9687944fefb1641bcb125c41ea9966e23b0507d371f03a7ecf539",
+      "text": "These [external-aspects with the three time-forms] are phenomenalized [individuals] or subtile [generic-forms] and their essence is the aspects (guṇa).",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-13",
+      "historicalTextSha256": "e99e9df22290f3f1f3e8a764f17466a4aca11cd3c018f72347a35d03780de5e4",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 13",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-14": {
+      "sourceSha256": "c57aa193b88bc03a71410ff89ee1d1ef6a34d799bf5cb708eb590ec56a0a1ce9",
+      "text": "The that-ness of a thing is due to a singleness of mutation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-14",
+      "historicalTextSha256": "d9ff77d7c0001ac986d0415a0a9b9ee6b8f433a17b2966390e512901aa3c2671",
+      "printedPages": [
+        "xl"
+      ],
+      "sourceLeaves": [
+        44
+      ],
+      "historicalPrintedSegments": "iv. 14",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-15": {
+      "sourceSha256": "8e1320653ebe548101a79519c4b6d858f206b541b3871f67086938367564757a",
+      "text": "Because, while the [physical] thing remains the same, the mind-stuffs are different, [therefore the two are upon] distinct levels-of-existence.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-15",
+      "historicalTextSha256": "6502fcbb4f433a02781d85e378371b6ab407fe343bc71e40a2baf60652d11d3e",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 15",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-16": {
+      "sourceSha256": "6f3e19933c5aac6eec2a256fd193bd5435189bdbca86a3f8a650ed8047825757",
+      "text": "And a thing is not dependent upon a single mind-stuff, [for then in certain cases] it could not be proved [by that mind-stuff], [and] then what would it be?",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-16",
+      "historicalTextSha256": "f203f0a3d0c5e43d5e9625f2c38dc32b6ceb251410ec9160e48b9e0d1276e542",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 16",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-17": {
+      "sourceSha256": "1c862086798492b436a4ea736ba5929b25fa13e9e136308c8de8427bc4902d9b",
+      "text": "A thing is known or not known by virtue of its affecting [or not affecting] the mind-stuff.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-17",
+      "historicalTextSha256": "b3a9b50efafa79c5c40140e48d54bec9dd124677bf7c3ef6fc1b7ad0b0baa191",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 17",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-19": {
+      "sourceSha256": "d47e887f94761e2248b1ab5456f5b347c2547f8defdbb7613689c5cd66fd8f83",
+      "text": "It does not illumine itself, since it is an object-for-sight.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-19",
+      "historicalTextSha256": "ff439222412f302b54f8a7650ca5bc4978a0bff02b08dc66d27d62310fcd6e22",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 19",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-20": {
+      "sourceSha256": "ff75f73e07295b9bc2f9bf04209e78feb1e86bba83022107eef39cea2ee89798",
+      "text": "And there cannot be a cognition of both [thinking-substance and thing] at the same time.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-20",
+      "historicalTextSha256": "7e6dcc0f2277046689c2ec798a3ed9394f989f7a291d6c6617e929769a441e76",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 20",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-21": {
+      "sourceSha256": "763392b1bfdb70367419a442be8f9537b9f9248add949aee6d97218078d1d8d3",
+      "text": "If [one mind-stuff] were the object-for-sight for another, there would be an infinite regress from one thinking-substance to another thinking-substance as well as confusion of memory.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-21",
+      "historicalTextSha256": "beb24bc46aabdf56a4dba2cfefedfc352fd964bcdfba0ebda9e302fdb283293d",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 21",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-23": {
+      "sourceSha256": "7b11878cc7c39a5086546718cc96836ee118b882c4889f8ab3f1886e5774d325",
+      "text": "Mind-stuff affected by the Seer and by the object-for-sight [leads to the perception of] all intended-objects.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-23",
+      "historicalTextSha256": "ccebbfe2773e35e7cf789bcae156748f0cf5b5447e5ca40fe90ee9c05f71abac",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 23",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-26": {
+      "sourceSha256": "ebc47eb04e1c2e41e53858de79ea8dc248d9cdd1316424bdfbe897be7fb29537",
+      "text": "Then the mind-stuff is borne down to discrimination, onward towards Isolation.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-26",
+      "historicalTextSha256": "2623f9f01781d873623d72b174253034277cb329c288ac53b47e5b0fccdcd08e",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 26",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-27": {
+      "sourceSha256": "1966ec95f5c5763af4cea19cd4ddedaa5366101bddb364462d8847a3ebf919ee",
+      "text": "In the intervals of this [mind-stuff] there are other presented-ideas [coming] from subliminal-impressions.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-27",
+      "historicalTextSha256": "be3e82c51f2da6db40aeb17685b163568496d1830fe3bcbbb5923d8bd69bcce9",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 27",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-28": {
+      "sourceSha256": "2fd510d9920f46647231154900bd3a7d3984935cf9371b688306d0a14d3fe02d",
+      "text": "The escape from these [subliminal-impressions] is described as being like [the escape from] the hindrances.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-28",
+      "historicalTextSha256": "d733bdbf46a9bc885a57bbda511c51fa2044acabc85febe6ab4e9ee1a19d057e",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 28",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-30": {
+      "sourceSha256": "d99a2e709eca2bbf31b0f3d9a051139b3874563dc1e51b20008438cab288f405",
+      "text": "Then follows the cessation of the hindrances and of karma.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-30",
+      "historicalTextSha256": "80b7f55597554ec834b01f012a8ae90f53aebfba40fc850b4f6be9b20cd3975a",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 30",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-32": {
+      "sourceSha256": "30e21107fa9055cbb094cc8d0d2a3022f7640bbda0e5a04008b236e1599a0943",
+      "text": "When as a result of this the aspects (guṇa) have fulfilled their purpose, they attain to the limit of the sequence of mutations.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-32",
+      "historicalTextSha256": "1389b2da7e0e34ef23932bd027ef2fe2d37ae148611e0600242ac06c3de5b47b",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 32",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    },
+    "yoga-4-33": {
+      "sourceSha256": "fc1e08d7c20d51378917903c3f00fe350f911b403d984377a695aaeeaa89dd65",
+      "text": "The positive correlate to the moment, recognized as such at the final limit of the mutation, is a sequence.",
+      "historicalPassageId": "patanjali-yoga-sutras-woods-1914-4-33",
+      "historicalTextSha256": "76fbc98cd50b49a35f535a9d359fc3aeb5a867707f9c0018221d451975a69e76",
+      "printedPages": [
+        "xli"
+      ],
+      "sourceLeaves": [
+        45
+      ],
+      "historicalPrintedSegments": "iv. 33",
+      "editionNote": "Historical philosophical terminology and bracketed interpretive supplements retained; candidate alignment subject to second independent visual proof. No scientific, clinical, drug-use or ascetic-practice advice. Woods’s Balarama edition differs from the canonical Āgāśe edition; editorial correspondence only, not a manuscript or scholarly certification."
+    }
+  }
+}
