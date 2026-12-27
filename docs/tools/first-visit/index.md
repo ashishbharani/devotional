@@ -31,8 +31,8 @@ Welcome. There is no required tour or sign-in. Choose the doorway that suits you
   <p>These settings change the light around the artwork, not the site theme.</p>
   <p><a class="abp-btn" href="../../#darshan" target="_self">Open Darshan</a></p>
   <figure class="hdc-sanctuary-light__frame">
-    <img src="../../assets/images/deities/ganesha-640.webp" width="240" height="240" alt="Owner-approved devotional illustration of Shri Ganesha">
-    <figcaption>Shri Ganesha · approved collection artwork</figcaption>
+    <img src="../../assets/images/deities/ganesha-640.webp" width="240" height="240" alt="Devotional illustration of Shri Ganesha">
+    <figcaption>Shri Ganesha · Devotional illustration</figcaption>
   </figure>
 </section>
 
