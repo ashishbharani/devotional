@@ -603,11 +603,104 @@
     if(actualRitual)gl.uniform1f(actualRitual,state?.ritualActive?1:0);if(gather)gl.uniform1f(gather,state?.gatherProgress||0);
     if(puja)gl.uniform1f(puja,pujaTexture&&state?.puja?1:0);if(activityTime)gl.uniform1f(activityTime,(t%24)*tau/24);if(bath)gl.uniform1f(bath,activityTexture&&state?.bathers?1:0);if(boats)gl.uniform1f(boats,activityTexture&&state?.boats?1:0);
     if(cloudPhase)gl.uniform1f(cloudPhase,(t%28)*tau/28);
-    if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},
+    if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return !gl.isContextLost()&&gl.getError()===gl.NO_ERROR;},
    dispose(){if(noonTexture)gl.deleteTexture(noonTexture);if(pujaTexture)gl.deleteTexture(pujaTexture);if(activityTexture)gl.deleteTexture(activityTexture);if(quietTexture)gl.deleteTexture(quietTexture);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);}
   };
  }
 
+ // Presentation and resource ownership are separate. New image loads invalidate
+ // one generation per animation frame; a staged canvas is never shown before
+ // its own successful draw. The native HTML image stays the ultimate fallback.
+ function invalidateScene(record,element){
+  if(!element.isConnected)return;
+  if(!record.sceneDirty)record.sceneGeneration=(record.sceneGeneration||0)+1;
+  record.sceneDirty=true;record.phaseDrawn=null;
+  // A failed or deferred image must never leave a timed ritual on screen
+  // outside its declared interval. Only a compatible old frame may remain.
+  for(const kind of ["grade","river"]){
+   const slot=record.textureSlots?.[kind],canvas=record[kind+"Canvas"];
+   if(canvas&&slot?.texture&&sceneFlags(slot.state)!==sceneFlags(record.phase?.sky))canvas.hidden=true;
+  }
+  schedule();
+ }
+ function slotState(record,kind){
+  const slots=record.textureSlots??={};
+  return slots[kind]??=( {texture:null,key:null,attemptKey:null,attempts:0,retryAt:0,timer:0,lost:false,detach:null,state:null});
+ }
+ function releaseTexture(texture,canvas){
+  try{texture?.dispose();}catch{}
+  // Retired canvases cannot accumulate scarce GPU contexts. Never force loss
+  // on a displayed or waiting-for-restoration canvas.
+  try{canvas?.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();}catch{}
+ }
+ function clearSlot(record,kind){
+  const slot=slotState(record,kind);
+  if(slot.timer)clearTimeout(slot.timer);
+  const hadContext=!!slot.detach;slot.timer=0;slot.detach?.();slot.detach=null;
+  if(slot.texture||hadContext)releaseTexture(slot.texture,record[kind+"Canvas"]);slot.texture=null;
+ }
+ function sceneFlags(state){
+  return [!!state?.ritualActive,!!state?.bathers,!!state?.boats,!!state?.puja].join("|");
+ }
+ function watchTexture(record,element,kind,canvas,slot){
+  const lost=event=>{
+   event.preventDefault();
+   if(record[kind+"Canvas"]!==canvas)return;
+   slot.lost=true;slot.texture=null;slot.key=null;record[kind+"Texture"]=null;canvas.hidden=true;
+   if(kind==="grade"){if(record.phaseCanvas)record.phaseCanvas.hidden=true;if(record.riverCanvas)record.riverCanvas.hidden=true;}
+   record.phaseDrawn=null;schedule();
+  };
+  const restored=()=>{
+   if(record[kind+"Canvas"]!==canvas||!element.isConnected)return;
+   slot.lost=false;slot.attemptKey=null;slot.attempts=0;slot.retryAt=0;
+   invalidateScene(record,element);
+  };
+  canvas.addEventListener("webglcontextlost",lost);
+  canvas.addEventListener("webglcontextrestored",restored);
+  slot.detach=()=>{canvas.removeEventListener("webglcontextlost",lost);canvas.removeEventListener("webglcontextrestored",restored);};
+ }
+ function renderSceneSlot(record,kind,element,source,scene,t,state){
+  const canvas=record[kind+"Canvas"],size=record[kind+"Size"];
+  if(!canvas||!size||!source?.naturalWidth)return false;
+  const slot=slotState(record,kind);
+  if(slot.lost){canvas.hidden=true;return false;}
+  const key=[record.sceneGeneration||0,size.w,size.h,scene].join(":");
+  const safelyRetain=slot.texture&&sceneFlags(slot.state)===sceneFlags(state)&&!canvas.hidden;
+  if(record.sceneDirty)return !!safelyRetain;
+  if(slot.attemptKey!==key){slot.attemptKey=key;slot.attempts=0;slot.retryAt=0;if(slot.timer)clearTimeout(slot.timer);slot.timer=0;}
+  function retry(){
+   if(slot.attempts>=2||slot.timer)return;
+   slot.retryAt=performance.now()+400;
+   slot.timer=setTimeout(()=>{slot.timer=0;if(element.isConnected){record.phaseDrawn=null;schedule();}},400);
+  }
+  if(slot.key===key&&slot.texture){
+   let good=false;try{good=slot.texture.draw(t,state);}catch{}
+   if(good){slot.state=state?{...state}:null;canvas.hidden=false;return true;}
+   canvas.hidden=true;try{slot.texture.dispose();}catch{}
+   slot.texture=null;slot.key=null;record[kind+"Texture"]=null;slot.attempts=Math.max(1,slot.attempts);retry();
+   if(kind==="grade"){if(record.phaseCanvas)record.phaseCanvas.hidden=true;if(record.riverCanvas)record.riverCanvas.hidden=true;record.phaseDrawn=null;}
+   return false;
+  }
+  if(slot.attempts>=2||performance.now()<slot.retryAt){if(!safelyRetain)canvas.hidden=true;return !!safelyRetain;}
+  const next=canvas.cloneNode(false);next.width=size.w;next.height=size.h;next.hidden=true;
+  const generation=record.sceneGeneration||0;
+  slot.attempts++;
+  let texture=null,valid=false;
+  try{
+   texture=buildSceneTexture(next,source,scene,record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage,record.noonImage);
+   valid=!!texture&&texture.draw(t,state);
+  }catch{}
+  if(!valid||!element.isConnected||record.sceneDirty||generation!==(record.sceneGeneration||0)){
+   releaseTexture(texture,next);retry();if(!safelyRetain)canvas.hidden=true;return !!safelyRetain;
+  }
+  const previous=slot.texture,hadContext=!!slot.detach;slot.detach?.();slot.detach=null;
+  canvas.replaceWith(next);record[kind+"Canvas"]=next;record[kind+"Texture"]=texture;
+  slot.texture=texture;slot.key=key;slot.state=state?{...state}:null;
+  watchTexture(record,element,kind,next,slot);
+  next.hidden=false;
+  if(previous||hadContext)releaseTexture(previous,canvas);
+  return true;
+ }
  function water(ctx,t,img,textureMoved){
   // Copy only the river surface in narrow perspective-aware bands, shifting
   // each band by a continuous travelling wave. The steps, boats and sky
@@ -733,11 +826,9 @@
   ctx.clearRect(0,0,1000,1000);ctx.globalAlpha=1;
   if(record.riverCanvas){
    const source=record.activeAarti?record.aartiImage:record.quietImage?.naturalWidth?record.quietImage:image||record.textureImage;
-   if(record.riverCanvas&&!record.riverTexture&&source?.naturalWidth&&!record.riverAttempted){
-    record.riverAttempted=true;record.riverTexture=buildSceneTexture(record.riverCanvas,source,record.activeAarti?"aarti":record.quietImage?.naturalWidth?"matched-quiet":scene,record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage,record.noonImage);
-   }
-   const moved=record.riverTexture?.draw(t,record.phase?.sky)||false;
-   if(record.riverCanvas)record.riverCanvas.hidden=!moved;
+   const gradeReady=!record.gradeCanvas||!record.phase?.sky||!record.gradeCanvas.hidden;
+   const moved=gradeReady&&renderSceneSlot(record,"river",layer.parentElement,source,record.activeAarti?"aarti":record.quietImage?.naturalWidth?"matched-quiet":scene,t,record.phase?.sky);
+   if(!moved)record.riverCanvas.hidden=true;
    if(scene==="welcome"&&!record.activeAarti&&!record.quietImage?.naturalWidth){
     if(!record.phase?.sky||record.phase.sky.reflectionKeep>.25)water(ctx,t%8,image,moved);
    }
@@ -877,7 +968,8 @@
   if(!w||!h)return;
   for(const [k,val] of Object.entries({x,y,w,h}))canvas.style.setProperty("--moon-"+k,val.toFixed(2)+"px");
   const scale=Math.min(1.4,720/w,500/h),cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
-  const key=cw+"x"+ch+":"+(record.phase?.key||"pending");
+  if(record.sceneDirty){schedule();return;}
+  const key=cw+"x"+ch+":"+(record.phase?.key||"pending")+":"+(record.sceneGeneration||0);
   if(record.phaseDrawn===key)return;
   canvas.width=cw;canvas.height=ch;record.phaseDrawn=key;
   const state=record.phase?.sky;
@@ -886,10 +978,13 @@
   if(record.gradeCanvas&&state){
    const gc=record.gradeCanvas;for(const [k,val] of Object.entries({x,y,w,h}))gc.style.setProperty("--moon-"+k,val.toFixed(2)+"px");
    const ss=Math.min(1.2,780/w,520/h),gw=Math.max(1,Math.round(w*ss)),gh=Math.max(1,Math.round(h*ss));
-   if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh;}
-   if(!record.gradeTexture&&!record.gradeAttempted){record.gradeAttempted=true;record.gradeTexture=buildSceneTexture(gc,source,record.activeAarti?"aarti-static":record.quietImage?.naturalWidth?"matched-quiet-static":record.scene+"-static",record.activeAarti?record.quietImage:null,record.activityImage,record.pujaImage,record.noonImage);}
-   gc.hidden=!(record.gradeTexture?.draw(0,artState)||false);
-   if(!gc.hidden)record.lastGradeState=artState;
+   record.gradeSize={w:gw,h:gh};
+   const graded=renderSceneSlot(record,"grade",element,source,record.activeAarti?"aarti-static":record.quietImage?.naturalWidth?"matched-quiet-static":record.scene+"-static",0,artState);
+   if(!graded)record.gradeCanvas.hidden=true;
+   if(graded)record.lastGradeState=slotState(record,"grade").state||artState;
+   const unavailable=" Original illustration (graphics relighting unavailable).";
+   const label=record.phaseLabel.textContent.replace(unavailable,"");
+   if(record.phaseLabel.textContent!==label+(graded?"":unavailable))record.phaseLabel.textContent=label+(graded?"":unavailable);
    element.toggleAttribute("data-sky-no-glow",state.reflectionKeep<.45);
   }
   const ctx=canvas.getContext("2d",{alpha:true});
@@ -967,7 +1062,7 @@
   const progress=mins<1140?Math.max(0,Math.min(1,(mins-1080)/60)):mins<1260?1:Math.max(0,1-(mins-1260)/15);
   if(audience&&!record.aartiImage&&phaseBase){
    const img=new Image();record.aartiImage=img;
-   img.onload=()=>{if(record.phase?.sky&&element.isConnected){selectAarti(record,element,record.phase.sky);if(record.phase.sky.ritualActive&&!record.phaseLabel.textContent.includes("Evening Aarti illustration"))record.phaseLabel.textContent+=" Evening Aarti illustration (not a live ceremony or schedule).";layoutMoon(record,element);schedule();}};
+   img.onload=()=>{if(record.phase?.sky&&element.isConnected){selectAarti(record,element,record.phase.sky);if(record.phase.sky.ritualActive&&!record.phaseLabel.textContent.includes("Evening Aarti illustration"))record.phaseLabel.textContent+=" Evening Aarti illustration (not a live ceremony or schedule).";schedule();}};
    img.onerror=()=>{record.aartiFailed=true;};
    const compact=element.clientWidth*Math.min(2,devicePixelRatio||1)<=960;
    img.src=new URL("../images/royal-home/evening-aarti"+(compact?"-960":"")+".webp",phaseBase).href;
@@ -986,9 +1081,7 @@
   if(record.activeAarti===active)return;
   if(record.activeAarti!==undefined)dissolveArtwork(record,element);
   record.activeAarti=active;
-  record.gradeTexture?.dispose();record.riverTexture?.dispose();
-  record.gradeTexture=null;record.riverTexture=null;
-  record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;
+  invalidateScene(record,element);
  }
  function selectActivities(record,element,sky,instant){
   if(record.scene!=="welcome")return;
@@ -1001,14 +1094,14 @@
   sky.puja=enabled&&mins>=300&&mins<1125;
   if((sky.bathers||sky.boats)&&!record.activityImage&&phaseBase){
    const im=new Image();record.activityImage=im;
-   im.onload=()=>{if(!element.isConnected)return;record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;schedule();};
+   im.onload=()=>{if(!element.isConnected)return;invalidateScene(record,element);};
    im.onerror=()=>{record.activityFailed=true;if(record.phase?.sky){record.phase.sky.bathers=false;record.phase.sky.boats=false;record.phaseLabel.dataset.bathers="false";record.phaseLabel.dataset.roamingBoats="false";if(!record.phase.sky.puja)record.phaseLabel.textContent=record.phaseLabel.textContent.replace(" Timed illustrative activity, not live attendance.","");record.phaseDrawn=null;schedule();}};
    const compact=element.clientWidth*Math.min(2,devicePixelRatio||1)<=960;
    im.src=new URL("../images/royal-home/ghat-activities"+(compact?"-960":"")+".webp",phaseBase).href;
   }
   if(sky.puja&&!record.pujaImage&&phaseBase){
    const im=new Image();record.pujaImage=im;
-   im.onload=()=>{if(!element.isConnected)return;record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;schedule();};
+   im.onload=()=>{if(!element.isConnected)return;invalidateScene(record,element);schedule();};
    im.onerror=()=>{record.pujaFailed=true;if(record.phase?.sky){record.phase.sky.puja=false;record.phaseLabel.dataset.puja="false";record.phaseDrawn=null;schedule();}};
    const compact=element.clientWidth*Math.min(2,devicePixelRatio||1)<=960;
    im.src=new URL("../images/royal-home/ghat-puja"+(compact?"-960":"")+".webp",phaseBase).href;
@@ -1049,7 +1142,7 @@
   {
    const existing=record.image;const isQuiet=existing&&/\/quiet-ghat(?:-960)?\.webp(?:$|\?)/.test(existing.currentSrc||existing.src);
    const img=isQuiet?existing:new Image();record.quietImage=img;
-   const ready=()=>{if(!element.isConnected)return;record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;if(record.phase?.sky)selectAarti(record,element,record.phase.sky);schedule();};
+   const ready=()=>{if(!element.isConnected)return;invalidateScene(record,element);if(record.phase?.sky)selectAarti(record,element,record.phase.sky);schedule();};
    if(isQuiet){if(img.naturalWidth)ready();else img.addEventListener("load",ready,{once:true});return;}
    img.onload=ready;
    const compact=element.clientWidth*Math.min(2,devicePixelRatio||1)<=960;
@@ -1074,7 +1167,7 @@
    record.phase={angle,fraction,key:requestKey,sky};
    if(record.scene==="welcome"&&sky.highDay>.15&&!record.noonImage&&phaseBase&&!staticOnly()&&!reduce.matches){
     const im=new Image();record.noonImage=im;
-    im.onload=()=>{if(!element.isConnected)return;record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;layoutMoon(record,element);schedule();};
+    im.onload=()=>{if(!element.isConnected)return;invalidateScene(record,element);};
     im.onerror=()=>{record.noonFailed=true;};
     const compact=element.clientWidth*Math.min(2,devicePixelRatio||1)<=960;
     im.src=new URL("../images/royal-home/noon-ghat"+(compact?"-960":"")+".webp",phaseBase).href;
@@ -1099,7 +1192,6 @@
    else if(record.phaseLabel.dataset.gathering==="true")record.phaseLabel.textContent+=" Illustrative evening congregation gathering.";
    if(sky.bathers||sky.boats||sky.puja)record.phaseLabel.textContent+=" Timed illustrative activity, not live attendance.";
    layoutMoon(record,element);
-   if(record.gradeCanvas?.hidden)record.phaseLabel.textContent+=" Original illustration (graphics relighting unavailable).";
   }catch{
    if(record.phaseRequestKey!==requestKey)return;
    record.phase=null;record.phaseDrawn=null;selectAarti(record,element,null);
@@ -1113,7 +1205,8 @@
   frame=0;
   for(const [element,record] of records){
    const {image,layer}=record;
-   if(!element.isConnected){record.riverTexture?.dispose();record.gradeTexture?.dispose();visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
+   if(!element.isConnected){clearSlot(record,"river");clearSlot(record,"grade");visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
+   record.sceneDirty=false;
    if(record.phaseCanvas)refreshMoon(record,element);
    const enabled=allowed()&&record.visible&&!element.closest("[hidden]")&&(!image||image.naturalWidth);
    if(!enabled){layer.removeAttribute("data-running");record.start=null;continue}
@@ -1135,7 +1228,7 @@
    if(record.canvas.width!==cw||record.canvas.height!==ch){record.canvas.width=cw;record.canvas.height=ch;}
    if(record.riverCanvas){
     const rs=Math.min(1,640/w,370/h),rw=Math.max(1,Math.round(w*rs)),rh=Math.max(1,Math.round(h*rs));
-    if(record.riverCanvas.width!==rw||record.riverCanvas.height!==rh){record.riverCanvas.width=rw;record.riverCanvas.height=rh;}
+    record.riverSize={w:rw,h:rh};
    }
    if(layer.getClientRects().length)layer.setAttribute("data-running","");
    else {layer.removeAttribute("data-running");record.start=null;}
