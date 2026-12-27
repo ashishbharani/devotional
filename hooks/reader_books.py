@@ -1050,12 +1050,12 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
         listen_link = ""
         if listen:
             hidden = ' hidden' if 'data-reader-listen hidden' in listen else ''
-            listen_link = (f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target">'
+            listen_link = (f'<span data-reader-listen-shortcut{hidden}><a href="#reader-listen-shortcut-target" data-i18n="readerShortcutListen">'
                            'Jump to listening controls</a></span>')
         shortcuts = (
-            '<nav aria-label="Reading shortcuts"><p>'
-            f'<a href="#{first}">Jump to first passage</a>{listen_link}'
-            '<a href="#reader-edition-sources">Jump to edition sources</a></p></nav>'
+            '<nav data-reader-shortcuts aria-label="Reading shortcuts" data-i18n-aria="readerShortcuts"><p>'
+            f'<a href="#{first}" data-i18n="readerShortcutFirst">Jump to first passage</a>{listen_link}'
+            '<a href="#reader-edition-sources" data-i18n="readerShortcutSources">Jump to edition sources</a></p></nav>'
         )
     out = [f'# {page["title"]}\n', '<p><a href="' + relative("reader") + '">All books</a> · <a href="'+relative('reader/'+book['id'])+'">'+back_label+'</a></p>',
            ('<p>Historical English translation · Select a passage to bookmark or mark read.</p>' if book["language"] == "en" else

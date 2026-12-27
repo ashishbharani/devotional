@@ -299,7 +299,91 @@ async function offlineFallback(browser){
   console.log('PASS unavailable locale catalogue and exhausted boot retry retain meaningful English fallback with no residual fake control');
  }finally{await ctx.close();}
 }
+
+async function readerChapterShortcuts(browser) {
+ const context=await browser.newContext({viewport:{width:320,height:800},serviceWorkers:'block',reducedMotion:'reduce',hasTouch:true});
+ await allowLocal(context);
+ await context.addInitScript(()=>localStorage.setItem('abp-a11y',JSON.stringify({text:3,contrast:true,motion:true})));
+ await context.route('**/*',r=>r.request().resourceType()==='media'?r.abort():r.fallback());
+ const page=await context.newPage();
+ const part=dictionary.sections.find(s=>s.name==='Reader chapter shortcuts');
+ const labels=locale=>Object.fromEntries(part.keys.map((key,i)=>[key,part.values[locale][i]]));
+ const change=async locale=>{
+  await page.locator('.abp-language-btn').click();
+  await page.locator('.abp-language-dialog [data-lang="'+locale+'"]').press('Enter');
+  await page.locator('.abp-language-dialog').waitFor({state:'detached'});
+  await page.waitForFunction(l=>document.documentElement.lang===l&&window.abpI18n?.language===l,locale);
+  await page.evaluate(async()=>{await window.abpI18n.languageReady;await document.fonts.ready;});
+ };
+ try{
+  for(const [route,audio] of [['reader/bhagavad-gita/chapter-1/',true],['reader/aitareya-upanishad/chapter-1/',false]]){
+   await page.goto(base+route);
+   await activeLocale(page,'en');
+   const nav=page.locator('nav[data-reader-shortcuts]');
+   assert.equal(await nav.count(),1);
+   assert.equal(await page.locator('[data-listen-human]').count()>0,audio);
+   const keys=audio?['readerShortcutFirst','readerShortcutListen','readerShortcutSources']:['readerShortcutFirst','readerShortcutSources'];
+   const hrefs=await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+   assert.equal(hrefs.length,keys.length);
+   for(const locale of ['en','ta','ml','en']){
+    await change(locale);
+    const local=labels(locale);
+    assert.equal(await nav.getAttribute('aria-label'),local.readerShortcuts);
+    assert.equal(await page.getByRole('navigation',{name:local.readerShortcuts,exact:true}).count(),1);
+    assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),hrefs);
+    assert.equal(await nav.locator('a:visible').count(),keys.length);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--abp-scale').trim()),'1.5');
+    for(const key of keys){
+      const a=nav.locator('[data-i18n="'+key+'"]');
+      assert.equal(await a.count(),1);
+      assert.equal(await a.textContent(),local[key]);
+      assert.equal(await nav.getByRole('link',{name:local[key],exact:true}).count(),1);
+      assert.equal(await a.evaluate(e=>e.closest('[lang]')?.lang),locale);
+      await a.scrollIntoViewIfNeeded();
+      const shape=await a.evaluate(e=>{
+       const r=e.getBoundingClientRect(),words=[],walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+       while(walker.nextNode()){
+        const text=walker.currentNode;
+        for(const m of text.data.matchAll(/\S+/gu)){
+         const range=document.createRange();range.setStart(text,m.index);range.setEnd(text,m.index+m[0].length);
+         const boxes=[...range.getClientRects()].filter(b=>b.width>0&&b.height>0);
+         const lines=[];for(const b of boxes)if(!lines.some(y=>Math.abs(y-b.y)<=2))lines.push(b.y);
+         words.push({word:m[0],lines:lines.length,clipped:boxes.some(b=>b.left<r.left-1.5||b.right>r.right+1.5||b.top<r.top-1.5||b.bottom>r.bottom+1.5)});
+        }
+       }
+       return {w:r.width,h:r.height,words,overflow:document.documentElement.scrollWidth-innerWidth};
+      });
+      assert(shape.w>=43.5&&shape.h>=43.5&&shape.overflow<=1&&shape.words.every(w=>w.lines===1&&!w.clipped),JSON.stringify({route,locale,key,shape}));
+    }
+    // Real keyboard progression and exact focus-visible styling.
+    const first=nav.locator('a').first(), second=nav.locator('a').nth(1);
+    await first.focus();await page.keyboard.press('Tab');
+    assert.equal(await second.evaluate(e=>document.activeElement===e&&e.matches(':focus-visible')),true);
+    assert.equal(await second.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+   }
+   // Separate ordinary route loads avoid piling same-document fragment timing
+   // on an unrelated locale test. Each actual keyboard activation retains exact anchors.
+   for(const [i,href] of hrefs.entries()){
+    await page.goto(base+route);
+    await activeLocale(page,'en');
+    await change('ta');
+    const link=page.locator('nav[data-reader-shortcuts] a').nth(i);
+    await link.press('Enter');
+    await page.waitForURL(u=>u.hash===href);
+    const id=href.slice(1);
+    await page.waitForFunction(id=>{
+     const e=document.getElementById(id);if(!e)return false;
+     const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;
+    },id);
+    assert.equal(await page.locator('[id="'+id+'"]').count(),1);
+    if(id==='reader-listen-shortcut-target')assert.equal(await page.locator('[data-reader-listen][open]').count(),1);
+   }
+  }
+  console.log('PASS actual Reader chapter shortcut picker English→Tamil→Malayalam→English, two audio/silent chapters, maximum text, 44px, visible focus and exact fragment destinations');
+ }finally{await context.close();}
+}
+
 let browser;try{
  browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
- await reader(browser,390);await panchang(browser,390);await offlineFallback(browser);
+ await reader(browser,390);await panchang(browser,390);await offlineFallback(browser);await readerChapterShortcuts(browser);
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
