@@ -1181,15 +1181,15 @@ def category_group_portrait(c, g):
 
 
 def page_category(c):
-    out = [titlebar(f"{c['num']}. {c['title']}", "Sections and deity subsections", "abp-titlebar--cat")]
+    deity_browser = c["num"] == 1 and round1_preview_enabled()
+    out = [titlebar(f"{c['num']}. {c['title']}", "Sections and deity subsections", "abp-titlebar--cat" + (" dhc-deity-compact-title" if deity_browser else ""))]
     out.append(
         f'<p class="abp-lede" markdown="0">{fmt(c["works_stated"])} <span data-i18n="works">works</span> · {fmt(len(c["merged"]))} groups · '
         f'{fmt(c["sections_stated"])} <span data-i18n="sections">sections</span></p>\n'
     )
-    deity_browser = c["num"] == 1 and round1_preview_enabled()
     if deity_browser:
         out.append(deity_browse_controls("category"))
-    out.append('<div class="abp-subindex"' + (' data-deity-grid="category"' if deity_browser else '') + ' markdown="0">')
+    out.append('<div class="abp-subindex"' + (' data-deity-grid="category" data-view="thumbnails"' if deity_browser else '') + ' markdown="0">')
     for g in c["merged"]:
         chips = "".join(
             f'<a href="{rel(c["url"], f["url"])}#{f["anchor"]}"><span data-transliterate-ui>{esc(f["name"])}</span>'
@@ -1207,12 +1207,31 @@ def page_category(c):
             browser_attrs = (f' id="deity-card-{esc(slug)}" tabindex="-1" '
                              f'data-gallery-name="{name}" data-gallery-variants="{versions}"')
             portrait = defer_deity_thumbnail(portrait) if portrait else '<span class="dhc-deity-no-art">No artwork yet</span>'
-        out.append(
-            f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
-            + portrait
-            + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
-            f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
-        )
+        if deity_browser:
+            artwork_href = rel(c["url"], f'tools/art-gallery/{profile["gallery"]}/') if profile else ""
+            artwork_link = (f'<p class="dhc-deity-artwork-link"><a href="{artwork_href}" aria-label="View artwork of {esc(g["name"])}">View artwork</a></p>'
+                            if artwork_href else "")
+            # Native disclosure: the artwork/name is the only collapsed card
+            # content; preserve every former group/form link inside its details.
+            out.append(
+                f'<section class="abp-group"{browser_attrs}><details class="dhc-deity-disclosure">'
+                '<summary class="dhc-deity-summary"><span class="dhc-deity-summary__art">'
+                + portrait
+                + f'</span><span class="dhc-deity-summary__label"><span data-transliterate-ui>{esc(g["name"])}</span>'
+                '<span class="dhc-deity-summary__chevron" aria-hidden="true"></span></span></summary>'
+                '<div class="dhc-deity-details">'
+                f'<h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
+                f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
+                + artwork_link
+                + f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></div></details></section>'
+            )
+        else:
+            out.append(
+                f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
+                + portrait
+                + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
+                f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
+            )
     out.append("</div>\n")
     if deity_browser:
         out.append(deity_browse_pager("category"))
@@ -2175,7 +2194,7 @@ def on_files(files, config, **kw):
 
     if not (round1_preview_enabled() and verse_index_enabled()):
         withheld.update({"reader/prayer-stories/index.md", "reader/sacred-symbols/index.md"})
-        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/editions/gita-chapter-1-english/index.md", "reader/editions/gita-chapter-2-english/index.md", "reader/editions/gita-chapter-3-english/index.md", "reader/editions/gita-chapter-4-english/index.md", "reader/editions/gita-chapter-5-english/index.md", "reader/editions/gita-chapter-6-english/index.md", "reader/editions/gita-chapter-7-english/index.md", "reader/editions/gita-chapter-8-english/index.md", "reader/editions/gita-chapter-9-english/index.md", "reader/editions/gita-chapter-10-english/index.md", "reader/editions/gita-chapter-11-english/index.md", "reader/editions/gita-chapter-12-english/index.md", "reader/editions/gita-chapter-13-english/index.md", "reader/editions/gita-chapter-14-english/index.md", "reader/editions/gita-chapter-15-english/index.md", "reader/editions/gita-chapter-16-english/index.md", "reader/editions/gita-chapter-17-english/index.md", "reader/editions/gita-chapter-18-english/index.md", "reader/editions/kena-english/index.md", "reader/editions/mundaka-english/index.md", "reader/editions/katha-english/index.md", "reader/editions/prashna-english/index.md", "reader/editions/taittiriya-english/index.md", "reader/editions/aitareya-english/index.md", "reader/editions/yoga-sutras-english/index.md", "reader/editions/isha-english/index.md", "reader/editions/shvetashvatara-chapter-1-english/index.md", "reader/editions/shvetashvatara-chapters-2-3-english/index.md", "reader/editions/shvetashvatara-chapter-4-english/index.md", "reader/editions/shvetashvatara-chapter-5-english/index.md", "reader/editions/shvetashvatara-chapter-6-english/index.md", "javascripts/hdc-reading-plans.js"})
+        withheld.update({"reader/scripture-family-tree/index.md", "reader/reading-plans/index.md", "reader/compare-gita-editions/index.md", "reader/review/gita-2-47/index.md", "reader/editions/gita-chapter-1-english/index.md", "reader/editions/gita-chapter-2-english/index.md", "reader/editions/gita-chapter-3-english/index.md", "reader/editions/gita-chapter-4-english/index.md", "reader/editions/gita-chapter-5-english/index.md", "reader/editions/gita-chapter-6-english/index.md", "reader/editions/gita-chapter-7-english/index.md", "reader/editions/gita-chapter-8-english/index.md", "reader/editions/gita-chapter-9-english/index.md", "reader/editions/gita-chapter-10-english/index.md", "reader/editions/gita-chapter-11-english/index.md", "reader/editions/gita-chapter-12-english/index.md", "reader/editions/gita-chapter-13-english/index.md", "reader/editions/gita-chapter-14-english/index.md", "reader/editions/gita-chapter-15-english/index.md", "reader/editions/gita-chapter-16-english/index.md", "reader/editions/gita-chapter-17-english/index.md", "reader/editions/gita-chapter-18-english/index.md", "reader/editions/kena-english/index.md", "reader/editions/mundaka-english/index.md", "reader/editions/katha-english/index.md", "reader/editions/prashna-english/index.md", "reader/editions/taittiriya-english/index.md", "reader/editions/aitareya-english/index.md", "reader/editions/yoga-sutras-english/index.md", "reader/editions/devi-mahatmya-pargiter-1904-english/index.md", "reader/editions/isha-english/index.md", "reader/editions/shvetashvatara-chapter-1-english/index.md", "reader/editions/shvetashvatara-chapters-2-3-english/index.md", "reader/editions/shvetashvatara-chapter-4-english/index.md", "reader/editions/shvetashvatara-chapter-5-english/index.md", "reader/editions/shvetashvatara-chapter-6-english/index.md", "javascripts/hdc-reading-plans.js"})
     if not contributions_enabled:
         withheld.update({"contribution.md", "assets/pdfs/contribution.pdf", "assets/images/contribution-phonepe-qr.png"})
     for file in list(files):
