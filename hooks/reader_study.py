@@ -51,17 +51,15 @@ def page():
         '<p><a href="../chapter-1/">Return to the original Sanskrit Chapter 1</a> · '
         '<a href="../">All Bhagavad Gita chapters</a></p>',
         '<section class="hdc-practice hdc-reader" aria-label="Provisional study translations">',
-        '<p><strong>Provisional study edition · Owner-approved for publication, not independently reviewed.</strong> '
-        'These are original AI-assisted translations of the committed Sanskrit witness, not a modern publisher’s translation. '
-        'They are offered for study and comparison, not as definitive or independently certified meanings. '
-        'Read the original Sanskrit alongside them; variants and interpretive questions are noted below.</p>',
-        '<p lang="hi" class="notranslate" translate="no"><strong>अध्ययन के लिए प्रारम्भिक अनुवाद। प्रकाशन के लिए स्वामी की स्वीकृति प्राप्त है; स्वतंत्र भाषिक या शास्त्रीय समीक्षा अभी शेष है।</strong> मूल संस्कृत पाठ साथ में दिया गया है।</p>',
-        '<p>All 47 entries have both English and Hindi translations (94 in total). '
-        'This is Chapter 1 only; it is not a completed translation of the book or a reviewed Reader edition.</p>',
-        '<p class="hdc-reader-credit">Source: <a href="' + ORIGIN + '/data/verse.json">pinned Gita Sanskrit witness</a> · '
+        '<p><strong>Provisional AI-assisted study translations · not independently reviewed.</strong> '
+        'For study and comparison, not definitive meanings. Read the original Sanskrit alongside them.</p>',
+        '<p lang="hi" class="notranslate" translate="no"><strong>अध्ययन के लिए प्रारम्भिक AI-सहायित अनुवाद। स्वतंत्र भाषिक या शास्त्रीय समीक्षा अभी शेष है।</strong> मूल संस्कृत पाठ साथ में दिया गया है।</p>',
+        '<p>Chapter 1 only: all 47 entries have English and Hindi translations (94 in total). '
+        'This is not a completed translation of the book or a reviewed Reader edition.</p>',
+        '<p class="hdc-reader-credit">Source: <a href="' + ORIGIN + '/data/verse.json">Gita Sanskrit witness</a> · '
         '<a href="' + ORIGIN + '/LICENSE">source Unlicense</a> · '
         '<a href="../../../assets/reader-books/GITA-UNLICENSE.txt">local source licence</a>. '
-        'The source witness and original draft remain unchanged. Edition date: 23 December 2026.</p>',
+        'Edition date: 23 December 2026. These are original study translations, not a modern publisher’s translation.</p>',
         '<nav aria-label="Study translation sections"><p><a href="#study-gita-1-1">First verse</a> · '
         '<a href="#study-gita-1-10">Interpretive note at 1.10</a> · '
         '<a href="#study-gita-1-47">Last verse</a></p></nav>',

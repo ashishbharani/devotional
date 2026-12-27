@@ -132,7 +132,10 @@ try{
     assert.equal(await figure.count(),1);
     await figure.locator('img').scrollIntoViewIfNeeded();
     await p.waitForFunction(()=>(document.querySelector('figure.dhc-art-view img')?.naturalWidth||0)>0);
-    assert.match(await figure.textContent(),/Owner-approved AI-generated devotional illustration/);
+    assert.match(await figure.locator('figcaption').textContent(),/Devotional illustration\./);
+    assert.doesNotMatch(await figure.locator('figcaption').textContent(),/AI-generated|image generation tool/);
+    assert.equal(await figure.locator('details').count(),0);
+    assert.equal(await p.getByRole('link',{name:'Read the Disclaimer & Terms of Access'}).count(),1);
    }
   }
   await p.goto(base+category1+venk+'/');
@@ -553,6 +556,13 @@ async function checkGalleryReturn() {
           assert.equal(await page.locator('[data-art-edition] option').count(), 1);
           assert.equal(await page.locator('[data-art-edition] option').textContent(), 'Devotional artwork');
         }
+        // Artwork production details are centralized in the existing legal pages.
+        for (const figure of await page.locator('figure.dhc-art-view').all()) {
+          assert.match(await figure.locator('figcaption').textContent(), /Devotional illustration\./);
+          assert.doesNotMatch(await figure.locator('figcaption').textContent(), /AI-generated|image generation tool/);
+          assert.equal(await figure.locator('details').count(), 0);
+        }
+        assert.equal(await page.getByRole('link', {name: 'Read the Disclaimer & Terms of Access'}).count(),1);
         const back = page.getByRole('link', {name: 'Back to Devotional Art Gallery', exact: true});
         assert.equal(await back.evaluate(a => a.href), base + gallery + fragment);
         await back.press('Enter');
@@ -569,6 +579,13 @@ async function checkGalleryReturn() {
         assert.match(await card.getByRole('link', {name: 'View ' + name, exact: true}).getAttribute('href'), new RegExp(slug + '/$'));
         await page.close();
       }
+      const terms = await context.newPage();
+      await terms.goto(base + 'disclaimer/');
+      assert.match(await terms.locator('#clause-27 + p').textContent(), /AI-assisted devotional illustrations are artistic representations/);
+      const editorial = terms.locator('#clause-27 + p').getByRole('link', {name:'Editorial and AI Policy'});
+      await editorial.press('Enter');
+      await terms.getByText('generated or illustrative images must not be presented as verified portraits', {exact:false}).first().waitFor();
+      await terms.close();
       console.log(`PASS #105 scoped gallery return ${width}px (${javaScriptEnabled ? 'JS' : 'no JS'}): paired keyboard path and direct-entry single both restore the exact visible card and focus`);
     } finally { await context.close(); }
   }

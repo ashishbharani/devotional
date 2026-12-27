@@ -96,6 +96,69 @@ try{
   }else assert.equal(probe,0,time+" must not activate Aarti optics");
   await z.done();
  }
+ // Actual source-texture pixels, not a CSS animation-name assertion. Only the
+ // cloud clock is controlled in the test response; the approved shaders and
+ // all before/after region checks still run in a real WebGL framebuffer.
+ for(const [path,width] of [["#welcome",390],["welcome/",1440]]){
+  for(const [time,expected,noon] of [["12:30","matched-quiet",true],["19:30","aarti",false],["22:00","matched-quiet",false]]){
+   const z=await page(path,{viewport:{width,height:920}});
+   await z.p.addInitScript(time=>{const D=Date,stamp=D.parse("2026-12-24T"+time+":00+05:30");window.Date=class extends D{constructor(...a){super(...(a.length?a:[stamp]))}static now(){return stamp}};Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});const c=navigator.connection;if(c){Object.defineProperty(c,"saveData",{get:()=>false});Object.defineProperty(c,"effectiveType",{get:()=>"4g"});}},time);
+   await z.p.route("**/hdc-home-hero-motion.js",async r=>{
+    const response=await r.fetch(),src=await response.text();
+    const clock="if(cloudPhase)gl.uniform1f(cloudPhase,(t%28)*tau/28);";
+    const draw="gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},";
+    assert.equal(src.split(clock).length,2,"exact independent cloud clock");
+    assert.equal(src.split(draw).length,2,"exact framebuffer draw entry");
+    const probe=`if(cloudPhase&&window.__cloudRequest&&scene===window.__cloudRequest.expected&&!!noonTexture===window.__cloudRequest.noon&&window.__cloudRequest.token!==window.__cloudFrame?.token){
+      const grab=(x0,x1,y0,y1)=>{
+       const x=Math.floor(canvas.width*x0),y=Math.floor(canvas.height*(1-y1));
+       const w=Math.floor(canvas.width*x1)-x,h=Math.floor(canvas.height*(1-y0))-y;
+       const b=new Uint8Array(w*h*4);gl.readPixels(x,y,w,h,gl.RGBA,gl.UNSIGNED_BYTE,b);
+       return {w,h,rgba:Array.from(b)};
+      };
+      window.__cloudFrame={token:window.__cloudRequest.token,scene,noon:!!noonTexture,
+        sky:grab(.67,.89,.19,.34),pinned:grab(.15,.28,.18,.30),error:gl.getError()};
+     }`;
+    await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??t)%28)*tau/28);").replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);"+probe+"return true;},")});
+   });
+   await z.start();
+   const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
+   await art.scrollIntoViewIfNeeded();
+   await z.p.waitForFunction(()=>Array.from(document.querySelectorAll(".hdc-moon-phase-note")).some(e=>e.dataset.moonInstant===new Date().toISOString()));
+   await z.p.waitForFunction(()=>!!document.querySelector(".hdc-hero-light[data-running] .hdc-river-texture-canvas:not([hidden])"));
+   async function capture(time,token){
+    // Permit the approved asset(s) to finish loading before capturing.
+    await z.p.evaluate(([time,token,expected,noon])=>window.__cloudRequest={time,token,expected,noon},[time,token,expected,noon]);
+    await z.p.waitForFunction(([token,expected,noon])=>window.__cloudFrame?.token===token&&window.__cloudFrame.scene===expected&&window.__cloudFrame.noon===noon,[token,expected,noon]);
+    return z.p.evaluate(()=>window.__cloudFrame);
+   }
+   const a=await capture(0,1),b=await capture(7,2);
+   assert.equal(a.error,0);assert.equal(b.error,0);
+   const metrics=(p,q)=>{
+    assert.equal(p.w,q.w);assert.equal(p.h,q.h);assert(p.w*p.h>=100);
+    let changed=0,mae=0,alpha=0;
+    for(let i=0;i<p.rgba.length;i+=4){
+     let max=0;alpha+=Math.min(p.rgba[i+3],q.rgba[i+3]);
+     for(let k=0;k<3;k++){
+      // Premultiplied displayed overlay contribution; transparent RGB does
+      // not count as visible motion in the protected region.
+      const diff=Math.abs(p.rgba[i+k]*p.rgba[i+3]-q.rgba[i+k]*q.rgba[i+3])/255;
+      mae+=diff;max=Math.max(max,diff);
+     }
+     if(max>=2)changed++;
+    }
+    return {fraction:changed/(p.w*p.h),mae:mae/(3*p.w*p.h),coverage:alpha/(255*p.w*p.h)};
+   };
+   const sky=metrics(a.sky,b.sky),pin=metrics(a.pinned,b.pinned);
+   assert(sky.coverage>.8&&sky.mae>.40&&sky.fraction>.03,JSON.stringify({path,width,time,sky}));
+   assert.equal(pin.coverage,0,JSON.stringify({path,width,time,pin}));assert.equal(pin.mae,0);
+   // Exact source art stays stationary; existing accessibility policy must
+   // stop the actual detailed renderer, not merely fade the cloud pixels.
+   await z.p.emulateMedia({reducedMotion:"reduce"});
+   await z.p.waitForFunction(()=>!document.querySelector(".hdc-hero-light[data-running]"));
+   await z.done();
+  }
+ }
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});

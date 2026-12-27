@@ -240,6 +240,8 @@ _OWNER_GENERATED = {
     "sacred-mountain-deities",
     "regional-kumaon-garhwal-kula-grama-deities",
 }
+# Keep the original provenance wording for audit; visitor-facing generic policy
+# is already in Disclaimer clauses 26–27 and the public Editorial and AI Policy.
 _ART_CREDIT = ("Owner-approved AI-generated devotional illustration. An artistic interpretation, not a "
                "photograph or certified reproduction of a temple idol. Check the site's terms before reuse.")
 
@@ -299,7 +301,7 @@ def _existing_pages():
 
 <figure class="dhc-art-view">
 <img src="{full}" srcset="../../../assets/images/deities/{slug}-640.webp 640w, {full} 1254w" sizes="(max-width: 700px) calc(100vw - 48px), 1254px" width="1254" height="1254" decoding="async" alt="Devotional illustration of {name}">
-<figcaption>{caption} Digital illustration created with an image generation tool. Ashish Bharani approved this version for display on Divine Hindu Cosmos. Check the site's terms before reuse.</figcaption>
+<figcaption>{caption} Devotional illustration.</figcaption>
 </figure>
 
 [Read the Disclaimer &amp; Terms of Access](../../../disclaimer.md)
@@ -384,10 +386,9 @@ def _additional_figure(entry, *, has_original):
     title = escape(entry["title"], quote=True)
     kind = "Additional artwork" if has_original else "Devotional artwork"
     jump_target = ' id="additional-gallery-artwork" tabindex="-1"' if has_original else ""
-    credit = _ART_CREDIT if entry.get("owner_generated") else "Selected for display on Divine Hindu Cosmos."
     return f"""<figure{jump_target} class="dhc-art-view" data-gallery-edition="additional">
   <img src="{root}-640.webp" srcset="{root}-640.webp 640w, {root}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {title}">
-  <figcaption>{kind} of {title}. {credit} <a href="{root}-1254.webp">Open full-size artwork of {title}</a></figcaption>
+  <figcaption>{kind} of {title}. Devotional illustration. <a href="{root}-1254.webp">Open full-size artwork of {title}</a></figcaption>
 </figure>"""
 
 
@@ -396,7 +397,7 @@ def _featured_figure(entry):
     title = escape(entry["title"], quote=True)
     return f"""<figure class="dhc-art-view" data-gallery-edition="featured">
   <img src="{root}-640.webp" srcset="{root}-640.webp 640w, {root}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Lifelike devotional illustration of {title}">
-  <figcaption>Lifelike artwork of {title}. {_ART_CREDIT} The raised blessing palm is an artistic variant. <a href="{root}-1254.webp">Open full-size lifelike artwork of {title}</a></figcaption>
+  <figcaption>Lifelike artwork of {title}. Devotional illustration. The raised blessing palm is an artistic variant. <a href="{root}-1254.webp">Open full-size lifelike artwork of {title}</a></figcaption>
 </figure>"""
 
 
@@ -466,7 +467,7 @@ def _new_subject(entry):
         sections.append(_ADDITIONAL_ARTWORK_JUMP)
         sections.append(f'''<figure class="dhc-art-view" data-gallery-edition="original">
   <img src="../../../assets/images/deities/{slug}-640.webp" srcset="../../../assets/images/deities/{slug}-640.webp 640w, ../../../assets/images/deities/{slug}-1254.webp 1254w" sizes="(max-width: 700px) 92vw, 640px" width="640" height="640" loading="lazy" decoding="async" alt="Devotional illustration of {label}">
-  <figcaption>Original gallery artwork. <a href="../../../assets/images/deities/{slug}-1254.webp">Open full-size original artwork of {label}</a></figcaption>
+  <figcaption>Original gallery artwork. Devotional illustration. <a href="../../../assets/images/deities/{slug}-1254.webp">Open full-size original artwork of {label}</a></figcaption>
 </figure>''')
     sections.append(_additional_figure(entry, has_original=bool(original)))
     if "featured" in entry:
