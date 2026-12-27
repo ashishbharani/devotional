@@ -123,7 +123,9 @@ with patch.object(generate, "PRACTICE_PREVIEW", True), patch.dict(os.environ, {"
         detail = gallery_pages[f"tools/art-gallery/{slug}/index.md"]
         assert detail.count("<figure") == 1 and 'data-gallery-edition="original"' not in detail
         assert f'/deity-gallery/{slug}-1254.webp' in detail
-        assert "Owner-approved AI-generated devotional illustration" in detail
+        assert "Devotional illustration." in detail
+        assert "../../../disclaimer.md" in detail
+        assert "Owner-approved AI-generated devotional illustration" not in detail
         assert f'../index.md#gallery-card-{slug}' in detail
         assert f'/categories/01-deities-sub-deities-and-divine-forms/{slug}/' in detail
         assert row["iconography_references"] and row["artistic_note"]
