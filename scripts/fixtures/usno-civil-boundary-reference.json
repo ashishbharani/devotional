@@ -1,0 +1,198 @@
+{
+  "source": "https://aa.usno.navy.mil/data/api",
+  "provenance": "2026-12-28 direct USNO v4.0.1 JSON responses, normalized to UTC and selected IANA civil date; independent Python zoneinfo minute scan bounds. Raw source URLs and SHA-256 retained; event values preserve published minute precision. No sub-minute claim.",
+  "fields": [
+    "sunrise",
+    "sunset",
+    "moonrise",
+    "moonset"
+  ],
+  "hold": {
+    "event": "2011-12-30T10:00:00Z",
+    "reason": "USNO rounded minute crosses Apia skipped-date boundary; one physical event, membership cannot be externally resolved at minute precision."
+  },
+  "cases": [
+    {
+      "date": "2018-11-03",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "timezone": "America/Sao_Paulo",
+      "offset": -180,
+      "offsets": [
+        -180
+      ],
+      "sha": [
+        "8e0737ee3a506ae14f0d195e5dcf8a145e425f0099fb18a10795c187d5b535a1"
+      ],
+      "start": "2018-11-03T03:00:00Z",
+      "end": "2018-11-04T03:00:00Z",
+      "events": [
+        "2018-11-03T08:19:00Z",
+        "2018-11-03T21:21:00Z",
+        "2018-11-03T05:41:00Z",
+        "2018-11-03T17:35:00Z"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": -180,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2018-11-03&coords=-23.5505,-46.6333&tz=-3",
+          "sha256": "8e0737ee3a506ae14f0d195e5dcf8a145e425f0099fb18a10795c187d5b535a1"
+        }
+      ]
+    },
+    {
+      "date": "2018-11-04",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "timezone": "America/Sao_Paulo",
+      "offset": -120,
+      "offsets": [
+        -120
+      ],
+      "sha": [
+        "6d58deb292519db20a2e77e92de4e5a8fcbe1e507440883708fb9a92a443d3d1"
+      ],
+      "start": "2018-11-04T03:00:00Z",
+      "end": "2018-11-05T02:00:00Z",
+      "events": [
+        "2018-11-04T08:19:00Z",
+        "2018-11-04T21:22:00Z",
+        "2018-11-04T06:22:00Z",
+        "2018-11-04T18:34:00Z"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": -120,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2018-11-04&coords=-23.5505,-46.6333&tz=-2",
+          "sha256": "6d58deb292519db20a2e77e92de4e5a8fcbe1e507440883708fb9a92a443d3d1"
+        }
+      ]
+    },
+    {
+      "date": "2011-12-29",
+      "latitude": -13.8333,
+      "longitude": -171.75,
+      "timezone": "Pacific/Apia",
+      "offset": -600,
+      "offsets": [
+        -600
+      ],
+      "sha": [
+        "b14dee4c6b854b486968271d00e566e4f45382d15ec76201fd2172f0e6de0833"
+      ],
+      "start": "2011-12-29T10:00:00Z",
+      "end": "2011-12-30T10:00:00Z",
+      "events": [
+        "2011-12-29T17:01:00Z",
+        "2011-12-30T05:57:00Z",
+        "2011-12-29T21:37:00Z",
+        "HOLD"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": -600,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2011-12-29&coords=-13.8333,-171.75&tz=-10",
+          "sha256": "b14dee4c6b854b486968271d00e566e4f45382d15ec76201fd2172f0e6de0833"
+        }
+      ]
+    },
+    {
+      "date": "2011-12-31",
+      "latitude": -13.8333,
+      "longitude": -171.75,
+      "timezone": "Pacific/Apia",
+      "offset": 840,
+      "offsets": [
+        840
+      ],
+      "sha": [
+        "52a7d6e36dec3a0f37aa926eb34a415ad0806558c0a425d3c58ee46ba6685c27"
+      ],
+      "start": "2011-12-30T10:00:00Z",
+      "end": "2011-12-31T10:00:00Z",
+      "events": [
+        "2011-12-30T17:02:00Z",
+        "2011-12-31T05:58:00Z",
+        "2011-12-30T22:24:00Z",
+        "HOLD"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": 840,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2011-12-31&coords=-13.8333,-171.75&tz=14",
+          "sha256": "52a7d6e36dec3a0f37aa926eb34a415ad0806558c0a425d3c58ee46ba6685c27"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-05",
+      "latitude": -31.55,
+      "longitude": 159.0833,
+      "timezone": "Australia/Lord_Howe",
+      "offset": 630,
+      "offsets": [
+        630,
+        660
+      ],
+      "sha": [
+        "bd46f2064641d21b4505b015d105f7e332eca659bc892415129baa0baa48b95b",
+        "76d6b535e2d98a17ecef7f91072aaaa7c4584cb4f3cf5d75c4e7c64186154b0a"
+      ],
+      "start": "2026-04-04T13:00:00Z",
+      "end": "2026-04-05T13:30:00Z",
+      "events": [
+        "2026-04-04T19:37:00Z",
+        "2026-04-05T07:15:00Z",
+        "2026-04-05T08:44:00Z",
+        "2026-04-04T22:20:00Z"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": 630,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-04-05&coords=-31.55,159.0833&tz=10.5",
+          "sha256": "bd46f2064641d21b4505b015d105f7e332eca659bc892415129baa0baa48b95b"
+        },
+        {
+          "offsetMinutes": 660,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-04-05&coords=-31.55,159.0833&tz=11",
+          "sha256": "76d6b535e2d98a17ecef7f91072aaaa7c4584cb4f3cf5d75c4e7c64186154b0a"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "latitude": -31.55,
+      "longitude": 159.0833,
+      "timezone": "Australia/Lord_Howe",
+      "offset": 660,
+      "offsets": [
+        630,
+        660
+      ],
+      "sha": [
+        "4bb73a6c379216bbca17822c4acc6e73c6eead0a5293ce4a2d940b991e34663e",
+        "313a14ab50cfd0352e2041c87a4bf77e7560dabdb30cc062e1cbc71f162ec256"
+      ],
+      "start": "2026-10-03T13:30:00Z",
+      "end": "2026-10-04T13:00:00Z",
+      "events": [
+        "2026-10-03T18:58:00Z",
+        "2026-10-04T07:27:00Z",
+        "2026-10-03T14:37:00Z",
+        "2026-10-04T00:38:00Z"
+      ],
+      "referenceRequests": [
+        {
+          "offsetMinutes": 630,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-10-04&coords=-31.55,159.0833&tz=10.5",
+          "sha256": "4bb73a6c379216bbca17822c4acc6e73c6eead0a5293ce4a2d940b991e34663e"
+        },
+        {
+          "offsetMinutes": 660,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-10-04&coords=-31.55,159.0833&tz=11",
+          "sha256": "313a14ab50cfd0352e2041c87a4bf77e7560dabdb30cc062e1cbc71f162ec256"
+        }
+      ]
+    }
+  ]
+}

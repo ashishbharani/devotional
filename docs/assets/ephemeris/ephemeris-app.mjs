@@ -334,7 +334,7 @@ export function initializeEphemeris(root) {
       snapshot = mode === "month" ? { ...result, mode, eventsRequested: request.events } : { mode, rows: [{ date: civil.date, result, civil }] };
       get("[data-engine-status]").textContent = `Swiss Ephemeris ${snapshot.rows[0].result.engineVersion} · verified DE441 files`;
       savePreferences(); render();
-      setStatus(mode === "month" ? `Monthly calculation complete: ${snapshot.rows.length} valid samples, ${snapshot.unavailable.length} unavailable dates. Valid rows use the stated local reference time.` : "Calculation complete. Raw engine values are available in CSV.");
+      setStatus(mode === "month" ? `Monthly calculation complete. ${snapshot.rows.length} valid samples, ${snapshot.unavailable.length} unavailable dates. Valid rows use the stated local reference time.` : "Calculation complete. Raw engine values are available in CSV.");
     } catch (error) {
       if (!root.isConnected || run !== generation) return;
       discardResults();

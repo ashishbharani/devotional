@@ -116,11 +116,27 @@ export function instantForLocalTime(dateKey, time, timeZone, fallbackMinutes = 0
   return guess;
 }
 
-export function localDayBounds(dateKey, timeZone, fallbackMinutes = 0) {
-  return {
-    start: instantForLocalTime(dateKey, { hour: 0 }, timeZone, fallbackMinutes),
-    end: instantForLocalTime(shiftDateKey(dateKey, 1), { hour: 0 }, timeZone, fallbackMinutes),
-  };
+export function localDayBounds(d,z,f=0){
+  const p=parseDateKey(d); if(!p) throw new RangeError("Invalid civil date: "+d);
+  const get=t=>localDateKey(new Date(t),z);
+  try {
+    const start=instantForLocalTime(d,{hour:0},z,f), end=instantForLocalTime(shiftDateKey(d,1),{hour:0},z,f);
+    if(get(+start-1)!==d&&get(+end-1)===d&&get(+end)!==d&&+end>+start)return {start,end};
+  } catch(e){if(!(e instanceof RangeError))throw e;}
+  const ut=Date.UTC(p.year,p.month-1,p.day); const step=15*60000;
+  let ranges=[], last=ut-48*3600000, prev=false;
+  for(let t=last;t<=ut+72*3600000;t+=step){
+    const yes=get(t)===d;
+    if(yes!==prev){
+      let lo=t-step,hi=t;
+      while(hi-lo>1){let mid=Math.floor((lo+hi)/2);if((get(mid)===d)===yes)hi=mid;else lo=mid;}
+      if(yes)ranges.push([hi,null]);else ranges.at(-1)[1]=hi;
+      prev=yes;
+    }
+  }
+  if(!ranges.length)throw new RangeError("Civil date does not exist: "+d+" in "+z);
+  if(ranges.length!==1||ranges[0][1]===null)throw new RangeError("Non-contiguous or incomplete civil date: "+d);
+  return {start:new Date(ranges[0][0]),end:new Date(ranges[0][1])};
 }
 
 export function isEventOnLocalCivilDate(value, dateKey, timeZone) {
