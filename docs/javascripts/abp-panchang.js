@@ -17,8 +17,12 @@
     button.textContent = link.textContent;
     button.setAttribute("aria-controls", target.id);
     button.addEventListener("click", () => {
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+      // While calendar controls are unavailable, focus their visible group
+      // rather than a disabled form control. The ordinary link stays usable
+      // without scripts and still points at the original month anchor.
+      const destination = target.disabled ? target.closest("[data-calendar-navigation]") || target : target;
+      destination.focus({ preventScroll: true });
+      destination.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     });
     link.replaceWith(button);
   }
@@ -53,6 +57,11 @@
 
   function showBootError(root, retryable) {
     root.dataset.panchangReady = "error";
+    // An import or partial mount failure must not leave inert controls looking
+    // usable. A successful retry installs handlers before enabling them.
+    if (root.dataset.panchangView === "calendar") {
+      root.querySelectorAll("[data-calendar-navigation] :is(button, select, input)").forEach(control => { control.disabled = true; });
+    }
     const status = root.querySelector("[data-panchang-status]");
     if (!status) return;
     status.dataset.state = "error";
@@ -112,6 +121,7 @@
       const bootStatus = root.querySelector("[data-panchang-status]");
       if (bootStatus) {
         if (root.dataset.panchangView === "converter") bootNotice(bootStatus, "panchangBootConverter", "Choose a date and conversion direction.");
+        else if (root.dataset.panchangView === "calendar") bootNotice(bootStatus, "panchangBootLoading", "Loading Panchang…");
         else bootNotice(bootStatus, "panchangBootInitial", "Calculating today’s Panchang…");
       }
       if (root.dataset.panchangView === "calendar") {

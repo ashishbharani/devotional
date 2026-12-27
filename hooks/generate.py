@@ -1077,12 +1077,14 @@ def page_hindu_calendar(d):
         '<section class="abp-panchang abp-panchang--calendar" data-panchang-view="calendar" markdown="0">'
         + panchang_setting_context()
         + '<p><a class="abp-btn" data-monthly-settings-jump href="#monthly-calendar-location">Change location and calendar settings</a></p>'
-        + '<div class="abp-panchang__monthnav"><button type="button" class="abp-btn" data-month-prev>← Previous Month</button>'
-        '<button type="button" class="abp-btn" data-month-today>Today</button>'
-        f'<label for="abp-calendar-month"><span class="abp-sr">Month</span><select id="abp-calendar-month" data-calendar-month>{month_options}</select></label>'
-        '<label for="abp-calendar-year"><span class="abp-sr">Year</span><input id="abp-calendar-year" data-calendar-year type="number" min="1800" max="2200" inputmode="numeric"></label>'
-        '<button type="button" class="abp-btn" data-month-next>Next Month →</button></div>'
-        + panchang_status()
+        + '<div class="abp-panchang__monthnav" data-calendar-navigation role="group" aria-label="Calendar month controls" tabindex="-1">'
+        '<button type="button" class="abp-btn" data-month-prev disabled>← Previous Month</button>'
+        '<button type="button" class="abp-btn" data-month-today disabled>Today</button>'
+        f'<label for="abp-calendar-month"><span class="abp-sr">Month</span><select id="abp-calendar-month" data-calendar-month disabled>{month_options}</select></label>'
+        '<label for="abp-calendar-year"><span class="abp-sr">Year</span><input id="abp-calendar-year" data-calendar-year type="number" min="1800" max="2200" inputmode="numeric" disabled></label>'
+        '<button type="button" class="abp-btn" data-month-next disabled>Next Month →</button></div>'
+        + panchang_status("Loading Panchang…")
+        + '<noscript><p class="abp-panchang__note">Monthly calendar calculations require JavaScript. Month and year controls remain inactive; the navigation links to related calendar tools remain available.</p></noscript>'
         + f'<div class="abp-panchang-calendar__weekdays" aria-hidden="true">{weekdays}</div>'
         '<div class="abp-panchang-calendar__grid" data-calendar-grid role="group" aria-label="Hindu monthly calendar"></div>'
         '<p class="abp-panchang__note">Select a date to open its full Panchang. Festival observance can vary by region and tradition.</p>'
