@@ -495,7 +495,7 @@ def deity_browse_controls(mode):
         '<label>View <select data-browse-view><option value="thumbnails">Thumbnails</option><option value="list">List</option></select></label>'
         '<button type="button" data-gallery-reset>Clear filters</button>'
         '<p data-gallery-count role="status"></p>'
-        + ('' if gallery else '<p class="dhc-deity-help">Thumbnails open each deity’s works. List shows all form links.</p>')
+        + ('' if gallery else '<p class="dhc-deity-help">Choose a deity image or name to expand its works and forms.</p>')
         + deity_browse_pager(mode, top=True) + '</div>'
     )
 

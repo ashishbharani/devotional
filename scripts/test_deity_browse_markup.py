@@ -42,6 +42,16 @@ class DeityBrowseMarkup(unittest.TestCase):
         self.assertEqual(len(re.findall(r'id="gallery-card-[^"]+"', gallery_html)), 348)
         self.assertEqual(len(re.findall(r'id="deity-card-[^"]+"', category_html)), 348)
         self.assertEqual(category_html.count('class="dhc-deity-no-art"'), 0)
+        self.assertEqual(category_html.count('<details class="dhc-deity-disclosure">'), 348)
+        self.assertEqual(category_html.count('<summary class="dhc-deity-summary">'), 348)
+        self.assertEqual(category_html.count('class="dhc-deity-artwork-link"'), 348)
+        for card in re.findall(r'<section class="abp-group" id="deity-card-[^"]+".*?</section>', category_html, re.S):
+            summary = re.search(r'<summary class="dhc-deity-summary">.*?</summary>', card, re.S).group()
+            self.assertIn('data-deity-src=', summary)
+            self.assertIn('<noscript>', summary)
+            self.assertNotIn('abp-group__forms', summary)
+            self.assertNotIn('<small>', summary)
+            self.assertIn('class="abp-group__forms"', card.split('</summary>', 1)[1])
         for row in [row for manifest in manifests for row in manifest["portraits"]]:
             slug = row["catalogue"]
             gallery_card = re.search(rf'<figure id="gallery-card-{re.escape(slug)}".*?</figure>', gallery_html, re.S)
