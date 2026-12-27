@@ -432,6 +432,8 @@ jobs:
           python scripts/check_internal_refs.py site
           python scripts/test_protected_catalogue_links.py
           node scripts/test_living_light_release.mjs
+          node scripts/test_hero_season_state.mjs
+          node scripts/test_hero_season_integration.mjs
           node scripts/test_home_hero_scope_browser.mjs
           node scripts/test_panchang_hero_browser.mjs
           node scripts/test_tools_frame_browser.mjs
