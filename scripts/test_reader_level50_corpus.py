@@ -7,7 +7,7 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books,pages,render,contents,addition_assets,saved_passage_index
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
-all_with_kena=load_books()
+all_with_kena=load_books()[:-1]
 assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
 all_current_with_maitri=all_with_kena[:-1]
 assert len(all_current_with_maitri)==33 and all_current_with_maitri[-1]["id"]=="maitri-upanishad-muller-1884"
@@ -104,7 +104,7 @@ expected,print_pages=project_shveta(raw); assert expected=={k:book[k] for k in e
 assert [len(ch['passages']) for ch in book['chapters']]==[21,19,23,24,16,27]
 assert [len(p['passages']) for p in pages(book)]==[21,19,23,24,16,25,2]
 assert book['edition']['numberedPassages']==113 and book['edition']['ancillaryUnits']==17
-assert {k:v['reviewedPassages'] for k,v in review_inventory(all_with_kena)['books'][SHVETA]['languages'].items() if v['reviewedPassages']} == {'en':12}
+assert {k:v['reviewedPassages'] for k,v in review_inventory(all_with_kena)['books'][SHVETA]['languages'].items() if v['reviewedPassages']} == {'en':68}
 assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
 for page in pages(book):
     body=render(book,page,pages(book))
@@ -126,7 +126,7 @@ for mutation in ('digest','text','extent','rights'):
     try:validate_shveta(altered,edition,ROOT/'data/reader-additions')
     except ValueError:pass
     else:raise AssertionError('Tampered Shvetashvatara source passed')
-print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, twelve owner-approved historical parallels, no audio claim, tamper rejection')
+print('PASS Shvetashvatara exact 1917 113 numbered + 17 ancillary units, 7 chapter/part routes, five source page bridges, inherited routes/IDs, 68 owner-approved historical parallels, no audio claim, tamper rejection')
 
 from hooks.reader_corpus_paduka1924 import SLUG as PADUKA, SOURCE as PADUKA_SOURCE, WITNESS_HASH as PADUKA_HASH, PAGES as PADUKA_PAGES, LEAVES as PADUKA_LEAVES, URL as PADUKA_URL, project as project_paduka, validate as validate_paduka
 book=all_current_books[-1]; raw=(ROOT/'data/reader-additions'/PADUKA_SOURCE).read_bytes(); assert hashlib.sha256(raw).hexdigest()==PADUKA_HASH
@@ -225,20 +225,177 @@ for mutation in ('digest','text','extent','rights'):
 print('PASS Müller 1884 historical English: 113 numbered passages, six chapters, source locators, distinct historical edition, no aligned/audio claim and tamper rejection')
 
 # Owner-approved historical partial Chapter 1 only; original and standalone remain distinct.
-from hooks.reader_translations import collect, SHVET_PACK
+from hooks.reader_translations import collect, SHVET_PACK, SHVET_CH23, SHVET_CH23_SHA256, SHVET_CH23_ID, SHVET_CH2_HELD, SHVET_CH3_HELD, SHVET_CH4, SHVET_CH4_SHA256, SHVET_CH4_ID, SHVET_CH4_HELD, SHVET_CH5, SHVET_CH5_SHA256, SHVET_CH5_ID, SHVET_CH5_HELD, SHVET_CH6, SHVET_CH6_SHA256, SHVET_CH6_ID, SHVET_CH6_HELD
 from hooks.reader_books import render, pages, load_books
 import html, re
 all_books = load_books()
 index, assets = collect(all_books)
-assert index["books"]["shvetashvatara-upanishad"]["languages"]["en"]["reviewedPassages"] == 12
+assert index["books"]["shvetashvatara-upanishad"]["languages"]["en"]["reviewedPassages"] == 68
 assert not index["books"]["shvetashvatara-upanishad-muller-1884"]["languages"]
 pack = json.loads(assets["assets/reader-translations/shvetashvatara-upanishad/en.json"])
-assert set(pack["translations"]) == {f"shvetashvatara-upanishad-1917-1-{n}" for n in range(1,17) if n not in {2,9,14,16}}
+old = json.loads(SHVET_PACK.read_text())
+cohort = json.loads(SHVET_CH23.read_text())
+assert hashlib.sha256(SHVET_CH23.read_bytes()).hexdigest() == SHVET_CH23_SHA256
+ch4 = json.loads(SHVET_CH4.read_text())
+assert hashlib.sha256(SHVET_CH4.read_bytes()).hexdigest() == SHVET_CH4_SHA256
+assert len(ch4["translations"]) == 13
+ch5 = json.loads(SHVET_CH5.read_text())
+assert hashlib.sha256(SHVET_CH5.read_bytes()).hexdigest() == SHVET_CH5_SHA256
+assert len(ch5["translations"]) == 6
+ch6 = json.loads(SHVET_CH6.read_text())
+assert hashlib.sha256(SHVET_CH6.read_bytes()).hexdigest() == SHVET_CH6_SHA256
+assert len(ch6["translations"]) == 16
+assert set(pack["translations"]) == set(old["translations"]) | set(cohort["translations"]) | set(ch4["translations"]) | set(ch5["translations"]) | set(ch6["translations"])
+assert all(pack["translations"][pid] == unit for pid,unit in ch6["translations"].items())
+assert pack["reviewCohorts"][SHVET_CH6_ID] == {"review":ch6["review"],"edition":ch6["edition"]}
+assert not {f"shvetashvatara-upanishad-1917-6-{n}" for n in SHVET_CH6_HELD} & set(pack["translations"])
+assert not {"shvetashvatara-upanishad-1917-ch6","shvetashvatara-upanishad-1917-end6","shvetashvatara-upanishad-1917-closing","shvetashvatara-upanishad-1917-colophon"} & set(pack["translations"])
+assert all(pack["translations"][pid] == unit for pid,unit in ch5["translations"].items())
+assert pack["reviewCohorts"][SHVET_CH5_ID] == {"review":ch5["review"],"edition":ch5["edition"]}
+assert not {f"shvetashvatara-upanishad-1917-5-{n}" for n in SHVET_CH5_HELD} & set(pack["translations"])
+assert not {"shvetashvatara-upanishad-1917-ch5","shvetashvatara-upanishad-1917-end5"} & set(pack["translations"])
+assert all(pack["translations"][pid] == unit for pid,unit in ch4["translations"].items())
+assert pack["reviewCohorts"][SHVET_CH4_ID] == {"review":ch4["review"],"edition":ch4["edition"]}
+assert not {f"shvetashvatara-upanishad-1917-4-{n}" for n in SHVET_CH4_HELD} & set(pack["translations"])
+assert not {"shvetashvatara-upanishad-1917-ch4","shvetashvatara-upanishad-1917-end4"} & set(pack["translations"])
+assert len(cohort["translations"]) == 21
+assert all(pack["translations"][pid] == unit for pid, unit in old["translations"].items())
+assert all(pack["translations"][pid] == unit for pid, unit in cohort["translations"].items())
+assert pack["reviewCohorts"][SHVET_CH23_ID] == {"review": cohort["review"], "edition": cohort["edition"]}
+assert not {f"shvetashvatara-upanishad-1917-{chapter}-{n}" for chapter,held in [(2,SHVET_CH2_HELD),(3,SHVET_CH3_HELD)] for n in held} & set(pack["translations"])
+assert not {f"shvetashvatara-upanishad-1917-{prefix}{chapter}" for chapter in (2,3) for prefix in ("ch","end")} & set(pack["translations"])
 s = next(b for b in all_books if b["id"]=="shvetashvatara-upanishad")
 p = pages(s)
 body = render(s,p[0],p,{"en":pack})
 assert body.count('data-reader-translation-context="en"') == 12
 assert body.count('Source and editorial review') == 24
-for unit in pack["translations"].values():
+for unit in old["translations"].values():
     assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
 print("PASS Śvetāśvatara Ch1: twelve exact historical parallels, four holds, distinct editions, noJS and dynamic source contexts")
+
+for chapter, count in [(2,8),(3,13)]:
+    page = next(x for x in p if x["chapter"]["number"]==chapter)
+    body = render(s,page,p,{"en":pack})
+    assert body.count('data-reader-translation-context="en"') == count
+    assert body.count(cohort["review"]["evidence"]) == count*2
+    assert old["review"]["evidence"] not in body
+    for pid, unit in cohort["translations"].items():
+        if int(pid.rsplit("-",2)[-2])==chapter:
+            assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
+from hooks import reader_translations as rt
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+with TemporaryDirectory() as tmp:
+    f = Path(tmp)/"cohort.json"
+    for damage in ("text","held","note","source","locator","reviewId"):
+        altered = copy.deepcopy(cohort)
+        unit = altered["translations"]["shvetashvatara-upanishad-1917-2-3"]
+        if damage == "text": unit["text"] += " changed"
+        if damage == "held": altered["translations"]["shvetashvatara-upanishad-1917-2-1"] = unit
+        if damage == "note": unit.pop("editionNote")
+        if damage == "source": unit["historicalTextSha256"]="0"*64
+        if damage == "locator": unit["sanskritPrintedPages"] = [999]
+        if damage == "reviewId": unit["reviewId"]="other-unapproved"
+        f.write_text(json.dumps(altered,ensure_ascii=False))
+        with patch.object(rt,"SHVET_CH23",f):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Tampered Śvet cohort accepted")
+        with patch.object(rt,"SHVET_CH23",f), patch.object(rt,"SHVET_CH23_SHA256",hashlib.sha256(f.read_bytes()).hexdigest()):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Invalid Śvet cohort structure accepted")
+with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
+    _, assets = collect(load_books())
+    assert "assets/reader-translations/shvetashvatara-upanishad/en.json" not in assets
+print("PASS Śvetāśvatara Chapters 2–3: 21 exact additions, 17 holds, four ancillary, noJS and dynamic credits, 6+6 negative cases, disabled gate")
+
+page = next(x for x in p if x["chapter"]["number"]==4)
+body = render(s,page,p,{"en":pack})
+assert body.count('data-reader-translation-context="en"') == 13
+assert body.count(ch4["review"]["evidence"]) == 26
+assert old["review"]["evidence"] not in body and cohort["review"]["evidence"] not in body
+for unit in ch4["translations"].values():
+    assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
+with TemporaryDirectory() as tmp:
+    f = Path(tmp)/"ch4.json"
+    for damage in ("text","held","note","source","locator","reviewId"):
+        altered = copy.deepcopy(ch4)
+        unit = altered["translations"]["shvetashvatara-upanishad-1917-4-2"]
+        if damage == "text": unit["text"] += " changed"
+        if damage == "held": altered["translations"]["shvetashvatara-upanishad-1917-4-1"] = unit
+        if damage == "note": unit.pop("editionNote")
+        if damage == "source": unit["historicalTextSha256"]="0"*64
+        if damage == "locator": unit["sanskritPrintedPages"] = [999]
+        if damage == "reviewId": unit["reviewId"]="other-unapproved"
+        f.write_text(json.dumps(altered,ensure_ascii=False))
+        with patch.object(rt,"SHVET_CH4",f):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Tampered Śvet Ch4 cohort accepted")
+        with patch.object(rt,"SHVET_CH4",f), patch.object(rt,"SHVET_CH4_SHA256",hashlib.sha256(f.read_bytes()).hexdigest()):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Invalid Śvet Ch4 cohort structure accepted")
+print("PASS Śvetāśvatara Chapter 4: 13 exact additions, 9 holds, two ancillary, noJS and dynamic credits, 6+6 negative cases")
+
+page = next(x for x in p if x["chapter"]["number"]==5)
+body = render(s,page,p,{"en":pack})
+assert body.count('data-reader-translation-context="en"') == 6
+assert body.count(ch5["review"]["evidence"]) == 12
+assert old["review"]["evidence"] not in body and cohort["review"]["evidence"] not in body
+for unit in ch5["translations"].values():
+    assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
+with TemporaryDirectory() as tmp:
+    f = Path(tmp)/"ch5.json"
+    for damage in ("text","held","note","source","locator","reviewId"):
+        altered = copy.deepcopy(ch5)
+        unit = altered["translations"]["shvetashvatara-upanishad-1917-5-1"]
+        if damage == "text": unit["text"] += " changed"
+        if damage == "held": altered["translations"]["shvetashvatara-upanishad-1917-5-2"] = unit
+        if damage == "note": unit.pop("editionNote")
+        if damage == "source": unit["historicalTextSha256"]="0"*64
+        if damage == "locator": unit["sanskritPrintedPages"] = [999]
+        if damage == "reviewId": unit["reviewId"]="other-unapproved"
+        f.write_text(json.dumps(altered,ensure_ascii=False))
+        with patch.object(rt,"SHVET_CH5",f):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Tampered Śvet Ch5 cohort accepted")
+        with patch.object(rt,"SHVET_CH5",f), patch.object(rt,"SHVET_CH5_SHA256",hashlib.sha256(f.read_bytes()).hexdigest()):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Invalid Śvet Ch5 cohort structure accepted")
+print("PASS Śvetāśvatara Chapter 5: 6 exact additions, 8 holds, two ancillary, noJS and dynamic credits, 6+6 negative cases")
+
+page = next(x for x in p if x["chapter"]["number"]==6)
+body = render(s,page,p,{"en":pack})
+assert body.count('data-reader-translation-context="en"') == 16
+assert body.count(ch6["review"]["evidence"]) == 32
+assert old["review"]["evidence"] not in body and cohort["review"]["evidence"] not in body
+for unit in ch6["translations"].values():
+    assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
+with TemporaryDirectory() as tmp:
+    f = Path(tmp)/"ch6.json"
+    for damage in ("text","held","note","source","locator","reviewId"):
+        altered = copy.deepcopy(ch6)
+        unit = altered["translations"]["shvetashvatara-upanishad-1917-6-1"]
+        if damage == "text": unit["text"] += " changed"
+        if damage == "held": altered["translations"]["shvetashvatara-upanishad-1917-6-2"] = unit
+        if damage == "note": unit.pop("editionNote")
+        if damage == "source": unit["historicalTextSha256"]="0"*64
+        if damage == "locator": unit["sanskritPrintedPages"] = [999]
+        if damage == "reviewId": unit["reviewId"]="other-unapproved"
+        f.write_text(json.dumps(altered,ensure_ascii=False))
+        with patch.object(rt,"SHVET_CH6",f):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Tampered Śvet Ch6 cohort accepted")
+        with patch.object(rt,"SHVET_CH6",f), patch.object(rt,"SHVET_CH6_SHA256",hashlib.sha256(f.read_bytes()).hexdigest()):
+            try:collect(all_books)
+            except ValueError:pass
+            else:raise AssertionError("Invalid Śvet Ch6 cohort structure accepted")
+print("PASS Śvetāśvatara Chapter 6: 16 exact additions, 7 holds, four ancillary, noJS and dynamic credits, 6+6 negative cases")
+# Verify newly appended separate historical English source within this gate.
+import runpy
+runpy.run_path(str(ROOT/"scripts/test_reader_aiyar1914.py"), run_name="__main__")

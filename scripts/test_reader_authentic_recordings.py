@@ -4,7 +4,7 @@ from unittest import mock
 from urllib.parse import urlsplit
 from hooks.reader_authentic_recordings import coverage_for_book, coverage_summary, coverage_badge, coverage_panel
 
-BOOK_IDS = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana","hanuman-chalisa","ashtavakra-gita","patanjali-yoga-sutras","katha-upanishad","isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad","prashna-upanishad","taittiriya-upanishad","tiruppavai","manache-shlok","gunamala","yamuna-catuhshloki","yamuna-stotraratna","hatha-yoga-pradipika","devi-mahatmya","yajnavalkya-smriti","brahma-sutra","atharvaveda-paippalada","adhyatma-ramayanam-kilippattu","kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879"]
+BOOK_IDS = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana","hanuman-chalisa","ashtavakra-gita","patanjali-yoga-sutras","katha-upanishad","isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad","prashna-upanishad","taittiriya-upanishad","tiruppavai","manache-shlok","gunamala","yamuna-catuhshloki","yamuna-stotraratna","hatha-yoga-pradipika","devi-mahatmya","yajnavalkya-smriti","brahma-sutra","atharvaveda-paippalada","adhyatma-ramayanam-kilippattu","kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914"]
 
 def gita():
     chapters = [
@@ -19,8 +19,8 @@ def gita():
 class AuthenticCoverageTests(unittest.TestCase):
     def test_exact_live_inventory_truth(self):
         book, pages = gita()
-        self.assertEqual(len(BOOK_IDS), 34)
-        self.assertEqual(len(set(BOOK_IDS)), 34)
+        self.assertEqual(len(BOOK_IDS), 35)
+        self.assertEqual(len(set(BOOK_IDS)), 35)
         with mock.patch("builtins.open", side_effect=AssertionError("No file access in coverage projection")):
             rows = {slug: coverage_for_book(book if slug == "bhagavad-gita" else {"id": slug},
                           pages if slug == "bhagavad-gita" else [],
@@ -29,9 +29,9 @@ class AuthenticCoverageTests(unittest.TestCase):
                     for slug in BOOK_IDS}
             self.assertEqual(sum(r["state"] == "partial" for r in rows.values()), 1)
             self.assertEqual(sum(r["state"] == "separate" for r in rows.values()), 1)
-            self.assertEqual(sum(r["state"] == "unavailable" for r in rows.values()), 32)
-            self.assertIn("0 of 34 complete-book recordings", coverage_summary(rows.values()))
-            self.assertIn("32 without an available", coverage_summary(rows.values()))
+            self.assertEqual(sum(r["state"] == "unavailable" for r in rows.values()), 33)
+            self.assertIn("0 of 35 complete-book recordings", coverage_summary(rows.values()))
+            self.assertIn("33 without an available", coverage_summary(rows.values()))
             self.assertEqual(rows["narayana-upanishad"]["state"], "unavailable")
             self.assertEqual(rows["narayana-upanishad"]["links"], [])
             self.assertEqual(rows["shvetashvatara-upanishad"]["state"], "unavailable")

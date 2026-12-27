@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-13",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-13-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 186–198. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 33 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "c21ca0c2a088c08022cb024149af0a24cae342d434f1d768fecd3081349cd8c9"
+  },
+  "translations": {
+    "gita-13-1": {
+      "sourceSha256": "39bd69a2a07b097e0689a48f6ed609f20ee8121551ea26cb51e4402fd4037c3a",
+      "text": "Arjuna said: Matter and Spirit, even the Field and the Knower of the Field, wisdom and that which ought to be known, these I fain would learn, O Keshava.",
+      "printedPages": [
+        186
+      ],
+      "sourceLeaves": [
+        196
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Source footnote “Prakriti and Purusha.” This 35-verse edition includes Arjuna's opening question as 13.1; other traditions may use 34 verses and start numbering at the Lord's reply. Do not shift existing IDs or imply universal numbering."
+    },
+    "gita-13-2": {
+      "sourceSha256": "f3baaf0b5ee2c316aa31dc7f23c87f4e6e160da34311ae847b73722f37190ede",
+      "text": "The Blessed Lord said: This body, son of Kuntî, is called the Field; that which knoweth it is called the Knower of the Field by the Sages.",
+      "printedPages": [
+        186
+      ],
+      "sourceLeaves": [
+        196
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Source separate speaker heading; canonical text is concatenated with heading, retain exactly."
+    },
+    "gita-13-3": {
+      "sourceSha256": "d406ec708e61b0a3441d264901291e1248429544d31bb69958222244d2429ebd",
+      "text": "Understand Me as the Knower of the Field in all Fields, O Bhârata. Wisdom as to the Field and the Knower of the Field, that in My opinion is the wisdom.",
+      "printedPages": [
+        187
+      ],
+      "sourceLeaves": [
+        197
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Besant translates jñāna as wisdom rather than knowledge; philosophical terminology."
+    },
+    "gita-13-4": {
+      "sourceSha256": "73044d5947124e6f26bdffab9650e30fb9ecd9fcdedc3a6ae2d59888a0f2a6c9",
+      "text": "What that Field is and of what nature, how modified, and whence it is, and what He is and what His powers, hear that now briefly from Me.",
+      "printedPages": [
+        187
+      ],
+      "sourceLeaves": [
+        197
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote p187: “Kshetrajña, the Knower of the Field.” Printed Sanskrit śṛṇu, canonical visually differs in vowel-sign ordering; unchanged."
+    },
+    "gita-13-5": {
+      "sourceSha256": "9bbc7d428d669dac4fcdd228b49d242ab50bc729f3ab86b9de5bc5da7cb8538b",
+      "text": "Rishis have sung in manifold ways, in many various chants, and in decisive Brahma-sûtra verses full of reasonings.",
+      "printedPages": [
+        187
+      ],
+      "sourceLeaves": [
+        197
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote p187: “Short terse sayings, concerning the ETERNAL.” Historical gloss; not a claim establishing authorship/date of a distinct philosophical work. Source विनिश्चितैः; canonical apparent misplaced vowel sign विनिश्िचतैः remains unchanged."
+    },
+    "gita-13-6": {
+      "sourceSha256": "9defbfa376bb9f142a1ac438e3ed7d99be431e6bc798ac0a26400781f563a02f",
+      "text": "The great Elements, Individuality, Reason and also the unmanifested, the ten senses and the one, and the five pastures of the senses;",
+      "printedPages": [
+        188
+      ],
+      "sourceLeaves": [
+        198
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnotes “Ahañkara”; “Buddhi”; “The five organs of knowledge, or senses, the five organs of action, the mind, and the object cognised by each of the five senses.” Historical philosophical terminology, not modern medical anatomy."
+    },
+    "gita-13-7": {
+      "sourceSha256": "7a3c4486fe2342ff24192e3b2458b2e80a5f52975a3dfb0b9308f636d9519aea",
+      "text": "Desire, aversion, pleasure, pain, combination, intelligence, firmness; these, briefly described, constitute the Field and its modifications.",
+      "printedPages": [
+        188
+      ],
+      "sourceLeaves": [
+        198
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote for combination “The body.” Historical intelligence for cetanā."
+    },
+    "gita-13-8": {
+      "sourceSha256": "f3ce634a6ff5543a786c09ae8f42a99bdf5b9d4bcd3c5b5b559374700a3dcda6",
+      "text": "Humility, unpretentiousness, harmlessness, forgiveness, rectitude, service of the teacher, purity, steadfastness, self-control.",
+      "printedPages": [
+        188,
+        189
+      ],
+      "sourceLeaves": [
+        198,
+        199
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Harmlessness for ahiṃsā, forgiveness for kṣānti."
+    },
+    "gita-13-9": {
+      "sourceSha256": "10584ee6145cda9affed25787f18c42bb55c77f2a08697b8aefd82379dc873cb",
+      "text": "Dispassion towards the objects of the senses, and also absence of egoism, insight into the pain and evil of birth, death, old age and sickness,",
+      "printedPages": [
+        189
+      ],
+      "sourceLeaves": [
+        199
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Historical “evil” for doṣa, i.e. difficulty/defect within theological context, not moral judgement about people who are elderly or ill."
+    },
+    "gita-13-10": {
+      "sourceSha256": "7d8229e3bba537cc00dcd6c2fd87e1ececb6b17ef70f06c172e2dff771d27442",
+      "text": "Unattachment, absence of self-identification with son, wife or home, and constant balance of mind in wished-for and unwished-for events,",
+      "printedPages": [
+        189
+      ],
+      "sourceLeaves": [
+        199
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Source Sanskrit असक्तिरनभिष्वङ्गः; canonical असक्ितर... apparent displaced vowel sign; historical “absence of self-identification” for anabhiṣvaṅga, “etc.” not explicit in English, contextual devotional detachment rather than advice to neglect family."
+    },
+    "gita-13-11": {
+      "sourceSha256": "21aaf1eeadcc38ec9e1566b861bbc78d2ce85780ecc75fbb6ce6b8758cccc050",
+      "text": "Unflinching devotion to Me by yoga, without other objects, resort to sequestered places, absence of enjoyment in the company of men,",
+      "printedPages": [
+        189,
+        190
+      ],
+      "sourceLeaves": [
+        199,
+        200
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Source भक्ति versus canonical भक्ित apparent misplaced vowel sign. Historical masculine generalization “men” for jana."
+    },
+    "gita-13-12": {
+      "sourceSha256": "00491249bc5c1e8fdaa7501bc3bf4a6c63ef325127ac86c827ba87d719e84d48",
+      "text": "Constancy in the wisdom of the Self, understanding of the object of essential wisdom; that is declared to be the Wisdom; all against it is ignorance.",
+      "printedPages": [
+        190
+      ],
+      "sourceLeaves": [
+        200
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Printed footnote “Adhyâtma; see vii, 29.” Source यदतोऽन्यथा, canonical यदतोन्यथा; no ID/text change."
+    },
+    "gita-13-13": {
+      "sourceSha256": "8c04fa1d683e6598929fc22967420dc0cab1d4c14a031941e2d42f7f97ac460f",
+      "text": "I will declare that which ought to be known, that which being known immortality is enjoyed—the beginningless supreme ETERNAL, called neither being nor non-being.",
+      "printedPages": [
+        190
+      ],
+      "sourceLeaves": [
+        200
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "ETERNAL small caps; historical reading of anādimat param brahma as beginningless supreme Eternal; alternative segmentation exists. This is metaphysical exposition, not empirical assertion about mortality."
+    },
+    "gita-13-14": {
+      "sourceSha256": "877fddeb064f438b89b23e72d91630c569b627571e562da00cf8c177e19f7e5b",
+      "text": "Everywhere THAT hath hands and feet, everywhere eyes, heads, and mouths; all-hearing, He dwelleth in the world, enveloping all,",
+      "printedPages": [
+        190,
+        191
+      ],
+      "sourceLeaves": [
+        200,
+        201
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "THAT small caps. Sentence continues following verses."
+    },
+    "gita-13-15": {
+      "sourceSha256": "e8873167ab46663015d5b8b0579a1948580a59a9a961473ed180d67d8b05ed0c",
+      "text": "Shining with all sense-faculties without any senses; unattached supporting everything and free from qualities enjoying qualities;",
+      "printedPages": [
+        191
+      ],
+      "sourceLeaves": [
+        201
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Printed footnote “Gunas.” Historical qualities for guṇas and sense-faculties for indriya-guṇa; paradoxical description is intentional."
+    },
+    "gita-13-16": {
+      "sourceSha256": "9e26be151896e769b56b1e2b1aa58d4720d435935fd3ac0a5a3662f9afa46773",
+      "text": "Without and within all beings, immovable and also movable; by reason of His subtlety imperceptible; at hand and far away is THAT.",
+      "printedPages": [
+        191
+      ],
+      "sourceLeaves": [
+        201
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "THAT small caps."
+    },
+    "gita-13-17": {
+      "sourceSha256": "91dac7a21a10b71f08356137e42ecee9ff6dc02454afe1288c5f7c79b44ea862",
+      "text": "Not divided amid beings, and yet seated distributively; THAT is to be known as the supporter of beings; He devours and He generates.",
+      "printedPages": [
+        191,
+        192
+      ],
+      "sourceLeaves": [
+        201,
+        202
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "“Seated distributively” is historical rendering of vibhaktam iva sthitam; iva means “as if divided,” not literal fragmentation."
+    },
+    "gita-13-18": {
+      "sourceSha256": "ffd3ae40d77922bea7316896e6ec701e2f6e43522a3f81384ba40801068b72a5",
+      "text": "THAT, the Light of all lights, is said to be beyond darkness; Wisdom, the Object of Wisdom, by Wisdom to be reached, seated in the hearts of all.",
+      "printedPages": [
+        192
+      ],
+      "sourceLeaves": [
+        202
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "THAT small caps; historical wisdom for jñāna. Metaphysical language."
+    },
+    "gita-13-19": {
+      "sourceSha256": "ce7b41c9ec12b63a03a3ede902c3f1ab388f056b8571d31afbcdf22098bf1c4d",
+      "text": "Thus the Field, Wisdom and the Object of Wisdom, have been briefly told. My devotee, thus knowing, enters into My Being.",
+      "printedPages": [
+        192
+      ],
+      "sourceLeaves": [
+        202
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Historical wording for madbhāvāya upapadyate (attainment/becoming)."
+    },
+    "gita-13-20": {
+      "sourceSha256": "7d7235b5d969b89c08f885724e87091fbd0d30edc319bc5054e5a4a14e21e105",
+      "text": "Know thou that Matter and Spirit are both without beginning; and know thou also that modifications and qualities are all Matter-born.",
+      "printedPages": [
+        192,
+        193
+      ],
+      "sourceLeaves": [
+        202,
+        203
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnotes p193 “Prakriti.” “Purusha.” “Gunas.” Philosophical concepts, not empirical cosmology. Page 193 digit 9 ink filled but sequence and visible number establish locator."
+    },
+    "gita-13-21": {
+      "sourceSha256": "427e454cd180140770f347f257a79e4feedfa06fc3ab7b2c16fa259930854eb9",
+      "text": "Matter is called the cause of the generation of causes and effects; Spirit is called the cause of the enjoyment of pleasure and pain.",
+      "printedPages": [
+        193
+      ],
+      "sourceLeaves": [
+        203
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnotes “Prakriti.” “Purusha.” Historical kārya-kāraṇa interpretation and bhoktṛtva as enjoyment in a philosophical sense including pain."
+    },
+    "gita-13-23": {
+      "sourceSha256": "759ec11b1d8b32ef5293bfe12e196acb33b3e5598fd048f2291eddf872a60ea8",
+      "text": "Supervisor and permitter, supporter, enjoyer, the great Lord, and also the supreme SELF; thus is styled in this body the supreme Spirit.",
+      "printedPages": [
+        193,
+        194
+      ],
+      "sourceLeaves": [
+        203,
+        204
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "SELF small caps. The printed dagger after Spirit on p194 appears inconsistent with p194 footnote dagger “Prakriti” (p193 dagger “Purusha”). Keep footnote issue explicit, no conflation of Spirit with Prakriti."
+    },
+    "gita-13-24": {
+      "sourceSha256": "4c68d2932c40805cafb750a13d828d5713c479cf89cf734825418b8624b21482",
+      "text": "He who thus knoweth Spirit and Matter with its qualities, in whatsoever condition he may be, he shall not be born again.",
+      "printedPages": [
+        194
+      ],
+      "sourceLeaves": [
+        204
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnotes “Purusha.” “Prakriti.” “Gunas.” Historical metaphysical claim, not empirical."
+    },
+    "gita-13-25": {
+      "sourceSha256": "0a20bd25fe12a2ae71443b2a954deb22fb0fcf5ca62c9e38e95516c93f927e7f",
+      "text": "Some by meditation behold the SELF in the self by the SELF; others by the Sânkhya Yoga, and others by the Yoga of Action;",
+      "printedPages": [
+        194
+      ],
+      "sourceLeaves": [
+        204
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "First and third SELF small caps; historical capitalizations and philosophical terminology."
+    },
+    "gita-13-26": {
+      "sourceSha256": "e181038fbdcedf9ec8ef5b4acb5a929be26e2ddd0edfd9a77d118c03d234019b",
+      "text": "Others also, ignorant of this, having heard of it from others, worship; and these also cross beyond death, adhering to what they had heard.",
+      "printedPages": [
+        194,
+        195
+      ],
+      "sourceLeaves": [
+        204,
+        205
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Historical theological meaning; not physical survival guarantee."
+    },
+    "gita-13-27": {
+      "sourceSha256": "86d4f0795e0e56a335a93e3454179a2266857f2b09b92e9edc3ef82811fd6c63",
+      "text": "Whatsoever creature is born immobile or mobile, know thou, O best of the Bhâratas, that it is from the union between the Field and the Knower of the Field.",
+      "printedPages": [
+        195
+      ],
+      "sourceLeaves": [
+        205
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Metaphysical vocabulary rather than scientific biological explanation."
+    },
+    "gita-13-28": {
+      "sourceSha256": "8fc972bf43d95cd901fcd06a8aaccc5949fec37190b5390538284a6bc48551ed",
+      "text": "Seated equally in all beings, the supreme Lord, unperishing within the perishing—he who thus seeth, he seeth.",
+      "printedPages": [
+        195
+      ],
+      "sourceLeaves": [
+        205
+      ],
+      "reviewId": "besant-1922-chapter-13"
+    },
+    "gita-13-30": {
+      "sourceSha256": "6101b53571ba12dfdc9397173dc992a67699e379eba3fdd30967c3bf0782c8ae",
+      "text": "He who seeth that Matter verily performeth all actions, and that the SELF is actionless, he seeth.",
+      "printedPages": [
+        196
+      ],
+      "sourceLeaves": [
+        206
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote “Prakriti.” SELF small caps. Historical metaphorical/non-agency doctrine, not exemption from moral or legal responsibility."
+    },
+    "gita-13-31": {
+      "sourceSha256": "072b3f6838293c878410ae791a8b32958f02d4a22c07af2e7b45d63c40e57817",
+      "text": "When he perceiveth the diversified existence of beings as rooted in One, and spreading forth from it, then he reacheth the ETERNAL.",
+      "printedPages": [
+        196
+      ],
+      "sourceLeaves": [
+        206
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "ETERNAL small caps; printed Sanskrit संप्रद्यते? visual सम्पद्यते with sandhi/orthography as current; no change. Metaphysical language."
+    },
+    "gita-13-32": {
+      "sourceSha256": "909dc4fdee4037fddd6649ee3169fcb65352f581b744faa8237739da7d647aa9",
+      "text": "Being beginningless and without qualities, the imperishable supreme SELF, though seated in the body, O Kaunteya, worketh not nor is affected.",
+      "printedPages": [
+        196
+      ],
+      "sourceLeaves": [
+        206
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote “Gunas.” SELF small caps. Slight ink damage to SELF and affected, but the letters are directly distinguishable; historical nirguṇa as without qualities."
+    },
+    "gita-13-33": {
+      "sourceSha256": "3f3423a570dc80cc07bce9c44b4ac4c995c909651afea7709811b61af1cc1de7",
+      "text": "As the omnipresent ether is not affected, by reason of its subtlety, so seated everywhere in the body the SELF is not affected.",
+      "printedPages": [
+        197
+      ],
+      "sourceLeaves": [
+        207
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Historical “ether” for ākāśa, not physical luminiferous ether or an established scientific mechanism. SELF small caps."
+    },
+    "gita-13-34": {
+      "sourceSha256": "289fc0aa17585f4730eb64dd5503eb60817e1b3961c0cb9153db892f5a26609f",
+      "text": "As the one sun illumineth the whole earth, so the Lord of the Field illumineth the whole Field, O Bhârata.",
+      "printedPages": [
+        197
+      ],
+      "sourceLeaves": [
+        207
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Historical “earth” for lokam, “Lord of the Field” for kṣetrī; spiritual analogy, not assertion of simultaneous illumination."
+    },
+    "gita-13-35": {
+      "sourceSha256": "9837a817e8c406ce188f751df865a38995f3c2d0c96cb3207175d0d3c91bc205",
+      "text": "They who by the eyes of Wisdom perceive this difference between the Field and the Knower of the Field, and the liberation of beings from Matter they go to the Supreme.",
+      "printedPages": [
+        197
+      ],
+      "sourceLeaves": [
+        207
+      ],
+      "reviewId": "besant-1922-chapter-13",
+      "editionNote": "Footnote “Prakriti”. Colophon on p198 excluded from numbered passages."
+    }
+  }
+}

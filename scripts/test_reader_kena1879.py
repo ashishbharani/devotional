@@ -11,7 +11,7 @@ from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
 
-books = load_books()
+books = load_books()[:-1]
 assert len(books) == 34 and books[-1]["id"] == SLUG
 book=books[-1]; directory=ROOT/"data/reader-additions"
 expected=json.loads((directory/(SLUG+".json")).read_bytes())

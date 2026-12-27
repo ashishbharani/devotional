@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "book": "shvetashvatara-upanishad",
+  "language": "en",
+  "sourceSha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+  "status": "reviewed",
+  "reviewId": "muller-1884-chapters-2-3",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/shvetashvatara-chapters-2-3-english/",
+    "rightsNote": "Owner-approved partial historical public-domain translation, Max Müller 1884, Chapters 2–3; edition notes preserve distinct source traditions. Not independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceBook": "shvetashvatara-upanishad-muller-1884",
+    "sourceBookSha256": "04bc775ce656223d265c0bf439b6c572a2c932f1e58741f55cc913bfbbc44e3d",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sanskritEdition": "Bombay Nirnaya Sagara Press 1917"
+  },
+  "translations": {
+    "shvetashvatara-upanishad-1917-2-3": {
+      "sourceSha256": "65850c9275233aefb04cb296a740c131c6c36cda8f1f450f455eebf7b03436b9",
+      "text": "May Savit*ri*, after he has reached with his mind the gods as they rise up to the sky, and with his thoughts (has reached) heaven, grant these gods to make a great light to shine.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-3",
+      "historicalTextSha256": "ee3b58a00166b7ba4a57349c18981fcc21ca28da784f072b96d91f451f9ccc50",
+      "printedPages": [
+        239,
+        239
+      ],
+      "sourceLeaves": [
+        297,
+        297
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Mind, gods moving toward heaven, thought, great light and Savitṛ impelling them agree in broad scope. Müller p239 n1 explicitly reads devā as gods, not the senses of Śaṅkara, and uses the Taittirīya correspondence yuktvāya manasā, matching present text. Render as historical Vedic invocation, not as uniquely doctrinal gloss.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-4": {
+      "sourceSha256": "2d9f3702354ad7984fc68b31010e9b036c50a87632e47244ba61fce28460d957",
+      "text": "The wise sages of the great sage collect their mind and collect their thoughts. He who alone knows the law (Savit*ri*) has ordered the invocations; great is the praise of the divine Savit*ri*.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-4",
+      "historicalTextSha256": "a5312ce5db51d9b0ae816de25948a5ee22f21e8e2ee4cd9da4fdd348db480713",
+      "printedPages": [
+        239,
+        239
+      ],
+      "sourceLeaves": [
+        297,
+        297
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "The wise ones joining mind and thoughts, great wise one, lone knower arranging ritual invocations and praise of Savitṛ correspond. \"Law\" interprets vayuna; p239 n2 cites multiple ritual parallels and Śaṅkara’s different contemplative interpretation. Keep historical hymn framing.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-8": {
+      "sourceSha256": "4a18c18f7abe16a14288678afd02515bf7b999537e457f02663c5d0064583274",
+      "text": "If a wise man hold his body with its three erect parts (chest, neck, and head) even, and turn his senses with the mind towards the heart, he will then in the boat of Brahman cross all the torrents which cause fear.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-8",
+      "historicalTextSha256": "8bb3d251df02efb87f8a32e2f97294543afcd2a35b633b46f14746bbeaad1dd6",
+      "printedPages": [
+        241,
+        241
+      ],
+      "sourceLeaves": [
+        299,
+        299
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Three erect parts, level body, senses and mind directed inward to the heart, boat of Brahman, and crossing fearful streams agree. P241 nn2–3 supply chest/neck/head and note Śaṅkara relates boat to Om; these are edition-specific explanatory additions.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-9": {
+      "sourceSha256": "86bcfb5d2a20897d93de7fdc4c24acc8e86807509b15006131fa446c7ae9da27",
+      "text": "Compressing his breathings let him, who has subdued all motions, breathe forth through the nose with gentle breath. Let the wise man without fail restrain his mind, that chariot yoked with vicious horses.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-9",
+      "historicalTextSha256": "99645da75f6eae988ff863903edd79bcc5c12f5c21671df4c7ba3a0aea565e24",
+      "printedPages": [
+        241,
+        241
+      ],
+      "sourceLeaves": [
+        299,
+        299
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Restrained breathing and movement, nasal exhalation when the breath has diminished, attentive restraint of mind and the chariot/horses simile correspond. Historical “gentle breath” is an interpretive rendering of kṣīṇe prāṇe. P241 nn4–5 compare Gītā and Kaṭha. Reading evidence only; not breathing instruction or medical advice.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-14": {
+      "sourceSha256": "6726376901d08e9000ea3f58d0e8cd5ab340827f4ee7789f63095ec16d0c80dd",
+      "text": "As a metal disk (mirror), tarnished by dust, shines bright again after it has been cleaned, so is the one incarnate person satisfied and free from grief, after he has seen the real nature of the self.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-14",
+      "historicalTextSha256": "9ed2e7c5c30da772da2616ff5836ce4447dce0cc679f0dd3b392bc5b51564d46",
+      "printedPages": [
+        242,
+        242
+      ],
+      "sourceLeaves": [
+        300,
+        300
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Mirror/disc covered with earth/dirt, polishing and brightness, embodied person satisfied/free of grief upon seeing the true Self correspond. “Dust” narrows mṛdā and p242 n4 notes another formulation. The current original wording remains exact.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-15": {
+      "sourceSha256": "c468826be9263ca38a5396cc3ecae5af6c73d0977bacd86776476bb4fc1dca01",
+      "text": "And when by means of the real nature of his self he sees, as by a lamp, the real nature of Brahman, then having known the unborn, eternal god, who is beyond all natures, he is freed from all fetters.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-15",
+      "historicalTextSha256": "0398c331f04d70ebec1dc5c6f8f124a1bf4458c905f4986af73354e34cc27e1a",
+      "printedPages": [
+        243,
+        243
+      ],
+      "sourceLeaves": [
+        301,
+        301
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "Lamp-like realization of Brahman through self-knowledge, unborn enduring deity purified/untouched by all principles, and liberation from all bonds correspond. “Beyond all natures” is historical interpretive rendering of sarvatattvair viśuddham, p243 n1. It is not a new textual assertion.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-16": {
+      "sourceSha256": "f2ffe95c356a7a486223a81e4fe76085d28d295c90841edd5963cb789807af71",
+      "text": "He indeed is the god who pervades all regions: he is the first-born (as Hira*n*yagarbha), and he is in the womb. He has been born, and he will be born. He stands behind all persons, looking everywhere.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-16",
+      "historicalTextSha256": "04fe670f2216e3189ee6c490a6212978c117267ab6ad4c878880c54b100e00ec",
+      "printedPages": [
+        243,
+        243
+      ],
+      "sourceLeaves": [
+        301,
+        301
+      ],
+      "sanskritPrintedPages": [
+        122
+      ],
+      "editionNote": "God everywhere, first-born, in womb, born and to-be-born, facing all ways correspond. P243 n2 records Vājasaneyī and Āraṇyaka variants. The historical main rendering “has been born” matches present sa eva jātaḥ, and \"behind all persons\" is the translator’s spatial reading of ambiguous pratyaṅ; Hiraṇyagarbha is a parenthetical gloss rather than an explicit Sanskrit name.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-2-17": {
+      "sourceSha256": "45b3154778e3886a6b6effa1c9704eae306d7f4d2aafacfd2066e05614e488bd",
+      "text": "The god who is in the fire, the god who is in the water, the god who has entered into the whole world, the god who is in plants, the god who is in trees, adoration be to that god, adoration!",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-2-17",
+      "historicalTextSha256": "9e683f15cf5e54f281e1e9eb1faa88506bf7f670e986f0e2a9fd850c33b56cfa",
+      "printedPages": [
+        243,
+        243
+      ],
+      "sourceLeaves": [
+        301,
+        301
+      ],
+      "sanskritPrintedPages": [
+        122,
+        123
+      ],
+      "editionNote": "Deity in fire, water, whole world, herbs/plants and trees; repeated adoration correspond. P243 n3 notes B adds Rudra, but neither current text nor English main passage contains that addition. The verse crosses Sanskrit printed pages 122–123, while complete English is p243. No new deity name supplied.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-1": {
+      "sourceSha256": "6ec6463e4a343a13263691bb4bb04b97be9ed5fe57e23adfd9438fe628130fd2",
+      "text": "The snarer who rules alone by his powers, who rules all the worlds by his powers, who is one and the same, while things arise and exist,—they who know this are immortal.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-1",
+      "historicalTextSha256": "bfa94852cd2a04e92e199ff8902ea579917190cd88d92d48f74f11e8def4b918",
+      "printedPages": [
+        244,
+        244
+      ],
+      "sourceLeaves": [
+        302,
+        302
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "One ruler/net-bearer, governing every world with powers, remaining one through arising and becoming; knowing this brings immortality. P244 n2 explicitly corrects the verse to the repeated ruling clause from Śaṅkara, which is present in the current print. The “snarer” is jālavān (bearer of a net), and the note glosses the net as māyā. N3 rejects interpreting sambhava as perishing; historical “exist” is a particular reading, not a modern universal interpretation.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-2": {
+      "sourceSha256": "135dd96d1602d57aadabffceaaf0b2112b91cf0ab36b8a1cb3b4c13f12d7f84e",
+      "text": "For there is one Rudra only, they do not allow a second, who rules all the worlds by his powers. He stands behind all persons, and after having created all worlds he, the protector, rolls it up at the end of time.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-2",
+      "historicalTextSha256": "e9883942cb0d5b2a870844fad9ab6536a20f067b3b86f3b19e778cfcbe04adbf",
+      "printedPages": [
+        244,
+        244
+      ],
+      "sourceLeaves": [
+        302,
+        302
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "One Rudra without second, ruler of worlds, situated toward persons, protector who withdraws the created worlds at the end correspond. P244 n4 discusses manuscript vocative gaṇās in place of the printed current jana form, and n5 prefers saṃcukoca (draws together), as actually printed current संचुकोच; saṃsṛjya appears in both sources, historical “having created” is acknowledged as a lexical choice. “Behind all persons” interprets pratyaṅ; the word may mean inward/towards beings.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-3": {
+      "sourceSha256": "f24869537f5aa6337ae2f4f44dbe88669c7121621ec967ca7a3db3aea3604bd1",
+      "text": "That one god, having his eyes, his face, his arms, and his feet in every place, when producing heaven and earth, forges them together with his arms and his wings.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-3",
+      "historicalTextSha256": "bbb6145333827c94003ef1041027dab37ca22cd03eba4d0fbab42d659151005c",
+      "printedPages": [
+        244,
+        244
+      ],
+      "sourceLeaves": [
+        302,
+        302
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Eyes, faces, arms, and feet everywhere, one god generating heaven and earth, with arms and wings acting upon them. P244 nn6–7 cite earlier Vedic versions and Śaṅkara’s different interpretation of dhamati. Historical “forges them together” retains a creation image, a specific interpretation of the verb rather than a uniquely authoritative gloss.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-7": {
+      "sourceSha256": "eb958d6c97034a251b86a3541785a180de9a0aa60d04740e3971c3c237e8094f",
+      "text": "Those who know beyond this the High Brahman, the vast, hidden in the bodies of all creatures, and alone enveloping everything, as the Lord, they become immortal.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-7",
+      "historicalTextSha256": "d9b5fec2f2798e1df695951c923c72297a837a40628b1d89e773da3ac9f0de13",
+      "printedPages": [
+        245,
+        245
+      ],
+      "sourceLeaves": [
+        303,
+        303
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Higher/Highest Brahman, vast, hidden in all creatures, sole enveloper and Lord; knowledge and immortality correspond. The current Sanskrit has both masculine descriptors and Brahman’s neuter form; p245 n4 expressly notes the grammatical tension and offers an alternate sentence division. Historical “in the bodies” interprets yathā nikāyam; English main wording retained with note rather than a definitive doctrinal resolution.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-8": {
+      "sourceSha256": "1feee3a21307eef64dc182c9656ce18051fe899fa7cf18f23ede79df487bc7b8",
+      "text": "I know that great person (purusha) of sunlike lustre beyond the darkness. A man who knows him truly, passes over death; there is no other path to go.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-8",
+      "historicalTextSha256": "3375fa755e3bcbc982d8c939ee8f61efbba016d5a72edc22c38924dc54f068a5",
+      "printedPages": [
+        245,
+        245
+      ],
+      "sourceLeaves": [
+        303,
+        303
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Great Puruṣa, sunlike brilliance beyond darkness, knowing him and crossing death, no other path correspond. Historical “truly” is an interpretive rendering of eva (emphasis/exclusivity); the original term remains unchanged. P245 nn5–7 cite Vedic parallels, Bhagavadgītā 8.9 and Śvetāśvatara 6.15.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-11": {
+      "sourceSha256": "b61613e871b2bec7b65a34f57b3e7528b27007c9f01fd467b307ab17127adf98",
+      "text": "That Bhagavat exists in the faces, the heads, the necks of all, he dwells in the cave (of the heart) of all beings, he is all-pervading, therefore he is the omnipresent *S*iva.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-11",
+      "historicalTextSha256": "e1770a9032b74b5d14ec6871ec65c07f5e0f80874c697fd2124b4add365a5101",
+      "printedPages": [
+        246,
+        246
+      ],
+      "sourceLeaves": [
+        304,
+        304
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Faces, heads, necks of all, all beings’ inner cave, pervasive Bhagavat and Śiva correspond. Müller takes the compound as existing in their faces rather than having all faces. The “heart” is explanatory; p246 n3 explicitly debates retaining Bhagavat and Śiva as names versus translating adjectives holy/happy. Retain historical named forms, not a new claim.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-12": {
+      "sourceSha256": "4d6e9aeae4e754664b163f3afd2a603e2bedeac69faa417d58e80b6dd9ba47d4",
+      "text": "That person (purusha) is the great lord; he is the mover of existence, he possesses that purest power of reaching everything, he is light, he is undecaying.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-12",
+      "historicalTextSha256": "6c96149aa3281df3e82c6c6b00f057d17e0593880c1440df54c26c6c41bed2ab",
+      "printedPages": [
+        246,
+        246
+      ],
+      "sourceLeaves": [
+        304,
+        304
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Great lord Puruṣa, mover of sattva/existence, pure attainment/power, lordship, light and imperishability correspond at broad semantic level. P246 n4 notes Śaṅkara’s sattva interpretation as inner instrument; n5 expressly takes prāpti as a technical yogic power of reaching. Clearly mark historical interpretive expansion, not scientific or practical claim.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-14": {
+      "sourceSha256": "317b19ed017128c687c2f3d161188481cda624f2eefbbd26fc0ee1c43f3ae1ec",
+      "text": "The person (purusha) with a thousand heads, a thousand eyes, a thousand feet, having compassed the earth on every side, extends beyond it by ten fingers’ breadth.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-14",
+      "historicalTextSha256": "0948d70d75f9d315c618ba5e1d7c67fecc38d731759b8d90ad7fdf5dfdf729f4",
+      "printedPages": [
+        247,
+        247
+      ],
+      "sourceLeaves": [
+        305,
+        305
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Thousand heads, eyes and feet; enveloping earth on every side and extending ten fingers’ breadth correspond. P247 n2 cites Puruṣa hymn parallels and Śaṅkara’s symbolic interpretation (endlessness or the heart location). English literal historical measurement not presented as scientific quantification.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-17": {
+      "sourceSha256": "4df2d6240cab6e0ac94e91378bd97402ee5c169e570a2620457c37ce513a501a",
+      "text": "Separate from all the senses, yet reflecting the qualities of all the senses, it is the lord and ruler of all, it is the great refuge of all.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-17",
+      "historicalTextSha256": "f0773ada01fc5ec598d2136ef4ef1834d154a54e99237f77018550009a11a9e2",
+      "printedPages": [
+        247,
+        247
+      ],
+      "sourceLeaves": [
+        305,
+        305
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Reflecting/manifesting sensory qualities while devoid of all senses, lord and ruler of all, great refuge agree. Historical reorders the two first predicates without loss; “reflecting” is interpretive ābhāsa rendering.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-18": {
+      "sourceSha256": "799cdf62d9988285a07888e8a0922fb2f8d63a24a77c0c4d6adca60ccfef2e57",
+      "text": "The embodied spirit within the town with nine gates, the bird, flutters outwards, the ruler of the whole world, of all that rests and of all that moves.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-18",
+      "historicalTextSha256": "ee529aed3e18315b2fec33ff932f49d54efdfdc9698a8c3b71aa6aa9e2d54b04",
+      "printedPages": [
+        247,
+        248
+      ],
+      "sourceLeaves": [
+        305,
+        306
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Embodied one in nine-gated city, haṃsa moving outward, master of mobile and immobile world correspond. “Bird” for haṃsa and “flutters” for lelāyate are historical lexical choices. P247 n6 cites Kaṭha 5.1 parallel; neither edition is merged. The historical verse spans pp247–248.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-19": {
+      "sourceSha256": "96d709ab88aa00c788032cf8fb014760c58c22cd6719cd2e757557e48a3407ce",
+      "text": "Grasping without hands, hasting without feet, he sees without eyes, he hears without ears. He knows what can be known, but no one knows him; they call him the first, the great person (purusha).",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-19",
+      "historicalTextSha256": "aa04856d76e94dc673f0ff2fda9894d45aa3fa3dfe16dea6e180c7b59a506e5f",
+      "printedPages": [
+        248,
+        248
+      ],
+      "sourceLeaves": [
+        306,
+        306
+      ],
+      "sanskritPrintedPages": [
+        123
+      ],
+      "editionNote": "Without hands/feet yet grasping/swift, without eyes/ears yet seeing/hearing; knowing the knowable, not known by another; foremost great Puruṣa correspond. “First” reflects agrya (foremost), not a new chronology claim. Historical order reverses the opening action words, not their meaning.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-20": {
+      "sourceSha256": "d3b203369721fe4b35179109c057c05de00ee4547fac12c830d1185cab98469f",
+      "text": "The Self, smaller than small, greater than great, is hidden in the heart of the creature. A man who has left all grief behind, sees the majesty, the Lord, the passionless, by the grace of the creator (the Lord).",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-20",
+      "historicalTextSha256": "074d00af653e88662e4861fcab4208fa130e5b0598bb3742c38bf788bdc9baf8",
+      "printedPages": [
+        248,
+        248
+      ],
+      "sourceLeaves": [
+        306,
+        306
+      ],
+      "sanskritPrintedPages": [
+        123,
+        124
+      ],
+      "editionNote": "Self smaller than small, greater than great; hidden in creature’s cave, grief-free seer, akratu object (desireless/passionless), grace of dhātṛ, glory and Lord correspond. P248 n1 explicitly says translation altered from Kaṭha because Śvetāśvatara/Taittirīya read akratum and īśam as in current तमक्रतुं and ईशम्. The “heart” and “creator (Lord)” clarify the historical interpretation. Sanskrit spans pp123–124.",
+      "reviewId": "muller-1884-chapters-2-3"
+    },
+    "shvetashvatara-upanishad-1917-3-21": {
+      "sourceSha256": "f7d686b1763e870baa5ade2014676f297bb40948bf58bf1ff33d9fb38f62471a",
+      "text": "I know this undecaying, ancient one, the self of all things, being infinite and omnipresent. They declare that in him all birth is stopped, for the Brahma-students proclaim him to be eternal.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-3-21",
+      "historicalTextSha256": "aec8549740e8aee316d719a2d9c7a41b6fa6bed11e0a3d769e3cca8d7913626b",
+      "printedPages": [
+        248,
+        248
+      ],
+      "sourceLeaves": [
+        306,
+        306
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Ageless ancient all-self, omnipresent through greatness, cessation of birth, Brahman speakers and eternity correspond. Historical “being infinite” interprets vibhutvāt; “proclaim him to be eternal” is its syntactic reading of nityam. P248 nn2–4 cite variant readings, but the current vedāham and brahmavādino hi pravādanti correspond to main English. Keep historical choices explicit.",
+      "reviewId": "muller-1884-chapters-2-3"
+    }
+  }
+}

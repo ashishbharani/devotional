@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "book": "bhagavad-gita",
+  "language": "en",
+  "sourceSha256": "7669258a869eba553dfbfac488ba3c948d7b5db071640d6155ac7c667958c686",
+  "status": "reviewed",
+  "reviewId": "besant-1922-chapter-7",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/gita-chapter-7-english/",
+    "rightsNote": "Annie Besant, The Bhagavad-Gita or The Lord’s Song, fourth edition, G. A. Natesan & Co., Madras, November 1922, printed pp. 103–113. Public-domain historical English translation; verse labels and layout normalized. The owner reviewed and approved the 24 candidate passages with the edition notes; independent scholarly credentials have not been independently verified. Same-scan OCR comparison is not an independent edition witness."
+  },
+  "edition": {
+    "kind": "historical-translation",
+    "translator": "Annie Besant",
+    "year": 1922,
+    "edition": "Fourth edition",
+    "source": "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa.pdf",
+    "sourcePDFSha256": "349e50683a5b5cb8a111352eea34c7bfa71e4b18ee361584bbbd5a7a47f1113f",
+    "reviewDraftSha256": "333b127fb37af87d95c3adfc191b1e17e5f9cf69310f828c6497516d6655de64"
+  },
+  "translations": {
+    "gita-7-1": {
+      "sourceSha256": "c87260dfe42a4c37cd0bcbe4ca85bc94e14c21884f1932470d430ef273b40e73",
+      "text": "The Blessed Lord said: With the mind clinging to me, O Pârtha, performing yoga, refuged in Me, how thou shalt without doubt know Me to the uttermost, that hear thou.",
+      "printedPages": [
+        103
+      ],
+      "sourceLeaves": [
+        113
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p103: Manah. Source lowercase “me” first occurrence retained."
+    },
+    "gita-7-2": {
+      "sourceSha256": "77d5514799e568713b5e253442534adaea7769477bdafa83f0ac493eef4c9042",
+      "text": "I will declare to thee this knowledge and wisdom in its completeness, which, having known, there is nothing more here needeth to be known.",
+      "printedPages": [
+        103
+      ],
+      "sourceLeaves": [
+        113
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-3": {
+      "sourceSha256": "8aca73cb7439feaa2051b8fcd7b29e7919b1fbf9237e2268b50db670fa162d3b",
+      "text": "Among thousands of men scarce one striveth for perfection; of the successful strivers scarce one knoweth Me in essence.",
+      "printedPages": [
+        103,
+        104
+      ],
+      "sourceLeaves": [
+        113,
+        114
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Print कश्चिद् versus canonical कश्िचद् (vowel sign placement); source reads कश्चिन्मां versus canonical कश्िचन्मां. Preserve exact canonical text."
+    },
+    "gita-7-4": {
+      "sourceSha256": "2b9a5227ff0b95971bbdb0307c91b65e34dd3b1454a5f4018413c3894c36f5ac",
+      "text": "Earth, water, fire, air, ether, Mind, and Reason also and Egoism—these are the eightfold division of My nature.",
+      "printedPages": [
+        104
+      ],
+      "sourceLeaves": [
+        114
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnotes p104: Manah; Buddhi; Ahañkâra. Historical metaphysical terminology, not a modern scientific classification."
+    },
+    "gita-7-6": {
+      "sourceSha256": "d0094e0d737108d30cd4771e6c389ddd568790b43284f292af14b0d5b79982c6",
+      "text": "Know this to be the womb of all beings. I am the source of the forthgoing of the whole universe and likewise the place of its dissolving.",
+      "printedPages": [
+        104,
+        105
+      ],
+      "sourceLeaves": [
+        114,
+        115
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-7": {
+      "sourceSha256": "e340388d8d3d3aebd6a18206ad7a2e1994d34afd96ef3aa7e92e307341514294",
+      "text": "There is naught whatsoever higher than I, O Dhananjaya. All this is threaded on Me, as rows of pearls on a string.",
+      "printedPages": [
+        105
+      ],
+      "sourceLeaves": [
+        115
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Historical Dhananjaya retained as printed; no material variant identified in first-pass visual reading."
+    },
+    "gita-7-9": {
+      "sourceSha256": "6168fd8e8fa39b5c1ea1da5cde9b11558279154c1bd966f40d05f93919d7c3e0",
+      "text": "The pure fragrance of earths and the brilliance in fire am I; the life in all beings am I, and the austerity in ascetics.",
+      "printedPages": [
+        105,
+        106
+      ],
+      "sourceLeaves": [
+        115,
+        116
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Printed plural “earths” is retained verbatim, although Sanskrit पृथिव्यां is singular."
+    },
+    "gita-7-10": {
+      "sourceSha256": "48bc9cc7d76ffafd817d6d6b760038897efcd1b60fc8382fd0c89d1c3a836a58",
+      "text": "Know Me, O Pârtha! as the eternal seed of all beings. I am the Reason of the Reason-endowed, the splendour of splendid things am I.",
+      "printedPages": [
+        106
+      ],
+      "sourceLeaves": [
+        116
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p106: Buddhi. Faint but readable “Reason-endowed”, hyphen retained."
+    },
+    "gita-7-12": {
+      "sourceSha256": "3491d4f23e092c381544c7f8ab745a80dfec3e914d76b0f5a90e77465cb7bcbb",
+      "text": "The natures that are harmonious, active, slothful, these know as from Me; not I in them, but they in me.",
+      "printedPages": [
+        106
+      ],
+      "sourceLeaves": [
+        116
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p106: Sattvic, rajasic, tamasic, that is, those in whom one of the three qualities, Sattva, Rajah, Tamah, predominates. Historical rendering “harmonious, active, slothful” retained; lower-case me retained."
+    },
+    "gita-7-13": {
+      "sourceSha256": "488b141832d6e4747f71560e57196056c5c7b1836afce9a2c6ac3d2a691d2fd7",
+      "text": "All this world, deluded by these natures made by the three qualities, knoweth not Me, above these, imperishable.",
+      "printedPages": [
+        107
+      ],
+      "sourceLeaves": [
+        117
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p107: Gunas."
+    },
+    "gita-7-15": {
+      "sourceSha256": "a04399ab1d7edfc9b6b6221bb0ef643a5d2ce87204246adb2bf61782d928519d",
+      "text": "The evil-doing, the deluded, the vilest men, they come not to Me, they whose wisdom is destroyed by illusion, who have embraced the nature of demons.",
+      "printedPages": [
+        107
+      ],
+      "sourceLeaves": [
+        117
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnotes p107: Mâyâ; Asuras, the opponents of the Suras or gods. Print माययाऽपहृतज्ञाना versus canonical माययापहृतज्ञाना (avagraha). Historical demon terminology retained, distinguished from editorial note."
+    },
+    "gita-7-16": {
+      "sourceSha256": "1b58507deadb9517c544db529c0150426f042eee370c75a2e4e10dac6604695b",
+      "text": "Fourfold in division are the righteous ones who worship me, O Arjuna; the suffering, the seeker for knowledge, the self-interested and the wise, O Lord of the Bhâratas.",
+      "printedPages": [
+        108
+      ],
+      "sourceLeaves": [
+        118
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Source lower-case me retained."
+    },
+    "gita-7-17": {
+      "sourceSha256": "de8d481e680fad7f226adde94191cf7c14691ea4a6f9497d286721c451fff11c",
+      "text": "Of these the wise, constantly harmonised, worshipping the One, is the best; I am supremely dear to the wise, and he is dear to Me.",
+      "printedPages": [
+        108
+      ],
+      "sourceLeaves": [
+        118
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Print एकभक्तिर्विशिष्यते versus canonical एकभक्ितर्विशिष्यते (canonical vowel sign order)."
+    },
+    "gita-7-18": {
+      "sourceSha256": "3fe2622e0edfba7b2c39ffe62fea09ce41cf321d543ac368b640fb60eeaf9825",
+      "text": "Noble are all these, but I hold the wise as verily Myself; he, SELF united, is fixed on Me, the highest Path.",
+      "printedPages": [
+        108
+      ],
+      "sourceLeaves": [
+        118
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-19": {
+      "sourceSha256": "913b39125818c2897f539f9a56f1d88f8180fbe53364782dd415a8806ab42e64",
+      "text": "At the close of many births the man full of wisdom cometh unto Me; “Vâsudeva is all.” saith he, the Mahâtmâ, very difficult to find.",
+      "printedPages": [
+        108,
+        109
+      ],
+      "sourceLeaves": [
+        118,
+        119
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p109: A name of Shrî Krishna, as the son of Vasudeva. Quoted sentence ends with period inside quotation marks followed by lowercase “saith” in print."
+    },
+    "gita-7-20": {
+      "sourceSha256": "f4a04a206d98429317a3fdee668d3ac1494f6c08516444949ad195c097f2cbd9",
+      "text": "They whose wisdom hath been rent away by desires go forth to other Shining Ones, resorting to various external observances, according to their own natures.",
+      "printedPages": [
+        109
+      ],
+      "sourceLeaves": [
+        119
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Historical “Shining Ones” for devatâs, not a separate modern theological claim."
+    },
+    "gita-7-21": {
+      "sourceSha256": "41dd2e6d37ae41986be6a72760d5097957665db3fb56c6c6cdbd84caddd92eaa",
+      "text": "Any devotee who seeketh to worship with faith any such aspect, I verily bestow the unswerving faith of that man.",
+      "printedPages": [
+        109
+      ],
+      "sourceLeaves": [
+        119
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Print श्रद्धयाऽर्चितुमिच्छति versus canonical श्रद्धयार्चितुमिच्छति (avagraha)."
+    },
+    "gita-7-22": {
+      "sourceSha256": "b583fff84ff132bceac3e1d2ce5e1070289a671bfb534c791faf441642aec313",
+      "text": "He endowed with that faith, seeketh the worship of such a one, and from him he obtaineth his desires, I verily decreeing the benefits;",
+      "printedPages": [
+        109,
+        110
+      ],
+      "sourceLeaves": [
+        119,
+        120
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-23": {
+      "sourceSha256": "271d6bf5260fc081905198a398d26214a1ebe1088565debdfe0334cc93169bf6",
+      "text": "Finite indeed the fruit that belongeth to those who are of small intelligence. To the Shining Ones go the worshippers of the Shining Ones, but my devotees come unto Me.",
+      "printedPages": [
+        110
+      ],
+      "sourceLeaves": [
+        120
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-24": {
+      "sourceSha256": "ca942d4ee49e800d61b1354cec5d904789afe5b44f8623930d8f8d527132a8b2",
+      "text": "Those devoid of Reason think of Me, the unmanifest, as having manifestation, knowing not My supreme nature, imperishable, most excellent.",
+      "printedPages": [
+        110
+      ],
+      "sourceLeaves": [
+        120
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnote p110: Buddhi. Print व्यक्तिमापन्नं versus canonical व्यक्ितमापन्नं (canonical vowel sign order)."
+    },
+    "gita-7-26": {
+      "sourceSha256": "455cfd996ce1942d5e87a3a84e371fc2854d7f24edcea14853e84931c8ff3e32",
+      "text": "I know the beings that are past, that are present, that are to come, O Arjuna, but no one knoweth Me.",
+      "printedPages": [
+        111
+      ],
+      "sourceLeaves": [
+        121
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-27": {
+      "sourceSha256": "60f6055d2929216217da1722e3b146d959df4471652f850c60dec17c2b547e4f",
+      "text": "By the delusion of the pairs of opposites, sprung from attraction and repulsion, O Bhârata, all beings walk this universe wholly deluded, O Parantapa.",
+      "printedPages": [
+        111
+      ],
+      "sourceLeaves": [
+        121
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Print सम्मोहं versus canonical संमोहं (nasal orthography). The historical rendering of सर्गे as “walk this universe” is interpretive."
+    },
+    "gita-7-28": {
+      "sourceSha256": "082c7c04683d0c5287d12628680da0531899f7a259f55998511c73cf1d096167",
+      "text": "But those men of pure deeds, in whom sin is come to an end, they, freed from the delusive pairs of opposites, worship Me, steadfast in vows.",
+      "printedPages": [
+        111,
+        112
+      ],
+      "sourceLeaves": [
+        121,
+        122
+      ],
+      "reviewId": "besant-1922-chapter-7"
+    },
+    "gita-7-30": {
+      "sourceSha256": "40b7fc57be19cbb9a84c7f97739e941aae9251915a61c31b3029602382bf8a1d",
+      "text": "They who know Me as the knowledge of the elements, as that of the Shining Ones, and as that of the Sacrifice, they harmonised in mind, know Me verily even in the time of forthgoing.",
+      "printedPages": [
+        112
+      ],
+      "sourceLeaves": [
+        122
+      ],
+      "reviewId": "besant-1922-chapter-7",
+      "editionNote": "Footnotes p112: These six terms are: Brahman, Adhyâtma, Karma, Adhibhûta, Adhidaiva, Adhiyajña. Death—going forth from the body. Colophon separate on printed p113: THE YOGA OF DISCRIMINATIVE KNOWLEDGE; not a numbered verse."
+    }
+  }
+}

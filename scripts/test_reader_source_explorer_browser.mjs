@@ -13,7 +13,7 @@ await new Promise((resolve,reject)=>{
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:'+port+'/devotional/';
 const route='reader/source-explorer/';
-const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","katha-upanishad","kaushitaki-upanishad-cowell-1861","kena-upanishad","kena-upanishad-muller-1879","mahabharata","maitri-upanishad-muller-1884","manache-shlok","mundaka-upanishad","narayana-upanishad","paduka-panchaka","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","sanatsujatiya-telang-1882","shvetashvatara-upanishad","shvetashvatara-upanishad-muller-1884","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
+const expectedEditions=["adhyatma-ramayanam-kilippattu","aitareya-upanishad","ashtavakra-gita","atharvaveda-paippalada","bhagavad-gita","brahma-sutra","devi-mahatmya","gunamala","hanuman-chalisa","hatha-yoga-pradipika","isha-upanishad","kaivalya-upanishad","kaivalya-upanishad-aiyar-1914","katha-upanishad","kaushitaki-upanishad-cowell-1861","kena-upanishad","kena-upanishad-muller-1879","mahabharata","maitri-upanishad-muller-1884","manache-shlok","mundaka-upanishad","narayana-upanishad","paduka-panchaka","patanjali-yoga-sutras","prashna-upanishad","ramcharitmanas","sanatsujatiya-telang-1882","shvetashvatara-upanishad","shvetashvatara-upanishad-muller-1884","taittiriya-upanishad","tiruppavai","valmiki-ramayana","yajnavalkya-smriti","yamuna-catuhshloki","yamuna-stotraratna"];
 try {
   for (const [width,javaScriptEnabled] of [[320,true],[768,true],[390,false]]) {
     const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled,serviceWorkers:'block'});
@@ -98,7 +98,7 @@ try {
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
-      /English: 145 of 701 passages reviewed/);
+      /English: 582 of 701 passages reviewed/);
     assert.match(await p.locator('[data-reader-edition="hanuman-chalisa"] [data-reader-edition-status]').textContent(),
       /No reviewed translation hosted/);
     await p.getByRole('link',{name:/Source Explorer: editions, credits and reuse/}).click();

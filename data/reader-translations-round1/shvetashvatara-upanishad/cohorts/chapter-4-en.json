@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "book": "shvetashvatara-upanishad",
+  "language": "en",
+  "sourceSha256": "3edb71dc0f8d58f5cb7979b1dc786a07f53944d931088fdcbf0be672b2847bd2",
+  "status": "reviewed",
+  "reviewId": "muller-1884-chapter-4",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/shvetashvatara-chapter-4-english/",
+    "rightsNote": "Owner-approved partial historical public-domain translation, Max Müller 1884, Chapter 4; edition notes preserve distinct source traditions. Not independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceBook": "shvetashvatara-upanishad-muller-1884",
+    "sourceBookSha256": "04bc775ce656223d265c0bf439b6c572a2c932f1e58741f55cc913bfbbc44e3d",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sanskritEdition": "Bombay Nirnaya Sagara Press 1917"
+  },
+  "translations": {
+    "shvetashvatara-upanishad-1917-4-2": {
+      "sourceSha256": "7d0c014b52142aee726f52c3bc2d07268e6c2e5853442f25395fe4de27c56e7d",
+      "text": "That (Self) indeed is Agni (fire), it is Âditya (sun), it is Vâyu (wind), it is *K*andramas (moon); the same also is the starry firmament, it is Brahman (Hira*n*yagarbha), it is water, it is Pra*g*âpati (Virâ*g*).",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-2",
+      "historicalTextSha256": "57c09eeae81f3a1ec04dcc8d40fbde78cfc1c49add12bfd0a62298fdea01ef3b",
+      "printedPages": [
+        249,
+        249
+      ],
+      "sourceLeaves": [
+        307,
+        307
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Agni, Āditya, Vāyu, moon, śukra, Brahman, water and Prajāpati are eight corresponding designations. P249 n4 specifically describes “starry firmament” for śukra, Hiraṇyagarbha for Brahman and Virāj for Prajāpati as Śaṅkara’s explanation, not necessarily literal equivalents. They are retained explicitly as historical glosses and are not substitutions in the original.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-3": {
+      "sourceSha256": "e81d1d53d1a4afb6ed36106c3c9ae5b76af987bf35e950f676fd05e87c5b2986",
+      "text": "Thou art woman, thou art man; thou art youth, thou art maiden; thou, as an old man, totterest along on thy staff; thou art born with thy face turned everywhere.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-3",
+      "historicalTextSha256": "0a6d2f44be2c2ffaf20f0eb4607aef1ad6910d73a5cbcd82f89d1585000465b4",
+      "printedPages": [
+        249,
+        249
+      ],
+      "sourceLeaves": [
+        307,
+        307
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Woman/man, youth/maiden, old man with staff, born with faces in all directions correspond. P249 n5 discusses vañkayasi versus vañkasi; current वंचसि agrees with the latter. Historical “totterest” is a lexical reading.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-4": {
+      "sourceSha256": "ad379b9e95f450567f7799bdb8c8902e54a8eb6c3b1045f2e6e69ced18d80432",
+      "text": "Thou art the dark-blue bee, thou art the green parrot with red eyes, thou art the thunder-cloud, the seasons, the seas. Thou art without beginning, because thou art infinite, thou from whom all worlds are born.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-4",
+      "historicalTextSha256": "a0ce9a584813d0f4e3d107a3f049e91a0105623f195bdc3295e17739781f5068",
+      "printedPages": [
+        249,
+        250
+      ],
+      "sourceLeaves": [
+        307,
+        308
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Blue/dark insect, green red-eyed creature, lightning-bearing entity, seasons, seas, beginningless and all worlds born from the pervasive being correspond. “Bee,” “parrot” and “thunder-cloud” narrow the general current pataṅga, harita-lohitākṣa and taḍid-garbha images; preserve as historical renderings, not specific biological identifications. P250 n1 notes shifts of grammatical gender.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-6": {
+      "sourceSha256": "c77fe8206ffbeb1ea2a70477809cc8a4b28cb4473fbe9d04c074a6950deaad5e",
+      "text": "Two birds, inseparable friends, cling to the same tree. One of them eats the sweet fruit, the other looks on without eating.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-6",
+      "historicalTextSha256": "350273f74f428dd8a41ecd0f7ca91fb67019dc680abf4775aa50d570a14e317c",
+      "printedPages": [
+        251,
+        251
+      ],
+      "sourceLeaves": [
+        309,
+        309
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Two birds, joined companions, same tree, one eats sweet fruit and other watches without eating correspond. “Fruit” generalizes pippala and “inseparable” interprets sayujā; p251 n1 notes this passage also appears in Muṇḍaka 3.1. Different textual traditions are not merged.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-7": {
+      "sourceSha256": "235eddba11df044a38839666966e54d651766ecec3ec4924f64919cc241617c8",
+      "text": "On the same tree man sits grieving, immersed, bewildered, by his own impotence (an-î*s*â). But when he sees the other lord (î*s*a) contented, and knows his glory, then his grief passes away.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-7",
+      "historicalTextSha256": "b8e6944bea863d78107e6f730ddbdbd26061d2b351240901f5becb7fbed9bdbb",
+      "printedPages": [
+        251,
+        251
+      ],
+      "sourceLeaves": [
+        309,
+        309
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "On the same tree, an immersed, grieving, bewildered person through powerlessness; seeing the other lord and splendour, free of grief correspond. Historical “contented” for juṣṭa and “knows” for the seeing of glory are specific interpretive choices. The source relation with 4.6 remains the same; no new identity or doctrinal proof asserted.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-8": {
+      "sourceSha256": "9b95fc99b0b9cf982606e724fe0fdcc27fd48a72e01a284667e812e452ac3051",
+      "text": "He who does not know that indestructible being of the *Ri*g-veda, that highest ether-like (Self) wherein all the gods reside, of what use is the *Ri*g-veda to him? Those only who know it, rest contented.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-8",
+      "historicalTextSha256": "6a19c07cfb524761e053b6df5a26e3ba9331f56fe358a66625ab28dca273dab7",
+      "printedPages": [
+        251,
+        251
+      ],
+      "sourceLeaves": [
+        309,
+        309
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Imperishable, highest space, all gods dwelling there, question about what a person without that knowledge will do with Vedic verse, and knowledgeable ones dwelling together correspond broadly. P251 n2 expressly construes ṛcaḥ as genitive singular, but recognizes possible nominative plural; adopts Śaṅkara’s Paramātman interpretation of akṣara rather than Om. “Rig-Veda,” “ether-like Self,” and “rest contented” are historical choices, not uniquely literal readings.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-10": {
+      "sourceSha256": "60d9ceac60b1c9e91aa1c0d29acf99146da6f18d52d7cb19646e37e2ddae0995",
+      "text": "Know then Prak*ri*ti (nature) is Mâyâ (art), and the great Lord the Mâyin (maker); the whole world is filled with what are his members.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-10",
+      "historicalTextSha256": "1f247d9f922d9925f4a929872005c85a3f3cf58fa69e74fd03dae90024fd5e39",
+      "printedPages": [
+        252,
+        252
+      ],
+      "sourceLeaves": [
+        310,
+        310
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Māyā as Prakṛti, Māyin as great Lord and entire world pervaded by his members correspond. Historical “art” for māyā and “maker” for māyin reflect the explicit terminology discussion in p251 n3, which acknowledges the illusion/appearance sense too. Do not reduce either doctrine to one universal English definition.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-11": {
+      "sourceSha256": "c3003bc1cfbf95bb65b083201c9e43da3ac346bf8bdc9fd13c7bfc0d56548af4",
+      "text": "If a man has discerned him, who being one only, rules over every germ (cause), in whom all this comes together and comes asunder again, who is the lord, the bestower of blessing, the adorable god, then he passes for ever into that peace.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-11",
+      "historicalTextSha256": "412b2f25dec5a2590aae5400eb16f4a34185e071b811cad87a5004db58a4f4fb",
+      "printedPages": [
+        252,
+        252
+      ],
+      "sourceLeaves": [
+        310,
+        310
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "One presiding over each origin/womb, everything combined and dispersed in him, lord, bestower of blessing, deity to be praised, knowledge yielding ultimate peace correspond. “Germ (cause)” is historical rendering of yoni. No source substitution.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-14": {
+      "sourceSha256": "25ad9f5f1d09b78e48440f1d4c04d2058e5aab0ad275a33cc8d20c72adbf4c84",
+      "text": "He who has known him who is more subtile than subtile, in the midst of chaos, creating all things, having many forms, alone enveloping everything, the happy one (*S*iva), passes into peace for ever.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-14",
+      "historicalTextSha256": "cf4815ca6ff99137d101884fe77cd63abb38b794c940428f6e41730749afdf58",
+      "printedPages": [
+        252,
+        252
+      ],
+      "sourceLeaves": [
+        310,
+        310
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "More subtle than subtle, in midst of tangled/chaotic state, maker of universe, many forms, one enveloper, knowing Śiva and attaining lasting peace correspond. “Chaos” interprets kalila, “happy one” interprets Śiva, and p252 n5 cross-refers 3.7. Keep historical interpretation.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-15": {
+      "sourceSha256": "b7ead33daf047bf6c26775c0a2d20eaa8bf3ff1211dc5a95fc88fa693f0ace45",
+      "text": "He also was in time the guardian of this world, the lord of all, hidden in all beings. In him the Brahmarshis and the deities are united, and he who knows him cuts the fetters of death asunder.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-15",
+      "historicalTextSha256": "ac3a19ebb53ccd5a2343345df9f95a7dd7bd09c90a6e6ae0e38fa85ace5490a3",
+      "printedPages": [
+        253,
+        253
+      ],
+      "sourceLeaves": [
+        311,
+        311
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "World’s protector in time, ruler of universe, hidden in all beings, Brahmarṣis and gods united in him, knowing him cuts bonds of death correspond. Historical past “was in time” follows Śaṅkara’s former-age interpretation, p253 n1; n2 explains union through finding essence in Brahman. These glosses remain explicitly noted and do not change the current tense/phrasing.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-16": {
+      "sourceSha256": "6ccf8d4496a7521ec179ec4ecf34d2841ede9d2bf2040327ff7bd9b2c1a9266c",
+      "text": "He who knows *S*iva (the blessed) hidden in all beings, like the subtile film that rises from out the clarified butter, alone enveloping everything,—he who knows the god, is freed from all fetters.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-16",
+      "historicalTextSha256": "266f6ff9d51f851777c8e3d8b42e723e96da9033b790c227150b51983f96bf51",
+      "printedPages": [
+        253,
+        253
+      ],
+      "sourceLeaves": [
+        311,
+        311
+      ],
+      "sanskritPrintedPages": [
+        124
+      ],
+      "editionNote": "Śiva hidden in all creatures, exceedingly subtle comparison to a layer from clarified butter, sole enveloper and knowledge freeing all bonds correspond. P253 n3 notes a modernized simile of cream from milk; English actually retains clarified butter and subtle film. Do not replace the printed comparison.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-19": {
+      "sourceSha256": "0ace74fb3bcb7865d2a1290d905241c6dbfb8cca1452916570b532d2731f5917",
+      "text": "No one has grasped him above, or across, or in the middle. There is no image of him whose name is Great Glory.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-19",
+      "historicalTextSha256": "b8dc8469d04949253e1882bddb69e7cfcfa16a0fb2f9fa8ab4c2c3ef4acca31c",
+      "printedPages": [
+        253,
+        253
+      ],
+      "sourceLeaves": [
+        311,
+        311
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "No grasp above, across or middle; no प्रतिमा image/likeness of Great Glory correspond. P253 n9 cites Muir and Maitrī 6.17. This is historical translation of an identified scriptural passage, not a new prescription about contemporary religious practice.",
+      "reviewId": "muller-1884-chapter-4"
+    },
+    "shvetashvatara-upanishad-1917-4-20": {
+      "sourceSha256": "97c9613f836bc12bd76e945a69dee8c41b6fd1870a6b6b559884a2dbe089115a",
+      "text": "His form cannot be seen, no one perceives him with the eye. Those who through heart and mind know him thus abiding in the heart, become immortal.",
+      "historicalPassageId": "shvetashvatara-upanishad-muller-1884-4-20",
+      "historicalTextSha256": "d7b7f32d394472b0d12f39fb44d4d6b91f419f0b0f36126ca7bcfffbf559cf95",
+      "printedPages": [
+        253,
+        254
+      ],
+      "sourceLeaves": [
+        311,
+        312
+      ],
+      "sanskritPrintedPages": [
+        125
+      ],
+      "editionNote": "Form not visible, no seeing with eyes, understanding him in heart through heart and mind, immortality correspond. P253 n10 lists manuscript B variant with manīṣā and A variant with hṛdi/hṛdistham; original current हृदा हृदिस्थं मनसा is preserved and the main English’s two faculties correspond. English verse bridges pp253–254.",
+      "reviewId": "muller-1884-chapter-4"
+    }
+  }
+}
