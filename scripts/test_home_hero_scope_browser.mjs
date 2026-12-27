@@ -106,7 +106,7 @@ try{
    await z.p.route("**/hdc-home-hero-motion.js",async r=>{
     const response=await r.fetch(),src=await response.text();
     const clock="if(cloudPhase)gl.uniform1f(cloudPhase,(t%28)*tau/28);";
-    const draw="gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},";
+    const draw="gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return !gl.isContextLost()&&gl.getError()===gl.NO_ERROR;},";
     assert.equal(src.split(clock).length,2,"exact independent cloud clock");
     assert.equal(src.split(draw).length,2,"exact framebuffer draw entry");
     const probe=`if(cloudPhase&&window.__cloudRequest&&scene===window.__cloudRequest.expected&&!!noonTexture===window.__cloudRequest.noon&&window.__cloudRequest.token!==window.__cloudFrame?.token){
@@ -119,7 +119,7 @@ try{
       window.__cloudFrame={token:window.__cloudRequest.token,scene,noon:!!noonTexture,
         sky:grab(.67,.89,.19,.34),pinned:grab(.15,.28,.18,.30),error:gl.getError()};
      }`;
-    await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??t)%28)*tau/28);").replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);"+probe+"return true;},")});
+    await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??t)%28)*tau/28);") .replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);const valid=!gl.isContextLost()&&gl.getError()===gl.NO_ERROR;if(!valid)return false;"+probe+"return valid;},")});
    });
    await z.start();
    const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
@@ -159,6 +159,55 @@ try{
    await z.done();
   }
  }
+ // Actual WebGL context loss and restoration: native art must remain visible
+ // while resource handles are invalid. The recovered canvas must be a new,
+ // successfully rendered generation, not the restored context's stale objects.
+ for(const [path,width] of [["#welcome",390],["welcome/",1440]]){
+  const z=await page(path,{viewport:{width,height:920}});
+  await z.p.addInitScript(()=>{
+   Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});
+   const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T04:00:00+05:30");
+   window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}};
+  });
+  await z.start();
+  const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
+  await art.scrollIntoViewIfNeeded();
+  await z.p.waitForFunction(()=>!!document.querySelector(".hdc-sky-grade-canvas:not([hidden])")&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])"));
+  await z.p.evaluate(()=>{
+   const canvas=document.querySelector(".hdc-sky-grade-canvas:not([hidden])");
+   const gl=canvas.getContext("webgl"),ext=gl.getExtension("WEBGL_lose_context");
+   if(!ext)throw Error("WebGL context loss fixture unavailable");
+   window.__homeLostCanvas=canvas;window.__homeLoss=ext;window.__homeDidLose=false;
+   canvas.addEventListener("webglcontextlost",()=>window.__homeDidLose=true,{once:true});
+   ext.loseContext();
+  });
+  await z.p.waitForFunction(()=>window.__homeDidLose&&document.querySelector(".hdc-sky-grade-canvas")?.hidden&&document.querySelector(".hdc-river-texture-canvas")?.hidden);
+  assert.equal(await art.locator("img").first().evaluate(i=>i.naturalWidth>0&&i.getClientRects().length>0),true,"native source art retained");
+  await z.p.evaluate(()=>window.__homeLoss.restoreContext());
+  await z.p.waitForFunction(()=>{const next=document.querySelector(".hdc-sky-grade-canvas");return next&&next!==window.__homeLostCanvas&&!next.hidden&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])");});
+  assert.equal(await art.locator(".hdc-sky-grade-canvas").count(),1);
+  assert.equal(await art.locator(".hdc-river-texture-canvas").count(),1);
+  // Normal resize should retain the old valid generation until replacement.
+  await z.p.setViewportSize({width:width===390?430:1280,height:920});
+  await z.p.waitForFunction(()=>!!document.querySelector(".hdc-sky-grade-canvas:not([hidden])")&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])"));
+  await z.p.emulateMedia({reducedMotion:"reduce"});
+  await z.p.waitForFunction(()=>!document.querySelector(".hdc-hero-light[data-running]"));
+  await z.done();
+ }
+ const noGl=await page("#welcome");
+ await noGl.p.addInitScript(()=>{
+  const get=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(type,...args){
+   if(type==="webgl"||type==="experimental-webgl")return null;
+   return get.call(this,type,...args);
+  };
+ });
+ await noGl.start();const fallback=noGl.p.locator("#welcome .ghat-home-frame figure");
+ await fallback.scrollIntoViewIfNeeded();
+ await noGl.p.waitForFunction(()=>document.querySelector(".hdc-sky-grade-canvas")?.hidden&&document.querySelector(".hdc-moon-phase-note")?.dataset.moonInstant);
+ assert.equal(await fallback.locator("img").first().evaluate(i=>i.naturalWidth>0&&i.getClientRects().length>0),true);
+ assert.equal(await fallback.locator(".hdc-river-texture-canvas:not([hidden])").count(),0);
+ await noGl.done();
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});
