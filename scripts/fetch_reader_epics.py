@@ -3,14 +3,17 @@
 Fetches the published Library reader data and exact Wikisource revisions pinned
 in the committed Ramayana database. Resume-safe; review source/output hashes
 after running import_reader_epics.py. No credentials or insecure TLS required.
+Run: uv run --no-project --python 3.14.11 python scripts/fetch_reader_epics.py
 """
 import hashlib,json,time,urllib.parse,urllib.request
 from pathlib import Path
+from http_runtime_guard import require_patched_http_runtime
 ROOT=Path(__file__).resolve().parent.parent
 TARGET=ROOT/'work/wiki-epics'
 AGENT='HDCReader/1.0 (https://github.com/ashishbharani/devotional)'
 
 def fetch(url):
+    require_patched_http_runtime()
     request=urllib.request.Request(url,headers={'User-Agent':AGENT})
     for attempt in range(4):
         try:
