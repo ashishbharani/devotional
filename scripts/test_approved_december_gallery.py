@@ -48,7 +48,9 @@ class ApprovedGallery(unittest.TestCase):
             detail = generated[f"tools/art-gallery/{slug}/index.md"]
             self.assertIn(f"../index.md#gallery-card-{slug}", detail)
             self.assertIn(f"/deity-gallery/{selected}-1254.webp", detail)
-            self.assertIn("Owner-approved AI-generated devotional illustration", detail)
+            self.assertIn("Devotional illustration.", detail)
+            self.assertIn("../../../disclaimer.md", detail)
+            self.assertNotIn("Owner-approved AI-generated devotional illustration", detail)
             if slug != VENK:
                 self.assertEqual(detail.count("<figure"), 1)
                 self.assertNotIn('data-gallery-edition="original"', detail)
