@@ -207,6 +207,60 @@ export class SearchEngine {
     return { query: core, language };
   }
 
+  // Last-resort, whole-title spelling recovery. Exact and existing positive
+  // results retain their original ranking, including identity relationships.
+  // Use at most two smallest exact-token postings, not fuzzy posting unions.
+  recoverTitle(full, filters, intent) {
+    if (filters.literal || !full || full.length > 180 || this.titleRows.has(full) || this.aliases.has(full)) return [];
+    const words = full.split(' ');
+    if (words.length < 2 || words.length > 20 || !words.some(word => /^[a-z]{4,}$/.test(word))) return [];
+    const anchor = word => /^[a-z]{3,}$/.test(word) || /^\d+$/.test(word);
+    const anchors = [...new Set(words.filter(anchor))]
+      .map(word => this.index.postings[word]).filter(Array.isArray)
+      .sort((a, b) => a.length - b.length).slice(0, 2);
+    const rows = new Set();
+    for (const list of anchors) {
+      if (list.length > 4096) continue;
+      for (const row of list) rows.add(row);
+    }
+    const titles = new Set(), recovered = [];
+    for (const row of rows) {
+      const title = this.titles[row];
+      if (Math.abs(title.length - full.length) > 1) continue;
+      const other = title.split(' ');
+      if (other.length !== words.length) continue;
+      const changed = [];
+      for (let i = 0; i < words.length; i++) if (words[i] !== other[i]) changed.push(i);
+      if (changed.length !== 1) continue;
+      const i = changed[0], before = words[i], after = other[i];
+      if (!/^[a-z]{4,}$/.test(before) || !/^[a-z]{5,}$/.test(after) || editDistance(before, after) !== 1) continue;
+      // The remaining words are exact context; never replace a known
+      // religious identity with a different name merely by edit distance.
+      if (!words.some((word, j) => j !== i && anchor(word))) continue;
+      let knownIdentity = false;
+      for (let start = Math.max(0, i - 7); start <= i && !knownIdentity; start++) {
+        for (let end = i + 1; end <= Math.min(words.length, start + 8); end++) {
+          if ((this.aliases.get(words.slice(start, end).join(' ')) || []).some(a => a.entity)) {
+            knownIdentity = true; break;
+          }
+        }
+      }
+      if (knownIdentity) continue;
+      const work = this.data.works[row];
+      if (filters.identity && !(this.index.entityWorks[filters.identity] || []).includes(row)) continue;
+      if (filters.category && this.data.places[work[5]][1] !== Number(filters.category)) continue;
+      if (filters.language !== undefined && filters.language !== '' && work[2] !== Number(filters.language)) continue;
+      if (filters.tier && work[4] !== filters.tier) continue;
+      if (filters.country && !this.facets.country.get(filters.country)?.has(row)) continue;
+      if (filters.form && !this.formMatches.get(phrase(filters.form))?.has(work[3])) continue;
+      if (intent?.language && !(' ' + this.recordedLanguages[work[2]] + ' ').includes(' ' + phrase(intent.language) + ' ')) continue;
+      titles.add(title);
+      recovered.push({ index: row, score: 400, titleSpellingRecovery: true, reason: 'Possible work-title match (one-letter spelling difference; review title)' });
+      if (titles.size > 8 || recovered.length > 32) return [];
+    }
+    return recovered;
+  }
+
   search(query, filters = {}) {
     const began = performance.now(), intent = filters.literal ? null : this.interpretIntent(query);
     const effectiveQuery = intent?.query ?? query;
@@ -289,6 +343,7 @@ export class SearchEngine {
         : child.has(index) ? 'Verified related devotional form' : nodeRows.has(index) ? 'Canonical section match' : 'Title, hierarchy or recorded metadata match';
       hits.push({ index, score, reason });
     }
+    if (!hits.length) hits.push(...this.recoverTitle(full, filters, intent));
     hits.sort((a, b) => b.score - a.score || a.index - b.index);
     const queryWords = parsed.words;
     const matchingNodeIds = new Set(nodeMatches.map(n => n.id));

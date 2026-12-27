@@ -132,7 +132,13 @@
             const work = service.compact.works[hit.index], place = service.compact.places[work[5]];
             const a = document.createElement('a');
             a.href = new URL(place[0], base).href;
-            a.textContent = work[0] + ' — ' + place[2];
+            if (hit.titleSpellingRecovery) {
+              const label = document.createElement('span');
+              label.textContent = 'Possible work-title match (one-letter spelling difference; review title)';
+              label.setAttribute('data-i18n', 'findPossibleTitle');
+              window.abpI18n?.setMessageText?.(label, 'findPossibleTitle');
+              a.append(label, ': ', work[0] + ' — ' + place[2]);
+            } else a.textContent = work[0] + ' — ' + place[2];
             suggestions.append(a);
           }
         } catch {

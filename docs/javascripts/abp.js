@@ -204,7 +204,7 @@
       return grouped;
     }
 
-    function row(w, i, {reason, workSources, matchingListings, reviewed}) {
+    function row(w, i, {reason, titleSpellingRecovery, workSources, matchingListings, reviewed}) {
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
       const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
       const [grp, form] = place[2].split(" › ");
@@ -248,7 +248,7 @@
       }).join('')}</ul></details>` : '';
       return (
         `<tr role="row"${recordAttrs}${workSources ? ' data-work-result' : ''}><td role="cell" class="n">${i + 1}</td>` +
-        `<th role="rowheader" scope="row" class="w">${workSources ? title + '<small>Original Awadhi</small>' : ''}${listen}${favourite}${readHere}<small class="abp-search-reason">${esc(reason)}</small></th>` +
+        `<th role="rowheader" scope="row" class="w">${workSources ? title + '<small>Original Awadhi</small>' : ''}${listen}${favourite}${readHere}<small class="abp-search-reason"${titleSpellingRecovery ? ' data-i18n="findPossibleTitle"' : ''}>${esc(reason)}</small></th>` +
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
