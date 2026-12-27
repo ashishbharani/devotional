@@ -371,6 +371,55 @@ test("Sankashti unresolved no-eligible and dual-moonrise cases are separate revi
   }
 });
 
+test("Chaitradi lunar era follows local Pratipada rather than Gregorian April or Purnimanta month", async () => {
+  // Independently published New Delhi day/observance dates; historical
+  // Dharma Sindhu skipped-Pratipada rule from reference in maintenance.
+  const dates = [
+    ["2017-03-27",2073,1938,"Durmukha"],
+    ["2017-03-28",2074,1939,"Hemalamba"], // skipped https://panchang.astrosage.com/festival/ugadi/ugadi?date=2017
+    ["2017-03-29",2074,1939,"Hemalamba"],
+    ["2026-03-18",2082,1947,"Vishvavasu"],
+    ["2026-03-19",2083,1948,"Parabhava"], // skipped https://www.drikpanchang.com/panchang/day-panchang.html?date=19/03/2026
+    ["2026-03-20",2083,1948,"Parabhava"],
+    ["2026-05-17",2083,1948,"Parabhava"],
+    ["2026-06-15",2083,1948,"Parabhava"],
+    ["2026-06-16",2083,1948,"Parabhava"],
+    ["2027-03-22",2083,1948,"Parabhava"],
+    ["2027-03-23",2083,1948,"Parabhava"], // https://www.drikpanchang.com/panchang/day-panchang.html?date=23/03/2027&geoname-id=1261481
+    ["2027-04-01",2083,1948,"Parabhava"],
+    ["2027-04-06",2083,1948,"Parabhava"], // https://www.drikpanchang.com/panchang/day-panchang.html?date=06/04/2027
+    ["2027-04-07",2084,1949,"Plavanga"], // https://www.drikpanchang.com/panchang/day-panchang.html?date=07/04/2027
+    ["2027-04-08",2084,1949,"Plavanga"],
+    ["2028-03-26",2084,1949,"Plavanga"], // https://www.drikpanchang.com/panchang/day-panchang.html?date=26/03/2028
+    ["2028-03-27",2085,1950,"Kilaka"], // https://www.drikpanchang.com/panchang/day-panchang.html?date=27/03/2028
+    ["2028-03-28",2085,1950,"Kilaka"],
+  ];
+  for (const [date, vikram, shaka, name] of dates) {
+    const pair = await Promise.all(["amanta","purnimanta"].map(convention=>calculatePanchangDay(date,settings(city("delhi"),convention))));
+    for (const day of pair) {
+      assert.equal(day.samvat.status,"calculated",date);
+      assert.equal(day.samvat.convention,"Chaitradi lunar",date);
+      assert.deepEqual([day.samvat.vikram,day.samvat.shaka,day.samvat.samvatsara],[vikram,shaka,name],date);
+      assert.ok(day.raw.samvat && day.sunriseTithi && day.masa && day.panchangaDay,date);
+    }
+    assert.deepEqual(pair[0].samvat,pair[1].samvat,date);
+    for (const key of ["sunrise","sunset","moonrise","moonset"]) assert.equal(pair[0][key]?.getTime(),pair[1][key]?.getTime(),date+" "+key);
+  }
+  for (const date of ["2017-03-28","2026-03-19"]) {
+    const day=await calculatePanchangDay(date,settings(city("delhi")));
+    assert.equal(day.sunriseTithi.index,29,date);
+    assert.equal(day.samvat.rule,"skipped-pratipada",date);
+    assert.equal(day.samvat.start,date);
+  }
+  for (const date of ["2029-03-15","2029-04-14","2029-10-15"]) for (const convention of ["amanta","purnimanta"]) {
+    const day = await calculatePanchangDay(date,settings(city("delhi"),convention));
+    assert.equal(day.samvat.status,"review",date);
+    assert.deepEqual([day.samvat.vikram,day.samvat.shaka,day.samvat.samvatsara],[null,null,null],date);
+    assert.match(day.samvat.reason,/intercalation/);
+    assert.ok(day.sunriseTithi && !day.error);
+  }
+});
+
 let passed = 0;
 for (const { name, run } of tests) {
   await run();

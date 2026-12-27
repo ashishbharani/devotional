@@ -294,8 +294,9 @@ function detailRows(result, location, convention) {
     ["Yoga sequence (sunrise to sunrise)", transitionSequence(result.yogaTransitions, location, result.date)],
     ["Karana at sunrise", result.sunriseKarana.name],
     ["Karana sequence (sunrise to sunrise)", transitionSequence(result.karanaTransitions, location, result.date)],
-    ["Vikram Samvat", result.samvat?.vikram],
-    ["Shaka Samvat", result.samvat?.shaka],
+    ["Vikram Samvat (Chaitradi lunar)", result.samvat?.vikram],
+    ["Shaka Samvat (Chaitradi lunar)", result.samvat?.shaka],
+    ["Chaitradi lunar era", result.samvat?.status === "review" ? `Unavailable: ${result.samvat.reason}` : null],
     ["Rahu Kalam", timeRange(result.rahuKalam, location, result.date)],
     ["Yamaganda", timeRange(result.yamaganda, location, result.date)],
     ["Gulika", timeRange(result.gulika, location, result.date)],
@@ -328,7 +329,7 @@ async function renderFull(root, state, isCurrent = () => true) {
   if (unsupportedDay(result)) { renderUnsupported(root, result); return; }
   renderCommon(root, result);
   const rows = detailRows(result, state.location, state.convention);
-  const additional = new Set(["Masa", "Calendar convention", "Vikram Samvat", "Shaka Samvat", "Rahu Kalam", "Yamaganda", "Gulika"]);
+  const additional = new Set(["Masa", "Calendar convention", "Vikram Samvat (Chaitradi lunar)", "Shaka Samvat (Chaitradi lunar)", "Chaitradi lunar era", "Rahu Kalam", "Yamaganda", "Gulika"]);
   renderRows(root.querySelector("[data-panchang-details]"), rows.filter(([label]) => !additional.has(label)));
   renderRows(root.querySelector("[data-panchang-additional]"), rows.filter(([label]) => additional.has(label)));
   const festivals = root.querySelector("[data-panchang-festivals]");
@@ -655,8 +656,8 @@ async function convertGregorian(root, state, current = () => true) {
   const result = await calculatePanchangDay(input.value, state);
   if (!current()) return;
   if (unsupportedDay(result)) { renderUnsupported(root, result); return; }
-  converterOutput(root, detailRows(result, state.location, state.convention).filter(([label]) => ["Gregorian date", "Vara / Weekday", "Tithi at sunrise", "Tithi sequence (sunrise to sunrise)", "Paksha", "Masa", "Calendar convention", "Nakshatra at sunrise", "Nakshatra sequence (sunrise to sunrise)", "Vikram Samvat", "Shaka Samvat"].includes(label)));
-  setStatus(root, "Date conversion complete.");
+  converterOutput(root, detailRows(result, state.location, state.convention).filter(([label]) => ["Gregorian date", "Vara / Weekday", "Tithi at sunrise", "Tithi sequence (sunrise to sunrise)", "Paksha", "Masa", "Calendar convention", "Nakshatra at sunrise", "Nakshatra sequence (sunrise to sunrise)", "Vikram Samvat (Chaitradi lunar)", "Shaka Samvat (Chaitradi lunar)", "Chaitradi lunar era"].includes(label)));
+  setStatus(root, result.samvat?.status === "review" ? "Astronomical date calculated; Chaitradi lunar era requires review." : "Date conversion complete.", result.samvat?.status === "review" ? "partial" : undefined);
 }
 
 async function convertHindu(root, state, current = () => true) {
@@ -678,6 +679,7 @@ async function convertHindu(root, state, current = () => true) {
   let checked = 0;
   let unavailableDates = 0;
   let skippedDates = 0;
+  let eraHeldDates = 0;
   setStatus(root, "Searching possible Gregorian dates…", "loading");
   const output = root.querySelector("[data-converter-output]");
   output.hidden = true;
@@ -696,6 +698,7 @@ async function convertHindu(root, state, current = () => true) {
     }
     if (!current()) return;
     if (unsupportedDay(result)) { unavailableDates += 1; checked += 1; if (checked % 20 === 0) await new Promise(resolve => setTimeout(resolve, 0)); continue; }
+    if (result.samvat?.status === "review") { eraHeldDates += 1; checked += 1; if (checked % 20 === 0) await new Promise(resolve => setTimeout(resolve, 0)); continue; }
     if (result.samvat?.vikram === year && result.masa.index === month && result.paksha === paksha && result.sunriseTithi.index === wantedTithi && result.masa.isAdhika === adhika) {
       matches.push({ value, result });
     }
@@ -711,7 +714,7 @@ async function convertHindu(root, state, current = () => true) {
   list.replaceChildren();
   if (!matches.length) {
     const item = document.createElement("li");
-    item.textContent = unavailableDates || skippedDates ? "No match in the calculated subset; some dates were unavailable or nonexistent, so the search is incomplete." : "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
+    item.textContent = unavailableDates || skippedDates || eraHeldDates ? "No match in the calculated subset; some dates were unavailable or nonexistent, so the search is incomplete." : "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
     list.append(item);
   } else {
     for (const match of matches) {
@@ -723,7 +726,7 @@ async function convertHindu(root, state, current = () => true) {
       list.append(item);
     }
   }
-  if (unavailableDates || skippedDates) setStatus(root, `${matches.length} matches in calculated dates; ${unavailableDates} sunrise-based dates unavailable${skippedDates ? `; ${skippedDates} nonexistent local civil dates` : ""}. Search incomplete.`, "partial");
+  if (unavailableDates || skippedDates || eraHeldDates) setStatus(root, `${matches.length} matches in calculated dates; ${unavailableDates} sunrise-based dates unavailable${skippedDates ? `; ${skippedDates} nonexistent local civil dates` : ""}${eraHeldDates ? `; ${eraHeldDates} Chaitradi lunar-era dates require review` : ""}. Search incomplete.`, "partial");
   else setStatus(root, matches.length === 1 ? "One matching date found." : `${matches.length} possible matching dates found. Hindu dates can be ambiguous across conventions and locations.`);
 }
 
