@@ -1,7 +1,7 @@
 """Fetch published reference facts for review; never approve or edit site data.
 
 Run manually, for example:
-  uv run python scripts/propose_festival_calendar_review.py --years 2031
+  uv run --no-project --python 3.14.11 python scripts/propose_festival_calendar_review.py --years 2031
 Only explicit published years/cities are accepted. No Panchang calculation or
 Gregorian date shifting is performed. Output stays under ignored work/.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
+from http_runtime_guard import require_patched_http_runtime
 
 
 SPECS = {
@@ -138,6 +139,7 @@ def fetch(item):
               "status": "unreviewed-proposal", "approval": False,
               "requiredReview": ["Actual source facts and regional/tradition scope", "Complete family endpoints, including overnight/Parana where relevant", "Conflicting sources and matching approved art direction"],
               "automaticActivation": False}
+    require_patched_http_runtime()
     try:
         request = Request(url, headers={"User-Agent": "HDC calendar source review/1.0"})
         with urlopen(request, timeout=40) as response:

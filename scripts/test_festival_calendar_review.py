@@ -46,7 +46,7 @@ class ReviewGuards(unittest.TestCase):
                 extract(page(body, "2028 Shivaratri for New Delhi, India"), "shivaratri", 2028, "New Delhi")
 
     def test_fetch_failure_is_unapproved_gap(self):
-        with patch("propose_festival_calendar_review.urlopen", side_effect=OSError("Synthetic offline failure")):
+        with patch("propose_festival_calendar_review.require_patched_http_runtime"), patch("propose_festival_calendar_review.urlopen", side_effect=OSError("Synthetic offline failure")):
             result=fetch(("onam", 2028))
         self.assertEqual(result["status"], "source-gap")
         self.assertFalse(result["approval"])
@@ -61,7 +61,7 @@ class ReviewGuards(unittest.TestCase):
             def geturl(self): return self.url
             def read(self, _): return page(card())
         response=Response()
-        with patch("propose_festival_calendar_review.urlopen", return_value=response):
+        with patch("propose_festival_calendar_review.require_patched_http_runtime"), patch("propose_festival_calendar_review.urlopen", return_value=response):
             result=fetch(("onam", 2028))
         self.assertEqual(result["status"], "unreviewed-proposal")
         self.assertFalse(result["approval"])
@@ -69,7 +69,7 @@ class ReviewGuards(unittest.TestCase):
         self.assertEqual(result["dateClaims"][0]["date"], "2028-02-29")
         for url in ["https://example.invalid/redirect", "http://www.drikpanchang.com/downgrade"]:
             response.url=url
-            with patch("propose_festival_calendar_review.urlopen", return_value=response):
+            with patch("propose_festival_calendar_review.require_patched_http_runtime"), patch("propose_festival_calendar_review.urlopen", return_value=response):
                 result=fetch(("onam", 2028))
             self.assertEqual(result["status"], "source-gap")
             self.assertEqual(result["dateClaims"], [])
