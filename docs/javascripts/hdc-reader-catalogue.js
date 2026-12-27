@@ -22,10 +22,16 @@
   // Preserve English source labels if an ICU language name is unavailable.
   function displayLanguage(code, locale) {
     const original = code === "awa" ? "Awadhi" : languages[code] || code;
-    if (locale === "en") return original;
+    if (locale === "en") return {name:original, lang:"en"};
     try {
-      return new Intl.DisplayNames([locale], {type:"language", fallback:"none"}).of(code) || original;
-    } catch (_) { return original; }
+      const names = new Intl.DisplayNames([locale], {type:"language", fallback:"none"});
+      const name = names.of(code);
+      // ICU may fallback to a different display locale for unsupported languages.
+      if (name && names.resolvedOptions().locale.split("-")[0] === locale.split("-")[0]) {
+        return {name, lang:locale};
+      }
+    } catch (_) { /* Use the authored English source label. */ }
+    return {name:original, lang:"en"};
   }
   let catalogueController;
   // Reuse explicitly saved marks; this panel does not record visits, create
@@ -190,14 +196,19 @@
         if (!form.isConnected) return;
         const locale = document.documentElement.lang || "en";
         for (const {option,code,reviewed} of dynamicOptions) {
-          let name = displayLanguage(code, locale);
+          const displayed = displayLanguage(code, locale);
+          let {name} = displayed;
+          option.dataset.languageNameLang = displayed.lang;
+          let optionLang = displayed.lang;
           if (code === "awa") {
-            name = window.abpI18n?.formatMessage?.("readerCatalogueAwadhiMixed", {language:name}) || name + " (including mixed texts)";
+            const mixed = window.abpI18n?.formatMessage?.("readerCatalogueAwadhiMixed", {language:name});
+            name = mixed || name + " (including mixed texts)";
+            optionLang = mixed ? locale : "en";
           }
           if (reviewed) message(option, "readerCatalogueAtLeastOneIn", "At least one in {language}", {language:name});
           else {
             option.textContent = name;
-            option.lang = locale !== "en" && name === (languages[code] || code) ? "en" : locale;
+            option.lang = optionLang;
           }
         }
       };

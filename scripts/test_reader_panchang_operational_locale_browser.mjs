@@ -27,6 +27,35 @@ const localeCodes=['hi','mr','gu','bn','pa','te','kn','ml','ta','en'];
 const label=(key,locale)=>section.values[locale][section.keys.indexOf(key)];
 const expected=(page,key,locale,args={})=>page.evaluate(({text,locale,args})=>
  text.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g,(_,n)=>typeof args[n]==='number'?new Intl.NumberFormat(locale).format(args[n]):String(args[n])),{text:label(key,locale),locale,args});
+// The catalogue intentionally preserves its authored English names when ICU
+// lacks a localized display name (or rejects an unsupported locale/code).
+// Independent expected source names; never use the product output as oracle.
+const sourceNames={sa:"Sanskrit",awa:"Awadhi",ta:"Tamil",mr:"Marathi",as:"Assamese",
+ ml:"Malayalam",en:"English",hi:"Hindi",gu:"Gujarati",bn:"Bengali",pa:"Punjabi",te:"Telugu",kn:"Kannada"};
+const expectedName=(page,locale,code)=>page.evaluate(({locale,code,original})=>{
+ if(locale!=="en") {
+  try {
+   const display=new Intl.DisplayNames([locale],{type:"language",fallback:"none"});
+   const name=display.of(code);
+   if(name&&display.resolvedOptions().locale.split("-")[0]===locale.split("-")[0])return {name,lang:locale};
+  }catch{}
+ }
+ return {name:original,lang:"en"};
+},{locale,code,original:sourceNames[code]||code});
+async function assertOptionLabels(page,language,translation,codes,reviewedCodes,locale) {
+ for(const [control,values,reviewed] of [[language,codes,false],[translation,reviewedCodes,true]]) {
+  for(const code of values.filter(c=>c&&c!=="some")){
+   const display=await expectedName(page,locale,code);
+   let name=display.name;
+   if(code==="awa") name=await expected(page,"readerCatalogueAwadhiMixed",locale,{language:name});
+   if(reviewed)name=await expected(page,"readerCatalogueAtLeastOneIn",locale,{language:name});
+   const option=control.locator('option[value="'+code+'"]');
+   assert.equal(await option.textContent(),name,locale+"/"+code+" exact option label");
+   assert.equal(await option.getAttribute("data-language-name-lang"),display.lang,locale+"/"+code+" name language");
+   assert.equal(await option.evaluate(e=>e.closest("[lang]")?.lang),reviewed||code==="awa"?locale:display.lang,locale+"/"+code+" effective option language");
+  }
+ }
+}
 const activeLocale=async(page,locale)=>{
  await page.waitForFunction(()=>window.abpI18n);
  await page.evaluate(async l=>{await window.abpI18n.ready;await window.abpI18n.applyLanguage(l);},locale);
@@ -106,15 +135,29 @@ async function reader(browser,width){
    assert.equal(await form.getByRole('button',{name:label('readerCatalogueClear',locale),exact:true}).count(),1);
    assert.equal(await resume.getByRole('list',{name:label('readerResumeList',locale),exact:true}).count(),1);
    assert.equal(await resume.getByRole('link',{name:label('readerResumeShelf',locale),exact:true}).count(),1);
-   if(locale!=='en'){
-    assert.equal(await language.locator('option[value="sa"]').textContent(),await page.evaluate(l=>new Intl.DisplayNames([l],{type:'language',fallback:'none'}).of('sa'),locale));
-    const reviewed=originalValues.find(code=>code&&code!=='some');
-    if(reviewed){
-     const languageName=await page.evaluate(({locale,code})=>new Intl.DisplayNames([locale],{type:'language',fallback:'none'}).of(code),{locale,code:reviewed});
-     assert.equal(await translation.locator('option[value="'+reviewed+'"]').textContent(),await expected(page,'readerCatalogueAtLeastOneIn',locale,{language:languageName}));
-    }
-   }
+   await assertOptionLabels(page,language,translation,codes,originalValues,locale);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  // Exercise partial ICU and exception paths independently of the host's ICU data.
+  for(const mode of ["missing","throw","foreign-locale"]){
+   await page.evaluate(mode=>{
+    window.__testOriginalDisplayNames=Intl.DisplayNames;
+    Intl.DisplayNames=class {
+     constructor(locales){this.locale=locales[0];if(mode==="throw")throw Error("synthetic unavailable ICU");}
+     of(){return mode==="missing"?undefined:"foreign language";}
+     resolvedOptions(){return {locale:mode==="foreign-locale"?"en":this.locale};}
+    };
+   },mode);
+   try {
+    await activeLocale(page,"hi");
+    await assertOptionLabels(page,language,translation,codes,originalValues,"hi");
+    assert.equal(await language.inputValue(),"sa");
+    assert.equal(await open.evaluate(e=>e===document.activeElement),true);
+    assert.deepEqual(await translation.locator("option").evaluateAll(els=>els.map(e=>e.value)),originalValues);
+   }finally{
+    await page.evaluate(()=>{Intl.DisplayNames=window.__testOriginalDisplayNames;delete window.__testOriginalDisplayNames;});
+    await activeLocale(page,"en");
+   }
   }
   assert.equal(seen.filter(u=>u.endsWith('/assets/saved-passages.json')).length,beforeIndex+1,'locale switching must not request passage index again');
   held.release();await message(page,resumeStatus,'readerResumeLinksUnavailable','en');
