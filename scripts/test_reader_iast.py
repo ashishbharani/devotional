@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 911
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1076
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):
@@ -104,3 +104,7 @@ for book in books:
                 assert f'<p class="hdc-verse notranslate" lang="{lang}" translate="no">{original}</p>' in body
 assert historical_english_emphases == {"kaushitaki-upanishad-cowell-1861":12, "shvetashvatara-upanishad-muller-1884":38, "sanatsujatiya-telang-1882":122, "maitri-upanishad-muller-1884":245, "kena-upanishad-muller-1879":5}
 print("PASS 11 IAST witnesses: 3,332 round-tripped passages, two exact-source holds, 43 opening/closing notes, hashed anchors and unchanged other scripts")
+
+# Independently validate newly approved historical Yoga parallels.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("test_reader_yoga1914.py")), run_name="__main__")

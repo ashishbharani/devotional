@@ -987,6 +987,23 @@ def aitareya_historical_context(pack, passage_id, dynamic=False):
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
+def yoga_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "patanjali-yoga-sutras"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'James Haughton Woods, 1914 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -996,7 +1013,7 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id) or mundaka_historical_context(pack, passage_id) or katha_historical_context(pack, passage_id) or prashna_historical_context(pack, passage_id) or taittiriya_historical_context(pack, passage_id) or aitareya_historical_context(pack, passage_id)
+            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id) or mundaka_historical_context(pack, passage_id) or katha_historical_context(pack, passage_id) or prashna_historical_context(pack, passage_id) or taittiriya_historical_context(pack, passage_id) or aitareya_historical_context(pack, passage_id) or yoga_historical_context(pack, passage_id)
             if historical:
                 rendered = esc(unit["text"])
                 if pack.get("book") in {"kena-upanishad", "shvetashvatara-upanishad"}:
@@ -1128,6 +1145,7 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
         translation_credit += prashna_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += taittiriya_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += aitareya_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += yoga_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
