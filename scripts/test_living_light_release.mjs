@@ -1,9 +1,10 @@
 /* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createReadStream, statSync, readdirSync, readFileSync } from "node:fs";
+import { createReadStream, statSync, readdirSync, readFileSync, mkdirSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
@@ -11,6 +12,15 @@ const build = resolve(process.env.HDC_SITE_DIR || "site");
 const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
+// Verify exact existing audio source, source silhouettes and approved shrine artwork.
+const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
+const ritualSource=readFileSync(resolve(build,"javascripts/living-light-ritual.js"),"utf8");
+assert.equal(digest(ritualSource.slice(ritualSource.indexOf("const shrineVoices="),ritualSource.indexOf("let showerGeneration="))),"9797126db6956016678e33a48f42ae10ddb09e8ed316be8d63c27f5179851d26");
+const silhouetteStart=ritualSource.indexOf("const area=");
+const silhouetteEnd=ritualSource.indexOf("});",ritualSource.indexOf("bells.push(",silhouetteStart))+3;
+assert.equal(digest(ritualSource.slice(silhouetteStart,silhouetteEnd)),"ae2a0fd795081779d196c995fcbe8e1186cdc6cb6371f12fedb5e20df9a9ba2a");
+assert.equal(digest(readFileSync(resolve(build,"assets/living-light/c143acafc1a27244.webp"))),"c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574");
+
 
 // Every route must retain valid TOC semantics, including the 33 previously
 // affected pages. Check final HTML rather than a hand-authored fixture.
@@ -278,9 +288,10 @@ try {
         await p.keyboard.press("Escape");
       }
       for (const key of ["darshan","find","library","reader","panchang"]) {
-        await p.locator('.tabs a[href="#'+key+'"]').click();
+        if(key==='library') await p.getByRole('link',{name:'Preview the Library hall',exact:true}).click();
+        else await p.locator('.tabs a[href="#'+key+'"]').click();
         await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,key);
-        assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),"#"+key);
+        assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),key==='library'?"./library/":"#"+key);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" "+mode+" "+key);
         if(['find','library','panchang'].includes(key)){
           const eyebrow=p.locator('#'+key+' .gal-copy > .eyebrow');
@@ -288,6 +299,23 @@ try {
           if(key==='panchang'&&mode==='soft')assert(await p.locator('#panchang .gal-copy > .archive-mark').evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'),`Readable calendar subtitle ${width}`);
         }
       }
+      const library=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Library",exact:true});
+      assert.equal(await library.getAttribute("href"),"./library/");
+      assert(await p.locator('[data-room-link="library"]').evaluateAll(es=>es.every(a=>new URL(a.href).pathname.endsWith('/library/')&&!a.hash)));
+      await library.press("Enter");
+      await p.waitForURL(base+"library/");
+      await p.locator('[data-hdc-library]').waitFor({state:'visible'});
+      assert.equal(await p.locator('.abp-book').count(),54,'canonical Library shelf inventory');
+      mkdirSync("work/visual-route-proof",{recursive:true});
+      await p.screenshot({path:"work/visual-route-proof/library-"+width+"-"+mode+".png"});
+      await p.goBack();
+      await p.waitForURL(base+"#panchang");
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='panchang');
+      await p.goForward();
+      await p.waitForURL(base+"library/");
+      await p.locator('[data-hdc-library]').waitFor({state:'visible'});
+      await p.goBack();
+      await p.waitForURL(base+"#panchang");
       const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
       assert.equal(await tools.getAttribute("href"),"./tools/");
       assert.equal(await tools.getAttribute("aria-current"),null);
@@ -340,13 +368,72 @@ try {
     assert(monthNav && location && monthNav.y<location.y && monthNav.y<800, `month controls before settings at ${width}px`);
     assert.equal(await p.locator(".sc-room-layout.sc-room-gateway").count(),0);
     assert.equal(await p.locator(".sc-room-layout .sc-room-rail .sc-rail-art").count(),1,"monthly scene is retained as a rail");
+    // The same top-level Library destination is authoritative from every
+    // representative standalone or deep route, on each tested viewport.
+    for(const path of ['find/','reader/','panchang/','tools/','reader/bhagavad-gita/chapter-1/','categories/01-deities-sub-deities-and-divine-forms/']){
+      await p.goto(base+path,{waitUntil:'domcontentloaded'});
+      const link=p.locator('a[data-living-room="library"]:visible').first();
+      assert.equal(await link.evaluate(a=>new URL(a.href).pathname),new URL(base+"library/").pathname);
+      await link.press("Enter");
+      await p.waitForURL(base+"library/");
+      await p.locator('[data-hdc-library]').waitFor({state:'visible'});
+      assert.equal(await p.locator('.abp-book').count(),54);
+    }
     assert.deepEqual(errors,[]);
     await p.close();
   }
+
+  // Real mobile/desktop framebuffer proof; do not paint unrelated shrine pixels.
+  mkdirSync("work/visual-route-proof",{recursive:true});
+  for(const width of [390,1440]){
+    const bell=await browser.newPage({viewport:{width,height:900},hasTouch:width<600,serviceWorkers:"block"});
+    const errors=[];bell.on("pageerror",e=>errors.push(e.message));
+    await bell.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await bell.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+    atRoomTop(await visibleShrine(bell),"bell framebuffer "+width);
+    const canvas=bell.locator("#original-bell");
+    assert.equal(await canvas.evaluate(c=>getComputedStyle(c).visibility),"hidden");
+    const shrinePixels=()=>bell.locator("#shrine-plate").evaluate(img=>{
+      const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
+      c.getContext("2d").drawImage(img,0,0);return c.toDataURL();
+    });
+    const baseline=await shrinePixels();
+    await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-neutral.png"});
+    await bell.evaluate(()=>{document.documentElement.removeAttribute("data-still");document.documentElement.removeAttribute("data-gentle-motion");ringOriginalBell();});
+    await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return getComputedStyle(c).visibility==="visible"&&c.dataset.swing?.split(",").length===4;});
+    const frame=await canvas.evaluate(c=>{
+      const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+      let outside=0,painted=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]){painted++;if(x>=220&&x<910)outside++;}
+      return {outside,painted,angle:c.dataset.swing.split(",").map(Number)};
+    });
+    assert.equal(frame.outside,0,"central non-bell area transparent");
+    assert(frame.painted>0&&frame.angle.length===4&&frame.angle.every(x=>Math.abs(x)<=.0321),JSON.stringify(frame));
+    await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-moving.png"});
+    await bell.evaluate(()=>document.documentElement.setAttribute("data-gentle-motion",""));
+    await bell.waitForFunction(()=>document.querySelector("#original-bell")?.dataset.swing?.split(",").every(x=>Math.abs(+x)<=.0096));
+    await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return getComputedStyle(c).visibility==="hidden"&&!c.dataset.swing;},undefined,{timeout:10000});
+    assert.equal(await shrinePixels(),baseline,"neutral/final shrine pixels exact");
+    await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-restored.png"});
+    await bell.evaluate(()=>{document.documentElement.setAttribute("data-still","");ringOriginalBell();});
+    assert.equal(await canvas.evaluate(c=>getComputedStyle(c).visibility),"hidden","still mode has no motion");
+    await bell.evaluate(()=>{document.documentElement.removeAttribute("data-still");ringOriginalBell();});
+    await bell.waitForFunction(()=>document.querySelector("#original-bell")?.dataset.swing);
+    await bell.locator('.tabs a[href="#find"]').click();
+    await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return !c.dataset.swing&&getComputedStyle(c).visibility==="hidden";});
+    assert.deepEqual(errors,[]);
+    await bell.close();
+    console.log("PASS source-preserving bell framebuffer, gentle/still motion and interruption",width,JSON.stringify(frame));
+  }
+
   const noJs = await browser.newPage({viewport:{width:320,height:740},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
   await noJs.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
   await noJs.goto(base,{waitUntil:"domcontentloaded"});
   const noScriptThumb=noJs.locator('.atlas-library .atlas-thumb img');await noScriptThumb.scrollIntoViewIfNeeded();assert.equal(await noScriptThumb.evaluate(async img=>{await img.decode();return img.naturalWidth;}),480,'Library tile works without JS');
+  await noJs.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Library",exact:true}).tap();
+  await noJs.waitForURL(base+"library/");
+  assert(await noJs.locator('[data-hdc-library]').isVisible());
+  await noJs.goBack();
+  await noJs.waitForURL(base);
   await noJs.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true}).tap();
   await noJs.waitForURL(base+"tools/");
   assert(await noJs.getByRole("navigation",{name:"Site tools",exact:true}).isVisible());

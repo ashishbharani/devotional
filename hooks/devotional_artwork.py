@@ -488,15 +488,16 @@ def deity_browse_controls(mode):
     return (
         f'<div class="hdc-practice dhc-art-filter dhc-deity-controls" data-deity-browser="{mode}"'
         + (' data-gallery-filter' if gallery else '') + ' hidden>'
-        '<label class="dhc-deity-search">Find a deity <input type="search" data-gallery-search autocomplete="off" '
+        + ('' if gallery else '<details class="dhc-deity-filter-disclosure"><summary>Search and filters</summary><div class="dhc-deity-filter-fields">')
+        + '<label class="dhc-deity-search">Find a deity <input type="search" data-gallery-search autocomplete="off" '
         'placeholder="e.g. Vishnu, Durga, Ganesha"></label>'
         f'<label>{"Artwork versions" if gallery else "Artwork availability"} <select data-gallery-versions>{versions}</select></label>'
         '<label>Deities per page <select data-browse-size><option value="10">10</option><option value="15" selected>15</option>'
         '<option value="25">25</option><option value="30">30</option><option value="50">50</option></select></label>'
         '<label>View <select data-browse-view><option value="thumbnails">Thumbnails</option><option value="list">List</option></select></label>'
         '<button type="button" data-gallery-reset>Clear filters</button>'
-        '<p data-gallery-count role="status"></p>'
-        + ('' if gallery else '<p class="dhc-deity-help">Thumbnails open each deity’s works. List shows all form links.</p>')
+        + ('' if gallery else '</div><p class="dhc-deity-help">Choose a deity image or name to expand its works and forms.</p></details>')
+        + '<p data-gallery-count role="status"></p>'
         + deity_browse_pager(mode, top=True) + '</div>'
     )
 

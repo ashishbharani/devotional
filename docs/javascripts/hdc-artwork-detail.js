@@ -12,6 +12,12 @@
   const categoryReturnKey = "dhc.deity.category.return.v1";
   let memoryCategoryReturn = null, pendingCategoryReturn = null;
   const categoryPath = path => path.endsWith("/categories/01-deities-sub-deities-and-divine-forms/");
+  function categoryDetailPath(path, detail) {
+    if(!categoryPath(path)||typeof detail!=="string")return false;
+    if(detail.startsWith(path)&&detail!==path)return true;
+    const gallery=path.replace(/categories\/01-deities-sub-deities-and-divine-forms\/$/,"tools/art-gallery/");
+    return detail.startsWith(gallery)&&/^[a-z0-9-]+\/$/.test(detail.slice(gallery.length));
+  }
   function readCategoryReturn() {
     try { return JSON.parse(sessionStorage.getItem(categoryReturnKey) || "null"); }
     catch (_) { return memoryCategoryReturn; }
@@ -148,7 +154,7 @@
     const group = link.closest('[data-deity-grid="category"] > .abp-group');
     if (group?.id && categoryPath(location.pathname)) {
       const url=new URL(link.href,location.href);
-      if(url.origin===location.origin && url.pathname.startsWith(location.pathname) && url.pathname!==location.pathname && /^deity-card-[a-z0-9-]+$/.test(group.id)) {
+      if(url.origin===location.origin && categoryDetailPath(location.pathname,url.pathname) && /^deity-card-[a-z0-9-]+$/.test(group.id)) {
         writeCategoryReturn({path:location.pathname,detail:url.pathname,id:group.id});
       }
     }
@@ -168,10 +174,12 @@
   function restoreCategoryCard() {
     const returning=pendingCategoryReturn;
     if(!returning || returning.path!==location.pathname || !categoryPath(location.pathname) ||
-       !/^deity-card-[a-z0-9-]+$/.test(returning.id||'') || !returning.detail?.startsWith(returning.path)) return;
+       !/^deity-card-[a-z0-9-]+$/.test(returning.id||'') || !categoryDetailPath(returning.path,returning.detail)) return;
     const card=document.getElementById(returning.id), controller=card && browseControllers.get(card.parentElement);
     if(!controller) return;
     controller.revealCard(card);
+    const disclosure=card.querySelector(".dhc-deity-disclosure");
+    if(disclosure)disclosure.open=true;
     pendingCategoryReturn=null;writeCategoryReturn(null);
     requestAnimationFrame(()=>{
       if(card.isConnected && location.pathname===returning.path){
@@ -200,7 +208,7 @@
     const prefsKey='dhc.deity.browser.v1.'+mode;
     let prefs={};
     try { const obj=JSON.parse(localStorage.getItem(prefsKey)||'{}');if(obj&&typeof obj==='object')prefs=obj; } catch (_) {}
-    const defaultView=()=> mode==='gallery' || matchMedia('(max-width:600px)').matches ? 'thumbnails' : 'list';
+    const defaultView=()=> 'thumbnails'; // image-first on every viewport; explicit saved list still works
     let chosenView=views.includes(prefs.view)?prefs.view:null;
     size.value=choices.includes(String(prefs.size))?String(prefs.size):'15';
     view.value=chosenView||defaultView();
@@ -277,10 +285,15 @@
     panel.hidden=false;
     // Reveal a deep-linked card before assigning thumbnail sources to the
     // default page. A return to page ten should not load page one's artwork.
-    const hash=/^#(gallery-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    const hash=(mode==='category'?/^#(deity-card-[a-z0-9-]+)$/:/^#(gallery-card-[a-z0-9-]+)$/).exec(location.hash)?.[1];
     const target=hash&&document.getElementById(hash);
     const categoryTarget=pendingCategoryReturn?.path===location.pathname&&document.getElementById(pendingCategoryReturn.id);
     if(!(target&&revealCard(target))&&!(categoryTarget&&revealCard(categoryTarget))) render();
+    if(mode==='category'&&target&&cards.includes(target))requestAnimationFrame(()=>{
+      if(target.isConnected&&location.hash==='#'+target.id){
+        target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+      }
+    });
   }
   function init() {
     const authored=authoredReturn();
@@ -373,7 +386,17 @@
       restoreGalleryCard();
     }
   });
-  window.addEventListener('hashchange', restoreGalleryCard);
+  window.addEventListener('hashchange', () => {
+    restoreGalleryCard();
+    const id=/^#(deity-card-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    if(!id||!categoryPath(location.pathname))return;
+    const card=document.getElementById(id), controller=card&&browseControllers.get(card.parentElement);
+    if(controller?.revealCard(card))requestAnimationFrame(()=>{
+      if(card.isConnected&&location.hash==='#'+id){
+        card.focus({preventScroll:true});card.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+      }
+    });
+  });
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else document.addEventListener('DOMContentLoaded', init, {once: true});
 })();

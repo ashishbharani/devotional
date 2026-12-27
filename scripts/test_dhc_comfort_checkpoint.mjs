@@ -22,7 +22,7 @@ const base="http://127.0.0.1:"+server.address().port+"/devotional/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 
 const reports=[];
-const fields=['#diya','#temple-bell','#offer-flowers','#sound','#screen-comfort',...['darshan','find','library','reader','panchang'].map(x=>'.tabs a[href="#'+x+'"]')];
+const fields=['#diya','#temple-bell','#offer-flowers','#sound','#screen-comfort',...['darshan','find','library','reader','panchang'].map(x=>x==='library'?'.tabs a[data-room-link="library"][href="./library/"]':'.tabs a[href="#'+x+'"]')];
 try{
  for(const width of [320,390,640,1440]){
    const p=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
