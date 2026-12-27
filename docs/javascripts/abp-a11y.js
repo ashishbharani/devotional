@@ -11,6 +11,8 @@
   const root = document.documentElement;
   let volatilePrefs = null;
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
+  const htmlText = (value) =>
+    String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function normalizePrefs(value) {
     const p = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
@@ -85,23 +87,23 @@
     dlg.className = "abp-a11y-dialog";
     dlg.setAttribute("aria-labelledby", "abp-a11y-title");
     dlg.innerHTML =
-      `<h2 id="abp-a11y-title">${t("readingAccessibility")}</h2>` +
+      `<h2 id="abp-a11y-title">${htmlText(t("readingAccessibility"))}</h2>` +
       '<label class="abp-a11y-toggle abp-easy-setting"><span>Easy Mode<small id="abp-easy-hint">Larger text, clearer contrast, wider spacing, and no decorative motion. Turn it off to restore your other choices.</small></span>' +
       `<input type="checkbox" role="switch" name="easy" aria-label="Easy Mode" aria-describedby="abp-easy-hint"${p.easy ? " checked" : ""}></label>` +
-      `<fieldset><legend>${t("textSize")}</legend><div class="abp-a11y-sizes">` +
+      `<fieldset><legend>${htmlText(t("textSize"))}</legend><div class="abp-a11y-sizes">` +
       SIZES.map(([v, label, nameKey], i) =>
-        `<label><input type="radio" name="abp-size" value="${v}" aria-label="${t(nameKey)}"${String(p.text || 0) === v ? " checked" : ""}>` +
+        `<label><input type="radio" name="abp-size" value="${v}" aria-label="${htmlText(t(nameKey))}"${String(p.text || 0) === v ? " checked" : ""}>` +
         `<span aria-hidden="true" style="font-size:${0.8 + i * 0.14}rem">${label}</span></label>`).join("") +
       "</div></fieldset>" +
-      `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-comfort aria-describedby="abp-comfort-hint">${t("comfortableReading")}</button></div>` +
-      `<p id="abp-comfort-hint">${t("comfortableReadingHint")}</p>` +
-      `<fieldset><legend class="abp-sr">${t("displayOptions")}</legend>` +
+      `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-comfort aria-describedby="abp-comfort-hint">${htmlText(t("comfortableReading"))}</button></div>` +
+      `<p id="abp-comfort-hint">${htmlText(t("comfortableReadingHint"))}</p>` +
+      `<fieldset><legend class="abp-sr">${htmlText(t("displayOptions"))}</legend>` +
       TOGGLES.map(([k, labelKey, hintKey]) =>
-        `<label class="abp-a11y-toggle"><span>${t(labelKey)}<small>${t(hintKey)}</small></span>` +
+        `<label class="abp-a11y-toggle"><span>${htmlText(t(labelKey))}<small>${htmlText(t(hintKey))}</small></span>` +
         `<input type="checkbox" role="switch" name="${k}"${p[k] ? " checked" : ""}></label>`).join("") +
       "</fieldset>" +
-      `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-reset>${t("reset")}</button>` +
-      `<button type="button" class="abp-btn abp-btn--big abp-btn--primary" data-close>${t("done")}</button></div>`;
+      `<div class="abp-a11y-actions"><button type="button" class="abp-btn abp-btn--big" data-reset>${htmlText(t("reset"))}</button>` +
+      `<button type="button" class="abp-btn abp-btn--big abp-btn--primary" data-close>${htmlText(t("done"))}</button></div>`;
 
     dlg.addEventListener("change", ({target}) => {
       if (target.name === "abp-size") saveChanges({text: Number(target.value)});
@@ -298,7 +300,7 @@
     syncSearchScrollFocus();
     document.querySelectorAll(".md-logo img, .md-header__button.md-logo img").forEach((i) => i.setAttribute("alt", ""));
     const drawer = document.querySelector('label.md-header__button[for="__drawer"]');
-    if (drawer && !drawer.querySelector(".abp-sr")) drawer.insertAdjacentHTML("beforeend", `<span class="abp-sr" data-i18n="menu">${t("menu")}</span>`);
+    if (drawer && !drawer.querySelector(".abp-sr")) drawer.insertAdjacentHTML("beforeend", `<span class="abp-sr" data-i18n="menu">${htmlText(t("menu"))}</span>`);
     document.querySelectorAll(".md-progress").forEach((p) => p.setAttribute("aria-hidden", "true"));
     // move focus to the new page's heading after instant navigation, so screen readers announce it
     const h1 = document.querySelector(".md-content h1");
@@ -317,7 +319,7 @@
       table.querySelectorAll("tbody th").forEach((h) => h.setAttribute("role", "rowheader"));
       table.querySelectorAll("td").forEach((c) => c.setAttribute("role", "cell"));
       table.querySelectorAll("td.is-empty").forEach((c) => {
-        c.innerHTML = `<span aria-hidden="true">—</span><span class="abp-sr" data-i18n="none">${t("none")}</span>`;
+        c.innerHTML = `<span aria-hidden="true">—</span><span class="abp-sr" data-i18n="none">${htmlText(t("none"))}</span>`;
       });
       if (document.getElementById("abp-yt-desc"))
         table.querySelectorAll("tbody th a[target=_blank]").forEach((a) => a.setAttribute("aria-describedby", "abp-yt-desc"));

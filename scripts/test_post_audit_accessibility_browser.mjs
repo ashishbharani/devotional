@@ -122,7 +122,61 @@ async function hitTest(locator,label,touch) {
   assert(r.w>=(touch?43.5:24)&&r.h>=(touch?43.5:24),label+" target size "+JSON.stringify(r));
   assert(r.points.every(Boolean),label+" unobscured central target "+JSON.stringify(r));
 }
+async function literalUiLabels(browser) {
+  const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block",reducedMotion:"reduce"});
+  const markup = '<b data-dhc-sink-probe>Literal & अक्षर</b>';
+  const attribute = '" data-dhc-sink-attr="';
+  const textKeys = new Set(["language","localTranslationScope","titleTransliterationNote","readingAccessibility","textSize","comfortableReading","comfortableReadingHint","displayOptions","highContrast","highContrastHint","readableSpacing","spacingHint","underlineLinks","underlineHint","stopAnimations","motionHint","disableShortcuts","shortcutsHint","reset","done","menu","none"]);
+  const attributeKeys = new Set(["close","normalText","largeText","largerText","largestText"]);
+  try {
+    await page.route("**/*", async route => {
+      const url = route.request().url();
+      if (!url.startsWith(base)) return route.abort();
+      if (url !== base + "assets/i18n.json") return route.continue();
+      const response = await route.fetch();
+      const data = await response.json();
+      data.localeNames.en = markup;
+      for (const section of data.sections) section.keys.forEach((key,index) => {
+        if (textKeys.has(key)) section.values.en[index] = markup;
+        if (attributeKeys.has(key)) section.values.en[index] = attribute;
+      });
+      return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(data)});
+    });
+    await open(page,ganesha);
+    await page.waitForFunction(() => window.abpI18n?.t("language") === '<b data-dhc-sink-probe>Literal & अक्षर</b>');
+    await page.locator(".abp-language-btn").click();
+    const language = page.locator(".abp-language-dialog");
+    await language.waitFor();
+    assert.equal(await language.locator("#abp-language-title").textContent(),markup);
+    assert.equal(await language.locator('[data-lang="en"] span').textContent(),markup);
+    assert.equal(await language.locator(".abp-language-dialog__close").getAttribute("aria-label"),attribute);
+    assert.equal(await language.locator("[data-dhc-sink-probe],[data-dhc-sink-attr]").count(),0);
+    await language.locator(".abp-language-dialog__close").click();
+    await page.locator(".abp-a11y-btn").click();
+    const panel = page.locator(".abp-a11y-dialog");
+    await panel.waitFor();
+    assert.equal(await panel.locator("#abp-a11y-title").textContent(),markup);
+    assert.equal(await panel.locator('input[name="abp-size"][value="0"]').getAttribute("aria-label"),attribute);
+    assert.equal(await panel.locator("[data-dhc-sink-probe],[data-dhc-sink-attr]").count(),0);
+    await panel.locator("[data-close]").click();
+    assert(await page.locator(".abp-a11y-btn").evaluate(el=>document.activeElement===el));
+    const empty=await page.evaluate(() => {
+      const table=document.createElement("table");
+      table.className="abp-table";
+      const cell=table.insertRow().insertCell();
+      cell.className="is-empty";
+      document.body.append(table);
+      window.abpEnhanceTables();
+      return {text:cell.querySelector(".abp-sr").textContent,injected:cell.querySelectorAll("[data-dhc-sink-probe],[data-dhc-sink-attr]").length};
+    });
+    assert.deepEqual(empty,{text:markup,injected:0});
+    console.log("PASS local synthetic translation values remain literal across dialogs, attributes and table labels");
+  } finally { await page.close(); }
+}
 try {
+  browser=await launch();
+  await literalUiLabels(browser);
+  await browser.close(); browser=null;
   for(const width of widths) for(const mode of ["light","dark"]) for(const text of [0,3]) {
     if(browser)await browser.close();
     browser=await launch();
