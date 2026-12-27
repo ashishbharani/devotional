@@ -202,3 +202,32 @@ correction or explicit historical offsets. Date-line skipped dates and DST
 gaps remain rejected without fabricating a civil date; 23/25-hour DST civil
 day lengths remain supported. No full ancient-date or high-latitude
 certification is asserted.
+
+## Historical civil-day boundary qualification (28 December 2026)
+
+A location-local day is its actual continuous physical interval, not a forced
+midnight-to-midnight pair. The civil-bound adapter retains the ordinary midnight
+path and resolves unusual boundary dates by bounded IANA date membership searches.
+Explicit wall-time gap inputs remain rejected. A nonexistent civil date is
+withheld rather than borrowing a neighbor's results. The previous and next
+sunrise dates use actual civil-day boundaries. The Sankashti astronomical date
+enumeration follows physical neighboring dates without altering its religious
+selection rule. A skipped date appears separately in calendar/converter output
+and deterministic rejection does not offer a retry.
+
+Independent `zoneinfo` interval checks cover São Paulo's 2018 midnight DST
+transition, Apia's 2011 skipped date and Lord Howe's 2026 half-hour transitions.
+The new fixture `scripts/fixtures/usno-civil-boundary-reference.json` records
+eight USNO API 4.0.1 source URLs and response SHA-256 hashes, with published
+minute-resolution values normalized to IANA civil dates. The exact engine and
+private civil-bound candidate agreed on the 22 comparable fields; maximum
+difference from the rounded reference was 29.391 seconds. A single Apia
+moonset remains a reference-membership HOLD: the engine places the event at
+2011-12-30 09:59:51.381 UTC, the published reference rounds to 10:00 UTC,
+exactly the skipped-date boundary. This precision cannot establish its
+independent date membership. No reference tolerance, engine, religious
+convention or assigned observance rule was changed. New tests retain the
+original independent USNO and polar fixtures and exercise both calendar
+conventions plus real calendar/converter browser paths. Historical very short
+or discontinuous local dates remain outside certification; review unusual
+geographic/date-line cases before relying on results.
