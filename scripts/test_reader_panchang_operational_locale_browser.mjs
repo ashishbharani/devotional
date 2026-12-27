@@ -349,7 +349,8 @@ async function readerChapterShortcuts(browser) {
    const keys=audio?['readerShortcutFirst','readerShortcutListen','readerShortcutSources']:['readerShortcutFirst','readerShortcutSources'];
    const hrefs=await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
    assert.equal(hrefs.length,keys.length);
-   for(const locale of ['en','ta','ml','en']){
+   // Keep the original roundtrip, then qualify every remaining registered interface language.
+   for(const locale of ['en','ta','ml','en',...localeCodes.filter(code=>!['en','ta','ml'].includes(code)),'en']){
     await change(locale);
     const local=labels(locale);
     assert.equal(await nav.getAttribute('aria-label'),local.readerShortcuts);
@@ -403,7 +404,7 @@ async function readerChapterShortcuts(browser) {
     if(id==='reader-listen-shortcut-target')assert.equal(await page.locator('[data-reader-listen][open]').count(),1);
    }
   }
-  console.log('PASS actual Reader chapter shortcut picker English→Tamil→Malayalam→English, two audio/silent chapters, maximum text, 44px, visible focus and exact fragment destinations');
+  console.log('PASS actual Reader chapter shortcut picker English→Tamil→Malayalam→English and all remaining 10-locale coverage, two audio/silent chapters, maximum text, 44px, visible focus and exact fragment destinations');
  }finally{await context.close();}
 }
 
