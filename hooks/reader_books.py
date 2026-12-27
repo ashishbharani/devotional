@@ -970,6 +970,23 @@ def taittiriya_historical_context(pack, passage_id, dynamic=False):
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
+def aitareya_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "aitareya-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1879 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -979,7 +996,7 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id) or mundaka_historical_context(pack, passage_id) or katha_historical_context(pack, passage_id) or prashna_historical_context(pack, passage_id) or taittiriya_historical_context(pack, passage_id)
+            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id) or mundaka_historical_context(pack, passage_id) or katha_historical_context(pack, passage_id) or prashna_historical_context(pack, passage_id) or taittiriya_historical_context(pack, passage_id) or aitareya_historical_context(pack, passage_id)
             if historical:
                 rendered = esc(unit["text"])
                 if pack.get("book") in {"kena-upanishad", "shvetashvatara-upanishad"}:
@@ -998,7 +1015,7 @@ def meaning_markup(meanings, passage_id):
     return "<noscript>" + "".join(parts) + "</noscript>" if parts else ""
 
 
-def render(book, page, all_pages, meanings=None):
+def render(book, page, all_pages, meanings=None, *, page_index=None):
     esc = html.escape
     from hooks.reader_translations import digest
     relative = lambda path: posixpath.relpath(path, page["path"]) + "/"
@@ -1110,6 +1127,7 @@ def render(book, page, all_pages, meanings=None):
         translation_credit += katha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += prashna_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += taittiriya_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += aitareya_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])
@@ -1165,7 +1183,7 @@ def render(book, page, all_pages, meanings=None):
     if os.getenv("HDC_ROUND2_PREVIEW") == "1" and book["id"] == "bhagavad-gita" and page["chapter"]["number"] == 2:
         src = relative("javascripts") + "single-verse-audio.js"
         out.append(f'<script defer src="{esc(src)}"></script>')
-    index = all_pages.index(page)
+    index = all_pages.index(page) if page_index is None else page_index
     out.append('<nav aria-label="Book reading order"><ul>')
     for label, neighbour in [('Previous reading page', index - 1), ('Next reading page', index + 1)]:
         if 0 <= neighbour < len(all_pages):
@@ -1197,15 +1215,19 @@ def render(book, page, all_pages, meanings=None):
     return '\n'.join(out)
 
 
-def generated_pages():
-    from hooks.reader_translations import collect
-    books = load_books()
-    _, assets = collect(books)
+def generated_pages(*, books=None, assets=None):
+    """Render a validated build-local snapshot, or load and validate standalone."""
+    if (books is None) != (assets is None):
+        raise ValueError("Reader generation requires both books and assets, or neither")
+    if books is None:
+        from hooks.reader_translations import collect
+        books = load_books()
+        _, assets = collect(books)
     for book in books:
         root = f'assets/reader-translations/{book["id"]}/'
         meanings = {code: json.loads(assets[key]) for code in ("hi", "en")
                     if (key := root + code + ".json") in assets}
         yield 'reader/'+book['id']+'/index.md',book['title'],contents(book)
         book_pages = pages(book)
-        for page in book_pages:
-            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages, meanings)
+        for page_index, page in enumerate(book_pages):
+            yield page['path'] + 'index.md', page['title'], render(book, page, book_pages, meanings, page_index=page_index)

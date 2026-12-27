@@ -28,7 +28,7 @@ import { astronomy } from "../docs/assets/panchang/panchang-engine.mjs";
 import { calculateShubhMuhurtas } from "../docs/assets/panchang/muhurta.mjs";
 import { formatTime, formatMoonEvent, tithiRows, muhurtaRows, monthlyObservanceGroups, monthlyObservanceRows } from "../docs/assets/panchang/panchang-display.mjs";
 import { INDEPENDENT_DAYS } from "./fixtures/panchang-independent.mjs";
-import { MOON_REFERENCES } from "./fixtures/moon-reference.mjs";
+import "./test_panchang_usno_reference.mjs";
 
 import { observanceNames } from "../docs/assets/panchang/festival-rules.mjs";
 import { SANKASHTI_DATES, SANKASHTI_UNRESOLVED } from "./fixtures/sankashti-independent.mjs";
