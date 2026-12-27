@@ -8,7 +8,7 @@ description: Optional, quiet digital devotional aids with private local preferen
 These optional digital aids are not substitutes for prescribed physical rituals. Choose your own prayer or reflection. Nothing here promises a spiritual outcome.
 
 <section class="hdc-practice" data-sanctuary aria-label="Private devotional environment">
-<figure><img src="../assets/images/deities/ganesha-640.webp" width="240" height="240" alt="Owner-approved devotional illustration of Shri Ganesha"><figcaption>Shri Ganesha · approved collection artwork</figcaption></figure>
+<figure><img src="../assets/images/deities/ganesha-640.webp" width="240" height="240" alt="Devotional illustration of Shri Ganesha"><figcaption>Shri Ganesha · Devotional illustration</figcaption></figure>
 <div class="hdc-diya" data-diya aria-label="Digital diya is unlit"><span aria-hidden="true"></span></div>
 <p data-flowers aria-live="polite">No digital flowers offered this session.</p>
 <div class="hdc-practice-controls">
