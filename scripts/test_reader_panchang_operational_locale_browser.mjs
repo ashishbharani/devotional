@@ -309,11 +309,35 @@ async function readerChapterShortcuts(browser) {
  const part=dictionary.sections.find(s=>s.name==='Reader chapter shortcuts');
  const labels=locale=>Object.fromEntries(part.keys.map((key,i)=>[key,part.values[locale][i]]));
  const change=async locale=>{
-  await page.locator('.abp-language-btn').click();
-  await page.locator('.abp-language-dialog [data-lang="'+locale+'"]').press('Enter');
+  // At this 320px viewport the language picker belongs to the real mobile
+  // directory drawer, not the desktop header. Match the already qualified
+  // compact-header interaction rather than forcing a hidden element.
+  await page.waitForFunction(()=>document.querySelector('#abp-navigation[data-ready]')&&window.abpI18n);
+  const drawer=page.locator('#abp-navigation');
+  const menu=page.locator('.abp-menu-toggle');
+  assert.equal(await drawer.count(),1);
+  assert.equal(await menu.count(),1);
+  assert.equal(await page.evaluate(()=>matchMedia('(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)').matches),true);
+  await menu.click();
+  await page.waitForFunction(()=>document.querySelector('#abp-navigation').classList.contains('is-open'));
+  const picker=drawer.locator('.hdc-mobile-utilities .abp-language-btn');
+  assert.equal(await picker.count(),1);
+  await picker.waitFor({state:'visible'});
+  await picker.click();
+  const dialog=page.locator('.abp-language-dialog[open]');
+  await dialog.waitFor({state:'visible'});
+  const current=await page.evaluate(()=>window.abpI18n.language);
+  assert.equal(await dialog.locator('[data-lang="'+current+'"]').getAttribute('aria-current'),'true');
+  await dialog.locator('[data-lang="'+locale+'"]').press('Enter');
   await page.locator('.abp-language-dialog').waitFor({state:'detached'});
+  if(await drawer.evaluate(e=>e.classList.contains('is-open'))){
+   await drawer.locator('.abp-menu-close').click();
+   await page.waitForFunction(()=>!document.querySelector('#abp-navigation').classList.contains('is-open'));
+  }
+  assert.equal(await drawer.evaluate(e=>e.classList.contains('is-open')),false);
   await page.waitForFunction(l=>document.documentElement.lang===l&&window.abpI18n?.language===l,locale);
   await page.evaluate(async()=>{await window.abpI18n.languageReady;await document.fonts.ready;});
+  assert.equal(await page.evaluate(()=>localStorage.getItem('abp-language')),locale);
  };
  try{
   for(const [route,audio] of [['reader/bhagavad-gita/chapter-1/',true],['reader/aitareya-upanishad/chapter-1/',false]]){
