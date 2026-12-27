@@ -480,6 +480,7 @@ jobs:
           node scripts/test_calendar_export.mjs
           PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
           PANCHANG_FESTIVAL_LIST_ONLY=1 node scripts/test_panchang_browser.mjs
+          node scripts/test_panchang_polar_browser.mjs
           node scripts/test_easy_mode_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs
@@ -497,6 +498,11 @@ jobs:
           uv run python scripts/test_reader_kena1879.py
           uv run python scripts/test_sapphire_icon_contract.py
           uv run python scripts/test_reader_iast.py
+          uv run python scripts/test_reader_generation_reuse.py
+          uv run python scripts/test_reader_mundaka1884.py
+          uv run python scripts/test_reader_katha1884.py
+          uv run python scripts/test_reader_prashna1884.py
+          uv run python scripts/test_reader_taittiriya1884.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs
           node scripts/test_reader_level50_browser.mjs

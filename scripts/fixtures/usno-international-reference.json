@@ -1,0 +1,175 @@
+{
+  "source": "USNO one-day API; all public synthetic city coordinates; retrieved 2026-12-27; no real user location",
+  "cases": [
+    {
+      "id": "tromso-summer",
+      "date": "2026-06-21",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "altitude": 0,
+      "timezone": "Europe/Oslo",
+      "timezoneOffset": 120,
+      "offsets": [
+        120
+      ],
+      "utcStart": "2026-06-20T22:00:00+00:00",
+      "utcEnd": "2026-06-21T22:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "tromso-summer-120",
+          "offsetMinutes": 120,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-06-21&coords=69.6492,18.9553&tz=2",
+          "status": 200,
+          "sha256": "bf379e28b67fe09bada4b91ea6be65d6af9ff6745084b5744cfb44988ba229ad",
+          "bytes": 1241,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      18.9553, \n      69.6492\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 21, \n        \"month\": 6, \n        \"phase\": \"First Quarter\", \n        \"time\": \"23:55\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 21, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"45%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 6, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"00:37\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"12:18\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"18:33\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Object continuously above the Horizon\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Object continuously above the Twilight Limit\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Lower Transit\", \n          \"time\": \"00:46\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:46\"\n        }\n      ], \n      \"tz\": 2.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "tromso-winter",
+      "date": "2026-12-21",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "altitude": 0,
+      "timezone": "Europe/Oslo",
+      "timezoneOffset": 60,
+      "offsets": [
+        60
+      ],
+      "utcStart": "2026-12-20T23:00:00+00:00",
+      "utcEnd": "2026-12-21T23:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "tromso-winter-60",
+          "offsetMinutes": 60,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-21&coords=69.6492,18.9553&tz=1",
+          "status": 200,
+          "sha256": "b3b07f498e0f4928b5d1c41b4ff2b0dfc1417c89bf61f9713e71d28bfdf450cc",
+          "bytes": 1178,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      18.9553, \n      69.6492\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 24, \n        \"month\": 12, \n        \"phase\": \"Full Moon\", \n        \"time\": \"02:28\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waxing Gibbous\", \n      \"day\": 21, \n      \"day_of_week\": \"Monday\", \n      \"fracillum\": \"90%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Object continuously above the Horizon\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Lower Transit\", \n          \"time\": \"08:53\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"21:24\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Object continuously below the Horizon\", \n          \"time\": null\n        }, \n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"09:31\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"13:53\"\n        }\n      ], \n      \"tz\": 1.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "reykjavik-equinox",
+      "date": "2026-03-20",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "altitude": 0,
+      "timezone": "Atlantic/Reykjavik",
+      "timezoneOffset": 0,
+      "offsets": [
+        0
+      ],
+      "utcStart": "2026-03-20T00:00:00+00:00",
+      "utcEnd": "2026-03-21T00:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "reykjavik-equinox-0",
+          "offsetMinutes": 0,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-03-20&coords=64.1466,-21.9426&tz=0",
+          "status": 200,
+          "sha256": "a1e57ec220e4154c5e153590e1a5bfbbcb52c456b19a3397986db43077870412",
+          "bytes": 1264,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -21.9426, \n      64.1466\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 19, \n        \"month\": 3, \n        \"phase\": \"New Moon\", \n        \"time\": \"01:23\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waxing Crescent\", \n      \"day\": 20, \n      \"day_of_week\": \"Friday\", \n      \"fracillum\": \"3%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"07:14\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"14:46\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"22:58\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"06:41\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"07:29\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"13:35\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"19:43\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"20:31\"\n        }\n      ], \n      \"tz\": 0.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "new-york-dst",
+      "date": "2026-03-08",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "altitude": 0,
+      "timezone": "America/New_York",
+      "timezoneOffset": -240,
+      "offsets": [
+        -300,
+        -240
+      ],
+      "utcStart": "2026-03-08T05:00:00+00:00",
+      "utcEnd": "2026-03-09T04:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "new-york-dst--300",
+          "offsetMinutes": -300,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-03-08&coords=40.7128,-74.006&tz=-5",
+          "status": 200,
+          "sha256": "4720d97be403413b7ca20cd9fc63f3bcd63c583a5ddd5fdc163f1f3b103a27fb",
+          "bytes": 1267,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -74.006, \n      40.7128\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 11, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"04:38\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 8, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"75%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"03:34\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"08:23\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"23:42\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"05:52\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"06:19\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:07\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"17:55\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"18:23\"\n        }\n      ], \n      \"tz\": -5.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        },
+        {
+          "id": "new-york-dst--240",
+          "offsetMinutes": -240,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-03-08&coords=40.7128,-74.006&tz=-4",
+          "status": 200,
+          "sha256": "697a81b8aa29aa7d55c941eaa7b66b29f1c0977fd1c01336bc15910f099c2c86",
+          "bytes": 1192,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -74.006, \n      40.7128\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 11, \n        \"month\": 3, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"05:38\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waning Gibbous\", \n      \"day\": 8, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"75%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 3, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"04:34\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"09:23\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"06:52\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"07:19\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"13:07\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"18:55\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"19:23\"\n        }\n      ], \n      \"tz\": -4.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "auckland-dst",
+      "date": "2026-09-27",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "altitude": 0,
+      "timezone": "Pacific/Auckland",
+      "timezoneOffset": 780,
+      "offsets": [
+        720,
+        780
+      ],
+      "utcStart": "2026-09-26T12:00:00+00:00",
+      "utcEnd": "2026-09-27T11:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "auckland-dst-720",
+          "offsetMinutes": 720,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-09-27&coords=-36.8485,174.7633&tz=12",
+          "status": 200,
+          "sha256": "1f7c527240eebd7174afdc81f2c893e3ec2ac57e35f62c87791c7f05f47e37d4",
+          "bytes": 1179,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      174.7633, \n      -36.8485\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 27, \n        \"month\": 9, \n        \"phase\": \"Full Moon\", \n        \"time\": \"04:49\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Full Moon\", \n      \"day\": 27, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"100%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 9, \n      \"moondata\": [\n        {\n          \"phen\": \"Set\", \n          \"time\": \"05:56\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"18:58\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"05:38\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"06:04\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:12\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"18:21\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"18:47\"\n        }\n      ], \n      \"tz\": 12.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        },
+        {
+          "id": "auckland-dst-780",
+          "offsetMinutes": 780,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-09-27&coords=-36.8485,174.7633&tz=13",
+          "status": 200,
+          "sha256": "cc6f538b1dcf67965f0f31de9a8c14dd213c01923fc7b73265981e8183821263",
+          "bytes": 1263,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      174.7633, \n      -36.8485\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 27, \n        \"month\": 9, \n        \"phase\": \"Full Moon\", \n        \"time\": \"05:49\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Full Moon\", \n      \"day\": 27, \n      \"day_of_week\": \"Sunday\", \n      \"fracillum\": \"100%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 9, \n      \"moondata\": [\n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"00:59\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"06:56\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"19:58\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"06:38\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"07:04\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"13:12\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"19:21\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"19:47\"\n        }\n      ], \n      \"tz\": 13.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "kiritimati-dateline",
+      "date": "2026-12-31",
+      "latitude": 1.8721,
+      "longitude": -157.4278,
+      "altitude": 0,
+      "timezone": "Pacific/Kiritimati",
+      "timezoneOffset": 840,
+      "offsets": [
+        840
+      ],
+      "utcStart": "2026-12-30T10:00:00+00:00",
+      "utcEnd": "2026-12-31T10:00:00+00:00",
+      "referenceRequests": [
+        {
+          "id": "kiritimati-dateline-840",
+          "offsetMinutes": 840,
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-31&coords=1.8721,-157.4278&tz=14",
+          "status": 200,
+          "sha256": "008f1b8da1381a5f45350987ae96f00ae773eafcc9b9ced4d4282b4bcf56a9ba",
+          "bytes": 1274,
+          "raw": "{\n  \"apiversion\": \"4.0.1\", \n  \"geometry\": {\n    \"coordinates\": [\n      -157.4278, \n      1.8721\n    ], \n    \"type\": \"Point\"\n  }, \n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 31, \n        \"month\": 12, \n        \"phase\": \"Last Quarter\", \n        \"time\": \"08:59\", \n        \"year\": 2026\n      }, \n      \"curphase\": \"Waning Crescent\", \n      \"day\": 31, \n      \"day_of_week\": \"Thursday\", \n      \"fracillum\": \"49%\", \n      \"isdst\": false, \n      \"label\": null, \n      \"month\": 12, \n      \"moondata\": [\n        {\n          \"phen\": \"Rise\", \n          \"time\": \"00:05\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"06:15\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"12:25\"\n        }\n      ], \n      \"sundata\": [\n        {\n          \"phen\": \"Begin Civil Twilight\", \n          \"time\": \"06:09\"\n        }, \n        {\n          \"phen\": \"Rise\", \n          \"time\": \"06:32\"\n        }, \n        {\n          \"phen\": \"Upper Transit\", \n          \"time\": \"12:32\"\n        }, \n        {\n          \"phen\": \"Set\", \n          \"time\": \"18:33\"\n        }, \n        {\n          \"phen\": \"End Civil Twilight\", \n          \"time\": \"18:55\"\n        }\n      ], \n      \"tz\": 14.0, \n      \"year\": 2026\n    }\n  }, \n  \"type\": \"Feature\"\n}\n"
+        }
+      ]
+    }
+  ]
+}

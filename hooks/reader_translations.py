@@ -254,6 +254,49 @@ def validate_taittiriya_historical(document, path, passages, book):
             raise ValueError("Changed Taittirīya historical passage or locator: " + pid)
 
 
+AITAREYA_PACK = ROOT / "data/reader-translations-round1/aitareya-upanishad/en.json"
+AITAREYA_PACK_SHA256 = "873d7ce6aff6b51dbebd4746ba6561f8b1f96f84b563cffd59b9ae02999edea2"
+AITAREYA_SOURCE_SHA256 = "1fa78558b82daaaca36e91a7a58bd221267f0a551dddfa77b19b6e454108a438"
+AITAREYA_HISTORICAL_PDF_SHA256 = "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9"
+AITAREYA_CONCORDANCE_SHA256 = "7876e35200bc507e4d0dfb3635da5d260febc048b946bbb9a20a329cc03f4d07"
+AITAREYA_HELD = ['aitareya-1-2', 'aitareya-2-3', 'aitareya-3-3', 'aitareya-3-12', 'aitareya-3-13', 'aitareya-4-3', 'aitareya-4-4', 'aitareya-4-5', 'aitareya-5-1', 'aitareya-5-2', 'aitareya-5-3', 'aitareya-5-4']
+AITAREYA_ANCILLARY_HELD = ['aitareya-1-opening', 'aitareya-2-opening', 'aitareya-3-opening', 'aitareya-4-opening', 'aitareya-5-opening', 'aitareya-historical-introduction', 'aitareya-historical-opening', 'aitareya-historical-p243-directive', 'aitareya-historical-p245-directive', 'aitareya-historical-separate-prayer']
+
+
+def validate_aitareya_historical(document, path, passages, book):
+    """The owner approved only these pinned 21 historical correspondences."""
+    if path != AITAREYA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != AITAREYA_PACK_SHA256:
+        raise ValueError("Unapproved Aitareya historical translation pack")
+    original = ROOT / "data/reader-additions/aitareya-upanishad.json"
+    if hashlib.sha256(original.read_bytes()).hexdigest() != AITAREYA_SOURCE_SHA256:
+        raise ValueError("Changed Aitareya original source")
+    edition = document.get("edition", {})
+    units = document["translations"]
+    if (len(passages) != 33 or len(units) != 21 or set(units) != set(passages) - set(AITAREYA_HELD)
+            or set(units) & set(AITAREYA_ANCILLARY_HELD)
+            or [len(ch["passages"]) for ch in book["chapters"]] != [4, 5, 14, 6, 4]
+            or any(not ch.get("openingNote") for ch in book["chapters"])
+            or book.get("license") != "CC BY-SA 4.0; Sanskrit Wikisource contributors"
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("sanskritSourceURL") != "https://sa.wikisource.org/wiki/Special:PermanentLink/230282"
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "Max Müller" or edition.get("year") != 1879
+            or edition.get("sourcePDFSha256") != AITAREYA_HISTORICAL_PDF_SHA256
+            or edition.get("concordanceSha256") != AITAREYA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Aitareya approved mapping scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != pid.replace("aitareya-", "aitareya-upanishad-muller-1879-", 1)
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or not pages or not all(type(p) is int and 237 <= p <= 246 for p in pages)
+                or pages != list(range(pages[0], pages[-1] + 1))
+                or unit.get("sourceLeaves") != [p + 114 for p in pages]
+                or not unit.get("historicalPrintedSegments")
+                or not unit.get("editionNote") or not isinstance(unit.get("historicalTypography"), list)
+                or not isinstance(unit.get("sourceFootnoteMarkers"), list)):
+            raise ValueError("Changed Aitareya historical passage or locator: " + pid)
+
+
 def validate_shvet_historical(document, books, path):
     expected_pin = {SHVET_PACK: SHVET_PACK_SHA256, SHVET_CH23: SHVET_CH23_SHA256, SHVET_CH4: SHVET_CH4_SHA256, SHVET_CH5: SHVET_CH5_SHA256, SHVET_CH6: SHVET_CH6_SHA256}.get(path)
     if not expected_pin or hashlib.sha256(path.read_bytes()).hexdigest() != expected_pin:
@@ -325,6 +368,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+        if AITAREYA_PACK not in paths:
+            raise ValueError("Approved Aitareya historical pack missing")
         if TAITTIRIYA_PACK not in paths:
             raise ValueError("Approved Taittirīya historical pack missing")
         if PRASHNA_PACK not in paths:
@@ -467,6 +512,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
+        if book_id == "aitareya-upanishad" and code == "en":
+            validate_aitareya_historical(document, path, passages, book_by_id[book_id])
         if book_id == "taittiriya-upanishad" and code == "en":
             validate_taittiriya_historical(document, path, passages, book_by_id[book_id])
         if book_id == "prashna-upanishad" and code == "en":

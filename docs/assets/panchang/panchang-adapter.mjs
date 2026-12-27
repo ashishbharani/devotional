@@ -132,16 +132,33 @@ function nameAt(names, index) {
 }
 
 export async function calculatePanchangDay(dateKey, settings) {
+  if (!parseDateKey(dateKey)) throw new RangeError(`Invalid Panchang date: ${dateKey}`);
+  if (!validLocation(settings.location)) throw new RangeError("Invalid Panchang location.");
+  new Intl.DateTimeFormat("en", { timeZone: settings.location.timezone });
   const key = cacheKey(dateKey, settings);
   if (dayCache.has(key)) return dayCache.get(key);
-  const raw = rawForDate(dateKey, settings);
   const nextDateKey = shiftDateKey(dateKey, 1);
   const warnings = [];
   const { sunrise, sunset } = solarForDate(dateKey, settings);
   const { sunrise: nextSunrise } = solarForDate(nextDateKey, settings);
   const { sunrise: previousSunrise, sunset: previousSunset } = solarForDate(shiftDateKey(dateKey, -1), settings);
-  if (!sunrise || !nextSunrise || nextSunrise <= sunrise) throw new Error(`Valid consecutive sunrises were not available for ${dateKey}.`);
-  if (!sunset || !previousSunset) throw new Error("Sunset is unavailable for this location/date.");
+  const missingBoundaries = Object.entries({sunrise, nextSunrise, sunset, previousSunset})
+    .filter(([, value]) => !value).map(([field]) => field);
+  if (missingBoundaries.length) {
+    // Physical absence is not a network/worker failure. The sunrise-based
+    // calendar convention is undefined, while civil astronomical events remain valid.
+    const { moonrise, moonset } = moonForDate(dateKey, settings);
+    const unavailable = {
+      date: dateKey, location: { ...settings.location }, timezone: settings.location.timezone,
+      state: "unsupported-sunrise-boundary", error: true, missingBoundaries,
+      sunrise, sunset, nextSunrise, moonrise, moonset,
+      warnings: ["Sunrise-based Panchang is unavailable: required solar boundary does not occur."],
+    };
+    dayCache.set(key, unavailable);
+    return unavailable;
+  }
+  if (nextSunrise <= sunrise) throw new Error(`Invalid consecutive sunrises for ${dateKey}.`);
+  const raw = rawForDate(dateKey, settings);
   const tithis = limbSegments("tithi", sunrise, nextSunrise, previousSunrise);
   const nakshatras = limbSegments("nakshatra", sunrise, nextSunrise, previousSunrise);
   const yogas = limbSegments("yoga", sunrise, nextSunrise, previousSunrise);

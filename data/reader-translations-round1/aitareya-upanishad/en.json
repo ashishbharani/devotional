@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "book": "aitareya-upanishad",
+  "language": "en",
+  "sourceSha256": "1fa78558b82daaaca36e91a7a58bd221267f0a551dddfa77b19b6e454108a438",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/aitareya-english/",
+    "rightsNote": "F. Max Müller, The Upanishads Part I, Sacred Books of the East I, Oxford Clarendon, 1879, pp. 237–246. Public-domain historical English translation. Owner-approved 21 selected passage correspondences and edition notes, not independent Sanskrit manuscript or scholarly certification. Twelve numbered passages and ten source ancillary items remain outside the aligned scope. Historical cosmology, metaphysics, ritual and anatomical models are not science, medical advice or site access restrictions."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1879,
+    "sourceURL": "https://archive.org/download/upanishads01mluoft/upanishads01mluoft.pdf",
+    "sourcePDFSha256": "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9",
+    "concordanceSha256": "7876e35200bc507e4d0dfb3635da5d260febc048b946bbb9a20a329cc03f4d07",
+    "sanskritEdition": "CC BY-SA 4.0; Sanskrit Wikisource contributors",
+    "sanskritSourceURL": "https://sa.wikisource.org/wiki/Special:PermanentLink/230282",
+    "numberedPassages": 33,
+    "reviewedPassages": 21,
+    "heldNumberedPassages": 12,
+    "heldAncillaryUnits": 10,
+    "typographyNote": "Plain historical text retains exact letters; italicized source letters in printedTypographyMarked are surrounded with * for review. Preserve typography separately from translation body. Held material never published as aligned."
+  },
+  "translations": {
+    "aitareya-1-1": {
+      "sourceSha256": "184fdac9d07ea6808dfa730b7a826e427020c5aef8a636897fd8154a4fb2e938",
+      "text": "Verily, in the beginning all this was Self, one only; there was nothing else blinking whatsoever. He thought: ‘Shall I send forth worlds?’",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-1-1",
+      "historicalTextSha256": "3084d23e26acdbbd8aa1dec9291c844c3a6a44cd372dca687422dbc339e53cad",
+      "printedPages": [
+        237
+      ],
+      "sourceLeaves": [
+        351
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof.",
+      "historicalTypography": [
+        "Verily, in the beginning all this was Self, one only; there was nothing else blinking whatsoever. He thought: ‘Shall I send forth worlds?’"
+      ],
+      "sourceFootnoteMarkers": [
+        "237:1,2"
+      ],
+      "historicalPrintedSegments": "II.4.1 §1–2 (1)"
+    },
+    "aitareya-1-3": {
+      "sourceSha256": "c564ff6fb711a48f5c84a1bd2bc272501535ecf748d583e4811ae5770ca7674d",
+      "text": "He thought: ‘There are these worlds; shall I send forth guardians of the worlds?’ He then formed the Purusha (the person), taking him forth from the water.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-1-3",
+      "historicalTextSha256": "c06156e8656ab1d09af3370d68818dc913395bd120223d922c4fdf2183ef0c9d",
+      "printedPages": [
+        238
+      ],
+      "sourceLeaves": [
+        352
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof.",
+      "historicalTypography": [
+        "He thought: ‘There are these worlds; shall I send forth guardians of the worlds?’ He then formed the Purusha (the person), taking him forth from the water."
+      ],
+      "sourceFootnoteMarkers": [
+        "238:1,2"
+      ],
+      "historicalPrintedSegments": "II.4.1 §5 (3)"
+    },
+    "aitareya-1-4": {
+      "sourceSha256": "6752f78d5b03eeebf97722acaf797cbe3e33e8a69519e8473d9b56cced21340a",
+      "text": "He brooded on him, and when that person had thus been brooded on, a mouth burst forth like an egg. From the mouth proceeded speech, from speech Agni (fire). Nostrils burst forth. From the nostrils proceeded scent (prâna), from scent Vâyu (air). Eyes burst forth. From the eyes proceeded sight, from sight Âditya (sun). Ears burst forth. From the ears proceeded hearing, from hearing the Dis (quarters of the world). Skin burst forth. From the skin proceeded hairs (sense of touch), from the hairs shrubs and trees. The heart burst forth. From the heart proceeded mind, from mind Kandramas (moon). The navel burst forth. From the navel proceeded the Apâna (the down-breathing), from Apâna death. The generative organ burst forth. From the organ proceeded seed, from seed water.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-1-4",
+      "historicalTextSha256": "b27fe98a0a95b94bf07db2f444a290ecbfe743d4aac63c452c3b387c39a81bbf",
+      "printedPages": [
+        238,
+        239
+      ],
+      "sourceLeaves": [
+        352,
+        353
+      ],
+      "editionNote": "p238 notes 3–7 and p239 continued n7; historical cosmological terms, not medical. Direct source confirms historical italic letters, retain * markers as typography.",
+      "historicalTypography": [
+        "He brooded on him, and when that person had thus been brooded on, a mouth burst forth like an egg. From the mouth proceeded speech, from speech Agni (fire). Nostrils burst forth. From the nostrils proceeded scent (prâ*n*a), from scent Vâyu (air). Eyes burst forth. From the eyes proceeded sight, from sight Âditya (sun). Ears burst forth. From the ears proceeded hearing, from hearing the Di*s* (quarters of the world). Skin burst forth. From the skin proceeded hairs (sense of touch), from the hairs shrubs and trees. The heart burst forth. From the heart proceeded mind, from mind *K*andramas (moon). The navel burst forth. From the navel proceeded the Apâna (the down-breathing), from Apâna death. The generative organ burst forth. From the organ proceeded seed, from seed water."
+      ],
+      "sourceFootnoteMarkers": [
+        "238:3,4,5,6,7"
+      ],
+      "historicalPrintedSegments": "II.4.1 §6 (4)"
+    },
+    "aitareya-2-1": {
+      "sourceSha256": "1ee038b4836027cd5b066b35996823da2610719f2153e77c39a68193d1f8da88",
+      "text": "Those deities (devatâ), Agni and the rest, after they had been sent forth, fell into this great ocean. Then he (the Self) besieged him, (the person) with hunger and thirst. The deities then (tormented by hunger and thirst) spoke to him (the Self): ‘Allow us a place in which we may rest and eat food.’",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-2-1",
+      "historicalTextSha256": "1761349b463d7c9fb6af2fd2fb3d8e1916fce547869d9fe9770fc0a6952abca6",
+      "printedPages": [
+        239
+      ],
+      "sourceLeaves": [
+        353
+      ],
+      "editionNote": "p239 notes1–2.",
+      "historicalTypography": [
+        "Those deities (devatâ), Agni and the rest, after they had been sent forth, fell into this great ocean. Then he (the Self) besieged him, (the person) with hunger and thirst. The deities then (tormented by hunger and thirst) spoke to him (the Self): ‘Allow us a place in which we may rest and eat food.’"
+      ],
+      "sourceFootnoteMarkers": [
+        "239:1,2"
+      ],
+      "historicalPrintedSegments": "II.4.2 §1–2 (1)"
+    },
+    "aitareya-2-2": {
+      "sourceSha256": "bac2fae13dae334b6d60d7dcc5ecc4871dd17dac1cb4110a37b14811196299e8",
+      "text": "He led a cow towards them (the deities). They said: ‘This is not enough.’ He led a horse towards them. They said: ‘This is not enough.’",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-2-2",
+      "historicalTextSha256": "18578a6f0f94e02fe0c77ce6678f5b15017cfebd7242d1d7466779d3fcdf131c",
+      "printedPages": [
+        239
+      ],
+      "sourceLeaves": [
+        353
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof.",
+      "historicalTypography": [
+        "He led a cow towards them (the deities). They said: ‘This is not enough.’ He led a horse towards them. They said: ‘This is not enough.’"
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.2 after §2 (2)"
+    },
+    "aitareya-2-4": {
+      "sourceSha256": "4007de8be079a8842b523a51671fd0d5e48f84187c2d095692ad90713c24d045",
+      "text": "Then Agni (fire), having become speech, entered the mouth. Vâyu (air), having become scent, entered the nostrils. Âditya (sun), having become sight, entered the eyes. The Dis (regions), having become hearing, entered the ears. The shrubs and trees, having become hairs, entered the skin. Kandramas (the moon), having become mind, entered the heart. Death, having become down-breathing, entered the navel. The waters, having become seed, entered the generative organ.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-2-4",
+      "historicalTextSha256": "9f588d506bb25e8cc9596e5347a7f67d963181c2770c6aaca532813152c58c06",
+      "printedPages": [
+        239,
+        240
+      ],
+      "sourceLeaves": [
+        353,
+        354
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof. Direct source confirms historical italic letters, retain * markers as typography.",
+      "historicalTypography": [
+        "Then Agni (fire), having become speech, entered the mouth. Vâyu (air), having become scent, entered the nostrils. Âditya (sun), having become sight, entered the eyes. The Di*s* (regions), having become hearing, entered the ears. The shrubs and trees, having become hairs, entered the skin. *K*andramas (the moon), having become mind, entered the heart. Death, having become down-breathing, entered the navel. The waters, having become seed, entered the generative organ."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.2 §4 (4)"
+    },
+    "aitareya-2-5": {
+      "sourceSha256": "1b926a4a39477ca227bbb533ace2a35529df5155398d4cc5198cc9d2dd198ec6",
+      "text": "Then Hunger and Thirst spoke to him (the Self): ‘Allow us two (a place).’ He said to them: ‘I assign you to those very deities there, I make you co-partners with them.’ Therefore to whatever deity an oblation is offered, hunger and thirst are co-partners in it.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-2-5",
+      "historicalTextSha256": "e643ffc13c2aed69650100515d98da3b7da9387dc2c0b494a7c2b48b1ead797e",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        354
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof.",
+      "historicalTypography": [
+        "Then Hunger and Thirst spoke to him (the Self): ‘Allow us two (a place).’ He said to them: ‘I assign you to those very deities there, I make you co-partners with them.’ Therefore to whatever deity an oblation is offered, hunger and thirst are co-partners in it."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.2 §5 (5)"
+    },
+    "aitareya-3-1": {
+      "sourceSha256": "4e784426cea3199e1ad604a6edee39f06f6471995738369b0c476a75759088e4",
+      "text": "He thought: ‘There are these worlds and the guardians of the worlds. Let me send forth food for them.’",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-1",
+      "historicalTextSha256": "637f22e4170b7b2a5c2dc54a6bca6157f44773484c7bdba5e14d214cb5a1f31b",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        354
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof.",
+      "historicalTypography": [
+        "He thought: ‘There are these worlds and the guardians of the worlds. Let me send forth food for them.’"
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 §1 (1)"
+    },
+    "aitareya-3-2": {
+      "sourceSha256": "7b7d07739e1873ecd892d226f6e99fda028925cf7840bad32eeced4c84507715",
+      "text": "He brooded over the water. From the water thus brooded on, matter (mûrti) was born. And that matter which was born, that verily was food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-2",
+      "historicalTextSha256": "f2b9b86930672999fe0e4dee6034075af89617e693a1b548afe916d0d88f6884",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        354
+      ],
+      "editionNote": "p240 notes1–3.",
+      "historicalTypography": [
+        "He brooded over the water. From the water thus brooded on, matter (mûrti) was born. And that matter which was born, that verily was food."
+      ],
+      "sourceFootnoteMarkers": [
+        "240:1,2,3"
+      ],
+      "historicalPrintedSegments": "II.4.3 after §1 (2)"
+    },
+    "aitareya-3-4": {
+      "sourceSha256": "e7a1f72b972668aa1cbe8da2176774343718d3011c7fd586ea9fd62eabbdaaf2",
+      "text": "He tried to grasp it by scent (breath). He could not grasp it by scent. If he had grasped it by scent, man would be satisfied by smelling food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-4",
+      "historicalTextSha256": "144f465e568c5852c2aba15bbb98319ab4ad6e0670a314b1c1684c5d94426e18",
+      "printedPages": [
+        240
+      ],
+      "sourceLeaves": [
+        354
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by scent (breath). He could not grasp it by scent. If he had grasped it by scent, man would be satisfied by smelling food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (4) within §2"
+    },
+    "aitareya-3-5": {
+      "sourceSha256": "c1aed0b4725fe7ef62fe87746fd2c87db06b8543b8418cf00b00c2a863e705a9",
+      "text": "He tried to grasp it by the eye. He could not grasp it by the eye. If he had grasped it by the eye, man would be satisfied by seeing food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-5",
+      "historicalTextSha256": "4930b3af2c0b9245265a692e8c47d34b0a92025af8f7999497711a1a8b78652c",
+      "printedPages": [
+        240,
+        241
+      ],
+      "sourceLeaves": [
+        354,
+        355
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by the eye. He could not grasp it by the eye. If he had grasped it by the eye, man would be satisfied by seeing food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (5) within §2"
+    },
+    "aitareya-3-6": {
+      "sourceSha256": "7b701d86c1a45c59e717a00e58dad38e894f64042207b23048d530ce3bd0e455",
+      "text": "He tried to grasp it by the ear. He could not grasp it by the ear. If he had grasped it by the ear, man would be satisfied by hearing food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-6",
+      "historicalTextSha256": "9819e737561ea817fd345d8ff7ac74a85c5e6f052d29674e99c4b84b998540d4",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by the ear. He could not grasp it by the ear. If he had grasped it by the ear, man would be satisfied by hearing food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (6) within §2"
+    },
+    "aitareya-3-7": {
+      "sourceSha256": "876c2de8c9c6ba75a27780ca9075c979b6c30679389e183cd2326b72a9339810",
+      "text": "He tried to grasp it by the skin. He could not grasp it by the skin. If he had grasped it by the skin, man would be satisfied by touching food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-7",
+      "historicalTextSha256": "55a50727e7013bdb4f47caca7d6f10db21db6963bbc3e56cc45e4ee06d3ac28c",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by the skin. He could not grasp it by the skin. If he had grasped it by the skin, man would be satisfied by touching food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (7) within §2"
+    },
+    "aitareya-3-8": {
+      "sourceSha256": "49ac384562415e03510355b6efdacf2a58f0dfbb8ace45444c1de6192bf40d61",
+      "text": "He tried to grasp it by the mind. He could not grasp it by the mind. If he had grasped it by the mind, man would be satisfied by thinking food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-8",
+      "historicalTextSha256": "4bbcd4d028f2b36acc93fe17234653824320068f765219bb3e5089b0a017eb76",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by the mind. He could not grasp it by the mind. If he had grasped it by the mind, man would be satisfied by thinking food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (8) within §2"
+    },
+    "aitareya-3-9": {
+      "sourceSha256": "cf3c0407b1e4ad9be0460c9f15a2f85d3406fa6ca8941473f3178c1618541cf4",
+      "text": "He tried to grasp it by the generative organ. He could not grasp it by the organ. If he had grasped it by the organ, man would be satisfied by sending forth food.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-9",
+      "historicalTextSha256": "cedd98c6eb1e178eb728b6b56c2cf0db2abf3d9272261f67a02598614aa86a85",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "Recovered repeated-pattern wording; exact typography/wording to be rechecked in independent proof.",
+      "historicalTypography": [
+        "He tried to grasp it by the generative organ. He could not grasp it by the organ. If he had grasped it by the organ, man would be satisfied by sending forth food."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 (9) within §2"
+    },
+    "aitareya-3-10": {
+      "sourceSha256": "6e90d3993579f36f57039a7ee1555fa83a117696fbf94dd980320bdf8f6c72a6",
+      "text": "He tried to grasp it by the down-breathing (the breath which helps to swallow food through the mouth and to carry it off through the rectum, the pâyvindriya). He got it. Thus it is Vâyu (the getter) who lays hold of food, and the Vâyu is verily Annâyu (he who gives life or who lives by food).",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-10",
+      "historicalTextSha256": "3bf32fcd9bd65e966d4fed64dd5689b2385167cc180286768a4bd4f5b2c01a27",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "p241 n1.",
+      "historicalTypography": [
+        "He tried to grasp it by the down-breathing (the breath which helps to swallow food through the mouth and to carry it off through the rectum, the pâyvindriya). He got it. Thus it is Vâyu (the getter) who lays hold of food, and the Vâyu is verily Annâyu (he who gives life or who lives by food)."
+      ],
+      "sourceFootnoteMarkers": [
+        "241:1"
+      ],
+      "historicalPrintedSegments": "II.4.3 preceding §3, §3 (10)"
+    },
+    "aitareya-3-11": {
+      "sourceSha256": "a2eb487ae0f0a7fbac5dc077dd0b9eb315fe0a2f9ca5e3015ae38ce87b68f22f",
+      "text": "He thought: ‘How can all this be without me?’ And then he thought: ‘By what way shall I get there?’ And then he thought: ‘If speech names, if scent smells, if the eye sees, if the ear hears, if the skin feels, if the mind thinks, if the off-breathing digests, if the organ sends forth, then what am I?’",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-11",
+      "historicalTextSha256": "3520a7c11c97291341fad422d000cb4433b2b7afd5285620ac1aeeadea4e13ba",
+      "printedPages": [
+        241
+      ],
+      "sourceLeaves": [
+        355
+      ],
+      "editionNote": "p241 n2.",
+      "historicalTypography": [
+        "He thought: ‘How can all this be without me?’ And then he thought: ‘By what way shall I get there?’ And then he thought: ‘If speech names, if scent smells, if the eye sees, if the ear hears, if the skin feels, if the mind thinks, if the off-breathing digests, if the organ sends forth, then what am I?’"
+      ],
+      "sourceFootnoteMarkers": [
+        "241:2"
+      ],
+      "historicalPrintedSegments": "II.4.3 §§4–6 (11)"
+    },
+    "aitareya-3-14": {
+      "sourceSha256": "319334d64fae3419498daa386b0d9a160ea29e7f5472a07c1be676b1fd08e3c0",
+      "text": "Therefore he was Idam-dra (seeing this). Being Idamdra by name, they call him Indra mysteriously. For the Devas love mystery, yea, they love mystery.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-3-14",
+      "historicalTextSha256": "1f529bf4065e7af9399a322ed4e376fcb2baea31c9bb152b0f05b2d3c5ddc691",
+      "printedPages": [
+        242
+      ],
+      "sourceLeaves": [
+        356
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof. Repeated closing phrase visibly letterspaced in primary print; preserve as edition note.",
+      "historicalTypography": [
+        "Therefore he was Idam-dra (seeing this). Being Idamdra by name, they call him Indra mysteriously. For the Devas love mystery, yea, they love mystery."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.4.3 after (13), §11 (14)"
+    },
+    "aitareya-4-1": {
+      "sourceSha256": "e960c7f4acabec5307d9874a48411b0b95e447882a2482aef7e83f9aa74a65a5",
+      "text": "Verily, from the beginning he (the self) is in man as a germ, which is called seed. This (seed), which is strength gathered from all the limbs of the body, he (the man) bears as self in his self (body). When he commits the seed to the woman, then he (the father) causes it to be born. That is his first birth.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-4-1",
+      "historicalTextSha256": "1d040c85e5b0a27664b19c868b2c39ce7fe1a56e60cac19f28409e90117cfbd2",
+      "printedPages": [
+        243
+      ],
+      "sourceLeaves": [
+        357
+      ],
+      "editionNote": "Separate §1 historical directive excluded. Historical reproductive account, not medical evidence.",
+      "historicalTypography": [
+        "Verily, from the beginning he (the self) is in man as a germ, which is called seed. This (seed), which is strength gathered from all the limbs of the body, he (the man) bears as self in his self (body). When he commits the seed to the woman, then he (the father) causes it to be born. That is his first birth."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.5.1 §§2–3 (1)"
+    },
+    "aitareya-4-2": {
+      "sourceSha256": "6c97fe0bb4f9f2ae8f22a72a45bdc8a6d99e5c1ad919677f7425b9a35cf9971a",
+      "text": "That seed becomes the self of the woman, as if one of her own limbs. Therefore it does not injure her. She nourishes his (her husband's) self (the son) within her.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-4-2",
+      "historicalTextSha256": "fbabdacd476619f16e9e098162c45cc76204c9e9a3d304883315d25f18c15445",
+      "printedPages": [
+        243,
+        244
+      ],
+      "sourceLeaves": [
+        357,
+        358
+      ],
+      "editionNote": "Historical reproductive account, not medical assurance.",
+      "historicalTypography": [
+        "That seed becomes the self of the woman, as if one of her own limbs. Therefore it does not injure her. She nourishes his (her husband's) self (the son) within her."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.5.1 §§4–5 (2)"
+    },
+    "aitareya-4-6": {
+      "sourceSha256": "9ece9213ba268bbd75b60209c68212cc1d495f2a744a877128c78eb32bca97e6",
+      "text": "And having this knowledge he stepped forth, after this dissolution of the body, and having obtained all his desires in that heavenly world, became immortal, yea, he became immortal.",
+      "historicalPassageId": "aitareya-upanishad-muller-1879-4-6",
+      "historicalTextSha256": "8875f4f5c107794d81e3b8ae9450335c7f9d02ed06d0c65cff624555f1d304cf",
+      "printedPages": [
+        244
+      ],
+      "sourceLeaves": [
+        358
+      ],
+      "editionNote": "Structural and semantic correspondence; historical translation not independent Sanskrit manuscript proof. Repeated closing phrase visibly letterspaced in primary print; preserve as edition note.",
+      "historicalTypography": [
+        "And having this knowledge he stepped forth, after this dissolution of the body, and having obtained all his desires in that heavenly world, became immortal, yea, he became immortal."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.5.1 unnumbered body (6)"
+    }
+  }
+}

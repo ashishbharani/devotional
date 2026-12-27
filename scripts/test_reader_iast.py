@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 890
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 911
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):

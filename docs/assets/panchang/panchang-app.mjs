@@ -76,6 +76,10 @@ function setStatus(root, message, state = "ready") {
   if (!status) return;
   status.textContent = message;
   status.dataset.state = state;
+  // New operational messages retain an explicit English fallback in every
+  // interface language until reviewed local translations become available.
+  if (state === "unsupported" || state === "partial") status.setAttribute("lang", "en");
+  else status.removeAttribute("lang");
 }
 
 function populateLocationControl(root, settings, refresh) {
@@ -181,6 +185,10 @@ function renderDevotionalLinks(root, result, siteRoot) {
 }
 
 function renderCommon(root, result) {
+  root.querySelectorAll("[data-panchang-unsupported-fallback]").forEach(element => {
+    element.removeAttribute("lang");
+    element.removeAttribute("data-panchang-unsupported-fallback");
+  });
   const events = observances(result);
   setText(root, "date", longDate(result.date, root._panchangSettings.location));
   setText(root, "location", `${result.location.name} · ${result.location.timezone}`);
@@ -208,11 +216,55 @@ function renderCommon(root, result) {
   setStatus(root, "Panchang calculated for the selected date and location.");
 }
 
+const unsupportedDay = result => result?.state === "unsupported-sunrise-boundary";
+const unsupportedMessage = "Sunrise-based Panchang unavailable: a required solar rise or set does not occur on this location/date. Civil astronomical events are shown when available. Sunrise-based Tithi, Muhurta and observances are not calculated.";
+
+function civilRows(result) {
+  const event = (value) => value ? shortTime(value, result.location, result.date) : "Does not occur on this civil date";
+  return [
+    ["Gregorian date", longDate(result.date, result.location)],
+    ["Sunrise", event(result.sunrise)],
+    ["Sunset", event(result.sunset)],
+    ["Moonrise / Chandrodaya", event(result.moonrise)],
+    ["Moonset / Chandrasta", event(result.moonset)],
+  ];
+}
+function renderUnsupported(root, result) {
+  clearCalendarObservanceIndex(root);
+  root.querySelectorAll("[data-panchang-field]").forEach(element => {
+    element.textContent = "Not available";
+    element.lang = "en";
+    element.dataset.panchangUnsupportedFallback = "";
+  });
+  for (const field of ["sunrise", "sunset", "moonrise", "moonset"]) {
+    setText(root, field, result[field] ? shortTime(result[field], result.location, result.date) : "Does not occur on this civil date");
+  }
+  setText(root, "sunrise-sunset", [result.sunrise, result.sunset].map(value => value ? shortTime(value, result.location, result.date) : "Does not occur").join(" / "));
+  setText(root, "date", longDate(result.date, result.location));
+  setText(root, "location", `${result.location.name} · ${result.location.timezone}`);
+  root.querySelectorAll("[data-panchang-tithis], [data-panchang-muhurtas], [data-panchang-details], [data-panchang-additional], [data-panchang-festivals]").forEach(element => element.replaceChildren());
+  const details = root.querySelector("[data-panchang-details]");
+  if (details) { renderRows(details, civilRows(result)); details.lang = "en"; details.dataset.panchangUnsupportedFallback = ""; }
+  if (root.dataset.panchangView === "full") {
+    const url = new URL(location.href);
+    url.searchParams.set("date", result.date);
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
+  const devotional = root.querySelector("[data-panchang-devotional]");
+  if (devotional) { devotional.hidden = true; devotional.querySelector("ul")?.replaceChildren(); }
+  root._festivalShelf?.remove();
+  root._festivalShelf = null;
+  const converter = root.querySelector("[data-converter-output]");
+  if (converter) { converter.querySelector("dl")?.replaceChildren(); converter.querySelector("[data-converter-matches]")?.replaceChildren(); converter.hidden = true; }
+  setStatus(root, unsupportedMessage, "unsupported");
+}
+
 async function renderSummary(root, state, isCurrent = () => true) {
   setStatus(root, "Calculating today’s Panchang…", "loading");
   const today = partsDate(new Date(), state.location.timezone);
   const result = await calculatePanchangDay(today, state);
   if (!isCurrent()) return;
+  if (unsupportedDay(result)) { renderUnsupported(root, result); return; }
   renderCommon(root, result);
   renderDevotionalLinks(root, result, root._siteRoot);
 }
@@ -273,6 +325,7 @@ async function renderFull(root, state, isCurrent = () => true) {
   setStatus(root, "Calculating Panchang…", "loading");
   const result = await calculatePanchangDay(selected, state);
   if (!isCurrent()) return;
+  if (unsupportedDay(result)) { renderUnsupported(root, result); return; }
   renderCommon(root, result);
   const rows = detailRows(result, state.location, state.convention);
   const additional = new Set(["Masa", "Calendar convention", "Vikram Samvat", "Shaka Samvat", "Rahu Kalam", "Yamaganda", "Gulika"]);
@@ -545,11 +598,22 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       renderTimingSections(card, result, state.location);
       grid.append(card);
     } else {
-      const unavailable = document.createElement("span");
+      const unsupported = unsupportedDay(result);
+      const unavailable = document.createElement(unsupported ? "a" : "div");
       unavailable.className = "abp-panchang-calendar__day is-unavailable";
-      unavailable.textContent = String(day);
-      unavailable.setAttribute("role", "group");
+      unavailable.setAttribute("lang", "en");
       unavailable.setAttribute("aria-label", `${longDate(value, state.location)} unavailable: ${result.warnings.join(" ")}`);
+      const number = document.createElement("b");
+      number.textContent = String(day);
+      const note = document.createElement("small");
+      note.textContent = unsupported ? "Sunrise-based calendar unavailable" : "Calculation failed";
+      unavailable.append(number, note);
+      if (unsupported) {
+        // Open the day to see civil Sun/Moon events without crowding the
+        // seven-column calendar or inventing a ritual-day convention.
+        unavailable.dataset.panchangPolarDay = "";
+        unavailable.href = new URL(`panchang/?date=${value}`, root._siteRoot).href;
+      } else unavailable.setAttribute("role", "group");
       grid.append(unavailable);
     }
   }
@@ -559,7 +623,13 @@ async function renderCalendar(root, state, isCurrent = () => true) {
     regionalPanel.open = Boolean(root._regionalReferencePanelOpen);
     (root.querySelector(".abp-panchang-calendar__weekdays") || grid).before(regionalPanel);
   }
-  setStatus(root, `${new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(first)} calculated for ${state.location.name}.`);
+  const monthLabel = new Intl.DateTimeFormat("en-IN", {month: "long", year: "numeric"}).format(first);
+  const unsupported = monthDays.filter(unsupportedDay).length;
+  const failed = monthDays.filter(day => day.error && !unsupportedDay(day)).length;
+  const calculated = monthDays.length - unsupported - failed;
+  if (unsupported || failed) {
+    setStatus(root, `${monthLabel}: ${calculated}/${monthDays.length} dates calculated; ${unsupported} sunrise-based dates unavailable; ${failed} calculation errors. Calendar incomplete for ${state.location.name}.`, calculated ? "partial" : unsupported ? "unsupported" : "error");
+  } else setStatus(root, `${monthLabel} calculated for ${state.location.name}.`);
 }
 
 function converterOutput(root, rows) {
@@ -580,6 +650,7 @@ async function convertGregorian(root, state, current = () => true) {
   setStatus(root, "Converting Gregorian date…", "loading");
   const result = await calculatePanchangDay(input.value, state);
   if (!current()) return;
+  if (unsupportedDay(result)) { renderUnsupported(root, result); return; }
   converterOutput(root, detailRows(result, state.location, state.convention).filter(([label]) => ["Gregorian date", "Vara / Weekday", "Tithi at sunrise", "Tithi sequence (sunrise to sunrise)", "Paksha", "Masa", "Calendar convention", "Nakshatra at sunrise", "Nakshatra sequence (sunrise to sunrise)", "Vikram Samvat", "Shaka Samvat"].includes(label)));
   setStatus(root, "Date conversion complete.");
 }
@@ -601,6 +672,7 @@ async function convertHindu(root, state, current = () => true) {
   const start = shiftDateKey(centerKey, -110);
   const matches = [];
   let checked = 0;
+  let unavailableDates = 0;
   setStatus(root, "Searching possible Gregorian dates…", "loading");
   const output = root.querySelector("[data-converter-output]");
   output.hidden = true;
@@ -610,6 +682,7 @@ async function convertHindu(root, state, current = () => true) {
     const value = shiftDateKey(start, index);
     const result = await calculatePanchangDay(value, state);
     if (!current()) return;
+    if (unsupportedDay(result)) { unavailableDates += 1; checked += 1; if (checked % 20 === 0) await new Promise(resolve => setTimeout(resolve, 0)); continue; }
     if (result.samvat?.vikram === year && result.masa.index === month && result.paksha === paksha && result.sunriseTithi.index === wantedTithi && result.masa.isAdhika === adhika) {
       matches.push({ value, result });
     }
@@ -625,7 +698,7 @@ async function convertHindu(root, state, current = () => true) {
   list.replaceChildren();
   if (!matches.length) {
     const item = document.createElement("li");
-    item.textContent = "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
+    item.textContent = unavailableDates ? "No match in the calculated subset; some dates were unavailable, so the search is incomplete." : "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
     list.append(item);
   } else {
     for (const match of matches) {
@@ -637,7 +710,8 @@ async function convertHindu(root, state, current = () => true) {
       list.append(item);
     }
   }
-  setStatus(root, matches.length === 1 ? "One matching date found." : `${matches.length} possible matching dates found. Hindu dates can be ambiguous across conventions and locations.`);
+  if (unavailableDates) setStatus(root, `${matches.length} matches in calculated dates; ${unavailableDates} sunrise-based dates unavailable. Search incomplete.`, "partial");
+  else setStatus(root, matches.length === 1 ? "One matching date found." : `${matches.length} possible matching dates found. Hindu dates can be ambiguous across conventions and locations.`);
 }
 
 function setupCityComparison(root) {
@@ -693,6 +767,14 @@ function setupCityComparison(root) {
         heading.textContent = city.name;
         const list = document.createElement("dl");
         const muhurta = day.abhijitMuhurta;
+        if (unsupportedDay(day)) {
+          renderRows(list, civilRows(day));
+          const note = document.createElement("p");
+          note.textContent = unsupportedMessage;
+          note.lang = "en";
+          article.append(heading, note, list);
+          return article;
+        }
         for (const [label, value] of [
           ["Sunrise", formatTime(day.sunrise, city, date)],
           ["Tithi at sunrise", `${day.paksha} ${day.sunriseTithi.name}`],
@@ -798,6 +880,11 @@ function fail(root, error, retryCalculation) {
   console.error("Panchang calculation failed", error);
   root.querySelectorAll("[data-panchang-field]").forEach((element) => { element.textContent = "Not available"; });
   root.querySelectorAll("[data-panchang-tithis], [data-panchang-muhurtas], [data-panchang-details], [data-panchang-additional], [data-calendar-grid]").forEach((element) => element.replaceChildren());
+  root.querySelector("[data-panchang-festivals]")?.replaceChildren();
+  const devotional = root.querySelector("[data-panchang-devotional]");
+  if (devotional) devotional.hidden = true;
+  root._festivalShelf?.remove();
+  root._festivalShelf = null;
   const output = root.querySelector("[data-converter-output]");
   if (output) output.hidden = true;
   setStatus(root, "Panchanga calculation could not be loaded.", "error");
