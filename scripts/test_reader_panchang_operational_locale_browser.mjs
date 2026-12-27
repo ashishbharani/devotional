@@ -394,7 +394,8 @@ async function readerChapterShortcuts(browser) {
     await change('ta');
     const link=page.locator('nav[data-reader-shortcuts] a').nth(i);
     await link.press('Enter');
-    await page.waitForURL(u=>u.hash===href);
+    // A same-document fragment does not emit a new full-page load event.
+    await page.waitForFunction(expected=>location.hash===expected,href);
     const id=href.slice(1);
     await page.waitForFunction(id=>{
      const e=document.getElementById(id);if(!e)return false;
