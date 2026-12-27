@@ -62,7 +62,38 @@ class DeityBrowseMarkup(unittest.TestCase):
             self.assertNotIn('data-gallery-edition="original"', detail)
             self.assertIn(f'/deity-gallery/{slug}-640.webp', detail)
             self.assertIn(f'/deity-gallery/{slug}-1254.webp', detail)
-            self.assertIn("Owner-approved AI-generated devotional illustration", detail)
+            self.assertIn("Devotional illustration.", detail)
+            self.assertIn("Disclaimer &amp; Terms of Access", detail)
+            self.assertNotIn("Owner-approved AI-generated devotional illustration", detail)
+
+    def test_central_artwork_provenance_and_quiet_captions(self):
+        from hooks.devotional_artwork import pages, _ART_CREDIT
+        legal = (ROOT / "docs/disclaimer.md").read_text()
+        editorial = (ROOT / "docs/legal/editorial.md").read_text()
+        rights = (ROOT / "docs/legal/copyright.md").read_text()
+        registry = (ROOT / "DEITY_ARTWORK.md").read_text()
+        footer = (ROOT / "theme/partials/abp-project-footer.html").read_text()
+        self.assertIn("Digitally created and AI-assisted devotional illustrations are artistic representations", legal)
+        self.assertIn("Editorial and AI Policy", legal)
+        self.assertIn("generated or illustrative images must not be presented as verified portraits", editorial)
+        self.assertIn("https://github.com/ashishbharani/devotional", rights)
+        self.assertIn("artwork, covers and signatures are separate content", rights)
+        self.assertIn("The artwork was generated with the built-in image tool", registry)
+        self.assertIn("not a", registry)
+        self.assertIn("not a photograph or certified reproduction", _ART_CREDIT)
+        self.assertIn('disclaimer/">Disclaimer &amp; Terms', footer)
+        self.assertIn('legal/">Legal &amp; Compliance Centre', footer)
+        rendered = dict((path, body) for path, _, body in pages())
+        for row in _artwork_collection():
+            body = rendered[f"tools/art-gallery/{row['gallery']}/index.md"]
+            figures = re.findall(r'<figure[^>]*class="dhc-art-view"[^>]*>.*?</figure>', body, re.S)
+            self.assertTrue(figures, row["gallery"])
+            self.assertIn("../../../disclaimer.md", body)
+            for figure in figures:
+                self.assertIn("Devotional illustration.", figure)
+                self.assertNotIn("AI-generated", figure)
+                self.assertNotIn("image generation tool", figure)
+                self.assertNotIn("<details", figure)
 
     def test_exact_options_and_future_legacy_srcset_protection(self):
         for mode in ('gallery', 'category'):
