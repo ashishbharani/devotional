@@ -503,6 +503,7 @@ jobs:
           uv run python scripts/test_reader_katha1884.py
           uv run python scripts/test_reader_prashna1884.py
           uv run python scripts/test_reader_taittiriya1884.py
+          uv run python scripts/test_reader_devi1904.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs
           node scripts/test_reader_level50_browser.mjs
@@ -589,6 +590,17 @@ jobs:
         with:
           name: expanded-responsive-qa-${{ github.sha }}
           path: work/responsive-qa/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve corrected visual-route qualification evidence
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'integration/devi-visual-totals-proof-271226' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: library-category-bell-visual-${{ github.sha }}
+          path: |
+            work/visual-route-proof/
+            work/deity-browse-proof/
+            work/responsive-qa/failures/
           if-no-files-found: warn
           retention-days: 7
       - name: Explain problems in plain language

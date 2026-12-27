@@ -390,6 +390,74 @@ def validate_yoga_historical(document, path, passages, book):
             raise ValueError("Changed Yoga passage or locator: " + pid)
 
 
+DEVI_PACK = ROOT / "data/reader-translations-round1/devi-mahatmya/en.json"
+DEVI_PACK_SHA256 = "6097855290f6040320a670f5a4a63978d7ac9d95de52b437758df4ea1e5c2cad"
+DEVI_SOURCE_SHA256 = "702a8ee3640ff9b1324443ea07b0543e4f34b7549e1f7dcb005e23f2cd965fb5"
+DEVI_DOSSIER_SHA256S = ['63d489552732b909b582094c58d64e2c2820d69583ea85a0487dfa38d98849f6', '2e3696bdb5244adc437bc305484ca71c1f41e0baacd97ec77c7051ce56345e56', 'd312ce2e7b51ece96407aa8eddcd215a6ba483b7616ea0cf723687e0c535efd5', 'cbb862b18c4c80a695ed23a6bb0d2c55f08ecf97eefc47877afded1035b8d5b8', '3b06073aa357a47e52eb08d7be9bb08c0e820676417848409b31bb69f6dd873c', '63e285a3786bc2a7fcf74c46a13477c63606477a8f02e67edcabc2b46181c994', '1501479356832caa7e68a71740352f625b0405c2d53ee5e53527a601da80db1e', '204dbb6499a550a998e182d5a87404c529e3e91c9de1f265e3732f4120e3c079', '5068af4a04264f72071eef3debdddaef9ada63ae1997d4e33899dce89725442a', 'a0dcb424140171d663c62600931dbb83fbfe29fcf34577170b443b7440b085b9', '4541777a388ce338d35f0de623c50aa8c63b87e229a90b24326fd8776ff7ffc6', '7f203991db10546bab4d5236f2b186f055c91f45e81656454ac9a3e2440cfef4', '9f27956de2ab4bbd6f2544fe0c45000020c9b29d2e60ffa9121a449641e949d5', '960ad0294a8fd8a9f6079eda9cb093350bfc882b99db8e8606da11ca47a9c2ed', 'c239d81357faab1626cea261fad65b1b8a9a29a7becb263467d0b39b1da41132', '6621bde0a48a252b8f29e25e032a28c17a7c226d8508f385aa895e75a5d571fe', '80bf05a6e59afe68da64b05543d5746d3d485532bc09f43533bc41d2c70d63af', '6fc7bc827538905560b03be2f97eb0df95e8c3519272328e500bab6c16f62e8b', 'e07eafc8610542bfbe6b4e67b384ca93ec765a93037ce993a8b3755402547387']
+DEVI_SELECTED = (frozenset(f"devi-mahatmya-1-{n}" for n in (3,6,7,8,14,18,20,21,25,26,31,32,33,34,35,38,41,42,44,45,46,47,56,57,59,60,64,65,72,73,78))
+                 | frozenset(f"devi-mahatmya-2-{n}" for n in (3,5,6,7,8,18,22,28,29,30,31,34,35,36,39,46,47,48,49,50,51,52,54,55,66,67,68))
+                 | frozenset(f"devi-mahatmya-3-{n}" for n in (1,2,5,6,9,12,15,17,18,21,24,25,28,33,34,35,36,37,39,43,44))
+                 | frozenset(f"devi-mahatmya-4-{n}" for n in (3,5,6,11,12,13,15,17,19,23,24,25,26,27,28,29,30,32,33,34,35,36))
+                 | frozenset(f"devi-mahatmya-5-{n}" for n in (5,6,12,13,14,16,17,18,19,20,22,23,24,25,26,28,29,30,32,34,35,36,37,40,42,43,46,47,48,49,52,53,54,55,56,58,59,62,67,68,69,70,72,73,74,75,76,77,78,79))
+                 | frozenset(f"devi-mahatmya-6-{n}" for n in (1,3,4,8,9,13,15))
+                 | frozenset(f"devi-mahatmya-7-{n}" for n in (1,2,3,4,8,9,10,17,18,19,21,22,24,26))
+                 | frozenset(f"devi-mahatmya-8-{n}" for n in (7,8,13,14,16,17,20,21,25,26,27,29,31,32,33,34,35,39,44,45,46,47,49,50,51,58,60,61))
+                 | frozenset(f"devi-mahatmya-9-{n}" for n in (4,5,7,8,11,12,14,15,16,17,18,19,21,22,23,25,26,27,29,30,31,32,33,34))
+                 | frozenset(f"devi-mahatmya-10-{n}" for n in (3,7,8,9,10,11,12,13,15,16,21,22,23))
+                 | frozenset(f"devi-mahatmya-11-{n}" for n in (3,7,8,9,12,13,14,15,16,17,18,19,21,24,27,29,30,33,34,35,36,37,38,39,42,43,44,51))
+                 | frozenset(f"devi-mahatmya-12-{n}" for n in (1,5,7,8,9,10,14,29,30,31,33,34,36))
+                 | frozenset(f"devi-mahatmya-13-{n}" for n in (1,3,7,9,10,11,15,16,17)))
+DEVI_SCOPE = (frozenset(f"devi-mahatmya-1-{n}" for n in range(1,79))
+              | frozenset(f"devi-mahatmya-2-{n}" for n in range(1,71))
+              | frozenset(f"devi-mahatmya-3-{n}" for n in range(1,45))
+              | frozenset(f"devi-mahatmya-4-{n}" for n in range(1,39))
+              | frozenset(f"devi-mahatmya-5-{n}" for n in range(1,80))
+              | frozenset(f"devi-mahatmya-6-{n}" for n in range(1,21))
+              | frozenset(f"devi-mahatmya-7-{n}" for n in range(1,27))
+              | frozenset(f"devi-mahatmya-8-{n}" for n in range(1,62))
+              | frozenset(f"devi-mahatmya-9-{n}" for n in range(1,40))
+              | frozenset(f"devi-mahatmya-10-{n}" for n in range(1,28))
+              | frozenset(f"devi-mahatmya-11-{n}" for n in range(1,52))
+              | frozenset(f"devi-mahatmya-12-{n}" for n in range(1,39))
+              | frozenset(f"devi-mahatmya-13-{n}" for n in range(1,18)))
+DEVI_HELD = DEVI_SCOPE - DEVI_SELECTED
+
+
+def validate_devi_historical(document, path, passages, book):
+    """Exact owner-approved Pargiter excerpts; never publish held or unreviewed passages."""
+    if path != DEVI_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != DEVI_PACK_SHA256:
+        raise ValueError("Unapproved Devī Māhātmya historical translation pack")
+    if hashlib.sha256((ROOT / "data/reader-additions/devi-mahatmya.json").read_bytes()).hexdigest() != DEVI_SOURCE_SHA256:
+        raise ValueError("Changed Devī Māhātmya original source")
+    edition, units = document.get("edition", {}), document["translations"]
+    held = document.get("heldPassages", {})
+    if (len(passages) != 588 or not DEVI_SCOPE <= passages.keys()
+            or len(units) != 287 or set(units) != DEVI_SELECTED
+            or set(held) != DEVI_HELD or len(held) != 301
+            or any(not isinstance(reason, str) or not reason.strip() for reason in held.values())
+            or [len(ch["passages"]) for ch in book["chapters"]] != [78,70,44,38,79,20,26,61,39,27,51,38,17]
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "F. Eden Pargiter" or edition.get("year") != 1904
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("ownerApprovedDossierSha256s") != DEVI_DOSSIER_SHA256S
+            or edition.get("sourcePrintPages") != list(range(465,524))
+            or edition.get("reviewedChapterCoverage") != {"1":{"selected":31,"held":47},"2":{"selected":27,"held":43},"3":{"selected":21,"held":23},"4":{"selected":22,"held":16},"5":{"selected":50,"held":29},"6":{"selected":7,"held":13},"7":{"selected":14,"held":12},"8":{"selected":28,"held":33},"9":{"selected":24,"held":15},"10":{"selected":13,"held":14},"11":{"selected":28,"held":23},"12":{"selected":13,"held":25},"13":{"selected":9,"held":8}}
+            or "sourcePDFSha256" in edition
+            or [edition.get(k) for k in ("numberedPassages","reviewedScopePassages","reviewedPassages","heldNumberedPassages","outsideScopePassages")] != [588,588,287,301,0]):
+        raise ValueError("Changed Devī Māhātmya approved scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != "devi-mahatmya-pargiter-1904-" + pid.removeprefix("devi-mahatmya-")
+                or unit.get("sourceSha256") != digest(passages[pid])
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or len(pages) not in (1,2)
+                or any(type(page) is not int or not 466 <= page <= 523 for page in pages)
+                or (len(pages)==2 and pages[1] != pages[0]+1)
+                or not all((466 <= page <= 472) if pid.startswith("devi-mahatmya-1-") else (473 <= page <= 478) if pid.startswith("devi-mahatmya-2-") else (478 <= page <= 481) if pid.startswith("devi-mahatmya-3-") else (482 <= page <= 488) if pid.startswith("devi-mahatmya-4-") else (488 <= page <= 497) if pid.startswith("devi-mahatmya-5-") else (497 <= page <= 498) if pid.startswith("devi-mahatmya-6-") else (499 <= page <= 500) if pid.startswith("devi-mahatmya-7-") else (501 <= page <= 506) if pid.startswith("devi-mahatmya-8-") else (506 <= page <= 509) if pid.startswith("devi-mahatmya-9-") else (509 <= page <= 511) if pid.startswith("devi-mahatmya-10-") else (512 <= page <= 518) if pid.startswith("devi-mahatmya-11-") else (519 <= page <= 522) if pid.startswith("devi-mahatmya-12-") else (522 <= page <= 523) for page in pages)
+                or not unit.get("editionNote")):
+            raise ValueError("Changed Devī Māhātmya historical passage or locator: " + pid)
+
+
 def collect(books: list[dict]) -> tuple[dict, dict]:
     """Validate *all* candidate approved assets before returning published data."""
     book_by_id = {book["id"]: book for book in books}
@@ -404,6 +472,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+        if DEVI_PACK not in paths:
+            raise ValueError("Approved Devī Māhātmya historical pack missing")
         if YOGA_PACK not in paths:
             raise ValueError("Approved Yoga historical pack missing")
         if AITAREYA_PACK not in paths:
@@ -550,6 +620,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
+        if book_id == "devi-mahatmya" and code == "en":
+            validate_devi_historical(document, path, passages, book_by_id[book_id])
         if book_id == "patanjali-yoga-sutras" and code == "en":
             validate_yoga_historical(document, path, passages, book_by_id[book_id])
         if book_id == "aitareya-upanishad" and code == "en":
