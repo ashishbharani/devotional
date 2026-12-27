@@ -1183,10 +1183,12 @@ def category_group_portrait(c, g):
 def page_category(c):
     deity_browser = c["num"] == 1 and round1_preview_enabled()
     out = [titlebar(f"{c['num']}. {c['title']}", "Sections and deity subsections", "abp-titlebar--cat" + (" dhc-deity-compact-title" if deity_browser else ""))]
-    out.append(
+    category_totals = (
         f'<p class="abp-lede" markdown="0">{fmt(c["works_stated"])} <span data-i18n="works">works</span> · {fmt(len(c["merged"]))} groups · '
         f'{fmt(c["sections_stated"])} <span data-i18n="sections">sections</span></p>\n'
     )
+    if not deity_browser:
+        out.append(category_totals)
     if deity_browser:
         out.append(deity_browse_controls("category"))
     out.append('<div class="abp-subindex"' + (' data-deity-grid="category" data-view="thumbnails"' if deity_browser else '') + ' markdown="0">')
@@ -1235,6 +1237,7 @@ def page_category(c):
     out.append("</div>\n")
     if deity_browser:
         out.append(deity_browse_pager("category"))
+        out.append(category_totals)
     return "\n".join(out)
 
 
