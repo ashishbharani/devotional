@@ -144,7 +144,9 @@ async function literalUiLabels(browser) {
     });
     await open(page,ganesha);
     await page.waitForFunction(() => window.abpI18n?.t("language") === '<b data-dhc-sink-probe>Literal & अक्षर</b>');
-    await page.locator(".abp-language-btn").click();
+    await page.locator(".abp-menu-toggle").click();
+    assert.equal(await page.locator(".abp-menu-toggle").getAttribute("aria-expanded"),"true");
+    await page.locator("#abp-navigation.is-open .hdc-mobile-utilities .abp-language-btn").click();
     const language = page.locator(".abp-language-dialog");
     await language.waitFor();
     assert.equal(await language.locator("#abp-language-title").textContent(),markup);
@@ -152,6 +154,8 @@ async function literalUiLabels(browser) {
     assert.equal(await language.locator(".abp-language-dialog__close").getAttribute("aria-label"),attribute);
     assert.equal(await language.locator("[data-dhc-sink-probe],[data-dhc-sink-attr]").count(),0);
     await language.locator(".abp-language-dialog__close").click();
+    await page.locator("#abp-navigation.is-open .abp-menu-close").click();
+    assert.equal(await page.locator(".abp-menu-toggle").getAttribute("aria-expanded"),"false");
     await page.locator(".abp-a11y-btn").click();
     const panel = page.locator(".abp-a11y-dialog");
     await panel.waitFor();
