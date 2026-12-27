@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from hooks.reader_study import APPROVED_SHA, DRAFT, SOURCE_SHA, PAGE, approved_units
+from hooks.reader_study import APPROVED_SHA, DRAFT, SOURCE_SHA, PAGE, approved_units, page as study_page
 from hooks.reader_books import load_books
 from hooks.reader_translations import collect
 
@@ -47,6 +47,16 @@ class PublicStudy(HTMLParser):
 units = {p["id"]: {code: unit[code] for code in ("en", "hi")}
          for p, unit, _ in approved_units()}
 assert len(units) == 47
+body = study_page()
+assert "Provisional AI-assisted study translations · not independently reviewed" in body
+assert "source Unlicense" in body and "local source licence" in body
+assert "94 in total" in body and "Edition date: 23 December 2026" in body
+assert "not a completed translation of the book or a reviewed Reader edition" in body
+assert "Owner-approved for publication" not in body
+assert "स्वामी की स्वीकृति" not in body
+approval = (ROOT / "review/reader-translation-drafts/README.md").read_text()
+assert "owner accepted and explicitly authorized publishing" in approval
+assert "AI-assisted study translations, not independently reviewed" in approval
 # Owner acceptance is a public study decision, NOT a reviewed pack.
 index, assets = collect(load_books())
 assert not any(path.endswith("/bhagavad-gita/hi.json") for path in assets)
