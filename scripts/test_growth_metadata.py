@@ -4,7 +4,8 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
+import sys
+from urllib.parse import unquote, urlsplit, urljoin
 from xml.etree import ElementTree as ET
 
 BASE = "https://ashishbharani.github.io/devotional/"
@@ -43,6 +44,58 @@ class Head(HTMLParser):
             self.in_jsonld = False
 
 
+class FormBoundary(HTMLParser):
+    def __init__(self, page_url):
+        super().__init__()
+        self.page_url, self.policies, self.actions = page_url, [], []
+        self.executable_seen, self.early = False, False
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+            self.policies.append(attrs.get("content", ""))
+            self.early = not self.executable_seen
+        if tag == "script" and attrs.get("type", "").lower() in ("", "module", "text/javascript", "application/javascript"):
+            self.executable_seen = True
+        if tag == "form":
+            self.actions.append(attrs.get("action") or "")
+        if "formaction" in attrs:
+            self.actions.append(attrs.get("formaction") or "")
+
+
+def assert_form_boundary(text, page_url):
+    check = FormBoundary(page_url)
+    check.feed(text)
+    expected = "base-uri 'self'; object-src 'none'; form-action 'self'"
+    assert check.policies == [expected] and check.early, (page_url, "one early exact CSP required")
+    origin = urlsplit(BASE)
+    for action in check.actions:
+        parsed = urlsplit(urljoin(page_url, action))
+        assert (parsed.scheme, parsed.netloc) == (origin.scheme, origin.netloc), (page_url, "cross-origin native form destination")
+    return len(check.actions)
+
+
+def validate_form_fixture():
+    meta = "<meta http-equiv=Content-Security-Policy content=\"base-uri 'self'; object-src 'none'; form-action 'self'\">"
+    assert assert_form_boundary(meta + '<form action="../find/"><button formaction="?w=Rama">Search</button></form>', BASE + "tools/") == 2
+    for html in [meta + '<form action="https://example.invalid/"></form>', meta + '<form><button formaction="//example.invalid/">Go</button></form>', meta + '<form action="javascript:example"></form>', meta + meta, '<script>void 0</script>' + meta]:
+        try:
+            assert_form_boundary(html, BASE)
+        except AssertionError:
+            continue
+        raise AssertionError("form-boundary negative fixture incorrectly accepted")
+
+
+def audit_form_boundaries(site):
+    validate_form_fixture()
+    paths = sorted(site.rglob("*.html"))
+    assert paths and (site / "index.html").is_file(), "missing built site"
+    form_actions = 0
+    for path in paths:
+        form_actions += assert_form_boundary(path.read_text(encoding="utf-8"), urljoin(BASE, path.relative_to(site).as_posix()))
+    print(f"PASS exact early CSP and same-origin native form actions: {len(paths)} HTML files, {form_actions} form/submitter declarations")
+
+
 def indexed_paths(site):
     xml = (site / "sitemap.xml").read_bytes()
     assert gzip.decompress((site / "sitemap.xml.gz").read_bytes()) == xml
@@ -76,7 +129,7 @@ def main():
         assert normalized not in seen, (description, seen.get(normalized), path)
         seen[normalized] = path
         assert head.meta["referrer"] == ["strict-origin-when-cross-origin"], path
-        assert head.meta["Content-Security-Policy"] == ["base-uri 'self'; object-src 'none'"], path
+        assert head.meta["Content-Security-Policy"] == ["base-uri 'self'; object-src 'none'; form-action 'self'"], path
         assert head.meta["og:title"] == head.meta["twitter:title"] == [head.title], path
         entries = [json.loads(value) for value in head.structured]
         webpages = [entry for entry in entries if entry.get("@type") == "WebPage"]
@@ -86,9 +139,8 @@ def main():
             assert webpages[0]["description"] == description, path
         count += 1
     assert (Path("site") / "robots.txt").read_text(encoding="utf-8") == f"Sitemap: {BASE}sitemap.xml\n"
-    # The intentionally narrow CSP does not constrain script, styles, workers,
-    # audio, images, forms or connects. Prove no released document depends on
-    # an embedded legacy object or an alternate URL base.
+    # Preserve the original base/object restrictions and validate native form destinations.
+    audit_form_boundaries(Path("site"))
     legacy_markup = re.compile(r"<(?:base|object|embed)(?:[\s/>])", re.IGNORECASE)
     for path in Path("site").rglob("*.html"):
         assert not legacy_markup.search(path.read_text(encoding="utf-8")), path
@@ -98,4 +150,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--form-boundary-only":
+        audit_form_boundaries(Path(sys.argv[2]))
+    else:
+        assert len(sys.argv) == 1, "unsupported argument"
+        main()
