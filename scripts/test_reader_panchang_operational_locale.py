@@ -84,3 +84,24 @@ assert 'signal:catalogueController.signal' in reader
 assert 'data-i18n-aria="readerCatalogueSearchAria"' in hook
 assert 'data-i18n-placeholder="readerCataloguePlaceholder"' in hook
 print("PASS 38 operational keys ×10 = 380 values, exact placeholders, offline fallbacks, static UI/aria hooks, safe boot status and stable reading state; linguistic review not independently certified.")
+
+shortcuts = next(s for s in dictionary["sections"] if s["name"] == "Reader chapter shortcuts")
+assert shortcuts["keys"] == ["readerShortcuts", "readerShortcutFirst", "readerShortcutListen", "readerShortcutSources"]
+assert set(shortcuts["values"]) == set(locales)
+for locale, labels in shortcuts["values"].items():
+    assert len(labels) == 4 and len(set(labels)) == 4
+    for i, label in enumerate(labels):
+        assert label.strip() and "{" not in label and ("<" not in label)
+        if locale != "en":
+            assert label != shortcuts["values"]["en"][i]
+for i,key in enumerate(shortcuts["keys"]):
+    found = re.search(r"^\s*" + key + r":\s*(\"(?:\\.|[^\"\\])*\")\s*,",fallback,re.M)
+    assert found and json.loads(found.group(1)) == shortcuts["values"]["en"][i]
+css = (ROOT / "docs/stylesheets/practice.css").read_text(encoding="utf-8")
+assert css.count('nav[data-reader-shortcuts]') == 4
+assert 'nav[aria-label="Reading shortcuts"]' not in css
+assert 'min-block-size:44px;min-inline-size:44px' in css
+assert 'nav[data-reader-shortcuts] a:focus-visible' in css
+# Run the existing exact all-chapter authored targets contract, now requiring stable selectors and keyed text.
+subprocess.run([sys.executable,str(ROOT/"scripts/test_reader_shortcut_targets.py")],check=True)
+print("PASS four Reader shortcut keys ×10 = 40 interface values; exact fallback, stable markup and CSS, all chapter targets. Linguistic review not independently certified.")

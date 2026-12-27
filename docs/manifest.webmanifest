@@ -6,7 +6,7 @@
   "start_url": "/devotional/",
   "scope": "/devotional/",
   "display": "standalone",
-  "background_color": "#9bb7d0",
+  "background_color": "#0a2050",
   "theme_color": "#aebed1",
   "icons": [
     {
