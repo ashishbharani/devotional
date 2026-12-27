@@ -1189,7 +1189,7 @@ def page_category(c):
     deity_browser = c["num"] == 1 and round1_preview_enabled()
     if deity_browser:
         out.append(deity_browse_controls("category"))
-    out.append('<div class="abp-subindex"' + (' data-deity-grid="category"' if deity_browser else '') + ' markdown="0">')
+    out.append('<div class="abp-subindex"' + (' data-deity-grid="category" data-view="thumbnails"' if deity_browser else '') + ' markdown="0">')
     for g in c["merged"]:
         chips = "".join(
             f'<a href="{rel(c["url"], f["url"])}#{f["anchor"]}"><span data-transliterate-ui>{esc(f["name"])}</span>'
@@ -1207,12 +1207,31 @@ def page_category(c):
             browser_attrs = (f' id="deity-card-{esc(slug)}" tabindex="-1" '
                              f'data-gallery-name="{name}" data-gallery-variants="{versions}"')
             portrait = defer_deity_thumbnail(portrait) if portrait else '<span class="dhc-deity-no-art">No artwork yet</span>'
-        out.append(
-            f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
-            + portrait
-            + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
-            f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
-        )
+        if deity_browser:
+            artwork_href = rel(c["url"], f'tools/art-gallery/{profile["gallery"]}/') if profile else ""
+            artwork_link = (f'<p class="dhc-deity-artwork-link"><a href="{artwork_href}" aria-label="View artwork of {esc(g["name"])}">View artwork</a></p>'
+                            if artwork_href else "")
+            # Native disclosure: the artwork/name is the only collapsed card
+            # content; preserve every former group/form link inside its details.
+            out.append(
+                f'<section class="abp-group"{browser_attrs}><details class="dhc-deity-disclosure">'
+                '<summary class="dhc-deity-summary"><span class="dhc-deity-summary__art">'
+                + portrait
+                + f'</span><span class="dhc-deity-summary__label"><span data-transliterate-ui>{esc(g["name"])}</span>'
+                '<span class="dhc-deity-summary__chevron" aria-hidden="true"></span></span></summary>'
+                '<div class="dhc-deity-details">'
+                f'<h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
+                f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
+                + artwork_link
+                + f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></div></details></section>'
+            )
+        else:
+            out.append(
+                f'<section class="abp-group"{browser_attrs}><h2 class="abp-group__h"><a class="abp-group__bar" href="{rel(c["url"], g["url"])}">'
+                + portrait
+                + f'<span data-transliterate-ui>{esc(g["name"])}</span><small><span class="abp-sr">, </span>{fmt(g["count"])} {count_word(g["count"], "work")}{parts}</small></a></h2>'
+                f'<nav class="abp-group__forms" aria-label="Forms of {esc(g["name"])}">{chips}</nav></section>'
+            )
     out.append("</div>\n")
     if deity_browser:
         out.append(deity_browse_pager("category"))
