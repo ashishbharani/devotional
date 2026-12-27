@@ -31,11 +31,15 @@ try{
   const category1='categories/01-deities-sub-deities-and-divine-forms/';
   assert.equal((await p.goto(base+category1)).status(),200);
   await p.locator('[data-deity-browser=category]').waitFor({state:'visible'});
-  const durgaTile=p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/durga-640.webp"]')});
-  const ganeshaTile=p.locator('a.abp-group__bar').filter({has:p.locator('img[src$="/deity-gallery/ganesha-640.webp"]')});
+  const durgaTile=p.locator('section.abp-group').filter({has:p.locator('img[src$="/deity-gallery/durga-640.webp"]')});
+  const ganeshaTile=p.locator('section.abp-group').filter({has:p.locator('img[src$="/deity-gallery/ganesha-640.webp"]')});
   assert.equal(await durgaTile.count(),1);
   assert.equal(await ganeshaTile.count(),1);
-  await durgaTile.click();
+  const durgaSummary=durgaTile.locator('summary'),durgaRoute=durgaTile.locator('a.abp-group__bar');
+  assert(!await durgaRoute.isVisible(),'native details closed before explicit expansion');
+  await durgaSummary.press('Enter');
+  assert(await durgaRoute.isVisible(),'keyboard expansion exposes the same existing group route');
+  await durgaRoute.click();
   await p.waitForURL(base+category1+'durga/');
   assert.match(await p.locator('.abp-sacred-intro .abp-deity-portrait').getAttribute('src'),/\/deity-gallery\/durga-640\.webp$/);
   const durgaGallery=p.getByRole('link',{name:'View Durga artwork gallery',exact:true});
@@ -118,8 +122,10 @@ try{
    // The approved identity is still uniquely present in the complete DOM,
    // but only the current page hydrates its thumbnail source. Reveal each
    // actual approved portrait with the same search a visitor would use.
-   const listing = p.locator('a.abp-group__bar').filter({has:p.locator('img[data-deity-src$="'+expected+'"]')});
+   const listing = p.locator('section.abp-group').filter({has:p.locator('img[data-deity-src$="'+expected+'"]')});
    assert.equal(await listing.count(),1);
+   const filters=p.locator('.dhc-deity-filter-disclosure');
+   if(!await filters.evaluate(e=>e.open))await filters.locator('summary').click();
    await p.locator('[data-gallery-search]').fill(slug.replaceAll('-',' '));
    await listing.waitFor({state:'visible'});
    const portrait = listing.locator('img[data-deity-src$="'+expected+'"]');

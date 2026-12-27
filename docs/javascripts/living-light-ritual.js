@@ -2,13 +2,19 @@ const tabs=document.querySelector('.tabs'), home=document.querySelector('.taskba
 function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');tabs.style.setProperty('--w',a.offsetWidth+'px');tabs.dataset.motionReady='yes';}
 function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
 let currentRoom;
-document.querySelectorAll('[data-room-link]').forEach(link=>{link.href='#'+link.dataset.roomLink;});
+document.querySelectorAll('[data-room-link]').forEach(link=>{
+ // Library is one canonical destination from every room; the old #library
+ // remains an explicit optional preview rather than an alternative Library.
+ if(link.dataset.roomLink!=='library')link.href='#'+link.dataset.roomLink;
+});
+document.querySelectorAll('[data-library-preview]').forEach(link=>{link.hidden=false;});
+const roomHash=a=>a.dataset.roomLink?'#'+a.dataset.roomLink:a.hash;
 function select(focus=false){
  // Only fragment links select a room; page links such as Tools have no hash.
- const selected=anchors.find(a=>a.hash&&a.hash===location.hash)||
-   (location.hash==='#main'&&anchors.find(a=>a.hash==='#'+currentRoom))||home;
+ const selected=anchors.find(a=>roomHash(a)&&roomHash(a)===location.hash)||
+   (location.hash==='#main'&&anchors.find(a=>roomHash(a)==='#'+currentRoom))||home;
  [home,...anchors].forEach(a=>a===selected?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
- const view=selected.hash.slice(1);root.dataset.roomActive=view;
+ const view=roomHash(selected).slice(1);root.dataset.roomActive=view;
  let next=null;
  document.querySelectorAll('[data-room]').forEach(v=>{v.hidden=v.dataset.room!==view;if(!v.hidden)next=v;});
  if(view==='library'&&next){
@@ -246,12 +252,28 @@ offerButton.onclick=()=>{
 ring.onclick=()=>{
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
  const show=!root.hasAttribute('data-still');
- if(show){ringOriginalBell();revealShrine();}
+ const ticket=latestRing;
+ if(show)revealShrine();
  if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':'The bell offering is made. Sound and motion are off.';
- if(sound)ringChime();
+ if(sound){
+  const playing=ringChime(); // The existing audio program and its scheduling are unchanged.
+  if(show){
+   let launched=false;
+   const launch=(clock=null)=>{
+    if(launched||ticket!==latestRing||currentRoom!=='darshan'||document.hidden)return;
+    launched=true;ringOriginalBell(clock);
+   };
+   const fallback=setTimeout(()=>launch(),150);
+   playing.then(ok=>{
+    clearTimeout(fallback);
+    if(ok&&bellContext?.state==='running')launch({context:bellContext,start:bellContext.currentTime+.014});
+    else launch();
+   });
+  }
+ }else if(show)ringOriginalBell();
 };
 
-/* Animate two silhouettes from the unmodified photographic plate. */
+/* Animate the four original source silhouettes, with local reconstruction only. */
 const plate=shrine.querySelector("#shrine-plate"), bellCanvas=shrine.querySelector("#original-bell");
 const ctx=bellCanvas.getContext("2d");
 const area={left:577,top:0,width:1095,height:332};
@@ -277,78 +299,104 @@ bells.push({
  chainSilhouette:rightPath("M182 0 L221 0 Q232 45 213 73 L216 99 Q246 114 231 153 L214 169 Q238 189 219 221 Q240 251 218 277 Q245 302 225 330 Q242 350 221 372 Q239 397 226 418 Q249 450 225 473 L224 498 Q239 515 223 538 Q245 550 239 577 Q236 600 220 612 Q249 623 258 644 Q274 657 263 667 Q260 685 239 698 L184 702 Q165 690 164 665 Q151 657 162 648 Q172 622 194 614 L196 603 Q172 594 171 573 Q170 549 187 532 Q173 507 186 479 Q167 460 180 431 Q165 402 183 377 Q166 357 180 333 Q167 306 182 279 Q163 254 178 229 Q163 208 181 184 Q163 169 181 151 Q164 125 178 107 L181 80 Q167 57 176 28 Z"),
  pivot:[1536,0],box:[1498,216,89,99],chain:[1518,0,44,236],onset:.144,amp:-.039,rate:6.4,damping:.475
 });
-// One cached background replaces both static silhouettes throughout the animation.
-// Pad the removal mask beyond the visible metal edges, independently of the sprite clips.
-let cleanPlate;
-function prepareCleanPlate() {
- if(cleanPlate)return cleanPlate;
+// Only erase the silhouette regions actually in motion. A smaller padded mask and
+// a tapered outer edge keep the neighbouring carved plate intact.
+let cleanPlates;
+function prepareCleanPlates() {
+ if(cleanPlates)return cleanPlates;
  const {left,top,width,height}=area;
  const make=()=>Object.assign(document.createElement("canvas"),{width,height});
- const source=make(), mask=make();
- const sample=source.getContext("2d",{willReadFrequently:true}), mark=mask.getContext("2d",{willReadFrequently:true});
+ const source=make(), sample=source.getContext("2d",{willReadFrequently:true});
  sample.drawImage(plate,left,top,width,height,0,0,width,height);
- mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
- for(const bell of bells){
-  mark.lineWidth=19;mark.stroke(bell.p);mark.fill(bell.p);
-  mark.lineWidth=13;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);
- }
- const base=sample.getImageData(0,0,width,height).data, maskData=mark.getImageData(0,0,width,height).data;
- const backdrop=sample.createImageData(width,height), rgba=backdrop.data;
- for(let y=0;y<height;y++){
-  const off=y*width*4;
-  let x=0;
-  while(x<width){
-   if(!maskData[off+4*x+3]){x++;continue;}
-   const start=x;
-   while(x<width&&maskData[off+4*x+3])x++;
-   const end=x-1, l=Math.max(0,start-1), r=Math.min(width-1,end+1);
-   for(let i=start;i<=end;i++){
-    const mix=(i-l)/Math.max(1,r-l);
-    for(let c=0;c<3;c++){
-     const lv=(2*base[off+4*l+c]+base[off+4*Math.max(l-2,0)+c])/3;
-     const rv=(2*base[off+4*r+c]+base[off+4*Math.min(r+2,width-1)+c])/3;
-     rgba[off+4*i+c]=lv+(rv-lv)*mix;
+ const base=sample.getImageData(0,0,width,height).data;
+ cleanPlates=bells.map(bell=>{
+  const mask=make(), mark=mask.getContext("2d",{willReadFrequently:true});
+  mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
+  mark.lineWidth=11;mark.stroke(bell.p);mark.fill(bell.p);
+  mark.lineWidth=7;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);
+  const core=mark.getImageData(0,0,width,height).data;
+  mark.lineWidth=15;mark.stroke(bell.p);
+  mark.lineWidth=11;mark.stroke(bell.chainSilhouette);
+  const padded=mark.getImageData(0,0,width,height).data;
+  const patch=make(), paint=patch.getContext("2d"), backdrop=paint.createImageData(width,height), rgba=backdrop.data;
+  for(let y=0;y<height;y++){
+   const off=y*width*4;let x=0;
+   while(x<width){
+    if(!padded[off+4*x+3]){x++;continue;}
+    const start=x;
+    while(x<width&&padded[off+4*x+3])x++;
+    const end=x-1,l=Math.max(0,start-1),r=Math.min(width-1,end+1);
+    for(let i=start;i<=end;i++){
+     const mix=(i-l)/Math.max(1,r-l);
+     for(let c=0;c<3;c++){
+      const lv=(2*base[off+4*l+c]+base[off+4*Math.max(l-2,0)+c])/3;
+      const rv=(2*base[off+4*r+c]+base[off+4*Math.min(r+2,width-1)+c])/3;
+      rgba[off+4*i+c]=lv+(rv-lv)*mix;
+     }
+     rgba[off+4*i+3]=Math.max(core[off+4*i+3],Math.round(padded[off+4*i+3]*.42));
     }
-    rgba[off+4*i+3]=maskData[off+4*i+3];
    }
   }
- }
- sample.clearRect(0,0,width,height);sample.putImageData(backdrop,0,0);
- cleanPlate=source;return source;
+  paint.putImageData(backdrop,0,0);
+  const x=Math.max(0,Math.min(bell.box[0],bell.chain[0])-left-9), y=0;
+  const w=Math.min(width-x,Math.max(bell.box[0]+bell.box[2],bell.chain[0]+bell.chain[2])-left-x+9);
+  const h=Math.min(height,Math.max(bell.box[1]+bell.box[3],bell.chain[1]+bell.chain[3])+9);
+  const local=Object.assign(document.createElement('canvas'),{width:w,height:h});
+  local.getContext('2d').drawImage(patch,x,y,w,h,0,0,w,h);
+  return {canvas:local,x,y};
+ });
+ return cleanPlates;
 }
 
+// Every existing strike contributes an independently damped impulse; preserve its
+// ordering and the established eight-second duration. Narrow motion keeps the brass
+// bells weighty and suspended, rather than rigid cutouts sweeping across the shrine.
 const bellSwaySeconds=8;
+const visualStrikes=bells.map((_,index)=>bellProgram.flatMap((chapter,k)=>chapter.filter(([,i])=>i===index).map(([offset,,strength])=>[4*k+offset,strength])));
+function bellAngle(b,index,t,gentle){
+ const force=visualStrikes[index].reduce((sum,[at,strength],n)=>{
+  const age=t-at;
+  if(age<0)return sum;
+  return sum+(n%2?-1:1)*strength*Math.sin(age*b.rate)*Math.exp(-1.4*age);
+ },0);
+ const fade=Math.min(1,Math.max(0,(bellSwaySeconds-t)/.45));
+ return Math.sign(b.amp)*Math.max(-.032,Math.min(.032,.026*force))*fade*(gentle?.3:1);
+}
 let swingFrame=0;
 function stopOriginalBell(){
  cancelAnimationFrame(swingFrame);swingFrame=0;
  bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;
 }
-function ringOriginalBell(){
+function ringOriginalBell(clock=null){
  stopOriginalBell();
  if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still"))return;
- const backdrop=prepareCleanPlate();
+ const backdrops=prepareCleanPlates();
  const started=performance.now();
  function advance(now){
-  const t=(now-started)/1000;
-  if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden){stopOriginalBell();return;}
-  const moving=bells.map(b=>{
-   const age=t-b.onset;
-   return {b,angle:age<0?0:b.amp*Math.sin(age*b.rate)*Math.exp(-b.damping*age)*Math.min(1,Math.max(0,(bellSwaySeconds-t)/.40))};
-  });
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);ctx.drawImage(backdrop,0,0);
+  const t=clock?.context.state==='running'?Math.max(0,clock.context.currentTime-clock.start):(now-started)/1000;
+  if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden||currentRoom!=="darshan"){stopOriginalBell();return;}
+  const gentle=root.hasAttribute("data-gentle-motion");
+  const moving=bells.map((b,index)=>({b,index,angle:bellAngle(b,index,t,gentle)}));
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);
+  const active=moving.filter(({angle})=>Math.abs(angle)>.00045);
+  for(const {index,angle} of active){
+   const patch=backdrops[index];
+   ctx.globalAlpha=Math.min(1,Math.abs(angle)/.002);ctx.drawImage(patch.canvas,patch.x,patch.y);ctx.globalAlpha=1;
+  }
   ctx.setTransform(1,0,0,1,-area.left,-area.top);
   function drawPart(path, box){
    const [x,y,w,h]=box;
    ctx.save();ctx.clip(path);
    ctx.drawImage(plate,x,y,w,h,x,y,w,h);ctx.restore();
   }
-  for(const {b,angle} of moving){
+  for(const {b,angle} of active){
    const [px,py]=b.pivot;
-   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.translate(-px,-py);
+   ctx.save();ctx.globalAlpha=Math.min(1,Math.abs(angle)/.002);ctx.translate(px,py);ctx.rotate(angle);
+   ctx.scale(Math.cos(angle*2),1);ctx.translate(-px,-py);
    drawPart(b.chainSilhouette,b.chain);
    drawPart(b.p,b.box);ctx.restore();
   }
-  bellCanvas.style.visibility="visible";
+  bellCanvas.style.visibility=active.length?"visible":"hidden";
   bellCanvas.dataset.swing=moving.map(({angle})=>angle.toFixed(4)).join(",");
   swingFrame=requestAnimationFrame(advance);
  }

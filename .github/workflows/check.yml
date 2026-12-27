@@ -591,6 +591,17 @@ jobs:
           path: work/responsive-qa/
           if-no-files-found: warn
           retention-days: 7
+      - name: Preserve corrected visual-route qualification evidence
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'integration/library-category-bell-compact-proof-271226' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: library-category-bell-visual-${{ github.sha }}
+          path: |
+            work/visual-route-proof/
+            work/deity-browse-proof/
+            work/responsive-qa/failures/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Explain problems in plain language
         if: failure()
         shell: bash
