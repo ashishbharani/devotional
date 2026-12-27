@@ -105,7 +105,7 @@ try{
    await z.p.addInitScript(time=>{const D=Date,stamp=D.parse("2026-12-24T"+time+":00+05:30");window.Date=class extends D{constructor(...a){super(...(a.length?a:[stamp]))}static now(){return stamp}};Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});const c=navigator.connection;if(c){Object.defineProperty(c,"saveData",{get:()=>false});Object.defineProperty(c,"effectiveType",{get:()=>"4g"});}},time);
    await z.p.route("**/hdc-home-hero-motion.js",async r=>{
     const response=await r.fetch(),src=await response.text();
-    const clock="if(cloudPhase)gl.uniform1f(cloudPhase,(t%28)*tau/28);";
+    const clock="if(cloudPhase)gl.uniform1f(cloudPhase,(cloudClock%28)*tau/28);";
     const draw="gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return !gl.isContextLost()&&gl.getError()===gl.NO_ERROR;},";
     assert.equal(src.split(clock).length,2,"exact independent cloud clock");
     assert.equal(src.split(draw).length,2,"exact framebuffer draw entry");
@@ -119,7 +119,7 @@ try{
       window.__cloudFrame={token:window.__cloudRequest.token,scene,noon:!!noonTexture,
         sky:grab(.67,.89,.19,.34),pinned:grab(.15,.28,.18,.30),error:gl.getError()};
      }`;
-    await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??t)%28)*tau/28);") .replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);const valid=!gl.isContextLost()&&gl.getError()===gl.NO_ERROR;if(!valid)return false;"+probe+"return valid;},")});
+    await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??cloudClock)%28)*tau/28);") .replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);const valid=!gl.isContextLost()&&gl.getError()===gl.NO_ERROR;if(!valid)return false;"+probe+"return valid;},")});
    });
    await z.start();
    const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
@@ -168,11 +168,41 @@ try{
    Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});
    const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T04:00:00+05:30");
    window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}};
+   window.__seasonTrace=[];
+   window.__seasonRecord=(kind,reason,before,after,t,tempo,kept)=>{
+    if(kind!=="river"||!after)return;
+    window.__seasonTrace.push({reason,before,after,t,tempo,kept});
+    if(window.__seasonTrace.length>500)window.__seasonTrace.shift();
+   };
+  });
+  // Observe the actual committed render timeline, with a one-time controlled
+  // staged-draw failure (after real WebGL draw, before canvas replacement).
+  // Neither the production code nor existing six pixel-mask probes are bypassed.
+  await z.p.route("**/javascripts/hdc-home-hero-motion.js",async route=>{
+   const response=await route.fetch(),source=await response.text();
+   const current="if(good){slot.state=state?{...state}:null;slot.timeline=slot.texture.cloudTimeline();";
+   const staged="slot.texture=texture;slot.key=key;slot.state=state?{...state}:null;slot.timeline=texture.cloudTimeline();";
+   const draw="valid=!!texture&&texture.draw(t,state);";
+   for(const a of [current,staged,draw])assert.equal(source.split(a).length,2,"exact seasonal lifecycle probe anchor");
+   await route.fulfill({response,body:source
+    .replace(current,'if(good){window.__seasonRecord(kind,"active",slot.timeline,slot.texture.cloudTimeline(),t,state?.season?.cloudTempo||1,true);slot.state=state?{...state}:null;slot.timeline=slot.texture.cloudTimeline();')
+    .replace(staged,'window.__seasonRecord(kind,"stage",slot.timeline,texture.cloudTimeline(),t,state?.season?.cloudTempo||1,true);'+staged)
+    .replace(draw,draw+'if(kind==="river"&&valid&&slot.timeline&&window.__seasonFailStage){window.__seasonFailStage=false;window.__seasonRecord(kind,"failed",slot.timeline,texture.cloudTimeline(),t,state?.season?.cloudTempo||1,!!safelyRetain&&!canvas.hidden);valid=false;}')});
   });
   await z.start();
   const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
   await art.scrollIntoViewIfNeeded();
   await z.p.waitForFunction(()=>!!document.querySelector(".hdc-sky-grade-canvas:not([hidden])")&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])"));
+  await z.p.waitForFunction(()=>window.__seasonTrace.some(f=>f.before?.seasonal&&f.t>0.18&&Math.abs(f.tempo-1)>.01));
+  const continuous=f=>{
+   assert(f.before?.seasonal&&Math.abs(f.tempo-1)>.01,"non-neutral season clock required");
+   assert(f.t>=f.before.previous,"no animation-session restart during staged recovery");
+   const expected=(f.before.clock+(f.t-f.before.previous)*f.tempo)%28;
+   assert(Math.abs(f.after.clock-expected)<1e-8,JSON.stringify({path,width,f,expected}));
+   assert.equal(f.after.previous,f.t);
+  };
+  const beforeLoss=await z.p.evaluate(()=>window.__seasonTrace.length);
+
   await z.p.evaluate(()=>{
    const canvas=document.querySelector(".hdc-sky-grade-canvas:not([hidden])");
    const gl=canvas.getContext("webgl"),ext=gl.getExtension("WEBGL_lose_context");
@@ -187,9 +217,22 @@ try{
   await z.p.waitForFunction(()=>{const next=document.querySelector(".hdc-sky-grade-canvas");return next&&next!==window.__homeLostCanvas&&!next.hidden&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])");});
   assert.equal(await art.locator(".hdc-sky-grade-canvas").count(),1);
   assert.equal(await art.locator(".hdc-river-texture-canvas").count(),1);
+  await z.p.waitForFunction(n=>window.__seasonTrace.slice(n).some(f=>f.reason==="stage"&&f.before?.seasonal),beforeLoss);
+  const recovered=await z.p.evaluate(n=>window.__seasonTrace.slice(n).find(f=>f.reason==="stage"&&f.before?.seasonal),beforeLoss);
+  continuous(recovered);
   // Normal resize should retain the old valid generation until replacement.
   await z.p.setViewportSize({width:width===390?430:1280,height:920});
   await z.p.waitForFunction(()=>!!document.querySelector(".hdc-sky-grade-canvas:not([hidden])")&&!!document.querySelector(".hdc-river-texture-canvas:not([hidden])"));
+  // A further width change forces a fresh stage. Inject one honest failure;
+  // its private clock must not replace the previous committed timeline.
+  await z.p.evaluate(()=>{window.__seasonFailStage=true;window.__seasonTrace=[];});
+  await z.p.setViewportSize({width:width===390?500:700,height:920});
+  await art.scrollIntoViewIfNeeded();
+  await z.p.waitForFunction(()=>{const a=window.__seasonTrace,i=a.findIndex(f=>f.reason==="failed");return i>=0&&a.slice(i+1).some(f=>f.reason==="stage");});
+  const replay=await z.p.evaluate(()=>{const a=window.__seasonTrace,i=a.findIndex(f=>f.reason==="failed");return {failed:a[i],recovered:a.slice(i+1).find(f=>f.reason==="stage")};});
+  assert(replay.failed.kept,"last valid canvas remained visible during staged failure");
+  assert.deepEqual(replay.recovered.before,replay.failed.before,"failed stage did not commit its private clock");
+  continuous(replay.failed);continuous(replay.recovered);
   await z.p.emulateMedia({reducedMotion:"reduce"});
   await z.p.waitForFunction(()=>!document.querySelector(".hdc-hero-light[data-running]"));
   await z.done();
@@ -208,6 +251,74 @@ try{
  assert.equal(await fallback.locator("img").first().evaluate(i=>i.naturalWidth>0&&i.getClientRects().length>0),true);
  assert.equal(await fallback.locator(".hdc-river-texture-canvas:not([hidden])").count(),0);
  await noGl.done();
+ // Actual isolated foreground flame framebuffer. The existing day/night,
+ // six Cloud masks, Aarti windows and graphics recovery profiles above remain.
+ for(const [path,width,time,mode] of [
+  ["#welcome",390,"04:00","lit"],
+  ["welcome/",1440,"07:25","lit"],
+  ["#welcome",390,"12:15","unlit"],
+  ["welcome/",1440,"19:30","aarti"],
+  ["#welcome",390,"21:15","lit"],
+  ["#welcome",390,"04:00","no-webgl"]
+ ]){
+  const z=await page(path,{viewport:{width,height:920}});
+  await z.p.addInitScript(({time,mode})=>{
+   Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});
+   const ActualDate=Date;window.testClock=ActualDate.parse("2026-12-23T"+time+":00+05:30");
+   window.Date=class extends ActualDate{constructor(...a){super(...(a.length?a:[window.testClock]))}static now(){return window.testClock}};
+   if(mode==="no-webgl"){
+    const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==="webgl"||type==="experimental-webgl")return null;return get.call(this,type,...args)};
+   }
+  },{time,mode});
+  // Measure the actual dedicated draw only: take the 2D framebuffer before
+  // and after it. Water, moving visitors and clouds cannot create a false pass.
+  await z.p.route("**/javascripts/hdc-home-hero-motion.js",async route=>{
+   const response=await route.fetch(),source=await response.text();
+   const marker="foregroundDiyas(record,t);";
+   assert.equal(source.split(marker).length,2,"exact foreground diya draw entry");
+   const probe=`const req=window.__diyaRequest,sky=record.phase?.sky;
+    const nozzle=!!record.gradeTexture?.noonReady&&!record.gradeCanvas?.hidden;
+    const ready=sky&&((req?.mode==="unlit"&&nozzle&&sky.highDay>.99)||(req?.mode==="aarti"&&record.activeAarti&&sky.ritualActive&&!record.gradeCanvas?.hidden)||(req?.mode==="no-webgl"&&record.gradeCanvas?.hidden)||(req?.mode==="lit"&&!record.gradeCanvas?.hidden));
+    if(req&&ready&&record.scene==="welcome"&&window.__diyaFrame?.token!==req.token){
+     const before=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+     const started=performance.now();foregroundDiyas(record,req.time);const cost=performance.now()-started;
+     const after=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+     const lamps=foregroundDiyaROIs.map(([cx,top,wick,rx])=>({cx,top,wick,rx,changed:0,max:0,total:0}));
+     let exterior=0;
+     for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+      const i=(y*canvas.width+x)*4,delta=Math.max(...[0,1,2,3].map(k=>Math.abs(after[i+k]-before[i+k])));
+      if(!delta)continue;
+      const u=(x+.5)/canvas.width,v=(y+.5)/canvas.height;
+      const local=lamps.filter(l=>{const h=l.wick-l.top;return Math.abs(u-l.cx)<=l.rx*1.65+1/canvas.width&&v>=l.top-h*.23-1/canvas.height&&v<=l.wick+.004+1/canvas.height;});
+      if(!local.length){exterior++;continue}
+      for(const l of local){if(delta>=2)l.changed++;l.max=Math.max(l.max,delta);l.total+=delta;}
+     }
+     window.__diyaFrame={token:req.token,mode:req.mode,lamps,exterior,cost,nozzle,sky:sky.name,highDay:sky.highDay,ritual:!!sky.ritualActive,source:record.diyaSprites?.length||0};
+    }else foregroundDiyas(record,t);`;
+   await route.fulfill({response,body:source.replace(marker,probe)});
+  });
+  await z.start();const art=z.p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
+  await art.scrollIntoViewIfNeeded();
+  await z.p.waitForFunction(()=>!!document.querySelector(".hdc-hero-light[data-running]")&&!!document.querySelector(".hdc-moon-phase-note")?.dataset.moonInstant);
+  async function capture(time,token){
+   await z.p.evaluate(([time,token,mode])=>window.__diyaRequest={time,token,mode},[time,token,mode]);
+   await z.p.waitForFunction(token=>window.__diyaFrame?.token===token,token);
+   return z.p.evaluate(()=>window.__diyaFrame);
+  }
+  const frames=[await capture(.11,1),await capture(.37,2),await capture(.68,3)];
+  for(const f of frames){
+   assert.equal(f.exterior,0,JSON.stringify({path,width,time,f}));
+   assert(f.cost<12,JSON.stringify({path,width,time,cost:f.cost}));
+   if(mode==="unlit"){assert(f.nozzle&&f.highDay>.99);assert(f.lamps.every(l=>l.changed===0&&l.total===0));}
+   else {assert.equal(f.source,3);assert(f.lamps.every(l=>l.changed>=3&&l.max>=15),JSON.stringify({path,width,time,f}));}
+  }
+  if(mode!=="unlit")for(let i=0;i<3;i++)assert(new Set(frames.map(f=>f.lamps[i].total)).size>=2,"each actual diya changes independently over time");
+  if(mode==="aarti")assert(frames.every(f=>f.ritual));
+  await z.p.emulateMedia({reducedMotion:"reduce"});
+  await z.p.waitForFunction(()=>!document.querySelector(".hdc-hero-light[data-running]"));
+  await z.done();
+ }
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});
@@ -215,7 +326,7 @@ try{
  await wp.goto(base+"about/",{waitUntil:"domcontentloaded"});
  await wp.evaluate(()=>navigator.serviceWorker.ready);
  await wp.waitForFunction(()=>!!navigator.serviceWorker.controller);
- const demand=["javascripts/hdc-home-hero-loader.js","javascripts/hdc-home-hero-motion.js","stylesheets/hdc-home-hero-motion.css","assets/panchang/hero-sky-state.mjs","javascripts/hdc-find-hero-loader.js","javascripts/hdc-find-hero-motion.js","stylesheets/hdc-find-hero-motion.css","assets/images/dhc-find-hero-960.webp",...["quiet-ghat","evening-aarti","ghat-puja","ghat-activities","noon-ghat"].flatMap(n=>["","-960"].map(v=>"assets/images/royal-home/"+n+v+".webp"))].filter(p=>!p.endsWith("quiet-ghat-960.webp"));
+ const demand=["javascripts/hdc-home-hero-loader.js","javascripts/hdc-home-hero-motion.js","stylesheets/hdc-home-hero-motion.css","assets/panchang/hero-sky-state.mjs","assets/panchang/hero-season-state.mjs","javascripts/hdc-find-hero-loader.js","javascripts/hdc-find-hero-motion.js","stylesheets/hdc-find-hero-motion.css","assets/images/dhc-find-hero-960.webp",...["quiet-ghat","evening-aarti","ghat-puja","ghat-activities","noon-ghat"].flatMap(n=>["","-960"].map(v=>"assets/images/royal-home/"+n+v+".webp"))].filter(p=>!p.endsWith("quiet-ghat-960.webp"));
  // The unrelated About page must not precache any newly approved optional room assets.
  demand.push("javascripts/hdc-library-hero-loader.js","javascripts/hdc-library-hero-motion.js","stylesheets/hdc-library-hero-motion.css","javascripts/hdc-tools-chamber-loader.js","javascripts/hdc-tools-chamber-motion.js","assets/images/royal-vedic-chamber.webp","assets/images/royal-vedic-chamber-960.webp");
  const cached=async path=>wp.evaluate(async url=>Boolean(await caches.match(url)),base+path);
@@ -225,6 +336,7 @@ try{
  await wp.locator(".dhc-ghat-welcome figure").scrollIntoViewIfNeeded();
  await wp.waitForFunction(()=>!!document.querySelector(".hdc-moon-phase-note")?.dataset.moonInstant);
  await wp.waitForFunction(async url=>Boolean(await caches.match(url)),base+"assets/panchang/hero-sky-state.mjs");
+ await wp.waitForFunction(async url=>Boolean(await caches.match(url)),base+"assets/panchang/hero-season-state.mjs");
  const names=await wp.evaluate(()=>caches.keys());
  assert(names.some(n=>n.startsWith("udhc-runtime-")));
  await c.close();count++;
