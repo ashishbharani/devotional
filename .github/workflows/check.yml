@@ -72,6 +72,7 @@ jobs:
           uv run python scripts/test_catalogue_country.py
           uv run python scripts/test_catalogue_updates.py
           uv run python scripts/check_i18n.py
+          uv run python scripts/test_reader_panchang_operational_locale.py
           uv run python scripts/test_local_translation_catalogue.py
           uv run python scripts/test_translation_review_export.py
           uv run python scripts/test_translation_review_import.py
@@ -472,6 +473,7 @@ jobs:
           node scripts/test_seasonal_practice_browser.mjs
           node scripts/test_reader_source_explorer_browser.mjs
           node scripts/test_reader_catalogue_discovery_browser.mjs
+          node scripts/test_reader_panchang_operational_locale_browser.mjs
           node scripts/test_site_updates_filters_browser.mjs
           uv run python scripts/test_find_form_directory.py
           node scripts/test_find_browse_browser.mjs

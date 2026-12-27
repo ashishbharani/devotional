@@ -66,6 +66,7 @@ jobs:
           uv run python scripts/test_section_pager.py
           uv run python scripts/test_legacy_catalogue.py
           uv run python scripts/check_i18n.py
+          uv run python scripts/test_reader_panchang_operational_locale.py
           uv run python scripts/check_project_pdfs.py
       - name: Verify released festival season and city-specific puja timing
         env:
@@ -189,6 +190,7 @@ jobs:
           node scripts/test_seasonal_practice_browser.mjs
           node scripts/test_reader_source_explorer_browser.mjs
           node scripts/test_reader_catalogue_discovery_browser.mjs
+          node scripts/test_reader_panchang_operational_locale_browser.mjs
           node scripts/test_site_updates_filters_browser.mjs
           node scripts/test_living_editorial.mjs
           node scripts/test_living_nav_finish.mjs

@@ -1,0 +1,1391 @@
+{
+  "schema": 1,
+  "book": "katha-upanishad",
+  "language": "en",
+  "sourceSha256": "1c282ed05b9a2cd5a1e8ede300fa74fc537a2f59fcc3db842265011278a29384",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/katha-english/",
+    "rightsNote": "F. Max Müller, The Upanishads Part II, Sacred Books of the East XV, Oxford Clarendon, 1884, pp. 1–24. Public-domain historical English translation. Owner approved 79 selected passage correspondences with edition notes; not independent scholarly or Sanskrit manuscript certification. Forty numbered correspondences, six canonical closings, three historical editorial stage directions and the unmatched numbered 6.19 prayer remain outside the reviewed mapping. Existing GRETIL/Vienna University Student Team original CC BY-NC-SA 4.0 credit unchanged. Historical theological and ritual language is neither scientific/medical promise nor social/legal prescription."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "concordanceSha256": "9f23e89f98a425e3a3fd903f98dd5ab6fbda0e1c8fa35799a850d747d7ab7dd4",
+    "sanskritEdition": "CC BY-NC-SA 4.0; Vienna University Student Team and GRETIL",
+    "numberedPassages": 119,
+    "reviewedPassages": 79,
+    "heldNumberedPassages": 40,
+    "heldCanonicalClosings": 6,
+    "heldHistoricalEditorialStageDirections": 3,
+    "heldHistoricalExtraPrayer": 1,
+    "typographyNote": "Historical Roman orthography and exact normalized body text retained. Original typographic evidence recorded separately; historical source footnotes stay separate from body. No new Sanskrit text or independent manuscript collation."
+  },
+  "translations": {
+    "katha-1-1": {
+      "sourceSha256": "c2bc74f8b0164f7d98cecefd8c259dc077e3d3327d43fc7f13dc565497df3998",
+      "text": "Vâgasravasa, desirous (of heavenly rewards), surrendered (at a sacrifice) all that he possessed. He had a son of the name of Nakiketas.",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-1",
+      "historicalTextSha256": "0cf71fc338f78101beff03feb9141c89f7f7496622a0c9bbf45bfe5749c402f1",
+      "printedPages": [
+        1
+      ],
+      "sourceLeaves": [
+        59
+      ],
+      "editionNote": "Initial first source word small capitals; g and s italic historical transliteration in Vâgasravasa; k in Nakiketas italic throughout. Footnote 1 source discusses names Âruni, Auddâlaki, Gautama, comparative Sveta­ketu, different genealogical accounts; not new scripture. p1 n1 alternative name and genealogy account, not biblical or historical verification. First word in small caps: normalized Vâgasravasa. Historical italic g and s; Nakiketas italic k.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        },
+        {
+          "text": "Vâgasravasa",
+          "style": "small capitals; italic g and s"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "1:1"
+      ]
+    },
+    "katha-1-2": {
+      "sourceSha256": "06d41b48bbc8167d70f639302c690407b932db48a54b5179d86cce6b689f1f33",
+      "text": "When the (promised) presents were being given (to the priests), faith entered into the heart of Nakiketas, who was still a boy, and he thought:",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-2",
+      "historicalTextSha256": "3ccc9a265349e7b22a0d375f31dcf243ffc3ec2f77da58274f86e8c86102036e",
+      "printedPages": [
+        1
+      ],
+      "sourceLeaves": [
+        59
+      ],
+      "editionNote": "Historical parenthetical glosses; no new text inserted. Body exact, p1 line-break Naḱiketas joined without inserting hyphen; k italic, parenthetical promised/priest gloss retained.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-3": {
+      "sourceSha256": "d6a43d7a738960a41145cf1e6976d5096a569421ba8fd44793928a363d13316e",
+      "text": "‘Unblessed, surely, are the worlds to which a man goes by giving (as his promised present at a sacrifice) cows which have drunk water, eaten hay, given their milk, and are barren.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-3",
+      "historicalTextSha256": "62eaf9467b902472e9b510bb43bccf59bdd51f02dfe5e98c1299d7266148b35d",
+      "printedPages": [
+        1
+      ],
+      "sourceLeaves": [
+        59
+      ],
+      "editionNote": "Print footnotes 2/3: ananda (unblessed) cross-references Brih. Âr. Up. IV,4,11 and Vâgas. Samh. Up.3; Ânandagiri interprets exhausted cattle no longer able to drink/eat/give milk/calve. Historical ritual context. Direct p1 n2 discusses ananda and parallel source; n3 Ânandagiri glosses exhausted cattle. No current factual or ritual efficacy assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "1:2",
+        "1:3"
+      ]
+    },
+    "katha-1-4": {
+      "sourceSha256": "6ad00b48cd545d730cb3f15ef8160fbed3b3fe880807a8edb73952159632c119",
+      "text": "He (knowing that his father had promised to give up all that he possessed, and therefore his son also) said to his father: ‘Dear father, to whom wilt thou give me?’\nHe said it a second and a third time. Then the father replied (angrily):\n‘I shall give thee unto Death.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-4",
+      "historicalTextSha256": "af52af2ef25356842101e522c71021a877438d339703bb08c75cfccf1a05ec22",
+      "printedPages": [
+        1,
+        2
+      ],
+      "sourceLeaves": [
+        59,
+        60
+      ],
+      "editionNote": "Source note p2 n1 dadâmi present with future meaning, manuscripts dâsyâmi; separate unnumbered editorial paragraph follows: father said in haste, must keep his word and sacrifice son, excluded. Ancient mythic narrative, not present-day instruction. Body joins p1–2 and three printed paragraphs remain. p2 n1 dadâmi present with future meaning, recorded variant dâsyâmi. Unnumbered parenthetical after the verse is separate translator narrative, not scripture; historical story involving father promising son, not normative instruction.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "2:1"
+      ]
+    },
+    "katha-1-6": {
+      "sourceSha256": "c2997a5adac9fce9828a8bc600058279e9e99cc1796f49707ea319a6010d48b7",
+      "text": "‘Look back how it was with those who came before, look forward how it will be with those who come hereafter. A mortal ripens like corn, like corn he springs up again.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-6",
+      "historicalTextSha256": "4d1eec89195853702e71014b0dd7f1b48e1c43034568879d63f206a9993614bb",
+      "printedPages": [
+        3
+      ],
+      "sourceLeaves": [
+        61
+      ],
+      "editionNote": "Footnote 1 grain rather than grass for Sasya; historical rebirth analogy, not empirical claim. Unnumbered parenthetical transition to Yama’s house and attendant speaking follows; not scripture. p3 n1 sasya grain rather than grass; separate p3 unnumbered stage direction excluded. Explicit rebirth simile is historical theological reading, not empirical assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "3:1"
+      ]
+    },
+    "katha-1-7": {
+      "sourceSha256": "f2af323c0c43699203f4deca36c880b4ac353441d3242e3665182776bf151dd5",
+      "text": "‘Fire enters into the houses, when a Brâhmana enters as a guest. That fire is quenched by this peace-offering;—bring water, O Vaivasvata!",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-7",
+      "historicalTextSha256": "3ffba8e5a2b1fdb83ba9bcfb5b4c3051a606c13b33708fb61450a6635f02e064",
+      "printedPages": [
+        3
+      ],
+      "sourceLeaves": [
+        61
+      ],
+      "editionNote": "Print italic n of Brâhmana is historical romanization. Notes p3 n2 Vasishta XI,13; n3 Vaivasvata name of Yama and water offered as hospitality. No close quotation visible, retain across verse. p3 n2 compares Vasishtha XI.13; n3 Vaivasvata as Yama and water hospitality. Brâhmana italic n. Unclosed quotation follows printed continuation.",
+      "historicalTypography": [
+        {
+          "text": "Brâhmana",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "3:2",
+        "3:3"
+      ]
+    },
+    "katha-1-9": {
+      "sourceSha256": "71e51a2eaaad353c9e5da073e45dcd1cdad5e16661b02a0e893c3e2c99f98033",
+      "text": "‘O Brâhmana, as thou, a venerable guest, hast dwelt in my house three nights without eating, therefore choose now three boons. Hail to thee! and welfare to me!’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-9",
+      "historicalTextSha256": "4b0c32e0e52d27018347cab2fd840aa033a70cb2cab0173903201e048497a0ae",
+      "printedPages": [
+        3,
+        4
+      ],
+      "sourceLeaves": [
+        61,
+        62
+      ],
+      "editionNote": "Unnumbered parenthetical preceding this verse explains Yama returning after three nights, excluded as translator stage direction. No contemporary social entitlement. Body joins pp3–4. Separate stage direction before 9 excluded. Brâhmana italic n, no footnote marker. Historical guest and boon narrative.",
+      "historicalTypography": [
+        {
+          "text": "Brâhmana",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-10": {
+      "sourceSha256": "d5d43ba810bd1ba68bc3d56238624e1b986f64a06df550f8ba4ad58475b06649",
+      "text": "Nakiketas said: ‘O Death, as the first of the three boons I choose that Gautama, my father, be pacified, kind, and free from anger towards me; and that he may know me and greet me, when I shall have been dismissed by thee.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-10",
+      "historicalTextSha256": "989251fae47bbe5f9753822a3b22bd08e36af8f81c5a49618ed0e85809082be7",
+      "printedPages": [
+        4
+      ],
+      "sourceLeaves": [
+        62
+      ],
+      "editionNote": "Speaker supplied by historical translator; canonical verse scope preserved. Body exact; historical speaker rubric Nakiketas said and parenthetical contextualization not separate canonical Sanskrit.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-11": {
+      "sourceSha256": "af9577af31c33aa48b70ecba0af90eb9235f3a73ce6849ff8f306af7201eea81",
+      "text": "Yama said: ‘Through my favour Auddâlaki Âruni, thy father, will know thee, and be again towards thee as he was before. He shall sleep peacefully through the night, and free from anger, after having seen thee freed from the mouth of death.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-11",
+      "historicalTextSha256": "c678524c642becd8feb9083fc3ba3153e405be6c9f486e2d5d3099e0a854f0f4",
+      "printedPages": [
+        4
+      ],
+      "sourceLeaves": [
+        62
+      ],
+      "editionNote": "Speaker supplied; Auddâlaki and Âruni historical spelling; italic n in Âruni. Ancient mythic setting. Body exact; Auddâlaki and Âruni printed (n italic), names not modernized; not independently genealogically verified.",
+      "historicalTypography": [
+        {
+          "text": "Âruni",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-12": {
+      "sourceSha256": "d299d6cd549b8b48077fc45b1517f35cc5534d0d20de57b8945ea01e4c2b7556",
+      "text": "Nakiketas said: ‘In the heaven-world there is no fear; thou art not there, O Death, and no one is afraid on account of old age. Leaving behind both hunger and thirst, and out of the reach of sorrow, all rejoice in the world of heaven.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-12",
+      "historicalTextSha256": "80e746ad8df853d513ff057ef2218b453cd483dcf6174111d3ea5e24583bc8df",
+      "printedPages": [
+        4
+      ],
+      "sourceLeaves": [
+        62
+      ],
+      "editionNote": "Theological narrative, not factual claims about afterlife. Exact historical dialogue; heaven and absence of fear/age/death not presented as empirical fact.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-13": {
+      "sourceSha256": "fa9321bc3870ab748d75848aa7ba702a621d1e47d8568a4a97497b3745ce52a3",
+      "text": "‘Thou knowest, O Death, the fire-sacrifice which leads us to heaven; tell it to me, for I am full of faith. Those who live in the heaven-world reach immortality,—this I ask as my second boon.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-13",
+      "historicalTextSha256": "3ab7f9e665035eeee161fc67becefd853484a591af135bb2eaedb7f58e45babf",
+      "printedPages": [
+        4
+      ],
+      "sourceLeaves": [
+        62
+      ],
+      "editionNote": "Historical ritual and immortality language, not empirical claims. Exact body with source fire-sacrifice and immortality, historical theology rather than promise; retain em dash.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-20": {
+      "sourceSha256": "fb14484b8bcad6d13fe4a07021b28fb2108e28d4eca5ac17ed487e768607d8cd",
+      "text": "Nakiketas said: ‘There is that doubt, when a man is dead,—some saying, he is; others, he is not. This I should like to know, taught by thee; this is the third of my boons.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-20",
+      "historicalTextSha256": "55bacf88c905a03a5e51aaa1d3bf4fc85890890b8f4730b17386a6057e3b213e",
+      "printedPages": [
+        5
+      ],
+      "sourceLeaves": [
+        63
+      ],
+      "editionNote": "Ancient philosophical question, not settled modern scientific fact. Exact printed language and speaker rubric. Historical inquiry about death, not factual assurance about afterlife.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-21": {
+      "sourceSha256": "687b79a7d84fd0ad9b8dc7530890bf50e3a9cab498a105ed66b1d375de9f3957",
+      "text": "Death said: ‘On this point even the gods have doubted formerly; it is not easy to understand. That subject is subtle. Choose another boon, O Nakiketas, do not press me, and let me off that boon.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-21",
+      "historicalTextSha256": "fa1e13a4ec566b376c5c0c65e7098b8fc0d53b3df8ee0476f8f211ebe3c9fd47",
+      "printedPages": [
+        5,
+        6
+      ],
+      "sourceLeaves": [
+        63,
+        64
+      ],
+      "editionNote": "Historical theology, no claim of certainty. Joins p5 final line to p6 beginning. Historical subject subtle rendering of aṇur eṣa dharmaḥ, uncertainty explicit.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-22": {
+      "sourceSha256": "17fac1f0be0d9585686d40a2b6e18479eeff771017d15b878827f09db149ddfe",
+      "text": "Nakiketas said: ‘On this point even the gods have doubted indeed, and thou, Death, hast declared it to be not easy to understand, and another teacher like thee is not to be found:—surely no other boon is like unto this.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-22",
+      "historicalTextSha256": "7013dc03e3427ff367612983f84eab9b811863baf430765c771c23b2f2cc7dd0",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        64
+      ],
+      "editionNote": "Historical philosophical dialogue. Direct body exact, colon–dash and historical speaker rubric retained.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-23": {
+      "sourceSha256": "36f08d081d0e98a13f5f6390c53bc160d39c29110ff8f18b05a2198c696a6cc7",
+      "text": "Death said: ‘Choose sons and grandsons who shall live a hundred years, herds of cattle, elephants, gold, and horses. Choose the wide abode of the earth, and live thyself as many harvests as thou desirest.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-23",
+      "historicalTextSha256": "a9f82d3064f138c53907699ff85b6f42a99c83ce30cc4783ced8e89466a899d4",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        64
+      ],
+      "editionNote": "Mythic speech, not empirical guarantee or recommendation. Direct body exact; harvests for śarad, mythic offer not guarantee or recommendation.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-25": {
+      "sourceSha256": "688413902bdcbe03855a0af043199a4cef11c15f7a81efe746019adf3407090f",
+      "text": "‘Whatever desires are difficult to attain among mortals, ask for them according to thy wish;—these fair maidens with their chariots and musical instruments,—such are indeed not to be obtained by men,—be waited on by them whom I give to thee, but do not ask me about dying.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-25",
+      "historicalTextSha256": "6c81124eaa01e35d5f1d2dff486f738d9712be91ce03ca6c67580cc3ce78b72e",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        64
+      ],
+      "editionNote": "Historical mythic scene, not a present-day treatment of persons as property or empirical promise. Direct body exact. Historical narrative exchange, not normative treatment of people as property.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-26": {
+      "sourceSha256": "b9af72aaafe10ef02849bdadef0ad753636c1b5eb94e6e69d158555f7e2f747a",
+      "text": "Nakiketas said: ‘These things last till to-morrow, O Death, for they wear out this vigour of all the senses. Even the whole of life is short. Keep thou thy horses, keep dance and song for thyself.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-26",
+      "historicalTextSha256": "91f94a52ce5b9b877dbc8c06484b82d70ec3c2a8f8e4c32652514f3aca3737a4",
+      "printedPages": [
+        6
+      ],
+      "sourceLeaves": [
+        64
+      ],
+      "editionNote": "Historical idiom śvobhāvā = short-lived/till to-morrow; ancient dialogue. Direct body exact; śvobhāvā interpreted as till to-morrow, vāhā as horses, narrative metaphor and impermanence, not present-day advice.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-1-29": {
+      "sourceSha256": "47af2aee50b3c23f41f46cacfd7882eda30a6a7fcdf0dcf67da740383f638aa0",
+      "text": "‘No, that on which there is this doubt, O Death, tell us what there is in that great Hereafter. Nakiketas does not choose another boon but that which enters into the hidden world.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-1-29",
+      "historicalTextSha256": "56746df6f0e4aa565f48b96988fd9a13af4fdcc9cfbfdf8425eea7e35fda2098",
+      "printedPages": [
+        7
+      ],
+      "sourceLeaves": [
+        65
+      ],
+      "editionNote": "Historical supplied “No” and metaphysical phrasing; not claim of supernatural certainty. Direct p7 final numbered body, added historical 'No' and hidden world/Hereafter interpretive idiom; no separate closing Sanskrit colophon in historical numbered body.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-1": {
+      "sourceSha256": "eb3785e489afde67d2406aaad5627717259a28c05aebad2112ff3742771c84c8",
+      "text": "Death said: ‘The good is one thing, the pleasant another; these two, having different objects, chain a man. It is well with him who clings to the good; he who chooses the pleasant, misses his end.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-1",
+      "historicalTextSha256": "db8e1ad22e9a5c2697104aa78a55edf5bdea74801bc41d657b6cc600a21ea293",
+      "printedPages": [
+        8
+      ],
+      "sourceLeaves": [
+        66
+      ],
+      "editionNote": "Historical speaker supplied; śreyas/preyas ethical contrast. Exact p8 body; ethical choice śreyas/preyas, narrative supplied speaker. Historical ethical discussion, not empirical prediction.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-2": {
+      "sourceSha256": "ba2590f4e33b4db540eeb11f54029f76197ae408b48b3ffef0634cfe3bd832e5",
+      "text": "‘The good and the pleasant approach man: the wise goes round about them and distinguishes them. Yea, the wise prefers the good to the pleasant, but the fool chooses the pleasant through greed and avarice.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-2",
+      "historicalTextSha256": "ec2b893c0b0b31bfdc71580ee02eab38172b173e6b6b96812ab3ff88fa565a7a",
+      "printedPages": [
+        8
+      ],
+      "sourceLeaves": [
+        66
+      ],
+      "editionNote": "Historical greed and avarice renders yogakṣema, concerns about acquiring/preserving; retain specific interpretation. Exact print body. Yogakṣema is acquisition/preservation concern, translated greed and avarice; historical interpretive narrowing expressly noted.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-5": {
+      "sourceSha256": "86c44a899d7614c9a6762b74b5c8d5376f69b3b6d5c030c314daee7849a1459f",
+      "text": "‘Fools dwelling in darkness, wise in their own conceit, and puffed up with vain knowledge, go round and round, staggering to and fro, like blind men led by the blind.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-5",
+      "historicalTextSha256": "202dac95ac4381c9d0dbdef8a0c11dda5251324b9904c2f771e8ad9e5f241db3",
+      "printedPages": [
+        8
+      ],
+      "sourceLeaves": [
+        66
+      ],
+      "editionNote": "Source note n3 Cf. Mund. Up. II,8 as printed. Metaphor historical; not present-day judgment of disability. Exact body p8 n3 Cf. Mund. Up. II,8 as printed. Figurative image, not normative judgment about blindness.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "8:3"
+      ]
+    },
+    "katha-2-6": {
+      "sourceSha256": "9a45e4e0f6bb036c83c5b3853a977548eec23b406f12eb6c5826c5a531fb2fa9",
+      "text": "‘The Hereafter never rises before the eyes of the careless child, deluded by the delusion of wealth. “This is the world,” he thinks, “there is no other;”—thus he falls again and again under my sway.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-6",
+      "historicalTextSha256": "a45850a4f80713373b588f568ff66a4489df368878ae921ffa8385325c7c1375",
+      "printedPages": [
+        8
+      ],
+      "sourceLeaves": [
+        66
+      ],
+      "editionNote": "Ancient philosophical dialogue; not scientific prediction.  Exact nested quoted speech and em dash. Careless child and hereafter are historical narrative glosses, not factual claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-7": {
+      "sourceSha256": "a6d8fcca77bf8c501f97592f1b25315a7e2204103af8c246a44110871a20d4ed",
+      "text": "‘He (the Self) of whom many are not even able to hear, whom many, even when they hear of him, do not comprehend; wonderful is a man, when found, who is able to teach him (the Self); wonderful is he who comprehends him, when taught by an able teacher.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-7",
+      "historicalTextSha256": "be131e99e20e4d273fec019f0f0e9a646cc5e96bf0c3d2366d1a5749a1da6f31",
+      "printedPages": [
+        8,
+        9
+      ],
+      "sourceLeaves": [
+        66,
+        67
+      ],
+      "editionNote": "Source p9 n1 Cf. Bhag. Gîtâ II,29. Parenthetic interpretation preserved; separate canonical corpus. Exact body over p8–9; p9 n1 Bhag. Gîtâ II,29. Historical parenthetical Self, no cross-edition equivalence assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "9:1"
+      ]
+    },
+    "katha-2-11": {
+      "sourceSha256": "9ebc53242c8a777cbc285ea4b2633445dd297d97c4058ca0ff064be04b132307",
+      "text": "Yama said: ‘Though thou hadst seen the fulfilment of all desires, the foundation of the world, the endless rewards of good deeds, the shore where there is no fear, that which is magnified by praise, the wide abode, the rest, yet being wise thou hast with firm resolve dismissed it all.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-11",
+      "historicalTextSha256": "0fd9200de9183bda87876652d69e43c6f55f02e5a6cf11a1daef52b874e9ed0c",
+      "printedPages": [
+        9,
+        10
+      ],
+      "sourceLeaves": [
+        67,
+        68
+      ],
+      "editionNote": "Source p10 n1 Cf. Khând. Up. VII,12,2. Historic speaker supplied; metaphysical language. Exact p9–10 body, p10 n1 Khând. Up. VII,12,2. Historical rhetorical speech of Yama; word sequence retained.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "10:1"
+      ]
+    },
+    "katha-2-12": {
+      "sourceSha256": "f97d395de38f4bb6fb683ef6882b4ef3ba01cb01c0fef5ad563869d9f36394fe",
+      "text": "‘The wise who, by means of meditation on his Self, recognises the Ancient, who is difficult to be seen, who has entered into the dark, who is hidden in the cave, who dwells in the abyss, as God, he indeed leaves joy and sorrow far behind.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-12",
+      "historicalTextSha256": "1f08dfeb62c6865a6bbea112801eb2f55ccdf94b804c147ede54b2d20201cdb7",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        68
+      ],
+      "editionNote": "Source p10 n2 suggests lower rather than highest Brahman, deva as God or Self in heart, see 21; historical distinction not universal doctrine. Exact body p10, n2 lower Brahman not highest in translator’s reading, interprets deva and points to 21. No universal doctrine.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "10:2"
+      ]
+    },
+    "katha-2-15": {
+      "sourceSha256": "ac9f27b7ade7db67f7f6d07c0a4da3f74b6351de7a7e5877aef485a00d73c27d",
+      "text": "Yama said: ‘That word (or place) which all the Vedas record, which all penances proclaim, which men desire when they live as religious students, that word I tell thee briefly, it is Om.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-15",
+      "historicalTextSha256": "b8d9d510c0448eed5e697308221c173e17c48bf734c48bddd8f59bb92d4c69f4",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        68
+      ],
+      "editionNote": "Historical pada gloss word (or place); source p10 n3 Cf. Svet. Up. IV,9; Bhag. Gîtâ VIII,11. Canonical has separate Om line within same unit. Exact body p10 n3 Svet. Up. IV,9 and Bhag. Gîtâ VIII,11. Om in same numbered original unit; historical word or place gloss.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "10:3"
+      ]
+    },
+    "katha-2-16": {
+      "sourceSha256": "1668823a009afc79f7298360508ab039a5d4bc38e6194715fb79867521fde7b6",
+      "text": "‘That (imperishable) syllable means Brahman, that syllable means the highest (Brahman); he who knows that syllable, whatever he desires, is his.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-16",
+      "historicalTextSha256": "6fc8ce422774257b3e690373e3688e2ca1662836a18e1b1c29a6988a22e3cbaf",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        68
+      ],
+      "editionNote": "Theological interpretation akṣara as imperishable syllable, not promise of worldly outcomes. Exact body, parenthetical imperishable and Brahman. Theological claim not guarantee of material outcomes.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-17": {
+      "sourceSha256": "2792453592390ed472b09ca4f3909fe44a2ae5cc2f5ec8fdc18d6e209e9af89f",
+      "text": "‘This is the best support, this is the highest support; he who knows that support is magnified in the world of Brahmâ.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-17",
+      "historicalTextSha256": "fa2909f6d0519986768986c6d45ba054e31dc0d5d51d1b32d86c8a4280083e4d",
+      "printedPages": [
+        10
+      ],
+      "sourceLeaves": [
+        68
+      ],
+      "editionNote": "Historical Brahmâ distinction, theological. Exact source spelling Brahmâ (circumflex) not modernized; historical Brahma-world.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-18": {
+      "sourceSha256": "d47244a249d132b418abf66789490ab30b3a87580a2b8c9f06740245a87e022b",
+      "text": "‘The knowing (Self) is not born, it dies not; it sprang from nothing, nothing sprang from it. The Ancient is unborn, eternal, everlasting; he is not killed, though the body is killed.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-18",
+      "historicalTextSha256": "4a795710218cf5251e608d747c74a1dcc636f19d322826b2fda81e125f5eecee",
+      "printedPages": [
+        10,
+        11
+      ],
+      "sourceLeaves": [
+        68,
+        69
+      ],
+      "editionNote": "Source p11 n1 references verses18/19 and Bhag. Gîtâ II,19,20. Historical metaphysical claim about Self, not physical invulnerability. Exact body p10–11, p11 n1 compares Gita II,19,20 for verses18 and19, keep source separate. Metaphysical Self, not physical invulnerability.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "11:1"
+      ]
+    },
+    "katha-2-19": {
+      "sourceSha256": "0cdeb6da334241ee57679b06755b8819aace13b049b0329bb7a4978432d7f023",
+      "text": "‘If the killer thinks that he kills, if the killed thinks that he is killed, they do not understand; for this one does not kill, nor is that one killed.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-19",
+      "historicalTextSha256": "36fa4f4f71a712a8be80218caa5ad8d8951307fc9564e68dbb250dbd6564a5b0",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        69
+      ],
+      "editionNote": "Historical Self metaphysics, not justification of harmful conduct. Cross-reference p11 n1 shared with 18. Exact body p11, prior cross-reference n1 applies both verses 18/19; no literal or normative justification of violence.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-21": {
+      "sourceSha256": "cdc4d263f0d9df38ebb8b6e006124f073d9c84d7f84a8cffc59b719619168286",
+      "text": "‘Though sitting still, he walks far; though lying down, he goes everywhere. Who, save myself, is able to know that God who rejoices and rejoices not?’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-21",
+      "historicalTextSha256": "34e593a8d385b7641885f8c23664eab339d69f3e071696604bb87c53e237360b",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        69
+      ],
+      "editionNote": "Source p11 n4 Cf. Tal. Up. 5. Historical paradox and madāmadaṃ interpretation, not empirical statement. Exact body p11 n4 Tal. Up. 5, rejoices and rejoices not historical madāmadaṃ gloss. Metaphysical paradox.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "11:4"
+      ]
+    },
+    "katha-2-22": {
+      "sourceSha256": "7d6e5278b09652fdfccb90624b9b519b87b07e93734c0bd7e54628c7c0895425",
+      "text": "‘The wise who knows the Self as bodiless within the bodies, as unchanging among changing things, as great and omnipresent, does never grieve.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-22",
+      "historicalTextSha256": "6e9787f4b2d1510cd4f8b7ebe258bfb73a5cb295abb11dd42f471e5a35ee71f5",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        69
+      ],
+      "editionNote": "Historical metaphysical claim about Self, not clinical advice or promise. Exact body, unchanging Self and bodiless metaphor not medical or clinical advice.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-2-24": {
+      "sourceSha256": "c02aa23eab651cca62d3c0c5e8ff059c6bf5dbcf05f1677d73db2f86d5eae09e",
+      "text": "‘But he who has not first turned away from his wickedness, who is not tranquil, and subdued, or whose mind is not at rest, he can never obtain the Self (even) by knowledge.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-2-24",
+      "historicalTextSha256": "42918e51c461700b498dc7ed76c33b0bc2d403276247fba2e41e299c2a39cd7e",
+      "printedPages": [
+        11
+      ],
+      "sourceLeaves": [
+        69
+      ],
+      "editionNote": "Historical theological discipline; parenthetic emphasis preserved. Exact body; ethical discipline and mental tranquillity theological condition, not clinical or site access policy.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-3": {
+      "sourceSha256": "fb88a3a2c11485d44199604bd7035bd35c59fc95049850c202cd60f32894ea98",
+      "text": "‘Know the Self to be sitting in the chariot, the body to be the chariot, the intellect (buddhi) the charioteer, and the mind the reins.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-3",
+      "historicalTextSha256": "beb01761ea3a8948d2b56d6e966fdfaa36bc257f8762c08ebe3fc2c9be8499b3",
+      "printedPages": [
+        12
+      ],
+      "sourceLeaves": [
+        70
+      ],
+      "editionNote": "Source n3 compares Plato’s Phaedros but says no borrowing need be inferred; likewise Xenophon; distinct historical editorial comparison not scripture. Exact body p12 n3 compares Plato Phaedros and Xenophon but denies need for borrowing inference; source commentary not scripture.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "12:3"
+      ]
+    },
+    "katha-3-4": {
+      "sourceSha256": "6c2865f08a19d8adfd24bf514f4d800d336d59f15dd6a78dc707a7436f348f64",
+      "text": "‘The senses they call the horses, the objects of the senses their roads. When he (the Highest Self) is in union with the body, the senses, and the mind, then wise people call him the Enjoyer.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-4",
+      "historicalTextSha256": "b8aa329363be904cc972be4979f50245083bfe4cf3369160ced1a4dbdfe696f2",
+      "printedPages": [
+        12
+      ],
+      "sourceLeaves": [
+        70
+      ],
+      "editionNote": "Historical gloss Highest Self, not necessarily doctrine shared by all commentators. Exact body; historical Highest Self gloss and union with body, senses, mind. Reader must not treat specific parenthesis as universally agreed interpretation.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-5": {
+      "sourceSha256": "7b47c0801ca63fa1a50c587a4c228110d1b504cca8c8140d075c6e4b5164bd0f",
+      "text": "‘He who has no understanding and whose mind (the reins) is never firmly held, his senses (horses) are unmanageable, like vicious horses of a charioteer.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-5",
+      "historicalTextSha256": "b317829d0117540a8c66a397f280b6b0d8c67bd4a3e4eb2613affbdf2e950698",
+      "printedPages": [
+        12,
+        13
+      ],
+      "sourceLeaves": [
+        70,
+        71
+      ],
+      "editionNote": "Historical analogy; parenthetical reins/horses supplied by translator. Exact body across p12–13, reins/horses parenthetical supplied by translator.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-6": {
+      "sourceSha256": "7ec1dbf354305bcec69574afe4eb300da6fcdbd1be2fdcf66b79e63aab9143c5",
+      "text": "‘But he who has understanding and whose mind is always firmly held, his senses are under control, like good horses of a charioteer.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-6",
+      "historicalTextSha256": "7d843ace63f18a2d9885dc45dc79ec50145f330643d1586678c9a0789e451096",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Metaphorical comparison. Exact body p13, corresponding controlled senses and charioteer simile.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-7": {
+      "sourceSha256": "096856818780cc781769081fec39bab4f73fcd61ac5522f1275578132b10c77b",
+      "text": "‘He who has no understanding, who is unmindful and always impure, never reaches that place, but enters into the round of births.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-7",
+      "historicalTextSha256": "5935273e3159535c3965a2f624712f5458f23fd17f4cf8f8db462a81d04ae57a",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Historical theology, not scientific or social judgment. Exact body p13, impurity and transmigration historical theology, not social judgement.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-8": {
+      "sourceSha256": "8b9964b0ecf14f206a276b31bafa82368ca19fc24315f6f001344ab29d7d3416",
+      "text": "‘But he who has understanding, who is mindful and always pure, reaches indeed that place, from whence he is not born again.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-8",
+      "historicalTextSha256": "95e4a4267c658237ed50f26d7ca8a7bbf99811aaee6aca22f5084e3849102b2d",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Historical theological language. Exact body p13, purity and freedom from rebirth historical theology not scientific claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-9": {
+      "sourceSha256": "75225dfc38284a6fc75f43354dab010cef8f5c7e5a3b56b3539f103070c1d7c1",
+      "text": "‘But he who has understanding for his charioteer, and who holds the reins of the mind, he reaches the end of his journey, and that is the highest place of Vishnu.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-9",
+      "historicalTextSha256": "2e1986a438000daa456a3e93503865d630c715433e11a599303c02010ca67a8b",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Historical Vishnu spelling, italic n in SBE typography; theological metaphor. Exact body p13, Vishnu italic n, not spelling modernized; highest place is historical theological reading.",
+      "historicalTypography": [
+        {
+          "text": "Vishnu",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-10": {
+      "sourceSha256": "ce1659f7c89e448467e4ef64b038d9fd97ea2dcf1a5f8ba81ecdc9ae6b0e9ddc",
+      "text": "‘Beyond the senses there are the objects, beyond the objects there is the mind, beyond the mind there is the intellect, the Great Self is beyond the intellect.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-10",
+      "historicalTextSha256": "b19453eba4b80f9d64683637d5ffe83c981a840a08c939c668276c08308636cf",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Historical Great Self renders ātmā mahān. Exact body p13, hierarchy from objects to Great Self, historical translation of ātmā mahān.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-12": {
+      "sourceSha256": "dcde25ce894daa5b82348b951a214714a3fa5e1547a0c226a6f5760bb8a76ac9",
+      "text": "‘That Self is hidden in all beings and does not shine forth, but it is seen by subtle seers through their sharp and subtle intellect.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-12",
+      "historicalTextSha256": "867a172b719e0602efc812b3523aefd239db1c4ba9069e8decb2cfe4fa03101c",
+      "printedPages": [
+        13
+      ],
+      "sourceLeaves": [
+        71
+      ],
+      "editionNote": "Historical theological context. Exact body p13, concealed Self and subtle intellect metaphysical statement.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-15": {
+      "sourceSha256": "0bed0041764385ede16711418cc09769c0773bdc3e46fed430bfbb67f131daed",
+      "text": "‘He who has perceived that which is without sound, without touch, without form, without decay, without taste, eternal, without smell, without beginning, without end, beyond the Great, and unchangeable, is freed from the jaws of death.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-15",
+      "historicalTextSha256": "fff88ae7c34e68c4310739282228ffe10d23d62718f0b97cf01649e895ff6186",
+      "printedPages": [
+        14
+      ],
+      "sourceLeaves": [
+        72
+      ],
+      "editionNote": "Ancient metaphysical description, not empirical claim or medical protection. Exact p14 body, without senses/decay/time and beyond Great; historical metaphysical description, not medical protection.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-3-16": {
+      "sourceSha256": "6d1d1de88452ff4da73367686970669e9f139380d5bca2a045b53ebeeafaaff1",
+      "text": "‘A wise man who has repeated or heard the ancient story of Nakiketas told by Death, is magnified in the world of Brahman.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-3-16",
+      "historicalTextSha256": "a378f1aced02366b0fa9c4aab2f3ef2518fe24f29a11a9134a288b2d05fdb846",
+      "printedPages": [
+        14
+      ],
+      "sourceLeaves": [
+        72
+      ],
+      "editionNote": "Theological narrative and historical k typography; no promise of worldly results. Exact p14 body, Nakiketas italic k, magnified in Brahman-world historical theology.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketas",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-1": {
+      "sourceSha256": "3a577f3dd29f1188ffb0100e56f2d1cfc02bb026add86cc1f0866adfd2e3f8d5",
+      "text": "Death said: ‘The Self-existent pierced the openings (of the senses) so that they turn forward: therefore man looks forward, not backward into himself. Some wise man, however, with his eyes closed and wishing for immortality, saw the Self behind.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-1",
+      "historicalTextSha256": "6cb211729cc2e71e84b3b90b447ee36bdd632024d45f8fbe5639efc5cac09987",
+      "printedPages": [
+        15
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "editionNote": "Historical supplied speaker; āvṛttacakṣur rendered eyes closed/turned inward and pratyag Self behind, contemplative metaphor, not instruction about literal vision. Exact p15 supplied Death said; historical closed eyes for turned-inward eyes, metaphor not literal sensory guidance.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-2": {
+      "sourceSha256": "75c7f78ab93c0b0fb651485e95619d7e588c7fa275ec9ddc746e5668102d682a",
+      "text": "‘Children follow after outward pleasures, and fall into the snare of wide-spread death. Wise men only, knowing the nature of what is immortal, do not look for anything stable here among things unstable.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-2",
+      "historicalTextSha256": "a5656e19705ec9834bc57143cacf0b909f44b49fd0a995ebf6a7daf9f54bde41",
+      "printedPages": [
+        15
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "editionNote": "Historical spiritual contrast, no empirical prediction. Exact p15 body; bāla translated children and outward pleasures, theological contrast.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-4": {
+      "sourceSha256": "361ec20b248d8d112602d4cc16a17d6639f23d6a2f3b14d2d147f61d79fcd979",
+      "text": "‘The wise, when he knows that that by which he perceives all objects in sleep or in waking is the great omnipresent Self, grieves no more.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-4",
+      "historicalTextSha256": "1c1a0a60f447dbd3f97819520238355958c98095996ddebe258e3e9fae3c7331",
+      "printedPages": [
+        15
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "editionNote": "Theological assertion, not clinical guidance. Exact p15 body: sleep/wake, great Self and absence of grief. Philosophical teaching not clinical guidance.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-5": {
+      "sourceSha256": "ce78a0c0486ccc6e57b4803df47e7a47f6e522bf676ce8372e2d9046d8677a1b",
+      "text": "‘He who knows this living soul which eats honey (perceives objects) as being the Self, always near, the Lord of the past and the future, henceforward fears no more. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-5",
+      "historicalTextSha256": "e88043d98b80deb0dd74221adcf852d08280fb6fe4d8860d0098c85b2b7fe9aa",
+      "printedPages": [
+        15
+      ],
+      "sourceLeaves": [
+        73
+      ],
+      "editionNote": "Historical gloss madhvada (eats honey) as perception, vijugupsate as fear; metaphysical claim. Exact p15 body; honey-eating, perception and fear glosses historical, no empirical assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-8": {
+      "sourceSha256": "12a6750fec4668ddbee3f2f916704f61b5e21e465cd4d07c06fdb10722011b10",
+      "text": "‘There is Agni (fire), the all-seeing, hidden in the two fire-sticks, well-guarded like a child (in the womb) by the mother, day after day to be adored by men when they awake and bring oblations. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-8",
+      "historicalTextSha256": "ffe32fd5b8c63d13a2ef311712b04cd241eaca4927c7b29d690cadddfd3017d1",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "editionNote": "Historical source renders Jātavedas as all-seeing Agni, womb analogy and ritual imagery, not modern technical guidance. Exact p16 body; two fire-sticks, child/womb simile and ritual offerings, historical figurative description.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-9": {
+      "sourceSha256": "0dc8984123474e21c1ced4bce84468f72f7d2300aa2ba185bd9c3c68ee3138e8",
+      "text": "‘And that whence the sun rises, and whither it goes to set, there all the Devas are contained, and no one goes beyond. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-9",
+      "historicalTextSha256": "8ed96551d136cc4bcd0b6ef93da7a3908599cbed5ebd89f62589738c6223b3f4",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "editionNote": "Source p16 n2 Cf. V,8. Ancient cosmological metaphor, not astronomical measurement. Exact p16 body n2 Cf. V,8, cosmological theological relation, no measured astronomical claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "16:2"
+      ]
+    },
+    "katha-4-10": {
+      "sourceSha256": "0de447b202eb6260160957554ad4f754d5c75ecef4949003dfdbedd4e3eba09c",
+      "text": "‘What is here (visible in the world), the same is there (invisible in Brahman); and what is there, the same is here. He who sees any difference here (between Brahman and the world), goes from death to death.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-10",
+      "historicalTextSha256": "4a2ef0fb92cf9726d7fedecfed42c903843ca7a5cf94e91f793ab69659878cba",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "editionNote": "Historical parenthetical metaphysical interpretation. Exact p16 body, parenthetical visible world and invisible Brahman belong to historical translator, theological nonduality.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-11": {
+      "sourceSha256": "8b0fde34a60f5609ca74937bdaac343af3e28677b5c353c67f454866f70a120a",
+      "text": "‘Even by the mind this (Brahman) is to be obtained, and then there is no difference whatsoever. He goes from death to death who sees any difference here.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-11",
+      "historicalTextSha256": "5fbebbe12f3e6f8ff6cf66dd8f9d2315e204c3c42957f1e84c7014edd14018c6",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "editionNote": "Historical and then rendering, metaphysical teaching. Exact p16 body, historical parenthetical Brahman and then; no literal prediction of death.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-13": {
+      "sourceSha256": "72fdab8b8dce84ba77562dc4100509b1ba30df489a106d55a72e4fcad54703a3",
+      "text": "‘That person, of the size of a thumb, is like a light without smoke, lord of the past and the future, he is the same to-day and to-morrow. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-13",
+      "historicalTextSha256": "9913be00a912e4ee98714e1829262819280a6815b486114c41fc1792f5219146",
+      "printedPages": [
+        16
+      ],
+      "sourceLeaves": [
+        74
+      ],
+      "editionNote": "Theological metaphor not anatomy or chronology. Exact p16 body, thumb-sized smokeless light symbolic, not physical dimensions.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-14": {
+      "sourceSha256": "b9f3fb89394be37e1a18262fad6fdb9ca8bf488c0031fc79e8d2a5b65ef6d4e9",
+      "text": "‘As rain-water that has fallen on a mountain-ridge runs down the rocks on all sides, thus does he, who sees a difference between qualities, run after them on all sides.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-14",
+      "historicalTextSha256": "7fd602d18f86b9c5270d3233172a110402a7ce8e6432a780ebf4251747b504f4",
+      "printedPages": [
+        17
+      ],
+      "sourceLeaves": [
+        75
+      ],
+      "editionNote": "Historical qualities for dharmān; comparison. Exact p17 body; rain-water/mountain-ridge hyphens and historical qualities rendering of dharmān retained.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-4-15": {
+      "sourceSha256": "bc08785e4f95d7f32e60c87833f61d416667009b489f4ebca64ffef81ad41875",
+      "text": "‘As pure water poured into pure water remains the same, thus, O Gautama, is the Self of a thinker who knows.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-4-15",
+      "historicalTextSha256": "220156c71eb70c28f71a1ecf27e3d3373fc232ed686ddc2fc21e93c329c74951",
+      "printedPages": [
+        17
+      ],
+      "sourceLeaves": [
+        75
+      ],
+      "editionNote": "Historical metaphor. Exact p17 body, pure water metaphor ends fourth vallī and next page p18 begins fifth.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-1": {
+      "sourceSha256": "e548ed6e6f49eac8a5d510907fa770c012cd2f4e5327712ddc43f2523b2c99c1",
+      "text": "‘There is a town with eleven gates belonging to the Unborn (Brahman), whose thoughts are never crooked. He who approaches it, grieves no more, and liberated (from all bonds of ignorance) becomes free. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-1",
+      "historicalTextSha256": "4edd2fb509c23ae79e80881c7696c20d1c6154e4b0da5c922b2a9d958bfe0855",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Source p18 n1 counts seven apertures head, navel, two below, top of head for Self escape; cross-references Svet. Up. III,18; Bhag. Gîtâ V,13. Historical theological body metaphor, not medical anatomy or empirical assertion. Exact p18 body, n1 seven head apertures, navel, two below, one at top, and Svet. III,18/Gita V,13. Body symbolism not medical anatomy, no guarantee.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "18:1"
+      ]
+    },
+    "katha-5-2": {
+      "sourceSha256": "424c2dba5cf680297f659bec7bcd546a502d4736a9c1796f7a48a0f31b3fa3c8",
+      "text": "‘He (Brahman) is the swan (sun), dwelling in the bright heaven; he is the Vasu (air), dwelling in the sky; he is the sacrificer (fire), dwelling on the hearth; he is the guest (Soma), dwelling in the sacrificial jar; he dwells in men, in gods (vara), in the sacrifice (rita), in heaven; he is born in the water, on earth, in the sacrifice (rita), on the mountains; he is the True and the Great.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-2",
+      "historicalTextSha256": "5aecf0faf47e7e484842db4a0d7e83837f3621f5c03c5c259cf7040496c66c7c",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Source n2 Cf. Rig-veda IV,40,5. r of rita italic historical typography. Parenthetical symbolic identifications are Müller’s interpretive choices, not independent deity equivalence or scientific assertions. Exact p18 body n2 Rig-veda IV,40,5; the several supplied symbolic correspondences (sun, air, fire, Soma, gods, sacrifice) are translator interpretations, no universality. Italic ri in rita both occurrences.",
+      "historicalTypography": [
+        {
+          "text": "rita",
+          "style": "italic ri"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "18:2"
+      ]
+    },
+    "katha-5-3": {
+      "sourceSha256": "678e429b2a2989480d3a19b0cf5db6361bcf3719a2e49280aedb2b9c48db8212",
+      "text": "‘He (Brahman) it is who sends up the breath (prâna), and who throws back the breath (apâna). All the Devas (senses) worship him, the adorable (or the dwarf), who sits in the centre.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-3",
+      "historicalTextSha256": "3b913f4bea3ee750765b0498547226518a952a701bb23d527a52dcb9549a23af",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Historical gloss Devas = senses and vāmana adorable/dwarf; italic n in prâna. Not physiological medical advice. Exact p18 body, prâna italic n and apâna, senses/devas and adorable/dwarf historical interpretation, no physiological claim.",
+      "historicalTypography": [
+        {
+          "text": "prâna",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-4": {
+      "sourceSha256": "ba4a9dd44d49317af056be326765f0d9bae29ab4af8d51922ef27de22a4ae116",
+      "text": "‘When that incorporated (Brahman), who dwells in the body, is torn away and freed from the body, what remains then? This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-4",
+      "historicalTextSha256": "4df52d379efc18b51df94f2830e21708f1bb803d6b22fac7d221ac4ba636e4a6",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Metaphysical language, supplied Brahman. Exact p18 body with supplied Brahman, question what remains then, metaphysical rather than health guidance.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-5": {
+      "sourceSha256": "2d1e199ad83bc2c99e38aadbf3abf0caca1ec161e39aebbbadac068e88076598",
+      "text": "‘No mortal lives by the breath that goes up and by the breath that goes down. We live by another, in whom these two repose.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-5",
+      "historicalTextSha256": "68ac71233f5817d1d4e7ce55879829110810cbf3ea5d85e9aaa878a4166f8fe8",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Ancient theological metaphysics, not literal denial of breathing physiology. Exact p18 body; metaphysical dependence rather than denial of bodily need for breath.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-6": {
+      "sourceSha256": "87a185afe49a5fb2e7ed7cab962f3c9a4af55804f1514a115c2db28b93e07622",
+      "text": "‘Well then, O Gautama, I shall tell thee this mystery, the old Brahman, and what happens to the Self, after reaching death.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-6",
+      "historicalTextSha256": "94cabf0afcef1e42f002d76573603e4b22557ab8d75f68428fb0ddc8cc01d6c7",
+      "printedPages": [
+        18
+      ],
+      "sourceLeaves": [
+        76
+      ],
+      "editionNote": "Ancient metaphysical teaching, not empirical claim. Exact p18 body, mystery and old Brahman, historical post-death teaching not empirical certainty.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-9": {
+      "sourceSha256": "478f096816faf6495765d315f1498c26e8fff62a004a6f76fb1b3356999d1048",
+      "text": "‘As the one fire, after it has entered the world, though one, becomes different according to whatever it burns, thus the one Self within all things becomes different, according to whatever it enters, and exists also without.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-9",
+      "historicalTextSha256": "68848705262d7c998c408eadbe3f26abe73569b8f8f11f7d0ff9bf97451002f9",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "editionNote": "Source p19 n3 Cf. Brih. Âr. II,5,19. Historical metaphor, not thermodynamics. Exact p19 body n3 Brih. Âr. II,5,19. Fire taking forms according to what it burns is historical explanatory analogy; no thermodynamic assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "19:3"
+      ]
+    },
+    "katha-5-10": {
+      "sourceSha256": "e5a99c281c17f702b25d59c09abf93f01a18123105d270d1cbe58159e1279087",
+      "text": "‘As the one air, after it has entered the world, though one, becomes different according to whatever it enters, thus the one Self within all things becomes different, according to whatever it enters, and exists also without.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-10",
+      "historicalTextSha256": "375bfb9f4b24949d523a27766a6e1a2bb920f847722c255949ce7c0606f2dfe9",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "editionNote": "Historical analogy, not physical theory. Exact p19 body, air parallels forms, theological simile not physical theory.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-5-11": {
+      "sourceSha256": "99d3581a8bb02f974dccf77e7754502de2821a37d6f1420ebdfb9d930e826060",
+      "text": "‘As the sun, the eye of the whole world, is not contaminated by the external impurities seen by the eyes, thus the one Self within all things is never contaminated by the misery of the world, being himself without.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-11",
+      "historicalTextSha256": "4fdf720b0aa09cb342ff5523ba069f99cf7b5d4915b164cfaf4daa7fa0bfc2d6",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "editionNote": "Source p19 n4 Cf. Bhag. Gîtâ XIII,52 as printed; do not silently repair historical citation. Metaphor, not astronomy. Exact p19 body n4 Bhag. Gîtâ XIII,52 as printed. Do not silently correct historical citation; symbolic sun and Self, not astronomy.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "19:4"
+      ]
+    },
+    "katha-5-12": {
+      "sourceSha256": "64b1b62dff9b064d713a01ca739336e370d7ed5d71d9cd0c0a51ec2414b5fec2",
+      "text": "‘There is one ruler, the Self within all things, who makes the one form manifold. The wise who perceive him within their Self, to them belongs eternal happiness, not to others.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-12",
+      "historicalTextSha256": "e37ac99ec49314e6e7cac209dd342220a756f803637670e217224c0ea40f8596",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        77
+      ],
+      "editionNote": "Source p19 n5 Cf. Svet. Up. VI,12. Theological text, not financial or clinical promise. Exact p19 body n5 Svet. Up. VI,12. Historical eternal happiness theological assertion, not clinical promise.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "19:5"
+      ]
+    },
+    "katha-5-15": {
+      "sourceSha256": "98891ce1a57a5d64a1f0bdbc027b8bf76c3b41c26e2e00997f1a890f56a32d48",
+      "text": "‘The sun does not shine there, nor the moon and the stars, nor these lightnings, and much less this fire. When he shines, everything shines after him; by his light all this is lighted.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-5-15",
+      "historicalTextSha256": "d7a819c654c4bb798fe7268964c713704edc4a3a072be813b215413e616ecfad",
+      "printedPages": [
+        20
+      ],
+      "sourceLeaves": [
+        78
+      ],
+      "editionNote": "Source p20 n2 Cf. Svet. Up. VI,14; Mund. Up. II,2,10; Bhag. Gîtâ XV,6. Preserve distinct historical textual traditions; not astronomy. Exact p20 ending n2 Svet. Up. VI,14, Mund. Up. II,2,10, Bhag. Gîtâ XV,6; no cross-edition conflation or astronomical claim. Next p21 begins sixth vallī.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "20:2"
+      ]
+    },
+    "katha-6-1": {
+      "sourceSha256": "d97a36a50df1997c6be89ab51cd764ce445ca6fd727371a573071dac0d125287",
+      "text": "‘There is that ancient tree, whose roots grow upward and whose branches grow downward;—that indeed is called the Bright, that is called Brahman, that alone is called the Immortal. All worlds are contained in it, and no one goes beyond. This is that.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-1",
+      "historicalTextSha256": "86fe86ce30151e527ca9190cd2b8ac421345f918ff9513eaa27d5d00b8905081",
+      "printedPages": [
+        21
+      ],
+      "sourceLeaves": [
+        79
+      ],
+      "editionNote": "Source p21 n1 banyan/fig-tree branch-root explanation; n2 Bhag. Gîtâ XV,1–3; n3 Cf.V,8; n4 disputes commentary tree=world and root=Brahman, Müller takes entire image as Brahman manifestations. Historical philosophical interpretation, no doctrinal unanimity claimed. p21 n1 fig-tree branch-root explanation; n2 Bhag. Gîtâ XV,1–3; n3 Cf.V,8; n4 translator disputes commentary root/Brahman versus tree/world and reads full image as manifestations. Ancient aśvattha not silently broadened; historical body tree, note fig. No uniform doctrine asserted.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "21:1",
+        "21:2",
+        "21:3",
+        "21:4"
+      ]
+    },
+    "katha-6-3": {
+      "sourceSha256": "a5329e9600f860cf631a7b943b146d6cad9efa653cf795cdf588fb3e0f99a046",
+      "text": "‘From terror of Brahman fire burns, from terror the sun burns, from terror Indra and Vâyu, and Death, as the fifth, run away.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-3",
+      "historicalTextSha256": "4b9e86284389c0f80f6672f0110c9d871ef7dc298e5c6c6c9d3ff45313386cf6",
+      "printedPages": [
+        21
+      ],
+      "sourceLeaves": [
+        79
+      ],
+      "editionNote": "Source p21 n6 Cf. Taitt. Up. II,8,1. Ancient cosmological/theological metaphor, not scientific model or threat prediction. p21 n6 Taitt. Up. II,8,1. Theological metaphor, not empirical cosmology. Historical terror of Brahman supplied referent.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "21:6"
+      ]
+    },
+    "katha-6-5": {
+      "sourceSha256": "3707e33a5ffc85669d9ea8358fa5499ce8e0ec3606297d5dfc09c00633adb54a",
+      "text": "‘As in a mirror, so (Brahman may be seen clearly) here in this body; as in a dream, in the world of the Fathers; as in the water, he is seen about in the world of the Gandharvas; as in light and shade, in the world of Brahmâ.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-5",
+      "historicalTextSha256": "436b782b5606f1d971727d80b4b8201771bc8c723088fc1d1547b939a8912b85",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Source p22 n1 Roer alternative “As in a picture and in the sunshine.” Historical comparison of metaphysical worlds, no empirical assertion. p22 n1 Roer picture/sunshine variant. Historical 'here in this body' interprets ātmani and parenthetical Brahman supplied. Different metaphysical frame not empirical.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "22:1"
+      ]
+    },
+    "katha-6-6": {
+      "sourceSha256": "4082e16fcabe82382e2737e403a7d9e7285cfbcc909c0b0753701d784c266baf",
+      "text": "‘Having understood that the senses are distinct (from the Âtman), and that their rising and setting (their waking and sleeping) belongs to them in their distinct existence (and not to the Âtman), a wise man grieves no more.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-6",
+      "historicalTextSha256": "9a8a1477e0f3ca623bb9dfc18ea4583732f1a96064ddd89fba6d51c53ec7a98c",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Source p22 n2 they arise from elements ether etc. Ancient conceptual framework, not medical/clinical assertion. p22 n2 elements, ether etc. Historical parentheses identify ātman, waking/sleeping. Distinct origination is described in note, not scientific anatomy.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "22:2"
+      ]
+    },
+    "katha-6-7": {
+      "sourceSha256": "09d1a30d9b018c70b535bd356b57f7c5bfa3c25cf96885ee50c2e94885dcb7b8",
+      "text": "‘Beyond the senses is the mind, beyond the mind is the highest (created) Being, higher than that Being is the Great Self, higher than the Great, the highest Undeveloped.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-7",
+      "historicalTextSha256": "c4b6ed0ae476b0f94dea451cbf29c79c2e9d7721b354976442b0b6acf1b5dbd2",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Source p22 n3 identifies Buddhi or intellect, cf. III,10; “created Being” historical specific rendering of sattvam; preserve explanatory distinction. p22 n3 identifies Buddhi/intellect and references III,10. The tiny speck after senses appears not to be a numbered note; no added marker. Historical created Being interprets sattvam.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "22:3"
+      ]
+    },
+    "katha-6-8": {
+      "sourceSha256": "990965debdbbbbfa9c27a5a33a620c92d6e7a963d2966e0dc0b2d3e91400bf5c",
+      "text": "‘Beyond the Undeveloped is the Person, the all-pervading and entirely imperceptible. Every creature that knows him is liberated, and obtains immortality.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-8",
+      "historicalTextSha256": "aad1d16c2a1107491d5dff35167eb7a8b948bcf55a2a33fcc951a6a88b65f539",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Theology, not biological or medical promise. Historical imperceptible interprets aliṅga, theological claim not physical immortality.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-6-10": {
+      "sourceSha256": "891ea7917e80c9036c0d4d580a454293b55b54c665a3f92081007bcbb041e7ba",
+      "text": "‘When the five instruments of knowledge stand still together with the mind, and when the intellect does not move, that is called the highest state.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-10",
+      "historicalTextSha256": "05f7399f47955202db6dadf09d1f89307db7988db4b7b40375a1db8c22d69c27",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Contemplative metaphysical context, no clinical claim. Exact print; five instruments of knowledge, still mind and intellect. Theological contemplative context.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-6-11": {
+      "sourceSha256": "d88c23f8296c9b3a6ce801767018d8cd76fb7ee15f571c0ca3b8932d41bead61",
+      "text": "‘This, the firm holding back of the senses, is what is called Yoga. He must be free from thoughtlessness then, for Yoga comes and goes.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-11",
+      "historicalTextSha256": "8f85459c3410ad40f5514f094e912c1903dfd6195934a9c757aaa6e10f85aaff",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        80
+      ],
+      "editionNote": "Source p22 n5 Śaṅkara explains apyaya by apâya. Historical interpretation, not advice to restrict breathing. p22 n5 Saṅkara explains apyaya by apâya; historical comes and goes. Contemplative senses, no physical/breath restriction advice.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "22:5"
+      ]
+    },
+    "katha-6-12": {
+      "sourceSha256": "12d29222d57ba59d33aff461b05a29c9da81d93d4a6173e44214e669e420e46e",
+      "text": "‘He (the Self) cannot be reached by speech, by mind, or by the eye. How can it be apprehended except by him who says: “He is?”’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-12",
+      "historicalTextSha256": "f624b24df7891f79cabd3240e33a10eb93816ef4cf6dd099384540bba8a57512",
+      "printedPages": [
+        23
+      ],
+      "sourceLeaves": [
+        81
+      ],
+      "editionNote": "Print question mark inside quotation after is; exact historical normalized punctuation. Print question mark before inner closing quotation, after ‘He is?’; punctuation retained. The source does not make a scientific proof claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "katha-6-15": {
+      "sourceSha256": "0c9e72306426fb2c01bd25cfdc6acb311506a5be7787ac55cf9211911e6aa131",
+      "text": "‘When all the ties of the heart are severed here on earth, then the mortal becomes immortal—here ends the teaching.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-15",
+      "historicalTextSha256": "204dd0d933d79539eb81dc55b3db3dbb8d8e2ff42d6b722ec6770cc21cc99750",
+      "printedPages": [
+        23
+      ],
+      "sourceLeaves": [
+        81
+      ],
+      "editionNote": "Source p23 n1 ignorance/passion, Cf. Mund. Up. II,1,10; II,2,9. n2 commentary regards this as end of Vedānta teaching, later verses concern partial knowledge and Brahmaloka; preserve history as commentator's position, not canonical exclusion. Metaphor not self-harm guidance. p23 n1 ignorance/passion, cross-reference Mund. II,1,10; II,2,9. n2 commentary says end of Vedânta and later verses refer to partial knowledge, not exclusion of canonical verses. Metaphor not physical harm or medical claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "23:1",
+        "23:2"
+      ]
+    },
+    "katha-6-16": {
+      "sourceSha256": "80498efdfd79a11ecfd774ac8ec7da44c05cf6eb2f968a3198aa19958b8bdd64",
+      "text": "‘There are a hundred and one arteries of the heart, one of them penetrates the crown of the head. Moving upwards by it, a man (at his death) reaches the Immortal; the other arteries serve for departing in different directions.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-16",
+      "historicalTextSha256": "da43d604d8eddfb9d49678d6a6eec271109d154c8efb243bdf869ba7afdd338f",
+      "printedPages": [
+        23
+      ],
+      "sourceLeaves": [
+        81
+      ],
+      "editionNote": "Source p23 n3 Cf. Khând. Up. VIII,6,6; n4 passes out via head; n5 commentator route through sun, Mund. Up. I,2,11, qualified immortality. Ancient nāḍī theology, not anatomical/clinical evidence or instruction. p23 n3 Khând Up VIII,6,6; n4 passes out by head; n5 commenter refers ascent by sun to qualified immortality, Mund I,2,11. Historical arteries for nāḍī not modern anatomical claim, no clinical instructions.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "23:3",
+        "23:4",
+        "23:5"
+      ]
+    },
+    "katha-6-17": {
+      "sourceSha256": "32b4aecccbae843bb93fc5a3c12b1bfd95224838c85c2d9d5f09313d08bcec40",
+      "text": "‘The Person not larger than a thumb, the inner Self, is always settled in the heart of men. Let a man draw that Self forth from his body with steadiness, as one draws the pith from a reed. Let him know that Self as the Bright, as the Immortal; yes, as the Bright, as the Immortal.’",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-17",
+      "historicalTextSha256": "54160b4d503c548011d129f4772cff41c3a57e4459861240070402c5807b8e5f",
+      "printedPages": [
+        23,
+        24
+      ],
+      "sourceLeaves": [
+        81,
+        82
+      ],
+      "editionNote": "Source p23 n6 Svet. Up. III,13; p24 n1 Roer alternative painter's brush fibre; n2 repetition marks chapter close. Contemplative metaphor not instruction to physically harm or alter the body. p23–24 exact line join at steadiness; n6 Śvet III,13; p24 n1 Roer painter’s brush fibre; n2 repeated end markers. Inner Self/reed simile, not literal bodily action.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "23:6",
+        "24:1",
+        "24:2"
+      ]
+    },
+    "katha-6-18": {
+      "sourceSha256": "0b8692bed28e5045d8e116553e546767a0835ad760698379532ad78d41cdf417",
+      "text": "Having received this knowledge taught by Death and the whole rule of Yoga (meditation), Nakiketa became free from passion and death, and obtained Brahman. Thus it will be with another also who knows thus what relates to the Self.",
+      "historicalPassageId": "katha-upanishad-muller-1884-6-18",
+      "historicalTextSha256": "31d3a16b7b89aa2e9eddd4ce6deda78f5749efd3cac61d742d973b723cab027a",
+      "printedPages": [
+        24
+      ],
+      "sourceLeaves": [
+        82
+      ],
+      "editionNote": "Source p24 n3 Viraga interpreted free from vice and virtue, possible vigara free from old age; comparison Mund. Up. I,2,11. Canonical virajo preserved, no variant substitution. Historic Nakiketa singular form, italic k. Theological statement not guarantee of health or lifespan. p24 n3 Viraga free from vice/virtue; possible vigara free from old age; Mund I,2,11. Current virajo preserved. Nakiketa singular historical spelling with italic k; no modernization or substitution. Theological narrative only.",
+      "historicalTypography": [
+        {
+          "text": "Nakiketa",
+          "style": "italic k"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "24:3"
+      ]
+    }
+  }
+}

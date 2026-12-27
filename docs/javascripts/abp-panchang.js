@@ -36,17 +36,32 @@
     return appRequest ??= import(moduleUrl);
   }
 
+  // Bind only the boot message child, never the outer live region. The
+  // calculation app later replaces its children with its own status and
+  // retry controls, which must not be overwritten by a language switch.
+  function bootText(node, key, fallback) {
+    node.textContent = fallback;
+    node.setAttribute("data-i18n", key);
+    if (window.abpI18n?.setMessageText) window.abpI18n.setMessageText(node, key);
+  }
+  function bootNotice(status, key, fallback) {
+    const message = document.createElement("span");
+    message.dataset.panchangBootMessage = "";
+    bootText(message, key, fallback);
+    status.replaceChildren(message);
+  }
+
   function showBootError(root, retryable) {
     root.dataset.panchangReady = "error";
     const status = root.querySelector("[data-panchang-status]");
     if (!status) return;
     status.dataset.state = "error";
-    status.textContent = "Panchanga calculation could not be loaded.";
+    bootNotice(status, "panchangBootError", "Panchanga calculation could not be loaded.");
     if (!retryable) return;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "abp-btn";
-    retry.textContent = "Retry Panchang";
+    bootText(retry, "panchangBootRetry", "Retry Panchang");
     retry.addEventListener("click", () => {
       if (!root.isConnected) return;
       const failedRoots = [...document.querySelectorAll('[data-panchang-ready="error"]')]
@@ -55,7 +70,7 @@
         view.dataset.panchangReady = "loading";
         const notice = view.querySelector("[data-panchang-status]");
         const ownedFocus = notice.contains(document.activeElement);
-        notice.textContent = "Loading Panchang…";
+        bootNotice(notice, "panchangBootLoading", "Loading Panchang…");
         notice.dataset.state = "loading";
         if (ownedFocus) {
           notice.tabIndex = -1;
@@ -94,6 +109,11 @@
     if (!roots.length) return;
     roots.forEach(root => {
       root.dataset.panchangReady = "loading";
+      const bootStatus = root.querySelector("[data-panchang-status]");
+      if (bootStatus) {
+        if (root.dataset.panchangView === "converter") bootNotice(bootStatus, "panchangBootConverter", "Choose a date and conversion direction.");
+        else bootNotice(bootStatus, "panchangBootInitial", "Calculating today’s Panchang…");
+      }
       if (root.dataset.panchangView === "calendar") {
         enhanceMonthlyJump(root, "a[data-monthly-settings-jump]", "monthly-calendar-location");
         enhanceMonthlyJump(root, "a[data-monthly-dates-jump]", "abp-calendar-month");
