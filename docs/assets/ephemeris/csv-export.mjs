@@ -5,7 +5,7 @@ const cell = (value) => {
   const safe = /^[=+@\t\r]/.test(text) || /^-\D/.test(text) ? `'${text}` : text;
   return `"${safe.replaceAll('"', '""')}"`;
 };
-export function exportCSV(rows, { generatedAt = new Date().toISOString(), referenceTime = "Selected instant" } = {}) {
+export function exportCSV(rows, { generatedAt = new Date().toISOString(), referenceTime = "Selected instant", unavailable = [] } = {}) {
   if (!rows.length) throw new RangeError("Calculate results before exporting.");
   const { result, civil } = rows[0];
   const metadata = [
@@ -20,6 +20,7 @@ export function exportCSV(rows, { generatedAt = new Date().toISOString(), refere
     ["Lagna longitude degrees", result.lagna?.longitude], ["House system", result.houses?.system],
     ["House cusps degrees (1–12)", result.houses?.cusps.join("; ")],
   ];
+  for (const item of unavailable) metadata.push(["Unavailable daily sample", item.date, item.time, item.instantUTC ?? "Unknown UTC", item.code, item.reason]);
   const columns = ["Local date", "Local time", "UTC", "UTC offset seconds", "JD UT", "Ayanamsha degrees", "Graha", "Symbol", "Longitude degrees", "Rashi", "Degree within Rashi", "Nakshatra", "Pada", "Nakshatra progress degrees", "Speed degrees/day", "Motion", "Ecliptic latitude degrees", "Distance AU", "Tropical longitude degrees", "Body observer"];
   const values = rows.flatMap(({ result: r, civil: c }) => [...r.planets, ...r.modern].map((p) => [
     c.date, c.time, r.instantUTC, c.offsetSeconds, r.jdUT, r.ayanamshaValue, p.name, p.symbol, p.longitude,

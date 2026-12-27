@@ -71,7 +71,7 @@ function markup() {
             <label>Historical offset (±HH:MM[:SS])<input name="manualOffset" value="+05:30" pattern="[+-][0-9]{2}:[0-9]{2}(:[0-9]{2})?" disabled></label>
           </div>
           <p>Lagna is location- and time-dependent. Geocentric planetary positions do not depend on location. In topocentric mode the planets are corrected; Rahu/Ketu remain geocentric orbital nodes.</p>
-          <p>Supported UTC date range: 1800–2399. Calendar: proleptic Gregorian. UTC is used as an approximation to UT1; no DUT1 correction is applied.</p>
+          <p>Loaded dataset UTC dates: 1800–2399; the earliest day may lack Swiss data for some bodies, and local date/time may resolve outside this range or be nonexistent or ambiguous. Calendar: proleptic Gregorian. UTC is used as an approximation to UT1; no DUT1 correction is applied.</p>
         </details>
         <div class="eph-actions">
           <button class="abp-btn eph-primary" type="submit" data-calculate>Refresh</button>
@@ -129,7 +129,7 @@ function monthlyTable(model, detailed, precision) {
   const bodies = [...model.rows[0].result.planets, ...model.rows[0].result.modern];
   return `<table class="eph-table eph-month" role="table"><caption>Daily planetary positions · ${escape(model.referenceTime)} · ${escape(model.timezone)}. Full raw values and UTC instants are included in CSV.</caption>
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Local date</th>${bodies.map((p) => `<th scope="col" role="columnheader">${escape(p.name)}</th>`).join("")}</tr></thead>
-    <tbody role="rowgroup">${model.rows.map(({ date, result }) => `<tr role="row"><th scope="row" role="rowheader">${date}</th>${[...result.planets, ...result.modern].map((p) => `<td role="cell"><span class="eph-cell-label" aria-hidden="true">${escape(p.name)}</span>${p.rashi.abbreviation} ${formatAngle(p.degreeInRashi, precision, 30)} ${p.speed < 0 ? "℞" : ""}${detailed ? `<small>${escape(p.nakshatra || "Tropical")} · Pada ${p.pada ?? "—"}<br>${p.speed.toFixed(6)}°/day · ${escape(p.motion)}</small>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    <tbody role="rowgroup">${[...model.rows, ...(model.unavailable || [])].sort((a,b) => a.date.localeCompare(b.date)).map(({ date, result, reason, instantUTC }) => !result ? `<tr role="row"><th scope="row" role="rowheader">${escape(date)}</th><td role="cell" colspan="${bodies.length}">Unavailable: ${escape(reason)}${instantUTC ? ` · UTC ${escape(instantUTC)}` : ""}</td></tr>` : `<tr role="row"><th scope="row" role="rowheader">${date}</th>${[...result.planets, ...result.modern].map((p) => `<td role="cell"><span class="eph-cell-label" aria-hidden="true">${escape(p.name)}</span>${p.rashi.abbreviation} ${formatAngle(p.degreeInRashi, precision, 30)} ${p.speed < 0 ? "℞" : ""}${detailed ? `<small>${escape(p.nakshatra || "Tropical")} · Pada ${p.pada ?? "—"}<br>${p.speed.toFixed(6)}°/day · ${escape(p.motion)}</small>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
 export function initializeEphemeris(root) {
@@ -278,17 +278,17 @@ export function initializeEphemeris(root) {
     get("[data-summary]").innerHTML = `<h2>${escape(title)}</h2>
       <p>${formatOffset(c.offsetSeconds)} · ${escape(c.timezone)} · ${escape(r.observerMode)} · ${r.nodeMode} node</p>
       <p>Ayanamsha: ${escape(r.ayanamsha)} · ${formatAngle(r.ayanamshaValue, "seconds")} (${r.ayanamshaValue.toFixed(8)}°)</p>
-      <p>${snapshot.mode === "month" ? `${rows.length} calendar dates · offsets resolved separately for each row` : `UTC: ${escape(r.instantUTC)} · JD UT: ${r.jdUT.toFixed(9)}`}</p>
+      <p>${snapshot.mode === "month" ? `${rows.length} valid daily samples · ${snapshot.unavailable.length} unavailable dates · offsets resolved separately for each valid row` : `UTC: ${escape(r.instantUTC)} · JD UT: ${r.jdUT.toFixed(9)}`}</p>
       ${c.warning ? `<p class="eph-warning">${escape(c.warning)}</p>` : ""}
       ${r.observerMode === "topocentric" ? "<p>Planets: topocentric · Rahu/Ketu: geocentric orbital nodes.</p>" : ""}
       ${!r.sidereal ? "<p>Tropical / Sayana comparison: Nakshatra and Pada are not assigned.</p>" : ""}`;
     get("[data-results]").dataset.ephemerisView = snapshot.mode === "month" ? "month" : "instant";
     get("[data-table]").innerHTML = snapshot.mode === "month" ? monthlyTable(snapshot, control("detailed").checked, precision) : detailedTable(r, precision);
-    get("[data-details]").innerHTML = `${snapshot.mode === "month" ? "<p>First daily sample shown below. Every date’s UTC instant, offset and numerical ayanamsha are recorded in the monthly CSV.</p>" : ""}${details(rows[0])}`;
+    get("[data-details]").innerHTML = `${snapshot.mode === "month" ? "<p>First valid daily sample shown below. Valid samples include UTC instant, offset and numerical ayanamsha in CSV; unavailable dates are explicitly listed.</p>" : ""}${details(rows[0])}`;
     get("[data-lagna]").innerHTML = r.lagna ? `<section><h2>Lagna / Ascendant</h2><p>Lagna is location- and time-dependent. ${escape(activeLocation.name)} · ${r.settings.latitude}°, ${r.settings.longitude}°.</p>
       <p>${escape(r.lagna.rashi.name)} · ${formatAngle(r.lagna.degreeInRashi, precision, 30)} · absolute ${formatAngle(r.lagna.longitude, precision)}${r.sidereal ? ` · ${escape(r.lagna.nakshatra)} · Pada ${r.lagna.pada}` : ""}</p>
       <details><summary>Houses · ${escape(HOUSE_LABELS[r.houses.system])}</summary><ol>${r.houses.cusps.map((longitude) => `<li>${escape(RASHIS[Math.floor(longitude / 30)].name)} · ${formatAngle(longitude, precision)}</li>`).join("")}</ol></details></section>` : "";
-    get("[data-events]").innerHTML = snapshot.eventsUnavailable ? "<p>Event search is unavailable for December 2399. The daily samples remain supported.</p>" : snapshot.events?.length ? `<details><summary>Rashi ingresses and stations (${snapshot.events.length})</summary><p>Hourly scan refined to ≤1 second; timestamps below use the selected civil timezone. Verify very brief double crossings separately.</p><ul>${snapshot.events.map((event) => {
+    get("[data-events]").innerHTML = snapshot.eventsUnavailable ? `<p>${escape(snapshot.eventsUnavailableReason)}</p>` : snapshot.events?.length ? `<details><summary>Rashi ingresses and stations (${snapshot.events.length})</summary><p>Hourly scan refined to ≤1 second; timestamps below use the selected civil timezone. Verify very brief double crossings separately.</p><ul>${snapshot.events.map((event) => {
       const p = civilForInstant(event.instantUTC, c.timezone, c.manualOffset);
       return `<li>${p.date} ${p.time} ${formatOffset(p.offsetSeconds)} · ${escape(event.body)} · ${escape(event.event)}</li>`;
     }).join("")}</ul></details>` : snapshot.mode === "month" && snapshot.eventsRequested ? "<p>No Rashi ingress or station was detected by the hourly scan in this month.</p>" : "";
@@ -334,7 +334,7 @@ export function initializeEphemeris(root) {
       snapshot = mode === "month" ? { ...result, mode, eventsRequested: request.events } : { mode, rows: [{ date: civil.date, result, civil }] };
       get("[data-engine-status]").textContent = `Swiss Ephemeris ${snapshot.rows[0].result.engineVersion} · verified DE441 files`;
       savePreferences(); render();
-      setStatus(mode === "month" ? "Monthly calculation complete. Each row uses the stated local reference time." : "Calculation complete. Raw engine values are available in CSV.");
+      setStatus(mode === "month" ? `Monthly calculation complete: ${snapshot.rows.length} valid samples, ${snapshot.unavailable.length} unavailable dates. Valid rows use the stated local reference time.` : "Calculation complete. Raw engine values are available in CSV.");
     } catch (error) {
       if (!root.isConnected || run !== generation) return;
       discardResults();
@@ -447,8 +447,8 @@ export function initializeEphemeris(root) {
     setNow(); selectMode("current"); savePreferences(); calculate();
   });
   get("[data-location-default]").addEventListener("click", () => applyLocation(DEFAULT_LOCATION));
-  const csv = () => exportCSV(snapshot.rows, { generatedAt: snapshot.generatedAt, referenceTime: snapshot.referenceTime });
-  get("[data-csv]").addEventListener("click", () => { if (snapshot) downloadCSV(csv(), `indian-ephemeris-${snapshot.rows[0].date}${snapshot.mode === "month" ? "-monthly" : ""}.csv`); });
+  const csv = () => exportCSV(snapshot.rows, { generatedAt: snapshot.generatedAt, referenceTime: snapshot.referenceTime, unavailable: snapshot.unavailable });
+  get("[data-csv]").addEventListener("click", () => { if (snapshot) downloadCSV(csv(), `indian-ephemeris-${snapshot.mode === "month" ? `${snapshot.year}-${String(snapshot.month).padStart(2,"0")}-monthly` : snapshot.rows[0].date}.csv`); });
   get("[data-copy]").addEventListener("click", async () => {
     if (!snapshot) return;
     try { await navigator.clipboard.writeText(csv()); setStatus("Table copied as CSV, including calculation metadata."); }
@@ -470,7 +470,7 @@ export function initializeEphemeris(root) {
       url.searchParams.set("observer", r.observerMode);
       if (r.lagna) url.searchParams.set("lagna", "1");
     }
-    try { await navigator.clipboard.writeText(url.href); setStatus(snapshot.mode === "month" ? "Link copied for the first monthly sample (date/time view)." : "Calculation link copied."); }
+    try { await navigator.clipboard.writeText(url.href); setStatus(snapshot.mode === "month" ? "Link copied for the first valid monthly sample (date/time view)." : "Calculation link copied."); }
     catch (_) { setStatus(`Share link: ${url.href}`); }
   });
   // Dispose on Material instant navigation. A return visit initializes a fresh
