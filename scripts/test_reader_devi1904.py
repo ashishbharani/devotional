@@ -24,7 +24,7 @@ assert "sourcePDFSha256" not in pack["edition"]
 idx,assets=rt.collect(books);key="assets/reader-translations/devi-mahatmya/en.json"
 assert json.loads(assets[key])==pack
 assert idx["books"][book["id"]]["languages"]["en"]["reviewedPassages"]==287
-assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in idx["books"].values())==1363
+assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in idx["books"].values())==1369
 assert idx["books"]["patanjali-yoga-sutras"]["languages"]["en"]["reviewedPassages"]==165
 pg=pages(book);body="".join(render(book,p,pg,{"en":pack}) for p in pg)
 assert body.count("F. Eden Pargiter, 1904 · historical English translation")==574
@@ -72,4 +72,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Devī Māhātmya: 287 exact approved historical correspondences, 301 holds, zero outside scope, both render modes, no added audio, 13 tamper/missing cases, disabled gate and 1363 aggregate.")
+print("PASS Devī Māhātmya: 287 exact approved historical correspondences, 301 holds, zero outside scope, both render modes, no added audio, 13 tamper/missing cases, disabled gate and 1369 aggregate.")

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "book": "narayana-upanishad",
+  "language": "en",
+  "sourceSha256": "b4bfecfb79bd0e6347998a3c0ed700206535af0bd1629605f0712d2ea6c72b8b",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/narayana-paduka-english/",
+    "rightsNote": "K. Nārāyaṇasvāmi Aiyar, Thirty Minor Upanishads (Madras, Vasanṭā Press, 1914), pp128–129. UCLA/Internet Archive catalogued NOT_IN_COPYRIGHT (US), published 1914. Wellcome authority dates 1854–1918 (https://wellcomecollection.org/concepts/eh64bgfr); Theosophical Society authority d.1923 (https://www.theosophy.world/encyclopedia/narayanaswami-aiyar-k). The discrepancy does not affect age-based expiration; exact death year not claimed. Historical English only. Existing Sanskrit CC0 preserved. Aiyar preface explicitly uses South Indian recensions. Printed translation is unnumbered. Only one conservative paragraph alignment; no assertion same recension or independent scholarly certification. No audio, no independent scholarly certification."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "K. Nārāyaṇasvāmi Aiyar",
+    "year": 1914,
+    "sourceURL": "https://archive.org/details/thirtyminorupani00naraiala",
+    "sourceWitness": "Primary visible page images checked; secondary Liberty Fund text used for comparison only; fine historic diacritics normalized to Unicode, second physical-print check and PDF digest not obtained.",
+    "ownerApprovedDossierSha256": "66b3201186a3bf57f8dccde4703754d31c331945d3619468343d76e64aeb477d",
+    "sanskritEdition": "Ambuda CC0 export of Nārāyaṇa Rāma Ācārya ed., Nirṇayasāgara Press 1948, pp151–152, work18",
+    "sanskritSourceURL": "https://ambuda.org/texts/narayanatharvashiraupanishat/",
+    "reviewedPassages": 1,
+    "heldPassages": 8,
+    "totalCanonicalUnits": 9,
+    "typographyNote": "Historical printed translation, normalized page wrapping, small caps and Unicode diacritics; not a diplomatic facsimile. Religious metaphysics and devotional assurances are traditional teachings, not scientific or health guarantees."
+  },
+  "translations": {
+    "narayana-upanishad-1948-1": {
+      "sourceSha256": "5fa043480861dee288850efd02ce04cd0791fce8170e930b288132b0c2c4e2ab",
+      "text": "Om. Then Nārāyaṇa, the supreme Purusha desired. “I shall create offspring.” From Nārāyaṇa emanates prāṇa, manas, the several organs of sense and action, ākāś, vāyu, agni, āpas and pṛṭhivī that supports all. From Nārāyaṇa emanates Brahmā. From Nārāyaṇa emanates Ruḍra. From Nārāyaṇa emanates Inḍra. From Nārāyaṇa emanates Prajāpaṭi (the divine progenitor). From Nārāyaṇa emanates the twelve āḍiṭyas, ruḍras, vasus, and all the chhanḍas (Veḍas). From Nārāyaṇa only do (all these) proceed. Through Nārāyaṇa do (they) prosper. In Nārāyaṇa (they) are absorbed. The Ṛgveḍa teaches this.",
+      "historicalPassageId": "narayana-aiyar1914-unnumbered-paragraph-1",
+      "historicalTextSha256": "b512efe025c0afaca5c3b0076a4abc9d855690b887abd3cba23db104b643f62e",
+      "printedPages": [
+        128
+      ],
+      "sourceURL": "https://archive.org/details/thirtyminorupani00naraiala/page/128/mode/1up",
+      "editionNote": "Aligned by full sequence of emanations, origin, continuation and absorption and Vedic closing. Historical Aiyar renders pravartante as prosper, adds interpretive supreme and parenthetical glosses; South Indian source is not established as identical to 1948 Nirṇayasāgara. No Sanskrit alteration. Historical religious metaphysics, not scientific account. Unicode diacritics follow the print's transliteration with spacing/line-wrap normalized; page 128 pictured."
+    }
+  },
+  "heldPassages": {
+    "narayana-upanishad-1948-opening-verse": "Aiyar opens with Om and first prose; distinct verse on Māyā and Tripannārāyaṇa not in Aiyar's text; held.",
+    "narayana-upanishad-1948-opening-peace": "Abbreviated peace formula not translated in this edition; held.",
+    "narayana-upanishad-1948-2": "Aiyar's English prints one becomes-Viṣṇu sentence, unlike repeated canonical clause; changeless for nirvikalpa is interpretive; held.",
+    "narayana-upanishad-1948-3": "Aiyar substitutes recurrent recitation, supremacy over men, pleasures of royalty and mastery of all souls for the canonical unbroken/standard recitation, progeny, wealth and cattle expressions. Held.",
+    "narayana-upanishad-1948-4": "English omits/recasts multiple Brahmaṇya invocations including lotus-eyed Viṣṇu/Acyuta, and compresses distinct canonical epithets/closing; held.",
+    "narayana-upanishad-1948-5": "Canonical final statements distinguish Nārāyaṇa and Śrīman Nārāyaṇa union; English largely repeats Nārāyaṇa and adds specific historical footnotes about offenses. Held.",
+    "narayana-upanishad-1948-closing-peace": "Distinct abbreviated peace formula not translated; held.",
+    "narayana-upanishad-1948-colophon": "Nārāyaṇātharvaśira Upanishad closing with no.18 not reproduced as such in historical translation; held."
+  }
+}

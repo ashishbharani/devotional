@@ -458,6 +458,37 @@ def validate_devi_historical(document, path, passages, book):
             raise ValueError("Changed Devī Māhātmya historical passage or locator: " + pid)
 
 
+NP_HISTORICAL = {'narayana-upanishad': {'path': 'data/reader-translations-round1/narayana-upanishad/en.json', 'packSha256': 'bd0362e64f6f6a07eb1a3bc99a038d45414bbdb860cf5a707235d7b3ab4ab386', 'sourcePath': 'data/reader-additions/narayana-upanishad.json', 'sourceSha256': 'b4bfecfb79bd0e6347998a3c0ed700206535af0bd1629605f0712d2ea6c72b8b', 'ids': ('narayana-upanishad-1948-1',), 'held': ('narayana-upanishad-1948-opening-verse', 'narayana-upanishad-1948-opening-peace', 'narayana-upanishad-1948-2', 'narayana-upanishad-1948-3', 'narayana-upanishad-1948-4', 'narayana-upanishad-1948-5', 'narayana-upanishad-1948-closing-peace', 'narayana-upanishad-1948-colophon'), 'pages': {'narayana-upanishad-1948-1': [128]}, 'translator': 'K. Nārāyaṇasvāmi Aiyar', 'year': 1914, 'license': 'CC0 1.0 Universal'}, 'paduka-panchaka': {'path': 'data/reader-translations-round1/paduka-panchaka/en.json', 'packSha256': 'a9e890747defb77ab15e773a90910b767ae76159181dcb5f2d2f94941e8e5dcc', 'sourcePath': 'data/reader-additions/paduka-panchaka.json', 'sourceSha256': '77dec187054a8d40ab7cc56f9d30d093a70461e8962dcd72cb92c3a2ae62a73f', 'ids': ('paduka-panchaka-1924-1', 'paduka-panchaka-1924-2', 'paduka-panchaka-1924-3', 'paduka-panchaka-1924-5', 'paduka-panchaka-1924-6'), 'held': ('paduka-panchaka-1924-4', 'paduka-panchaka-1924-7'), 'pages': {'paduka-panchaka-1924-1': [166], 'paduka-panchaka-1924-2': [169], 'paduka-panchaka-1924-3': [172], 'paduka-panchaka-1924-5': [178], 'paduka-panchaka-1924-6': [179]}, 'translator': 'Arthur Avalon (Sir John Woodroffe)', 'year': 1924, 'license': 'Public domain (historical Sanskrit text)'}}
+NP_REVIEW_SHA256 = "66b3201186a3bf57f8dccde4703754d31c331945d3619468343d76e64aeb477d"
+
+
+def validate_np_historical(document, path, passages, book):
+    """Owner-approved exact historical correspondences; originals and holds remain intact."""
+    spec = NP_HISTORICAL[book["id"]]
+    if path != ROOT / spec["path"] or hashlib.sha256(path.read_bytes()).hexdigest() != spec["packSha256"]:
+        raise ValueError("Unapproved historical Nārāyaṇa/Pādukā pack")
+    if hashlib.sha256((ROOT / spec["sourcePath"]).read_bytes()).hexdigest() != spec["sourceSha256"]:
+        raise ValueError("Changed canonical original")
+    edition, units, held = document.get("edition", {}), document["translations"], document.get("heldPassages", {})
+    if (set(units) != set(spec["ids"]) or set(held) != set(spec["held"])
+            or set(passages) != set(units) | set(held) or set(units) & set(held)
+            or book.get("license") != spec["license"]
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != spec["translator"] or edition.get("year") != spec["year"]
+            or edition.get("ownerApprovedDossierSha256") != NP_REVIEW_SHA256
+            or edition.get("reviewedPassages") != len(units)
+            or edition.get("heldPassages") != len(held)
+            or edition.get("totalCanonicalUnits") != len(passages)):
+        raise ValueError("Changed approved historical scope or provenance")
+    for pid, unit in units.items():
+        if (unit.get("sourceSha256") != digest(passages[pid])
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or unit.get("printedPages") != spec["pages"][pid]
+                or not unit.get("editionNote") or not unit.get("historicalPassageId")
+                or urlsplit(unit.get("sourceURL","")).scheme != "https"):
+            raise ValueError("Changed approved historical passage or locator: " + pid)
+
+
 def collect(books: list[dict]) -> tuple[dict, dict]:
     """Validate *all* candidate approved assets before returning published data."""
     book_by_id = {book["id"]: book for book in books}
@@ -474,6 +505,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
         if DEVI_PACK not in paths:
             raise ValueError("Approved Devī Māhātmya historical pack missing")
+        if any(ROOT / spec["path"] not in paths for spec in NP_HISTORICAL.values()):
+            raise ValueError("Approved Nārāyaṇa/Pādukā historical pack missing")
         if YOGA_PACK not in paths:
             raise ValueError("Approved Yoga historical pack missing")
         if AITAREYA_PACK not in paths:
@@ -622,6 +655,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
         if book_id == "devi-mahatmya" and code == "en":
             validate_devi_historical(document, path, passages, book_by_id[book_id])
+        if book_id in NP_HISTORICAL and code == "en":
+            validate_np_historical(document, path, passages, book_by_id[book_id])
         if book_id == "patanjali-yoga-sutras" and code == "en":
             validate_yoga_historical(document, path, passages, book_by_id[book_id])
         if book_id == "aitareya-upanishad" and code == "en":
