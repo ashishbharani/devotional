@@ -28,7 +28,7 @@ const profiles=[
 const routes=['#welcome','#darshan','find/','library/','reader/','reader/bhagavad-gita/chapter-2/','panchang/','tools/','tools/art-gallery/','categories/01-deities-sub-deities-and-divine-forms/'];
 const records=[],failures=[];let b;
 const save=()=>writeFile(join(out,'results.json'),JSON.stringify({sha:process.env.GITHUB_SHA||null,head:process.env.HDC_QA_HEAD||null,base:process.env.HDC_QA_BASE||null,scope:'Exact built production fixture, browser emulation, external and audio/video requests blocked; inner-page app maximum 150%; Home maximum 125%; no actual desktop page zoom or physical AT',records,failures},null,2));
-const navs='header.taskbar nav.tabs,nav.tabs,.ll-primary-rail,.hdc-bottom-navigation,nav[aria-label="Library shelves"],nav[aria-label="Reading shortcuts"],.hdc-panchang-crosslinks,.dhc-deity-pagination,.atlas-room-grid,nav[aria-label="Choose where to begin"]';
+const navs='header.taskbar nav.tabs,nav.tabs,.ll-primary-rail,.hdc-bottom-navigation,nav[aria-label="Library shelves"],nav[data-reader-shortcuts],.hdc-panchang-crosslinks,.dhc-deity-pagination,.atlas-room-grid,nav[aria-label="Choose where to begin"]';
 function geometry(selector){
  const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility==='visible'&&s.display!=='none'&&!e.closest('[hidden],[aria-hidden="true"]');};
  const rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
@@ -40,7 +40,7 @@ function geometry(selector){
    const fragmentHits=onscreen.map(q=>e.contains(document.elementFromPoint(q.x+q.w/2,q.y+q.h/2)));
    return {index,label:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,90),...r,fragments,words,inViewport,onscreen:onscreen.length,fragmentHits,focused:document.activeElement===e,hit:!inViewport||(fragmentHits.length>0&&fragmentHits.every(Boolean)),textOverflow:e.clientWidth>0?e.scrollWidth-e.clientWidth:0};});
   const overlaps=[];for(let j=0;j<controls.length;j++)for(let k=j+1;k<controls.length;k++){const a=controls[j],b=controls[k];if(a.fragments.some(f=>b.fragments.some(g=>Math.min(f.right,g.right)-Math.max(f.x,g.x)>1&&Math.min(f.bottom,g.bottom)-Math.max(f.y,g.y)>1)))overlaps.push([a.label,b.label]);}
-  return {index:i,label:n.getAttribute('aria-label')||n.className,dedicated:n.matches('header.taskbar nav.tabs,nav[aria-label="Reading shortcuts"]'),box:rect(n),scrolling:/auto|scroll/.test(getComputedStyle(n).overflowX),controls,overlaps};
+  return {index:i,label:n.getAttribute('aria-label')||n.className,dedicated:n.matches('header.taskbar nav.tabs,nav[data-reader-shortcuts]'),box:rect(n),scrolling:/auto|scroll/.test(getComputedStyle(n).overflowX),controls,overlaps};
  });
  return {innerWidth,innerHeight,outerWidth,clientWidth:document.documentElement.clientWidth,visualViewport:{width:visualViewport?.width,scale:visualViewport?.scale},homeComfort:document.documentElement.dataset.comfort??null,homeClear:document.documentElement.hasAttribute('data-clear'),dpr:devicePixelRatio,overflow:document.documentElement.scrollWidth-innerWidth,activeH1:[...document.querySelectorAll('h1')].filter(visible).map(x=>x.textContent.trim()),totalH1:document.querySelectorAll('h1').length,lang:document.documentElement.lang,theme:document.body.getAttribute('data-md-color-scheme'),homeLight:document.documentElement.hasAttribute('data-light'),scale:getComputedStyle(document.documentElement).getPropertyValue('--abp-scale').trim(),groups};
 }
@@ -56,6 +56,10 @@ try{
     if(route.startsWith('#')){await p.waitForFunction(room=>!!document.querySelector(`[data-room="${room}"]:not([hidden])`),route.slice(1));}
     else{await p.waitForFunction(()=>!!document.querySelector('#abp-navigation[data-ready]')&&!!window.abpI18n);await p.evaluate(async()=>{await window.abpI18n.ready;await window.abpI18n.languageReady;});await p.waitForFunction(lang=>document.documentElement.lang===lang&&window.abpI18n.language===lang,profile.lang,{timeout:30000});if(route==='panchang/')await p.waitForFunction(()=>document.querySelector('[data-panchang-status]')?.dataset.state==='ready');}
     await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+    if(route==='reader/bhagavad-gita/chapter-2/'){
+      assert.equal(await p.locator('nav[data-reader-shortcuts]').count(),1,id+' exactly one Reader shortcut landmark');
+      assert.equal(await p.locator('nav[data-reader-shortcuts]').isVisible(),true,id+' Reader shortcut landmark visible');
+    }
     g=await p.evaluate(geometry,navs);records.push({id,profile,route,g,errors,bad,pass:null});await save();
     assert.equal(g.innerWidth,profile.w,id+' actual CSS viewport width');assert.equal(g.innerHeight,profile.h,id+' actual CSS viewport height');
     assert(g.overflow<=1,id+' document overflow '+g.overflow);assert.equal(g.activeH1.length,1,id+' exactly one visible H1');

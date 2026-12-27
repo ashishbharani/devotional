@@ -843,6 +843,12 @@ function setupCalendarNavigation(root, refresh) {
   });
   month.addEventListener("change", refresh);
   year.addEventListener("change", refresh);
+  // Keep the server-rendered controls disabled until their initial values and
+  // change handlers are installed. An early edit must not race initialization.
+  for (const control of [month, year, root.querySelector("[data-month-prev]"),
+    root.querySelector("[data-month-next]"), root.querySelector("[data-month-today]")]) {
+    if (control) control.disabled = false;
+  }
 }
 
 function setupConverter(root, state) {
