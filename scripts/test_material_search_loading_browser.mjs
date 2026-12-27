@@ -6,6 +6,7 @@ import {chromium} from 'playwright';
 import {execFileSync} from 'node:child_process';
 
 execFileSync(process.execPath,['scripts/test_route_features_node.cjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['scripts/test_gita_picker_readiness_node.cjs'],{stdio:'inherit'});
 
 const root = resolve('site');
 const types = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'text/xml','.wasm':'application/wasm'};
@@ -223,7 +224,27 @@ try {
   const act=async(p,i)=>{
     if(i===0){await p.locator('[data-ask-library][data-ready]').waitFor(); await p.getByRole('button',{name:'Hanuman Chalisa in Hindi',exact:true}).click(); await p.getByRole('link',{name:'View catalogue reference',exact:true}).waitFor();}
     else if(i===1){await p.locator('.abp-directory[data-ready]').waitFor(); await p.locator('.abp-directory [data-letter="A"]').click(); await p.locator('#abp-directory-results li').first().waitFor({timeout:30000}); assert.equal(await p.locator('.abp-directory [data-letter="A"]').getAttribute('aria-pressed'),'true');}
-    else {const chooser=p.locator('[data-gita-open]'); if(await chooser.isVisible())await chooser.click(); await p.locator('[data-gita-chapter] option').first().waitFor({state:'attached'}); await p.locator('[data-gita-chapter]').selectOption('2'); await p.locator('[data-gita-verse]').selectOption('gita-2-47'); assert.match(await p.locator('[data-gita-link]').getAttribute('href'),/#gita-2-47$/);}
+    else {
+      const root=p.locator('[data-gita-picker][data-gita-ready]');
+      await root.waitFor({state:'attached'});
+      const chooser=root.locator('[data-gita-open]'), controls=root.locator('[data-gita-controls]');
+      // A cached selection may be restoring asynchronously. Observe ready
+      // controls or the enabled native opener, never a transient visible button.
+      await p.waitForFunction(()=>{
+        const picker=document.querySelector('[data-gita-picker][data-gita-ready]');
+        if(!picker)return false;
+        const opener=picker.querySelector('[data-gita-open]'), panel=picker.querySelector('[data-gita-controls]');
+        return !panel.hidden || (!opener.hidden && !opener.disabled) ||
+          picker.querySelector('[data-gita-status]').textContent.includes('Could not load verses');
+      });
+      assert(!((await root.locator('[data-gita-status]').textContent())||'').includes('Could not load verses'),'Gita restore must not fail silently');
+      if(await controls.evaluate(panel=>panel.hidden))await chooser.click();
+      await root.locator('[data-gita-chapter] option').first().waitFor({state:'attached'});
+      await controls.waitFor({state:'visible'});
+      await root.locator('[data-gita-chapter]').selectOption('2');
+      await root.locator('[data-gita-verse]').selectOption('gita-2-47');
+      assert.match(await root.locator('[data-gita-link]').getAttribute('href'),/#gita-2-47$/);
+    }
   };
   const direct=await context({serviceWorkers:'block'});
   try {for(let i=0;i<3;i++){
@@ -252,7 +273,7 @@ try {
     await navigate(jp,featureRoutes[1],featureRoots[1]);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).waitFor();await jp.unroute(pattern);await jp.getByRole('button',{name:'Retry loading controls',exact:true}).click();await jp.locator('.abp-directory[data-ready]').waitFor();await act(jp,1);
     assert.equal(seen.filter(u=>u.endsWith('/'+featureFiles[1])).length,2);
     await navigate(jp,featureRoutes[2],featureRoots[2]);await jp.waitForFunction(()=>window.__routeFeatureLoads.some(s=>s.endsWith('/abp-gita-picker.js')));await act(jp,2);
-    await navigate(jp,'library/','main h1');await jp.goBack();await jp.locator(featureRoots[2]).waitFor({state:'attached'});await act(jp,2);await jp.goForward();await jp.waitForURL(base+'library/');
+    await navigate(jp,'library/','main h1');await jp.goBack();await jp.waitForURL(base+featureRoutes[2]);await jp.locator(featureRoots[2]).waitFor({state:'attached'});await act(jp,2);await jp.goForward();await jp.waitForURL(base+'library/');
     assert.equal(await jp.evaluate(()=>performance.timeOrigin),origin,'all selected route transitions remain Material in-place');
     assert.deepEqual(featureFiles.map(n=>seen.filter(u=>u.endsWith('/'+n)).length),[1,2,1]);assert.deepEqual(jerrors,[]);
   }finally{await journeys.close();}
