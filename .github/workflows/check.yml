@@ -513,6 +513,56 @@ jobs:
           node scripts/test_reader_listen_browser.mjs
           node scripts/test_living_motion_tools.mjs
           node scripts/test_dhc_practice_companions.mjs
+      # Evidence-only qualification child. Do not merge the branch-specific
+      # baseline checkout or artifact capture into the clean release branch.
+      - name: Checkout exact pre-season Living Light baseline
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'repair/home-diya-native-evidence-d43151e-28dec' && steps.living-light-standard.outcome == 'success' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: d43151ed0453d1ea43155f7ec474200526e15419
+          path: work/hero-season-baseline-source
+          persist-credentials: false
+      - name: Compare exact seasonal visuals across all seven rooms and direct hubs
+        id: season-visual
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'repair/home-diya-native-evidence-d43151e-28dec' && steps.living-light-standard.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+          HDC_SEASON_BASELINE_SITE_DIR: ${{ github.workspace }}/work/hero-season-baseline-source/site
+          HDC_SEASON_SCREENSHOTS: ${{ github.workspace }}/work/hero-season-visual
+          HDC_SEASON_VISUAL_ALL: '1'
+          HDC_SEASON_VISUAL_DIRECT: '1'
+        run: |
+          set -euo pipefail
+          test "$HDC_QA_BASE" = d43151ed0453d1ea43155f7ec474200526e15419
+          test "$(git -C work/hero-season-baseline-source rev-parse HEAD)" = "$HDC_QA_BASE"
+          mkdir -p work/hero-season-visual
+          printf 'base=%s\nhead=%s\ncheckout=%s\n' "$HDC_QA_BASE" "$HDC_QA_HEAD" "$GITHUB_SHA" > work/hero-season-visual/exact-identity.txt
+          (
+            cd work/hero-season-baseline-source
+            uv run mkdocs build --strict
+            python scripts/install_living_light.py site
+          ) 2>&1 | tee work/hero-season-visual/baseline-build.log
+          node scripts/test_hero_season_visual_browser.mjs 2>&1 | tee work/hero-season-visual/visual.log
+      - name: Preserve exact seasonal before/after evidence
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.head_ref == 'repair/home-diya-native-evidence-d43151e-28dec' && steps.season-visual.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: home-diya-season-visual-qualification
+          path: work/hero-season-visual
+          if-no-files-found: error
+          retention-days: 3
       - name: Verify supplemental audit scope
         id: responsive-scope
         if: ${{ github.event_name == 'pull_request' && github.head_ref == 'integration/qualified-five-technical-packages' && steps.living-light-standard.outcome == 'success' }}
