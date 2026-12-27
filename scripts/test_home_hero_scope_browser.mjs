@@ -7,11 +7,18 @@ import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||"playwright");
 const build=resolve(process.env.HDC_SITE_DIR||"site"),prefix="/devotional/";
 const types={".js":"text/javascript",".mjs":"text/javascript",".html":"text/html",".css":"text/css",".webp":"image/webp",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json"};
+let quietCacheProbe=false;const quietCacheTransfers=[];
 const server=createServer((req,res)=>{
  const u=new URL(req.url,"http://localhost");if(!u.pathname.startsWith(prefix))return res.writeHead(404).end();
  const p=u.pathname.slice(prefix.length),f=resolve(build,!p||p.endsWith("/")?p+"index.html":p);
  try{if(!f.startsWith(build+sep)||!statSync(f).isFile())throw Error();}catch{return res.writeHead(404).end()}
- res.writeHead(200,{"Content-Type":types[extname(f)]||"application/octet-stream"});createReadStream(f).pipe(res);
+ const headers={"Content-Type":types[extname(f)]||"application/octet-stream"},stream=createReadStream(f);
+ if(quietCacheProbe&&/^assets\/images\/royal-home\/quiet-ghat(?:-960)?\.webp$/.test(p)){
+  headers["Cache-Control"]="public, max-age=600";headers["Content-Length"]=String(statSync(f).size);
+  let bytes=0;stream.on("data",chunk=>{bytes+=chunk.length;});
+  res.on("finish",()=>quietCacheTransfers.push({path:p,bytes,status:res.statusCode}));
+ }
+ res.writeHead(200,headers);stream.pipe(res);
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix;
@@ -279,8 +286,12 @@ try{
    assert.equal(source.split(marker).length,2,"exact foreground diya draw entry");
    const probe=`const req=window.__diyaRequest,sky=record.phase?.sky;
     const nozzle=!!record.gradeTexture?.noonReady&&!record.gradeCanvas?.hidden;
-    const source=record.quietImage?.naturalWidth?record.quietImage:record.image,asset=source?.currentSrc||source?.src||"";
-     const decoded=source?.complete&&source.naturalWidth>0&&source.naturalHeight>0&&/\\/quiet-ghat(?:-960)?\\.webp(?:$|\\?)/.test(asset);
+    const displayed=record.quietImage?.naturalWidth?record.quietImage:record.image,displayAsset=displayed?.currentSrc||displayed?.src||"";
+     const displayDecoded=displayed?.complete&&displayed.naturalWidth>0&&displayed.naturalHeight>0&&/\\/quiet-ghat(?:-960)?\\.webp(?:$|\\?)/.test(displayAsset);
+     // No source decode is required for an intentionally unlit noon frame.
+     const canonical=req?.mode==="unlit"?null:foregroundDiyaSource(record);
+     const source=canonical?.img||displayed,asset=canonical?.asset||displayAsset;
+     const decoded=req?.mode==="unlit"?displayDecoded:!!canonical;
      const ready=decoded&&sky&&((req?.mode==="unlit"&&nozzle&&sky.highDay>.99)||(req?.mode==="aarti"&&record.activeAarti&&sky.ritualActive&&!record.gradeCanvas?.hidden)||(req?.mode==="no-webgl"&&record.gradeCanvas?.hidden)||(req?.mode==="lit"&&!record.gradeCanvas?.hidden));
     if(req&&ready&&record.scene==="welcome"&&window.__diyaFrame?.token!==req.token){
      const before=ctx.getImageData(0,0,canvas.width,canvas.height).data;
@@ -296,7 +307,7 @@ try{
       if(!local.length){exterior++;continue}
       for(const l of local){if(delta>=2)l.changed++;l.max=Math.max(l.max,delta);l.total+=delta;}
      }
-     window.__diyaFrame={token:req.token,mode:req.mode,lamps,exterior,cost,nozzle,sky:sky.name,highDay:sky.highDay,ritual:!!sky.ritualActive,source:record.diyaSprites?.length||0,asset,width:source.naturalWidth,height:source.naturalHeight,quiet:record.quietImage===source,maskStats:record.__testDiyaMaskStats||[]};
+     window.__diyaFrame={token:req.token,mode:req.mode,lamps,exterior,cost,nozzle,sky:sky.name,highDay:sky.highDay,ritual:!!sky.ritualActive,source:record.diyaSprites?.length||0,asset,width:source.naturalWidth,height:source.naturalHeight,quiet:record.quietImage===source,displayWidth:displayed.naturalWidth,displayHeight:displayed.naturalHeight,standalone:source!==displayed,maskStats:record.__testDiyaMaskStats||[]};
     }else foregroundDiyas(record,t);`;
    const maskMarker="if(weight<80||peak<240)continue;",catchMarker="}catch{} // A missing/tainted image remains its untouched static original.";
     assert.equal(source.split(maskMarker).length,2);assert.equal(source.split(catchMarker).length,2);
@@ -317,7 +328,7 @@ try{
    assert.equal(f.exterior,0,JSON.stringify({path,width,time,f}));
    assert(f.cost<12,JSON.stringify({path,width,time,cost:f.cost}));
    if(mode==="unlit"){assert(f.nozzle&&f.highDay>.99);assert(f.lamps.every(l=>l.changed===0&&l.total===0));}
-   else {assert.equal(f.source,3,JSON.stringify({path,width,time,f}));assert(f.lamps.every(l=>l.changed>=3&&l.max>=15),JSON.stringify({path,width,time,f}));}
+   else {assert.equal(f.source,3,JSON.stringify({path,width,time,f}));const expectedSize=/\/quiet-ghat-960\.webp(?:$|\?)/.test(f.asset)?[959,540]:[1672,941];assert.deepEqual([f.width,f.height],expectedSize,JSON.stringify(f));assert(f.lamps.every(l=>l.changed>=3&&l.max>=15),JSON.stringify({path,width,time,f}));}
   }
   if(mode!=="unlit")for(let i=0;i<3;i++)assert(new Set(frames.map(f=>f.lamps[i].total)).size>=2,"each actual diya changes independently over time");
   if(mode==="aarti")assert(frames.every(f=>f.ritual));
@@ -325,6 +336,66 @@ try{
   await z.p.waitForFunction(()=>!document.querySelector(".hdc-hero-light[data-running]"));
   await z.done();
  }
+ // Normal browser-cache qualification: no Playwright routing (routing
+ // disables Chromium HTTP cache). This local fixture serves the exact two
+ // approved quiet assets with an explicit normal freshness window; report
+ // only the actual completed server transfers, not a claim about CDN headers.
+ quietCacheProbe=true;
+ const cacheBrowser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined,args:["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1"]});
+ try{
+  const c=await cacheBrowser.newContext({viewport:{width:390,height:900},hasTouch:true,isMobile:true,deviceScaleFactor:1,serviceWorkers:"block"});
+  await c.addInitScript(()=>{
+   const D=Date,stamp=D.parse("2026-12-24T04:00:00+05:30");window.Date=class extends D{constructor(...a){super(...(a.length?a:[stamp]))}static now(){return stamp}};
+   Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>8});
+   const connection=navigator.connection;if(connection){Object.defineProperty(connection,"saveData",{get:()=>false});Object.defineProperty(connection,"effectiveType",{get:()=>"4g"});}
+  });
+  const home=await c.newPage(),errors=[];home.on("pageerror",e=>errors.push(e.message));
+  async function visibleFlames(p,path){
+   const art=p.locator(path==="#welcome"?"#welcome .ghat-home-frame figure":".dhc-ghat-welcome figure");
+   await art.scrollIntoViewIfNeeded();
+   const display=await art.locator('img').first().evaluate(async img=>{
+    await img.decode();return {asset:img.currentSrc||img.src,width:img.naturalWidth,height:img.naturalHeight};
+   });
+   assert(/\/royal-home\/quiet-ghat(?:-960)?\.webp(?:$|\?)/.test(display.asset),JSON.stringify(display));
+   await art.locator(".hdc-hero-light[data-running] .hdc-scene-motion-canvas").waitFor({state:"visible"});
+   await p.waitForFunction(selector=>{
+    const canvas=document.querySelector(selector),ctx=canvas?.getContext("2d");
+    if(!ctx||!canvas.width||!canvas.height)return false;
+    const {width:w,height:h}=canvas,rois=[[.185,.872,.903,.009],[.206,.853,.881,.008],[.223,.834,.859,.007]];
+    return rois.every(([cx,top,wick,rx])=>{
+     const x=Math.max(0,Math.floor((cx-rx)*w)),y=Math.max(0,Math.floor(top*h));
+     const rw=Math.max(1,Math.ceil(2*rx*w)),rh=Math.max(1,Math.ceil((wick-top)*h));
+     const d=ctx.getImageData(x,y,rw,rh).data;let warm=0;
+     for(let i=0;i<d.length;i+=4)if(d[i+3]>10&&d[i]>145&&d[i]>d[i+2]+8)warm++;
+     return warm>=3;
+    });
+   },path==="#welcome"?"#welcome .ghat-home-frame figure .hdc-scene-motion-canvas":".dhc-ghat-welcome figure .hdc-scene-motion-canvas",{timeout:30000});
+   const timing=await p.evaluate(asset=>performance.getEntriesByName(asset,"resource").map(e=>({transferSize:e.transferSize,encodedBodySize:e.encodedBodySize,decodedBodySize:e.decodedBodySize})),display.asset);
+   assert(timing.length>0,"Normal resource timing unavailable for "+display.asset);
+   assert(timing.some(e=>e.encodedBodySize>0),"No actual encoded body size for "+display.asset);
+   return {display,timing};
+  }
+  await home.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+  const cold=await visibleFlames(home,"#welcome");
+  assert(/\/quiet-ghat-960\.webp$/.test(cold.display.asset)&&cold.display.width<959,"Cold mobile profile must exercise actual density-adjusted source: "+JSON.stringify(cold));
+  assert(cold.timing.some(e=>e.transferSize>0),"Cold asset network transfer must be observed");
+  const compact="assets/images/royal-home/quiet-ghat-960.webp",full="assets/images/royal-home/quiet-ghat.webp";
+  const countFor=path=>quietCacheTransfers.filter(e=>e.path===path).length;
+  assert.equal(countFor(compact),1,JSON.stringify(quietCacheTransfers));
+  await home.setViewportSize({width:1440,height:920});
+  const wider=await visibleFlames(home,"#welcome");
+  await home.setViewportSize({width:390,height:900});
+  const returned=await visibleFlames(home,"#welcome");
+  const other=await c.newPage();other.on("pageerror",e=>errors.push(e.message));
+  await other.goto(base+"welcome/",{waitUntil:"domcontentloaded"});
+  const warm=await visibleFlames(other,"welcome/");
+  assert.equal(countFor(compact),1,"Compact URL transferred again on warm normal navigation: "+JSON.stringify(quietCacheTransfers));
+  assert(countFor(full)<=1,"Full URL transferred repeatedly: "+JSON.stringify(quietCacheTransfers));
+  assert(quietCacheTransfers.every(e=>[compact,full].includes(e.path)&&e.status===200&&e.bytes===statSync(resolve(build,e.path)).size&&e.bytes>0),JSON.stringify(quietCacheTransfers));
+  assert.deepEqual(errors,[]);
+  console.log("Native diya normal-cache actual transfer evidence:",JSON.stringify({cold,wider,returned,warm,serverTransfers:quietCacheTransfers}));
+  await c.close();count++;
+ }finally{await cacheBrowser.close();quietCacheProbe=false;}
  // Install from an unrelated direct page; only the compact quiet artwork may
  // be in the versioned shell. Visit Welcome online and verify lazy sky cache.
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow",reducedMotion:"reduce"});

@@ -839,13 +839,42 @@
   [.185,.872,.903,.009,.8],[.206,.853,.881,.008,2.2],[.223,.834,.859,.007,4.1]
  ];
  const diyaClamp=v=>Math.max(0,Math.min(1,v));
+ function foregroundDiyaSource(record){
+  if(!allowed())return null;
+  const selected=record.quietImage?.naturalWidth?record.quietImage:record.image;
+  if(!selected?.complete||!selected.naturalWidth||!selected.naturalHeight)return null;
+  const asset=selected.currentSrc||selected.src||"";
+  let url;try{url=new URL(asset,location.href);}catch{return null;}
+  if(url.origin!==location.origin)return null;
+  const variant=url.pathname.match(/\/assets\/images\/royal-home\/quiet-ghat(-960)?\.webp$/);
+  if(!variant)return null;
+  const width=variant[1]?959:1672,height=variant[1]?540:941;
+  const exact=img=>img?.complete&&img.naturalWidth===width&&img.naturalHeight===height&&(img.currentSrc||img.src)===asset;
+  if(exact(selected))return {img:selected,asset,width,height};
+  // Responsive HTML images expose density-adjusted natural dimensions. A
+  // standalone same-URL image decodes the existing registered asset 1:1.
+  const cache=record.diyaDecodes??=new Map();
+  let entry=cache.get(asset);
+  if(!entry){
+   if(cache.size>=2)cache.delete(cache.keys().next().value);
+   const img=new Image();img.decoding="async";
+   entry={img,state:"pending"};cache.set(asset,entry);
+   const active=()=>record.diyaDecodes===cache&&cache.get(asset)===entry&&records.get(record.layer.parentElement)===record;
+   const finish=()=>{if(!active())return;entry.state=exact(img)?"ready":"failed";if(entry.state==="ready"&&allowed())schedule();};
+   img.src=asset;
+   if(typeof img.decode!=="function"){entry.state="failed";return null;}
+   img.decode().then(finish,()=>{if(active())entry.state="failed";});
+  }
+  return entry.state==="ready"&&exact(entry.img)?{img:entry.img,asset,width,height}:null;
+ }
+ function clearForegroundDiyaSource(record){
+  record.diyaDecodes?.clear();record.diyaDecodes=null;
+  record.diyaSource=null;record.diyaSourceKey=null;record.diyaSprites=[];
+ }
  function prepareForegroundDiyas(record){
-  const img=record.quietImage?.naturalWidth?record.quietImage:record.image;
-  const asset=img?.currentSrc||img?.src||"";
-  // Never cache crops from a placeholder or an incompletely decoded source.
-  // Responsive image elements may switch the URL without changing identity.
-  if(!img?.naturalWidth||!img.naturalHeight||!img.complete||!/\/quiet-ghat(?:-960)?\.webp(?:$|\?)/.test(asset))return [];
-  const sourceKey=asset+"|"+img.naturalWidth+"x"+img.naturalHeight;
+  const decoded=foregroundDiyaSource(record);if(!decoded)return [];
+  const {img,asset,width,height}=decoded;
+  const sourceKey=asset+"|"+width+"x"+height;
   if(record.diyaSource===img&&record.diyaSourceKey===sourceKey)return record.diyaSprites;
   record.diyaSource=img;record.diyaSourceKey=sourceKey;const pieces=[];
   for(const [cx,top,wick,rx,seed] of foregroundDiyaROIs){
@@ -1302,7 +1331,7 @@
   frame=0;
   for(const [element,record] of records){
    const {image,layer}=record;
-   if(!element.isConnected){clearSlot(record,"river");clearSlot(record,"grade");visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
+   if(!element.isConnected){clearSlot(record,"river");clearSlot(record,"grade");clearForegroundDiyaSource(record);visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
    record.sceneDirty=false;
    if(record.phaseCanvas)refreshMoon(record,element);
    const enabled=allowed()&&record.visible&&!element.closest("[hidden]")&&(!image||image.naturalWidth);
@@ -1398,7 +1427,7 @@
  setTimeout(refreshAllMoons,800);
  addEventListener("resize",schedule,{passive:true});
  addEventListener("pageshow",mount);
- addEventListener("pagehide",()=>{for(const record of records.values())record.layer.removeAttribute("data-running")});
+ addEventListener("pagehide",()=>{for(const record of records.values()){record.layer.removeAttribute("data-running");if(record.scene==="welcome")clearForegroundDiyaSource(record);}});
  for(const q of [reduce,forced,data])q.addEventListener("change",stopIfIneligible);
  navigator.connection?.addEventListener("change",stopIfIneligible);
  document.addEventListener("visibilitychange",()=>{stopIfIneligible();refreshAllMoons();});
