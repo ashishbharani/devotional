@@ -93,6 +93,167 @@ SHVET_CH6_SHA256 = "8de7ccaea5c7ade98dd67b5dc03390bb2b62b59e2e2153003f398e974b7c
 SHVET_CH6_ID = "muller-1884-chapter-6"
 SHVET_CH6_HELD = {2, 3, 4, 8, 10, 15, 18}
 
+MUNDAKA_PACK = ROOT / "data/reader-translations-round1/mundaka-upanishad/en.json"
+MUNDAKA_PACK_SHA256 = "5a265118a53df83de96500dd1fd08a35ea71c0117da21bd7430f37d1e5c89a5c"
+MUNDAKA_SOURCE_SHA256 = "eb6d0f0b552ba74ad59d2565a8eb41df89d610b3824cea23743e91e6bda6989c"
+MUNDAKA_HISTORICAL_PDF_SHA256 = "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363"
+MUNDAKA_CONCORDANCE_SHA256 = "b7650f3de1c6a2a26984d1d882fca55ea2e7a2521fa14c68dd2249bfed84e2b1"
+MUNDAKA_HELD = ['mundaka-1-1-2', 'mundaka-1-1-8', 'mundaka-1-1-9', 'mundaka-1-2-2', 'mundaka-1-2-4', 'mundaka-1-2-9', 'mundaka-2-1-3', 'mundaka-2-1-4', 'mundaka-2-1-6', 'mundaka-2-1-7', 'mundaka-2-2-4', 'mundaka-2-2-9', 'mundaka-3-1-3', 'mundaka-3-1-4', 'mundaka-3-1-5', 'mundaka-3-1-7', 'mundaka-3-1-8', 'mundaka-3-2-1', 'mundaka-3-2-3', 'mundaka-3-2-4']
+MUNDAKA_ANCILLARY_HELD = ['mundaka-1-1-opening', 'mundaka-1-1-closing', 'mundaka-1-2-opening', 'mundaka-1-2-closing', 'mundaka-2-1-opening', 'mundaka-2-1-closing', 'mundaka-2-2-opening', 'mundaka-2-2-closing', 'mundaka-3-1-opening', 'mundaka-3-1-closing', 'mundaka-3-2-opening', 'mundaka-3-2-closing']
+
+
+def validate_mundaka_historical(document, path, passages):
+    """The owner approved only the pinned 44 historical correspondences."""
+    if path != MUNDAKA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != MUNDAKA_PACK_SHA256:
+        raise ValueError("Unapproved Muṇḍaka historical translation pack")
+    original = ROOT / "data/reader-additions/mundaka-upanishad.json"
+    if hashlib.sha256(original.read_bytes()).hexdigest() != MUNDAKA_SOURCE_SHA256:
+        raise ValueError("Changed Muṇḍaka original source")
+    edition = document.get("edition", {})
+    units = document["translations"]
+    if (len(passages) != 64 or len(units) != 44 or set(units) != set(passages) - set(MUNDAKA_HELD)
+            or set(units) & set(MUNDAKA_ANCILLARY_HELD)
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "Max Müller" or edition.get("year") != 1884
+            or edition.get("sourcePDFSha256") != MUNDAKA_HISTORICAL_PDF_SHA256
+            or edition.get("concordanceSha256") != MUNDAKA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Muṇḍaka approved mapping scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != pid.replace("mundaka-", "mundaka-upanishad-muller-1884-", 1)
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or not pages or not all(type(p) is int and 27 <= p <= 42 for p in pages)
+                or pages != list(range(pages[0], pages[-1] + 1))
+                or unit.get("sourceLeaves") != [p + 58 for p in pages]
+                or not unit.get("editionNote") or not isinstance(unit.get("historicalTypography"), list)):
+            raise ValueError("Changed Muṇḍaka historical passage or locator: " + pid)
+
+
+KATHA_PACK = ROOT / "data/reader-translations-round1/katha-upanishad/en.json"
+KATHA_PACK_SHA256 = "12d59f415c57eecfa5ac35ed024e9940d709dae3f1c0daf7cee63cf8ca992787"
+KATHA_SOURCE_SHA256 = "1c282ed05b9a2cd5a1e8ede300fa74fc537a2f59fcc3db842265011278a29384"
+KATHA_HISTORICAL_PDF_SHA256 = "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363"
+KATHA_CONCORDANCE_SHA256 = "9f23e89f98a425e3a3fd903f98dd5ab6fbda0e1c8fa35799a850d747d7ab7dd4"
+KATHA_HELD = ['katha-1-5', 'katha-1-8', 'katha-1-14', 'katha-1-15', 'katha-1-16', 'katha-1-17', 'katha-1-18', 'katha-1-19', 'katha-1-24', 'katha-1-27', 'katha-1-28', 'katha-2-3', 'katha-2-4', 'katha-2-8', 'katha-2-9', 'katha-2-10', 'katha-2-13', 'katha-2-14', 'katha-2-20', 'katha-2-23', 'katha-2-25', 'katha-3-1', 'katha-3-2', 'katha-3-11', 'katha-3-13', 'katha-3-14', 'katha-3-17', 'katha-4-3', 'katha-4-6', 'katha-4-7', 'katha-4-12', 'katha-5-7', 'katha-5-8', 'katha-5-13', 'katha-5-14', 'katha-6-2', 'katha-6-4', 'katha-6-9', 'katha-6-13', 'katha-6-14']
+KATHA_ANCILLARY_HELD = ['katha-1-closing', 'katha-2-closing', 'katha-3-closing', 'katha-4-closing', 'katha-5-closing', 'katha-6-closing', 'katha-6-19']
+
+
+def validate_katha_historical(document, path, passages, book):
+    """The owner approved only these pinned 79 historical correspondences."""
+    if path != KATHA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != KATHA_PACK_SHA256:
+        raise ValueError("Unapproved Kaṭha historical translation pack")
+    original = ROOT / "data/reader-additions/katha-upanishad.json"
+    if hashlib.sha256(original.read_bytes()).hexdigest() != KATHA_SOURCE_SHA256:
+        raise ValueError("Changed Kaṭha original source")
+    edition = document.get("edition", {})
+    units = document["translations"]
+    if (len(passages) != 119 or len(units) != 79 or set(units) != set(passages) - set(KATHA_HELD)
+            or set(units) & set(KATHA_ANCILLARY_HELD)
+            or len(book["chapters"]) != 6 or not all(ch.get("closingNote") for ch in book["chapters"])
+            or book.get("license") != "CC BY-NC-SA 4.0; Vienna University Student Team and GRETIL"
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "Max Müller" or edition.get("year") != 1884
+            or edition.get("sourcePDFSha256") != KATHA_HISTORICAL_PDF_SHA256
+            or edition.get("concordanceSha256") != KATHA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Kaṭha approved mapping scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != pid.replace("katha-", "katha-upanishad-muller-1884-", 1)
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or not pages or not all(type(p) is int and 1 <= p <= 24 for p in pages)
+                or pages != list(range(pages[0], pages[-1] + 1))
+                or unit.get("sourceLeaves") != [p + 58 for p in pages]
+                or not unit.get("editionNote") or not isinstance(unit.get("historicalTypography"), list)
+                or not isinstance(unit.get("sourceFootnoteMarkers"), list)):
+            raise ValueError("Changed Kaṭha historical passage or locator: " + pid)
+
+
+PRASHNA_PACK = ROOT / "data/reader-translations-round1/prashna-upanishad/en.json"
+PRASHNA_PACK_SHA256 = "c6e02a8c13b9d781068b540f902c7cedeff6d764dd831564eb4dcaf666c9ce5e"
+PRASHNA_SOURCE_SHA256 = "30b46468323c9c1d7564d07ef5dc026f9251302bb8172107bd184a3582f0a182"
+PRASHNA_HISTORICAL_PDF_SHA256 = "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363"
+PRASHNA_CONCORDANCE_SHA256 = "89e71253ece14bb62925c2c4f881ce9349e0ca79192e500489473a5bcaef76fe"
+PRASHNA_HELD = ['prashna-1-1', 'prashna-1-5', 'prashna-1-6', 'prashna-1-7', 'prashna-1-8', 'prashna-1-10', 'prashna-1-11', 'prashna-1-12', 'prashna-1-13', 'prashna-2-1', 'prashna-2-2', 'prashna-2-3', 'prashna-2-4', 'prashna-2-6', 'prashna-2-9', 'prashna-2-11', 'prashna-3-10', 'prashna-4-1', 'prashna-4-3', 'prashna-4-4', 'prashna-4-5', 'prashna-4-8', 'prashna-4-9', 'prashna-4-10', 'prashna-5-1', 'prashna-5-4', 'prashna-5-5', 'prashna-5-6', 'prashna-6-1', 'prashna-6-4', 'prashna-6-5', 'prashna-6-8']
+PRASHNA_ANCILLARY_HELD = ['prashna-1-opening', 'prashna-historical-invocation', 'prashna-historical-closing']
+
+
+def validate_prashna_historical(document, path, passages, book):
+    """The owner approved only these pinned 35 historical correspondences."""
+    if path != PRASHNA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != PRASHNA_PACK_SHA256:
+        raise ValueError("Unapproved Praśna historical translation pack")
+    original = ROOT / "data/reader-additions/prashna-upanishad.json"
+    if hashlib.sha256(original.read_bytes()).hexdigest() != PRASHNA_SOURCE_SHA256:
+        raise ValueError("Changed Praśna original source")
+    edition = document.get("edition", {})
+    units = document["translations"]
+    if (len(passages) != 67 or len(units) != 35 or set(units) != set(passages) - set(PRASHNA_HELD)
+            or set(units) & set(PRASHNA_ANCILLARY_HELD)
+            or [len(ch["passages"]) for ch in book["chapters"]] != [16, 13, 12, 11, 7, 8]
+            or not book["chapters"][0].get("openingNote")
+            or book.get("license") != "CC BY-NC-SA 4.0"
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("sanskritSourceURL") != "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_praznopaniSad-comm.xml"
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "Max Müller" or edition.get("year") != 1884
+            or edition.get("sourcePDFSha256") != PRASHNA_HISTORICAL_PDF_SHA256
+            or edition.get("concordanceSha256") != PRASHNA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Praśna approved mapping scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != pid.replace("prashna-", "prashna-upanishad-muller-1884-", 1)
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or not pages or not all(type(p) is int and 271 <= p <= 284 for p in pages)
+                or pages != list(range(pages[0], pages[-1] + 1))
+                or unit.get("sourceLeaves") != [p + 58 for p in pages]
+                or not unit.get("editionNote") or not isinstance(unit.get("historicalTypography"), list)
+                or not isinstance(unit.get("sourceFootnoteMarkers"), list)):
+            raise ValueError("Changed Praśna historical passage or locator: " + pid)
+
+
+TAITTIRIYA_PACK = ROOT / "data/reader-translations-round1/taittiriya-upanishad/en.json"
+TAITTIRIYA_PACK_SHA256 = "75d983120b923e4de05c25502c4c2c5c2389a76d94a6358a50596c4af764e702"
+TAITTIRIYA_SOURCE_SHA256 = "5e7dff78f53106da90d7d76bf3a6cacca574c1353e4f661bdc1a9d8715dd851e"
+TAITTIRIYA_HISTORICAL_PDF_SHA256 = "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363"
+TAITTIRIYA_CONCORDANCE_SHA256 = "e5efa121a1ae24ad466876d5b023d803e661047eb95de85ba74a1155338d32df"
+TAITTIRIYA_HELD = ['taittiriya-1-1-1', 'taittiriya-1-3-4', 'taittiriya-1-4-1', 'taittiriya-1-4-2', 'taittiriya-1-6-2', 'taittiriya-1-8-1', 'taittiriya-1-9-1', 'taittiriya-1-10-1', 'taittiriya-1-11-4', 'taittiriya-2-1-1', 'taittiriya-2-4-1', 'taittiriya-2-7-1', 'taittiriya-2-9-1', 'taittiriya-3-10-4', 'taittiriya-3-10-6']
+TAITTIRIYA_ANCILLARY_HELD = ['taittiriya-2-opening', 'taittiriya-2-historical-closing', 'taittiriya-3-opening', 'taittiriya-3-historical-closing']
+
+
+def validate_taittiriya_historical(document, path, passages, book):
+    """The owner approved only these pinned 36 historical correspondences."""
+    if path != TAITTIRIYA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != TAITTIRIYA_PACK_SHA256:
+        raise ValueError("Unapproved Taittirīya historical translation pack")
+    original = ROOT / "data/reader-additions/taittiriya-upanishad.json"
+    if hashlib.sha256(original.read_bytes()).hexdigest() != TAITTIRIYA_SOURCE_SHA256:
+        raise ValueError("Changed Taittirīya original source")
+    edition = document.get("edition", {})
+    units = document["translations"]
+    if (len(passages) != 51 or len(units) != 36 or set(units) != set(passages) - set(TAITTIRIYA_HELD)
+            or set(units) & set(TAITTIRIYA_ANCILLARY_HELD)
+            or [len(ch["passages"]) for ch in book["chapters"]] != [23, 13, 15]
+            or any(not ch.get("openingNote") for ch in book["chapters"][1:])
+            or book.get("license") != "CC BY-NC-SA 4.0"
+            or edition.get("sanskritEdition") != book["license"]
+            or edition.get("sanskritSourceURL") != "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_taittirIyopaniSad-zaMkarabhASya.xml"
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "Max Müller" or edition.get("year") != 1884
+            or edition.get("sourcePDFSha256") != TAITTIRIYA_HISTORICAL_PDF_SHA256
+            or edition.get("concordanceSha256") != TAITTIRIYA_CONCORDANCE_SHA256):
+        raise ValueError("Changed Taittirīya approved mapping scope or provenance")
+    for pid, unit in units.items():
+        pages = unit.get("printedPages")
+        if (unit.get("historicalPassageId") != pid.replace("taittiriya-", "taittiriya-upanishad-muller-1884-", 1)
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or not isinstance(pages, list) or not pages or not all(type(p) is int and 45 <= p <= 69 for p in pages)
+                or pages != list(range(pages[0], pages[-1] + 1))
+                or unit.get("sourceLeaves") != [p + 58 for p in pages]
+                or not unit.get("historicalPrintedSegments")
+                or not unit.get("editionNote") or not isinstance(unit.get("historicalTypography"), list)
+                or not isinstance(unit.get("sourceFootnoteMarkers"), list)):
+            raise ValueError("Changed Taittirīya historical passage or locator: " + pid)
+
+
 def validate_shvet_historical(document, books, path):
     expected_pin = {SHVET_PACK: SHVET_PACK_SHA256, SHVET_CH23: SHVET_CH23_SHA256, SHVET_CH4: SHVET_CH4_SHA256, SHVET_CH5: SHVET_CH5_SHA256, SHVET_CH6: SHVET_CH6_SHA256}.get(path)
     if not expected_pin or hashlib.sha256(path.read_bytes()).hexdigest() != expected_pin:
@@ -164,6 +325,14 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+        if TAITTIRIYA_PACK not in paths:
+            raise ValueError("Approved Taittirīya historical pack missing")
+        if PRASHNA_PACK not in paths:
+            raise ValueError("Approved Praśna historical pack missing")
+        if KATHA_PACK not in paths:
+            raise ValueError("Approved Kaṭha historical pack missing")
+        if MUNDAKA_PACK not in paths:
+            raise ValueError("Approved Muṇḍaka historical pack missing")
         if SHVET_PACK not in paths:
             raise ValueError("Approved Śvetāśvatara Chapter 1 pack missing")
         if not SHVET_CH23.is_file():
@@ -298,6 +467,14 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
+        if book_id == "taittiriya-upanishad" and code == "en":
+            validate_taittiriya_historical(document, path, passages, book_by_id[book_id])
+        if book_id == "prashna-upanishad" and code == "en":
+            validate_prashna_historical(document, path, passages, book_by_id[book_id])
+        if book_id == "katha-upanishad" and code == "en":
+            validate_katha_historical(document, path, passages, book_by_id[book_id])
+        if book_id == "mundaka-upanishad" and code == "en":
+            validate_mundaka_historical(document, path, passages)
         if book_id == "shvetashvatara-upanishad" and code == "en":
             validate_shvet_historical(document, book_by_id, path)
         key = f"assets/reader-translations/{book_id}/{code}.json"

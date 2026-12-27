@@ -21,6 +21,27 @@ try {
     const ctx = await browser.newContext({viewport: {width, height: 850}, javaScriptEnabled, serviceWorkers: "block"});
     await ctx.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     const page = await ctx.newPage();
+    // Diagnostic evidence only: observe the real event order without refocusing,
+    // polling for success, intercepting clicks or changing browser defaults.
+    if (javaScriptEnabled) await page.addInitScript(() => {
+      const events = [];
+      const describe = el => el?.nodeType === 1 ?
+        el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") +
+        (el.getAttribute("href") ? " " + el.getAttribute("href") : "") : null;
+      const record = (kind, event) => {
+        events.push({kind, t: performance.now(), target: describe(event?.target),
+          related: describe(event?.relatedTarget), active: describe(document.activeElement),
+          hash: location.hash, y: scrollY, trusted: event?.isTrusted,
+          ...(kind === "focusin" ? {stack: new Error().stack?.split("\n").slice(1, 8)} : {})});
+        if (events.length > 96) events.shift();
+      };
+      window.__seasonFocusTrace = events;
+      for (const kind of ["focusin", "focusout", "click", "keydown"])
+        document.addEventListener(kind, event => record(kind, event), true);
+      for (const kind of ["hashchange", "popstate", "pageshow"])
+        window.addEventListener(kind, event => record(kind, event));
+      window.__seasonTraceMark = kind => record(kind);
+    });
     await page.goto(base + "hindu-calendar/");
     const link = page.getByRole("link", {name: "Browse practices by season", exact: true});
     if (process.env.HDC_SEASON_DISABLED === "1") {
@@ -31,6 +52,10 @@ try {
       await page.waitForURL(base + "tools/seasonal-practice/");
       const article = page.locator("main article");
       assert.equal(await article.getByRole("heading", {name:"Seasonal Practice Calendar", level:1}).count(), 1);
+      if (javaScriptEnabled) await page.evaluate(() => {
+        window.__seasonTraceMark?.("season route visible");
+        window.document$?.subscribe?.(() => window.__seasonTraceMark?.("document$"));
+      });
       const nav = article.getByRole("navigation", {name:"Jump to a season"});
       assert.equal(await nav.getByRole("link").count(), 6);
       const checkSeasonJump = async (jump, id) => {
@@ -39,7 +64,7 @@ try {
         assert.equal(new URL(href, page.url()).hash, expected, "The jump must link to the requested heading");
         await jump.focus();
         assert.equal(await jump.evaluate(el => document.activeElement === el), true,
-          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled}); ${JSON.stringify(await jump.evaluate(el => ({ active: document.activeElement?.outerHTML.slice(0, 180), connected: el.isConnected, hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin })))}`);
+          `Keyboard focus did not reach ${id} at ${width}px (JS ${javaScriptEnabled}); ${JSON.stringify(await jump.evaluate(el => ({ active: document.activeElement?.outerHTML.slice(0, 180), connected: el.isConnected, hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin, trace: window.__seasonFocusTrace || [] })))}`);
         const priorTimeOrigin = await page.evaluate(() => performance.timeOrigin);
         // When scripts are enabled, wait for the browser's fragment event, not
         // just the URL mutation, before focusing the next control.
@@ -56,7 +81,8 @@ try {
           // A same-document fragment jump has no new page load to wait for.
           await page.waitForURL(url => url.hash === expected, {waitUntil:"commit", timeout:4000});
         } catch (error) {
-          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}`, {cause:error});
+          const trace = await page.evaluate(() => window.__seasonFocusTrace || []);
+          throw Error(`Enter did not reach ${expected} at ${width}px (JS ${javaScriptEnabled}); current URL: ${page.url()}; trace: ${JSON.stringify(trace)}`, {cause:error});
         }
         if (javaScriptEnabled) await page.waitForFunction(() => window.__seasonJumpCompleted === true, null, {timeout:4000});
         assert.equal(await page.evaluate(() => performance.timeOrigin), priorTimeOrigin);
@@ -76,7 +102,7 @@ try {
             const active = document.activeElement;
             return {active: active?.outerHTML.slice(0, 180), connected: active?.isConnected,
               targets: document.querySelectorAll("main article h2#" + CSS.escape(id)).length,
-              hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin};
+              hash: location.hash, ready: document.readyState, timeOrigin: performance.timeOrigin, trace: window.__seasonFocusTrace || []};
           }, id);
           throw Error(`Enter reached ${expected} but focus did not settle on its heading at ${width}px (JS ${javaScriptEnabled}): ${JSON.stringify(actual)}`, {cause:error});
         }

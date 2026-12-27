@@ -1,0 +1,681 @@
+{
+  "schema": 1,
+  "book": "prashna-upanishad",
+  "language": "en",
+  "sourceSha256": "30b46468323c9c1d7564d07ef5dc026f9251302bb8172107bd184a3582f0a182",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/prashna-english/",
+    "rightsNote": "F. Max Müller, The Upanishads Part II, Sacred Books of the East XV, Oxford Clarendon, 1884, pp. 271–284. Public-domain historical English translation. Owner-approved 35 selected passage correspondences and edition notes, not independent Sanskrit manuscript or scholarly certification. Thirty-two numbered passages and original invocation remain original-only; separate historical invocation and closing are not aligned. Historical cosmology, metaphysics, ritual and anatomical models are not science, medical advice or site access restrictions."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "concordanceSha256": "89e71253ece14bb62925c2c4f881ce9349e0ca79192e500489473a5bcaef76fe",
+    "sanskritEdition": "CC BY-NC-SA 4.0",
+    "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_praznopaniSad-comm.xml",
+    "numberedPassages": 67,
+    "reviewedPassages": 35,
+    "heldNumberedPassages": 32,
+    "heldAncillaryUnits": 3,
+    "typographyNote": "Historical normalized exact text; source historical Roman orthography retained, visual typography and source footnote markers separately recorded. Two direct readings of the same printed source, no independent manuscript collation."
+  },
+  "translations": {
+    "prashna-1-2": {
+      "sourceSha256": "b93cd56917491366578b12236151a3b4cfff5b5f75d1e0293ed241e10d6d68bd",
+      "text": "That Rishi said to them: ‘Stay here a year longer, with penance, abstinence, and faith; then you may ask questions according to your pleasure, and if we know them, we shall tell you all.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-2",
+      "historicalTextSha256": "0299dfb64906907320ecf47a6131b91768f8c807f435285eb96908af354282c4",
+      "printedPages": [
+        271
+      ],
+      "sourceLeaves": [
+        329
+      ],
+      "editionNote": "Same year-long instruction, tapas, brahmacarya and śraddhā as historically penance/abstinence/faith. Historical study qualification not website policy. Exact normalized; Rishi has italic Ri historical transliteration, no footnote; historic qualification not policy.",
+      "historicalTypography": [
+        "Rishi italic Ri"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-1-3": {
+      "sourceSha256": "63e58b52813f6652ec7e6faa9cd60345c72c93f8036dfd7ac6c6dea543e46ecf",
+      "text": "Then Kabandhin Kâtyâyana approached him and asked: ‘Sir, from whence may these creatures be born?’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-3",
+      "historicalTextSha256": "1f4d8e80cd70b1c6c40be21f2e4788ec1df5aed46fa54935bad332e2639dafa6",
+      "printedPages": [
+        271
+      ],
+      "sourceLeaves": [
+        329
+      ],
+      "editionNote": "Direct question and named student, p271 n6 clarifies after the year was over. Exact; p271 n6 after the year was over.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "271:6"
+      ]
+    },
+    "prashna-1-4": {
+      "sourceSha256": "b1c5daf8e634ffdaba3a5626200d6f1c8660fb26c5c5fdf48fe029f6b3ee92c6",
+      "text": "He replied: ‘Pragâpati (the lord of creatures) was desirous of creatures (pragâh). He performed penance, and having performed penance, he produces a pair, matter (rayi) and spirit (prâna), thinking that they together should produce creatures for him in many ways.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-4",
+      "historicalTextSha256": "e32f20d28f981e519e66e25c8d9f7aaba33f12e34d300202fd5dbae4e28f59c8",
+      "printedPages": [
+        272
+      ],
+      "sourceLeaves": [
+        330
+      ],
+      "editionNote": "Direct creation-pair narrative; rayi/prāṇa historical matter/spirit, tapas penance with alternate meditation in n1. Metaphysical, not scientific account; no closed quotation at this line. Exact; italic g in Pragâpati/pragâh, final h in pragâh, n in prâna. p272 n1 alternatively he meditated, not scientific cosmogenesis.",
+      "historicalTypography": [
+        "Pragâpati italic g",
+        "pragâh italic g/h",
+        "prâna italic n"
+      ],
+      "sourceFootnoteMarkers": [
+        "272:1"
+      ]
+    },
+    "prashna-1-9": {
+      "sourceSha256": "81f5807e0751ff6f3d45915ebe9378b91d490e2fe1d45428b7546b75ef376704",
+      "text": "The year indeed is Pragâpati, and there are two paths thereof, the Southern and the Northern. Now those who here believe in sacrifices and pious gifts as work done, gain the moon only as their (future) world, and return again. Therefore the Rishis who desire offspring, go to the South, and that path of the Fathers is matter (rayi).",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-9",
+      "historicalTextSha256": "6a627c02ddf8b2b43dd56ee31cfbe4e03d3f4dc3cf4e67fb7984db3bc42c920c",
+      "printedPages": [
+        272,
+        273
+      ],
+      "sourceLeaves": [
+        330,
+        331
+      ],
+      "editionNote": "Year, two ayanas, ritual, moon, return and path of Fathers correspond. Theological temporal symbolism not calendar calculation or factual prediction. Exact split p272–273; historical Pragâpati italic g and Rishis italic Ri. Southern/Northern theological path not forecast.",
+      "historicalTypography": [
+        "Pragâpati italic g",
+        "Rishis italic Ri"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-1-14": {
+      "sourceSha256": "b7984651f4741cc7a75214796b20602e842abb48268bb6f74fd044c333b9d6a5",
+      "text": "Food is Pragâpati. Hence proceeds seed, and from it these creatures are born.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-14",
+      "historicalTextSha256": "7ad49adb6cf142baa3dd044292953316804372a90b7ec6fe37ed264e2704c53d",
+      "printedPages": [
+        273
+      ],
+      "sourceLeaves": [
+        331
+      ],
+      "editionNote": "Direct food, seed, creatures narrative; theological, no biomedical claim. Exact; Pragâpati italic g; no medical or scientific claim.",
+      "historicalTypography": [
+        "Pragâpati italic g"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-1-15": {
+      "sourceSha256": "8bab0700fd568919198e193c65c61f05d3c56c2b2fa5ed0a281d69ebd74a90f6",
+      "text": "Those therefore who observe this rule of Pragâpati (as laid down in § 13), produce a pair, and to them belongs this Brahma-world here. But those in whom dwell penance, abstinence, and truth,",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-15",
+      "historicalTextSha256": "573e10206db005ebfaa17995fc9c0efd16114c57757fc172e1443185d2fd760b",
+      "printedPages": [
+        273,
+        274
+      ],
+      "sourceLeaves": [
+        331,
+        332
+      ],
+      "editionNote": "Exact historical printed unit is incomplete sentence continued in 16, matching Sanskrit sentence sequence. Historical reference §13 supplied, n4 specifies moon/path Fathers; no contemporary ritual or sexual policy, retain boundary. Exact split p273–274 and continues into 16. Parenthetic § 13 is source, p273 n4 Brahma-world here in moon/path of Fathers. Not contemporary religious status or sexual policy.",
+      "historicalTypography": [
+        "Pragâpati italic g"
+      ],
+      "sourceFootnoteMarkers": [
+        "273:4"
+      ]
+    },
+    "prashna-1-16": {
+      "sourceSha256": "be8d7d3c93937e93e157d51e70c2c717182bd985195e022f242573db8fd75381",
+      "text": "To them belongs that pure Brahma-world, to them, namely, in whom there is nothing crooked, nothing false, and no guile.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-1-16",
+      "historicalTextSha256": "7f905cb32c337a79c474f57639bbe563ad770f2b11caa8d6cd4f1ee6801f8023",
+      "printedPages": [
+        274
+      ],
+      "sourceLeaves": [
+        332
+      ],
+      "editionNote": "Verse 16 explicitly completes previous unit, retain printed numbering and separate Sanskrit slots; historical theological language. Exact body, completes 15; closing quotation preserved. Question 2 starts below on same p274.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-2-5": {
+      "sourceSha256": "e014f78a597382087147dfe409ea267c7a2f244b22a1b65a6ae1be8b69a3e3ad",
+      "text": "He is Agni (fire), he shines as Sûrya (sun), he is Parganya (rain), the powerful (Indra), he is Vâyu (wind), he is the earth, he is matter, he is God—he is what is and what is not, and what is immortal.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-5",
+      "historicalTextSha256": "36b6058f255ab5b46d7d7f965f0d57376c66b9f09da1e73517a433a61e03e15d",
+      "printedPages": [
+        275
+      ],
+      "sourceLeaves": [
+        333
+      ],
+      "editionNote": "Direct named cosmic entities and being/non-being; historical matter/God glosses for rayi/deva, devotional metaphor not scientific assertion or universal deity equivalence. Exact body. Historical Parganya italic g, devotional metaphor not scientific deity equivalence.",
+      "historicalTypography": [
+        "Parganya italic g"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-2-7": {
+      "sourceSha256": "cda197f4b9c40085bcada4a6d4c5f23093cec4126c9a260a61c94e989e107526",
+      "text": "As Pragâpati (lord of creatures) thou movest about in the womb, thou indeed art born again. To thee, the Prâna, these creatures bring offerings, to thee who dwellest with the other prânas (the organs of sense).",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-7",
+      "historicalTextSha256": "1fb93f04e7ef941dfab354dbec674fda4bcde481d66e8a47fc0b230fc6fdd7ea",
+      "printedPages": [
+        275
+      ],
+      "sourceLeaves": [
+        333
+      ],
+      "editionNote": "Direct womb, offerings and prāṇa; senses gloss, theological not medical. Exact body, Prâna/prânas italic n and Pragâpati italic g. Historical theological womb description, not physiology.",
+      "historicalTypography": [
+        "Pragâpati italic g",
+        "Prâna / prânas italic n"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-2-8": {
+      "sourceSha256": "5c45cce9e197f4a3466e45601b8cd52536402b6a36d4318fc46fa920e021f289",
+      "text": "Thou art the best carrier for the Gods, thou art the first offering to the Fathers. Thou art the true work of the Rishis, of the Atharvâṅgiras.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-8",
+      "historicalTextSha256": "17c0608a6a630af020c393c9b1e7348508bf40e83a6f143af446bdcf76427a07",
+      "printedPages": [
+        275
+      ],
+      "sourceLeaves": [
+        333
+      ],
+      "editionNote": "Notes 2 śrāddha offerings, 3 commentator takes eye/senses, Müller suggests older verse applied specially. Historical ritual/metaphor, not universal doctrine. CORRECTION: enlarged direct 280dpi/crop confirms overdot on n of Atharvâṅgiras (not prior Atharvângiras); italic Ri in Rishis. p275 n2 srâddha offered to the Fathers (historical Pitris typography; no new body text); n3 commentary on eye and other organs supported by Prâna and probability older verse applied here. Canonical unchanged.",
+      "historicalTypography": [
+        "Rishis italic Ri",
+        "Atharvângiras Roman n overdot uncertain; second proof required"
+      ],
+      "sourceFootnoteMarkers": [
+        "275:2",
+        "275:3"
+      ]
+    },
+    "prashna-2-10": {
+      "sourceSha256": "c7342711c9a6b025933947c1fb76f1a520dbfc8099312e2fdcea1b07382a0a00",
+      "text": "When thou showerest down rain, then, O Prâna, these creatures of thine are delighted, hoping that there will be food, as much as they desire.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-10",
+      "historicalTextSha256": "2c3f398bc2221cc0eca1cf497d4b103ec3fd310f0ba77afb866ea8f4d876d992",
+      "printedPages": [
+        275
+      ],
+      "sourceLeaves": [
+        333
+      ],
+      "editionNote": "Matches current delighted reading ānandarūpās; n4 alternate prāṇate they breathe, explicitly preserve edition difference. Theological attribution, not weather forecast. Exact; p275 n4 other reading prânate, they breathe, current delighted retained; philosophical weather image not forecast.",
+      "historicalTypography": [
+        "Prâna italic n"
+      ],
+      "sourceFootnoteMarkers": [
+        "275:4"
+      ]
+    },
+    "prashna-2-12": {
+      "sourceSha256": "f12bacb89d3cfbaf1b5d2983bade7935e3bc6a977ef871a66c7a7f9efd9fb4b8",
+      "text": "Make propitious that body of thine which dwells in speech, in the ear, in the eye, and which pervades the mind; do not go away!",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-12",
+      "historicalTextSha256": "b0eddf1f877cedbc24b9ebc34ea8911da8e329b0e8108fa012c20b54446687ae",
+      "printedPages": [
+        276
+      ],
+      "sourceLeaves": [
+        334
+      ],
+      "editionNote": "Direct body/speech/ear/eye/mind petition, historical theological language not medical efficacy. Exact body; historical petition not medical claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-2-13": {
+      "sourceSha256": "48b741d10cb9c4eeb8bdc7470916026234ef4093eb5980b8402006c1540bcae1",
+      "text": "All this is in the power of Prâna, whatever exists in the three heavens. Protect us like a mother her sons, and give us happiness and wisdom.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-2-13",
+      "historicalTextSha256": "b16a7f586c73556f544ceb1b8d0c46bdf45dc2a3eb1d0b561f348828bafd6961",
+      "printedPages": [
+        276
+      ],
+      "sourceLeaves": [
+        334
+      ],
+      "editionNote": "Direct petition, śrī rendered happiness, historically interpretive prosperity/auspiciousness; no promise of outcomes. Exact body; end before Third Question on p276; historic śrī happiness gloss; not promise.",
+      "historicalTypography": [
+        "Prâna italic n"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-1": {
+      "sourceSha256": "c5804b9c37d2a62c905b4a7b13b0c7d99191ef1ed88790105b08ed7ebf0f991a",
+      "text": "Then Kausalya Âsvalâyana asked: ‘Sir, whence is that Prâna (spirit) born? How does it come into this body? And how does it abide, after it has divided itself? How does it go out? How does it support what is without, and how what is within?’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-1",
+      "historicalTextSha256": "5362b363eb718e3f17cfe82bd79436cc76df7d2f07c4d28e977b42f236328d06",
+      "printedPages": [
+        276
+      ],
+      "sourceLeaves": [
+        334
+      ],
+      "editionNote": "Direct six-question sequence, historical name spelling and spirit gloss; n4 all creatures and gods. Question third begins in middle of p276; preceding 2.11–13 and notes1–3 are Q2, not Q3. Note4 explains all creatures and gods. Historical Kausalya and Âsvalâyana names preserve typography, Prâna spirit as supplied gloss. Six domains of question correspond; no independent original collation.",
+      "historicalTypography": [
+        {
+          "text": "Kausalya",
+          "style": "italic s"
+        },
+        {
+          "text": "Âsvalâyana",
+          "style": "italic s"
+        },
+        {
+          "text": "Prâna",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "276:4"
+      ]
+    },
+    "prashna-3-2": {
+      "sourceSha256": "c46c5a2f703666b55528bbe5e6b6e8c4c06174a91be44665eeaec1f9889d422d",
+      "text": "He replied: ‘You ask questions more difficult, but you are very fond of Brahman, therefore I shall tell it you.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-2",
+      "historicalTextSha256": "00f642048eecd7c3f51e1e05bedf8d03de60e772afede9d06480ccde5f97a2c6",
+      "printedPages": [
+        276
+      ],
+      "sourceLeaves": [
+        334
+      ],
+      "editionNote": "Direct difficult questions and dedication to Brahman. Unclosed historical quotation follows. Exact English with opening speech quotation only; superlative brahmiṣṭha as very fond of Brahman is historical interpretive wording rather than literal equivalence.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-3": {
+      "sourceSha256": "16dba7833a5e40cb854a718c248fc6e1dca3ac68460bd51fb9d2b1ed401d36f6",
+      "text": "This Prâna (spirit) is born of the Self. Like the shadow thrown on a man, this (the prâna) is spread out over it (the Brahman). By the work of the mind does it come into this body.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-3",
+      "historicalTextSha256": "637a8a5dd4571a6e63984c210ac54ec9ad5fe326570b508ff88d9e2f64de1ef3",
+      "printedPages": [
+        276,
+        277
+      ],
+      "sourceLeaves": [
+        334,
+        335
+      ],
+      "editionNote": "Historical supplied Brahman as referent and commentary shadow as unreal; n2 explains manokṛta good/evil deeds as work of mind. Interpretive gloss, not physiology. p276 ends after 'is', body continues p277. Note1: over Brahman/Self, parama purusha, akshara, satya; shadow interpreted unreal by Saṅkara; n2 Manokrita as ârsha sandhi and good/evil deeds of mind. Supplied historical glosses, not scientific physiology.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "277:1",
+        "277:2"
+      ]
+    },
+    "prashna-3-4": {
+      "sourceSha256": "feb6c99bd2d3457459fd615ef1286753dabb4afaf8084d25ed383c8139002600",
+      "text": "As a king commands officials, saying to them: Rule these villages or those, so does that Prâna (spirit) dispose the other prânas, each for their separate work.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-4",
+      "historicalTextSha256": "ce156eee91ea480d6fa7870211407676e808e09537ec70d32986a6489639e3fb",
+      "printedPages": [
+        277
+      ],
+      "sourceLeaves": [
+        335
+      ],
+      "editionNote": "Direct ruler-and-officials analogy, historically spirit. Not clinical physiology. Exact body. Ruler and offices simile; no medical or institutional claim.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-5": {
+      "sourceSha256": "2bd08adf6f6eb64513a26d30f03ede1d01435e48f99d10f3647f5a39e398b884",
+      "text": "The Apâna (the down-breathing) in the organs of excretion and generation; the Prâna himself dwells in eye and ear, passing through mouth and nose. In the middle is the Samâna (the on-breathing); it carries what has been sacrificed as food equally (over the body), and the seven lights proceed from it.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-5",
+      "historicalTextSha256": "72ab08395f00862dc9709eeb07a50fbf7d3a4de64b5ee733bc353be504148147",
+      "printedPages": [
+        277
+      ],
+      "sourceLeaves": [
+        335
+      ],
+      "editionNote": "Direct ritual-metaphysical body scheme, n3 explicitly retains usual on-breathing translation despite different contextual sense; seven lights explained as eyes, ears, nostrils, mouth. Not biomedical anatomy or advice. p277 n3 explicitly preserves usual on-breathing despite alternate contextual meaning; distribution of food equally and seven lights interpreted as seven facial apertures. Historical prāṇa taxonomy, not medical anatomy.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "277:3"
+      ]
+    },
+    "prashna-3-6": {
+      "sourceSha256": "c3dd2cc7b700a475d25dd270a8e71c5329ef2ba736c0f3ef3d4d4d8542a0efc9",
+      "text": "The Self is in the heart. There are the 101 arteries, and in each of them there are a hundred (smaller veins), and for each of these branches there are 72,000. In these the Vyâna (the back-breathing) moves.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-6",
+      "historicalTextSha256": "8a2bb22561e101f3bda7a954ee296817a9b2a364dbdbdb637439647882e7df2f",
+      "printedPages": [
+        277
+      ],
+      "sourceLeaves": [
+        335
+      ],
+      "editionNote": "Canonical nāḍī numbers correspond, source n4 jīvātman/liṅgātman and n5 historical arithmetic and differing other passages. Arteries/veins are historical interpretive words, figures must not be treated as scientifically verified anatomy. p277 n4 Lingâtmâ or Gîvâtmâ; n5 historical arithmetic gives 727,200,000 and 727,210,201 with principal veins, cites alternatives and continues p278 above n1. Exact print numbers; nāḍī rendered arteries/veins as historical interpretation only, not verified biological anatomy.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "277:4",
+        "277:5"
+      ]
+    },
+    "prashna-3-7": {
+      "sourceSha256": "72a46a3582d14ef0b92871906e66b0d3089da9520b243db0748f16e8ef347775",
+      "text": "Through one of them, the Udâna (the out-breathing) leads (us) upwards to the good world by good work, to the bad world by bad work, to the world of men by both.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-7",
+      "historicalTextSha256": "d749896ea02d4faeaf3ea7e252725a224d8cb7764bb8ec641fad95fe2cb58c5e",
+      "printedPages": [
+        278
+      ],
+      "sourceLeaves": [
+        336
+      ],
+      "editionNote": "Direct three-world moral metaphor, not empirical prediction. Exact moral cosmological analogy; no empirical prediction.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-8": {
+      "sourceSha256": "8b50871428ee5397f0749e0d0095793bb9ee718bed2c5026d64a2b1dcd606a50",
+      "text": "The sun rises as the external Prâna, for it assists the Prâna in the eye. The deity that exists in the earth, is there in support of man’s Apâna (down-breathing). The ether between (sun and earth) is the Samâna (on-breathing), the air is Vyâna (back-breathing).",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-8",
+      "historicalTextSha256": "3dae452115e7444aaa463be07410dd0b0fcd371d6462f33f049f5768da8793ae",
+      "printedPages": [
+        278
+      ],
+      "sourceLeaves": [
+        336
+      ],
+      "editionNote": "Direct celestial/elemental analogy; n1 explains sun visibility. Historical metaphysics not astronomy or medical physiology. p278 n1 says without sun eye could not see; historical metaphysical analogy, not comprehensive physiology. Source comma after earth retained.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "278:1"
+      ]
+    },
+    "prashna-3-9": {
+      "sourceSha256": "3e6c4b7ec7229f7eb16dfb250e3c20089ea5eb5462e2508e59775147b3c31e0a",
+      "text": "Light is the Udâna (out-breathing), and therefore he whose light has gone out comes to a new birth with his senses absorbed in the mind.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-9",
+      "historicalTextSha256": "75aed570acf63f78411a328eeeed6b4233ede96f71a69500f696931541355730",
+      "printedPages": [
+        278
+      ],
+      "sourceLeaves": [
+        336
+      ],
+      "editionNote": "Direct metaphysical description of rebirth, not clinical claim. Exact historical rebirth model, not clinical description.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-11": {
+      "sourceSha256": "7034ff00002afd845c22ddbea1bc36bc7ceaee311f77a0acc0141bb2f5e3267f",
+      "text": "He who, thus knowing, knows Prâna, his offspring does not perish, and he becomes immortal. Thus says the Sloka:",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-11",
+      "historicalTextSha256": "b38f421da554d2f24248b651083a87477f4a4babfba97a735d2009238d3b12e3",
+      "printedPages": [
+        278
+      ],
+      "sourceLeaves": [
+        336
+      ],
+      "editionNote": "Direct historical theological promise, no scientific or health guarantee. Exact historical theological statement, not health or longevity guarantee. Sloka initial S italic in printed convention.",
+      "historicalTypography": [
+        {
+          "text": "Sloka",
+          "style": "italic initial S"
+        },
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-3-12": {
+      "sourceSha256": "97f1b6b635bde784e64a9b98d6771b3f6fa231e472c3a5204ce404b92667559d",
+      "text": "He who has known the origin, the entry, the place, the fivefold distribution, and the internal state of the Prâna, obtains immortality, yes, obtains immortality.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-3-12",
+      "historicalTextSha256": "06a08c4abb7f10a82973e5e497dc4d80504bae98393d901fbdea3342e3ba574e",
+      "printedPages": [
+        278
+      ],
+      "sourceLeaves": [
+        336
+      ],
+      "editionNote": "Direct repeated conclusion; n3 question1, n4 internal opposed external and Ayati/âyâti grammatical variant. Preserve source, no independent Sanskrit proof. p278 n3 refers to questions in verse1; n4 adhyâtma versus vâhya and Ayati instead of âyâti (explained by khândasam hrasvatvam). Exact repetition and final quote. No manual change to canonical orthography.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "278:3",
+        "278:4"
+      ]
+    },
+    "prashna-4-2": {
+      "sourceSha256": "43178a11b0abe5856c3bc970cd1cbfd3fb9141e13bd19144063fc4e0579d748b",
+      "text": "He replied: ‘O Gârgya, As all the rays of the sun, when it sets, are gathered up in that disc of light, and as they, when the sun rises again and again, come forth, so is all this (all the senses) gathered up in the highest faculty (deva), the mind. Therefore at that time that man does not hear, see, smell, taste, touch, he does not speak, he does not take, does not enjoy, does not evacuate, does not move about. He sleeps, that is what people say.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-4-2",
+      "historicalTextSha256": "527a5b14a3abf48cfe708fa24f4c57ace7e04ea42bf0c2dca223677bacc949fe",
+      "printedPages": [
+        279
+      ],
+      "sourceLeaves": [
+        337
+      ],
+      "editionNote": "Direct sense-rest analogy and source deva faculty as explained in 280 n2. No literal scientific sleep claim. p279 n1 refers to verse5 note; p280 n2 explains deva as power/faculty and masculine grammatical attribution, jīvātman under guise of manas. Sleep analogy, not literal clinical model.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "279:1"
+      ]
+    },
+    "prashna-4-6": {
+      "sourceSha256": "8504be06a9acca0243755c9de61cb2fc7730769e0ff9e57944244572deb0f9a3",
+      "text": "And when he is overpowered by light, then that god sees no dreams, and at that time that happiness arises in his body.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-4-6",
+      "historicalTextSha256": "1cb60308dfd652ad5c3c85164451fd389ef3da70a7723d9c063837114b4a47a2",
+      "printedPages": [
+        280
+      ],
+      "sourceLeaves": [
+        338
+      ],
+      "editionNote": "Direct deep sleep historical model; n3 profound sleep/sushupti, not clinical sleep science. p280 n3 profound sleep/sushupti; direct model of no dreams. Historical account not evidence of medical science.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "280:3"
+      ]
+    },
+    "prashna-4-7": {
+      "sourceSha256": "e115dacf947cd48755f5250aa2320fe6dde0ccb8510e414c06c658d91d7856b5",
+      "text": "And, O friend, as birds go to a tree to roost, thus all this rests in the Highest Âtman,—",
+      "historicalPassageId": "prashna-upanishad-muller-1884-4-7",
+      "historicalTextSha256": "4093d99063e7de540303a4ce1d6fd5fc0e238e0220ecb125110250b64005e2e1",
+      "printedPages": [
+        280
+      ],
+      "sourceLeaves": [
+        338
+      ],
+      "editionNote": "Direct bird/tree comparison, dash introduces next unit. Exact simile, em dash toward list of next verse retained; no merge of numbered units.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-4-11": {
+      "sourceSha256": "ba1887807741145416fdaa4894ae1365c172b20d6ae12a2222748094633826f7",
+      "text": "He, O friend, who knows that indestructible being wherein the true knower, the vital spirits (prânas), together with all the powers (deva), and the elements rest, he, being all-knowing, has penetrated all.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-4-11",
+      "historicalTextSha256": "192d34b70dd62cab50169d12575573c02ccaeb8e5f3f1d5b338fc3c002f17778",
+      "printedPages": [
+        281
+      ],
+      "sourceLeaves": [
+        339
+      ],
+      "editionNote": "Direct historical conclusion, all-knowing is doctrinal not empirical guarantee. Exact historical concluding doctrinal statement (sarvajña, knowledge/penetration), not empirical guarantee. Q4 ends mid p281; Q5 heading and first two verses excluded.",
+      "historicalTypography": [
+        {
+          "text": "Prâna/prâna and plurals",
+          "style": "italic retroflex n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-5-2": {
+      "sourceSha256": "061d3676ef0a15c0517fd6d8b5c1b42b039bb66f4b1b635d280406dca58fddea",
+      "text": "He replied: ‘O Satyakâma, the syllable Om (AUM) is the highest and also the other Brahman; therefore he who knows it arrives by the same means at one of the two.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-5-2",
+      "historicalTextSha256": "4e4c06308f19a64722b58ab77e8686cf09d15182d297ec932cf5100d9eb3f8e0",
+      "printedPages": [
+        281,
+        282
+      ],
+      "sourceLeaves": [
+        339,
+        340
+      ],
+      "editionNote": "Direct distinction in historical terms para/apara, n1 āyatana as support. Not claim all traditions agree. Exact cross-page p281–282; p282 n1 Âyatanena, âlambanena, support. Source uses AUM and highest/other Brahman, historically differentiated theological terminology.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "282:1"
+      ]
+    },
+    "prashna-5-3": {
+      "sourceSha256": "9d156fdf74273195a432436c2822bc7f3f4c77883883759318a3ae09c14055bc",
+      "text": "If he meditate on one Mâtrâ (the A), then, being enlightened by that only, he arrives quickly at the earth. The Rik-verses lead him to the world of men, and being endowed there with penance, abstinence, and faith, he enjoys greatness.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-5-3",
+      "historicalTextSha256": "9e8e258cc4c4925d14a83346ab708655410b940b43af08f718e3ca24680c016a",
+      "printedPages": [
+        282
+      ],
+      "sourceLeaves": [
+        340
+      ],
+      "editionNote": "Historical identification A and earth/world humans, n2 commentary cites Vākaspati, n3 gloss of sampadyate. Historical spiritual teaching. Exact body; p282 n2 Dîpikâyâm Vâkaspativâkâramâtram ityeva vyâkhyâtam; n3 Sampadyate prâpnoti ganmeti seshah (historical italics in k, g, s, h as printed). Rik italic. No contemporary guarantee of spiritual attainment.",
+      "historicalTypography": [
+        "Rik italic"
+      ],
+      "sourceFootnoteMarkers": [
+        "282:2",
+        "282:3"
+      ]
+    },
+    "prashna-5-7": {
+      "sourceSha256": "9558d2648ef1207472e9d40602baa947f48f9525eebf9c8bbc411d80ff472ff1",
+      "text": "Through the Rik-verses he arrives at this world, through the Yagus-verses at the sky, through the Sâman-verses at that which the poets teach,—he arrives at this by means of the Oṅkâra; the wise arrives at that which is at rest, free from decay, from death, from fear,—the Highest.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-5-7",
+      "historicalTextSha256": "011b9868565062a5d3b2933ca3bb5f457df8b1e28df5f929711819afccc830a7",
+      "printedPages": [
+        283
+      ],
+      "sourceLeaves": [
+        341
+      ],
+      "editionNote": "Direct three-world/three-Vedic forms and highest state. Onkâra printed historical overdot n possibly Oṅkâra, refine by second visual proof. Corrected prior Onkâra to Oṅkâra: direct 350dpi crop verifies overdot above n. Rik italic, Yagus italic g. Printed punctuation teach,—he and fear,—the. Ends p283 before Sixth Question. Metaphysical path not scientific claim.",
+      "historicalTypography": [
+        "Rik italic",
+        "Yagus italic g",
+        "Onkâra n overdot provisional"
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-6-2": {
+      "sourceSha256": "caac9a871b7a64f64ef90b5c99b51233ab41c25f9f6973a9df30781d7739d25c",
+      "text": "He replied: ‘Friend, that person is here within the body, he in whom these sixteen parts arise.",
+      "historicalPassageId": "prashna-upanishad-muller-1884-6-2",
+      "historicalTextSha256": "e4630c43345d39b610b79c6db51f305ef1c0065055b3f616fab9fd71ad5b8bab",
+      "printedPages": [
+        283
+      ],
+      "sourceLeaves": [
+        341
+      ],
+      "editionNote": "Direct sixteen-parts question answer; historical theology, not anatomy. Exact body, answer across narrative speech; theological sixteen parts not anatomy.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-6-3": {
+      "sourceSha256": "a1491bd54a94c149a96b33cfe3f18e1b7334833972e6e52f98d6ce277f3c7aef",
+      "text": "He reflected: What is it by whose departure I shall depart, and by whose staying I shall stay?",
+      "historicalPassageId": "prashna-upanishad-muller-1884-6-3",
+      "historicalTextSha256": "4eebf2e2b39547a8609bfcc400e694ab12fc466f1a1aaeae7ba0e008ca37eff1",
+      "printedPages": [
+        283
+      ],
+      "sourceLeaves": [
+        341
+      ],
+      "editionNote": "Direct pair of questions, historical narrative. Exact paired departure/staying questions, historical narrative.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-6-6": {
+      "sourceSha256": "17b3a789b36a9506c7152bc1b8cd20765ca251574d049a3f4d767a94f0ad9db9",
+      "text": "That person who is to be known, he in whom these parts rest, like spokes in the nave of a wheel, you know him, lest death should hurt you.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-6-6",
+      "historicalTextSha256": "da14245edb2fa12682a46772ad30fd5890e15ec93b9a19c04329f102f1f15f30",
+      "printedPages": [
+        284
+      ],
+      "sourceLeaves": [
+        342
+      ],
+      "editionNote": "Direct spokes metaphor and theological exhortation, no promise of physical protection. Exact body historical imperative you know him; philosophical exhortation, not physical protection promise.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "prashna-6-7": {
+      "sourceSha256": "0f247022e2e499999a4f6169f594232b8d4afa1b4de6441e53762973fc4e2383",
+      "text": "Then he (Pippalâda) said to them: ‘So far do I know this Highest Brahman, there is nothing higher than it.’",
+      "historicalPassageId": "prashna-upanishad-muller-1884-6-7",
+      "historicalTextSha256": "ea2eee3dfe692a135cdd7bdc33732418fd5477cc3dc2adc59b7b88adccdba64c",
+      "printedPages": [
+        284
+      ],
+      "sourceLeaves": [
+        342
+      ],
+      "editionNote": "Direct conclusion, speaker supplied. Historical metaphysical interpretation. Exact body, Pippalâda printed in translator parenthesis; no modern doctrinal adjudication.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    }
+  }
+}

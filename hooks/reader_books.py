@@ -425,24 +425,24 @@ def hub(external_resources=""):
            coverage_summary(recordings.values()),
            *([reading_level_guide()] if verse_index_enabled() else []),
            '<form class="hdc-library-guide hdc-reader-catalogue-filter" role="search" '
-           'aria-label="Find a Sacred Reader edition" data-reader-catalogue-filter hidden>'
-           '<label for="reader-catalogue-query">Find a Reader edition</label>'
+           'aria-label="Find a Sacred Reader edition" data-i18n-aria="readerCatalogueSearchAria" data-reader-catalogue-filter hidden>'
+           '<label for="reader-catalogue-query" data-i18n="readerCatalogueSearchLabel">Find a Reader edition</label>'
            '<div class="hdc-library-query"><input id="reader-catalogue-query" type="search" '
-           'maxlength="160" placeholder="Search by book title">'
-           '<button type="button" data-reader-catalogue-clear>Clear</button></div>'
-           '<details class="hdc-practice-details"><summary data-reader-catalogue-filter-summary>'
+           'maxlength="160" placeholder="Search by book title" data-i18n-placeholder="readerCataloguePlaceholder">'
+           '<button type="button" data-reader-catalogue-clear data-i18n="readerCatalogueClear">Clear</button></div>'
+           '<details class="hdc-practice-details"><summary data-reader-catalogue-filter-summary data-i18n="readerCatalogueSummary">'
            'Language, translations and recordings</summary>'
            '<div class="hdc-reader-catalogue-options">'
-           '<label>Hosted text language<select data-reader-catalogue-language>'
-           '<option value="">Any language</option></select></label>'
-           '<label>Reviewed passage translations<select data-reader-catalogue-translation>'
-           '<option value="">Any coverage</option><option value="some">At least one reviewed passage</option>'
+           '<label><span id="reader-catalogue-language-label" data-i18n="readerCatalogueHostedLanguage">Hosted text language</span><select aria-labelledby="reader-catalogue-language-label" data-reader-catalogue-language>'
+           '<option value="" data-i18n="readerCatalogueAnyLanguage">Any language</option></select></label>'
+           '<label><span id="reader-catalogue-translation-label" data-i18n="readerCatalogueTranslations">Reviewed passage translations</span><select aria-labelledby="reader-catalogue-translation-label" data-reader-catalogue-translation>'
+           '<option value="" data-i18n="readerCatalogueAnyCoverage">Any coverage</option><option value="some" data-i18n="readerCatalogueAtLeastOne">At least one reviewed passage</option>'
            '</select></label>'
-           '<label>Authentic human recordings<select data-reader-catalogue-recording>'
-           '<option value="">Any coverage</option><option value="partial">Partial Reader edition</option>'
-           '<option value="separate">Separate short witness</option>'
-           '<option value="unavailable">No verified recording available</option></select></label>'
-           '</div><p>Translation and recording filters indicate available coverage, not complete books. '
+           '<label><span id="reader-catalogue-recording-label" data-i18n="readerCatalogueRecordings">Authentic human recordings</span><select aria-labelledby="reader-catalogue-recording-label" data-reader-catalogue-recording>'
+           '<option value="" data-i18n="readerCatalogueAnyCoverage">Any coverage</option><option value="partial" data-i18n="readerCataloguePartial">Partial Reader edition</option>'
+           '<option value="separate" data-i18n="readerCatalogueSeparate">Separate short witness</option>'
+           '<option value="unavailable" data-i18n="readerCatalogueNoRecording">No verified recording available</option></select></label>'
+           '</div><p data-i18n="readerCatalogueCoverageNote">Translation and recording filters indicate available coverage, not complete books. '
            'Device read-aloud and external editions are not counted.</p></details>'
            '<p data-reader-catalogue-status role="status" aria-live="polite" aria-atomic="true"></p></form>',
            '<div class="hdc-reader-books" data-reader-catalogue>']
@@ -902,6 +902,74 @@ def shvet_historical_context(pack, passage_id, dynamic=False):
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
+def mundaka_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "mundaka-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
+def katha_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "katha-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
+def prashna_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "prashna-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
+def taittiriya_historical_context(pack, passage_id, dynamic=False):
+    if (not pack or pack.get("book") != "taittiriya-upanishad"
+            or pack.get("language") != "en"
+            or pack.get("edition", {}).get("kind") != "historical-english-translation"):
+        return ""
+    unit = pack["translations"].get(passage_id)
+    if not unit:
+        return ""
+    esc = html.escape
+    pages = "–".join(str(p) for p in unit["printedPages"])
+    attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
+    return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
+            f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
+
+
 def meaning_markup(meanings, passage_id):
     """Provide the same approved Hindi/English text when scripts are unavailable."""
     esc = html.escape
@@ -911,7 +979,7 @@ def meaning_markup(meanings, passage_id):
         unit = pack and pack["translations"].get(passage_id)
         if unit:
             review = pack["review"]
-            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id)
+            historical = isha_historical_context(pack, passage_id) or gita_historical_context(pack, passage_id) or kena_historical_context(pack, passage_id) or shvet_historical_context(pack, passage_id) or mundaka_historical_context(pack, passage_id) or katha_historical_context(pack, passage_id) or prashna_historical_context(pack, passage_id) or taittiriya_historical_context(pack, passage_id)
             if historical:
                 rendered = esc(unit["text"])
                 if pack.get("book") in {"kena-upanishad", "shvetashvatara-upanishad"}:
@@ -1038,6 +1106,10 @@ def render(book, page, all_pages, meanings=None):
         translation_credit += gita_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += kena_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += shvet_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += mundaka_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += katha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += prashna_historical_context(meanings.get("en"), passage["id"], dynamic=True)
+        translation_credit += taittiriya_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         next_link = ""
         if verse_index_enabled() and passage_index + 1 < len(page["passages"]):
             next_id = esc(page["passages"][passage_index + 1]["id"])

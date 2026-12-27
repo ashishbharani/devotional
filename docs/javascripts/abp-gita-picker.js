@@ -12,7 +12,29 @@
     const controller = new AbortController();
     const listen = (name, event, fn) => get(name).addEventListener(event, fn, {signal: controller.signal});
     const chapter = get('chapter'), verse = get('verse'), status = get('status');
-    const bookURL = new URL(get('link').href);
+    const opener = get('open'), controls = get('controls'), link = get('link');
+    // The parsed route can be attached before Material emits document$.
+    // Keep the native button noninteractive until this root is fully bound.
+    opener.disabled = true;
+    delete root.dataset.gitaReady;
+    const cachedId = !controls.hidden && /^gita-\d{1,2}-[\d-]{1,12}$/.test(verse.value)
+      ? verse.value : null;
+    // Use the authored book root, not the selected chapter link on a cached DOM.
+    // An older cached shell may not yet have data-gita-book.
+    const bookURL = new URL(root.dataset.gitaBook || link.href, document.baseURI);
+    if (!root.dataset.gitaBook && /\/reader\/bhagavad-gita\/chapter-\d{1,2}\/$/.test(bookURL.pathname)) {
+      bookURL.pathname = bookURL.pathname.replace(/chapter-\d{1,2}\/$/, '');
+      bookURL.search = '';
+      bookURL.hash = '';
+    }
+    // A reinserted root needs new listeners and passage data, not stale controls.
+    opener.hidden = false;
+    controls.hidden = true;
+    chapter.replaceChildren();
+    verse.replaceChildren();
+    link.href = bookURL;
+    link.textContent = 'Read the Bhagavad Gita';
+    status.textContent = '';
     const homeURL = new URL('../../', bookURL);
     const historyKey = 'hdcGitaPickerV1';
     const persisted = (choice) => choice?.path === homeURL.pathname &&
@@ -36,6 +58,8 @@
     dispose = () => {
       controller.abort();
       stop();
+      delete root.dataset.gitaReady;
+      opener.disabled = true;
       activeRoot = null;
       pause = () => {};
     };
@@ -99,8 +123,6 @@
     }
 
     listen('open', 'click', () => openPicker({focus:true, preferredId:null}));
-    if (restoreId) openPicker({focus:false, preferredId:restoreId});
-
     listen('chapter', 'change', () => select(chapters.get(chapter.value)[0]));
     listen('verse', 'change', () => select(current()));
     listen('prev', 'click', () => select(ordered[ordered.indexOf(current()) - 1]));
@@ -127,6 +149,10 @@
       get('stop').disabled = false;
       status.textContent = 'Playing device-generated Sanskrit read-aloud.';
     });
+    // Readiness is established only after every listener is bound.
+    root.dataset.gitaReady = '';
+    opener.disabled = false;
+    if (restoreId || cachedId) openPicker({focus:false, preferredId:restoreId || cachedId});
   }
 
   window.addEventListener('pagehide', event => {

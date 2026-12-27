@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "book": "mundaka-upanishad",
+  "language": "en",
+  "sourceSha256": "eb6d0f0b552ba74ad59d2565a8eb41df89d610b3824cea23743e91e6bda6989c",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/mundaka-english/",
+    "rightsNote": "F. Max Müller, The Upanishads Part II, Sacred Books of the East XV, Oxford Clarendon, 1884, pp. 27–42. Public-domain historical English translation. Owner approved 44 selected passage correspondences with edition notes; not independent scholarly or Sanskrit manuscript certification. Twenty numbered correspondences and all 12 ancillary units remain original-only. Historical ritual and access language is source interpretation, not a website access restriction."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "concordanceSha256": "b7650f3de1c6a2a26984d1d882fca55ea2e7a2521fa14c68dd2249bfed84e2b1",
+    "sanskritEdition": "Sanskrit Wikisource revision 415828; CC BY-SA 4.0",
+    "numberedPassages": 64,
+    "reviewedPassages": 44,
+    "heldNumberedPassages": 20,
+    "heldAncillaryUnits": 12,
+    "typographyNote": "Historical Roman orthography and body text retained, normalized line wraps and punctuation spacing. Original typographic evidence recorded separately; no modern IAST substitution. Historical footnotes distinguished from body."
+  },
+  "translations": {
+    "mundaka-1-1-1": {
+      "sourceSha256": "fa8dd5c6b74f5287f79da07cd58d0fc5b82f205314dfd1264cf848410055a567",
+      "text": "Brahmâ was the first of the Devas, the maker of the universe, the preserver of the world. He told the knowledge of Brahman, the foundation of all knowledge, to his eldest son Atharva.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-1",
+      "historicalTextSha256": "2eacaf2b8b23a1b58fef0d22ef7286d809f17ced8dbd594b379b5feace7752ea",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        85
+      ],
+      "editionNote": "Current Sanskrit starts ॐ, not present in Müller’s first body passage; retain separately and do not insert into English. Divine Brahmā, creation, preservation, and Brahmavidyā passed to eldest Atharvan agree. P27 n1 discusses Atharva/Atharvan variation without a dating inference. First word Brahmâ is small capitals in print; normalized title case. Note 1 on p27: alternation of Atharva/Atharvan and Nakiketas/Nâkiketa demonstrates phraseological freedom, not a dating criterion. Canonical has initial ॐ, absent from historical English body; do not delete or insert.",
+      "historicalTypography": [
+        {
+          "text": "Brahmâ",
+          "style": "small-caps",
+          "occurrence": 1
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-1-1-3": {
+      "sourceSha256": "2fc854090232fe5ca5fc989010e534ebf03efc7c4ea0fabc691f8def8491c448",
+      "text": "Saunaka, the great householder, approached Aṅgiras respectfully and asked: ‘Sir, what is that through which, if it is known, everything else becomes known?’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-3",
+      "historicalTextSha256": "01b4e4da4920b487724d2d1b263f060579d40797128ec877dc652e252c80c35b",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        85
+      ],
+      "editionNote": "Śaunaka, great householder, proper respectful approach and knowledge through which all becomes known correspond. Historical Saunaka transliteration retains its own edition spelling. Initial S of Saunaka is italic in historical transliteration; Aṅgiras overdot confirmed. Canonical शौनको and विधिवदुपसन्नः are consistent with specific historical transliteration and respectful approach.",
+      "historicalTypography": [
+        {
+          "text": "Saunaka",
+          "style": "italic initial S"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-1-4": {
+      "sourceSha256": "3833417f247ebe5e9fbd24d8fa4028688f9fe7b0264a31c696a6bc3db359d291",
+      "text": "He said to him: ‘Two kinds of knowledge must be known, this is what all who know Brahman tell us, the higher and the lower knowledge.’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-4",
+      "historicalTextSha256": "bc061ed2abff7a73eeaa8414b21e97efb98964ca281416cdf54c74575d1a6571",
+      "printedPages": [
+        27
+      ],
+      "sourceLeaves": [
+        85
+      ],
+      "editionNote": "Two vidyās, parā and aparā, to be known according to Brahman-knowers, agree. Body exactly matches normalized prior; colon and opening curly quote retained. Source spaced punctuation normalized.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-1-5": {
+      "sourceSha256": "b4b3ddef69c31a25abefc1c45f6ff74c2e288cb2c69cbc268af3fb988d669066",
+      "text": "‘The lower knowledge is the Rig-veda, Yagur-veda, Sâma-veda, Atharva-veda, Sikshâ (phonetics), Kalpa (ceremonial), Vyâkarana (grammar), Nirukta (etymology), Khandas (metre), Gyotisha (astronomy); but the higher knowledge is that by which the Indestructible (Brahman) is apprehended.’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-5",
+      "historicalTextSha256": "bf537b0e8a3f6da8c7af402e20fa2324df31733b74857042229ef8de62eb406c",
+      "printedPages": [
+        27,
+        28
+      ],
+      "sourceLeaves": [
+        85,
+        86
+      ],
+      "editionNote": "Four Vedas and six disciplines correspond, with akṣara known by higher knowledge. Müller p27 n2 records some manuscripts adding Itihāsa, Purāṇa, Nyāya, Mīmāṃsā and Dharmaśāstra; those are neither current Sanskrit nor his body translation. Preserve main reading and separate footnote. Historical spellings and glyph conventions differ from IAST. p27 ends after astronomy; p28 completes higher knowledge sentence, no split verse. First R in Rig, g in Yagur, S in Sikshâ, n in Vyâkarana, Kh in Khandas, G in Gyotisha appear italic in SBE transliteration. Source footnote marker 2 after astronomy, not body. Note lists alternative MS additions itihâsa-purâna-nyâya-mîmâmsâ-dharmasâstrâni; not in canonical or body. Historical orthography retained; no additions.",
+      "historicalTypography": [
+        {
+          "text": "Rig-veda",
+          "style": "italic initial R"
+        },
+        {
+          "text": "Yagur-veda",
+          "style": "italic g"
+        },
+        {
+          "text": "Sikshâ",
+          "style": "italic initial S"
+        },
+        {
+          "text": "Vyâkarana",
+          "style": "italic n"
+        },
+        {
+          "text": "Khandas",
+          "style": "italic Kh"
+        },
+        {
+          "text": "Gyotisha",
+          "style": "italic initial G"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        2
+      ]
+    },
+    "mundaka-1-1-6": {
+      "sourceSha256": "5b33bbe17490157ec738df3ed2393c2e7bf4909dcba2ca29d03f41b18bcc06a2",
+      "text": "‘That which cannot be seen, nor seized, which has no family and no caste, no eyes nor ears, no hands nor feet, the eternal, the omnipresent (all-pervading), infinitesimal, that which is imperishable, that it is which the wise regard as the source of all beings.’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-6",
+      "historicalTextSha256": "5bb21304e07ecc7a9c2c3cc91d1d299cc29dec9b4b91a75a4e3d1385227c5306",
+      "printedPages": [
+        28
+      ],
+      "sourceLeaves": [
+        86
+      ],
+      "editionNote": "Invisibility, ungraspability, gotra/varṇa, sense and limbs absent, eternity, all-pervading subtle and imperishable source agree. P28 n1 explicitly identifies caste as translator’s choice for varṇa with gotra; other commentator “without origin and without qualities”; not a contemporary social claim. Source note p28 n1 states translator chose caste for varna because paired with gotra; commentator without origin and without qualities; Müller suggests no genus or species. This is a description of the Indestructible, not a caste prescription. Render no family/no caste historically and retain caveat.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-1-1-7": {
+      "sourceSha256": "9056675eedaffc225ce8d2b5f5784fa86e0d3f66326e1378a4bda6a86881472c",
+      "text": "‘As the spider sends forth and draws in its thread, as plants grow on the earth, as from every man hairs spring forth on the head and the body, thus does everything arise here from the Indestructible.’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-1-7",
+      "historicalTextSha256": "ca17f52669ecdb24e250025f1d4c243767c790fdc198f4430ba4972c4909cecf",
+      "printedPages": [
+        28
+      ],
+      "sourceLeaves": [
+        86
+      ],
+      "editionNote": "Three analogies of spider, plants and body hair, source akṣara, agree; “every man” is generalizing satḥ puruṣāt. Print body exact; no source note. 'Every man' is historical generalized rendering of sataḥ puruṣāt; no claim of an independent Sanskrit manuscript.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-2-1": {
+      "sourceSha256": "d5d3d2d4244624771bea99d865f8f61e019f4b264555216bc089c4bc24b9155d",
+      "text": "This is the truth: the sacrificial works which they (the poets) saw in the hymns (of the Veda) have been performed in many ways in the Tretâ age. Practise them diligently, ye lovers of truth, this is your path that leads to the world of good works!",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-1",
+      "historicalTextSha256": "d807ae484c4cbfe9f5993968bc8d40a6566d1186e80f44081ca06c0a201ac64b",
+      "printedPages": [
+        30
+      ],
+      "sourceLeaves": [
+        88
+      ],
+      "editionNote": "Ritual acts seen in mantras, treta, diligent performance and fruit of good works correspond. P30 n2 translator actually prefers reading tretā as triple Vedic learning, not age, but keeps age in English; n3 grammatical termination and n4 svakṛta/sukṛta variant do not change current source. Keep as historically explicit interpretation. p30 note1 describes lower knowledge, perishable reward, desire for higher knowledge. n2 Müller prefers tretâ as triple Vedic knowledge rather than age, and santata as developed, discusses dating; n3 termination tha for ta noted; n4 svakṛta/sukṛta interchanging, not correction. Preserve interpretive historical wording.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "mundaka-1-2-3": {
+      "sourceSha256": "c62703041ce137b17845a4aaa80bf8808c9cab0c56e7cd53d8256acadc09e25e",
+      "text": "If a man’s Agnihotra sacrifice is not followed by the new-moon and full-moon sacrifices, by the four-months’ sacrifices, and by the harvest sacrifice, if it is unattended by guests, not offered at all, or without the Vaisvadeva ceremony, or not offered according to rule, then it destroys his seven worlds.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-3",
+      "historicalTextSha256": "765b0d8af65ad6063d47a429381d9e35613f54c8fc1750187e180dca2adfad01",
+      "printedPages": [
+        30,
+        31
+      ],
+      "sourceLeaves": [
+        88,
+        89
+      ],
+      "editionNote": "Agnihotra without named rites, guests or due procedure and seven-world consequence correspond. P30 n5 explains ritual setting; p31 n1 records worlds versus generational interpretation. Do not treat a historically translated religious claim as contemporary factual consequence. p30 n5 describes ritual ghee portions, altar, offering place and morning/evening rites; p31 n1 seven worlds as rewards, alternatively generations including sacrificer. Keep both page-scoped note locators. Vaisvadeva has italic s. No source spelling correction, no claim of scientific consequence.",
+      "historicalTypography": [
+        {
+          "text": "Vaisvadeva",
+          "style": "italic s"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        5,
+        1
+      ]
+    },
+    "mundaka-1-2-5": {
+      "sourceSha256": "bc4e02123f94acbc607262010ca61c83b24d65b281524b9e5d903cfd8c04561c",
+      "text": "If a man performs his sacred works when these flames are shining, and the oblations follow at the right time, then they lead him as sun-rays to where the one Lord of the Devas dwells.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-5",
+      "historicalTextSha256": "8f9332e6a6bdcd5c74b177caf08b939ded2aaca787f06b6eb1851d1b52dc81cd",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        89
+      ],
+      "editionNote": "Shining flames, due time oblations, rays and abode of single Lord of deities correspond; ‘as sun-rays’ historical syntax. Exact print; rays and Lord's abode broadly correspond. Historical as sun-rays gloss; no literal equivalence assertion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-2-6": {
+      "sourceSha256": "b55414e18ab5f4b26d8f3b02c2da8d7f77775ec7dedc2bd45472e2bb97af146c",
+      "text": "Come hither, come hither! the brilliant oblations say to him, and carry the sacrificer on the rays of the sun, while they utter pleasant speech and praise him, saying: ‘This is thy holy Brahma-world (Svarga), gained by thy good works.’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-6",
+      "historicalTextSha256": "a174b5c60b60fe769632f526fbd0a316b06633748586c2fe780e4ee76143dc44",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        89
+      ],
+      "editionNote": "Repeated invitation, bright oblations, rays, pleasing speech, auspicious Brahma-world and good acts correspond; Svarga parenthetical historical gloss. Exact print; Svarga parenthetic gloss. Singular thy interprets वः; preserve as historical rendering with caution.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-2-7": {
+      "sourceSha256": "1db385c1c4c4f41b04e343c10efdb9fcc5a2152bfe1180075ec7470b24f0738d",
+      "text": "But frail, in truth, are those boats, the sacrifices, the eighteen, in which this lower ceremonial has been told. Fools who praise this as the highest good, are subject again and again to old age and death.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-7",
+      "historicalTextSha256": "952ce9ac34bd9938c2b9ea0073ca77e76f7aa7d35e0c94ba5f2884594490517e",
+      "printedPages": [
+        31
+      ],
+      "sourceLeaves": [
+        89
+      ],
+      "editionNote": "Frail sacrificial boats, eighteen, lower rite, praise and recurring age/death correspond. P31 n3 identifies eighteen as sixteen priests plus sacrificer and wife but doubts interpretation; not a settled doctrinal count beyond source. p31 n3 eighteen interpreted as sixteen priests, sacrificer and wife; translator doubts adequacy and notes plava not perishable. Distinguish body from note.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        3
+      ]
+    },
+    "mundaka-1-2-8": {
+      "sourceSha256": "49b19d81fee3666bada1a084f9db743013d20374af93f47b5b1713299d74a240",
+      "text": "Fools dwelling in darkness, wise in their own conceit, and puffed up with vain knowledge, go round and round staggering to and fro, like blind men led by the blind.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-8",
+      "historicalTextSha256": "5e70fcf2ee313c7a29e76d8ef6807cc8633ceb9596fbdf467ac34cbd20ebfaa2",
+      "printedPages": [
+        32
+      ],
+      "sourceLeaves": [
+        90
+      ],
+      "editionNote": "Avidyā, imagined wisdom, confused wandering and blind leading blind correspond. Darkness, ‘vain knowledge’ interpret ignorance and conceit; p32 n1 cross-references Kaṭha II.5. p32 n1 cross-reference Kath. Up. II, 5. Darkness and vain knowledge interpret avidyā; retain.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-1-2-10": {
+      "sourceSha256": "40989635eda88563998e2581e3e0dd98fbbe9e5bfd49f6ba5174bea853edf5d7",
+      "text": "Considering sacrifice and good works as the best, these fools know no higher good, and having enjoyed (their reward) on the height of heaven, gained by good works, they enter again this world or a lower one.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-10",
+      "historicalTextSha256": "4e45e3e00693245be9ea9e756d388cfe0fb74f862a5e19d9adcbf1dfa1c7272f",
+      "printedPages": [
+        32
+      ],
+      "sourceLeaves": [
+        90
+      ],
+      "editionNote": "Iṣṭāpūrta, highest good, heavenly merit exhausted, return to this/lower realm correspond. Historical sacrifice and good works broad rendering. Exact print; sacrifice/good works translate iṣṭāpūrta, historical heavenly reward gloss.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-2-11": {
+      "sourceSha256": "8973394ef685b9111afd0d6b48c7942e58a59c32fcaa7c59e3acc15a39c1d16a",
+      "text": "But those who practise penance and faith in the forest, tranquil, wise, and living on alms, depart free from passion through the sun to where that immortal Person dwells whose nature is imperishable.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-11",
+      "historicalTextSha256": "afc706ded3e6a15ac689ffa57ee9f6b150b084162c2553e725ecb629d1793481",
+      "printedPages": [
+        32
+      ],
+      "sourceLeaves": [
+        90
+      ],
+      "editionNote": "Forest tapas and śraddhā, tranquillity, knowledge and alms, sun-door, immortal Person agree. P32 n2–3 qualify Hiraṇyagarbha and relative immortality in commentarial perspective; no universal metaphysical interpretation implied. p32 n2 says commentators interpret forest ascetics and others, qualified Brahman, Hiraṇyagarbha; n3 Person's immortality relative to world duration. Historical commentarial reading not universal conclusion.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        2,
+        3
+      ]
+    },
+    "mundaka-1-2-12": {
+      "sourceSha256": "12b567a6adfd374b8b57ded7435bfd3e35962ffd280cbc79e64ef0b74f23d02d",
+      "text": "Let a Brâhmana, after he has examined all these worlds which are gained by works, acquire freedom from all desires. Nothing that is eternal (not made) can be gained by what is not eternal (made). Let him, in order to understand this, take fuel in his hand and approach a Guru who is learned and dwells entirely in Brahman.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-12",
+      "historicalTextSha256": "924136aba4ce314d07b1451655b105c7d1c370dc24c8e9a7f8c536f7af085a3c",
+      "printedPages": [
+        32,
+        33
+      ],
+      "sourceLeaves": [
+        90,
+        91
+      ],
+      "editionNote": "Examination of worlds earned by works, dispassion, uncreated not gained by created, fuel-bearing approach to learned Brahman-established guru agree. ‘Freedom from all desires’ interprets nirveda, not a change to Sanskrit. p32–33 joins exact sentence after 'take'; Brâhmana has italic n. Historical nivṛtti/desire rendering; no change to original.",
+      "historicalTypography": [
+        {
+          "text": "Brâhmana",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-1-2-13": {
+      "sourceSha256": "1d7028bab62d881c63f1537899337d1f563e4614d2e65ec7ed94a8aa412ecad5",
+      "text": "To that pupil who has approached him respectfully, whose thoughts are not troubled by any desires, and who has obtained perfect peace, the wise teacher truly told that knowledge of Brahman through which he knows the eternal and true Person.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-1-2-13",
+      "historicalTextSha256": "d25468b14b400217a7f253bed2a4c860472d6f6273040ef340a18c2008cfc99d",
+      "printedPages": [
+        33
+      ],
+      "sourceLeaves": [
+        91
+      ],
+      "editionNote": "Proper approach, tranquil disciplined mind, wise teacher, true Brahmavidyā knowing imperishable Person agree; desires gloss for mental calm and control. Exact print. Historical desire gloss for calm and control; tatvato in current source left untouched.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-1-1": {
+      "sourceSha256": "3fe9610442012e7859175883ed4cfe67bfaa7657233969d56d9d9fd3f4b96120",
+      "text": "This is the truth. As from a blazing fire sparks, being like unto fire, fly forth a thousandfold, thus are various beings brought forth from the Imperishable, my friend, and return thither also.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-1",
+      "historicalTextSha256": "c0186894615ca44b3963a9a5a99cb097cce4bb827a20b61ca0662d38711efd5e",
+      "printedPages": [
+        34
+      ],
+      "sourceLeaves": [
+        92
+      ],
+      "editionNote": "Blazing fire, matching sparks, thousandfold manifestation from akṣara and return there agree; p34 n1 cross-references Bṛhadāraṇyaka. p34 n1 compares Brih. Âr. II, 1, 20. Exact body; historical 'like unto fire' gloss. Sanskrit source independent of English scan.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-2-1-2": {
+      "sourceSha256": "ba39ed81ef3f5f0503becf32aea393301e6eba38057295587c9757212163e72f",
+      "text": "That heavenly Person is without body, he is both without and within, not produced, without breath and without mind, pure, higher than the high Imperishable.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-2",
+      "historicalTextSha256": "85be032699ff7bcfa993e86c6bd6b84dba82bea2e40d3b85807d5b032fe01aa3",
+      "printedPages": [
+        34
+      ],
+      "sourceLeaves": [
+        92
+      ],
+      "editionNote": "Divine shapeless Puruṣa, inside/outside, unborn, breathless, mindless, pure, beyond high akṣara agree. P34 n2 interprets creative vs noncreative Brahman; explicit historical interpretation. p34 n2 high Imperishable interpreted as creative Brahman, higher as noncreative. Historical terminology retained.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        2
+      ]
+    },
+    "mundaka-2-1-5": {
+      "sourceSha256": "4f8f6c3700155163436e4a6de96d4f3ee5d682027557fe04c125619aade0b156",
+      "text": "From him comes Agni (fire), the sun being the fuel; from the moon (Soma) comes rain (Parganya); from the earth herbs; and man gives seed unto the woman. Thus many beings are begotten from the Person (purusha).",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-5",
+      "historicalTextSha256": "5a987facae5276ffec35baa2cea8826a22ca88d50998671b227df569bcb69d27",
+      "printedPages": [
+        34
+      ],
+      "sourceLeaves": [
+        92
+      ],
+      "editionNote": "Fire, sun fuel, Soma, rain, earth herbs and reproductive imagery agree. P34 n4 records five-fire commentary; historical Roman spellings provisional. p34 n4 five fires: heaven, rain, earth, man, woman, attributed to commentary. Parganya g italic; source transliteration preserved, not modern IAST.",
+      "historicalTypography": [
+        {
+          "text": "Parganya",
+          "style": "italic g"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        4
+      ]
+    },
+    "mundaka-2-1-8": {
+      "sourceSha256": "4f3582f7e797704197e9ce9f2fdad55a146c59694bbcad13b16342a2de559f6d",
+      "text": "The seven senses (prâna) also spring from him, the seven lights (acts of sensation), the seven kinds of fuel (objects by which the senses are lighted), the seven sacrifices (results of sensation), these seven worlds (the places of the senses, the worlds determined by the senses) in which the senses move, which rest in the cave (of the heart), and are placed there seven and seven.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-8",
+      "historicalTextSha256": "455a6be080d9ffbdded1fea32b814893b45854e0aeef450e99f3af4d1ed945a3",
+      "printedPages": [
+        35
+      ],
+      "sourceLeaves": [
+        93
+      ],
+      "editionNote": "Seven prāṇas/lights/fuels/oblations/worlds/cave agree structurally. All parenthetical sense-based readings and seven sacrifices-as-results are interpretive glosses, not literal equivalences; preserve explicitly as historical commentary-style English. Exact print; prâna n italic. Seven senses and explanatory parentheses historical interpretive gloss, not literal equivalence, no universal doctrinal assertion.",
+      "historicalTypography": [
+        {
+          "text": "prâna",
+          "style": "italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-1-9": {
+      "sourceSha256": "fa9a73314347563d4ee2e37a6fa98ccdbe1fa1525e51d89a14a81cbe4512db71",
+      "text": "Hence come the seas and all the mountains, from him flow the rivers of every kind; hence come all herbs and the juice through which the inner Self subsists with the elements.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-9",
+      "historicalTextSha256": "cfea6260e51a8f9e364c30fa3810803cff378265e9a1babb2f682a0dffc2faf5",
+      "printedPages": [
+        35
+      ],
+      "sourceLeaves": [
+        93
+      ],
+      "editionNote": "Seas, mountains, rivers, herbs, sap and inward self with elements correspond. Exact print; imagery seas, mountains, rivers, sap, elements, inner Self; no changes.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-1-10": {
+      "sourceSha256": "e8b123ac7e815f0d4c9a3c958f7b44e1357c41db28d3f7d6e7921b7b490d8566",
+      "text": "The Person is all this, sacrifice, penance, Brahman, the highest immortal; he who knows this hidden in the cave (of the heart), he, O friend, scatters the knot of ignorance here on earth.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-1-10",
+      "historicalTextSha256": "9193b469f5ff9297d3ae4295366494844ddd62074ccc45dcd12cd9e0c2ca3696",
+      "printedPages": [
+        35
+      ],
+      "sourceLeaves": [
+        93
+      ],
+      "editionNote": "Puruṣa as universe, action/penance/Brahman/highest immortal, knowing hidden in cave untying ignorance here. Historical ‘sacrifice’ narrows karma; retain as named gloss. Exact print; sacrifice as historical narrowed karma. Parenthetical cave of heart retained distinctly.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-1": {
+      "sourceSha256": "afda90492002318f9eedb7ff8838df7582b030efba689a490ed9b6ab67e65151",
+      "text": "Manifest, near, moving in the cave (of the heart) is the great Being. In it everything is centred which ye know as moving, breathing, and blinking, as being and not-being, as adorable, as the best, that is beyond the understanding of creatures.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-1",
+      "historicalTextSha256": "883d7afa843780569f47c23cb8197d05b80f89f3aaf2bc8551baef6bcc89dcaf",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "editionNote": "Manifest, near, cave-dwelling, great locus; moving/breathing/blinking, sat/asat, adorable and supreme beyond cognition correspond. Cave as heart and Being for great pada historical gloss. Word-for-word normalized match; supplied cave-of-heart gloss; no separate footnote.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-2": {
+      "sourceSha256": "e4ba4d035a0b358175e605c18bdedfebd94c2e3a305d85cbf82269a88872feda",
+      "text": "That which is brilliant, smaller than small, that on which the worlds are founded and their inhabitants, that is the indestructible Brahman, that is the breath, speech, mind; that is the true, that is the immortal. That is to be hit. Hit it, O friend!",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-2",
+      "historicalTextSha256": "dcb47426741d7e72f32f8e624a7318d80e9c0b51f1582c5aa756a52977ebc4a5",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "editionNote": "Luminous subtle akṣara, worlds and inhabitants, Brahman/breath/speech/mind, truth and immortal, target to strike correspond. Word-for-word normalized match; metaphorical target, not real-world instruction.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-3": {
+      "sourceSha256": "3c173ae25aa52a8f183840a4bcd98a47713f4d9185deedf579c704c98c728d27",
+      "text": "Having taken the Upanishad as the bow, as the great weapon, let him place on it the arrow, sharpened by devotion! Then having drawn it with a thought directed to that which is, hit the mark, O friend, viz. that which is the Indestructible!",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-3",
+      "historicalTextSha256": "68fe7d49bfca7eca687f2efb3c25fa007642f626009da66b43e9a835c0015539",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "editionNote": "Upanishadic bow, sharpened arrow, contemplative drawing, mark akṣara correspond. Historical devotion for upāsā and ‘that which is’ gloss. Word-for-word normalized match; metaphoric spiritual bow/arrow, not combat advice; Upanishadic devotion gloss.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-5": {
+      "sourceSha256": "b7767c29983e8c6f6f6121544ab8aef55c42ef194ac41f748650034429e3cee2",
+      "text": "In him the heaven, the earth, and the sky are woven, the mind also with all the senses. Know him alone as the Self, and leave off other words! He is the bridge of the Immortal.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-5",
+      "historicalTextSha256": "9a743dea1fae2662cfdc3dbc561d213204947823274327768eb9f1c5eb9942e8",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "editionNote": "Heaven, earth, atmosphere, mind and prāṇas woven, know single Self, leave other speech, bridge to immortality agree; senses for prāṇa and bridge of Immortal are historical renderings. Word-for-word normalized match; historical senses for prāṇas, bridge of Immortal.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-6": {
+      "sourceSha256": "de29f9c8e9fee573b974e08f1052c9c45763ee41d6b6be840ea8333e6ee848ab",
+      "text": "He moves about becoming manifold within the heart where the arteries meet, like spokes fastened to the nave. Meditate on the Self as Om! Hail to you, that you may cross beyond (the sea of) darkness!",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-6",
+      "historicalTextSha256": "7591af77c5fbb2a718592bbbc4fb8327ef39b64fcd2c6fc1d4e816d9777e6e3c",
+      "printedPages": [
+        36
+      ],
+      "sourceLeaves": [
+        94
+      ],
+      "editionNote": "Spokes at wheel hub, nāḍī convergence, manifold becoming, Om meditation, blessing beyond darkness agree. Heart and sea parenthetic or supplied glosses. Match; heart, arteries and sea of darkness are interpretation/metaphor, not anatomical or scientific validation.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-7": {
+      "sourceSha256": "5e8503a9c529f2343c40d12c238f663e22ab2d571784bb1514beb8f0ea7ad45f",
+      "text": "He who understands all and who knows all, he to whom all this glory in the world belongs, the Self, is placed in the ether, in the heavenly city of Brahman (the heart). He assumes the nature of mind, and becomes the guide of the body of the senses. He subsists in food, in close proximity to the heart. The wise who understand this, behold the Immortal which shines forth full of bliss.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-7",
+      "historicalTextSha256": "a12983b11558bedd6bd953e65b4d83276a76962edde04b2a8ae3135743b0ae0f",
+      "printedPages": [
+        36,
+        37
+      ],
+      "sourceLeaves": [
+        94,
+        95
+      ],
+      "editionNote": "All-knowing, worldly glory, Brahma-city space, mental nature, guides prāṇa/body, food and heart, wisdom and blissful immortal correspond. Historical body of the senses interprets prāṇaśarīra, city as heart; preserve named choices. Match across pages 36/37; supplied gloss the heart and body of senses; internally canonical contains two daṇḍas before मनोमयः, but historical numbered unit 7 spans both, no splitting.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-2-2-8": {
+      "sourceSha256": "0764c065494d6c2ec5319bca56719d69f6309b7c5339b12977eca9fb7ba3ff74",
+      "text": "The fetter of the heart is broken, all doubts are solved, all his works (and their effects) perish when He has been beheld who is high and low (cause and effect).",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-8",
+      "historicalTextSha256": "906b3227d79d0a514ec631f9bc794d998a64e13885d9c762e7fba97266566031",
+      "printedPages": [
+        37
+      ],
+      "sourceLeaves": [
+        95
+      ],
+      "editionNote": "Heart knot, doubts cut, works exhausted on vision of higher and lower correspond; cause/effect interpret parāvara and effects parenthetic. P37 n1 cross-references Kaṭha VI.15. Match with capital He as printed; p37 n1 Cf. Kath. Up. VI, 15.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-2-2-10": {
+      "sourceSha256": "b99578d67ef50108caef2e07fb7c69b855ac6dcecb8f3d68c29e01efac606703",
+      "text": "The sun does not shine there, nor the moon and the stars, nor these lightnings, and much less this fire. When he shines, everything shines after him; by his light all this is lighted.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-10",
+      "historicalTextSha256": "5a16db2654b6f538e4fb4bcd8329e4b2ea77f99eb8ba78cfdbafc62e3df5b331",
+      "printedPages": [
+        37
+      ],
+      "sourceLeaves": [
+        95
+      ],
+      "editionNote": "Sun/moon/stars/lightning/fire, everything shining by his light align closely. P37 nn2–3 cross-references Kaṭha and Śvetāśvatara, Gita; retain distinct original editions. Match; note2 after The cross-ref Kath. Up. V,15; note3 after lighted cross-ref Svet. Up. VI,14; Bhag. Gîtâ IX,15,6 exactly as printed (retain historical citation without modern correction).",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        2,
+        3
+      ]
+    },
+    "mundaka-2-2-11": {
+      "sourceSha256": "15d65686f909dead7f5f5243739082dbf8cd844cbb1661b7d6d120ddaae357e5",
+      "text": "That immortal Brahman is before, that Brahman is behind, that Brahman is right and left. It has gone forth below and above; Brahman alone is all this, it is the best.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-2-2-11",
+      "historicalTextSha256": "ccced778f05a2cd262f0512453d1fea915aadaa7500eda89cd32a89a39737f54",
+      "printedPages": [
+        37
+      ],
+      "sourceLeaves": [
+        95
+      ],
+      "editionNote": "Immortal Brahman all directions, above/below, all this highest agree. ‘Right and left’ orient dakṣiṇatas/uttareṇa historically. Match, right and left historical interpretation of dakṣiṇatas and uttareṇa; theology not scientific direction claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-1-1": {
+      "sourceSha256": "60149b3ceb48255e5bd79157fe17c5e749b4225eafe234b48ee0fa4ca0e45293",
+      "text": "Two birds, inseparable friends, cling to the same tree. One of them eats the sweet fruit, the other looks on without eating.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-1-1",
+      "historicalTextSha256": "350273f74f428dd8a41ecd0f7ca91fb67019dc680abf4775aa50d570a14e317c",
+      "printedPages": [
+        38
+      ],
+      "sourceLeaves": [
+        96
+      ],
+      "editionNote": "Two birds, companions, same tree and one eating sweet pippala fruit vs other watching agree. P38 n1 cross-references Rigveda, Nirukta, Śvetāśvatara and Kaṭha; preserve distinct textual traditions. Exact normalized match; p38 n1 Cf. Rv. I,164,20; Nir. XIV,30; Svet. Up. IV,6; Kath. Up. III,1. Historical cross-references, no conflation.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        1
+      ]
+    },
+    "mundaka-3-1-2": {
+      "sourceSha256": "34ec1f1c03190f3de1688748ea4986892cd84f57845a1e0a53538af51ab21c7b",
+      "text": "On the same tree man sits grieving, immersed, bewildered by his own impotence (an-îsâ). But when he sees the other lord (îsa) contented and knows his glory, then his grief passes away.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-1-2",
+      "historicalTextSha256": "6f195b8ce70315bac80557490fa0cce02b8b9d1c24b71b9a98100dfa18fad112",
+      "printedPages": [
+        38
+      ],
+      "sourceLeaves": [
+        96
+      ],
+      "editionNote": "Grieving person immersed/powerless, seeing other Lord and glory, grief passes agree. ‘Contented’ and knows glory are historical interpretation of juṣṭa and paśyati, p38 n2 Śvetāśvatara cross-reference. CORRECTION: direct 270dpi crop confirms final circumflex â in (an-îsâ), prior had (an-îsa); italic s in both historical transliterations, second (îsa) no final circumflex. Correct only historical English draft; no canonical change. p38 n2 Cf. Svet. Up. IV,7. Juṣṭa historical rendering contented.",
+      "historicalTypography": [
+        {
+          "text": "an-îsâ",
+          "style": "italic s"
+        },
+        {
+          "text": "îsa",
+          "style": "italic s"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        2
+      ]
+    },
+    "mundaka-3-1-6": {
+      "sourceSha256": "1357de3fcd6994b05bc6468860e76a5cd34b6655e8cac07c9923d0545e2bf4b3",
+      "text": "The true prevails, not the untrue; by the true the path is laid out, the way of the gods (devayânah), on which the old sages, satisfied in their desires, proceed to where there is that highest place of the True One.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-1-6",
+      "historicalTextSha256": "20772eb28f9c0472386ef0fe7bcc714125b3cf46b3736f1df24cc08c8963ef4b",
+      "printedPages": [
+        39
+      ],
+      "sourceLeaves": [
+        97
+      ],
+      "editionNote": "Truth triumphs, path of gods, sages with fulfilled desires, highest seat/treasure of truth agree; old sages and True One are historical gloss. Exact normalized match; source final h in devayânah italic, historical transliteration, not modern IAST; path of gods is theological.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-1-9": {
+      "sourceSha256": "875036be3170e7afb3e49b22ddb0cb9838cd2cb0a091f203629451979987ded0",
+      "text": "That subtle Self is to be known by thought (ketas) there where breath has entered fivefold; for every thought of men is interwoven with the senses, and when thought is purified, then the Self arises.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-1-9",
+      "historicalTextSha256": "86c9f0b3b1954b7cff6e5ed35ab228c23810f3fdde0c8963d3a11a37365da5fa",
+      "printedPages": [
+        39
+      ],
+      "sourceLeaves": [
+        97
+      ],
+      "editionNote": "Subtle Self through purified mind, fivefold prāṇa, thought interwoven with prāṇas, Self manifestation agree. Historical ‘senses’ interprets second prāṇas; ketas normalized historical spelling provisional. Match; initial k in ketas italic, historical orthography; senses for second prāṇas.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-1-10": {
+      "sourceSha256": "771a92cb0c723a5f2ce95cdecfcc2627e9fe02e4aa3e2d402b00714d3b193d13",
+      "text": "Whatever state a man whose nature is purified imagines, and whatever desires he desires (for himself or for others), that state he conquers and those desires he obtains. Therefore let every man who desires happiness worship the man who knows the Self.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-1-10",
+      "historicalTextSha256": "14236e2826c2ac2ca143c20d6b2455c2013b8da34a465a8443ff38ee176ef485",
+      "printedPages": [
+        39,
+        40
+      ],
+      "sourceLeaves": [
+        97,
+        98
+      ],
+      "editionNote": "Purified nature, imagined realm and wishes attained, desire for prosperity honoring Self-knower correspond. Historical state/happiness and parenthetic others broaden original, p40 n1 specifies conditioned Brahman in commentary; no promise or empirical claim implied. Match split p39–40 before SECOND KHANDA; p39 n2 Cf. Brih. Âr. I,4,15; p40 n1 limits interpretation to conditioned Brahman in commentator. Historical text not promise of material success or scientific claim.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        2,
+        1
+      ]
+    },
+    "mundaka-3-2-2": {
+      "sourceSha256": "09770ee6ba4147cba0b3ea567284aa98226b459813e50cf72969da6f343c0079",
+      "text": "He who forms desires in his mind, is born again through his desires here and there. But to him whose desires are fulfilled and who is conscious of the true Self (within himself) all desires vanish, even here on earth.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-2",
+      "historicalTextSha256": "e55b61d1fe49f1480bda1cf1098cb59ea601d7a05c529b49f4a6c1a7a48d47d9",
+      "printedPages": [
+        40
+      ],
+      "sourceLeaves": [
+        98
+      ],
+      "editionNote": "Corresponds to kāmān kāmayate, repeated birth and dissolution of desires; the historical gloss of kṛtātman as conscious of the true Self remains edition-specific. Exact historical English with parenthesis preserved. Repeated desire/birth and cessation correspond; kṛtātman historical gloss.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-2-5": {
+      "sourceSha256": "5ec6ad90f40db6209cae82228fa4aa7ee9bcfbde7e9ef15cf07d13c88f6906c7",
+      "text": "When they have reached him (the Self), the sages become satisfied through knowledge, they are conscious of their Self, their passions have passed away, and they are tranquil. The wise, having reached Him who is omnipresent everywhere, devoted to the Self, enter into him wholly.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-5",
+      "historicalTextSha256": "a0a95d726490a77dd5e4abd40a696ac8064b7bb99186e08741df3cd9d8bc2545",
+      "printedPages": [
+        40,
+        41
+      ],
+      "sourceLeaves": [
+        98,
+        99
+      ],
+      "editionNote": "Direct sequence of attained knowledge, fulfilled selves, freedom from passion, tranquillity, and entry into all-pervading Self. Capitalization and parenthetical gloss retained as historical. Body starts p40 ends p41; exact wording and case (Him, then him). Sanskrit sarvam evāviśanti has ‘all’ as object; historical ‘enter into him wholly’ interprets entry to the all-pervading Self. A substantive nuance to retain in the edition note rather than assert literal translation; earlier body broadly corresponds. Sanskrit canonical has no danda between praśāntāḥ and te, retained exact.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-2-6": {
+      "sourceSha256": "8d57048f98e8cffa7e4e270f04e6bbf2739c9240149904e3d0c487c7510deeab",
+      "text": "Having well ascertained the object of the knowledge of the Vedânta, and having purified their nature by the Yoga of renunciation, all anchorites, enjoying the highest immortality, become free at the time of the great end (death) in the worlds of Brahmâ.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-6",
+      "historicalTextSha256": "83ea128b0982dbdd61159cbd5a43337ca163ad7530f86e9735c7e520304881de",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        99
+      ],
+      "editionNote": "Matches vedānta, purified sattva, renunciation, complete release and plural Brahma-worlds. Historical gloss death and order remain. The note cites Taittirīya Āraṇyaka, Śvetāśvatara and Kaivalya, not authorization to merge editions. p41 footnote1 after Vedânta, followed by printed comma omitted in first review; comma restored. n1 cross-ref Taitt. Âr. X,12,3; Svet. Up. VI,22; Kaiv. Up.3; Weber Ind. Stud. I p288. n2 Yoga system leading through restraint to true knowledge. No borrowing across editions. Death is historical gloss.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "41:1",
+        "41:2"
+      ]
+    },
+    "mundaka-3-2-7": {
+      "sourceSha256": "81eadfe5d4e3161c008bad067c944757debc82b3ed064add12aab9a22772808f",
+      "text": "Their fifteen parts enter into their elements, their Devas (the senses) into their (corresponding) Devas. Their deeds and their Self with all his knowledge become all one in the highest Imperishable.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-7",
+      "historicalTextSha256": "b3796f7b7683c7f186b6692b184b40307ee0730f36b0d575701a1040fa1c1fc4",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        99
+      ],
+      "editionNote": "The fifteen parts, deities, acts and knowledge-constituted self converge in the imperishable; senses is a historical interpretive gloss, with Praśna cross-reference and eye/sun example. p41 n3 Praśna Up VI,4; n4 the eye into the sun etc. Sense/deity equivalence and all his knowledge gloss historical. Body prints ‘Their deeds and their Self’ and highest Imperishable.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "41:3",
+        "41:4"
+      ]
+    },
+    "mundaka-3-2-8": {
+      "sourceSha256": "8308b4e1843102df6297cfa3045ab43538abc052e7f81bd0bbf81d8bd3db2204",
+      "text": "As the flowing rivers disappear in the sea, losing their name and their form, thus a wise man, freed from name and form, goes to the divine Person, who is greater than the great.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-8",
+      "historicalTextSha256": "1b5f3fc304f0320a53863dc3ebdaf959b49842d893d376fe91d7c69753e3484b",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        99
+      ],
+      "editionNote": "The river-sea simile and loss of name and form match directly. Greater than the great is historical wording; the footnote connects it with conditioned Brahman, not body text. p41 n5 Praśna Up VI,5; n6 greater than conditioned Brahman, commentator. Current समुद्रेऽ स्तं has typographic separation after avagraha, no original change; no independent manuscript proof. Historical greater than the great.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": [
+        "41:5",
+        "41:6"
+      ]
+    },
+    "mundaka-3-2-9": {
+      "sourceSha256": "5b19a72a71f696e68428a5dbb2ce759428d8cba0afbb83e009f28343d626d77c",
+      "text": "He who knows that highest Brahman, becomes even Brahman. In his race no one is born ignorant of Brahman. He overcomes grief, he overcomes evil; free from the fetters of the heart, he becomes immortal.",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-9",
+      "historicalTextSha256": "7d255882ae847c33177c6758326e2867b2c63f12199312dc1f8d5197525f6b50",
+      "printedPages": [
+        41
+      ],
+      "sourceLeaves": [
+        99
+      ],
+      "editionNote": "Direct sequence of knowing/becoming Brahman, family, grief/evil and fetters of the heart. No added doctrinal interpretation. Exact print; ‘race’ historical rendering of kula, not an endorsement of modern racial concepts; heart gloss for guha. Religious claim preserved rather than fact-certified.",
+      "historicalTypography": [],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-2-10": {
+      "sourceSha256": "c1138143634a53eb17b83c155ba667259561669964e024be6b6959e66c5caa23",
+      "text": "And this is declared by the following Rik-verse: ‘Let a man tell this science of Brahman to those only who have performed all (necessary) acts, who are versed in the Vedas, and firmly established in (the lower) Brahman, who themselves offer as an oblation the one Rishi (Agni), full of faith, and by whom the rite of (carrying fire on) the head has been performed, according to the rule (of the Âtharvanas).’",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-10",
+      "historicalTextSha256": "1e6a316c881490aef54ccc0ad450e5f0242bef0020156e12f913a798db0af013",
+      "printedPages": [
+        41,
+        42
+      ],
+      "sourceLeaves": [
+        99,
+        100
+      ],
+      "editionNote": "Matches ritual and qualification passage boundaries, with historical glosses lower Brahman, Agni and head-fire rite. Preserve as historical textual interpretation, not a condition of site access or editorial endorsement. Printed Roman diacritics in Rik, Rishi and Atharvanas remain provisional. p41–42 same unit with line-wrap join ‘offer as an oblation’. Print initial circumflex Â in Âtharvanas and italic n; Rik/Rishi historical italic glyphs, no modern IAST. Lower Brahman, Agni and carrying fire on head are source translator's parenthetical interpretive choices. Historical ritual instruction only, not a restriction on Reader/site access. Explicit no independent Sanskrit edition collation.",
+      "historicalTypography": [
+        {
+          "text": "Rik",
+          "style": "italic word"
+        },
+        {
+          "text": "Rishi",
+          "style": "italic Ri"
+        },
+        {
+          "text": "Âtharvanas",
+          "style": "initial circumflex; italic n"
+        }
+      ],
+      "sourceFootnoteMarkers": []
+    },
+    "mundaka-3-2-11": {
+      "sourceSha256": "bbb481b70072a4112179cd307cc4749ebe16b9cca90811063ef365f2d2f0bdfb",
+      "text": "The Rishi Aṅgiras formerly told this true (science); a man who has not performed the (proper) rites, does not read it. Adoration to the highest Rishis! Adoration to the highest Rishis!",
+      "historicalPassageId": "mundaka-upanishad-muller-1884-3-2-11",
+      "historicalTextSha256": "3297efdebb94c08fb127024a711f5fc0b6b3a0987b346523927f02fbe1394140",
+      "printedPages": [
+        42
+      ],
+      "sourceLeaves": [
+        100
+      ],
+      "editionNote": "Printed conclusion and repeated salutation directly correspond. Footnote refers to Śaunaka 1.1.3 and is not part of verse; separate later ancillary closing preserved. Roman glyphs Rishi and Angiras provisional. p42 body prints Aṅgiras (n overdot); Âtharvanas belongs to prior verse. Ri in Rishi/Rishis italic. P42 note1 after science inside parenthesis (‘To Saunaka, cf. I,1,3’; italic S in Saunaka), no body insertion. Repeated adoration belongs numbered 11; closing ancillary original text remains held.",
+      "historicalTypography": [
+        {
+          "text": "Aṅgiras",
+          "style": "overdot n"
+        },
+        {
+          "text": "Rishi",
+          "style": "italic Ri"
+        },
+        {
+          "text": "Rishis",
+          "style": "italic Ri in both"
+        }
+      ],
+      "sourceFootnoteMarkers": [
+        "42:1"
+      ]
+    }
+  }
+}

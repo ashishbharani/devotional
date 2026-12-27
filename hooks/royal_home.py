@@ -9,10 +9,10 @@ ART = "assets/images/royal-home/"
 
 def gita_picker(prefix=""):
     """Reusable verse chooser, without the legacy homepage shell."""
-    return f'''<section class="hdc-gita-picker" data-gita-picker aria-labelledby="hdc-gita-title">
+    return f'''<section class="hdc-gita-picker" data-gita-picker data-gita-book="{prefix}reader/bhagavad-gita/" aria-labelledby="hdc-gita-title">
 <h3 id="hdc-gita-title">Bhagavad Gita</h3>
 <p><a data-gita-link href="{prefix}reader/bhagavad-gita/">Read the Bhagavad Gita</a></p>
-<button type="button" data-gita-open>Choose a verse</button>
+<button type="button" data-gita-open disabled>Choose a verse</button>
 <div data-gita-controls hidden>
 <label>Chapter <select data-gita-chapter></select></label>
 <label>Verse <select data-gita-verse></select></label>

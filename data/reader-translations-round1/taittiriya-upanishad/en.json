@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "book": "taittiriya-upanishad",
+  "language": "en",
+  "sourceSha256": "5e7dff78f53106da90d7d76bf3a6cacca574c1353e4f661bdc1a9d8715dd851e",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-27",
+    "evidence": "https://ashishbharani.github.io/devotional/reader/editions/taittiriya-english/",
+    "rightsNote": "F. Max Müller, The Upanishads Part II, Sacred Books of the East XV, Oxford Clarendon, 1884, pp. 45–69. Public-domain historical English translation. Owner-approved 36 selected passage correspondences and edition notes, not independent Sanskrit manuscript or scholarly certification. Fifteen numbered passages and four source ancillary units remain outside the aligned scope. Historical cosmology, metaphysics, ritual and anatomical models are not science, medical advice or site access restrictions."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "Max Müller",
+    "year": 1884,
+    "sourceURL": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sourcePDFSha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "concordanceSha256": "e5efa121a1ae24ad466876d5b023d803e661047eb95de85ba74a1155338d32df",
+    "sanskritEdition": "CC BY-NC-SA 4.0",
+    "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_taittirIyopaniSad-zaMkarabhASya.xml",
+    "numberedPassages": 51,
+    "reviewedPassages": 36,
+    "heldNumberedPassages": 15,
+    "heldAncillaryUnits": 4,
+    "typographyNote": "Historical normalized exact text; source historical Roman orthography retained, selected italics and footnote markers omitted from plain text. Source submarkers and continuation boundaries preserved. Two direct readings of same printed witness, no independent manuscript collation."
+  },
+  "translations": {
+    "taittiriya-1-2-1": {
+      "sourceSha256": "f38c4eaff14ba29f248fa6bddaeba81e2f13e86bd68a3ec0bba4d193ebb42211",
+      "text": "Om! Let us explain Sikshâ, the doctrine of pronunciation, viz. letter, accent, quantity, effort (in the formation of letters), modulation, and union of letters (sandhi). This is the lecture on Sikshâ.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-2-1",
+      "historicalTextSha256": "9c05007b4fef08b4932966cf1d98bb74892736d51a32175e8340d4aa290b4f11",
+      "printedPages": [
+        46
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "editionNote": "Six pronunciation categories correspond; historical editorial closing formula not separately translated, current 'iti dvitīyo anuvādakaḥ' retained as within-slot colophon, no extra English sentence. Historical source n1 on Om compares Rig-veda-prâtisâkhya.",
+      "historicalTypography": [
+        "Sikshâ italic initial S",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "46:1"
+      ],
+      "historicalPrintedSegments": [
+        "1.2.1"
+      ]
+    },
+    "taittiriya-1-3-1": {
+      "sourceSha256": "04e55bf353ccb9944cf94083a4993c1bf213fe8872ae02921ed626963bcd3bf2",
+      "text": "May glory come to both of us (teacher and pupil) together! May Vedic light belong to both of us! Now let us explain the Upanishad (the secret meaning) of the union (samhitâ), under five heads, with regard to the worlds, the heavenly lights, knowledge, offspring, and self (body). People call these the great Samhitâs. First, with regard to the worlds. The earth is the former element, heaven the latter, ether their union;",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-3-1",
+      "historicalTextSha256": "4a0a384810ce90992d98b69f616906b9a2efec3adb9da308c9a5f647b221341e",
+      "printedPages": [
+        46
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "editionNote": "Direct scope/five headings and three world attributes. Historical body for self, teacher/pupil supplied and n2 Aitareya cross-reference not edition equivalence.",
+      "historicalTypography": [
+        "samhitâ/Samhitâs italic m",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "46:2"
+      ],
+      "historicalPrintedSegments": [
+        "1.3.1"
+      ]
+    },
+    "taittiriya-1-3-2": {
+      "sourceSha256": "64d5f125922a2aa901a5bbed151d180e136ade1d5113ff076719507e646687c5",
+      "text": "That union takes place through Vâyu (air). So much with regard to the worlds. Next, with regard to the heavenly lights. Agni (fire) is the former element, Âditya (the sun) the latter, water their union. That union takes place through lightning. So much with regard to the heavenly lights. Next, with regard to knowledge. The teacher is the former element,",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-3-2",
+      "historicalTextSha256": "770fb637f26f40f2826dc51e14f1f180861be06ddf9abb448f2789b7f6b45c87",
+      "printedPages": [
+        46
+      ],
+      "sourceLeaves": [
+        104
+      ],
+      "editionNote": "Direct continuation, source ends comma before pupil in next unit, same canonical split; theological symbolic pairings not astronomy.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.3.2"
+      ]
+    },
+    "taittiriya-1-3-3": {
+      "sourceSha256": "04dc594dafd6c4266de44f68ce78e82e8e2807a2cd2d40ca2c4e27892b687a7e",
+      "text": "The pupil the latter, knowledge their union. That union takes place through the recitation of the Veda. So much with regard to knowledge. Next, with regard to offspring. The mother is the former element, the father the latter, offspring their union. That union takes place through procreation. So much with regard to offspring.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-3-3",
+      "historicalTextSha256": "7bb4831f22f7ce959a0a990da7f2a7c2b40536b6aa1848b83ce53804d59d8a31",
+      "printedPages": [
+        46,
+        47
+      ],
+      "sourceLeaves": [
+        104,
+        105
+      ],
+      "editionNote": "Direct printed sentence crossing page, same canonical knowledge/procreation scope. Historical analogies not present-day policy.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.3.3"
+      ]
+    },
+    "taittiriya-1-4-3": {
+      "sourceSha256": "be5d67426479927f9bcc5210062878913c7ce7260adc6a479f179b68eeb10372",
+      "text": "May I be a glory among men, Svâhâ! May I be better than the richest, Svâhâ! May I enter into thee, O treasure (Om), Svâhâ! Thou, O treasure, enter into me, Svâhâ! In thee, consisting of a thousand branches, in thee, O treasure, I am cleansed, Svâhâ! As water runs downward, as the months go to the year, so, O preserver of the world, may Brahman-students always come to me from all sides, Svâhâ! Thou art a refuge! Enlighten me! Take possession of me!",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-4-3",
+      "historicalTextSha256": "3ce481768e7a6d9d075ef0af40036f8b9fc3a23e98baf9f0fe3965fb15fc46b1",
+      "printedPages": [
+        48
+      ],
+      "sourceLeaves": [
+        106
+      ],
+      "editionNote": "Grouped printed short final sentence marked (1), corresponding canonical refuge formula within same slot; original colophon not English body. Bhaga as treasure explained bhagavat, historical gloss. Not promise of wealth/efficacy.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "48:3"
+      ],
+      "historicalPrintedSegments": [
+        "1.4.3",
+        "1.4.(1)"
+      ]
+    },
+    "taittiriya-1-5-1": {
+      "sourceSha256": "1f4a100086a1ca219ad1656f01ce671e9296f46708ac6565d2bc41473a8dd069",
+      "text": "Bhû, Bhuvas, Suvas, these are the three sacred interjections (vyâhriti). Mâhâkamasya taught a fourth, viz. Mahas, which is Brahman, which is the Self. The others (devatâs) are its members. Bhû is this world, Bhuvas is the sky, Suvas is the other world.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-5-1",
+      "historicalTextSha256": "7f83c0ba6cbbc1420ca6aa6c4358c29f39ddbc309725f17a273bc66d4485e5f5",
+      "printedPages": [
+        48
+      ],
+      "sourceLeaves": [
+        106
+      ],
+      "editionNote": "Same four sacred exclamations, historical n4 lists Bhuvas/Suvas/Mahas and Bhuvar/Suvar/Mahar variation. Keep separate phonetic spelling, no canonical update.",
+      "historicalTypography": [
+        "vyâhriti italic ri",
+        "Mâhâkamasya italic k",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "48:4"
+      ],
+      "historicalPrintedSegments": [
+        "1.5.1"
+      ]
+    },
+    "taittiriya-1-5-2": {
+      "sourceSha256": "43bc83cf3ed5a89fb45264dc6180116c297eda9090d480cfc44e401aa23a7be7",
+      "text": "Mahas is the sun. All the worlds are increased by the sun. Bhû is Agni (fire), Bhuvas is Vâyu (air), Suvas is Âditya (sun). Mahas is the moon. All the heavenly lights are increased by the moon. Bhû is the Rik-verses, Bhuvas is the Sâman-verses, Suvas is the Yagus-verses.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-5-2",
+      "historicalTextSha256": "53c5489de2da02fd7ab309194f7bef4541ca05af7a5c85ae89caf1d0fdc0dcd7",
+      "printedPages": [
+        48,
+        49
+      ],
+      "sourceLeaves": [
+        106,
+        107
+      ],
+      "editionNote": "Three symbolic groups and corresponding Veda words match canonical, source term variants retained. Historical cosmology not scientific astronomy.",
+      "historicalTypography": [
+        "Rik italic",
+        "Yagus italic g",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.5.2"
+      ]
+    },
+    "taittiriya-1-5-3": {
+      "sourceSha256": "2eabdef5688265259c114ddd82a2f5df5637b2cdf977125f65e939f188215241",
+      "text": "Mahas is Brahman. All the Vedas are increased by the Brahman. Bhû is Prâna (up-breathing), Bhuvas is Apâna (down-breathing), Suvas is Vyâna (back-breathing). Mahas is food. All breathings are increased by food. Thus there are these four times four, the four and four sacred interjections. He who knows these, Knows the Brahman. All Devas bring offerings to him.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-5-3",
+      "historicalTextSha256": "53e43a8e5c8eeb02ce469c64abb3519afe5f96e574de650bfcee8e360370b24c",
+      "printedPages": [
+        49
+      ],
+      "sourceLeaves": [
+        107
+      ],
+      "editionNote": "Historical two short grouped (1–2) passages included in current canonical slot, source capital Knows after printed sub-marker retained, no separate English colophon. Spiritual body model not clinical advice.",
+      "historicalTypography": [
+        "Prâna italic n",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.5.3",
+        "1.5.(1–2)",
+        "1.5.(1–2)"
+      ]
+    },
+    "taittiriya-1-6-1": {
+      "sourceSha256": "0f78b431bcb0b050fd8914e708a5f61bd2da8c3e95930194e4b21bf542b49855",
+      "text": "There is the ether within the heart, and in it there is the Person (purusha) consisting of mind, immortal, golden. Between the two palates there hangs the uvula, like a nipple—that is the starting-point of Indra (the lord). Where the root of the hair divides, there he opens the two sides of the head, and saying Bhû, he enters Agni (the fire); saying Bhuvas, he enters Vâyu (air);",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-6-1",
+      "historicalTextSha256": "2c80f69c57780dd830cd861026436995ac29f7db3a4aca7bddfd20a056aa35c7",
+      "printedPages": [
+        49
+      ],
+      "sourceLeaves": [
+        107
+      ],
+      "editionNote": "Historical yogic-metaphysical body image, not medical anatomy or physical practice instruction. N1 Cf. I,4,1. Same original section ends Vāyu.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "49:1"
+      ],
+      "historicalPrintedSegments": [
+        "1.6.1"
+      ]
+    },
+    "taittiriya-1-7-1": {
+      "sourceSha256": "062d4a38d343d5c413a2011ef8932a4dbb2d03548c6d5adfd17b406fb3b3409b",
+      "text": "‘The earth, the sky, heaven, the four quarters, and the intermediate quarters,’—‘Agni (fire), Vâyu (air), Âditya (sun), Kandramas (moon), and the stars,’—‘Water, herbs, trees, ether, the universal Self (virâg),’—so much with reference to material objects (bhûta). Now with reference to the self (the body): ‘Prâna (up-breathing), Apâna (down-breathing), Vyâna (back-breathing), Udâna (out-breathing), and Samâna (on-breathing),’—‘The eye, the ear, mind, speech, and touch,’—‘The skin, flesh, muscle, bone, and marrow.’ Having dwelt on this (fivefold arrangement of the worlds, the gods, beings, breathings, senses, and elements of the body), a Rishi said: ‘Whatever exists is fivefold (pâṅkta).’ By means of the one fivefold set (that referring to the body) he completes the other fivefold set.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-7-1",
+      "historicalTextSha256": "cb8e6b590f09d2b4d2a07ff4fe0d93d773bc9acf430ed76dd22c2d7f9419efc9",
+      "printedPages": [
+        50
+      ],
+      "sourceLeaves": [
+        108
+      ],
+      "editionNote": "Direct five-by-five historical scheme; punctuation and source (1) grouped, historical senses/body analogies not medical or scientific taxonomy. N1 Bṛhadāraṇyaka quotation. Canonical colophon retained. Printed historical Apâna precedes Vyâna, canonical sequence prāṇo vyāno ’pāna; both five-member groups contain all five. Preserve printed order, not harmonized. snāva rendered muscle; pâṅkta overdot confirmed.",
+      "historicalTypography": [
+        "Kandramas italic K",
+        "virâg italic g",
+        "Prâna italic n",
+        "Rishi italic Ri",
+        "pâṅkta overdot n",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "50:1"
+      ],
+      "historicalPrintedSegments": [
+        "1.7.1",
+        "1.7.(1)"
+      ]
+    },
+    "taittiriya-1-11-1": {
+      "sourceSha256": "b087e0636ffa29e30d26bc2b4cc1df122f1b9c92b8959ab1450d7bdae8611251",
+      "text": "After having taught the Veda, the teacher instructs the pupil: ‘Say what is true! Do thy duty! Do not neglect the study of the Veda! After having brought to thy teacher his proper reward, do not cut off the line of children! Do not swerve from the truth! Do not swerve from duty! Do not neglect what is useful! Do not neglect greatness! Do not neglect the learning and teaching of the Veda!",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-11-1",
+      "historicalTextSha256": "b05148f62e125f0cefb73b6c80dedfc2f98ed7fddad2b01bbe5f308895468f21",
+      "printedPages": [
+        52
+      ],
+      "sourceLeaves": [
+        110
+      ],
+      "editionNote": "Direct instructions and boundaries; historical greatness gloss bhūti, ethical narrative not coercion or access policy. Opening quotation retained; no manufactured quote closure in this continuous passage.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.11.1"
+      ]
+    },
+    "taittiriya-1-11-2": {
+      "sourceSha256": "1eccb821333a595d7d69bc622eec69110c86d5cb91743c80ab01a6f343ad6c24",
+      "text": "‘Do not neglect the (sacrificial) works due to the Gods and Fathers! Let thy mother be to thee like unto a god! Let thy father be to thee like unto a god! Let thy teacher be to thee like unto a god! Let thy guest be to thee like unto a god! Whatever actions are blameless, those should be regarded, not others. Whatever good works have been performed by us, those should be observed by thee,—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-11-2",
+      "historicalTextSha256": "9a0aae76088ee2a246106f349f83409777afddceb222c4e1c83fa8928e19af04",
+      "printedPages": [
+        52
+      ],
+      "sourceLeaves": [
+        110
+      ],
+      "editionNote": "Direct ethical/ritual instructions with printed dash carrying next no others; same canonical boundary. Opening quotation and printed end dash retained; no manufactured closure.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.11.2"
+      ]
+    },
+    "taittiriya-1-11-3": {
+      "sourceSha256": "994694926d9884f82ca16e0e3e366d450d86ee903e62553cf82e1f6732e1a490",
+      "text": "‘Not others. And there are some Brâhmanas better than we. They should be comforted by thee by giving them a seat. Whatever is given should be given with faith, not without faith,—with joy, with modesty, with fear, with kindness. If there should be any doubt in thy mind with regard to any sacred act or with regard to conduct,—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-11-3",
+      "historicalTextSha256": "a8885edad77cab972331d929671d1acfd7bc3a52fa22883bab7b77d64aea88d8",
+      "printedPages": [
+        52,
+        53
+      ],
+      "sourceLeaves": [
+        110,
+        111
+      ],
+      "editionNote": "Direct boundary, historical hospitality caste description not contemporary restriction; śriyā as joy, saṃvidā as kindness interpretive. Canonical aśraddhayādeyam ambiguous sandhi, historical not without faith; flag for second proof. Historical reading “not without faith” confirmed; aśraddhayādeyam permits sandhi reading aśraddhayā adeyam. Preserve śriyā as joy, saṃvidā as kindness, historical interpretation. Opening quote and ending dash retained.",
+      "historicalTypography": [
+        "Brâhmanas italic n",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.11.3"
+      ]
+    },
+    "taittiriya-1-12-1": {
+      "sourceSha256": "8c2f5b7f9d4033c7dc50976349c4ca0c27d1635d4537e99e3fe9247417e7b5cc",
+      "text": "May Mitra be propitious to us, and Varuna, Aryaman also, Indra, Brihaspati, and the wide-striding Vishnu! Adoration to Brahman! Adoration to thee, O Vâyu! Thou indeed art the visible Brahman. I proclaimed thee alone as the visible Brahman. I proclaimed the right. I proclaimed the true. It protected me. It protected the teacher. Yes, it protected me, it protected the teacher. Om! Peace! peace! peace!",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-1-12-1",
+      "historicalTextSha256": "f2f0c2070fb5d45c3adc3c52c6bf34f0446a2f114390450010148b5092bb35e5",
+      "printedPages": [
+        53
+      ],
+      "sourceLeaves": [
+        111
+      ],
+      "editionNote": "Direct concluding invocation and separately marked historical sub-sentences grouped in present canonical slot. Canonical final anuvāka colophon omitted from historical body, retain original and document distinction. Historical devotional petition, not protection guarantee. Past-tense protection formula and final Om! Peace! peace! peace! retained; no opening Harih/Om. Original opening lacks oṃ; within-slot colophon stays Sanskrit.",
+      "historicalTypography": [
+        "Varuna/Vishnu italic n",
+        "Brihaspati italic ri",
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": [
+        "1.12.1",
+        "1.12.(1–5)"
+      ]
+    },
+    "taittiriya-2-2-1": {
+      "sourceSha256": "4447d2f472b73f3c94d40eab5a794be2ff7c0c0c80084df38ea6266078b8a3fb",
+      "text": "‘From food are produced all creatures which dwell on earth. Then they live by food, and in the end they return to food. For food is the oldest of all beings, and therefore it is called panacea (sarvaushadha, i.e. consisting of all herbs, or quieting the heat of the body of all beings).’ They who worship food as Brahman, obtain all food. For food is the oldest of all beings, and therefore it is called panacea. From food all creatures are produced; by food, when born, they grow. Because it is fed on, or because it feeds on beings, therefore it is called food (anna). Different from this, which consists of the essence of food, is the other, the inner Self, which consists of breath. The former is filled by this. It also has the shape of man. Like the human shape of the former is the human shape of the latter. Prâna (up-breathing) is its head. Vyâna (back-breathing) is its right arm. Apâna (down-breathing) is its left arm. Ether is its trunk. The earth the seat (the support). On this there is also the following Sloka:",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-2-1",
+      "historicalTextSha256": "e5b93e644d262b6c174310c87067897f2f80d1de6fad743d84aee6a4a4a4215d",
+      "printedPages": [
+        55
+      ],
+      "sourceLeaves": [
+        113
+      ],
+      "editionNote": "Current food, life, layered self sequence agrees. Historical anatomical/spatial vocabulary translates pakṣa and puccha as arm and seat; prāṇa et al not medical claims. Footnotes and parenthetical explanation remain historical.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "55:2,3"
+      ],
+      "historicalPrintedSegments": "II.2"
+    },
+    "taittiriya-2-3-1": {
+      "sourceSha256": "ca4e378b7fc971b82b996d0957e04a3b20b24a80325000c9ee73d81c7a8fcb43",
+      "text": "‘The Devas breathe after breath (prâna), so do men and cattle. Breath is the life of beings, therefore it is called sarvâyusha (all-enlivening).’ They who worship breath as Brahman, obtain the full life. For breath is the life of all beings, and therefore it is called sarvâyusha. The embodied Self of this (consisting of breath) is the same as that of the former (consisting of food). Different from this, which consists of breath, is the other, the inner Self, which consists of mind. The former is filled by this. It also has the shape of man. Like the human shape of the former is the human shape of the latter. Yagus is its head. Rik is its right arm. Sâman is its left arm. The doctrine (âdesa, i.e. the Brâhmana) is its trunk. The Atharvâṅgiras (Atharva-hymns) the seat (the support). On this there is also the following Sloka:",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-3-1",
+      "historicalTextSha256": "67f79e463ad3a0df5638a7bc0c07ae7ed624f3824f6d0e10254a4a2b6b880cc5",
+      "printedPages": [
+        56
+      ],
+      "sourceLeaves": [
+        114
+      ],
+      "editionNote": "Current layered self and four Vedic components correspond. Historical vocabulary and roman typography remain provisional pending independent proof; no literal anatomical interpretation. Printed Yagus italic g, Rik italic Ri/k, âdesa italic s, Brâhmana italic n, Atharvâṅgiras overdot n; plain-text selective italic loss recorded, no diplomatic facsimile.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.3"
+    },
+    "taittiriya-2-5-1": {
+      "sourceSha256": "2c3b9d79db00ca2ac7fd956ea93c55178d2af38497ea46d630d4b93c88c2b5dc",
+      "text": "‘Understanding performs the sacrifice, it performs all sacred acts. All Devas worship understanding as Brahman, as the oldest. If a man knows understanding as Brahman, and if he does not swerve from it, he leaves all evils behind in the body, and attains all his wishes.’ The embodied Self of this (consisting of understanding) is the same as that of the former (consisting of mind). Different from this, which consists of understanding, is the other inner Self, which consists of bliss. The former is filled by this. It also has the shape of man. Like the human shape of the former is the human shape of the latter. Joy is its head. Satisfaction its right arm. Great satisfaction is its left arm. Bliss is its trunk. Brahman is the seat (the support). On this there is also the following Sloka:",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-5-1",
+      "historicalTextSha256": "4b8c7775148dc5d19768f1f6c9238fdcef515d0112bd335c8e108d87fab1f248",
+      "printedPages": [
+        57
+      ],
+      "sourceLeaves": [
+        115
+      ],
+      "editionNote": "Current vijñāna and ānanda sequence agrees; canonical internal editorial marker TaittU_2,5.1 and colophon not translated in historical body. Preserve original source marker. TaittU_2,5.1 canonical internal marker not in English body, remains original only.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.5"
+    },
+    "taittiriya-2-6-1": {
+      "sourceSha256": "4449c72da34624d4919c4aadda8415e29815d80e8e6eb8536833846adeec5c60",
+      "text": "‘He who knows the Brahman as non-existing, becomes himself non-existing. He who knows the Brahman as existing, him we know himself as existing.’ The embodied Self of this (bliss) is the same as that of the former (understanding). Thereupon follow the questions of the pupil: ‘Does any one who knows not, after he has departed this life, ever go to that world? Or does he who knows, after he has departed, go to that world?’ The answer is: He wished, may I be many, may I grow forth. He brooded over himself (like a man performing penance). After he had thus brooded, he sent forth (created) all, whatever there is. Having sent forth, he entered into it. Having entered it, he became sat (what is manifest) and tyat (what is not manifest), defined and undefined, supported and not supported, (endowed with) knowledge and without knowledge (as stones), real and unreal. The Sattya (true) became all this whatsoever, and therefore the wise call it (the Brahman) Sat-tya (the true). On this there is also this Sloka:",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-6-1",
+      "historicalTextSha256": "a9358fc45d188549bfb6ba15e6ec8ab3df24366b152a1961ba50f776865ea46a",
+      "printedPages": [
+        57,
+        58
+      ],
+      "sourceLeaves": [
+        115,
+        116
+      ],
+      "editionNote": "Creation sequence and paired attributes align. Historical editorial wording expands tapas and sat/tyat; note refers to the Chāndogya account and senses, not scientific cosmology. Historical Sattya and Sat-tya exact print confirmed; retain distinct spelling.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "57:1;58:1,2"
+      ],
+      "historicalPrintedSegments": "II.6"
+    },
+    "taittiriya-2-8-1": {
+      "sourceSha256": "0f12a0d3a6e15c5855b50665cf1d9089f4c8d606e1631c3f7280f3f3b9a57548",
+      "text": "‘From terror of it (Brahman) the wind blows, from terror the sun rises; from terror of it Agni and Indra, yea Death runs as the fifth.’ Now this is an examination of (what is meant by) Bliss (ânanda): Let there be a noble young man, who is well read (in the Veda), very swift, firm, and strong, and let the whole world be full of wealth for him, that is one measure of human bliss. One hundred times that human bliss",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-8-1",
+      "historicalTextSha256": "f37fdbd40a70d406dcea29a1b3417b899da6630f220e983cfaa0eda9709d2958",
+      "printedPages": [
+        59
+      ],
+      "sourceLeaves": [
+        117
+      ],
+      "editionNote": "Exact source segment ends mid-sentence after human bliss like current Sanskrit. Preserve continuation, no isolated sentence completion; scale is historical metaphysics. Source segment ends immediately before printed (2), mid-sentence, after human bliss; no artificial punctuation.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "59:3"
+      ],
+      "historicalPrintedSegments": "II.8(1), ending immediately before printed (2)"
+    },
+    "taittiriya-2-8-2": {
+      "sourceSha256": "71684359f618999d24a9ffbae89078c0f4f7057f7ba098e242bd02fcc4e59e70",
+      "text": "is one measure of the bliss of human Gandharvas (genii), and likewise of a great sage (learned in the Vedas) who is free from desires. One hundred times that bliss of human Gandharvas is one measure of the bliss of divine Gandharvas (genii), and likewise of a great sage who is free from desires. One hundred times that bliss of divine Gandharvas is one measure of the bliss of the Fathers, enjoying their long estate, and likewise of a great sage who is free from desires. One hundred times that bliss of the Fathers is one measure of the bliss of the Devas, born in the Âgâna heaven (through the merit of their lawful works),",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-8-2",
+      "historicalTextSha256": "3a8220d04e5df954280df296f83c7a533a6d05459d280497aa40b049f213bca3",
+      "printedPages": [
+        59,
+        60
+      ],
+      "sourceLeaves": [
+        117,
+        118
+      ],
+      "editionNote": "Exact mid-sentence source division matches current Sanskrit; Âgâna historical interpretation and diacritics require secondary proof. Source begins lower-case “is” and ends comma immediately before printed (3). Historical Âgâna italic g; do not modernize.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.8(2), ending immediately before printed (3)"
+    },
+    "taittiriya-2-8-3": {
+      "sourceSha256": "3d9e440b84275803fd5d5c0baf38ac3dfa8c0cd95ba6117395072d0606de8a52",
+      "text": "and likewise of a great sage who is free from desires. One hundred times that bliss of the Devas born in the Âgâna heaven is one measure of the bliss of the sacrificial Devas, who go to the Devas by means of their Vaidik sacrifices, and likewise of a great sage who is free from desires. One hundred times that bliss of the sacrificial Devas is one measure of the bliss of the (thirty-three) Devas, and likewise of a great sage who is free from desires. One hundred times that bliss of the (thirty-three) Devas is one measure of the bliss of Indra,",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-8-3",
+      "historicalTextSha256": "5e09891ff325774b3eeb52d1e3a3b99a43ee7bed37628543ad2585ec105e69d9",
+      "printedPages": [
+        60
+      ],
+      "sourceLeaves": [
+        118
+      ],
+      "editionNote": "Current hierarchy and exact internal marked boundary match historical; retain historical explanatory gloss, not objective scientific measurement. Source begins lower-case “and likewise” and ends comma immediately before printed (4). Historical Âgâna retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.8(3), ending immediately before printed (4)"
+    },
+    "taittiriya-2-8-4": {
+      "sourceSha256": "7835fdf55f75510fdc70dc38cd9c3f1ef3c392aea4d868cfcdf548f7541b0449",
+      "text": "and likewise of a great sage who is free from desires. One hundred times that bliss of Indra is one measure of the bliss of Brihaspati, and likewise of a great sage who is free from desires. One hundred times that bliss of Brihaspati is one measure of the bliss of Pragâpati, and likewise of a great sage who is free from desires. One hundred times that bliss of Pragâpati is one measure of the bliss of Brahman, and likewise of a great sage who is free from desires.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-8-4",
+      "historicalTextSha256": "332f8e340668bffa60a19e8c3ce72a5d291dd5055b4f48fe0d0d9f707f80c945",
+      "printedPages": [
+        60,
+        61
+      ],
+      "sourceLeaves": [
+        118,
+        119
+      ],
+      "editionNote": "Current bliss hierarchy and conclusion align. Roman typography normalized provisionally; comparative historical note attached to next printed subunit not inserted here. Source begins lower-case “and likewise” followed by complete sentence. Historical Pragâpati italic g and Brihaspati italic ri retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "II.8(4)"
+    },
+    "taittiriya-2-8-5": {
+      "sourceSha256": "42ecaadf76a299093c290c21f88c282a766d99772eeda9a426e55bb9b711c77b",
+      "text": "He who is this (Brahman) in man, and he who is that (Brahman) in the sun, both are one. He who knows this, when he has departed this world, reaches and comprehends the Self which consists of food, the Self which consists of breath, the Self which consists of mind, the Self which consists of understanding, the Self which consists of bliss. On this there is also this Sloka:",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-2-8-5",
+      "historicalTextSha256": "779afd65438dee35d9a3d35ce53d8b3a831d6620f0d4c081dac39729262d6618",
+      "printedPages": [
+        61,
+        62
+      ],
+      "sourceLeaves": [
+        119,
+        120
+      ],
+      "editionNote": "Current man/sun identity and five self sequence align. Extensive historical cosmography comparison not scripture, no scientific claim. Comparative cosmography table pp61–62 is historical commentary, not scripture, not inserted into body.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "61:1,2 (continues 62)"
+      ],
+      "historicalPrintedSegments": "II.8(5)"
+    },
+    "taittiriya-3-1-1": {
+      "sourceSha256": "cdb333c621519ca68a7f2d608d23e6ff7e4935e2ccd36e24b2cb9977ff040636",
+      "text": "Bhrigu Vâruni went to his father Varuna, saying: ‘Sir, teach me Brahman.’ He told him this, viz. Food, breath, the eye, the ear, mind, speech. Then he said again to him: ‘That from whence these beings are born, that by which, when born, they live, that into which they enter at their death, try to know that. That is Brahman.’ He performed penance. Having performed penance—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-1-1",
+      "historicalTextSha256": "23167ec7180daf6963264e2f11bdbd15457fe0f4ccd64e12ccf9284f2a7e9f0c",
+      "printedPages": [
+        64
+      ],
+      "sourceLeaves": [
+        122
+      ],
+      "editionNote": "Bhṛgu Vāruṇi narrative and six items align. Source ends with continuation dash; retain historical tapas as penance, no claim this exhausts semantic possibilities. Independent second proof removed unprinted “and” from “mind, speech”; all other wording exact. Bhrigu italic ri, Vâruni and Varuna italic n; continuation dash retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.1"
+    },
+    "taittiriya-3-2-1": {
+      "sourceSha256": "1cdc2149a1fdf7f61b684967382a6b3b0ed32563172f53f817b5b38dfc396f7d",
+      "text": "He perceived that food is Brahman, for from food these beings are produced; by food, when born, they live; and into food they enter at their death. Having perceived this, he went again to his father Varuna, saying: ‘Sir, teach me Brahman.’ He said to him: ‘Try to know Brahman by penance, for penance is (the means of knowing) Brahman.’ He performed penance. Having performed penance—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-2-1",
+      "historicalTextSha256": "6543280acca3a7142709cd9a3cf5120f7cd24dff06c58096ae4a3ceaf4ef58e7",
+      "printedPages": [
+        64
+      ],
+      "sourceLeaves": [
+        122
+      ],
+      "editionNote": "Food as Brahman and recurring instruction aligns. Keep historical parenthetical gloss, and narrative continuation. Narrative continuation dash retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.2"
+    },
+    "taittiriya-3-3-1": {
+      "sourceSha256": "e4d0fe322cfbe2abb0baaef80b65ff442f4ff5ccffae9b1ae28ceb660ea62a17",
+      "text": "He perceived that breath is Brahman, for from breath these beings are born; by breath, when born, they live; into breath they enter at their death. Having perceived this, he went again to his father Varuna, saying: ‘Sir, teach me Brahman.’ He said to him: ‘Try to know Brahman by penance, for penance is (the means of knowing) Brahman.’ He performed penance. Having performed penance—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-3-1",
+      "historicalTextSha256": "7bdaa8a12810019c9daa98f2ea730faf72718954b032cc998c4f68bd141589fc",
+      "printedPages": [
+        65
+      ],
+      "sourceLeaves": [
+        123
+      ],
+      "editionNote": "Breath/prāṇa sequence agrees. Footnote alternative life and cross-reference; not modern medical advice. Narrative continuation dash retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "65:1"
+      ],
+      "historicalPrintedSegments": "III.3"
+    },
+    "taittiriya-3-4-1": {
+      "sourceSha256": "4c29f4a7b5607d63bfe7a44010bff10f6c993a4ab676d0d0c73e220b14875172",
+      "text": "He perceived that mind (manas) is Brahman, for from mind these beings are born; by mind, when born, they live; into mind they enter at their death. Having perceived this, he went again to his father Varuna, saying: ‘Sir, teach me Brahman.’ He said to him: ‘Try to know Brahman by penance, for penance is (the means of knowing) Brahman.’ He performed penance. Having performed penance—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-4-1",
+      "historicalTextSha256": "08d7654914805a733c51ac354c80686a1736b5908adf82281d2d64f7d683c175",
+      "printedPages": [
+        65
+      ],
+      "sourceLeaves": [
+        123
+      ],
+      "editionNote": "Manas and recurring instruction correspond; metaphysical not scientific. Narrative continuation dash retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.4"
+    },
+    "taittiriya-3-5-1": {
+      "sourceSha256": "4ad54aa67edaafc9e942f8ec1231baa74a78caaa6b6eaf2dbe61665a43bcaa7c",
+      "text": "He perceived that understanding (vigñâna) was Brahman, for from understanding these beings are born; by understanding, when born, they live; into understanding they enter at their death. Having perceived this, he went again to his father Varuna, saying: ‘Sir, teach me Brahman.’ He said to him: ‘Try to know Brahman by penance, for penance is (the means of knowing) Brahman.’ He performed penance. Having performed penance—",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-5-1",
+      "historicalTextSha256": "99b8e51f368b68b00c36cd635be492ee9eac48ce23e3cd5870658d5e7d7d01be",
+      "printedPages": [
+        65,
+        66
+      ],
+      "sourceLeaves": [
+        123,
+        124
+      ],
+      "editionNote": "Understanding sequence agrees; historical Roman glyph provisional (vijñāna). Preserve seventh-to-eighth line continuation across page. Historical vigñâna spelling retained; p65/66 join before He performed penance, ending continuation dash retained.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.5"
+    },
+    "taittiriya-3-6-1": {
+      "sourceSha256": "7082dc09dd77c0222d6e63533e4c8bdddddf80f145d76cc30ef8c8a80af4e2a5",
+      "text": "He perceived that bliss is Brahman, for from bliss these beings are born; by bliss, when born, they live; into bliss they enter at their death. This is the knowledge of Bhrigu and Varuna, exalted in the highest heaven (in the heart). He who knows this becomes exalted, becomes rich in food, and able to eat food (healthy), becomes great by offspring, cattle, and the splendour of his knowledge (of Brahman), great by fame.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-6-1",
+      "historicalTextSha256": "37445491591167db759e1fea464d172668080717c8f81d732342d6a1f22a5dc2",
+      "printedPages": [
+        66
+      ],
+      "sourceLeaves": [
+        124
+      ],
+      "editionNote": "Knowledge and concluding results align; footnote identifies teacher and pupil, historical metaphysical/ritual outcomes not health advice.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "66:1"
+      ],
+      "historicalPrintedSegments": "III.6"
+    },
+    "taittiriya-3-7-1": {
+      "sourceSha256": "8d6e660003225595a1a9c3c1d8d0642bdf7414569b9650407c2e1ee006db4db0",
+      "text": "Let him never abuse food, that is the rule. Breath is food, the body eats the food. The body rests on breath, breath rests on the body. This is the food resting on food. He who knows this food resting on food, rests exalted, becomes rich in food, and able to eat food (healthy), becomes great by offspring, cattle, and the splendour of his knowledge (of Brahman), great by fame.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-7-1",
+      "historicalTextSha256": "2aee2c520121505f98ae5370bafd00b8bfa5c3cfd6854b65dd971b4aa46d5d10",
+      "printedPages": [
+        66
+      ],
+      "sourceLeaves": [
+        124
+      ],
+      "editionNote": "Food/breath/body reciprocity agrees. Notes discuss interdependence and Śaṅkara's subject/object explanation; historical commentary, not nutrition advice.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "66:2,3"
+      ],
+      "historicalPrintedSegments": "III.7"
+    },
+    "taittiriya-3-8-1": {
+      "sourceSha256": "0a85021882f5017e7f86be67e145e230ed0c5dd9329d1810694ea80995fd182c",
+      "text": "Let him never shun food, that is the rule. Water is food, the light eats the food. The light rests on water, water rests on light. This is the food resting on food. He who knows this food resting on food, rests exalted, becomes rich in food, and able to eat food (healthy), becomes great by offspring, cattle, and the splendour of his knowledge (of Brahman), great by fame.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-8-1",
+      "historicalTextSha256": "55e237b3164381418652bc582c5d839246f6b5844e9c4498c5fb642a72d70c14",
+      "printedPages": [
+        66,
+        67
+      ],
+      "sourceLeaves": [
+        124,
+        125
+      ],
+      "editionNote": "Water/light and food analogy align; footnote speaks of interdependence, not scientific assertion. Printed page join between resting/on food, no insertion.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "67:1"
+      ],
+      "historicalPrintedSegments": "III.8"
+    },
+    "taittiriya-3-9-1": {
+      "sourceSha256": "1acff04611df2f33129c5534926fb8b9f7b0da1cdda9398c73705e4e1846ff0e",
+      "text": "Let him acquire much food, that is the rule. Earth is food, the ether eats the food. The ether rests on the earth, the earth rests on the ether. This is the food resting on food. He who knows this food resting on food, rests exalted, becomes rich in food, and able to eat food (healthy), becomes great by offspring, cattle, and the splendour of his knowledge (of Brahman), great by fame.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-9-1",
+      "historicalTextSha256": "757970a2ac6406bf502ec0ba558a3cf1ccff52eca2e69150016fe1f00418f118",
+      "printedPages": [
+        67
+      ],
+      "sourceLeaves": [
+        125
+      ],
+      "editionNote": "Earth/ether reciprocity aligns; retain translation of ākāśa as ether in historical sense.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.9"
+    },
+    "taittiriya-3-10-1": {
+      "sourceSha256": "3c5bdcbcd1595ac52a37df2b7b7b8323cc31f6d233aee6440990324ee4dd23a8",
+      "text": "Let him never turn away (a stranger) from his house, that is the rule. Therefore a man should by all means acquire much food, for (good) people say (to the stranger): ‘There is food ready for him.’ If he gives food amply, food is given to him amply. If he gives food fairly, food is given to him fairly. If he gives food meanly, food is given to him meanly.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-10-1",
+      "historicalTextSha256": "a98c714925d012acd5c1890b74aa81e72f01dd211d335c38417522c1390fd476",
+      "printedPages": [
+        67
+      ],
+      "sourceLeaves": [
+        125
+      ],
+      "editionNote": "Hospitality and threefold provision align in sequence; historical interpretive wording 'amply/fairly/meanly' supplied for mukhataḥ/madhyataḥ/antataḥ. Explicit caveat.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.10(1)"
+    },
+    "taittiriya-3-10-2": {
+      "sourceSha256": "a5d2da9d8aa5da4c12a4794ccea3405fd695576a1f036f009d9ed1a0f2a94b20",
+      "text": "He who knows this, (recognises and worships Brahman) as possession in speech, as acquisition and possession in up-breathing (prâna) and down-breathing (apâna); as action in the hands; as walking in the feet; as voiding in the anus. These are the human recognitions (of Brahman as manifested in human actions). Next follow the recognitions (of Brahman) with reference to the Devas, viz. as satisfaction in rain; as power in lightning;",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-10-2",
+      "historicalTextSha256": "349f34e47222c543067e45d1212b81506d77fcb18816b26646658457d1492288",
+      "printedPages": [
+        67,
+        68
+      ],
+      "sourceLeaves": [
+        125,
+        126
+      ],
+      "editionNote": "Section body functions and first two divine recognitions align with exact printed boundary. Retain historical interpretive expansions and parentheticals. Printed page join between (of/Brahman), body ends semicolon; prâna italic n normalized to plain text.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [
+        "67:2"
+      ],
+      "historicalPrintedSegments": "III.10(2)"
+    },
+    "taittiriya-3-10-3": {
+      "sourceSha256": "912cab94da18ff0b59238f191ec5c761b03f2d1dad224a4df0d7d2e2fa9e7954",
+      "text": "As glory in cattle; as light in the stars; as procreation, immortality, and bliss in the member; as everything in the ether. Let him worship that (Brahman) as support, and he becomes supported. Let him worship that (Brahman) as greatness (mahah), and he becomes great. Let him worship that (Brahman) as mind, and he becomes endowed with mind.",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-10-3",
+      "historicalTextSha256": "bec79793737b7726fae00636b42e2afdd54331086b78a638f6f98871724508a5",
+      "printedPages": [
+        68
+      ],
+      "sourceLeaves": [
+        126
+      ],
+      "editionNote": "Sequence and three devotional recognitions align. Historical Roman mahaḥ typography provisional; preserve cultural context. Printed body begins As glory; historical mahah italic h normalized plain text.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.10(3)"
+    },
+    "taittiriya-3-10-5": {
+      "sourceSha256": "4f496d20e24526dfc9481cc3ac6f2399ee81e26a235775624cec97b8ef995852",
+      "text": "He who knows this, when he has departed this world, after reaching and comprehending the Self which consists of food, the Self which consists of breath, the Self which consists of mind, the Self which consists of understanding, the Self which consists of bliss, enters and takes possession of these worlds, and having as much food as he likes, and assuming as many forms as he likes, he sits down singing this Sâman (of Brahman): ‘Hâvu, hâvu, hâvu!",
+      "historicalPassageId": "taittiriya-upanishad-muller-1884-3-10-5",
+      "historicalTextSha256": "c5809e550e0f19e3f21017e645fb696da39be66dcdfa928d7c6e4ddb83bac8cd",
+      "printedPages": [
+        68
+      ],
+      "sourceLeaves": [
+        126
+      ],
+      "editionNote": "Five selves and refrain correspond. Historical quotation continues into III.10(6); keep exact segment boundary and no audio claim. Printed open quotation Hâvu, hâvu, hâvu! continues into held 3.10.6; do not fabricate closure or recitation audio.",
+      "historicalTypography": [
+        "Whitespace, line-wrap, quote, and punctuation spacing normalized; selected printed italics omitted; footnote markers separately located, not body."
+      ],
+      "sourceFootnoteMarkers": [],
+      "historicalPrintedSegments": "III.10(5)"
+    }
+  }
+}
