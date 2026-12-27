@@ -17,6 +17,10 @@
     pa: "ਪੰਜਾਬੀ", te: "తెలుగు", kn: "ಕನ್ನಡ", ml: "മലയാളം", ta: "தமிழ்",
   };
   const FALLBACK = {
+    readerShortcuts: "Reading shortcuts",
+    readerShortcutFirst: "Jump to first passage",
+    readerShortcutListen: "Jump to listening controls",
+    readerShortcutSources: "Jump to edition sources",
     readerResumeTitle: "Resume your books",
     readerResumeDescription: "Return to your latest marked passage in each edition. Only explicit read marks and your most recent saved bookmark are included, from this browser. To remove a mark, open its passage and use Mark passage unread or Remove bookmark.",
     readerResumeList: "Recently marked editions",
