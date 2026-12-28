@@ -10,15 +10,17 @@ const src = (await readFile(new URL("../docs/javascripts/abp-firebase.js", impor
 const key = "udhc-last-favourite-scope";
 const ready = () => new Promise(resolve => setImmediate(resolve));
 
-function app(mode, { storageError = false, error = false } = {}) {
-  const loaded = [], events = [], calls = [];
+function app(mode, { storageError = false, error = false, projectId = "udhc-devotional", hints = null, wrongProject = false } = {}) {
+  const loaded = [], events = [], calls = [], hintReads = [];
+  const expectedKey = projectId === "udhc-devotional" ? key : "udhc-last-favourite-scope:v2:" + projectId;
+  const appObject = { options: { projectId: wrongProject ? "wrong-project" : projectId } };
   const fixture = { metadata: {}, beforeRead: null, afterCommit: null };
   const user = { uid: "fixture-user" };
   const window = {
-    abpFirebaseConfig: { apiKey: "fixture-key", authDomain: "fixture.invalid", projectId: "fixture", appId: "fixture" },
-    localStorage: { getItem(name) { assert.equal(name, key); if (storageError) throw Error("blocked"); return mode; } },
+    abpFirebaseConfig: { apiKey: "fixture-key", authDomain: "fixture.invalid", projectId, appId: "fixture" },
+    localStorage: { getItem(name) { assert.equal(name, expectedKey); hintReads.push(name); if (storageError) throw Error("blocked"); return hints ? hints[name] : mode; } },
   };
-  const auth = { currentUser: null };
+  const auth = { app: appObject, currentUser: null };
   let authListener;
   const authMock = {
     getAuth: () => auth, setPersistence: async () => {}, browserLocalPersistence: {},
@@ -33,10 +35,10 @@ function app(mode, { storageError = false, error = false } = {}) {
   const mockImport = async url => {
     loaded.push(url.split("/").at(-1));
     if (error) throw Error("network fixture");
-    if (url.endsWith("firebase-app.js")) return { initializeApp: () => ({}) };
+    if (url.endsWith("firebase-app.js")) return { initializeApp: () => appObject };
     if (url.endsWith("firebase-auth.js")) return authMock;
     return {
-      getFirestore: () => ({}),
+      getFirestore: () => ({ app: appObject }),
       collection: (_db, ...path) => path,
       doc: (_db, ...path) => path,
       getDocs: async () => { throw Error("untrusted cache read"); },
@@ -54,7 +56,7 @@ function app(mode, { storageError = false, error = false } = {}) {
   };
   runInNewContext(src, { window, document: { dispatchEvent: () => {} }, CustomEvent: class {}, queueMicrotask, mockImport });
   window.abpFirebase.observe(state => events.push(state));
-  return { loaded, events, calls, fixture, api: window.abpFirebase, user };
+  return { loaded, events, calls, fixture, api: window.abpFirebase, user, hintReads };
 }
 
 test("fresh guest account control is ready without third-party SDKs", async () => {
@@ -138,6 +140,31 @@ test("each provider write batch checks account and captured session before dispa
   await assert.rejects(state.api.writeFavourites(state.user.uid,operations,()=>current), /session changed/);
   assert.equal(state.calls.filter(x=>x[0]==="set").length,400);
   assert.equal(state.calls.filter(x=>x[0]==="commit").length,1);
+});
+
+
+test("new project ignores the legacy hint and binds actual authenticated provider operations", async () => {
+  const projectId = "divine-hindu-cosmos";
+  const state = app(null, {projectId, hints:{[key]:"fixture-user"}});
+  await ready();
+  assert.deepEqual(state.hintReads, ["udhc-last-favourite-scope:v2:" + projectId]);
+  assert.equal(state.loaded.length, 0);
+  assert.equal(state.events.at(-1).projectId, projectId);
+  await assert.rejects(state.api.readFavourites(state.user.uid,()=>true,"udhc-devotional"), /project changed/);
+  await assert.rejects(state.api.writeFavourites(state.user.uid,[],()=>true,"udhc-devotional"), /project changed/);
+  assert.equal(state.loaded.length, 0);
+  await state.api.signIn();
+  assert.equal(state.events.at(-1).projectId, projectId);
+  assert.equal((await state.api.readFavourites(state.user.uid,()=>true,projectId))[0].id,"synthetic-work");
+  assert.deepEqual(state.calls[0], ["read",["users","fixture-user","favourites"]]);
+});
+
+test("configured project must equal the actual initialized app and auth/database project", async () => {
+  const state = app(null,{projectId:"divine-hindu-cosmos",wrongProject:true});
+  await ready();
+  await assert.rejects(state.api.signIn(), /project changed/);
+  assert.equal(state.calls.length,0);
+  assert.equal(state.events.at(-1).user,null);
 });
 
 // Privacy boundaries: execute the actual production function bodies in an isolated
