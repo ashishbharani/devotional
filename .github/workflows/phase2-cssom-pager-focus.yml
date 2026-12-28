@@ -1,0 +1,245 @@
+name: CSS-rule seasonal and all-route pager focus (no publish)
+on:
+  push:
+    branches: ['test/phase2-cssom-pager-focus-0bb7098-20261228']
+    paths: ['.github/workflows/phase2-cssom-pager-focus.yml']
+permissions:
+  contents: read
+concurrency:
+  group: phase2-cssom-pager-focus
+  cancel-in-progress: false
+jobs:
+  visual:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-cssom-pager-focus-0bb7098-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      HDC_SEASON_BASELINE_SITE_DIR: ${{ github.workspace }}/work/hero-season-baseline-source/site
+      HDC_SEASON_SCREENSHOTS: ${{ github.workspace }}/work/focused-diagnostic/visual
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact diagnostic scope and preserve identities
+        run: |
+          set -euo pipefail
+          mkdir -p work/focused-diagnostic
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 0bb7098a26b0c1eee842efa4f610be6398834c54
+          printf '%s\n' 'docs/assets/panchang/hero-season-state.mjs' 'docs/assets/panchang/hero-sky-state.mjs' 'docs/javascripts/abp-a11y.js' 'docs/javascripts/hdc-find-hero-motion.js' 'docs/javascripts/hdc-home-hero-motion.js' 'docs/javascripts/hdc-library-hero-motion.js' 'docs/javascripts/hdc-panchang-hero-motion.js' 'docs/javascripts/hdc-reader-light.js' 'docs/javascripts/hdc-tools-chamber-motion.js' 'docs/javascripts/living-light-ritual.js' 'docs/javascripts/living-light-scene-motion.js' 'scripts/install_living_light.py' 'scripts/test_hero_season_integration.mjs' 'scripts/test_hero_season_state.mjs' 'scripts/test_hero_season_visual_browser.mjs' 'scripts/test_home_hero_scope_browser.mjs' 'scripts/test_living_motion_tools.mjs' 'scripts/test_navigation.mjs' 'templates/living-light/index.html' 'theme/partials/abp-pager.html' 'scripts/test_darshan_season_css_rule_focus.mjs' 'scripts/test_navigation_pager_all_route_event_diagnostic.mjs' '.github/workflows/phase2-cssom-pager-focus.yml' | sort > work/focused-diagnostic/expected-paths.txt
+          git diff --name-only HEAD^ HEAD | sort > work/focused-diagnostic/actual-paths.txt
+          cmp work/focused-diagnostic/expected-paths.txt work/focused-diagnostic/actual-paths.txt
+          printf '%s\t%s\n' 'A' 'docs/assets/panchang/hero-season-state.mjs' 'M' 'docs/assets/panchang/hero-sky-state.mjs' 'M' 'docs/javascripts/abp-a11y.js' 'M' 'docs/javascripts/hdc-find-hero-motion.js' 'M' 'docs/javascripts/hdc-home-hero-motion.js' 'M' 'docs/javascripts/hdc-library-hero-motion.js' 'M' 'docs/javascripts/hdc-panchang-hero-motion.js' 'M' 'docs/javascripts/hdc-reader-light.js' 'M' 'docs/javascripts/hdc-tools-chamber-motion.js' 'M' 'docs/javascripts/living-light-ritual.js' 'A' 'docs/javascripts/living-light-scene-motion.js' 'M' 'scripts/install_living_light.py' 'A' 'scripts/test_hero_season_integration.mjs' 'A' 'scripts/test_hero_season_state.mjs' 'A' 'scripts/test_hero_season_visual_browser.mjs' 'M' 'scripts/test_home_hero_scope_browser.mjs' 'M' 'scripts/test_living_motion_tools.mjs' 'M' 'scripts/test_navigation.mjs' 'M' 'templates/living-light/index.html' 'M' 'theme/partials/abp-pager.html' 'A' 'scripts/test_darshan_season_css_rule_focus.mjs' 'A' 'scripts/test_navigation_pager_all_route_event_diagnostic.mjs' 'A' '.github/workflows/phase2-cssom-pager-focus.yml' | sort > work/focused-diagnostic/expected-name-status.txt
+          git diff --name-status HEAD^ HEAD | sort > work/focused-diagnostic/actual-name-status.txt
+          cmp work/focused-diagnostic/expected-name-status.txt work/focused-diagnostic/actual-name-status.txt
+          test "$(git hash-object docs/assets/panchang/hero-season-state.mjs)" = 5510d4a463fa44d99ad5e31a555c771d397c8dc0
+          test "$(git hash-object docs/assets/panchang/hero-sky-state.mjs)" = 482c8d7ab1d1d2322cca9e11eb7e6bffa594b4a7
+          test "$(git hash-object docs/javascripts/abp-a11y.js)" = f72cd3e504834fff5585e73080d5ff2ae439703c
+          test "$(git hash-object docs/javascripts/hdc-find-hero-motion.js)" = bf6b51b41fd3d6a42cb217e8d60ae8ebbebeafd4
+          test "$(git hash-object docs/javascripts/hdc-home-hero-motion.js)" = 28c7b19fb3119684f6952689fe23e92271149f7a
+          test "$(git hash-object docs/javascripts/hdc-library-hero-motion.js)" = d74e0cb9c5e14af8e9cfc9167958859b93b1417d
+          test "$(git hash-object docs/javascripts/hdc-panchang-hero-motion.js)" = ccb245f9051dea48d3779aa83e0dddbb3eeb3426
+          test "$(git hash-object docs/javascripts/hdc-reader-light.js)" = 04cceb096e7b0b0405a2cc3428a65a17f05429c8
+          test "$(git hash-object docs/javascripts/hdc-tools-chamber-motion.js)" = d90c88dcc279b785e008e83ce9132bd152d3a55d
+          test "$(git hash-object docs/javascripts/living-light-ritual.js)" = 52e4eab755d9991ad316803d356aa6e01c029307
+          test "$(git hash-object docs/javascripts/living-light-scene-motion.js)" = e889a1cbf19a0d98390b2ff93b46444d97990de3
+          test "$(git hash-object scripts/install_living_light.py)" = 9f44826d1f2edaee46a09f0f49388354fca0ebc6
+          test "$(git hash-object scripts/test_hero_season_integration.mjs)" = ea7e3bdab8524c70dd512361cc65bce0b9bcc92b
+          test "$(git hash-object scripts/test_hero_season_state.mjs)" = 70ac04973aaa81d81b5428161723fd3bc5dae625
+          test "$(git hash-object scripts/test_hero_season_visual_browser.mjs)" = d036c449bcc821aa594367fabd2428fc73dc079c
+          test "$(git hash-object scripts/test_home_hero_scope_browser.mjs)" = 5540ffcb44657afbf10c5dd1856deee8173c1919
+          test "$(git hash-object scripts/test_living_motion_tools.mjs)" = b97916ccd4713431bcdad58982a3528afafcc5e7
+          test "$(git hash-object scripts/test_navigation.mjs)" = 334d1c728e015c2ebb753011edee8526c2c9c93b
+          test "$(git hash-object templates/living-light/index.html)" = 69792ff38f1be980340b0cae4be9b6593dcfef29
+          test "$(git hash-object theme/partials/abp-pager.html)" = d9cf197fa13362f2753699d96c8a9ae6b81b53c4
+          test "$(git hash-object scripts/test_darshan_season_css_rule_focus.mjs)" = cf78ae9a1c9fd863e93507b3b7651f224ec03f1b
+          test "$(git hash-object scripts/test_navigation_pager_all_route_event_diagnostic.mjs)" = a366f46c8a2ab51df9b2dc9f8e2ca58957a63c8e
+          test "$(git hash-object docs/assets/living-light/c143acafc1a27244.webp)" = bd1a41041aa53d228230636aba926963a65f1cc0
+          test "$(sha256sum docs/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+          test "$(git hash-object templates/living-light/assets.json)" = f9637c84d1aa00c61291e3ce1b94879b307a7faa
+          printf 'baseline=%s\nparent=%s\ndiagnostic=%s\n' '0bb7098a26b0c1eee842efa4f610be6398834c54' '0bb7098a26b0c1eee842efa4f610be6398834c54' "$GITHUB_SHA" > work/focused-diagnostic/exact-identity.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Verify existing workflow security and exact candidate syntax
+        run: |
+          uv run python scripts/test_workflow_security.py
+          node --check docs/assets/panchang/hero-season-state.mjs
+          node --check docs/assets/panchang/hero-sky-state.mjs
+          node --check docs/javascripts/abp-a11y.js
+          node --check docs/javascripts/hdc-find-hero-motion.js
+          node --check docs/javascripts/hdc-home-hero-motion.js
+          node --check docs/javascripts/hdc-library-hero-motion.js
+          node --check docs/javascripts/hdc-panchang-hero-motion.js
+          node --check docs/javascripts/hdc-reader-light.js
+          node --check docs/javascripts/hdc-tools-chamber-motion.js
+          node --check docs/javascripts/living-light-ritual.js
+          node --check docs/javascripts/living-light-scene-motion.js
+          node --check scripts/test_hero_season_integration.mjs
+          node --check scripts/test_hero_season_state.mjs
+          node --check scripts/test_hero_season_visual_browser.mjs
+          node --check scripts/test_home_hero_scope_browser.mjs
+          node --check scripts/test_living_motion_tools.mjs
+          node --check scripts/test_navigation.mjs
+          node --check scripts/test_darshan_season_css_rule_focus.mjs
+          node --check scripts/test_navigation_pager_all_route_event_diagnostic.mjs
+      - name: Preserve existing pure and integration seasonal gates
+        run: |
+          set -euo pipefail
+          node scripts/test_hero_season_state.mjs
+          node scripts/test_hero_season_integration.mjs
+      - name: Candidate exact production-profile strict build
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/focused-diagnostic/candidate-build.log
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+      - name: Checkout exact pre-season baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 0bb7098a26b0c1eee842efa4f610be6398834c54
+          path: work/hero-season-baseline-source
+          persist-credentials: false
+      - name: Original exact baseline strict production profile
+        run: |
+          set -euo pipefail
+          test "$(git -C work/hero-season-baseline-source rev-parse HEAD)" = 0bb7098a26b0c1eee842efa4f610be6398834c54
+          (
+            cd work/hero-season-baseline-source
+            uv run mkdocs build --strict
+            python scripts/install_living_light.py site
+            python scripts/check_public_boundary.py site
+          ) 2>&1 | tee work/focused-diagnostic/baseline-build.log
+      - name: Darshan CSS-rule five-profile raw qualification with pinned previous PNGs (not a release gate)
+        run: |
+          set -euo pipefail
+          node scripts/test_darshan_season_css_rule_focus.mjs 2>&1 | tee work/focused-diagnostic/visual.log
+      - name: Preserve raw exact diagnostic evidence (even on failure)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase2-css-rule-darshan-raw-evidence
+          path: work/focused-diagnostic
+          if-no-files-found: error
+          retention-days: 1
+  pager:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-cssom-pager-focus-0bb7098-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HDC_PRACTICE_PREVIEW: '1'
+      NAV_SCREENSHOTS: work/focused-diagnostic/pager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact diagnostic scope and preserve identities
+        run: |
+          set -euo pipefail
+          mkdir -p work/focused-diagnostic
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 0bb7098a26b0c1eee842efa4f610be6398834c54
+          printf '%s\n' 'docs/assets/panchang/hero-season-state.mjs' 'docs/assets/panchang/hero-sky-state.mjs' 'docs/javascripts/abp-a11y.js' 'docs/javascripts/hdc-find-hero-motion.js' 'docs/javascripts/hdc-home-hero-motion.js' 'docs/javascripts/hdc-library-hero-motion.js' 'docs/javascripts/hdc-panchang-hero-motion.js' 'docs/javascripts/hdc-reader-light.js' 'docs/javascripts/hdc-tools-chamber-motion.js' 'docs/javascripts/living-light-ritual.js' 'docs/javascripts/living-light-scene-motion.js' 'scripts/install_living_light.py' 'scripts/test_hero_season_integration.mjs' 'scripts/test_hero_season_state.mjs' 'scripts/test_hero_season_visual_browser.mjs' 'scripts/test_home_hero_scope_browser.mjs' 'scripts/test_living_motion_tools.mjs' 'scripts/test_navigation.mjs' 'templates/living-light/index.html' 'theme/partials/abp-pager.html' 'scripts/test_darshan_season_css_rule_focus.mjs' 'scripts/test_navigation_pager_all_route_event_diagnostic.mjs' '.github/workflows/phase2-cssom-pager-focus.yml' | sort > work/focused-diagnostic/expected-paths.txt
+          git diff --name-only HEAD^ HEAD | sort > work/focused-diagnostic/actual-paths.txt
+          cmp work/focused-diagnostic/expected-paths.txt work/focused-diagnostic/actual-paths.txt
+          printf '%s\t%s\n' 'A' 'docs/assets/panchang/hero-season-state.mjs' 'M' 'docs/assets/panchang/hero-sky-state.mjs' 'M' 'docs/javascripts/abp-a11y.js' 'M' 'docs/javascripts/hdc-find-hero-motion.js' 'M' 'docs/javascripts/hdc-home-hero-motion.js' 'M' 'docs/javascripts/hdc-library-hero-motion.js' 'M' 'docs/javascripts/hdc-panchang-hero-motion.js' 'M' 'docs/javascripts/hdc-reader-light.js' 'M' 'docs/javascripts/hdc-tools-chamber-motion.js' 'M' 'docs/javascripts/living-light-ritual.js' 'A' 'docs/javascripts/living-light-scene-motion.js' 'M' 'scripts/install_living_light.py' 'A' 'scripts/test_hero_season_integration.mjs' 'A' 'scripts/test_hero_season_state.mjs' 'A' 'scripts/test_hero_season_visual_browser.mjs' 'M' 'scripts/test_home_hero_scope_browser.mjs' 'M' 'scripts/test_living_motion_tools.mjs' 'M' 'scripts/test_navigation.mjs' 'M' 'templates/living-light/index.html' 'M' 'theme/partials/abp-pager.html' 'A' 'scripts/test_darshan_season_css_rule_focus.mjs' 'A' 'scripts/test_navigation_pager_all_route_event_diagnostic.mjs' 'A' '.github/workflows/phase2-cssom-pager-focus.yml' | sort > work/focused-diagnostic/expected-name-status.txt
+          git diff --name-status HEAD^ HEAD | sort > work/focused-diagnostic/actual-name-status.txt
+          cmp work/focused-diagnostic/expected-name-status.txt work/focused-diagnostic/actual-name-status.txt
+          test "$(git hash-object docs/assets/panchang/hero-season-state.mjs)" = 5510d4a463fa44d99ad5e31a555c771d397c8dc0
+          test "$(git hash-object docs/assets/panchang/hero-sky-state.mjs)" = 482c8d7ab1d1d2322cca9e11eb7e6bffa594b4a7
+          test "$(git hash-object docs/javascripts/abp-a11y.js)" = f72cd3e504834fff5585e73080d5ff2ae439703c
+          test "$(git hash-object docs/javascripts/hdc-find-hero-motion.js)" = bf6b51b41fd3d6a42cb217e8d60ae8ebbebeafd4
+          test "$(git hash-object docs/javascripts/hdc-home-hero-motion.js)" = 28c7b19fb3119684f6952689fe23e92271149f7a
+          test "$(git hash-object docs/javascripts/hdc-library-hero-motion.js)" = d74e0cb9c5e14af8e9cfc9167958859b93b1417d
+          test "$(git hash-object docs/javascripts/hdc-panchang-hero-motion.js)" = ccb245f9051dea48d3779aa83e0dddbb3eeb3426
+          test "$(git hash-object docs/javascripts/hdc-reader-light.js)" = 04cceb096e7b0b0405a2cc3428a65a17f05429c8
+          test "$(git hash-object docs/javascripts/hdc-tools-chamber-motion.js)" = d90c88dcc279b785e008e83ce9132bd152d3a55d
+          test "$(git hash-object docs/javascripts/living-light-ritual.js)" = 52e4eab755d9991ad316803d356aa6e01c029307
+          test "$(git hash-object docs/javascripts/living-light-scene-motion.js)" = e889a1cbf19a0d98390b2ff93b46444d97990de3
+          test "$(git hash-object scripts/install_living_light.py)" = 9f44826d1f2edaee46a09f0f49388354fca0ebc6
+          test "$(git hash-object scripts/test_hero_season_integration.mjs)" = ea7e3bdab8524c70dd512361cc65bce0b9bcc92b
+          test "$(git hash-object scripts/test_hero_season_state.mjs)" = 70ac04973aaa81d81b5428161723fd3bc5dae625
+          test "$(git hash-object scripts/test_hero_season_visual_browser.mjs)" = d036c449bcc821aa594367fabd2428fc73dc079c
+          test "$(git hash-object scripts/test_home_hero_scope_browser.mjs)" = 5540ffcb44657afbf10c5dd1856deee8173c1919
+          test "$(git hash-object scripts/test_living_motion_tools.mjs)" = b97916ccd4713431bcdad58982a3528afafcc5e7
+          test "$(git hash-object scripts/test_navigation.mjs)" = 334d1c728e015c2ebb753011edee8526c2c9c93b
+          test "$(git hash-object templates/living-light/index.html)" = 69792ff38f1be980340b0cae4be9b6593dcfef29
+          test "$(git hash-object theme/partials/abp-pager.html)" = d9cf197fa13362f2753699d96c8a9ae6b81b53c4
+          test "$(git hash-object scripts/test_darshan_season_css_rule_focus.mjs)" = cf78ae9a1c9fd863e93507b3b7651f224ec03f1b
+          test "$(git hash-object scripts/test_navigation_pager_all_route_event_diagnostic.mjs)" = a366f46c8a2ab51df9b2dc9f8e2ca58957a63c8e
+          test "$(git hash-object docs/assets/living-light/c143acafc1a27244.webp)" = bd1a41041aa53d228230636aba926963a65f1cc0
+          test "$(sha256sum docs/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+          test "$(git hash-object templates/living-light/assets.json)" = f9637c84d1aa00c61291e3ce1b94879b307a7faa
+          printf 'baseline=%s\nparent=%s\ndiagnostic=%s\n' '0bb7098a26b0c1eee842efa4f610be6398834c54' '0bb7098a26b0c1eee842efa4f610be6398834c54' "$GITHUB_SHA" > work/focused-diagnostic/exact-identity.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Verify existing workflow security and exact candidate syntax
+        run: |
+          uv run python scripts/test_workflow_security.py
+          node --check docs/assets/panchang/hero-season-state.mjs
+          node --check docs/assets/panchang/hero-sky-state.mjs
+          node --check docs/javascripts/abp-a11y.js
+          node --check docs/javascripts/hdc-find-hero-motion.js
+          node --check docs/javascripts/hdc-home-hero-motion.js
+          node --check docs/javascripts/hdc-library-hero-motion.js
+          node --check docs/javascripts/hdc-panchang-hero-motion.js
+          node --check docs/javascripts/hdc-reader-light.js
+          node --check docs/javascripts/hdc-tools-chamber-motion.js
+          node --check docs/javascripts/living-light-ritual.js
+          node --check docs/javascripts/living-light-scene-motion.js
+          node --check scripts/test_hero_season_integration.mjs
+          node --check scripts/test_hero_season_state.mjs
+          node --check scripts/test_hero_season_visual_browser.mjs
+          node --check scripts/test_home_hero_scope_browser.mjs
+          node --check scripts/test_living_motion_tools.mjs
+          node --check scripts/test_navigation.mjs
+          node --check scripts/test_darshan_season_css_rule_focus.mjs
+          node --check scripts/test_navigation_pager_all_route_event_diagnostic.mjs
+      - name: Candidate exact base-profile strict build
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/focused-diagnostic/pager-build.log
+      - name: Real sitemap membership and all-route settled document event plus retained pager diagnosis
+        run: |
+          set -euo pipefail
+          node scripts/test_navigation_pager_all_route_event_diagnostic.mjs 2>&1 | tee work/focused-diagnostic/pager.log
+      - name: Preserve raw exact diagnostic evidence (even on failure)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase2-all-route-pager-event-evidence
+          path: work/focused-diagnostic
+          if-no-files-found: error
+          retention-days: 1

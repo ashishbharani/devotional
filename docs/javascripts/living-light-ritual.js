@@ -556,3 +556,51 @@ if (darshanGuide) {
   darshanGuide.querySelector('summary').focus();
  });
 }
+
+// Optional seasonal illumination adjusts only the existing decorative temple-shot fade.
+// No change to the idol, offering controls, timing, audio, bell or flame motion.
+{
+ const script=document.currentScript,plate=shrine.querySelector(".temple-shot");
+ // The neutral pseudo-element stays exactly where and how the approved art
+ // already paints it. Set vars on its own CSS rule, not on the figure or
+ // a second clipped/composited layer. If the exact rule is unavailable, fail
+ // closed to the literal original neutral gradient.
+ function getFadeRule(){
+  try{
+   const sheet=document.getElementById("living-light-ritual-polish")?.sheet;
+   const matches=[...(sheet?.cssRules||[])].filter(rule=>rule.selectorText==="html:not([data-clear]) #darshan .temple-shot::after"&&rule.style);
+   return matches.length===1?matches[0]:null;
+  }catch{return null;}
+ }
+ const fadeRule=getFadeRule();
+ if(script?.src&&plate&&fadeRule){
+  const base=new URL("../assets/panchang/",script.src),forced=matchMedia("(forced-colors: active)"),data=matchMedia("(prefers-reduced-data: reduce)");
+  let request=0,modules;
+  const eligible=()=>root.dataset.roomActive==="darshan"&&!shrine.hidden&&!document.hidden&&!forced.matches&&!data.matches&&!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")&&!root.matches(".abp-hc,[data-clear]");
+  function clear(){
+   delete plate.dataset.heroSeason;
+   if(fadeRule.style.getPropertyValue("--darshan-season-fade-mid"))fadeRule.style.removeProperty("--darshan-season-fade-mid");
+   if(fadeRule.style.getPropertyValue("--darshan-season-fade-end"))fadeRule.style.removeProperty("--darshan-season-fade-end");
+  }
+  async function refresh(){
+   const seq=++request;
+   if(!eligible()){clear();return;}
+   try{
+    const [season,settings]=await(modules??=Promise.all([import(new URL("hero-season-state.mjs",base)),import(new URL("settings.mjs",base))]).catch(()=>[null,null]));
+    if(seq!==request||!eligible())return;
+    const state=season?.getHeroSeasonState(new Date(),settings?.loadSettings().location);
+    if(!state||state.id==="neutral"){clear();return;}
+    const shade=(rgb,alpha="")=>"#"+rgb.map((v,i)=>Math.max(0,Math.min(255,Math.round(v*state.ambient[i]))).toString(16).padStart(2,"0")).join("")+alpha;
+    const mid=shade([17,38,65],"1c"),end=shade([20,42,69]);
+    if(fadeRule.style.getPropertyValue("--darshan-season-fade-mid")!==mid)fadeRule.style.setProperty("--darshan-season-fade-mid",mid);
+    if(fadeRule.style.getPropertyValue("--darshan-season-fade-end")!==end)fadeRule.style.setProperty("--darshan-season-fade-end",end);
+    plate.dataset.heroSeason=state.id;
+   }catch{if(seq===request)clear();}
+  }
+  new MutationObserver(refresh).observe(root,{attributeFilter:["data-room-active","data-clear","class"]});
+  for(const q of [forced,data])q.addEventListener("change",refresh);
+  navigator.connection?.addEventListener("change",refresh);document.addEventListener("visibilitychange",refresh);
+  addEventListener("abp:panchang-settings-change",refresh);addEventListener("pageshow",refresh);refresh();
+ }
+}
+

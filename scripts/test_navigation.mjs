@@ -301,6 +301,63 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (shots) await page.screenshot({path:path.join(shots, `section-pager-${width}.png`)});
   }
+  // Exercise the real delegated Top link after replacing a Material route.
+  await page.goto(base + boundary[0]);
+  await page.evaluate(()=>{window.__dhcPagerDocumentWitness="same-document"});
+  const beforeBoundary=page.url();
+  const prior=await page.locator('.abp-pager__p').getAttribute('href');
+  assert.notEqual(new URL(prior,page.url()).pathname,new URL(beforeBoundary).pathname);
+  await page.locator('.abp-pager__p').click();
+  await page.waitForURL('**' + prior);
+  assert.equal(await page.evaluate(()=>window.__dhcPagerDocumentWitness),"same-document","Pager uses the retained document after instant navigation");
+  for (const [width,reduced,still,method,behavior] of [[320,'reduce',false,'keyboard','auto'],[1440,'no-preference',true,'click','auto'],[1440,'no-preference',false,'click','smooth']]) {
+    await page.setViewportSize({width,height:900});
+    await page.emulateMedia({reducedMotion:reduced});
+    await page.evaluate(still=>{
+      document.documentElement.classList.toggle("abp-still",still);
+      window.__dhcPagerScroll=[];
+      window.__dhcPagerPushes=0;
+      window.__dhcPagerOriginalPush ||= history.pushState.bind(history);
+      history.pushState=(...args)=>{
+        window.__dhcPagerPushes++;
+        return window.__dhcPagerOriginalPush(...args);
+      };
+      window.__dhcPagerOriginalScroll ||= window.scrollTo.bind(window);
+      window.scrollTo=(...args)=>{
+        if (args[0]?.top===0) window.__dhcPagerScroll.push(args[0].behavior);
+        return window.__dhcPagerOriginalScroll(...args);
+      };
+    },still);
+    const top=page.locator('.abp-pager__top');
+    assert.equal(await top.getAttribute('href'),'#');
+    assert.equal(await top.getAttribute('onclick'),null);
+    await top.scrollIntoViewIfNeeded();
+    const routeBefore=new URL(page.url());
+    if(method==='keyboard'){await top.focus();await page.keyboard.press('Enter');}
+    else await top.click();
+    await page.waitForFunction(()=>scrollY<=1);
+    assert.equal(await page.locator('.md-content h1').evaluate(h=>document.activeElement===h),true,"Top returns focus to the content heading");
+    assert.ok(await page.evaluate(expected=>window.__dhcPagerScroll.includes(expected),behavior),"Top respects the actual motion setting");
+    assert.equal(new URL(page.url()).pathname,routeBefore.pathname);
+    assert.equal(new URL(page.url()).search,routeBefore.search);
+    assert.equal(await page.evaluate(()=>window.__dhcPagerDocumentWitness),"same-document","Top does not reload the retained document");
+    assert.equal(await page.evaluate(()=>window.__dhcPagerPushes),0,"Top does not trigger Material history navigation");
+  }
+  await page.evaluate(()=>{
+    window.scrollTo=window.__dhcPagerOriginalScroll;history.pushState=window.__dhcPagerOriginalPush;
+    delete window.__dhcPagerOriginalScroll;delete window.__dhcPagerScroll;delete window.__dhcPagerOriginalPush;delete window.__dhcPagerPushes;
+  });
+  const nativeTop=await browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false,serviceWorkers:'block'});
+  await nativeTop.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await nativeTop.goto(base + middle[0]);
+  const nativeLink=nativeTop.locator('.abp-pager__top');
+  assert.equal(await nativeLink.getAttribute('href'),'#');
+  assert.equal(await nativeLink.getAttribute('onclick'),null);
+  await nativeLink.scrollIntoViewIfNeeded();
+  await nativeLink.click();
+  await nativeTop.waitForFunction(()=>scrollY<=1);
+  await nativeTop.close();
+  console.log('PASS delegated Back-to-top: retained route, keyboard, motion, focus and native no-JavaScript link');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

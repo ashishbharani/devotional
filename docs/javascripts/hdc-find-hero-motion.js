@@ -12,6 +12,7 @@ const canMove=()=>canGrade()&&!reduce.matches&&!root.matches("[data-still],[data
 const findArt=()=>document.querySelector(".sc-room-gateway.sc-room-discovery .sc-rail-art")||(location.hash==="#find"?document.querySelector("#find .feature-art"):null);
  const roomUniforms=`
    uniform float roomDay,dayNeutral,moonLight,motionAmount;
+   uniform vec3 seasonAmbient;
    vec3 readingLight(vec3 rgb,float lamp){
     float warm=max(0.,rgb.r-rgb.b);
     vec3 neutral=rgb+vec3(-.18,.09,.33)*warm*dayNeutral;
@@ -83,7 +84,11 @@ const findArt=()=>document.querySelector(".sc-room-gateway.sc-room-discovery .sc
     day*=vec3(1.+.06*dayNeutral,1.+.08*dayNeutral,1.+.10*dayNeutral);
     vec3 night=rgb*mix(vec3(.55,.68,.96),vec3(.77,.69,.61),brass);
     night*=vec3(1.+.015*moonLight,1.+.025*moonLight,1.+.05*moonLight);
-    gl_FragColor=vec4(mix(night,day,roomDay),motionAmount>.5?mask:1.);
+    // A season-inspired ambient cast on navy velvet only, not the brass dial.
+     float cloth=(1.-smoothstep(.11,.17,p.x))*smoothstep(.015,.09,base.b-base.r);
+     vec3 lit=mix(night,day,roomDay);
+     lit*=mix(vec3(1.),seasonAmbient,cloth);
+     gl_FragColor=vec4(lit,motionAmount>.5?mask:1.);
    }
   `;
 
@@ -105,9 +110,9 @@ function makeTexture(canvas,image,moving,fullWidth=canvas.width,rect=[0,0,1,1]){
  if(width<image.naturalWidth){const small=document.createElement("canvas");small.width=width;small.height=Math.round(width*image.naturalHeight/image.naturalWidth);const c=small.getContext("2d");c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(image,0,0,small.width,small.height);source=small;}
  const sw=source.naturalWidth||source.width,sh=source.naturalHeight||source.height;
  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source)}catch{return null}
- const uniform=name=>gl.getUniformLocation(program,name),phase=uniform("phase"),day=uniform("roomDay"),neutral=uniform("dayNeutral"),moon=uniform("moonLight"),motion=uniform("motionAmount"),texel=uniform("dialTexel");
+ const uniform=name=>gl.getUniformLocation(program,name),phase=uniform("phase"),day=uniform("roomDay"),neutral=uniform("dayNeutral"),moon=uniform("moonLight"),seasonAmbient=uniform("seasonAmbient"),motion=uniform("motionAmount"),texel=uniform("dialTexel");
  gl.uniform4f(uniform("sourceRect"),...rect);gl.clearColor(0,0,0,0);
- return {draw(t,sky){if(gl.isContextLost()||!sky)return false;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(phase,(t%12)*tau/12);gl.uniform1f(day,sky.daylight);gl.uniform1f(neutral,sky.highDay);gl.uniform1f(moon,sky.moonLight);gl.uniform1f(motion,moving?1:0);gl.uniform2f(texel,1/sw,1/sh);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag)}};
+ return {draw(t,sky){if(gl.isContextLost()||!sky)return false;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(phase,(t%12)*tau/12);gl.uniform1f(day,sky.daylight);gl.uniform1f(neutral,sky.highDay);gl.uniform1f(moon,sky.moonLight);gl.uniform1f(motion,moving?1:0);gl.uniform3fv(seasonAmbient,sky.season?.ambient||[1,1,1]);gl.uniform2f(texel,1/sw,1/sh);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag)}};
 }
 let art=null,record=null,skyPromise=null,observer=null,ro=null,timer=0,frame=0,last=0,start=null,slowUntil=0,average=0;
 const loadImage=url=>new Promise((resolve,reject)=>{const img=new Image();img.decoding="async";img.onload=()=>resolve(img);img.onerror=reject;img.src=url});
@@ -134,9 +139,10 @@ function animate(now){frame=0;const r=record;if(!r||!active(r)||!canMove()||!r.m
 function begin(){if(!frame&&record?.moving&&record.sky&&active(record)&&canMove())frame=requestAnimationFrame(animate);else if(!canMove())stop();}
 async function refreshSky(r){if(!active(r))return;const now=new Date(),key=Math.floor(now.getTime()/60000);if(r.skyKey===key)return;r.skyKey=key;
  try{const mod=await(skyPromise??=import(new URL("assets/panchang/hero-sky-state.mjs",base)).catch(e=>{skyPromise=null;throw e}));
-  const sky=mod.getLocalSkyState(now);if(!active(r)||r.skyKey!==key)return;
+  const where=mod.getSiteLocation(),sky=mod.getLocalSkyState(now,where);
+  const season=await mod.getIllustrativeHeroSeason?.(now,where);if(!active(r)||r.skyKey!==key)return;
   const moonLight=sky.moonAbove?sky.phaseFraction*Math.max(0,Math.sin(sky.moonAltitude*Math.PI/180))*(1-sky.daylight):0;
-  r.sky={...sky,moonLight};r.art.dataset.findSky=sky.name;r.art.dataset.findSunAltitude=String(sky.sunAltitude);r.grade.hidden=!(r.fixed?.draw(0,r.sky)||false);begin();
+  r.sky={...sky,moonLight,season};r.art.dataset.heroSeason=season?.id||"neutral";r.art.dataset.findSky=sky.name;r.art.dataset.findSunAltitude=String(sky.sunAltitude);r.grade.hidden=!(r.fixed?.draw(0,r.sky)||false);begin();
  }catch{if(r===record){r.sky=null;r.grade.hidden=true;r.dial.hidden=true;stop();}}}
 function chooseSource(r,box){
  if(r.image)return r.image.naturalWidth?Promise.resolve(r.image):new Promise((resolve,reject)=>{r.image.addEventListener("load",()=>resolve(r.image),{once:true});r.image.addEventListener("error",reject,{once:true});});
@@ -164,7 +170,7 @@ async function sync(){const r=record;if(!r)return;if(!active(r)){stop();if(lowDa
   refreshSky(r);begin();
  }catch{r.grade.hidden=true;r.dial.hidden=true;stop();}
 }
-function unmount(){stop();observer?.disconnect();ro?.disconnect();clearInterval(timer);timer=0;if(record){record.fixed?.dispose();record.moving?.dispose();record.grade.remove();record.dial.remove();record.art.removeAttribute("data-find-hero");record=null;}}
+function unmount(){stop();observer?.disconnect();ro?.disconnect();clearInterval(timer);timer=0;if(record){record.fixed?.dispose();record.moving?.dispose();record.grade.remove();record.dial.remove();record.art.removeAttribute("data-find-hero");record.art.removeAttribute("data-hero-season");record=null;}}
 function mount(){const el=findArt();if(el===art&&record){sync();return}unmount();art=el;if(!el||!canGrade())return;
  const image=el.querySelector("img")||null,grade=document.createElement("canvas"),dial=document.createElement("canvas");grade.className="hdc-find-hero-grade";dial.className="hdc-find-hero-dial";grade.hidden=dial.hidden=true;grade.setAttribute("aria-hidden","true");dial.setAttribute("aria-hidden","true");el.dataset.findHero="";el.append(grade,dial);
  record={art:el,image,grade,dial,visible:false,request:0};observer=new IntersectionObserver(entries=>{if(record?.art===el){record.visible=entries.some(e=>e.isIntersecting);sync()}},{threshold:.05});observer.observe(el);ro=new ResizeObserver(sync);ro.observe(el);if(image)ro.observe(image);timer=setInterval(()=>{if(record&&active(record))refreshSky(record)},60000);}
