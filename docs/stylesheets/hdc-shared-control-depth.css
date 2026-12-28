@@ -1,0 +1,101 @@
+/* Shared jewel-depth scale: tactile controls without route or artwork changes. */
+@media screen and (forced-colors:none) {
+ html[data-living-light-home][data-tone]:not([data-clear]) header.taskbar nav.tabs,
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.ll-primary-rail,.hdc-bottom-navigation.ll-mobile-rooms) {
+   --hdc-control-rest:linear-gradient(180deg,#294966,#172f4c);
+   --hdc-control-active:linear-gradient(180deg,#41698c,#25496d);
+   --hdc-control-rest-depth:inset 0 1px #a7c0d92d,inset 0 -1px #071b3280,0 2px 0 #081b34a0,0 3px 5px #08172c40;
+   --hdc-control-active-depth:inset 0 1px #e6c58d99,inset 0 -1px #b68d5899,0 2px 0 #101e31,0 4px 7px #07182c55;
+ }
+ html[data-living-light-home][data-tone]:not([data-clear]) header.taskbar nav.tabs a:not([aria-current]),
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-primary-rail a:not([aria-current]),
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation.ll-mobile-rooms>a:not(.is-active):not([aria-current]){
+   background:var(--hdc-control-rest);color:#e7eff9;border-color:#829bb64d;border-radius:.42rem;
+   box-shadow:var(--hdc-control-rest-depth);
+ }
+ html[data-living-light-home][data-tone]:not([data-clear]) header.taskbar nav.tabs a[aria-current],
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-primary-rail a[aria-current],
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation.ll-mobile-rooms>a:is(.is-active,[aria-current]){
+   background:var(--hdc-control-active);color:#fff0d5;border-color:#c0a16b;border-radius:.42rem;
+   box-shadow:var(--hdc-control-active-depth);font-weight:750;
+ }
+ /* Same tactile finish for actual segmented tabs and action buttons, not hyperlinks or breadcrumbs. */
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-light"] .md-typeset :is(.eph-tabs button:not([aria-selected="true"]),.hdc-practice-controls button:not(:disabled,.abp-btn--danger,[data-danger],[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]),.hdc-gita-picker button:not(:disabled,[aria-disabled="true"]),.abp-japa__preset:not([aria-pressed="true"]),.dhc-deity-pagination>button:not(:disabled,[aria-disabled="true"])) {
+   background:linear-gradient(180deg,#dbe7f2,#bbd0e3);color:#152b43;border-color:#6e8aa6;
+   box-shadow:inset 0 1px #e8f2ff9c,inset 0 -1px #7891a880,0 2px 0 #66809b,0 4px 6px #183b5632;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) body[data-md-color-scheme="abp-dark"] .md-typeset :is(.eph-tabs button:not([aria-selected="true"]),.hdc-practice-controls button:not(:disabled,.abp-btn--danger,[data-danger],[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]),.hdc-gita-picker button:not(:disabled,[aria-disabled="true"]),.abp-japa__preset:not([aria-pressed="true"]),.dhc-deity-pagination>button:not(:disabled,[aria-disabled="true"])) {
+   background:linear-gradient(180deg,#294966,#172f4c);color:#e7eff9;border-color:#829bb6;
+   box-shadow:inset 0 1px #a7c0d940,inset 0 -1px #071b3280,0 2px 0 #081b3490,0 3px 5px #08172c40;
+ }
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .md-typeset :is(.eph-tabs button[aria-selected="true"],.abp-japa__preset[aria-pressed="true"]) {
+   background:linear-gradient(180deg,#41698c,#25496d);color:#fff0d5;border-color:#c0a16b;
+   box-shadow:inset 0 1px #e6c58d99,inset 0 -2px #c3a16d,0 2px 0 #101e31,0 4px 7px #07182c55;
+ }
+
+ /* Retain state cues and focus outlines; no motion or extra white separator lines. */
+ html[data-living-light-home][data-tone]:not([data-clear]) header.taskbar nav.tabs a:not([aria-current]):is(:hover,:focus-visible),
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .ll-primary-rail a:not([aria-current]):is(:hover,:focus-visible),
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation.ll-mobile-rooms>a:not(.is-active):not([aria-current]):is(:hover,:focus-visible) {
+   background:linear-gradient(180deg,#365675,#203a56);color:#f8f3e7;
+   box-shadow:inset 0 1px #bfa57699,inset 0 -1px #071b3280,0 2px 0 #081b34a0,0 3px 5px #08172c40;
+ }
+ html[data-living-light-home][data-tone]:not([data-clear]) header.taskbar nav.tabs a:active,
+ html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) :is(.ll-primary-rail,.hdc-bottom-navigation.ll-mobile-rooms)>a:active {
+   box-shadow:inset 0 2px 3px #081b3480,inset 0 -1px #c5aa7766;
+ }
+}
+
+/* Layout-only alignment. Keep all artwork sizes, masks, animation layers and room routing intact. */
+@media(min-width:1200px){
+ html[data-living-light-home]:not([data-comfort=large],[data-comfort=largest]) .taskbar .nav-inner{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+  align-items:center;gap:clamp(.7rem,2vw,1.5rem);
+ }
+ html[data-living-light-home]:not([data-comfort=large],[data-comfort=largest]) .taskbar .brand{
+  grid-column:1;grid-row:1;justify-self:start;min-width:0;max-width:100%;white-space:normal;
+ }
+ html[data-living-light-home]:not([data-comfort=large],[data-comfort=largest]) header.taskbar nav.tabs{
+  grid-column:2;grid-row:1;justify-self:center;
+ }
+ html[data-living-light-home]:not([data-comfort=large],[data-comfort=largest]) .taskbar .ll-home-utilities{
+  grid-column:3;grid-row:1;justify-self:end;max-width:100%;margin:0;flex-wrap:wrap;justify-content:flex-end;
+ }
+}
+@media(min-width:1200px){
+ html[data-living-light-home][data-comfort=large] .taskbar .nav-inner{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .55rem;min-height:0;padding:.4rem 0;align-items:center;
+ }
+ html[data-living-light-home][data-comfort=large] .taskbar .brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;min-height:44px;white-space:normal}
+ html[data-living-light-home][data-comfort=large] .taskbar .ll-home-utilities{grid-column:2;grid-row:1;min-width:0;max-width:100%;justify-self:end;flex-wrap:wrap;margin:0;gap:.3rem}
+ html[data-living-light-home][data-comfort=large] header.taskbar nav.tabs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;min-width:0;gap:.3rem}
+ html[data-living-light-home][data-comfort=large] header.taskbar nav.tabs a{min-width:0;min-height:44px;white-space:normal;padding:.35rem .3rem}
+ html[data-living-light-home][data-comfort=large] header.taskbar nav.tabs .track{display:none}
+}
+html[data-living-light-home] #darshan .temple-copy > .shared-view{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-block:.25rem;margin-inline-end:.5rem}
+html[data-living-light-home] #darshan .temple-copy > .shared-view .action{max-inline-size:100%;white-space:normal;text-align:center}
+@media(min-width:761px){
+ html[data-living-light-home] #darshan .ritual-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ html[data-living-light-home] #darshan .ritual-controls .action{min-width:0;white-space:normal;justify-content:center;text-align:center}
+}
+@media(max-width:760px){
+ html[data-living-light-home] #darshan .temple-copy > .shared-view{display:flex;justify-content:center;margin-inline:0;margin-block:.15rem}
+}
+html[data-living-light-home] #welcome nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+html[data-living-light-home] #welcome nav .action{min-width:0;text-align:center;justify-content:center;overflow-wrap:anywhere}
+html[data-living-light-home] #reader .reader-entry-actions{justify-content:center;align-items:stretch}
+html[data-living-light-home] #reader .reader-entry-actions .action{min-width:0;text-align:center;justify-content:center;overflow-wrap:anywhere}
+@media(max-width:620px){
+ html[data-living-light-home] #reader .reader-entry-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ html[data-living-light-home] #reader .reader-entry-actions .action{width:100%}
+}
+
+
+/* Inner desktop rail centers independently of the adjacent menu control. */
+@media (min-width:1200px) and (min-height:600px),(min-width:1200px) and (not (any-pointer:coarse)) {
+ html:not(.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .ll-nav-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42rem) minmax(0,1fr);align-items:center;gap:.45rem;}
+ html:not(.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .ll-nav-row>.ll-primary-rail{grid-column:2;grid-row:1;width:100%;min-width:0;justify-self:center;}
+ html:not(.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .ll-nav-row>.abp-menu-toggle{grid-column:3;grid-row:1;justify-self:end;min-width:44px;max-width:100%;white-space:normal;}
+}
+
+@media screen and (forced-colors:none){html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation.ll-mobile-rooms>a:not(.is-active):not([aria-current]),html:not(.abp-hc):has(meta[name="hdc-cinematic-review"]) .hdc-bottom-navigation.ll-mobile-rooms>a:is(.is-active,[aria-current]){border-inline-start-color:transparent;border-inline-end-color:transparent;}}
