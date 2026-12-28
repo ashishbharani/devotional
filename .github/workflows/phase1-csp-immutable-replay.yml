@@ -1,18 +1,18 @@
-name: Exact immutable Phase 1 script CSP guest replay (no build or publication)
+name: Exact immutable Phase 1 remaining guest and static SRI qualification (no build or publication)
 on:
   push:
-    branches: ['test/phase1-csp-immutable-replay-29dec']
+    branches: ['test/phase1-csp-immutable-pager-sri-29dec']
     paths: ['.github/workflows/phase1-csp-immutable-replay.yml']
 permissions:
   contents: read
   actions: read
 jobs:
   replay:
-    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-csp-immutable-replay-29dec'
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-csp-immutable-pager-sri-29dec'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
-      EXPECTED_WRAPPER_BASE: 2eb3c025d63d39ab3bf4f72df19aa5035702f50d
+      EXPECTED_WRAPPER_BASE: bfd2b3bf9f53e072febc4a33bf06d4ff4de50371
       HDC_CSP_REVIEWED: scripts/csp_nobuild_reviewed.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -26,11 +26,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$EXPECTED_WRAPPER_BASE"
           git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/csp-scope.txt"
-          printf '%s\n' .github/workflows/phase1-csp-immutable-replay.yml scripts/csp_nobuild_browser.mjs scripts/csp_nobuild_extract.py scripts/csp_nobuild_metadata.py scripts/csp_nobuild_reviewed.json scripts/csp_nobuild_static.py | LC_ALL=C sort | diff - "$RUNNER_TEMP/csp-scope.txt"
+          printf '%s\n' .github/workflows/phase1-csp-immutable-replay.yml scripts/csp_nobuild_browser.mjs scripts/csp_nobuild_sri_loopback.mjs | LC_ALL=C sort | diff - "$RUNNER_TEMP/csp-scope.txt"
           test "$(git hash-object scripts/csp_nobuild_metadata.py)" = 04cf962e1de58fcac65b8d902050c4c00fc0e4c4
           test "$(git hash-object scripts/csp_nobuild_extract.py)" = 28c3fe63c167e2fdb81ef7f7d135cc2bb18f4d60
           test "$(git hash-object scripts/csp_nobuild_static.py)" = c4a628d88dfb4e97a6a42c748e80e31b1c0ed871
-          test "$(git hash-object scripts/csp_nobuild_browser.mjs)" = 0538756048b323e5c8df34828e275a5cd8c87d57
+          test "$(git hash-object scripts/csp_nobuild_browser.mjs)" = 2b326f3fb3afa88d4f4bc1d5b7e09bd3074a340a
+          test "$(git hash-object scripts/csp_nobuild_sri_loopback.mjs)" = 7a98d9bee4453f893a330446b3cd046841d1d08c
           test "$(git hash-object scripts/csp_nobuild_reviewed.json)" = e54e385a5cde11de07862a907e3c5254953ab7f6
           test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
           test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
@@ -80,42 +81,37 @@ jobs:
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm exec playwright install --with-deps chromium
           node --check scripts/csp_nobuild_browser.mjs
+          node --check scripts/csp_nobuild_sri_loopback.mjs
           node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
-      - name: Report-only same-origin policy representative guests and synthetic
+      - name: Record prior actual security failure (not resolved or retried)
+        run: |
+          set -euo pipefail
+          printf '%s\n' '{"priorRun":52379767362,"priorJob":162016992886,"pathRedirectGate":"FAILED","offProjectRedirectRequestObserved":true,"executionObservedInPriorHarness":false,"sitewideEnforcementQualified":false}' | tee work/phase1-csp/prior-path-negative.json
+      - name: Remaining representative report-only guest routes and native Top
         if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
         run: |
           set -euo pipefail
-          HDC_CSP_MODE=union-report node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-report.jsonl
-      - name: Enforcing isolated same-origin policy representative guests and synthetic
+          HDC_CSP_REMAINING_ONLY=1 HDC_CSP_MODE=union-report node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-report-remaining.jsonl
+      - name: Remaining representative enforcing same-origin guest routes and native Top
         if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
         run: |
           set -euo pipefail
-          HDC_CSP_MODE=union-enforce node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-enforce.jsonl
-      - name: Exact direct path and same-host redirect negative probes
+          HDC_CSP_REMAINING_ONLY=1 HDC_CSP_MODE=union-enforce node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-enforce-remaining.jsonl
+      - name: Remaining path-policy guest compatibility only (not request isolation)
         if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
         run: |
           set -euo pipefail
-          HDC_CSP_MODE=path-enforce node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/path-enforce.jsonl
-      - name: Separate project-path guest compatibility
+          HDC_CSP_REMAINING_ONLY=1 HDC_CSP_MODE=path-guest node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/path-guest-remaining.jsonl
+      - name: Exact Recitation static SRI and real loopback redirect alternatives
         if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
         run: |
           set -euo pipefail
-          HDC_CSP_MODE=path-guest node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/path-guest.jsonl
-      - name: Synthetic narrow Wasm exception only
-        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
-        run: |
-          set -euo pipefail
-          HDC_CSP_MODE=wasm-synthetic node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/wasm-synthetic.jsonl
-      - name: Synthetic returning scope and sign-in failure using exact mock SDK
-        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
-        run: |
-          set -euo pipefail
-          HDC_CSP_MODE=firebase-mock node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/firebase-mock.jsonl
+          node scripts/csp_nobuild_sri_loopback.mjs | tee work/phase1-csp/sri-loopback.jsonl
       - name: Preserve bounded redacted test receipts only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: phase1-csp-immutable-replay-evidence
+          name: phase1-csp-immutable-pager-sri-evidence
           path: work/phase1-csp
           retention-days: 1
           if-no-files-found: warn

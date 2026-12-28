@@ -18,6 +18,7 @@ const literalBody='\n    window.addEventListener("popstate", function (event) { 
 assert.equal(B64(literalBody),reviewed.sharedMaterialStatic[0]);
 const runMode=process.env.HDC_CSP_MODE||"union-report";assert(["union-report","union-enforce","path-enforce","path-guest","wasm-synthetic","firebase-mock"].includes(runMode));
 const mode=runMode==="union-report"?"report":"enforce",project=runMode==="path-enforce"||runMode==="path-guest",wasm=runMode==="wasm-synthetic";
+const remaining=process.env.HDC_CSP_REMAINING_ONLY==="1";if(remaining)assert(["union-report","union-enforce","path-guest"].includes(runMode),"remaining guest scope only");
 const headerKey=mode==="report"?"Content-Security-Policy-Report-Only":"Content-Security-Policy";
 const firebaseURLs=["firebase-app.js","firebase-auth.js","firebase-firestore.js"].map(x=>"https://www.gstatic.com/firebasejs/12.19.0/"+x);
 const policy=["base-uri 'self'","object-src 'none'","form-action 'self'","script-src "+[project?BASE:"'self'",...reviewed.reviewed.map(x=>"'sha256-"+x.hash+"'"),...(wasm?["'wasm-unsafe-eval'"]:[]),...(runMode==="firebase-mock"?firebaseURLs:[])].join(" "),"script-src-attr 'none'"].join("; ");
@@ -105,6 +106,14 @@ async function synthetic(){
   assert.deepEqual(x.routeErrors,[]);assert.deepEqual(x.errors,[]);
  }finally{await x.c.close()}
 }
+async function nativePagerTarget(p,top){
+ const href=await top.getAttribute("href"),old=p.url(),expected=old.split("#")[0]+"#";
+ assert(href&&href.endsWith("#"),"native Top must target empty fragment");
+ assert.equal(new URL(href,old).href,expected,"Top target must remain exact document");
+ assert.equal(await top.evaluate(a=>a.href),expected,"browser resolved Top target");
+ assert.equal(await top.getAttribute("onclick"),null,"native Top has no inline handler");
+ return {old,expected,documentTime:await p.evaluate(()=>performance.timeOrigin)};
+}
 async function direct(route,marker,{width=390,season=false,compute=false,pager=false}={}){
  const x=await context({width}),{p}=x;
  try{
@@ -112,7 +121,12 @@ async function direct(route,marker,{width=390,season=false,compute=false,pager=f
   await p.locator(marker).first().waitFor({state:"visible",timeout:60000});
   if(season)await p.waitForFunction(()=>performance.getEntriesByType("resource").some(e=>e.name.endsWith("/javascripts/hdc-seasonal-layer.mjs")));
   if(compute)await p.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready",null,{timeout:60000});
-  if(pager){const top=p.locator(".abp-pager__top").last();assert.equal(await top.getAttribute("href"),"#");assert.equal(await top.getAttribute("onclick"),null);const old=p.url();await top.scrollIntoViewIfNeeded();await top.click();await p.waitForFunction(()=>scrollY<=1&&document.activeElement===document.querySelector(".md-content h1"));assert.equal(p.url(),old)}
+  if(pager){
+    const top=p.locator(".abp-pager__top").last(),w=await nativePagerTarget(p,top);
+    await top.scrollIntoViewIfNeeded();assert(await p.evaluate(()=>scrollY>1),"Top precondition: scrolled page");
+    await top.click();await p.waitForFunction(()=>scrollY<=1&&document.activeElement===document.querySelector(".md-content h1"));
+    assert.equal(p.url(),w.old,"JS Top preserves exact route/hash");assert.equal(await p.evaluate(()=>performance.timeOrigin),w.documentTime,"JS Top same document");
+   }
   checked(x,route);console.log(JSON.stringify({kind:"guest",route,width,seasonModule:season,compute,pager,documents:x.docs,violations:x.events.length,requests:x.req.length}));
  }finally{await x.c.close()}
 }
@@ -155,8 +169,10 @@ async function standalone(){
 async function nativeNoJS(){
  const x=await context({js:false,width:320}),{p}=x;
  try{
-  await p.goto(BASE+"reader/bhagavad-gita/chapter-2/");const top=p.locator(".abp-pager__top").last();assert.equal(await top.getAttribute("href"),"#");assert.equal(await top.getAttribute("onclick"),null);
-  await top.scrollIntoViewIfNeeded();await top.click();await p.waitForFunction(()=>scrollY<=1);
+  await p.goto(BASE+"reader/bhagavad-gita/chapter-2/");const top=p.locator(".abp-pager__top").last(),w=await nativePagerTarget(p,top);
+  await top.scrollIntoViewIfNeeded();assert(await p.evaluate(()=>scrollY>1),"native Top precondition: scrolled page");
+  await top.click();await p.waitForFunction(()=>scrollY<=1);
+  assert.equal(p.url(),w.expected,"native fragment link target");assert.equal(await p.evaluate(()=>performance.timeOrigin),w.documentTime,"native Top same document");
   await p.goto(BASE+"full-site-tools.html");await p.waitForURL(BASE+"tools/");
   checked(x,"native no-JS");console.log(JSON.stringify({kind:"native-no-JS",pager:true,legacyRedirect:true}));
  }finally{await x.c.close()}
@@ -177,16 +193,16 @@ try{
  browser=await chromium.launch({args:["--disable-background-networking","--disable-dev-shm-usage"],proxy:{server:"http://127.0.0.1:1"}});
  if(runMode==="firebase-mock")await firebaseMock();
  else{
-  if(runMode!=="path-guest")await synthetic();if(runMode!=="wasm-synthetic"){
-   await nav();
+  if(!remaining&&runMode!=="path-guest")await synthetic();if(runMode!=="wasm-synthetic"){
+   if(!remaining)await nav();
    for(const [route,marker,opts] of [
     ["#welcome","#welcome",{season:true}],["#darshan","#darshan",{season:true}],["find/","#abp-q",{season:true}],["library/","#hdc-library-query",{season:true}],
     ["reader/","[data-reader-edition]",{season:true}],["panchang/",".hdc-panchang-glance",{season:true,compute:true}],["tools/",".dhc-chamber-art",{season:true}],
     ["tools/indian-ephemeris/",".eph-table--instant",{}],["categories/01-deities-sub-deities-and-divine-forms/","[data-deity-browser=category]",{pager:true}],
     ["reader/bhagavad-gita/chapter-2/",".md-content h1",{pager:true}],["tools/art-gallery/durga/","figure.dhc-art-view",{}],["legal/privacy/",".md-content h1",{}]
-   ])await direct(route,marker,opts);
+   ].slice(remaining?8:0))await direct(route,marker,opts);
    await direct("find/","#abp-q",{width:1440,season:true});await direct("library/","#hdc-library-query",{width:320,season:true});await standalone();await nativeNoJS();
   }
  }
 }finally{await browser?.close()}
-console.log(JSON.stringify({candidateOnly:true,commit:COMMIT,mode:runMode,passed:true,notReleaseQualification:true}));
+console.log(JSON.stringify({candidateOnly:true,commit:COMMIT,mode:runMode,remainingRepresentativeOnly:remaining,priorPathRedirectGate:"FAILED; no request-isolation claim",passed:true,notReleaseQualification:true}));
