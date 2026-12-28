@@ -1,0 +1,39 @@
+name: No-publish exact sharded release qualification
+on:
+  push:
+    branches: ['test/phase3-sharded-release-ed8fa344-20261228']
+    paths: ['.github/workflows/phase3-sharded-qualification.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase3-sharded-release-ed8fa344-no-publish
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase3-sharded-release-ed8fa344-20261228'
+    uses: ./.github/workflows/release-artifact-qualification.yml
+  verify-no-publish:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase3-sharded-release-ed8fa344-20261228'
+    needs: qualify
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact release checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pages-release-witnesses-${{ github.sha }}
+          path: ${{ runner.temp }}/pages-release-evidence
+      - name: Confirm exact same-run artifact identity without deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_NAME: ${{ needs.qualify.outputs.pages_artifact_name }}
+        run: python scripts/pages_catalogue_provenance.py preflight "${RUNNER_TEMP}/pages-release-evidence/pages-catalogue-receipt.json"
