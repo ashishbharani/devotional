@@ -7,6 +7,30 @@ await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:4318/devotional/';
 const labels=['Darshan','Find','Library','Reader','Panchang','Tools'];
+
+async function assertPrimaryHomeDarshan(page, label){
+ const rail=page.locator('nav:is(.ll-primary-rail,.ll-mobile-rooms):visible');
+ const home=page.locator('.hdc-header :is(.md-logo,.hdc-brand-home):visible');
+ assert.equal(await rail.count(),1,label+' one visible primary rail');
+ assert.equal(await home.count(),1,label+' one visible Home brand target');
+ assert.deepEqual(await rail.locator('a').evaluateAll(xs=>xs.map(x=>x.dataset.livingRoom)),['darshan','find','library','reader','panchang','tools'],label+' six consistent destinations');
+ const darshan=rail.locator('a[data-living-room="darshan"]');
+ for(const [target,href] of [[home,root],[darshan,root+'#darshan']]){
+  assert.ok(await target.isVisible(),label+' visible '+href);
+  assert.equal(new URL(await target.getAttribute('href'),page.url()).href,href);
+  assert.equal(await target.getAttribute('target'),'_self');
+  await target.scrollIntoViewIfNeeded();
+  const box=await target.boundingBox();
+  assert.ok(box&&box.width>=43.5&&box.height>=43.5,label+' 44px target '+JSON.stringify(box));
+  assert.ok(await target.evaluate(e=>{const b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return hit===e||e.contains(hit);}),label+' unobscured target '+href);
+ }
+ const menu=page.locator('.abp-menu-toggle:visible');
+ if(await menu.isVisible()){
+  const [h,m]=await Promise.all([home.boundingBox(),menu.boundingBox()]);
+  assert.ok(h.x+h.width<=m.x+.5||m.x+m.width<=h.x+.5||h.y+h.height<=m.y+.5||m.y+m.height<=h.y+.5,label+' Home/menus do not overlap');
+ }
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' no horizontal overflow');
+}
 try{
  for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
@@ -32,7 +56,7 @@ try{
   for(const [route,active] of [['find/','Find'],['library/','Library'],['reader/','Reader'],['panchang/','Panchang'],['tools/','Tools'],['tools/puja-companion/','Tools'],['japa-counter/','Tools'],['reader/bhagavad-gita/chapter-2/','Reader']]){
    await p.goto(root+route);
    const nav=p.getByRole('navigation',{name:'Sanctuary navigation'});
-   const expected=width<1200?['Home','Find','Library','Reader','Panchang','Tools']:labels;
+   const expected=labels;
    assert.equal(await nav.count(),1,route+' exactly one visible primary navigation');
    assert.deepEqual(await nav.locator('a').allTextContents().then(xs=>xs.map(x=>x.trim())),expected,route);
    for(const word of expected){
@@ -40,6 +64,12 @@ try{
     assert.ok(await destination.locator('.hdc-icon').isVisible() &&
       await destination.getByText(word,{exact:true}).isVisible(),route+' '+word+' pairs a visible icon and word');
    }
+   const home=p.locator('.hdc-header :is(.md-logo,.hdc-brand-home):visible');
+   assert.equal(await home.count(),1,route+' one visible Home brand target');
+   assert.equal(new URL(await home.getAttribute('href'),p.url()).href,root);
+   assert.equal(await home.getAttribute('target'),'_self');
+   const homeBox=await home.boundingBox();assert(homeBox&&homeBox.width>=44-.5&&homeBox.height>=44-.5,route+' Home touch target');
+   assert.equal(new URL(await nav.getByRole('link',{name:'Darshan',exact:true}).getAttribute('href'),p.url()).href,root+'#darshan');
    assert.equal(await p.locator('#abp-navigation').isVisible(),false,route+' directory closed by default');
    assert.equal(await p.locator('nav.hdc-core-journey[aria-label="Explore Divine Hindu Cosmos"]').count(),0,route+' repeated core strip');
    assert.equal(await p.locator('.md-header__inner :is(.ll-header-sign-in,.abp-account-btn):visible').count(),1,route+' single header account control');
@@ -48,6 +78,16 @@ try{
    assert.ok(measured.every(h=>h>=44),route);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow');
   }
+  // Darshan has exactly the same direct target on every device. Home keeps
+  // its former direct navigation, using the logo/compact brand title.
+  await p.goto(root+'library/');
+  await p.getByRole('navigation',{name:'Sanctuary navigation'}).getByRole('link',{name:'Darshan',exact:true}).click();
+  await p.waitForURL(root+'#darshan');await p.locator('#darshan .sanctuary').waitFor({state:'visible'});
+  assert.equal(await p.locator('#welcome').isVisible(),false);
+  await p.goto(root+'library/');
+  await p.locator('.hdc-header :is(.md-logo,.hdc-brand-home):visible').click();
+  await p.waitForURL(root);await p.locator('#ghat-home-title').waitFor({state:'visible'});
+  assert.equal(await p.locator('#darshan').isVisible(),false);
   // Click actual links, not only fresh page loads: Material may replace
   // content without replacing the persistent rails.
   await p.goto(root+'reader/bhagavad-gita/chapter-2/');
@@ -60,6 +100,29 @@ try{
   await p.waitForURL(root+'reader/bhagavad-gita/chapter-2/');
   await p.waitForFunction(()=>document.querySelector('[data-living-room="reader"][aria-current="location"]'));
   assert.equal((await primary.locator('[aria-current]').innerText()).trim(),'Reader');
+  // The drawer and either primary rail must agree on room gateways, without
+  // intercepting direct canonical links or the active canonical page state.
+  for(const room of ['library','panchang']){
+   await p.goto(root+room+'/');
+   const canonical=p.getByRole('navigation',{name:'Sanctuary navigation'});
+   await p.waitForFunction(k=>[...document.querySelectorAll('[data-living-room="'+k+'"]')].some(a=>a.getClientRects().length&&a.hash==='#'+k),room);
+   assert.equal(await canonical.locator('[aria-current]').getAttribute('aria-current'),'page');
+   const expected=root+'#'+room;
+   assert.equal(await canonical.locator('[aria-current]').evaluate(a=>a.href),expected);
+   await p.getByRole('button',{name:'Open menu',exact:true}).click();
+   const drawer=p.locator('#abp-navigation');
+   // Some labels are longer than the tab words; use the exact preserved URI.
+   const exact=drawer.locator('a[data-hdc-gateway-canonical="'+root+room+'/"]');
+   assert(await exact.count()>0,room+' directory gateway');
+   const chosen=exact.first();
+   if(!await chosen.isVisible()){
+    const section=chosen.locator('xpath=ancestor::li[contains(@class,"abp-navigation__item")][1]/button');
+    await section.click();
+   }
+   assert.equal(await chosen.evaluate(a=>a.href),expected);
+   await chosen.click();await p.waitForURL(expected);
+   await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
+  }
   await p.goto(root+'tools/puja-companion/');
   await p.getByRole('navigation',{name:'Tool navigation'}).getByRole('link',{name:'All tools'}).click();
   await p.waitForURL(root+'tools/');
@@ -103,6 +166,67 @@ try{
   await ctx.close();
   console.log(`PASS ${width}px shared rail, active destinations, direct Tools, return and optional sign-in`);
  }
+
+ // Boundary matrix reuses one real document per input profile, exercising
+ // both sides of the logo and rail thresholds without rebuilding the site.
+ for(const [touch,height,widths] of [
+  [false,950,[320,350,351,360,375,380,381,390,414,430,600,768,820,1024,1199,1200,1280,1440,1920,2560]],
+  [true,390,[320,380,381,600,844,1024,1199,1200]],
+ ]){
+  const boundary=await browser.newContext({viewport:{width:widths[0],height},hasTouch:touch,isMobile:touch,serviceWorkers:'block',reducedMotion:'reduce'});
+  try{
+   await boundary.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+   const q=await boundary.newPage();await q.goto(root+'library/');
+   await q.waitForFunction(()=>window.abpI18n?.locales?.hi && document.querySelector('#abp-navigation[data-ready]'));
+   for(const width of widths){
+    await q.setViewportSize({width,height});
+    await q.evaluate(()=>document.fonts.ready);
+    await assertPrimaryHomeDarshan(q,`boundary ${width}x${height} ${touch?'touch':'mouse'}`);
+   }
+  }finally{await boundary.close();}
+ }
+ // 200% reflow-equivalent widths are CSS viewport sizes, not a claim of
+ // native browser zoom. Test real visual-viewport/pinch scaling separately.
+ const zoom=await browser.newContext({viewport:{width:640,height:950},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce',forcedColors:'active'});
+ try{
+  await zoom.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+  const q=await zoom.newPage();await q.goto(root+'library/');
+  await q.waitForFunction(()=>!!document.querySelector('#abp-navigation[data-ready]'));
+  await q.setViewportSize({width:320,height:475});
+  await assertPrimaryHomeDarshan(q,'320px 200% reflow-equivalent and forced colors');
+  await q.setViewportSize({width:640,height:950});
+  const cdp=await zoom.newCDPSession(q);
+  await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});
+  await q.waitForFunction(()=>window.visualViewport?.scale>=1.99);
+  assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'pinch-scale layout remains contained');
+  await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
+  await q.waitForFunction(()=>window.visualViewport?.scale<=1.01);
+  await assertPrimaryHomeDarshan(q,'restored pinch scale');
+ }finally{await zoom.close();}
+ // Boundary keyboard/touch journeys use actual visible brand and dock targets.
+ for(const [width,touch] of [[320,false],[380,true],[381,true],[1440,false]]){
+  const journey=await browser.newContext({viewport:{width,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block',reducedMotion:'reduce'});
+  try{
+   await journey.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+   const q=await journey.newPage();await q.goto(root+'library/');
+   await q.waitForFunction(()=>!!document.querySelector('#abp-navigation[data-ready]'));
+   await assertPrimaryHomeDarshan(q,`journey ${width}`);
+   const activate=async target=>{
+    if(touch)await target.tap();
+    else{await target.focus();assert.ok(await target.evaluate(e=>document.activeElement===e));await q.keyboard.press('Enter');}
+   };
+   await activate(q.getByRole('navigation',{name:'Sanctuary navigation'}).locator('a[data-living-room="darshan"]'));
+   await q.waitForURL(root+'#darshan');await q.locator('#darshan .sanctuary').waitFor({state:'visible'});
+   await q.goBack();await q.waitForURL(root+'library/');
+   await activate(q.locator('.hdc-header :is(.md-logo,.hdc-brand-home):visible'));
+   await q.waitForURL(root);await q.locator('#ghat-home-title').waitFor({state:'visible'});
+   assert.equal(await q.locator('#darshan').isVisible(),false);
+   await q.goBack();await q.waitForURL(root+'library/');
+   await q.goForward();await q.waitForURL(root);
+   await q.reload();await q.locator('#ghat-home-title').waitFor({state:'visible'});
+  }finally{await journey.close();}
+ }
+ console.log('PASS exact boundary rail and Home/Darshan geometry, touch/keyboard journeys, forced colors, reflow and pinch-scale restoration');
  // Real short landscape uses the same compact breakpoint with a coarse pointer.
  const landscape=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
  await landscape.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
@@ -118,7 +242,7 @@ try{
  console.log('PASS short landscape compact menu and focus return');
  // Each visible utility has readable localized words on touch layouts. The
  // native control remains the hit target, including at the largest text size.
- for(const [width,height] of [[320,850],[390,850],[768,850],[844,390]]){
+ for(const [width,height] of [[320,850],[350,850],[351,850],[375,850],[380,850],[381,850],[390,850],[768,850],[844,390]]){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
   await ctx.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
   const p=await ctx.newPage();await p.goto(root+'find/');
@@ -137,6 +261,7 @@ try{
      assert.ok(part.x>=hit.x-.5&&part.y>=hit.y-.5&&part.x+part.width<=hit.x+hit.width+.5&&part.y+part.height<=hit.y+hit.height+.5,`label inside target ${width}/${code}/${scale}/${key}: ${JSON.stringify({hit,part})}`);
      assert.ok(await label.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} no clipped label`);
     }
+    await assertPrimaryHomeDarshan(p,`${width} ${code} text=${scale}`);
     const signIn=p.locator('.md-header__inner .abp-account-btn:visible > span:last-child');
     assert.ok(await signIn.isVisible()&&await signIn.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} Sign in label remains readable`);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${code} overflow`);
@@ -194,6 +319,14 @@ try{
  }finally{await fontCtx.close();}
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:850}});
  const p=await ctx.newPage();
+ for(const room of ['library','panchang']){
+  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
+  const nav=p.getByRole('navigation',{name:'Sanctuary navigation'});
+  const link=nav.locator('a[data-living-room="'+room+'"]');
+  assert.equal(await link.evaluate(a=>a.href),root+room+'/');
+  await link.click();await p.waitForURL(root+room+'/');
+  assert(await p.locator(room==='library'?'[data-hdc-library]':'#abp-panchang-location-full').count());
+ }
  await p.goto(root+'reader/bhagavad-gita/chapter-2/');
  await p.getByRole('navigation',{name:'Sanctuary navigation'}).getByRole('link',{name:'Tools',exact:true}).click();
  await p.waitForURL(root+'tools/');
@@ -205,4 +338,17 @@ try{
  assert.equal(await p.locator('[data-account-panel-sign-in]').isVisible(),false);
  await ctx.close();
  console.log('PASS no-JS navigation and honest optional account fallback');
+ for(const width of [320,381]){
+  const staticCtx=await browser.newContext({javaScriptEnabled:false,viewport:{width,height:850},serviceWorkers:'block'});
+  try{
+   const q=await staticCtx.newPage();await q.goto(root+'library/');
+   const home=q.locator('.hdc-header :is(.md-logo,.hdc-brand-home):visible');
+   const darshan=q.locator('nav:is(.ll-primary-rail,.ll-mobile-rooms):visible a[data-living-room="darshan"]');
+   assert.equal(await home.count(),1);assert.equal(await darshan.count(),1);
+   assert.equal(new URL(await home.getAttribute('href'),q.url()).href,root);
+   assert.equal(new URL(await darshan.getAttribute('href'),q.url()).href,root+'#darshan');
+   await home.click();await q.waitForURL(root);
+  }finally{await staticCtx.close();}
+ }
+ console.log('PASS native no-JS compact Home action and direct Darshan anchor at logo boundary');
 }finally{await browser.close();server.kill();}

@@ -12,9 +12,14 @@ class Page(HTMLParser):
     def __init__(self, doc):
         super().__init__()
         self.on_rail = False
+        self.on_mobile = False
         self.rails = 0
+        self.mobile_rails = 0
         self.targets = []
+        self.mobile_targets = []
         self.current = 0
+        self.mobile_current = 0
+        self.home = []
         self.sign_in = []
         self.feed(doc)
 
@@ -24,7 +29,15 @@ class Page(HTMLParser):
         if tag == "nav" and "ll-primary-rail" in classes:
             self.on_rail = True
             self.rails += 1
+        if tag == "nav" and "ll-mobile-rooms" in classes:
+            self.on_mobile = True
+            self.mobile_rails += 1
         if tag == "a":
+            if self.on_mobile:
+                self.mobile_targets.append(a.get("href"))
+                self.mobile_current += a.get("aria-current") is not None
+            if "hdc-brand-home" in classes:
+                self.home.append(a.get("href"))
             if self.on_rail:
                 self.targets.append(a.get("href"))
                 self.current += a.get("aria-current") is not None
@@ -34,6 +47,7 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "nav":
             self.on_rail = False
+            self.on_mobile = False
 
 
 def main(site):
@@ -46,6 +60,9 @@ def main(site):
         page = Page(raw)
         assert page.rails == 1 and len(page.targets) == 6 and page.current <= 1, file
         assert [urljoin(url, x) for x in page.targets] == [urljoin(SITE, x) for x in NAV], file
+        assert page.mobile_rails == 1 and len(page.mobile_targets) == 6 and page.mobile_current <= 1, file
+        assert [urljoin(url, x) for x in page.mobile_targets] == [urljoin(SITE, x) for x in NAV], file
+        assert [urljoin(url, x) for x in page.home] == [SITE], file
         assert [urljoin(url, x) for x in page.sign_in] == [SITE + "favourites/#account"], file
         seen += 1
     assert seen > 5000, "Expected the complete generated website, not a preview subset"
