@@ -81,11 +81,18 @@ try {
   const sharedSheet = page.locator('link[rel="stylesheet"][href*="hdc-preview-"]');
   const originalHref=await sharedSheet.getAttribute('href');
   assert.ok(originalHref.startsWith('/devotional/stylesheets/'),'root-relative address is stable across nested navigation');
-  // Exercise actual instant navigation (not a fresh document) and the real
-  // Back action. The shared stylesheet must stay mounted and requested once.
+  // Exercise the existing direct contextual Library link (not a primary
+  // animated room gateway), actual Material instant navigation and Back.
+  // The shared stylesheet must stay mounted and requested once.
   await page.evaluate(()=>{ window.__hdcSharedSheetWitness = 'same document'; });
-  const libraryNav=page.locator('.hdc-bottom-navigation a[href$="/library/"]');
-  assert.ok(await libraryNav.isVisible(),'visible mobile Library navigation');
+  const forms=page.locator('.hdc-find-forms');
+  await forms.locator(':scope > summary').click();
+  const scripture=forms.locator('details[name="find-devotional-form"] > summary').filter({hasText:/^Scripture$/});
+  assert.equal(await scripture.count(),1,'one contextual Scripture disclosure');
+  await scripture.click();
+  const libraryNav=forms.getByRole('link',{name:'Open Scriptures and Books Library',exact:true});
+  assert.ok(await libraryNav.isVisible(),'visible direct contextual Library navigation');
+  assert.equal(await libraryNav.evaluate(a=>a.href),base+'library/','contextual link retains exact full application destination');
   await libraryNav.click();
   await page.waitForURL(base+'library/');
   await page.locator('#hdc-library-query').waitFor({state:'visible'});
@@ -105,6 +112,35 @@ try {
   await page.locator('[data-md-component="content"] mark').first().waitFor({timeout:15000});
   await guest.close();
   console.log('PASS: cold request boundary, deliberate first query and direct highlighted result');
+  // The owner-selected primary room navigation is a different, real
+  // document journey. Test it in a fresh guest so it cannot mask or alter
+  // the same-document stylesheet and preload request assertions above.
+  const gatewayGuest=await context({serviceWorkers:'block'});
+  try{
+    const gatewayPage=await gatewayGuest.newPage();
+    await gatewayPage.goto(base+'find/',{waitUntil:'load'});
+    const primaryLibrary=gatewayPage.locator('.hdc-bottom-navigation a[data-living-room="library"]');
+    await gatewayPage.waitForFunction(()=>document.querySelector('.hdc-bottom-navigation a[data-living-room="library"]')?.hash==='#library');
+    assert.ok(await primaryLibrary.isVisible(),'visible primary mobile Library gateway');
+    assert.equal(await primaryLibrary.evaluate(a=>a.href),base+'#library');
+    assert.equal(await primaryLibrary.getAttribute('target'),'_self');
+    await gatewayPage.evaluate(()=>{ window.__hdcGatewayDocumentWitness='inner document'; });
+    await primaryLibrary.click();
+    await gatewayPage.waitForURL(base+'#library');
+    await gatewayPage.waitForFunction(()=>document.documentElement.dataset.roomActive==='library');
+    assert.equal(await gatewayPage.evaluate(()=>window.__hdcGatewayDocumentWitness),undefined,'animated gateway is a distinct full Home document');
+    assert.ok(await gatewayPage.locator('#library').isVisible());
+    const fullLibrary=gatewayPage.locator('#library .gal-copy .action.primary');
+    assert.equal(await fullLibrary.evaluate(a=>a.href),base+'library/');
+    await fullLibrary.click();
+    await gatewayPage.waitForURL(base+'library/');
+    await gatewayPage.locator('#hdc-library-query').waitFor({state:'visible'});
+    await gatewayPage.goBack();await gatewayPage.waitForURL(base+'#library');
+    await gatewayPage.waitForFunction(()=>document.documentElement.dataset.roomActive==='library');
+    await gatewayPage.goBack();await gatewayPage.waitForURL(base+'find/');
+    await gatewayPage.locator('#abp-q').waitFor({state:'visible'});
+  }finally{await gatewayGuest.close();}
+  console.log('PASS: real primary mobile animated Library gateway, canonical full CTA and Back history');
 
   // Exercise the actual Material overlay and native toggle, not a mocked Escape.
   for (const width of [320,390,1440]) {

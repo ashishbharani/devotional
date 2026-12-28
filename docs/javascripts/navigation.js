@@ -88,6 +88,19 @@
     });
     const longest = Math.max(0, ...ancestors.map(link => new URL(link.href).pathname.length));
     const livingShell = nav.closest('.abp-navigation-shell--living');
+    if (livingShell) {
+      // Primary room choices enter the animated Home gateway. Keep the exact
+      // canonical destination for active-room semantics and non-script fallback.
+      for (const link of document.querySelectorAll('[data-living-room="library"],[data-living-room="panchang"],#abp-navigation .abp-navigation__item a[href]')) {
+        const canonical = new URL(link.dataset.hdcGatewayCanonical || link.href);
+        const room = ['library', 'panchang'].find(key => canonical.origin === location.origin &&
+          canonical.pathname === homePath + key + '/' && !canonical.search && !canonical.hash);
+        if (!room) continue;
+        link.dataset.hdcGatewayCanonical = canonical.href;
+        link.href = new URL(homePath + '#' + room, location.origin).href;
+        link.target = '_self';
+      }
+    }
     for (const link of links) {
       if (livingShell) link.removeAttribute('aria-current');
       else if (exact.includes(link)) link.setAttribute('aria-current', 'page');
@@ -121,7 +134,7 @@
         const active = activeRoom && link.dataset.livingRoom === activeRoom;
         link.classList.toggle('is-active', !!active);
         if (active) link.setAttribute('aria-current',
-          routeMatch(activePath, new URL(link.href).pathname) === 'page' ? 'page' : 'location');
+          routeMatch(activePath, new URL(link.dataset.hdcGatewayCanonical || link.href).pathname) === 'page' ? 'page' : 'location');
         else link.removeAttribute('aria-current');
       });
     }

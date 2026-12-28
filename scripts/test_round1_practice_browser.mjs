@@ -47,6 +47,9 @@ try{
   await durgaGallery.click();
   await p.waitForURL(base+'tools/art-gallery/durga/');
   const durgaFigures=p.locator('figure.dhc-art-view');
+  // Material updates the URL before committing incoming route content.
+  // Wait for the exact Durga document, not a timer or an old page's DOM.
+  await p.waitForFunction(()=>document.querySelectorAll('figure.dhc-art-view').length===2);
   assert.equal(await durgaFigures.count(),2);
   assert.match(await durgaFigures.first().locator('img').getAttribute('src'),/\/deities\/durga-1254\.webp$/);
   const jump=p.getByRole('link',{name:'Jump to the additional artwork',exact:true});
@@ -58,6 +61,9 @@ try{
   const additional=p.locator('#additional-gallery-artwork img');
   assert.match(await additional.getAttribute('src'),/\/deity-gallery\/durga-640\.webp$/);
   await p.waitForFunction(()=>document.querySelector('#additional-gallery-artwork img')?.naturalWidth>0);
+  // This native component is revealed only after its explicit change handler
+  // has been installed. Preserve the lazy boundary before interaction.
+  await p.locator('[data-art-detail]:not([hidden]) [data-art-edition]').waitFor({state:'visible'});
   const inspect=p.getByRole('combobox',{name:'Artwork to inspect',exact:true});
   const zoom=p.getByRole('combobox',{name:'Artwork zoom',exact:true});
   const zoomImage=p.locator('[data-art-image]');
@@ -66,10 +72,23 @@ try{
   assert.equal(await p.getByRole('link',{name:/Open full-size original artwork/}).count(),1);
   assert.equal(await p.getByRole('link',{name:'Open full-size artwork of Durga',exact:true}).count(),1);
   for(const [mode,path] of [['additional','deity-gallery'],['original','deities']]){
-   await inspect.selectOption(mode);
-   await p.waitForFunction(expected=>document.querySelector('[data-art-image]')?.getAttribute('src')?.includes(expected),'/'+path+'/durga-1254.webp');
-   // Initial entry stays lazy; explicitly selecting an edition must load it now.
-   assert.equal(await zoomImage.getAttribute('loading'),'eager','selected on-demand artwork loads immediately');
+   const witness=await p.evaluateHandle(()=>{
+    const root=document.querySelector('[data-art-detail]'),edition=root?.querySelector('[data-art-edition]'),image=root?.querySelector('[data-art-image]');
+    const events=[];const sample=()=>({sameRoot:root===document.querySelector('[data-art-detail]'),sameEdition:edition===document.querySelector('[data-art-edition]'),sameImage:image===document.querySelector('[data-art-image]'),rootConnected:root?.isConnected,hidden:root?.hidden,value:edition?.value,loading:image?.loading,src:image?.getAttribute('src'),url:location.pathname+location.hash});
+    const capture=e=>{if(e.target===edition||e.target.matches?.('[data-art-edition]'))events.push({type:e.type,originalTarget:e.target===edition,...sample()})};
+    document.addEventListener('input',capture,true);document.addEventListener('change',capture,true);
+    return {before:sample(),events,sample,cleanup:()=>{document.removeEventListener('input',capture,true);document.removeEventListener('change',capture,true)}};
+   });
+   try{
+    await inspect.selectOption(mode);
+    await p.waitForFunction(expected=>document.querySelector('[data-art-image]')?.getAttribute('src')?.includes(expected),'/'+path+'/durga-1254.webp');
+    // Initial entry stays lazy; explicitly selecting an edition must load it now.
+    assert.equal(await zoomImage.getAttribute('loading'),'eager','selected on-demand artwork loads immediately');
+   }catch(error){
+    const state=await witness.evaluate(w=>({before:w.before,events:w.events,after:w.sample()})).catch(()=>({contextReplaced:true}));
+    console.error('Artwork selection readiness failure',JSON.stringify({width,mode,path,state}));
+    throw error;
+   }finally{await witness.evaluate(w=>w.cleanup()).catch(()=>{});await witness.dispose();}
    await stage.scrollIntoViewIfNeeded();
    try {
     await p.waitForFunction(expected=>{
