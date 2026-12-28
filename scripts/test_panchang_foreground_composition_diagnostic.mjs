@@ -1,0 +1,138 @@
+/* Focused no-build diagnosis of exact Panchang mobile eyebrow composition. */
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFileSync,writeFileSync,mkdirSync,statSync} from "node:fs";
+import {resolve,extname,sep} from "node:path";
+import {createHash} from "node:crypto";
+import {inflateSync} from "node:zlib";
+import {chromium} from "playwright";
+const [baseDir,manifestPath,inventoryPath]=process.argv.slice(2);
+assert(baseDir&&manifestPath&&inventoryPath);
+const root=resolve(baseDir),out=resolve("work/panchang-foreground-diagnostic"),prefix="/devotional/";
+mkdirSync(out,{recursive:true});
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const manifestBytes=readFileSync(manifestPath),base=JSON.parse(manifestBytes),receipt=JSON.parse(readFileSync(inventoryPath)),candidate=receipt.candidateInventory.files;
+assert.equal(sha(manifestBytes),"d4624d9e4bd13c3339e0c8c98d4ff7ee57b1b1f8381ed76e29afc2f936cd0ac0");
+assert.equal(base.context.commit,"5aaec611328b362cb772a6d5a43f6a6982d30e09");
+assert.equal(base.context.run,"52332483476");
+assert.equal(Object.keys(base.files).length,9100);
+assert.equal(Object.keys(candidate).length,9103);
+assert.equal(candidate["index.html"].sha256,"342f7a172ea857a220b5c02dcb4708b56aaf2447b69e920d0886ae6fcd3566b3");
+const overrides=new Map();
+const b=readFileSync(resolve(root,"index.html"),"utf8"),anchor='<link rel=stylesheet href=stylesheets/hdc-home-room-cohesion.css>';
+assert.equal(b.split(anchor).length,2);
+overrides.set("index.html",Buffer.from(b.replace(anchor,anchor+'<link rel=stylesheet href=stylesheets/hdc-seasonal-layer.css><script type=module src=javascripts/hdc-seasonal-layer.mjs></script>')));
+for(const key of ["javascripts/abp-a11y.js","javascripts/hdc-cinematic-review.js","javascripts/hdc-seasonal-layer.mjs","stylesheets/hdc-seasonal-layer.css","assets/panchang/hero-season-state.mjs"])overrides.set(key,readFileSync(resolve("docs",key)));
+for(const [key,bytes] of overrides){assert.equal(bytes.length,candidate[key].size,key+" exact candidate length");assert.equal(sha(bytes),candidate[key].sha256,key+" exact candidate SHA256");}
+console.log("EXACT reconstructed candidate Home and five source assets against previous strict generated inventory",JSON.stringify([...overrides.keys()].map(k=>[k,candidate[k]])));
+const types={".js":"text/javascript",".mjs":"text/javascript",".html":"text/html",".css":"text/css",".webp":"image/webp",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".webmanifest":"application/manifest+json",".wasm":"application/wasm",".xml":"text/xml"},media=/\.(?:mp3|wav|mp4|ogg|webm|vtt|m4a)(?:$|\?)/i;
+async function host(useCandidate){
+ const errors=[],served=new Set(),server=createServer((req,res)=>{
+  const u=new URL(req.url,"http://localhost");if(req.method!=="GET"||!u.pathname.startsWith(prefix)||media.test(u.pathname))return res.writeHead(404).end();
+  const p=decodeURIComponent(u.pathname.slice(prefix.length)),key=!p||p.endsWith("/")?p+"index.html":p,f=resolve(root,key);
+  if(!f.startsWith(root+sep))return res.writeHead(404).end();
+  const expected=(useCandidate?candidate:base.files)[key];if(!expected)return res.writeHead(404).end();
+  try{
+   let bytes=useCandidate&&overrides.has(key)?overrides.get(key):readFileSync(f);
+   assert.equal(bytes.length,expected.size,key);assert.equal(sha(bytes),expected.sha256,key);served.add(key);
+   res.writeHead(200,{"Content-Type":types[extname(key)]||"application/octet-stream"});res.end(bytes);
+  }catch(e){errors.push({key,message:e.message});res.writeHead(409).end("Unexpected changed source request");}
+ });
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));return{server,base:"http://127.0.0.1:"+server.address().port+prefix,errors,served};
+}
+function png(buf){
+ assert.equal(buf.subarray(1,4).toString(),"PNG");let w,h,depth,type,interlace,parts=[];
+ for(let k=8;k<buf.length;){let n=buf.readUInt32BE(k),id=buf.subarray(k+4,k+8).toString(),a=buf.subarray(k+8,k+8+n);k+=12+n;
+  if(id==="IHDR"){w=a.readUInt32BE(0);h=a.readUInt32BE(4);depth=a[8];type=a[9];interlace=a[12];}
+  if(id==="IDAT")parts.push(a);
+ }
+ assert.equal(depth,8);assert.equal(interlace,0);assert.ok(type===2||type===6,"RGB/RGBA PNG");
+ const channels=type===2?3:4,stride=w*channels,raw=inflateSync(Buffer.concat(parts)),data=Buffer.alloc(h*stride);
+ assert.equal(raw.length,(stride+1)*h);
+ function paeth(a,b,c){let p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;}
+ for(let y=0;y<h;y++){let f=raw[y*(stride+1)];assert.ok(f<=4);for(let x=0;x<stride;x++){
+  let i=y*stride+x,a=x>=channels?data[i-channels]:0,b=y?data[i-stride]:0,c=y&&x>=channels?data[i-stride-channels]:0;
+  data[i]=(raw[y*(stride+1)+1+x]+(f===1?a:f===2?b:f===3?((a+b)>>1):f===4?paeth(a,b,c):0))&255;
+ }}return {w,h,channels,data};
+}
+function diff(a,b,zones=null){
+ a=png(a);b=png(b);assert.deepEqual([a.w,a.h,a.channels],[b.w,b.h,b.channels],"art rectangle and PNG format");
+ let changed=0,outside=0,max=0;const {w,h,channels}=a;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0,k=(y*w+x)*channels;for(let i=0;i<channels;i++)m=Math.max(m,Math.abs(a.data[k+i]-b.data[k+i]));
+  if(!m)continue;changed++;max=Math.max(max,m);
+  if(zones&&!zones.some(([l,t,r,b])=>x>=l-2&&x<=r+2&&y>=t-2&&y<=b+2))outside++;
+ }return {changed,outside,max,w,h};
+}
+
+const [oldA,oldB,newA]=await Promise.all([host(false),host(false),host(true)]),browser=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+const selector="#panchang .feature-art",results=[];
+const expectedArt="e82380c8065ae48d9f5746bb50ee1b5b68e442be533b35333121e2af757e63d8",expectedGallery="cfab73244c01fbb82f49ca9dd1bbcd75876b3b79c44ec5494042ebe94415b884";
+const experiments=[
+ {id:"baseline-control",candidate:false,css:""},
+ {id:"candidate-control",candidate:true,css:""},
+ {id:"candidate-isolation",candidate:true,css:"@media(max-width:860px){html[data-living-light-home] #panchang .gallery.panorama.sky .gal-copy{isolation:isolate}}"},
+ {id:"candidate-own-layer",candidate:true,css:"@media(max-width:860px){html[data-living-light-home] #panchang .gallery.panorama.sky .gal-copy{transform:translateZ(0)}}"}
+];
+async function open(host){
+ const context=await browser.newContext({viewport:{width:390,height:950},deviceScaleFactor:1,timezoneId:"Asia/Kolkata",reducedMotion:"reduce",serviceWorkers:"block"});
+ const page=await context.newPage(),errors=[],events=[];
+ page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"||m.type()==="warning")events.push([m.type(),m.text()]);});
+ await page.route("**/*",r=>r.request().url().startsWith(host.base)&&!media.test(r.request().url())&&r.request().resourceType()!=="media"?r.continue():r.abort());
+ await page.addInitScript(stamp=>{const D=Date;window.Date=class extends D{constructor(...args){super(...(args.length?args:[stamp]))}static now(){return stamp}};window.__foregroundEvents=[];for(const type of ["visibilitychange","focus","blur"])window.addEventListener(type,()=>window.__foregroundEvents.push({type,visible:document.visibilityState,focus:document.hasFocus(),time:performance.now()}),true)},Date.parse("2027-08-01T12:00:00Z"));
+ await page.goto(host.base+"#panchang",{waitUntil:"domcontentloaded"});
+ const art=page.locator(selector).first(),gallery=page.locator("#panchang .gallery").first();
+ await art.waitFor({state:"visible",timeout:30000});await art.scrollIntoViewIfNeeded();
+ await page.evaluate(async s=>{await document.fonts.ready;const f=document.querySelector(s);for(const i of f?.querySelectorAll("img")||[]){if(i.decode)await i.decode().catch(()=>{});}},selector);
+ await page.waitForTimeout(1800);
+ return {context,page,art,gallery,errors,events};
+}
+async function observe(page){
+ return page.evaluate(()=>{
+  const f=document.querySelector("#panchang .feature-art"),p=document.querySelector("#panchang .gal-copy"),e=p.querySelector(".eyebrow"),rect=x=>{const r=x.getBoundingClientRect();return [r.x,r.y,r.width,r.height]},z=e.getBoundingClientRect(),cs=getComputedStyle(p),ce=getComputedStyle(e);
+  return {visible:document.visibilityState,focus:document.hasFocus(),scroll:[scrollX,scrollY],art:rect(f),copy:rect(p),eyebrow:rect(e),gallery:rect(document.querySelector("#panchang .gallery")),text:e.textContent.trim(),hit:document.elementFromPoint(z.left+z.width/2,z.top+z.height/2)===e,captionOpacity:ce.opacity,captionVisibility:ce.visibility,copyTransform:cs.transform,copyIsolation:cs.isolation,copyZ:cs.zIndex,seasonLayers:document.querySelectorAll(".hdc-season-layer").length,hero:f.getAttribute("data-hero-light"),lifecycle:window.__foregroundEvents.splice(0)};
+ });
+}
+async function capture(x,comp,phase,variant){
+ const before=await observe(x.page),otherBefore=comp?await observe(comp.page):null;
+ const art=await x.art.screenshot({animations:"disabled"});const gallery=await x.gallery.screenshot({animations:"disabled"});
+ const after=await observe(x.page),otherAfter=comp?await observe(comp.page):null;
+ const artHash=sha(png(art).data),galleryHash=sha(png(gallery).data);
+ writeFileSync(resolve(out,variant+"-"+phase+"-art.png"),art);writeFileSync(resolve(out,variant+"-"+phase+"-gallery.png"),gallery);
+ const o={phase,before,after,otherBefore,otherAfter,artHash,galleryHash,exactVisibleArt:artHash===expectedArt,exactVisibleGallery:galleryHash===expectedGallery};
+ console.log("FOREGROUND",JSON.stringify({variant,...o}));return o;
+}
+try{
+ for(const variant of experiments){
+  // Independent solo foreground/return witness, followed by identical
+  // concurrent baseline competitor to exercise the original paint defect.
+  const subject=await open(variant.candidate?newA:oldA);let competitor=null;
+  try{
+   if(variant.css)await subject.page.addStyleTag({content:variant.css});
+   await subject.page.bringToFront();const solo=await capture(subject,null,"solo",variant.id);
+   competitor=await open(oldB);
+   const concurrent=await capture(subject,competitor,"competitor-open",variant.id);
+   await subject.page.bringToFront();const front=await capture(subject,competitor,"subject-front",variant.id);
+   await competitor.page.bringToFront();const background=await capture(subject,competitor,"competitor-front",variant.id);
+   await subject.page.bringToFront();const returned=await capture(subject,competitor,"subject-return",variant.id);
+   await competitor.context.close();competitor=null;
+   const soleAgain=await capture(subject,null,"sole-again",variant.id);
+   await subject.context.close();
+   const [cold,coldComp]=await Promise.all([open(variant.candidate?newA:oldA),open(oldB)]);
+   let coldConcurrent,coldReturned;
+   try{
+    if(variant.css)await cold.page.addStyleTag({content:variant.css});
+    coldConcurrent=await capture(cold,coldComp,"cold-concurrent",variant.id);
+    await cold.page.bringToFront();coldReturned=await capture(cold,coldComp,"cold-returned",variant.id);
+    assert.deepEqual(cold.errors,[],variant.id+" cold context errors");
+   }finally{await cold.context.close();await coldComp.context.close();}
+   const phases=[solo,concurrent,front,background,returned,soleAgain,coldConcurrent,coldReturned];
+   const geometry=phases.every(a=>a.before.art.join()===solo.before.art.join()&&a.before.copy.join()===solo.before.copy.join()&&a.before.eyebrow.join()===solo.before.eyebrow.join()&&a.before.gallery.join()===solo.before.gallery.join());
+   for(const f of phases){assert.equal(f.before.seasonLayers,0,"Reduced motion must have no seasonal overlay");assert.equal(f.before.text,"The sky observatory");assert.equal(f.before.captionOpacity,"1");assert.equal(f.before.captionVisibility,"visible");assert.equal(f.before.hit,true);}
+   assert.deepEqual(subject.errors,[],variant.id+" page errors");
+   results.push({variant,phases,geometry,errors:subject.errors,console:subject.events,foregroundAllExact:[solo,front,returned,soleAgain,coldReturned].every(f=>f.exactVisibleArt&&f.exactVisibleGallery),backgroundExact:background.exactVisibleArt&&background.exactVisibleGallery});
+  }finally{if(competitor)await competitor.context.close();await subject.context.close();}
+ }
+ assert.deepEqual([...oldA.errors,...oldB.errors,...newA.errors],[],"all served bytes exact against signed and prior generated inventory");
+ console.log("EXPERIMENT",JSON.stringify(results.map(x=>({variant:x.variant,geometry:x.geometry,foregroundAllExact:x.foregroundAllExact,backgroundExact:x.backgroundExact,phases:x.phases.map(p=>({phase:p.phase,art:p.artHash,gallery:p.galleryHash,visibility:p.before.visible,focus:p.before.focus,otherFocus:p.otherBefore?.focus,exactArt:p.exactVisibleArt,exactGallery:p.exactVisibleGallery}))}))));
+ writeFileSync(resolve(out,"foreground-receipt.json"),JSON.stringify({expectedArt,expectedGallery,results},null,2));
+}finally{await browser.close();await Promise.all([oldA,oldB,newA].map(x=>new Promise(r=>x.server.close(r))));}
