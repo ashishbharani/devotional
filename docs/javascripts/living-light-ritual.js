@@ -3,9 +3,9 @@ function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');ta
 function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
 let currentRoom;
 document.querySelectorAll('[data-room-link]').forEach(link=>{
- // Library is one canonical destination from every room; the old #library
- // remains an explicit optional preview rather than an alternative Library.
- if(link.dataset.roomLink!=='library')link.href='#'+link.dataset.roomLink;
+ // Home-shell room links open the animated gateway; full-page actions retain
+ // their canonical native URLs and remain available without JavaScript.
+ link.href='#'+link.dataset.roomLink;
 });
 document.querySelectorAll('[data-library-preview]').forEach(link=>{link.hidden=false;});
 const roomHash=a=>a.dataset.roomLink?'#'+a.dataset.roomLink:a.hash;
