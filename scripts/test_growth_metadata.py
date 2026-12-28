@@ -10,6 +10,10 @@ from xml.etree import ElementTree as ET
 
 BASE = "https://ashishbharani.github.io/devotional/"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+COMMON_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'"
+RECITATION_URL = BASE + "assets/scripture-companion/recitation-studio.html"
+# The standalone studio alone has this independently reviewed exact policy.
+RECITATION_CSP = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'"
 
 
 class Head(HTMLParser):
@@ -52,10 +56,13 @@ class FormBoundary(HTMLParser):
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
-        if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+        if tag == "meta" and any(key == "http-equiv" and (value or "").lower() == "content-security-policy" for key, value in pairs):
+            # Browser parsing retains the first duplicate; dict(pairs) does not.
+            assert sum(key == "http-equiv" for key, _ in pairs) == 1
+            assert sum(key == "content" for key, _ in pairs) == 1
             self.policies.append(attrs.get("content", ""))
             self.early = not self.executable_seen
-        if tag == "script" and attrs.get("type", "").lower() in ("", "module", "text/javascript", "application/javascript"):
+        if tag == "script" and (attrs.get("type") or "").lower() not in ("application/json", "application/ld+json"):
             self.executable_seen = True
         if tag == "form":
             self.actions.append(attrs.get("action") or "")
@@ -66,7 +73,7 @@ class FormBoundary(HTMLParser):
 def assert_form_boundary(text, page_url):
     check = FormBoundary(page_url)
     check.feed(text)
-    expected = "base-uri 'self'; object-src 'none'; form-action 'self'"
+    expected = RECITATION_CSP if page_url == RECITATION_URL else COMMON_CSP
     assert check.policies == [expected] and check.early, (page_url, "one early exact CSP required")
     origin = urlsplit(BASE)
     for action in check.actions:
@@ -84,6 +91,32 @@ def validate_form_fixture():
         except AssertionError:
             continue
         raise AssertionError("form-boundary negative fixture incorrectly accepted")
+    strong_meta = f'<meta http-equiv="Content-Security-Policy" content="{RECITATION_CSP}">'
+    # A stronger policy is permitted only at the exact reviewed standalone URL.
+    assert assert_form_boundary(strong_meta + '<form action="?practice=1"></form>', RECITATION_URL) == 1
+    strict_negatives = [
+        (RECITATION_URL, meta),
+        (BASE, strong_meta),
+        (BASE + "assets/scripture-companion/recitation-studio.html/extra", strong_meta),
+        (RECITATION_URL, strong_meta.replace("script-src 'self';", "script-src 'self' 'unsafe-inline';")),
+        (RECITATION_URL, strong_meta.replace("script-src-attr 'none'", "script-src-attr 'unsafe-inline'")),
+        (RECITATION_URL, strong_meta.replace("form-action 'self'", "form-action https://example.invalid")),
+        (RECITATION_URL, strong_meta.replace("default-src 'none';", "default-src 'none'; script-src *;")),
+        (RECITATION_URL, strong_meta.replace("1CS1cj2U", "2CS1cj2U")),
+        (RECITATION_URL, strong_meta + strong_meta),
+        (RECITATION_URL, '<script type="application/ecmascript">void 0</script>' + strong_meta),
+        (RECITATION_URL, '<script type="importmap">{}</script>' + strong_meta),
+        (RECITATION_URL, strong_meta.replace('content="', 'content="script-src *" content="', 1)),
+        (RECITATION_URL, strong_meta.replace('http-equiv="Content-Security-Policy"', 'http-equiv="refresh" http-equiv="Content-Security-Policy"')),
+        (RECITATION_URL, strong_meta + '<form action="https://example.invalid/"></form>'),
+        (RECITATION_URL, strong_meta + '<button formaction="//example.invalid/">Go</button>'),
+    ]
+    for page_url, html in strict_negatives:
+        try:
+            assert_form_boundary(html, page_url)
+        except AssertionError:
+            continue
+        raise AssertionError("strict standalone CSP negative fixture incorrectly accepted")
 
 
 def audit_form_boundaries(site):
@@ -93,6 +126,7 @@ def audit_form_boundaries(site):
     form_actions = 0
     for path in paths:
         form_actions += assert_form_boundary(path.read_text(encoding="utf-8"), urljoin(BASE, path.relative_to(site).as_posix()))
+    assert (site / "assets/scripture-companion/recitation-studio.html").is_file(), "missing strict standalone studio"
     print(f"PASS exact early CSP and same-origin native form actions: {len(paths)} HTML files, {form_actions} form/submitter declarations")
 
 

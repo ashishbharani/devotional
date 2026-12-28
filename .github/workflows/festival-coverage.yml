@@ -30,11 +30,14 @@ jobs:
           node scripts/audit_living_festival_coverage.mjs --write-tasks > work/festival-coverage/COVERAGE_MATRIX.md
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         if: github.event_name == 'workflow_dispatch' && inputs.probe_references
+      - name: Prepare pinned HTTP runtime for the optional reference probe
+        if: github.event_name == 'workflow_dispatch' && inputs.probe_references
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Fetch proposals only; never approve or publish dates
         if: github.event_name == 'workflow_dispatch' && inputs.probe_references
         env:
           REFERENCE_YEAR: ${{ inputs.reference_year }}
-        run: uv run python scripts/propose_festival_calendar_review.py --years "$REFERENCE_YEAR"
+        run: uv run --offline --no-project --python 3.14.11 python scripts/propose_festival_calendar_review.py --years "$REFERENCE_YEAR"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
