@@ -192,6 +192,24 @@ try{
     await fresh.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
     await fresh.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
     if(mode==='full-navigation-fallback')await fresh.route('**/sitemap.xml',r=>r.abort());
+    else await fresh.route('**/sitemap.xml',async r=>{
+     // The production sitemap has the real Pages origin. Material's resolver
+     // substitutes protocol and hostname, not the local preview server port.
+     // Match the established test_material_search_loading_browser fixture:
+     // rebase the exact canonical prefix to the actual test server origin.
+     const canonical='https://ashishbharani.github.io/devotional/';
+     const response=await r.fetch();assert.equal(response.status(),200);
+     const raw=await response.text();
+     assert.ok(raw.includes('<loc>'+canonical+'japa-counter/</loc>'),'actual generated sitemap contains Japa');
+     const materialKey=new URL('japa-counter/',canonical),preview=new URL(base),expected=new URL('japa-counter/',base);
+     materialKey.protocol=preview.protocol;materialKey.hostname=preview.hostname;
+     assert.notEqual(materialKey.href,expected.href,'unmodified preview sitemap lacks the actual localhost port');
+     const mapped=raw.replaceAll(canonical,base);
+     assert.ok(mapped.includes('<loc>'+expected.href+'</loc>'),'exact mapped Japa route now matches local origin and port');
+     assert.ok(!mapped.includes(canonical),'no unchanged production prefix in test-only sitemap');
+     console.log('PASS actual sitemap fixture: '+materialKey.href+' differs from '+expected.href+'; canonical prefix rebased for real instant navigation');
+     await r.fulfill({status:200,contentType:'application/xml',body:mapped});
+    });
     const page=await fresh.newPage(),requests=[],errors=[];
     page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/javascripts/abp-japa.js'))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
     const sitemap=mode==='instant-navigation'?page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/sitemap.xml')&&r.status()===200):null;
