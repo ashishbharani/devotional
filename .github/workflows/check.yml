@@ -519,7 +519,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' && github.head_ref == 'repair/home-diya-native-evidence-d43151e-28dec' && steps.living-light-standard.outcome == 'success' }}
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: d104e6c1c42a0a4f378a22864ef4fc2060215601
+          ref: ed8fa34485b9cffa2f6b2a863b37af0eff1f0788
           path: work/hero-season-baseline-source
           persist-credentials: false
       - name: Compare exact seasonal visuals across all seven rooms and direct hubs
@@ -545,7 +545,7 @@ jobs:
           HDC_SEASON_VISUAL_DIRECT: '1'
         run: |
           set -euo pipefail
-          test "$HDC_QA_BASE" = d104e6c1c42a0a4f378a22864ef4fc2060215601
+          test "$HDC_QA_BASE" = ed8fa34485b9cffa2f6b2a863b37af0eff1f0788
           test "$(git -C work/hero-season-baseline-source rev-parse HEAD)" = "$HDC_QA_BASE"
           mkdir -p work/hero-season-visual
           printf 'base=%s\nhead=%s\ncheckout=%s\n' "$HDC_QA_BASE" "$HDC_QA_HEAD" "$GITHUB_SHA" > work/hero-season-visual/exact-identity.txt

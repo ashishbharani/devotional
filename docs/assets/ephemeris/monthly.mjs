@@ -1,16 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { localCivilTimeToUTC, monthDates } from "./time-conversion.mjs";
-import { calculateEphemeris } from "./ephemeris-engine.mjs";
+import { calculateEphemeris, validateSettings } from "./ephemeris-engine.mjs";
 
 export function calculateMonth(engine, request, progress = () => {}) {
+  validateSettings(request.settings);
   const dates = monthDates(request.year, request.month);
-  const rows = dates.map((date, index) => {
-    const civil = localCivilTimeToUTC({ date, time: request.referenceTime, timezone: request.timezone, manualOffset: request.manualOffset });
-    const result = calculateEphemeris(engine, { ...request.settings, instantUTC: civil.instantUTC });
+  const rows = [], unavailable = [];
+  for (const [index, date] of dates.entries()) {
+    let civil;
+    try {
+      civil = localCivilTimeToUTC({ date, time: request.referenceTime, timezone: request.timezone, manualOffset: request.manualOffset });
+      const result = calculateEphemeris(engine, { ...request.settings, instantUTC: civil.instantUTC });
+      rows.push({ date, civil, result });
+    } catch (error) {
+      const edgeFallback = error.code === "SWISS_FALLBACK" && civil?.instantUTC.startsWith("1800-01-01");
+      if (!["CIVIL_GAP","CIVIL_FOLD","UTC_RANGE"].includes(error.code) && !edgeFallback) throw error;
+      unavailable.push({ date, time: request.referenceTime, instantUTC: civil?.instantUTC ?? null, code: edgeFallback ? "DATA_EDGE" : error.code, reason: error.message });
+    }
     progress(index + 1, dates.length);
-    return { date, civil, result };
-  });
-  return { rows, referenceTime: request.referenceTime, timezone: request.timezone, generatedAt: new Date().toISOString() };
+  }
+  // Preserve fatal behavior for a month with no validated samples.
+  if (!rows.length) throw new RangeError("No validated daily samples for this month and reference time.");
+  return { rows, unavailable, referenceTime: request.referenceTime, timezone: request.timezone,
+    year: request.year, month: request.month, generatedAt: new Date().toISOString() };
 }
 
 // Optional event search: one-hour brackets followed by bisection to <= 1 second.

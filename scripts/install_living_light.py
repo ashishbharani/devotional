@@ -111,6 +111,17 @@ def install(site):
         raise ValueError("Missing Living Light interaction script")
     if ritual_script not in shell:
         shell.append(ritual_script)
+    scene_motion = "javascripts/living-light-scene-motion.js"
+    if scene_motion not in root_links or scene_motion not in shell:
+        raise ValueError("Scene motion script must remain in the offline shell")
+    scene_motion_bytes = (site / scene_motion).read_bytes()
+    if sha256(scene_motion_bytes).hexdigest() != "ea7593fa3d84263efb8610357b2bd02be9d22b7390094ca1250fa78b0c238405":
+        raise ValueError("Original scene motion bytes changed")
+    scene_motion_tag = f'<script id="scene-motion" src="{scene_motion}"></script>'
+    if (new.count(scene_motion_tag) != 1
+            or not new.index('src="javascripts/living-light-atlas.js"') < new.index(scene_motion_tag)
+            < new.index("navigator.serviceWorker.register('sw.js')")):
+        raise ValueError("Scene motion must load once in its original parser position")
     welcome_asset = "assets/images/royal-home/quiet-ghat-960.webp"
     if welcome_asset not in root_links:
         raise ValueError("Missing the Welcome homepage artwork")
@@ -214,7 +225,7 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + scene_motion_bytes + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'
