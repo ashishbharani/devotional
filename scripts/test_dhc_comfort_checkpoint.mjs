@@ -22,7 +22,7 @@ const base="http://127.0.0.1:"+server.address().port+"/devotional/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 
 const reports=[];
-const fields=['#diya','#temple-bell','#offer-flowers','#sound','#screen-comfort',...['darshan','find','library','reader','panchang'].map(x=>x==='library'?'.tabs a[data-room-link="library"][href="./library/"]':'.tabs a[href="#'+x+'"]')];
+const fields=['#diya','#temple-bell','#offer-flowers','#sound','#screen-comfort',...['darshan','find','library','reader','panchang'].map(x=>'.tabs a[href="#'+x+'"]')];
 try{
  for(const width of [320,390,640,1440]){
    const p=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
@@ -30,10 +30,23 @@ try{
    await p.goto(base);
    await p.keyboard.press('Tab');
    assert.equal(await p.evaluate(()=>document.activeElement.className),'skip');
-   await p.keyboard.press('Enter');
-   assert.equal(await p.evaluate(()=>location.hash),'#main');
-   assert.equal(await p.evaluate(()=>document.activeElement.id),'main');
+   const verifySkip=async()=>{
+    const before=await p.evaluate(()=>({url:location.href,room:document.documentElement.dataset.roomActive,top:document.getElementById('main').getBoundingClientRect().top}));
+    await p.keyboard.press('Enter');
+    await p.waitForFunction(()=>document.activeElement.id==='main');
+    await p.waitForFunction(initialTop=>{
+     const main=document.getElementById('main').getBoundingClientRect();
+     const header=document.querySelector('.taskbar').getBoundingClientRect();
+     return main.bottom>0&&main.top<=Math.max(header.bottom,0)+1&&main.top<=Math.max(0,initialTop)+1;
+    },before.top);
+    const after=await p.evaluate(()=>({url:location.href,room:document.documentElement.dataset.roomActive,focus:document.activeElement.id}));
+    assert.deepEqual(after,{url:before.url,room:before.room,focus:'main'},'skip focuses and scrolls main without changing the active room or URL');
+   };
+   await verifySkip();
    await p.getByRole('link',{name:'Enter Darshan',exact:true}).click();
+   await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='darshan');
+   await p.locator('.skip').focus();
+   await verifySkip();
    const comfort=p.locator('#screen-comfort');
    await comfort.focus();
    await p.keyboard.press('Enter');
