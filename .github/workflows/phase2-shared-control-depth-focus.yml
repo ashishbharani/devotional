@@ -1,0 +1,118 @@
+name: Unified shared-control depth and alignment qualification (no publish)
+on:
+  push:
+    branches: ['test/shared-control-depth-7ac316e-20261228-exact-spacer']
+    paths: ['.github/workflows/phase2-shared-control-depth-focus.yml']
+permissions:
+  contents: read
+concurrency:
+  group: phase2-shared-control-depth-focus
+  cancel-in-progress: false
+jobs:
+  depth:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/shared-control-depth-7ac316e-20261228-exact-spacer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      HDC_SHARED_BASELINE_SITE: ${{ github.workspace }}/work/shared-control-depth-baseline/source/site
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent no-publish source scope
+        run: |
+          set -euo pipefail
+          mkdir -p work/shared-control-depth-focus
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          diff -u <(printf '%s\t%s\n' M 'templates/living-light/index.html' M 'theme/main.html' M 'scripts/install_living_light.py' A 'docs/stylesheets/hdc-shared-control-depth.css' A 'scripts/test_shared_control_depth_preservation.py' A 'scripts/test_shared_control_depth_browser.mjs' A '.github/workflows/phase2-shared-control-depth-focus.yml' | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git hash-object templates/living-light/index.html)" = 516ce2fad9c08cef971b689a01a386ef7fe7ce0b
+          test "$(git hash-object theme/main.html)" = 81dacf3451aaa5d92dd8e1f9c1535c07ee3cf6bb
+          test "$(git hash-object scripts/install_living_light.py)" = e40f3f91b4258eec437cbd22726259fbe2eca1ea
+          test "$(git hash-object docs/stylesheets/hdc-shared-control-depth.css)" = df7a60bc255402517798c05074fd598a7bbaf956
+          test "$(git hash-object scripts/test_shared_control_depth_preservation.py)" = a96d5dc1709b979df46280acd8d29d2bb947267e
+          test "$(git hash-object scripts/test_shared_control_depth_browser.mjs)" = 8a3527fb818e702f629aea74062069b5d3f9e889
+          printf 'base=%s\nhead=%s\n' '7ac316e96b58fd567e8a2dfb98f73a42738f51f7' "$GITHUB_SHA" > work/shared-control-depth-focus/exact-identity.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Immutable release security and tamper contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          node scripts/test_pages_deploy_contract.mjs
+          node --check scripts/test_shared_control_depth_browser.mjs
+          python -m py_compile scripts/test_shared_control_depth_preservation.py
+      - name: Candidate strict production build and preservation gates
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/shared-control-depth-focus/candidate-build.log
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          test "$(sha256sum site/stylesheets/hdc-shared-control-depth.css | cut -d' ' -f1)" = 46c119596ccc7935d5a753cc6dce08fb0391ccb6d9a69e164f897b5dd62d9237
+          test "$(sha256sum site/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+      - name: Checkout exact baseline after candidate public boundary
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          path: work/shared-control-depth-baseline/source
+          persist-credentials: false
+      - name: Baseline strict production build and boundary
+        run: |
+          set -euo pipefail
+          test "$(git -C work/shared-control-depth-baseline/source rev-parse HEAD)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          (
+            cd work/shared-control-depth-baseline/source
+            uv run mkdocs build --strict
+            python scripts/install_living_light.py site
+            python scripts/check_public_boundary.py site
+          ) 2>&1 | tee work/shared-control-depth-focus/baseline-build.log
+      - name: Exact generated inventory and service worker change isolation
+        run: |
+          set -euo pipefail
+          python scripts/test_shared_control_depth_preservation.py "$HDC_SHARED_BASELINE_SITE" site 46c119596ccc7935d5a753cc6dce08fb0391ccb6d9a69e164f897b5dd62d9237 2>&1 | tee work/shared-control-depth-focus/generated-inventory.log
+      - name: Actual shared depth alignment browser matrix
+        run: |
+          set -euo pipefail
+          node scripts/test_shared_control_depth_browser.mjs 2>&1 | tee work/shared-control-depth-focus/depth-browser.log
+      - name: Existing qualified guest navigation and art chooser regressions
+        run: |
+          set -euo pipefail
+          node scripts/test_living_nav_finish.mjs 2>&1 | tee work/shared-control-depth-focus/living-navigation.log
+          node scripts/test_round1_practice_browser.mjs 2>&1 | tee work/shared-control-depth-focus/round1-practice.log
+          node scripts/test_signature_rooms.mjs 2>&1 | tee work/shared-control-depth-focus/signature-rooms.log
+          node scripts/test_living_shell_continuity.mjs 2>&1 | tee work/shared-control-depth-focus/shell-continuity.log
+          node scripts/test_living_light_release.mjs 2>&1 | tee work/shared-control-depth-focus/living-release.log
+          node scripts/test_pwa_release_browser.mjs 2>&1 | tee work/shared-control-depth-focus/pwa-release.log
+      - name: Preserve only read-only qualification receipts even if a gate fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase2-shared-control-depth-focus-evidence
+          path: work/shared-control-depth-focus
+          if-no-files-found: error
+          retention-days: 1
