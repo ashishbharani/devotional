@@ -1,0 +1,132 @@
+name: Focused UI candidate no-publish qualification
+on:
+  push:
+    branches: ['qualification/phase2-ui-targeted-20261228']
+    paths: ['.github/workflows/phase2-ui-targeted-qualification.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  production-profile:
+    if: ${{ github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/qualification/phase2-ui-targeted-20261228' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact candidate and qualification-only wrapper
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD^1^{tree}')" = '0b81c9b29904c2a339ae8b7838abab4c1d8c34c7'
+          test "$(git diff --name-only HEAD^1 HEAD)" = '.github/workflows/phase2-ui-targeted-qualification.yml'
+          echo "Candidate $(git rev-parse HEAD^1), exact source tree $(git rev-parse 'HEAD^1^{tree}')"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Strict production-profile build and static integrity
+        run: |
+          uv run python scripts/test_workflow_security.py
+          node scripts/test_pages_deploy_contract.mjs
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/check_public_boundary.py site
+          uv run python scripts/test_deity_browse_markup.py
+      - name: Exact changed browser contracts (independent results fail this job)
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          test_case() {
+            printf 'BEGIN targeted %s\n' "$*"
+            if "$@"; then printf 'PASS targeted %s\n' "$*"
+            else printf 'FAIL targeted %s\n' "$*"; failed=1
+            fi
+          }
+          test_case node scripts/test_translation_labels_round2_browser.mjs
+          test_case node scripts/test_reader_hub_family_browser.mjs
+          test_case node scripts/test_round1_practice_browser.mjs
+          test_case node scripts/test_find_browse_browser.mjs
+          test_case node scripts/test_recording_shelf_browser.mjs
+          test_case node scripts/test_living_nav_finish.mjs
+          test_case node scripts/test_signature_rooms.mjs
+          test_case node scripts/test_living_light_release.mjs
+          exit "$failed"
+  base-profile:
+    if: ${{ github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/qualification/phase2-ui-targeted-20261228' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HDC_PRACTICE_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact candidate and qualification-only wrapper
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD^1^{tree}')" = '0b81c9b29904c2a339ae8b7838abab4c1d8c34c7'
+          test "$(git diff --name-only HEAD^1 HEAD)" = '.github/workflows/phase2-ui-targeted-qualification.yml'
+          echo "Candidate $(git rev-parse HEAD^1), exact source tree $(git rev-parse 'HEAD^1^{tree}')"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Strict base-profile build and static integrity
+        run: |
+          uv run mkdocs build --strict
+          uv run python scripts/check_site.py
+          uv run python scripts/check_internal_refs.py site
+          uv run python scripts/test_protected_catalogue_links.py
+          uv run python scripts/test_practice_release_gate.py enabled
+          uv run python scripts/test_stylesheet_bundle.py
+      - name: Exact changed base threshold fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/serve_header_preview.mjs > /tmp/hdc-targeted-ui-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4310/devotional/ -o /dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          export HDC_PREVIEW_URL=http://127.0.0.1:4310/devotional/
+          node scripts/test_threshold_preview.mjs
