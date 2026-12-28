@@ -197,7 +197,8 @@ try{
    assert.equal(await p.locator("[data-share-page]").count(),0);
    assert.equal(await p.getByText("Festival appearance",{exact:true}).filter({visible:true}).count(),0);
    assert.equal(await p.locator("#festival-appearance").isVisible(),false);
-   const home=p.locator(".hdc-bottom-navigation").getByRole("link",{name:"Home",exact:true});
+   const home=p.locator(".hdc-header :is(.md-logo,.hdc-brand-home):visible");
+   assert.equal(await home.count(),1);
    assert.equal(await home.getAttribute("target"),"_self");
    await p.evaluate(()=>window.beforeDhcHomeReturn=true);
    await home.click();
