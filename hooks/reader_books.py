@@ -458,9 +458,8 @@ def hub(external_resources=""):
         desc = ("43 passages" if short else quantity_label(len(book["chapters"]), "reading chapter")) + " · " + language_label(book)
         # Use the same validated counts as the full translation coverage panel.
         row = inventory[book["id"]]
-        reviewed = [f'{labels[code]}: {item["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages reviewed'
-                    for code, item in row["languages"].items() if item["reviewedPassages"]]
-        status = "; ".join(reviewed) if reviewed else "No reviewed translation hosted"
+        available = [labels[code] for code, item in row["languages"].items() if item["reviewedPassages"]]
+        status = ("Translations available: " + ", ".join(available)) if available else "Original text only"
         edition_status = ('<p data-reader-edition-status><strong>Historical English translation hosted here.</strong> '
                           + html.escape(quantity_label(len(book["chapters"]), "chapter") + ", " +
                                         quantity_label(row["sourcePassages"], "prose paragraph" if book["id"] == "kaivalya-upanishad-aiyar-1914" else "page-based reading segment" if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH else "numbered passage") + "; not aligned to Sanskrit.") + "</p>"
@@ -496,14 +495,14 @@ def hub(external_resources=""):
         '<details id="translation-coverage" class="hdc-practice-details">'
         '<summary>What can I read in another language?</summary>'
         '<p>Changing the site language changes the interface where translations are available. '
-        'It does not translate the scripture. Only separately reviewed, source-linked Reader passages count below. '
+        'It does not translate the scripture. Available Reader translations are linked to their sources. '
         'The Library also lists external editions whose coverage can differ.</p><ul>')
     for book in books:
         row = inventory[book["id"]]
         coverage = [f'{labels[code]}: {value["reviewedPassages"]:,} of {row["sourcePassages"]:,} passages'
                     for code, value in row["languages"].items() if value["reviewedPassages"]]
         status = ("Historical English translation: " + quantity_label(row["sourcePassages"], "prose paragraph" if book["id"] == "kaivalya-upanishad-aiyar-1914" else "page-based reading segment" if book["id"] in UNNUMBERED_HISTORICAL_ENGLISH else "numbered passage") + "; separate edition, not aligned"
-                  if book["language"] == "en" else "; ".join(coverage) or "No reviewed on-site passage translations yet")
+                  if book["language"] == "en" else "; ".join(coverage) or "No on-site translation available")
         out.append(f'<li><strong>{html.escape(book["title"])}</strong> · {html.escape(status)}</li>')
     out.append('</ul></details><p>Open chapters online before reading them offline.</p></section>')
     return "\n".join(out)
@@ -739,7 +738,7 @@ def listen_panel(book, page, relative):
 <p>Spoken by an installed voice, not a traditional chant. Only a voice matching the text language is used.</p>
 <div class="hdc-practice-controls">
 <label>Start from <select data-listen-start><option value="selected">Selected passage</option><option value="saved" disabled>Last listened passage</option><option value="first">Start of this reading page</option></select></label>
-<label>Text <select data-listen-text><option value="original">Original text</option><option value="reviewed" disabled>Reviewed translation, when shown</option></select></label>
+<label>Text <select data-listen-text><option value="original">Original text</option><option value="reviewed" disabled>Translation, when shown</option></select></label>
 <label>Speed <select data-listen-speed><option value="0.75">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></label>
 </div>
 <div class="hdc-practice-controls">
@@ -849,7 +848,7 @@ def isha_historical_context(pack, passage_id, dynamic=False):
     note = unit.get("editionNote")
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'M. Hiriyanna, 1911 · historical commentarial rendering · printed p. {int(unit["printedPage"])} · '
-            f'<a href="{review}">Source and editorial review</a>.</p>'
+            f'<a href="{review}">Edition and source</a>.</p>'
             + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
             + '</div>')
 
@@ -869,7 +868,7 @@ def gita_historical_context(pack, passage_id, dynamic=False):
     review = esc(cohort["review"]["evidence"])
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Annie Besant, 1922 · historical English translation · printed p. {pages} · '
-            f'<a href="{review}">Source and editorial review</a>.</p>'
+            f'<a href="{review}">Edition and source</a>.</p>'
             + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
             + '</div>')
 
@@ -889,7 +888,7 @@ def kena_historical_context(pack, passage_id, dynamic=False):
     note = unit.get("editionNote")
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1879 · historical English translation · printed p. {pages} · '
-            f'<a href="{review}">Source and editorial review</a>.</p>'
+            f'<a href="{review}">Edition and source</a>.</p>'
             + (f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(note)}</p>' if note else '')
             + '</div>')
 
@@ -906,7 +905,7 @@ def shvet_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English translation" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(review["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(review["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -923,7 +922,7 @@ def mundaka_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -940,7 +939,7 @@ def katha_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -957,7 +956,7 @@ def prashna_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -974,7 +973,7 @@ def taittiriya_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1884 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -991,7 +990,7 @@ def aitareya_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'Max Müller, 1879 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -1008,7 +1007,7 @@ def yoga_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'James Haughton Woods, 1914 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -1025,7 +1024,7 @@ def devi_historical_context(pack, passage_id, dynamic=False):
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
             f'F. Eden Pargiter, 1904 · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and editorial review</a>.</p>'
+            f'<a href="{esc(pack["review"]["evidence"])}">Edition and source</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
@@ -1049,10 +1048,10 @@ def meaning_markup(meanings, passage_id):
                 )
             else:
                 parts.append(
-                    f'<details class="hdc-practice-details"><summary>Reviewed {label} translation</summary>'
+                    f'<details class="hdc-practice-details"><summary>{label} translation</summary>'
                     f'<p lang="{code}" translate="no">{esc(unit["text"])}</p>'
                     f'<p class="hdc-reader-credit">{esc(review["rightsNote"])} '
-                    f'<a href="{esc(review["evidence"])}">Source and review</a></p></details>'
+                    f'<a href="{esc(review["evidence"])}">Edition and source</a></p></details>'
                 )
     return "<noscript>" + "".join(parts) + "</noscript>" if parts else ""
 
@@ -1082,7 +1081,7 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
         '<option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="te" lang="te">తెలుగు</option>'
         '<option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ml" lang="ml">മലയാളം</option>'
         '<option value="ta" lang="ta">தமிழ்</option></select></label>'
-        '<p id="reader-parallel-hint">The reading script stays visible. Choose a reviewed translation where available.</p>'
+        '<p id="reader-parallel-hint">The reading script stays visible. Choose a translation where available.</p>'
         '</div>'
     ) if verse_index_enabled() and book["language"] != "en" else ""
     listen = listen_panel(book, page, relative)
@@ -1115,7 +1114,7 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
                      offline_gita_link(book, page, relative),
                      ('<p data-reader-translation-status role="status" aria-live="polite">Historical English translation preserved. No aligned original or other translation is supplied.</p>'
                       if book["language"] == "en" else
-                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a reviewed translation for this passage, it appears separately.</p>')]
+                      '<p data-reader-translation-status role="status" aria-live="polite">Original text is preserved. When the selected interface language has a translation for this passage, it appears separately.</p>')]
     if projected_sanskrit(book):
         out.insert(3, '<p data-reader-script-note>Sanskrit is shown in Devanagari, rendered from the credited IAST edition. '
                    'Open “Source text in IAST” for the exact source spelling. Any held passages are labeled in place.</p>')
@@ -1129,10 +1128,10 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
                     for code, label in (("hi", "Hindi"), ("en", "English"))
                     if (pack := meanings.get(code)) and ids & pack["translations"].keys()]
         if coverage:
-            chapter_tools.append('<p data-reviewed-meaning-coverage>Reviewed meanings on this page · '
+            chapter_tools.append('<p data-reviewed-meaning-coverage>Translation availability · '
                        + ' · '.join(coverage) + '.</p>')
         elif original_script:
-            chapter_tools.append('<p data-reviewed-meaning-coverage>No reviewed Hindi or English meanings are available on this page.</p>')
+            chapter_tools.append('<p data-reviewed-meaning-coverage>No Hindi or English translation is available on this page.</p>')
     if verse_index_enabled():
         from hooks.reader_speaker_view import panel as speaker_view
         chapter_tools.append(speaker_view(book, page))
@@ -1160,7 +1159,7 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
         translation_credit = ""
         if verse_index_enabled() and passage["id"] == "gita-2-47":
             review = relative("reader/review/gita-2-47")
-            translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Source and review</a></p>'
+            translation_credit = f'<p class="hdc-reader-credit"><a href="{esc(review)}">Annie Besant, 1922 · Edition and source</a></p>'
         translation_credit += isha_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += gita_historical_context(meanings.get("en"), passage["id"], dynamic=True)
         translation_credit += kena_historical_context(meanings.get("en"), passage["id"], dynamic=True)
@@ -1212,7 +1211,7 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
             ref = "atharvaveda-paippalada-8-16-8"
             target = next(p["path"] for p in all_pages if any(v["id"] == ref for v in p["passages"]))
             source += f'<p class="hdc-reader-credit"><a href="{esc(relative(target.rstrip("/")))}#{ref}">Open the source-referenced passage PS 8.16.8</a></p>'
-        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Reviewed translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}{source}</article>{meaning_markup(meanings, passage["id"])}')
+        out.append(f'<article id="{passage["id"]}" tabindex="-1" data-reader-passage data-reader-source-sha256="{digest(passage["text"])}"><h2>{esc(passage["label"])}</h2>{verse}<details class="hdc-practice-details" data-reader-translation hidden><summary>Translation</summary><p data-reader-translation-text></p>{translation_credit}</details><p><a href="#{passage["id"]}">Permanent passage link</a>{next_link}</p>{terms}{verse_recording}{source}</article>{meaning_markup(meanings, passage["id"])}')
         if passage_index == 0:
             out.extend(chapter_tools)
     if not page["passages"]:

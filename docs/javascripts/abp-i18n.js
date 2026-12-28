@@ -490,13 +490,14 @@
     const packStatus = dialog.querySelector("[data-local-prose-status]");
     const reportPack = () => {
       if (!dialog.isConnected) return;
-      packStatus.hidden = current === "en";
-      packStatus.lang = current;
-      if (current === "en") { packStatus.textContent = ""; return; }
       const loaded = contentCache.get(current);
-      packStatus.textContent = loaded
-        ? t("localPackCount") + " " + loaded.size.toLocaleString(current)
-        : contentLoads.has(current) ? t("loading") : t("localPackUnavailable");
+      // The dialog already explains that untranslated text stays original.
+      // Loaded dictionary-entry counts are editorial diagnostics, not a
+      // meaningful translation-completeness claim for visitors.
+      packStatus.hidden = current === "en" || !!loaded;
+      packStatus.lang = current;
+      if (packStatus.hidden) { packStatus.textContent = ""; return; }
+      packStatus.textContent = contentLoads.has(current) ? t("loading") : t("localPackUnavailable");
     };
     reportPack();
     languageReady.then(reportPack);

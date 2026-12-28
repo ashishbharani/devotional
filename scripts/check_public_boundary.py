@@ -251,6 +251,22 @@ def audit(site, repo):
                         raise ValueError("inconsistent grandfathered locale metadata")
                     continue
                 file_findings.update(metadata_findings(record))
+                if (rel.as_posix().startswith("assets/reader-translations/")
+                        and rel.as_posix() != "assets/reader-translations/index.json"):
+                    # Browser translation packs must not deliver internal review
+                    # dossiers; machine eligibility status remains unchanged.
+                    prohibited = {"review", "reviewer", "reviewerson", "reviewedon", "reviewid",
+                                  "reviewcohorts", "reviewdraftsha256", "ownerapproveddossiersha256s",
+                                  "heldpassages", "reviewedchaptercoverage", "reviewedscopepassages"}
+                    pending = [record]
+                    while pending:
+                        item = pending.pop()
+                        if isinstance(item, dict):
+                            if prohibited & {normalize(k) for k in item}:
+                                file_findings.add("Reader internal review metadata")
+                            pending.extend(item.values())
+                        elif isinstance(item, list):
+                            pending.extend(item)
         elif suffix in {".html", ".htm"}:
             page = EmbeddedMetadata()
             page.feed(raw.decode("utf-8"))
@@ -405,6 +421,14 @@ def self_test():
             pass
         else:
             raise AssertionError("Duplicate declared JSON keys must fail release")
+        (site / "broken.html").unlink()
+        pack = site / "assets/reader-translations/fixture/en.json"
+        pack.parent.mkdir(parents=True)
+        pack.write_text('{"schema":1,"status":"reviewed","translations":{"m":{"text":"fixture","sourceSha256":"hash","sourcePage":"https://example.test/source"}}}')
+        assert "Reader internal review metadata" not in audit(site, root)
+        pack.write_text('{"schema":1,"status":"reviewed","translations":{"m":{"text":"fixture","reviewId":"internal"}}}')
+        assert audit(site, root)["Reader internal review metadata"] == 1
+        pack.unlink()
 
 
 def main():

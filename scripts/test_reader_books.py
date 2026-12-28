@@ -110,5 +110,5 @@ hub_text = hub()
 assert 'id="translation-coverage"' in hub_text
 assert 'does not translate the scripture' in hub_text
 unavailable = sum(not any(v["reviewedPassages"] for v in b["languages"].values()) for b in coverage.values())
-assert hub_text.count("No reviewed on-site passage translations yet") == unavailable
+assert hub_text.count("No on-site translation available") == unavailable
 print("PASS Reader availability is generated from the reviewed-passage inventory, separate from interface languages")

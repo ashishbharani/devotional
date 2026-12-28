@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {createReadStream, statSync} from 'node:fs';
+import {createReadStream, statSync, readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {resolve, sep, extname} from 'node:path';
 const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
@@ -21,6 +22,11 @@ const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||unde
 try {
  const verseURL=base+'reader/bhagavad-gita/chapter-2/#gita-2-47';
  const packPath='assets/reader-translations/bhagavad-gita/en.json';
+ const basePackBytes=readFileSync('data/reader-translations-round1/bhagavad-gita/en.json');
+ const ch2PackBytes=readFileSync('data/reader-translations-round1/bhagavad-gita/cohorts/chapter-2-en.json');
+ assert.equal(createHash('sha256').update(basePackBytes).digest('hex'),'312c3a241ae4a8b73be8eba5b035c6e5741a3633f726e89335e61e20e8ad89b5');
+ assert.equal(createHash('sha256').update(ch2PackBytes).digest('hex'),'693be2c0365d69bd916376ed140c20f302f09a6e62a4f9e849e553aa52a77a40');
+ const sourcePacks=[JSON.parse(basePackBytes),JSON.parse(ch2PackBytes)];
  for(const width of [320,390,1440]){
   const context=await browser.newContext({viewport:{width,height:880},serviceWorkers:'block',reducedMotion:'reduce'});
   await context.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -28,9 +34,20 @@ try {
   p.on('pageerror',e=>errors.push(e.message));
   p.on('request',r=>{if(r.url().includes('/reader-translations/'))requests.push(r.url());});
   const pack=await(await p.request.get(base+packPath)).json();
-  assert.equal(pack.review.reviewer,'Independent reviewer (name withheld at their request)');
+  assert.equal(Object.hasOwn(pack,'review'),false,'internal review metadata does not leave the public boundary');
+  assert.equal(Object.hasOwn(pack,'reviewCohorts'),false);
   assert.equal(Object.keys(pack.translations).length,582);
-  assert.equal(pack.reviewCohorts['besant-1922-chapter-2'].review.reviewedOn,'2026-12-26');
+  for(const sourcePack of sourcePacks){
+   assert.ok(Object.hasOwn(pack.editionSources,sourcePack.review.evidence));
+   for(const [id,original] of Object.entries(sourcePack.translations)){
+    const entry=pack.translations[id];assert.ok(entry,id);
+    assert.equal(entry.sourcePage,sourcePack.review.evidence);
+    assert.equal(entry.sourceSha256,original.sourceSha256);
+    assert.equal(entry.text,original.text);
+    assert.equal(entry.editionNote,original.editionNote);
+    assert.equal(Object.hasOwn(entry,'reviewId'),false);
+   }
+  }
   for(const n of [3,26,33,41,64])assert(!Object.hasOwn(pack.translations,'gita-2-'+n));
   await p.goto(verseURL);
   const selector=p.locator('[data-reader-parallel]');
@@ -60,7 +77,7 @@ try {
     assert(geometry.two.left>=geometry.one.right-1 && Math.abs(geometry.two.top-geometry.one.top)<40,JSON.stringify(geometry));
   }else assert(geometry.two.top>=geometry.one.bottom-1,JSON.stringify(geometry));
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await translated.getByRole('link',{name:'Annie Besant, 1922 · Source and review'}).click();
+  await translated.getByRole('link',{name:'Annie Besant, 1922 · Edition and source'}).click();
   await p.waitForURL(base+'reader/review/gita-2-47/');
   assert.match(await p.locator('main').innerText(),/does not cover other verses/);
   assert(!/Sentinel_|chatgpt\.com\/c\//i.test(await p.locator('article').innerText()));

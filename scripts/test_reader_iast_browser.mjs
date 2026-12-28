@@ -66,7 +66,7 @@ try {
   assert.equal(await plain.locator('#taittiriya-2-5-1 [lang="und-Latn"]').textContent(), 'TaittU_2,5.1');
   await plain.goto(read('bhagavad-gita/chapter-2/#gita-2-47'));
   const meaning = plain.locator('#gita-2-47 + noscript');
-  await meaning.getByText('Reviewed English translation', {exact: true}).click();
+  await meaning.getByText('English translation', {exact: true}).click();
   const pack = await (await plain.request.get(base + 'assets/reader-translations/bhagavad-gita/en.json')).json();
   assert.equal(await meaning.locator('[lang=en]').textContent(), pack.translations['gita-2-47'].text);
   assert.equal(await plain.locator('noscript [lang=hi]').count(), 0);

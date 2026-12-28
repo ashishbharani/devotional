@@ -268,7 +268,7 @@ s = next(b for b in all_books if b["id"]=="shvetashvatara-upanishad")
 p = pages(s)
 body = render(s,p[0],p,{"en":pack})
 assert body.count('data-reader-translation-context="en"') == 12
-assert body.count('Source and editorial review') == 24
+assert body.count('Edition and source') == 24
 for unit in old["translations"].values():
     assert re.sub(r"\*([^*]+)\*",r"<em>\1</em>",html.escape(unit["text"])) in body
 print("PASS Śvetāśvatara Ch1: twelve exact historical parallels, four holds, distinct editions, noJS and dynamic source contexts")

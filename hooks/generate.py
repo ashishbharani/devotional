@@ -1962,6 +1962,8 @@ def discovery_paths(d):
 
 
 def on_page_markdown(markdown, page, config, **kw):
+    from hooks.reader_public_presentation import public_source_markdown
+    markdown = public_source_markdown(page.file.src_uri, markdown)
     if learning_paths_enabled():
         if page.file.src_uri == "tools/learning-paths/index.md":
             from hooks.learning_paths import render
@@ -2364,8 +2366,9 @@ def on_files(files, config, **kw):
         reader_translation_index, reader_translation_assets = collect(reader_books)
         files.append(File.generated(config, "assets/reader-translations/index.json",
                                     content=json.dumps(reader_translation_index, ensure_ascii=False, separators=(",", ":"))))
+        from hooks.reader_public_presentation import public_translation_payload
         for target, value in sorted(reader_translation_assets.items()):
-            files.append(File.generated(config, target, content=value))
+            files.append(File.generated(config, target, content=public_translation_payload(value)))
         for src, title, body in generated_pages(books=reader_books, assets=reader_translation_assets):
             # Original books load on demand. Keep their full text out of the
             # first-install Material index; the chapter hub stays searchable,
