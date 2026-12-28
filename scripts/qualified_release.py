@@ -246,6 +246,9 @@ def bind_metadata(ctx, identity, metadata):
             "Immutable artifact metadata mismatch")
 
 def fetch_metadata(ctx, identity):
+    # Fail before opening any live HTTP connection on an unqualified interpreter.
+    from http_runtime_guard import require_patched_http_runtime
+    require_patched_http_runtime()
     request = Request(f'{os.environ["GITHUB_API_URL"]}/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{ctx["run"]}/artifacts?name={artifact_name(ctx)}',
                       headers={"Authorization": f'Bearer {os.environ["GH_TOKEN"]}', "Accept": "application/vnd.github+json",
                                "X-GitHub-Api-Version": "2022-11-28"})
