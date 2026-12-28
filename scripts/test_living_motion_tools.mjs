@@ -24,9 +24,28 @@ const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||unde
 try {
   const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
   for (const p of [phone]) await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const sceneURL=base+"javascripts/living-light-scene-motion.js";
+  const sceneRequests=[];
+  phone.on("request",request=>{if(request.url()===sceneURL)sceneRequests.push(request.url())});
   await phone.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+  assert.equal(sceneRequests.length,1,"Home scene motion loads once");
+  const ordering=await phone.evaluate(()=>{
+    const scripts=[...document.scripts], scene=document.getElementById("scene-motion"), at=scripts.indexOf(scene);
+    return {external:scene.getAttribute("src"),inline:scene.textContent,async:scene.hasAttribute("async"),defer:scene.hasAttribute("defer"),
+      afterAtlas:scripts.slice(0,at).some(s=>s.getAttribute("src")==="javascripts/living-light-atlas.js"),
+      afterLoader:scripts.slice(0,at).some(s=>s.textContent.includes("hero-loader.js")),
+      beforeWorker:scripts.slice(at+1).some(s=>s.textContent.includes("navigator.serviceWorker.register"))};
+  });
+  assert.deepEqual(ordering,{external:"javascripts/living-light-scene-motion.js",inline:"",async:false,defer:false,afterAtlas:true,afterLoader:true,beforeWorker:true});
+
   await phone.waitForFunction(()=>document.querySelector("[data-living-arrival]"));
   assert.equal(await phone.locator("#diya").isVisible(),true);
+  await phone.waitForFunction(()=>!document.querySelector("[data-living-arrival]"));
+  await phone.locator("#screen-comfort").tap();
+  await phone.locator("#replay-scene").tap();
+  await phone.waitForFunction(()=>document.querySelector("[data-living-arrival]"));
+  assert.equal(await phone.locator("#screen-comfort-dialog").evaluate(dialog=>dialog.open),false,"Replay closes the comfort dialog");
+
   await phone.locator("#offer-flowers").tap();
   assert.ok(await phone.locator(".petal-layer .petal").count());
   const keptFirstWave=await phone.evaluate(()=>{
@@ -57,6 +76,7 @@ try {
   assert.equal(await phone.locator("html[data-still]").count(),1);
   await phone.keyboard.press("Escape");
   await phone.goto(base+"tools/",{waitUntil:"domcontentloaded"});
+  assert.equal(sceneRequests.length,1,"Room handoffs and unrelated Tools do not load a second Home scene script");
   assert.equal(await phone.locator("html.abp-still").count(),1,"Pause must persist on internal pages");
   assert.equal(await phone.locator("html.ll-satin-arrival").count(),0);
   const tools=phone.getByRole("navigation",{name:"Site tools",exact:true});
@@ -263,5 +283,24 @@ try {
   console.log("PASS 320px named room targets and unbroken Panchang label: "+JSON.stringify(geometry));
   await dock.screenshot({path:"work/panchang-dock-320.png"});
   await narrow.close();
+  const noJS=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false,serviceWorkers:"block"});
+  await noJS.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await noJS.goto(base+"#darshan");
+  assert(await noJS.locator("#replay-scene").isHidden(),"No-JavaScript replay stays hidden");
+  await noJS.close();
+  const offline=await browser.newContext({serviceWorkers:"allow",reducedMotion:"no-preference"});
+  try {
+    const home=await offline.newPage();
+    await home.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+    await home.waitForFunction(()=>!document.getElementById("replay-scene").hidden);
+    await home.evaluate(()=>navigator.serviceWorker.ready);
+    await home.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+    assert(await home.evaluate(async url=>Boolean(await caches.match(url)),sceneURL),"Scene motion is in the install cache");
+    await offline.setOffline(true);
+    await home.reload({waitUntil:"domcontentloaded"});
+    await home.waitForFunction(()=>!document.getElementById("replay-scene").hidden);
+    assert.equal(await home.locator("script#scene-motion").getAttribute("src"),"javascripts/living-light-scene-motion.js");
+    console.log("PASS scene motion parser order, one request, no-JavaScript fallback and offline Home");
+  }finally{await offline.close();}
   console.log("PASS finite site-wide light, persistent pause, Android-sized Tools grouping and reverse-to-forward Date Converter");
 }finally{await browser.close();server.close();}
