@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {createServer} from "node:http";
+import {readFile,stat,readdir} from "node:fs/promises";
+import {resolve,extname,sep} from "node:path";
+import {gzipSync} from "node:zlib";
+import {chromium} from "playwright";
+const candidate=resolve(process.env.HDC_SITE_DIR||"site");
+assert(process.env.HDC_RECITATION_BASELINE_SITE,"exact pre-change generated baseline required");
+const baseline=resolve(process.env.HDC_RECITATION_BASELINE_SITE);
+const studio="assets/scripture-companion/recitation-studio.html";
+const script="javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js";
+const scriptSrc="../../"+script;
+const sha=x=>createHash("sha256").update(x).digest("hex");
+const expectedBook="708c87b1614d94e1bbeccf174cd652aee7d86a824fef4b111e5d30f9d11dc963";
+const expectedScript="fcaf31edb7d929b62560a0a43754343125574dd47355c3e67f33dbb5f0ab2ecb";
+const idsHash="08da3e3081648c444b2d486e998674f36f9dc936569e0598d2560df142b26db6";
+const rawBase=await readFile(resolve(baseline,studio),"utf8"),rawCandidate=await readFile(resolve(candidate,studio),"utf8");
+const inline=[...rawBase.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(inline.length,1);const originalBody=inline[0][1];
+assert.equal(Buffer.byteLength(originalBody),1907);assert.equal(sha(originalBody),expectedScript);
+assert.equal(rawCandidate,rawBase.replace(inline[0][0],'<script src="'+scriptSrc+'"></script>'),"exact generated HTML replacement only; preserve parser position");
+const scriptBytes=await readFile(resolve(candidate,script));assert.equal(scriptBytes.length,1907);assert.equal(sha(scriptBytes),expectedScript);assert.equal(scriptBytes.toString("utf8"),originalBody);
+const j=rawCandidate.match(/<script type="application\/json" id="book">([\s\S]*?)<\/script>/);assert(j);assert.equal(sha(j[1]),expectedBook);
+const book=JSON.parse(j[1]);const ids=book.chapters.flatMap(c=>c.passages.map(p=>p.id));assert.equal(book.chapters.length,18);assert.equal(ids.length,701);assert.equal(new Set(ids).size,701);assert.equal(sha(ids.join("\n")),idsHash);
+const oldSW=await readFile(resolve(baseline,"sw.js"),"utf8"),newSW=await readFile(resolve(candidate,"sw.js"),"utf8");
+function workerInfo(s){const version=s.match(/const VERSION = "([0-9a-f]{12})";/)?.[1];const shell=JSON.parse(s.match(/const SHELL = (\[[^\n]*\]);/)?.[1]||"null");assert(version&&Array.isArray(shell));return {version,shell};}
+const old=workerInfo(oldSW),current=workerInfo(newSW);
+assert.notEqual(old.version,current.version,"recitation asset must advance shell generation");
+assert.equal(old.shell.includes(script),false);
+assert.equal(current.shell.filter(x=>x===script).length,1);
+assert.equal(old.shell.includes(studio),false);assert.equal(current.shell.includes(studio),false,"book HTML remains on demand");
+assert.deepEqual(current.shell.filter(x=>x!==script),old.shell,"only the 1907-byte recitation script added to shell");
+let root=baseline;const served=[];const denied=[];
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".xml":"text/xml",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".wasm":"application/wasm",".webmanifest":"application/manifest+json"};
+const server=createServer(async(req,res)=>{try{
+ const u=new URL(req.url,"http://127.0.0.1");if(!u.pathname.startsWith("/devotional/"))return res.writeHead(404).end();
+ const p=decodeURIComponent(u.pathname.slice(12));if(/\.(?:mp3|wav|ogg|aac|m4a|flac)(?:$|\?)/i.test(p)){denied.push(p);return res.writeHead(403).end();}
+ let f=resolve(root,p);if(f!==root&&!f.startsWith(root+sep))return res.writeHead(403).end();
+ if((await stat(f)).isDirectory())f=resolve(f,"index.html");
+ const bytes=await readFile(f);served.push({path:p,sha:sha(bytes),root:root===baseline?"old":"candidate"});
+ return res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream","Cache-Control":"no-store"}).end(bytes);
+}catch{return res.writeHead(404).end();}});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/devotional/";
+const browser=await chromium.launch();const receipt={script:expectedScript,book:expectedBook,ids:idsHash,oldVersion:old.version,newVersion:current.version,shellDeltaBytes:1907,shellDeltaGzipBytes:gzipSync(scriptBytes).length,profiles:[]};
+async function safeContext(options={}){const c=await browser.newContext(options);await c.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());return c;}
+const expectPassage=async(p,c,v,focus=false)=>{
+ const q=book.chapters[c].passages[v];assert.equal(await p.locator("#chapter").inputValue(),String(c));assert.equal(await p.locator("#verse").inputValue(),String(v));assert.equal(await p.locator("#passage").textContent(),q.label);assert.equal(await p.locator("#text").textContent(),q.text);
+ if(focus)assert(await p.locator("#passage").evaluate(e=>document.activeElement===e));
+};
+async function checkControls(p,touch=false){
+ const act=id=>touch?p.locator("#"+id).tap():p.locator("#"+id).click();
+ await p.locator("#chapter option").first().waitFor();assert.equal(await p.locator("#chapter option").count(),18);await expectPassage(p,0,0);assert(await p.locator("#prev").isDisabled());assert(!(await p.locator("#next").isDisabled()));
+ for(const n of [1,2,3]){if(touch)await act("count");else {await p.locator("#count").focus();await p.keyboard.press("Enter");}assert.match(await p.locator("#progress").textContent(),new RegExp("^"+n+" of 3 recitations"));}
+ assert(await p.locator("#count").isDisabled());assert(await p.locator("#reset").evaluate(e=>document.activeElement===e));
+ await act("reset");assert.equal(await p.locator("#progress").textContent(),"0 of 3 recitations");assert(await p.locator("#count").evaluate(e=>document.activeElement===e));
+ await p.locator("#goal").selectOption("5");await act("count");assert.equal(await p.locator("#progress").textContent(),"1 of 5 recitations");
+ await p.locator("#verse").selectOption(String(book.chapters[0].passages.length-1));await expectPassage(p,0,46);assert.equal(await p.locator("#progress").textContent(),"0 of 5 recitations");
+ await act("next");await expectPassage(p,1,0,true);await act("prev");await expectPassage(p,0,46,true);
+ await p.locator("#chapter").selectOption("17");await p.locator("#verse").selectOption("77");await expectPassage(p,17,77);assert(await p.locator("#next").isDisabled());
+ await p.locator("#chapter").selectOption("0");await expectPassage(p,0,0);assert(await p.locator("#prev").isDisabled());
+ const size=()=>p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--verse").trim());
+ for(let i=0;i<12&&!(await p.locator("#larger").isDisabled());i++)await act("larger");
+ assert.equal(await size(),"3.3rem");assert(await p.locator("#larger").isDisabled());
+ for(let i=0;i<15&&!(await p.locator("#smaller").isDisabled());i++)await act("smaller");
+ assert.equal(await size(),"1.2rem");assert(await p.locator("#smaller").isDisabled());
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.equal(await p.locator("#book").evaluate(e=>e.textContent).then(sha),expectedBook);
+}
+async function cachedDigest(p,url){return p.evaluate(async url=>{const r=await caches.match(url);if(!r)return null;const b=await r.arrayBuffer();return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");},url);}
+async function waitWorker(p,version){const observed=await p.evaluate(async expected=>{
+ const registration=await navigator.serviceWorker.getRegistration();if(!registration)throw Error("missing actual registration");
+ const deadline=performance.now()+120000;let last=null;
+ while(performance.now()<deadline){
+  const worker=navigator.serviceWorker.controller;
+  if(!registration.installing&&!registration.waiting&&worker?.state==="activated"&&registration.active?.state==="activated"){
+   last=await new Promise(resolve=>{const channel=new MessageChannel();const done=v=>{clearTimeout(timer);channel.port1.close();resolve(v);};const timer=setTimeout(()=>done(null),200);channel.port1.onmessage=e=>done(e.data?.version||null);try{worker.postMessage({type:"hdc-reader-version"},[channel.port2]);}catch(_){done(null);}});
+   const names=await caches.keys();if(last===expected&&names.includes("udhc-shell-"+expected)&&names.every(n=>!n.startsWith("udhc-")||n==="udhc-shell-"+expected||n==="udhc-runtime-"+expected))return last;
+  }
+  await new Promise(r=>setTimeout(r,50));
+ }
+ throw Error("actual controller did not activate expected version; last="+last);
+},version);assert.equal(observed,version);}
+try{
+ root=candidate;
+ {const c=await safeContext({viewport:{width:390,height:850},serviceWorkers:"block"});const p=await c.newPage(),start=served.length;await p.goto(base+"find/",{waitUntil:"load"});assert.equal(await p.locator('script[src$="'+script.split("/").at(-1)+'"]').count(),0);assert.equal(served.slice(start).filter(x=>x.path===script).length,0,"no unrelated Find network request");await c.close();}
+ for(const [width,touch] of [[320,false],[390,true],[1440,false]]){
+  const c=await safeContext({viewport:{width,height:900},hasTouch:touch,isMobile:touch,reducedMotion:"reduce",serviceWorkers:"block"});const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(String(e)));
+  let executableResponse; p.on("response",r=>{if(r.url()===base+script)executableResponse=r;});
+  await p.goto(base+studio,{waitUntil:"load"});assert.equal(await p.locator('script[src="'+scriptSrc+'"]').count(),1);assert(executableResponse);assert.equal(sha(await executableResponse.body()),expectedScript);await checkControls(p,touch);assert.deepEqual(errors,[]);receipt.profiles.push({width,touch,status:"pass"});await c.close();
+ }
+ // No-JS: exact pre-existing notice, empty controls and unchanged visible static content, no executable fetch.
+ const noJS=[];for(const [name,folder] of [["old",baseline],["candidate",candidate]]){root=folder;const c=await safeContext({javaScriptEnabled:false,viewport:{width:320,height:900},serviceWorkers:"block"});const p=await c.newPage();const start=served.length;await p.goto(base+studio);
+  assert(await p.locator("noscript").isVisible());assert.equal(await p.locator("#chapter option").count(),0);assert.equal(await p.locator("#verse option").count(),0);assert.equal(await p.locator("#text").textContent(),"");assert.equal(served.slice(start).filter(x=>x.path===script).length,0);
+  noJS.push(await p.locator("main").innerText());await c.close();}
+ assert.equal(noJS[0],noJS[1]);receipt.noJS="exact visible prior fallback preserved";
+ // Actual loopback PWA migration with unchanged worker implementation; no real user data.
+ root=baseline;const c=await safeContext({viewport:{width:390,height:850},serviceWorkers:"allow"});const p=await c.newPage();
+ await p.goto(base+"tools/recitation-studio/",{waitUntil:"load"});await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload({waitUntil:"load"});await waitWorker(p,old.version);
+ assert.equal(await cachedDigest(p,base+studio),null);assert.equal(await cachedDigest(p,base+script),null);
+ await p.goto(base+studio,{waitUntil:"load"});await expectPassage(p,0,0);assert.equal(await cachedDigest(p,base+studio),sha(rawBase));
+ await c.setOffline(true);const oldOffline=await p.reload({waitUntil:"load"});assert(oldOffline?.fromServiceWorker());await expectPassage(p,0,0);
+ await c.setOffline(false);root=candidate;
+ await p.evaluate(async()=>{const registration=await navigator.serviceWorker.getRegistration();if(!registration)throw Error("missing registration");await registration.update();});
+ await waitWorker(p,current.version);assert.equal(await cachedDigest(p,base+script),expectedScript);
+ assert.equal(await cachedDigest(p,base+studio),null,"current HTML remains visit-on-demand following existing cache migration");
+ await p.goto(base+studio,{waitUntil:"load"});await expectPassage(p,0,0);assert.equal(await cachedDigest(p,base+studio),sha(rawCandidate));
+ await c.setOffline(true);let offlineScript;p.on("response",r=>{if(r.url()===base+script)offlineScript=r;});
+ const currentOffline=await p.reload({waitUntil:"load"});assert(currentOffline?.fromServiceWorker());assert(offlineScript?.fromServiceWorker());assert.equal(sha(await offlineScript.body()),expectedScript);await checkControls(p);await c.setOffline(false);
+ receipt.offline="old inline offline passed; actual version migration and exact new script shell; new visited HTML plus script offline passed";await c.close();
+ assert.deepEqual(denied,[],"no audio fetch attempted");console.log("PASS exact source/body/book, 701 IDs, 3 browser profiles, noJS, actual SW upgrade and offline recitation",JSON.stringify(receipt));
+}finally{await browser.close();await new Promise(r=>server.close(r));}
