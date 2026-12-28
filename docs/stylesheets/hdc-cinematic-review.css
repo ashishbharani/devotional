@@ -1688,3 +1688,27 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
   width:auto;max-width:100%;overflow-wrap:normal;word-break:normal;
  }
 }
+
+/* When the compact header intentionally hides its logo at 380px, the
+   existing brand title becomes the same one-tap Home link. */
+.abp-navigation-shell--living .hdc-header .hdc-brand-home{display:none}
+@media(max-width:380px){
+ .abp-navigation-shell--living .hdc-header .md-header__title{grid-column:1/-1;min-height:44px;display:flex;align-items:center}
+ .abp-navigation-shell--living .hdc-header .hdc-brand-title-static{display:none}
+ .abp-navigation-shell--living .hdc-header .hdc-brand-home{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:inherit;text-decoration:none;pointer-events:auto}
+ .abp-navigation-shell--living .hdc-header .hdc-brand-home:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+}
+
+/* The shared stylesheet also suppresses the logo at large text settings
+   under 37.5em. Keep the same Home action on the existing title there. */
+@media screen and (max-width:37.5em){
+ html:is(.abp-text-2,.abp-text-3) .abp-navigation-shell--living .hdc-header .hdc-brand-title-static{display:none}
+ html:is(.abp-text-2,.abp-text-3) .abp-navigation-shell--living .hdc-header .hdc-brand-home{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:inherit;text-decoration:none;pointer-events:auto}
+}
+.abp-navigation-shell--living .hdc-header .hdc-brand-home:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+
+/* HDC's desktop rail begins at 1200px. Material hides its native logo
+   through 76.234375em; keep the existing Home emblem in that gap. */
+@media screen and (min-width:1200px) and (max-width:76.234375em) and (min-height:600px), screen and (min-width:1200px) and (max-width:76.234375em) and (not (any-pointer:coarse)){
+ .abp-navigation-shell--living .hdc-header .md-header__button.md-logo{display:flex;align-items:center;visibility:visible;min-height:44px}
+}
