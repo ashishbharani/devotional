@@ -560,12 +560,17 @@ if (darshanGuide) {
 // Optional seasonal illumination adjusts only the existing decorative temple-shot fade.
 // No change to the idol, offering controls, timing, audio, bell or flame motion.
 {
- const script=document.currentScript,plate=shrine.querySelector(".temple-shot");
- if(script?.src&&plate){
+ const script=document.currentScript,plate=shrine.querySelector(".temple-shot"),fade=plate?.querySelector(":scope > .darshan-season-fade");
+ if(script?.src&&plate&&fade){
   const base=new URL("../assets/panchang/",script.src),forced=matchMedia("(forced-colors: active)"),data=matchMedia("(prefers-reduced-data: reduce)");
   let request=0,modules;
   const eligible=()=>root.dataset.roomActive==="darshan"&&!shrine.hidden&&!document.hidden&&!forced.matches&&!data.matches&&!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")&&!root.matches(".abp-hc,[data-clear]");
-  function clear(){delete plate.dataset.heroSeason;plate.style.removeProperty("--darshan-season-fade-mid");plate.style.removeProperty("--darshan-season-fade-end");}
+  function clear(){
+   delete plate.dataset.heroSeason;
+   if(!fade.hasAttribute("style"))return;
+   fade.style.removeProperty("--darshan-season-fade-mid");fade.style.removeProperty("--darshan-season-fade-end");
+   if(!fade.style.length)fade.removeAttribute("style");
+  }
   async function refresh(){
    const seq=++request;
    if(!eligible()){clear();return;}
@@ -575,8 +580,8 @@ if (darshanGuide) {
     const state=season?.getHeroSeasonState(new Date(),settings?.loadSettings().location);
     if(!state||state.id==="neutral"){clear();return;}
     const shade=(rgb,alpha="")=>"#"+rgb.map((v,i)=>Math.max(0,Math.min(255,Math.round(v*state.ambient[i]))).toString(16).padStart(2,"0")).join("")+alpha;
-    plate.style.setProperty("--darshan-season-fade-mid",shade([17,38,65],"1c"));
-    plate.style.setProperty("--darshan-season-fade-end",shade([20,42,69]));
+    fade.style.setProperty("--darshan-season-fade-mid",shade([17,38,65],"1c"));
+    fade.style.setProperty("--darshan-season-fade-end",shade([20,42,69]));
     plate.dataset.heroSeason=state.id;
    }catch{if(seq===request)clear();}
   }

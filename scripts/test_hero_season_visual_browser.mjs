@@ -69,7 +69,17 @@ async function open(host,path,selector,canvas,width,date,candidateMode){
 async function capture(x,name){await x.p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const b=await x.art.screenshot({animations:"disabled"});writeFileSync(resolve(output,name+".png"),b);return b;}
 async function darshanGeometry(x){
  return x.art.evaluate(figure=>{
-  const fade=getComputedStyle(figure,"::after"),base=figure.getBoundingClientRect(),room=figure.closest("#darshan");
+  const layer=figure.querySelector(":scope > .darshan-season-fade"),fade=layer?getComputedStyle(layer):getComputedStyle(figure,"::after"),base=figure.getBoundingClientRect(),room=figure.closest("#darshan");
+  if(layer){
+   // Exact original decoration position/size/stack order is still compared.
+   // In the new implementation only the actual visible lower 17% paints.
+   const r=layer.getBoundingClientRect(),clip=fade.clipPath;
+   if(layer.parentElement!==figure||layer!==figure.lastElementChild||layer.getAttribute("aria-hidden")!=="true"
+      ||fade.display!=="block"||fade.contain!=="paint"||fade.pointerEvents!=="none"||fade.zIndex!=="auto"
+      ||!/^inset\(83% (?:0px|0)(?: (?:0px|0)){0,2}\)$/.test(clip)
+      ||r.x!==base.x||r.y!==base.y||r.width!==base.width||r.height!==base.height
+      ||getComputedStyle(figure,"::after").backgroundImage!=="none")throw Error("Darshan isolated decorative layer geometry/stack/clip/hit scope");
+  }
   const box=e=>{const r=e.getBoundingClientRect();return [r.x-base.x,r.y-base.y,r.width,r.height];};
   return {background:fade.backgroundImage,geometry:{position:fade.position,pointerEvents:fade.pointerEvents,top:fade.top,right:fade.right,bottom:fade.bottom,left:fade.left,zIndex:fade.zIndex,figure:[base.width,base.height],layers:[...figure.querySelectorAll("#shrine-plate,#original-bell,.flame-field,.petal-layer")].map(e=>({key:e.id||e.className,box:box(e),zIndex:getComputedStyle(e).zIndex})),controls:box(room.querySelector(".ritual-controls"))}};
  });
