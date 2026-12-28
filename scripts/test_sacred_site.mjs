@@ -17,6 +17,25 @@ await mkdir(shots,{recursive:true});
 const categoryRoot='categories/01-deities-sub-deities-and-divine-forms/';
 const categories=(await readdir(path.join(site,'categories'),{withFileTypes:true})).filter(x=>x.isDirectory());
 assert.equal(categories.length,edition.category_count,'all verified canonical categories retained');
+
+const studioScript='../../javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js';
+const studioScriptSHA='fcaf31edb7d929b62560a0a43754343125574dd47355c3e67f33dbb5f0ab2ecb';
+function auditStudioShell(html) {
+  // This route alone has an embedded edition and one reviewed same-origin executable.
+  assert.match(html,/<style>[\s\S]+?<\/style>/i);
+  assert.doesNotMatch(html,/<link\b[^>]*\brel=["']stylesheet["']/i);
+  assert.deepEqual(html.match(/<link\b[^>]*>/gi), [
+    '<link rel="canonical" href="https://ashishbharani.github.io/devotional/assets/scripture-companion/recitation-studio.html">'
+  ], 'no additional stylesheet or other external link');
+  assert.deepEqual(html.match(/<script\b[^>]*>/gi), [
+    '<script type="application/ld+json">',
+    '<script type="application/json" id="book">',
+    '<script src="'+studioScript+'">'
+  ], 'standalone studio has only the exact permitted script tags');
+  assert.equal(html.split('<script src="'+studioScript+'"></script>').length,2,
+    'one local external executable with no inline fallback');
+}
+
 let total=0, portraits=0;
 async function audit(dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
@@ -26,9 +45,21 @@ async function audit(dir) {
       const html=await readFile(file,'utf8');
       const standalone=file===path.join(site,'assets/scripture-companion/recitation-studio.html');
       if(standalone) {
-        // The downloaded studio retains its own inline theme and offline script.
-        assert.match(html,/<style>[\s\S]+?<\/style>/i);
-        assert.doesNotMatch(html,/<link\b[^>]*\brel=["']stylesheet["']|<script\b[^>]*\bsrc=/i);
+        auditStudioShell(html);
+        const script=await readFile(path.resolve(path.dirname(file),studioScript));
+        assert.equal(createHash('sha256').update(script).digest('hex'),studioScriptSHA,
+          'exact reviewed standalone executable bytes');
+        for(const altered of [
+          html.replace(studioScript,'https://example.invalid/extra.js'),
+          html.replace(studioScript,'../../javascripts/other.js'),
+          html.replace('<script src="'+studioScript+'">','<script src="'+studioScript+'" async>'),
+          html.replace('<script src="'+studioScript+'"></script>','<script src="'+studioScript+'">alert(1)</script>'),
+          html.replace('</head>','<link rel="stylesheet" href="other.css"></head>'),
+          html.replace('</head>','<link rel=stylesheet href=other.css></head>'),
+          html.replace('</body>','<script>alert(1)</script></body>'),
+          html.replace('</body>','<script src="'+studioScript+'"></script></body>'),
+          html.replace('<script src="'+studioScript+'"></script>','')
+        ]) assert.throws(()=>auditStudioShell(altered), 'unsafe standalone shell must fail');
         assert.ok(html.includes('<h1>Recitation Studio</h1>'),`standalone practice heading: ${file}`);
       } else {
         assert.ok(html.includes(bundle?.bundle||'stylesheets/sacred-site.css'),`shared exact-source theme delivery: ${file}`);
