@@ -1190,7 +1190,9 @@ def page_category(c):
     if not deity_browser:
         out.append(category_totals)
     if deity_browser:
-        out.append(deity_browse_controls("category"))
+        controls_index = len(out)
+        out.append("")
+        illustrated = 0
     out.append('<div class="abp-subindex"' + (' data-deity-grid="category" data-view="thumbnails"' if deity_browser else '') + ' markdown="0">')
     for g in c["merged"]:
         chips = "".join(
@@ -1205,6 +1207,7 @@ def page_category(c):
             slug = g["url"].rstrip("/").split("/")[-1]
             profile = category_profile(g["url"])
             versions = (1 + bool(profile["original"]) + bool(profile.get("featured"))) if profile else int(bool(portrait))
+            illustrated += int(versions > 0)
             name = esc(g["name"] + " " + slug.replace("-", " "))
             browser_attrs = (f' id="deity-card-{esc(slug)}" tabindex="-1" '
                              f'data-gallery-name="{name}" data-gallery-variants="{versions}"')
@@ -1236,6 +1239,7 @@ def page_category(c):
             )
     out.append("</div>\n")
     if deity_browser:
+        out[controls_index] = deity_browse_controls("category", total=len(c["merged"]), illustrated=illustrated)
         out.append(deity_browse_pager("category"))
         out.append(category_totals)
     return "\n".join(out)
