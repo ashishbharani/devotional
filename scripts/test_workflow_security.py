@@ -18,8 +18,16 @@ PINS = {
 }
 
 
+REUSABLE = "release-artifact-qualification.yml"
+QUALIFIER = "phase3-sharded-qualification.yml"
+LOCAL_REUSABLE = "./.github/workflows/" + REUSABLE
+READ_ARTIFACT = {"contents": "read", "actions": "read"}
+QUALIFY_BRANCH = "test/phase3-sharded-release-ed8fa344-20261228"
+QUALIFY_GUARD = "github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/" + QUALIFY_BRANCH + "'"
+
+
 def check(workflows):
-    assert "deploy.yml" in workflows
+    assert "deploy.yml" in workflows and REUSABLE in workflows
     uses = checkouts = 0
     for filename, flow in workflows.items():
         global_perms = flow.get("permissions", {})
@@ -31,11 +39,21 @@ def check(workflows):
             actual_writes = {k: v for k, v in permissions.items() if v == "write"}
             assert actual_writes == ({"pages": "write", "id-token": "write"} if expected_write else {}), (filename, name)
             assert all(v in ("read", "none", "write") for v in permissions.values())
+            if "uses" in job:
+                assert (filename, name) in {("deploy.yml", "build"), (QUALIFIER, "qualify")}, (filename, name)
+                assert job["uses"] == LOCAL_REUSABLE and "secrets" not in job and "with" not in job and "steps" not in job, (filename, name)
+                assert permissions == READ_ARTIFACT, (filename, name)
+            if filename in {REUSABLE, QUALIFIER}:
+                assert permissions == READ_ARTIFACT and "environment" not in job, (filename, name)
             for step in job.get("steps", []):
                 if "uses" not in step:
                     continue
                 repo, sha = step["uses"].rsplit("@", 1)
                 assert re.fullmatch(r"[a-f0-9]{40}", sha) and PINS.get(repo) == sha, (filename, name, repo)
+                if filename in {REUSABLE, QUALIFIER}:
+                    assert repo not in {"actions/deploy-pages", "actions/configure-pages"}, (filename, name, repo)
+                    if repo == "actions/upload-pages-artifact":
+                        assert filename == REUSABLE and name == "package", (filename, name, repo)
                 uses += 1
                 if repo == "actions/checkout":
                     assert step.get("with", {}).get("persist-credentials") == "false", (filename, name)
@@ -43,9 +61,21 @@ def check(workflows):
     d = workflows["deploy.yml"]
     assert d["permissions"] == {"contents": "read"}
     assert d["jobs"]["base-grade"]["permissions"] == {"contents": "read", "pages": "read"}
-    assert d["jobs"]["build"].get("permissions", d["permissions"]) == {"contents": "read"}
+    assert d["jobs"]["build"] == {"permissions": READ_ARTIFACT, "uses": LOCAL_REUSABLE}
     assert d["jobs"]["deploy"]["permissions"] == {"contents": "read", "actions": "read", "pages": "write", "id-token": "write"}
     assert d["jobs"]["verify-public"]["permissions"] == {"contents": "read", "actions": "read"}
+    shared = workflows[REUSABLE]
+    assert shared["permissions"] == READ_ARTIFACT and set(shared["on"]) == {"workflow_call"}
+    assert set(shared["jobs"]) == {"prepare", "shard-a", "shard-b", "package"}
+    assert shared["on"]["workflow_call"]["outputs"]["pages_artifact_name"]["value"] == "${{ jobs.package.outputs.pages_artifact_name }}"
+    if QUALIFIER in workflows:
+        q = workflows[QUALIFIER]
+        assert q["permissions"] == READ_ARTIFACT
+        assert q["on"] == {"push": {"branches": [QUALIFY_BRANCH], "paths": [".github/workflows/" + QUALIFIER]}}
+        assert set(q["jobs"]) == {"qualify", "verify-no-publish"}
+        assert q["jobs"]["qualify"] == {"if": QUALIFY_GUARD, "uses": LOCAL_REUSABLE}
+        assert q["jobs"]["verify-no-publish"]["if"] == QUALIFY_GUARD
+        assert q["jobs"]["verify-no-publish"]["needs"] == "qualify"
     return uses, checkouts
 
 
@@ -54,7 +84,12 @@ uses, checkouts = check(workflows)
 assert uses > 0 and checkouts > 0
 
 # A mutable action tag, a persisted checkout token, or a broader build token must fail.
-for mutation in ("moving_tag", "checkout_token", "build_write"):
+mutations = ["moving_tag", "checkout_token", "build_write", "build_pages_read", "remote_reusable",
+             "reusable_token", "reusable_write", "reusable_environment", "reusable_dispatch", "reusable_secret",
+             "reusable_deploy"]
+if QUALIFIER in workflows:
+    mutations.extend(["qualifier_guard", "qualifier_trigger"])
+for mutation in mutations:
     tampered = deepcopy(workflows)
     steps = tampered["deploy.yml"]["jobs"]["base-grade"]["steps"]
     checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout@"))
@@ -62,12 +97,33 @@ for mutation in ("moving_tag", "checkout_token", "build_write"):
         checkout["uses"] = "actions/checkout@v4"
     elif mutation == "checkout_token":
         checkout["with"]["persist-credentials"] = "true"
-    else:
+    elif mutation == "build_write":
         tampered["deploy.yml"]["jobs"]["build"]["permissions"] = {"contents": "read", "id-token": "write"}
+    elif mutation == "build_pages_read":
+        tampered["deploy.yml"]["jobs"]["build"]["permissions"]["pages"] = "read"
+    elif mutation == "remote_reusable":
+        tampered["deploy.yml"]["jobs"]["build"]["uses"] = "some/repo/.github/workflows/build.yml@main"
+    elif mutation == "reusable_token":
+        reusable_checkout = next(s for s in tampered[REUSABLE]["jobs"]["shard-a"]["steps"] if s.get("uses", "").startswith("actions/checkout@"))
+        reusable_checkout["with"]["persist-credentials"] = "true"
+    elif mutation == "reusable_write":
+        tampered[REUSABLE]["jobs"]["package"]["permissions"] = {"contents": "read", "actions": "read", "pages": "write"}
+    elif mutation == "reusable_environment":
+        tampered[REUSABLE]["jobs"]["package"]["environment"] = "github-pages"
+    elif mutation == "reusable_dispatch":
+        tampered[REUSABLE]["on"]["workflow_dispatch"] = {}
+    elif mutation == "reusable_secret":
+        tampered["deploy.yml"]["jobs"]["build"]["secrets"] = "inherit"
+    elif mutation == "reusable_deploy":
+        tampered[REUSABLE]["jobs"]["package"]["steps"].append({"uses": "actions/deploy-pages@" + PINS["actions/deploy-pages"]})
+    elif mutation == "qualifier_guard":
+        tampered[QUALIFIER]["jobs"]["qualify"]["if"] = "always()"
+    else:
+        tampered[QUALIFIER]["on"]["push"]["branches"] = ["main"]
     try:
         check(tampered)
     except AssertionError:
         pass
     else:
         raise AssertionError(f"Accepted unsafe mutation: {mutation}")
-print(f"PASS {len(workflows)} workflows, {uses} approved commit pins, {checkouts} credential-disabled checkouts, scoped write tokens and 3 negative fixtures")
+print(f"PASS {len(workflows)} workflows, {uses} approved commit pins, {checkouts} credential-disabled checkouts, scoped write tokens and {len(mutations)} negative fixtures")

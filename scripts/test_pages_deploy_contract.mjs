@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Repository contract, not a replacement for hosted workflow validation.
-
 function job(s, name) {
   const begin = s.indexOf('\n  ' + name + ':\n');
   if (begin < 0) return '';
@@ -10,11 +9,28 @@ function job(s, name) {
 }
 const ordered = (s, needles) => needles.reduce((last, needle) =>
   last < 0 ? -1 : s.indexOf(needle, last + 1), 0) >= 0;
-function contract(s) {
+const checkout = j => j.includes('ref: ${{ github.sha }}') && j.includes('persist-credentials: false') && !j.includes('continue-on-error:');
+const beforeArtifact = ['scripts/qualified_release.py metadata', 'artifact-ids: ${{ needs.prepare.outputs.artifact_id }}',
+  'scripts/qualified_release.py restore --package'];
+const boundary = ['scripts/test_protected_catalogue_links.py', 'scripts/check_public_boundary.py site'];
+function shardContract(j, shard) {
+  return j.includes('    needs: prepare\n') &&
+    checkout(j) &&
+    ordered(j, [...beforeArtifact, 'scripts/qualified_release.py test --shard '+shard,
+      ...boundary, 'if: always()', 'scripts/qualified_release.py verify-site --package',
+      'scripts/qualified_release.py record-shard --shard '+shard]) &&
+    (j.match(/\bif:/g)||[]).length===1 &&
+    j.includes('receipt: ${{ steps.receipt.outputs.receipt }}');
+}
+function contract(s, shared) {
   const deploy = job(s, 'deploy');
   const verify = job(s, 'verify-public');
   const base = job(s, 'base-grade');
   const final = job(s, 'build');
+  const prepare = job(shared, 'prepare');
+  const a = job(shared, 'shard-a');
+  const b = job(shared, 'shard-b');
+  const pack = job(shared, 'package');
   return /(?:^|\n)concurrency:\n  group: pages\n(?:  #[^\n]*\n)*  cancel-in-progress: false\n/.test(s) &&
     deploy.includes("    if: github.ref == 'refs/heads/main'\n") &&
     deploy.includes("    needs: [base-grade, build]\n") &&
@@ -22,31 +38,66 @@ function contract(s) {
     deploy.includes('artifact_name: ${{ needs.build.outputs.pages_artifact_name }}') &&
     ordered(deploy, ['pages_catalogue_provenance.py preflight', 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e']) &&
     verify.includes("pages_release_smoke.py verify --commit") &&
-    [base, final].every(j => j.includes('ref: ${{ github.sha }}') && !j.includes('continue-on-error:')) &&
+    [base, prepare, a, b, pack, deploy, verify].every(checkout) &&
+    !final.includes('continue-on-error:') && final.includes('uses: ./.github/workflows/release-artifact-qualification.yml') &&
+    shared.includes('value: ${{ jobs.package.outputs.pages_artifact_name }}') &&
     base.includes('node scripts/test_feedback_browser.mjs') &&
     !base.includes('upload-pages-artifact') && !base.includes('pages_release_smoke.py capture') &&
-    ordered(final, ['scripts/test_protected_catalogue_links.py', 'scripts/check_public_boundary.py site',
-      'pages_release_smoke.py capture', 'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', 'pages_catalogue_provenance.py record', 'name: pages-release-witnesses-']);
+    ordered(prepare,['test_qualified_release.py', 'uv run mkdocs build --strict',
+      'uv run python scripts/test_stylesheet_bundle.py','python scripts/install_living_light.py site',
+      'scripts/check_public_boundary.py site','scripts/qualified_release.py pack --package',
+      'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02']) &&
+    prepare.includes('artifact_id: ${{ steps.artifact.outputs.artifact-id }}') &&
+    prepare.includes('artifact_digest: ${{ steps.artifact.outputs.artifact-digest }}') &&
+    prepare.includes('manifest_sha: ${{ steps.inventory.outputs.manifest_sha }}') &&
+    prepare.includes('archive_sha: ${{ steps.inventory.outputs.archive_sha }}') &&
+    shardContract(a,'a') && shardContract(b,'b') &&
+    pack.includes('    needs: [prepare, shard-a, shard-b]\n') && !pack.includes('if: always()') &&
+    pack.includes('SHARD_A_RECEIPT: ${{ needs.shard-a.outputs.receipt }}') &&
+    pack.includes('SHARD_B_RECEIPT: ${{ needs.shard-b.outputs.receipt }}') &&
+    ordered(pack,['scripts/qualified_release.py verify-receipts',...beforeArtifact,...boundary,
+      'scripts/qualified_release.py verify-site --package','pages_release_smoke.py capture',
+      'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa',
+      'scripts/qualified_release.py verify-pages','pages_catalogue_provenance.py record','name: pages-release-witnesses-']) &&
+    pack.includes('pages_artifact_name: ${{ steps.package-name.outputs.name }}') &&
+    ![prepare,a,b].some(j=>j.includes('upload-pages-artifact')||j.includes('pages_release_smoke.py capture')) &&
+    !shared.includes('actions/deploy-pages@');
 }
 const mutations = [
-  ['cancel-in-progress: false', 'cancel-in-progress: true'],
-  ["if: github.ref == 'refs/heads/main'", "if: always()"],
-  ['needs: [base-grade, build]', 'needs: build'],
-  ['needs: [base-grade, build]', 'needs: base-grade'],
-  ['needs: deploy', 'needs: build'],
-  ['group: pages', 'group: changed'],
-  ['ref: ${{ github.sha }}', 'ref: main'],
-  ['scripts/check_public_boundary.py site', 'scripts/disabled.py site'],
-  ['pages_release_smoke.py capture', 'pages_release_smoke.py disabled'],
-  ['actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'],
-  ['pages_catalogue_provenance.py record', 'pages_catalogue_provenance.py bypass'],
-  ['pages_catalogue_provenance.py preflight', 'pages_catalogue_provenance.py bypass'],
-  ['artifact_name: ${{ needs.build.outputs.pages_artifact_name }}', 'artifact_name: github-pages'],
+  ['deploy','cancel-in-progress: false', 'cancel-in-progress: true'],
+  ['deploy',"if: github.ref == 'refs/heads/main'", "if: always()"],
+  ['deploy','needs: [base-grade, build]', 'needs: build'],
+  ['deploy','needs: [base-grade, build]', 'needs: base-grade'],
+  ['deploy','needs: deploy', 'needs: build'],
+  ['deploy','group: pages', 'group: changed'],
+  ['deploy','ref: ${{ github.sha }}', 'ref: main'],
+  ['shared','scripts/check_public_boundary.py site', 'scripts/disabled.py site'],
+  ['shared','pages_release_smoke.py capture', 'pages_release_smoke.py disabled'],
+  ['shared','actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'],
+  ['shared','pages_catalogue_provenance.py record', 'pages_catalogue_provenance.py bypass'],
+  ['deploy','pages_catalogue_provenance.py preflight', 'pages_catalogue_provenance.py bypass'],
+  ['deploy','artifact_name: ${{ needs.build.outputs.pages_artifact_name }}', 'artifact_name: github-pages'],
+  ['deploy','uses: ./.github/workflows/release-artifact-qualification.yml', 'uses: some/repo/.github/workflows/release.yml@main'],
+  ['shared','needs: [prepare, shard-a, shard-b]', 'needs: [prepare, shard-a]'],
+  ['shared','scripts/qualified_release.py test --shard a', 'scripts/qualified_release.py test --shard b'],
+  ['shared','scripts/qualified_release.py record-shard --shard b', 'scripts/qualified_release.py bypass'],
+  ['shared','scripts/qualified_release.py verify-receipts', 'scripts/qualified_release.py bypass'],
+  ['shared','scripts/qualified_release.py metadata', 'scripts/qualified_release.py bypass'],
+  ['shared','artifact-ids: ${{ needs.prepare.outputs.artifact_id }}', 'name: unverified'],
+  ['shared','scripts/qualified_release.py restore --package', 'scripts/qualified_release.py bypass --package'],
+  ['shared','scripts/qualified_release.py verify-site --package', 'scripts/qualified_release.py bypass --package'],
+  ['shared','scripts/qualified_release.py verify-pages', 'scripts/qualified_release.py bypass'],
+  ['shared','uv run mkdocs build --strict','uv run mkdocs build'],
+  ['shared','python scripts/install_living_light.py site','python scripts/disabled.py site'],
+  ['shared','ref: ${{ github.sha }}','ref: main'],
 ];
 const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-assert(contract(workflow), 'Pages must serialize releases, require both exact-commit lanes, and upload guarded, verifiable files.');
-for (const [source, changed] of mutations) {
-  assert(workflow.includes(source));
-  assert(!contract(workflow.replace(source, changed)), 'Unsafe workflow mutation accepted: ' + source);
+const shared = readFileSync(new URL('../.github/workflows/release-artifact-qualification.yml', import.meta.url), 'utf8');
+assert(contract(workflow, shared), 'Pages must serialize releases, require both exact-commit lanes and both immutable shards, and package guarded, verifiable files.');
+for (const [scope, source, changed] of mutations) {
+  const text = scope === 'deploy' ? workflow : shared;
+  assert(text.includes(source));
+  const altered = text.replace(source, changed);
+  assert(!contract(scope === 'deploy' ? altered : workflow, scope === 'shared' ? altered : shared), 'Unsafe workflow mutation accepted: ' + source);
 }
-console.log('PASS Pages release sequencing, fail-closed parallel lanes, and guarded artifact contract');
+console.log('PASS Pages release sequencing, fail-closed immutable sharding, guarded artifact contract and '+mutations.length+' negative fixtures');
