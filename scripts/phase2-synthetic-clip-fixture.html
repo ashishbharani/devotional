@@ -1,0 +1,13 @@
+<!doctype html><html><meta charset="utf-8"><title>Synthetic clip diagnostic</title><style>
+body{margin:0;background:#506070;color:white;font:16px sans-serif}#darshan{width:306px;margin:8px auto}#darshan .sanctuary{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #859db7;border-radius:14.4px 14.4px .8rem .8rem;background:#122742;color:#eef5ff;box-shadow:0 17px 48px #0d1f4970}#darshan .temple-shot{position:relative;grid-area:1/1;margin:0;width:100%;align-self:center;min-width:0}#darshan .temple-shot img{display:block;width:100%;height:auto}#darshan .temple-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 83%,var(--darshan-season-fade-mid,#1126411c) 91%,var(--darshan-season-fade-end,#142a45) 100%)}
+#s{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:306px;margin:20px auto}
+</style><div id="darshan"><div class="sanctuary"><figure class="temple-shot"><img width="1672" height="941" src="__SYNTHETIC_PNG__" alt="Synthetic color texture"></figure></div></div><div id="s"><button id="active">Active</button><button id="neutral">Neutral</button><button id="recreate">Restore stylesheet</button><button id="invalidate">Controlled repaint</button></div><output id="status">Ready</output><script>
+const byId=id=>document.getElementById(id);
+let rule=()=>[...document.styleSheets[0].cssRules].find(r=>r.selectorText==="#darshan .temple-shot::after");
+const figure=document.querySelector(".temple-shot"),anc=document.querySelector(".sanctuary");
+function report(label){requestAnimationFrame(()=>requestAnimationFrame(()=>byId("status").textContent=label+": "+getComputedStyle(figure,"::after").backgroundImage+"; "+JSON.stringify(figure.getBoundingClientRect().toJSON())));}
+byId('active').onclick=()=>{rule().style.setProperty("--darshan-season-fade-mid","#1126421c");rule().style.setProperty("--darshan-season-fade-end","#142a46");report("Active")};
+byId('neutral').onclick=()=>{for(const k of ["--darshan-season-fade-mid","--darshan-season-fade-end"])rule().style.removeProperty(k);report("Neutral")};
+byId('recreate').onclick=()=>{const old=document.querySelector("style"),next=old.cloneNode(true);old.replaceWith(next);report("Recreated exact stylesheet")};
+byId('invalidate').onclick=()=>{const r=anc.getBoundingClientRect();anc.style.outline="1px solid transparent";void anc.offsetWidth;anc.style.removeProperty("outline");report("Controlled ancestor invalidation")};
+</script></html>
