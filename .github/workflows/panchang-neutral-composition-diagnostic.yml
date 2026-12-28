@@ -1,0 +1,99 @@
+name: Isolated Panchang neutral composition diagnostic (no build or publish)
+on:
+  push:
+    branches: [test/phase1-panchang-neutral-diagnostic-c6fcda4-20261229]
+    paths: [.github/workflows/panchang-neutral-composition-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-panchang-neutral-diagnostic-c6fcda4-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Exact product and two test-only files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = c6fcda42822d7f9050f7b82b5329fc16d45d26c8
+          test "$(git rev-parse HEAD~2)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/panchang-neutral-composition-diagnostic.yml scripts/test_panchang_neutral_composition_diagnostic.mjs | sort)"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18064184105
+          run-id: 52332483476
+          github-token: ${{ github.token }}
+          path: work/exact-base-package
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18078195329
+          run-id: 52358078275
+          github-token: ${{ github.token }}
+          path: work/exact-failed-inventory
+          merge-multiple: true
+      - name: Verify prior artifact metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/ashishbharani/devotional/actions/artifacts/18078195329 --jq '[.workflow_run.id,.workflow_run.head_sha,.digest]|@tsv')" = "$(printf '52358078275\t38920eb7d14775815cc4e8e00311801cae964145\tsha256:efb2997d67341d3019bbf34f4ec7d122a13b6cc65ba636fed2ed7f87d22ddea1')"
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/exact-base-package")
+          p=pkg/"manifest.json"
+          sha="d4624d9e4bd13c3339e0c8c98d4ff7ee57b1b1f8381ed76e29afc2f936cd0ac0"
+          assert qr.digest_file(p)==sha
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="5aaec611328b362cb772a6d5a43f6a6982d30e09" and ctx["run"]=="52332483476"
+          qr.fetch_metadata(ctx,{"manifest_sha":sha,"archive_sha":"61dce85e11f6817ad0ddcf8b2b9d0bd99d93f419b28f61d6276cff287d8189fe","artifact_id":"18064184105","artifact_digest":"9f0f58ad331ff154ace7132c1d7325c25e4badef6e7eeac8e9f9e3602b9546ea"})
+          PY
+      - name: Verify and restore unchanged exact baseline without credentials
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/exact-base-package")
+          p=pkg/"manifest.json"; arc=pkg/"site.tar.gz"
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"d4624d9e4bd13c3339e0c8c98d4ff7ee57b1b1f8381ed76e29afc2f936cd0ac0")
+          assert len(manifest["files"])==9100
+          qr.check_archive(arc,"61dce85e11f6817ad0ddcf8b2b9d0bd99d93f419b28f61d6276cff287d8189fe")
+          qr.compare_tar(arc,manifest,"site",Path("work/exact-base-site"))
+          qr.compare_site(Path("work/exact-base-site"),manifest)
+          PY
+      - name: Focused actual baseline/candidate stacking comparison without token
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find work/exact-failed-inventory -type f -name inventory.json)
+          test "${#files[@]}" = 1
+          node scripts/test_panchang_neutral_composition_diagnostic.mjs work/exact-base-site work/exact-base-package/manifest.json "${files[0]}"
+          test "$(git diff --name-only)" = ""
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: panchang-neutral-composition-diagnostic
+          path: work/panchang-neutral-diagnostic
+          retention-days: 1
