@@ -182,20 +182,34 @@ try{
   console.log(`PASS 100,008 Japa cap, target, Undo, history preservation and fresh session at ${width}px`);
  }
  if(enabled){
-  // First Material navigation from a cold unrelated page: this controller has
-  // never loaded in the document. Preserve the existing counter/history bridge.
-  const fresh=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});await seed(fresh);
-  await fresh.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
-  await fresh.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
-  const page=await fresh.newPage(),requests=[],errors=[];page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/javascripts/abp-japa.js'))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'journeys/');assert.equal(requests.length,0,'cold Journey omits counter code');
-  await page.evaluate(()=>{window.qaRouteFeatureMarker='same document';});
-  await page.getByRole('link',{name:'View local Japa session history and record a session with the existing counter'}).click();
-  await page.waitForURL(/japa-counter\/#japa-history$/);await page.waitForFunction(()=>document.querySelector('#abp-japa')?.hasAttribute('data-japa-count'));
-  assert.equal(await page.evaluate(()=>window.qaRouteFeatureMarker),'same document','actual first-entry Material navigation');
-  assert.equal(requests.length,1,'exactly one cold counter controller request');assert.equal(await count(page),7);
-  await start(page);await tap(page);await finish(page);assert.equal(await count(page),8);assert.equal((await history(page)).sessions[0].count,1);assert.deepEqual(errors,[]);await fresh.close();
-  console.log('PASS cold Journey to counter: same-document first activation, one controller fetch and exact authoritative counter/history');
+  // Material only intercepts links after its sitemap has loaded, and falls
+  // back to a regular navigation when sitemap retrieval fails. Qualify both
+  // real outcomes using the authored Journey link (not an injected link).
+  const target=/japa-counter\/#japa-history$/;
+  for(const mode of ['full-navigation-fallback','instant-navigation']){
+   const fresh=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});await seed(fresh);
+   try{
+    await fresh.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+    await fresh.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
+    if(mode==='full-navigation-fallback')await fresh.route('**/sitemap.xml',r=>r.abort());
+    const page=await fresh.newPage(),requests=[],errors=[];
+    page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/javascripts/abp-japa.js'))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
+    const sitemap=mode==='instant-navigation'?page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/sitemap.xml')&&r.status()===200):null;
+    await page.goto(base+'journeys/',{waitUntil:'load'});
+    if(sitemap){await (await sitemap).finished();await page.waitForFunction(()=>!!window.document$&&performance.getEntriesByType('resource').some(e=>e.name.endsWith('/sitemap.xml')&&e.responseEnd>0));}
+    assert.equal(requests.length,0,'cold Journey omits counter code');
+    const origin=await page.evaluate(()=>performance.timeOrigin);
+    const link=page.getByRole('link',{name:'View local Japa session history and record a session with the existing counter'});
+    assert.match(await link.getAttribute('href'),target,'authored exact history deep link');
+    await link.click();await page.waitForURL(target);await page.waitForFunction(()=>document.querySelector('#abp-japa')?.hasAttribute('data-japa-count'));
+    const after=await page.evaluate(()=>performance.timeOrigin);
+    if(mode==='instant-navigation')assert.equal(after,origin,'sitemap-ready Material first entry stays in the same document');
+    else assert.notEqual(after,origin,'failed sitemap uses a real document navigation');
+    assert.equal(requests.length,1,'exactly one cold counter controller request');assert.equal(await count(page),7);
+    await start(page);await tap(page);await finish(page);assert.equal(await count(page),8);assert.equal((await history(page)).sessions[0].count,1);assert.deepEqual(errors,[]);
+    console.log('PASS cold Journey to counter: '+mode+', one controller fetch and exact authoritative counter/history');
+   }finally{await fresh.close();}
+  }
  }
  if(enabled){
   const offline=await browser.newContext({serviceWorkers:'allow'});await seed(offline);const page=await offline.newPage(),errors=[];

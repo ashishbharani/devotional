@@ -60,7 +60,7 @@ export function localCivilTimeToUTC({ date, time, timezone = DEFAULT_TIMEZONE, m
         const p = zonedParts(candidate.ms, timezone);
         return ["year", "month", "day", "hour", "minute", "second"].every((key) => p[key] === civil[key]);
       });
-    if (matches.length !== 1) throw new RangeError(matches.length ? "This local time is ambiguous. Specify the historical UTC offset explicitly." : "This local time does not exist in the selected timezone.");
+    if (matches.length !== 1) throw Object.assign(new RangeError(matches.length ? "This local time is ambiguous. Specify the historical UTC offset explicitly." : "This local time does not exist in the selected timezone."), { code: matches.length ? "CIVIL_FOLD" : "CIVIL_GAP" });
     ms = matches[0].ms;
     offsetSeconds = matches[0].offset;
   }

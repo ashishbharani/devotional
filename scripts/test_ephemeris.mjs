@@ -117,6 +117,43 @@ test("monthly core, explicit sampling time, exports, stations refined", () => {
   assert.ok(before.speed > 0 && after.speed < 0, "refined station actually straddles the speed-zero root");
 });
 
+test("monthly data edges and civil gaps retain validated rows and explicit CSV provenance", () => {
+  const cases = [
+    [1800, 1, "UTC", "00:00:00", 30, "1800-01-01", "DATA_EDGE"],
+    [2399, 12, "America/New_York", "23:30:00", 30, "2399-12-31", "UTC_RANGE"],
+    [2011, 12, "Pacific/Apia", "12:00:00", 30, "2011-12-30", "CIVIL_GAP"],
+    [2018, 11, "America/Sao_Paulo", "00:00:00", 29, "2018-11-04", "CIVIL_GAP"],
+    [2026, 11, "America/New_York", "01:30:00", 29, "2026-11-01", "CIVIL_FOLD"],
+    [2026, 10, "Asia/Kolkata", "00:00:00", 31, null, null],
+  ];
+  const settings = { ...defaults, modern: true, nodeMode: "true" };
+  for (const [year, month, timezone, referenceTime, valid, date, code] of cases) {
+    const request = { year, month, timezone, referenceTime, manualOffset: null, settings };
+    const result = calculateMonth(engine, request);
+    assert.equal(result.rows.length, valid);
+    assert.deepEqual(result.unavailable.map(x => [x.date, x.code]), date ? [[date, code]] : []);
+    const all = [...result.rows, ...result.unavailable].map(x => x.date).sort();
+    assert.deepEqual(all, monthDates(year, month));
+    if (date) {
+      assert.ok(result.unavailable[0].reason);
+      assert.equal(Boolean(result.unavailable[0].instantUTC), ["DATA_EDGE", "UTC_RANGE"].includes(code));
+    }
+    for (const row of result.rows) {
+      const individual = calculateEphemeris(engine, { ...settings, instantUTC: row.civil.instantUTC });
+      assert.deepEqual(row.result, individual);
+    }
+    const csv = exportCSV(result.rows, result);
+    const lines = csv.split("\r\n");
+    assert.equal(lines.filter(x => x.startsWith('"Unavailable daily sample"')).length, date ? 1 : 0);
+    assert.equal(lines.filter(x => /^"\d{4}-\d{2}-\d{2}"/.test(x)).length, valid * 12);
+    if (date) assert.ok(csv.includes(date) && csv.includes(code));
+  }
+  const ordinary = { year: 2026, month: 10, timezone: "UTC", referenceTime: "00:00:00", manualOffset: null, settings };
+  assert.throws(() => calculateMonth(engine, { ...ordinary, timezone: "Invalid/Zone" }));
+  assert.throws(() => calculateMonth(engine, { ...ordinary, settings: { ...settings, ayanamsha: "invented" } }), /ayanamsha/);
+  assert.throws(() => calculateMonth(engine, { ...ordinary, settings: { ...settings, observerMode: "invented" } }), /observer/);
+});
+
 test("full-precision independent native Swiss Ephemeris golden references", async () => {
   const golden = JSON.parse(await readFile(new URL("./fixtures/ephemeris-golden.json", import.meta.url), "utf8"));
   let maxLongitude = 0;
