@@ -272,6 +272,8 @@
   if (!order.includes(current)) current = "en";
 
   const t = (key) => locales[current]?.strings[key] || locales.en?.strings[key] || FALLBACK[key] || key;
+  const htmlText = (value) =>
+    String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Dynamic UI sentences are translated with named parameters rather than
   // matching arbitrarily many rendered counts. Keep query/title data in
   // memory, not in translation markers, and never interpret values as HTML.
@@ -475,14 +477,14 @@
     dialog.className = "abp-language-dialog";
     dialog.setAttribute("aria-labelledby", "abp-language-title");
     dialog.innerHTML =
-      `<div class="abp-language-dialog__head"><h2 id="abp-language-title">${t("language")}</h2>` +
-      `<button type="button" class="abp-language-dialog__close" aria-label="${t("close")}">×</button></div>` +
-      `<p class="abp-language-dialog__note">${t("localTranslationScope")}</p>` +
+      `<div class="abp-language-dialog__head"><h2 id="abp-language-title">${htmlText(t("language"))}</h2>` +
+      `<button type="button" class="abp-language-dialog__close" aria-label="${htmlText(t("close"))}">×</button></div>` +
+      `<p class="abp-language-dialog__note">${htmlText(t("localTranslationScope"))}</p>` +
       '<div class="abp-language-grid">' + order.map((code) =>
         `<button type="button" lang="${code}" dir="ltr" data-lang="${code}"${code === current ? ' aria-current="true"' : ""}>` +
-        `<span>${locales[code].name}</span></button>`
+        `<span>${htmlText(locales[code].name)}</span></button>`
       ).join("") + "</div>" +
-      `<p class="abp-language-dialog__note">${t("titleTransliterationNote")}</p>` +
+      `<p class="abp-language-dialog__note">${htmlText(t("titleTransliterationNote"))}</p>` +
       '<p class="abp-language-dialog__note" data-local-prose-status role="status" aria-live="polite" translate="no" hidden></p>';
     document.body.appendChild(dialog);
     const packStatus = dialog.querySelector("[data-local-prose-status]");

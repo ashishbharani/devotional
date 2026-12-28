@@ -599,6 +599,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       grid.append(card);
     } else {
       const unsupported = unsupportedDay(result);
+      const skipped = result.state === "nonexistent-civil-date";
       const unavailable = document.createElement(unsupported ? "a" : "div");
       unavailable.className = "abp-panchang-calendar__day is-unavailable";
       unavailable.setAttribute("lang", "en");
@@ -606,7 +607,8 @@ async function renderCalendar(root, state, isCurrent = () => true) {
       const number = document.createElement("b");
       number.textContent = String(day);
       const note = document.createElement("small");
-      note.textContent = unsupported ? "Sunrise-based calendar unavailable" : "Calculation failed";
+      note.textContent = unsupported ? "Sunrise-based calendar unavailable" : skipped ? "Civil date does not exist" : "Calculation failed";
+      if (skipped) unavailable.dataset.panchangSkippedDay = "";
       unavailable.append(number, note);
       if (unsupported) {
         // Open the day to see civil Sun/Moon events without crowding the
@@ -625,10 +627,12 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   }
   const monthLabel = new Intl.DateTimeFormat("en-IN", {month: "long", year: "numeric"}).format(first);
   const unsupported = monthDays.filter(unsupportedDay).length;
-  const failed = monthDays.filter(day => day.error && !unsupportedDay(day)).length;
-  const calculated = monthDays.length - unsupported - failed;
-  if (unsupported || failed) {
-    setStatus(root, `${monthLabel}: ${calculated}/${monthDays.length} dates calculated; ${unsupported} sunrise-based dates unavailable; ${failed} calculation errors. Calendar incomplete for ${state.location.name}.`, calculated ? "partial" : unsupported ? "unsupported" : "error");
+  const skipped = monthDays.filter(day => day.state === "nonexistent-civil-date").length;
+  const failed = monthDays.filter(day => day.error && !unsupportedDay(day) && day.state !== "nonexistent-civil-date").length;
+  const calculated = monthDays.length - unsupported - failed - skipped;
+  if (unsupported || failed || skipped) {
+    const skippedNote = skipped ? `; ${skipped} nonexistent local civil date${skipped === 1 ? "" : "s"}` : "";
+    setStatus(root, `${monthLabel}: ${calculated}/${monthDays.length} dates calculated; ${unsupported} sunrise-based dates unavailable; ${failed} calculation errors${skippedNote}. Calendar incomplete for ${state.location.name}.`, calculated ? "partial" : unsupported || skipped ? "unsupported" : "error");
   } else setStatus(root, `${monthLabel} calculated for ${state.location.name}.`);
 }
 
@@ -673,6 +677,7 @@ async function convertHindu(root, state, current = () => true) {
   const matches = [];
   let checked = 0;
   let unavailableDates = 0;
+  let skippedDates = 0;
   setStatus(root, "Searching possible Gregorian dates…", "loading");
   const output = root.querySelector("[data-converter-output]");
   output.hidden = true;
@@ -680,7 +685,15 @@ async function convertHindu(root, state, current = () => true) {
   output.querySelector("[data-converter-matches]").replaceChildren();
   for (let index = 0; index <= 220; index += 1) {
     const value = shiftDateKey(start, index);
-    const result = await calculatePanchangDay(value, state);
+    let result;
+    try { result = await calculatePanchangDay(value, state); }
+    catch (error) {
+      if (!error.message.startsWith("Civil date does not exist: ")) throw error;
+      if (!current()) return;
+      skippedDates += 1; checked += 1;
+      if (checked % 20 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+      continue;
+    }
     if (!current()) return;
     if (unsupportedDay(result)) { unavailableDates += 1; checked += 1; if (checked % 20 === 0) await new Promise(resolve => setTimeout(resolve, 0)); continue; }
     if (result.samvat?.vikram === year && result.masa.index === month && result.paksha === paksha && result.sunriseTithi.index === wantedTithi && result.masa.isAdhika === adhika) {
@@ -698,7 +711,7 @@ async function convertHindu(root, state, current = () => true) {
   list.replaceChildren();
   if (!matches.length) {
     const item = document.createElement("li");
-    item.textContent = unavailableDates ? "No match in the calculated subset; some dates were unavailable, so the search is incomplete." : "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
+    item.textContent = unavailableDates || skippedDates ? "No match in the calculated subset; some dates were unavailable or nonexistent, so the search is incomplete." : "No matching civil date was found in the supported search window. Check the convention, month and Adhika setting.";
     list.append(item);
   } else {
     for (const match of matches) {
@@ -710,7 +723,7 @@ async function convertHindu(root, state, current = () => true) {
       list.append(item);
     }
   }
-  if (unavailableDates) setStatus(root, `${matches.length} matches in calculated dates; ${unavailableDates} sunrise-based dates unavailable. Search incomplete.`, "partial");
+  if (unavailableDates || skippedDates) setStatus(root, `${matches.length} matches in calculated dates; ${unavailableDates} sunrise-based dates unavailable${skippedDates ? `; ${skippedDates} nonexistent local civil dates` : ""}. Search incomplete.`, "partial");
   else setStatus(root, matches.length === 1 ? "One matching date found." : `${matches.length} possible matching dates found. Hindu dates can be ambiguous across conventions and locations.`);
 }
 
@@ -893,6 +906,12 @@ function fail(root, error, retryCalculation) {
   root._festivalShelf = null;
   const output = root.querySelector("[data-converter-output]");
   if (output) output.hidden = true;
+  // Worker preserves the exact error message across the async boundary.
+  // A skipped civil date is deterministic: never invite a pointless retry.
+  if (error.message.startsWith("Civil date does not exist: ")) {
+    setStatus(root, error.message, "unsupported");
+    return;
+  }
   setStatus(root, "Panchanga calculation could not be loaded.", "error");
   const status = root.querySelector("[data-panchang-status]");
   if (!status) return;

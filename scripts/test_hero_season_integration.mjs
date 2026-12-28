@@ -55,9 +55,11 @@ const sky=get("docs/assets/panchang/hero-sky-state.mjs"),core=sky.slice(sky.inde
 assert(!core.includes("season"),"no modification to astronomical state/cache");
 const helper=get("docs/assets/panchang/hero-season-state.mjs");
 assert(!/geolocation|localStorage|sessionStorage|fetch\(|XMLHttpRequest|requestAnimationFrame|setInterval|setTimeout/.test(helper),"pure season selector");
-const darshan=get(root+"living-light-ritual.js").split("// Optional seasonal illumination is only the existing decorative shrine halo.")[1];
-assert(darshan&&darshan.includes("--darshan-season-halo")&&!/requestAnimationFrame|setInterval|setTimeout|\.play\(|\.click\(/.test(darshan),"event-driven halo, no new ritual or motion loop");
-assert(get("templates/living-light/index.html").includes("var(--darshan-season-halo,#cc953646)"),"exact neutral halo fallback");
+const darshan=get(root+"living-light-ritual.js").split("// Optional seasonal illumination adjusts only the existing decorative temple-shot fade.")[1];
+assert(darshan&&darshan.includes('shrine.querySelector(".temple-shot")')&&!darshan.includes('shrine.querySelector(".shrine")')&&darshan.includes("--darshan-season-fade-mid")&&darshan.includes("--darshan-season-fade-end")&&!/requestAnimationFrame|setInterval|setTimeout|\.play\(|\.click\(/.test(darshan),"event-driven existing temple fade, no new ritual or motion loop");
+const darshanTemplate=get("templates/living-light/index.html");
+assert(darshanTemplate.includes('<figure class="temple-shot"><img id="shrine-plate"')&&darshanTemplate.includes("background:linear-gradient(transparent 83%,var(--darshan-season-fade-mid,#1126411c) 91%,var(--darshan-season-fade-end,#142a45) 100%);"),"actual temple figure and both exact neutral fade fallbacks");
+assert(darshanTemplate.includes("#darshan .shrine::before{background:radial-gradient(ellipse,#cc953646,transparent 68%);inset:0 1.25rem 0 0}")&&!darshanTemplate.includes("var(--darshan-season-halo"),"leave old inert artwork rule unchanged");
 const installer=get("scripts/install_living_light.py");
 assert(installer.includes("url.pathname.endsWith(\"/assets/panchang/hero-season-state.mjs\")"),"optional module lazy cache route");
 assert(!installer.includes('shell.append("assets/panchang/hero-season-state.mjs")'),"no shell precache");

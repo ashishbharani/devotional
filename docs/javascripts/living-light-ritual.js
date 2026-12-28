@@ -557,15 +557,15 @@ if (darshanGuide) {
  });
 }
 
-// Optional seasonal illumination is only the existing decorative shrine halo.
+// Optional seasonal illumination adjusts only the existing decorative temple-shot fade.
 // No change to the idol, offering controls, timing, audio, bell or flame motion.
 {
- const script=document.currentScript,halo=shrine.querySelector(".shrine");
- if(script?.src&&halo){
+ const script=document.currentScript,plate=shrine.querySelector(".temple-shot");
+ if(script?.src&&plate){
   const base=new URL("../assets/panchang/",script.src),forced=matchMedia("(forced-colors: active)"),data=matchMedia("(prefers-reduced-data: reduce)");
   let request=0,modules;
   const eligible=()=>root.dataset.roomActive==="darshan"&&!shrine.hidden&&!document.hidden&&!forced.matches&&!data.matches&&!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")&&!root.matches(".abp-hc,[data-clear]");
-  function clear(){delete halo.dataset.heroSeason;halo.style.removeProperty("--darshan-season-halo");}
+  function clear(){delete plate.dataset.heroSeason;plate.style.removeProperty("--darshan-season-fade-mid");plate.style.removeProperty("--darshan-season-fade-end");}
   async function refresh(){
    const seq=++request;
    if(!eligible()){clear();return;}
@@ -574,9 +574,10 @@ if (darshanGuide) {
     if(seq!==request||!eligible())return;
     const state=season?.getHeroSeasonState(new Date(),settings?.loadSettings().location);
     if(!state||state.id==="neutral"){clear();return;}
-    const rgb=[204,149,54].map((v,i)=>Math.min(255,Math.round(v*state.ambient[i])));
-    halo.style.setProperty("--darshan-season-halo",`rgba(${rgb.join(",")},${70/255})`);
-    halo.dataset.heroSeason=state.id;
+    const shade=(rgb,alpha="")=>"#"+rgb.map((v,i)=>Math.max(0,Math.min(255,Math.round(v*state.ambient[i]))).toString(16).padStart(2,"0")).join("")+alpha;
+    plate.style.setProperty("--darshan-season-fade-mid",shade([17,38,65],"1c"));
+    plate.style.setProperty("--darshan-season-fade-end",shade([20,42,69]));
+    plate.dataset.heroSeason=state.id;
    }catch{if(seq===request)clear();}
   }
   new MutationObserver(refresh).observe(root,{attributeFilter:["data-room-active","data-clear","class"]});
@@ -585,3 +586,4 @@ if (darshanGuide) {
   addEventListener("abp:panchang-settings-change",refresh);addEventListener("pageshow",refresh);refresh();
  }
 }
+

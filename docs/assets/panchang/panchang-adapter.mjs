@@ -12,7 +12,6 @@ import {
   localDateKey,
   localDayBounds,
   parseDateKey,
-  shiftDateKey,
   timezoneOffsetForInstant,
 } from "./date-time.mjs";
 import { applyFestivalRules, isSankashti } from "./festival-rules.mjs";
@@ -20,7 +19,7 @@ import { solarEvents, moonEvents, longitudes, julianDate, normalize360, limbAngl
 import { limbSegments, nextTithi, tithiIndex, boundary } from "./tithi.mjs";
 import { calculateShubhMuhurtas } from "./muhurta.mjs";
 
-export const CALCULATION_VERSION = "sunrise-intervals-v4-local-moonrise-sankashti-lahiri-ae2.1.19";
+export const CALCULATION_VERSION = "sunrise-intervals-v5-civil-boundaries-lahiri-ae2.1.19";
 
 const rawCache = new Map();
 const dayCache = new Map();
@@ -104,7 +103,7 @@ function sankashtiForDate(dateKey, settings, tithis, moonrise, rawFestivals) {
   const endDate = localDateKey(interval.end, settings.location.timezone);
   const eligible = [];
   try {
-    for (let d = startDate, count = 0; d <= endDate; d = shiftDateKey(d, 1)) {
+    for (let d = startDate, count = 0; d <= endDate; d = localDateKey(localDayBounds(d, settings.location.timezone, settings.location.timezoneOffset).end, settings.location.timezone)) {
       if (++count > 4) throw new Error("Unusual Chaturthi civil date span.");
       const rise = moonForDate(d, settings).moonrise;
       if (rise && rise >= interval.start && rise < interval.end && tithiIndex(limbAngle("tithi", rise)) === 18) {
@@ -137,11 +136,15 @@ export async function calculatePanchangDay(dateKey, settings) {
   new Intl.DateTimeFormat("en", { timeZone: settings.location.timezone });
   const key = cacheKey(dateKey, settings);
   if (dayCache.has(key)) return dayCache.get(key);
-  const nextDateKey = shiftDateKey(dateKey, 1);
+  const bounds = localDayBounds(dateKey, settings.location.timezone, settings.location.timezoneOffset);
+  // Historical zone changes may skip a civil date or its midnight. Select
+  // physical neighboring dates rather than guessing calendar arithmetic.
+  const nextDateKey = localDateKey(bounds.end, settings.location.timezone);
+  const previousDateKey = localDateKey(new Date(+bounds.start - 1), settings.location.timezone);
   const warnings = [];
   const { sunrise, sunset } = solarForDate(dateKey, settings);
   const { sunrise: nextSunrise } = solarForDate(nextDateKey, settings);
-  const { sunrise: previousSunrise, sunset: previousSunset } = solarForDate(shiftDateKey(dateKey, -1), settings);
+  const { sunrise: previousSunrise, sunset: previousSunset } = solarForDate(previousDateKey, settings);
   const missingBoundaries = Object.entries({sunrise, nextSunrise, sunset, previousSunset})
     .filter(([, value]) => !value).map(([field]) => field);
   if (missingBoundaries.length) {
@@ -229,7 +232,8 @@ export async function calculatePanchangMonth(year, month, settings, onProgress) 
     try {
       days.push(await calculatePanchangDay(dateKey, settings));
     } catch (error) {
-      days.push({ date: dateKey, warnings: [error.message], error });
+      days.push({ date: dateKey, warnings: [error.message], error,
+        ...(error.message.startsWith("Civil date does not exist: ") ? { state: "nonexistent-civil-date" } : {}) });
     }
     onProgress?.(day, total);
     if (day % 7 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
