@@ -11,9 +11,11 @@ try {
     const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block',reducedMotion:'reduce'});
     await context.addInitScript(()=>localStorage.setItem('abp-japa-state-v1',JSON.stringify({count:27,target:108,name:'Private prayer'})));
     await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
-    const page=await context.newPage(), errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const page=await context.newPage(), errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{const path=new URL(r.url()).pathname;if(/\/javascripts\/abp-(?:daily|japa)\.js$/.test(path))requests.push(path);});
     await page.goto(base);
     await page.locator('[data-daily-resume]:visible').waitFor();
+    assert.equal(requests.filter(p=>p.endsWith('/abp-daily.js')).length,1,'base-grade Daily retains one controller request');
+    assert.equal(requests.filter(p=>p.endsWith('/abp-japa.js')).length,0,'Daily resume must not load the counter controller');
     await page.evaluate(t=>document.body.setAttribute('data-md-color-scheme',t),theme);
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.hdc-daily [data-panchang-view="summary"]').count(),1);

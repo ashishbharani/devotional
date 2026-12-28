@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 const site=path.resolve(process.env.HDC_SITE_DIR||'site'), brand='Divine Hindu Cosmos';
 const shots=process.env.HDC_SCREENSHOTS || 'work/hdc-plugin-audit';
 await mkdir(shots,{recursive:true});
-const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-route-features','abp-japa','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
+const scripts=['universal-search','section-pager','navigation','abp-transliterate','abp-i18n','abp-firebase-config','abp-firebase','abp-favourites','abp-auth','abp','abp-route-features','abp-panchang','abp-ephemeris','abp-pwa','abp-a11y','feedback'];
 const server=createServer(async(req,res)=>{try{
   const url=new URL(req.url,'http://localhost');
   assert.ok(url.pathname.startsWith('/devotional/'));
@@ -32,6 +32,8 @@ try {
   assert.equal(await page.title(),brand);
   for(const name of scripts)assert.equal(await page.locator(`script[src$="javascripts/${name}.js"]`).count(),1,`connected once: ${name}`);
   assert.equal(await page.locator('script[src$="javascripts/abp-directory.js"]').count(),0,'A–Z not loaded outside its route');
+  assert.equal(await page.locator('script[src$="javascripts/abp-japa.js"]').count(),0,'unrelated Home must not load Japa');
+  assert.equal(await page.locator('script[src$="javascripts/abp-daily.js"]').count(),1,'Daily-owning base Home retains one controller');
   await page.goto(base+'a-z/');
   await page.locator('.abp-directory[data-ready]').waitFor();
   assert.equal(await page.locator('script[src$="javascripts/abp-directory.js"]').count(),1,'direct A–Z feature connected once');
@@ -44,6 +46,8 @@ try {
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:UDHC|UHDC)\b|Ultimate Hindu Devotional/i);
   await page.evaluate(()=>localStorage.setItem('abp-japa-state-v1',JSON.stringify({name:'Preserved practice',count:12,target:108,today:12,day:[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,'0'),String(new Date().getDate()).padStart(2,'0')].join('-')})));
   await page.goto(base+'japa-counter/');
+  assert.equal(await page.locator('script[src$="javascripts/abp-japa.js"]').count(),1,'owning Japa page connects the controller once');
+  assert.equal(await page.locator('script[src$="javascripts/abp-daily.js"]').count(),0,'Japa route does not load Daily');
   assert.equal(await page.locator('#abp-japa-count').textContent(),'12','legacy Japa data retained');
   await page.locator('#abp-japa-tap').click();
   assert.equal(await page.locator('#abp-japa-count').textContent(),'13');
@@ -154,6 +158,7 @@ try {
   }
   for(const route of ['library/','foreword/']) {
     await page.goto(base+route);
+    for(const n of ['abp-japa.js','abp-daily.js']) assert.equal(await page.locator(`script[src$="javascripts/${n}"]`).count(),0,'unrelated '+route+' must not load '+n);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'locked layout remains contained');
     for(const cls of ['.abp-account','.abp-language-btn','.abp-a11y-btn'])assert.equal(await page.locator(cls).count(),1,'no duplicate controls after navigation');
     await page.mouse.move(0,0);
