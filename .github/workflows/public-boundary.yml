@@ -70,6 +70,8 @@ jobs:
         with:
           name: github-pages-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/pages-probe
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Exercise native tar receipt and Actions archive metadata without deploying
         env:
           # PR run APIs report source head SHA; production push SHA is the site commit.
@@ -80,4 +82,4 @@ jobs:
           export PAGES_ARTIFACT_NAME="github-pages-${PROBE_SOURCE_SHA}-${GITHUB_RUN_ATTEMPT}"
           export EXPECTED_ARTIFACT_NAME="$PAGES_ARTIFACT_NAME"
           GITHUB_SHA="$PROBE_SOURCE_SHA" python scripts/pages_catalogue_provenance.py record "$RUNNER_TEMP/pages-probe-receipt.json" --site "$RUNNER_TEMP/pages-probe" --tar "$RUNNER_TEMP/artifact.tar"
-          GITHUB_SHA="$PROBE_SOURCE_SHA" python scripts/pages_catalogue_provenance.py preflight "$RUNNER_TEMP/pages-probe-receipt.json"
+          GITHUB_SHA="$PROBE_SOURCE_SHA" uv run --offline --no-project --python 3.14.11 python scripts/pages_catalogue_provenance.py preflight "$RUNNER_TEMP/pages-probe-receipt.json"

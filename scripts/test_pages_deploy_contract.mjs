@@ -66,6 +66,24 @@ function contract(s, shared) {
     ![prepare,a,b].some(j=>j.includes('upload-pages-artifact')||j.includes('pages_release_smoke.py capture')) &&
     !shared.includes('actions/deploy-pages@');
 }
+
+function networkProbeContract(publicBoundary, festival) {
+  const probe = job(publicBoundary, 'public-boundary');
+  const optional = job(festival, 'report');
+  const optIn = "        if: github.event_name == 'workflow_dispatch' && inputs.probe_references";
+  return ordered(probe, [pinnedUV, 'uv run mkdocs build --strict', 'scripts/check_public_boundary.py site',
+    'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa', prepared,
+    'GH_TOKEN: ${{ github.token }}', 'python scripts/pages_catalogue_provenance.py record',
+    networkPrefix+'scripts/pages_catalogue_provenance.py preflight']) &&
+    !probe.includes('continue-on-error:') && !probe.includes('actions/deploy-pages@') &&
+    ordered(optional, ['node scripts/audit_living_festival_coverage.mjs', pinnedUV, optIn,
+      'Prepare pinned HTTP runtime for the optional reference probe', optIn, prepared,
+      'Fetch proposals only; never approve or publish dates', optIn,
+      networkPrefix+'scripts/propose_festival_calendar_review.py']) &&
+    (optional.split(optIn).length - 1) === 3 &&
+    festival.includes('default: false') && !optional.includes('continue-on-error:');
+}
+
 const mutations = [
   ['deploy','cancel-in-progress: false', 'cancel-in-progress: true'],
   ['deploy',"if: github.ref == 'refs/heads/main'", "if: always()"],
@@ -110,3 +128,24 @@ for (const [scope, source, changed] of mutations) {
   assert(!contract(scope === 'deploy' ? altered : workflow, scope === 'shared' ? altered : shared), 'Unsafe workflow mutation accepted: ' + source);
 }
 console.log('PASS Pages release sequencing, fail-closed immutable sharding, guarded artifact contract and '+mutations.length+' negative fixtures');
+
+const publicBoundary = readFileSync(new URL('../.github/workflows/public-boundary.yml', import.meta.url), 'utf8');
+const festivalCoverage = readFileSync(new URL('../.github/workflows/festival-coverage.yml', import.meta.url), 'utf8');
+assert(networkProbeContract(publicBoundary, festivalCoverage), 'Read-only live artifact and optional calendar reference probes must use the pinned HTTP runtime.');
+const probeMutations = [
+  ['boundary', prepared, 'python --version'],
+  ['boundary', networkPrefix+'scripts/pages_catalogue_provenance.py preflight', 'python scripts/pages_catalogue_provenance.py preflight'],
+  ['boundary', 'scripts/pages_catalogue_provenance.py preflight', 'scripts/pages_catalogue_provenance.py bypass'],
+  ['festival', prepared, 'python --version'],
+  ['festival', networkPrefix+'scripts/propose_festival_calendar_review.py', 'uv run python scripts/propose_festival_calendar_review.py'],
+  ['festival', "if: github.event_name == 'workflow_dispatch' && inputs.probe_references", 'if: always()'],
+  ['festival', 'default: false', 'default: true'],
+];
+for (const [scope, source, changed] of probeMutations) {
+  const text = scope === 'boundary' ? publicBoundary : festivalCoverage;
+  assert(text.includes(source));
+  const altered = text.replace(source, changed);
+  assert(!networkProbeContract(scope === 'boundary' ? altered : publicBoundary, scope === 'festival' ? altered : festivalCoverage),
+    'Unsafe read-only network probe mutation accepted: ' + source);
+}
+console.log('PASS pinned HTTP runtime for native Pages and optional festival probes, '+probeMutations.length+' negative fixtures');
