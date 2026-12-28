@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "baselineCommit": "5aaec611328b362cb772a6d5a43f6a6982d30e09",
+  "expectedAfter": "Reviewed standalone + pager live; exact seasonal and all other changes must be re-inventoried; reject unreviewed drift.",
+  "htmlCount": 7057,
+  "expectedExecutableBlocks": 42328,
+  "expectedInlineEvents": 0,
+  "expectedJavascriptUrls": 0,
+  "expectedDataScriptCounts": {
+    "application/ld+json": 9873,
+    "application/json": 7055
+  },
+  "families": {
+    "material": {
+      "count": 7054,
+      "perPage": 6,
+      "hashes": [
+        "Pi5FgO17CezL0W32yzsAH/vl5ZwL9zwGWFr4UORngH0=",
+        "+rHdFfCO2fF48vuB3zF1+Jsl9PGZN61w1MUwwBBiuzg=",
+        "DrEMJJ29sL7vIloQzly+VUGMxKcBTMII+OfW7Y8AkG4=",
+        "kno+7u9JUimPvdQtqKvSbmk3CTM8EhWUOPm4P5ePiHM=",
+        "/8wPdzX9q0NNJXyA5lzsLojXFpkeaXVxhbfkUOQaWy8=",
+        "0GFu787/AB2fAMyxux7Dp8eiOR0gFInKosPAeAkszqQ=",
+        "R6QAiGbHUYQHe1uKKd5diM8jOpDBBVRx5uZFSQ2tjVI=",
+        "/nhm8p50KJxvwWLggwJ1OF8Xgq5W/b3iKECITLASfOg=",
+        "/K9p2JtEqCycL2fSbEonMakkteWpAHv57x2wndLqMNo=",
+        "V+5uXAQq6L9KQPv087F3hhJELKYc6rtcD2RyVMgZumI="
+      ]
+    },
+    "home": {
+      "count": 1,
+      "path": "index.html",
+      "perPage": 4,
+      "hashes": [
+        "vWCiV0u13onPRn+LaZeoLp+Mnxl4S2vzjVE2G80ustU=",
+        "tJyWah5sdadf/p38aQVwl2VuvshHJwHI15KjozkYeSs=",
+        "6nWT+j2EJj77hhA1eyvQK+nSK3OQCUyhJQ+niwwjhAU=",
+        "lnQbHzQWGaqfshmw6Qzf1TaPvdHUK9ALrPCb7dBI9ag="
+      ]
+    },
+    "recitation": {
+      "count": 1,
+      "path": "assets/scripture-companion/recitation-studio.html",
+      "perPage": 0,
+      "hashes": [],
+      "csp": "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'",
+      "external": "../../javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js"
+    },
+    "legacy": {
+      "count": 1,
+      "path": "full-site-tools.html",
+      "perPage": 0,
+      "hashes": []
+    }
+  },
+  "reviewed": [
+    {
+      "hash": "Pi5FgO17CezL0W32yzsAH/vl5ZwL9zwGWFr4UORngH0=",
+      "count": 7054,
+      "sourcePath": "theme/main.html",
+      "sourceBlobOrGitStyleWheelMember": "9e88b90ccb8451ba689180079ae69cc240ad785f",
+      "role": "Material pre-subscription popstate bridge to abpFindHistory; no fetch or dynamic code"
+    },
+    {
+      "hash": "+rHdFfCO2fF48vuB3zF1+Jsl9PGZN61w1MUwwBBiuzg=",
+      "count": 7054,
+      "sourcePath": "theme/main.html",
+      "sourceBlobOrGitStyleWheelMember": "9e88b90ccb8451ba689180079ae69cc240ad785f",
+      "role": "Early local accessibility and ten-language preference restore, constrained enum; no fetch"
+    },
+    {
+      "hash": "DrEMJJ29sL7vIloQzly+VUGMxKcBTMII+OfW7Y8AkG4=",
+      "count": 7054,
+      "sourcePath": "material/templates/partials/javascripts/palette.html",
+      "sourceBlobOrGitStyleWheelMember": "b5b9f64d9a4e45c523a7a900377a8406a79b32a7",
+      "role": "Material stored palette and media-query selection; exact unparameterized body"
+    },
+    {
+      "hash": "kno+7u9JUimPvdQtqKvSbmk3CTM8EhWUOPm4P5ePiHM=",
+      "count": 7054,
+      "sourcePath": "theme/partials/header.html",
+      "sourceBlobOrGitStyleWheelMember": "93bb8db2f46d3f109d190b2fccdb8cc236f82312",
+      "role": "Site soft/dark preference, radio listeners, chrome colour and local state; no network"
+    },
+    {
+      "hash": "/8wPdzX9q0NNJXyA5lzsLojXFpkeaXVxhbfkUOQaWy8=",
+      "count": 7054,
+      "sourcePath": "material/templates/partials/javascripts/content.html",
+      "sourceBlobOrGitStyleWheelMember": "98818273d261409169f8127615931109ba8553c0",
+      "role": "Initial location hash activates matching native Material tab; no network"
+    },
+    {
+      "hash": "0GFu787/AB2fAMyxux7Dp8eiOR0gFInKosPAeAkszqQ=",
+      "count": 6122,
+      "sourcePath": "material/templates/partials/javascripts/base.html",
+      "sourceBlobOrGitStyleWheelMember": "659dcfc754c540ea6dbe376903bb1b11a0fa797a",
+      "role": "Generated Material localStorage scope/hash helpers; rendered base_url ../../.."
+    },
+    {
+      "hash": "R6QAiGbHUYQHe1uKKd5diM8jOpDBBVRx5uZFSQ2tjVI=",
+      "count": 772,
+      "sourcePath": "material/templates/partials/javascripts/base.html",
+      "sourceBlobOrGitStyleWheelMember": "659dcfc754c540ea6dbe376903bb1b11a0fa797a",
+      "role": "Generated Material localStorage scope/hash helpers; rendered base_url ../../../.."
+    },
+    {
+      "hash": "/nhm8p50KJxvwWLggwJ1OF8Xgq5W/b3iKECITLASfOg=",
+      "count": 134,
+      "sourcePath": "material/templates/partials/javascripts/base.html",
+      "sourceBlobOrGitStyleWheelMember": "659dcfc754c540ea6dbe376903bb1b11a0fa797a",
+      "role": "Generated Material localStorage scope/hash helpers; rendered base_url ../.."
+    },
+    {
+      "hash": "/K9p2JtEqCycL2fSbEonMakkteWpAHv57x2wndLqMNo=",
+      "count": 25,
+      "sourcePath": "material/templates/partials/javascripts/base.html",
+      "sourceBlobOrGitStyleWheelMember": "659dcfc754c540ea6dbe376903bb1b11a0fa797a",
+      "role": "Generated Material localStorage scope/hash helpers; rendered base_url .."
+    },
+    {
+      "hash": "V+5uXAQq6L9KQPv087F3hhJELKYc6rtcD2RyVMgZumI=",
+      "count": 1,
+      "sourcePath": "material/templates/partials/javascripts/base.html",
+      "sourceBlobOrGitStyleWheelMember": "659dcfc754c540ea6dbe376903bb1b11a0fa797a",
+      "role": "Generated Material localStorage scope/hash helpers; rendered base_url /devotional/"
+    },
+    {
+      "hash": "vWCiV0u13onPRn+LaZeoLp+Mnxl4S2vzjVE2G80ustU=",
+      "count": 1,
+      "sourcePath": "templates/living-light/index.html",
+      "sourceBlobOrGitStyleWheelMember": "73acce0d259515c605b4a6762de83ab43a502ac9",
+      "role": "Fine-pointer raking light; RAF/CSS property only, respects reduced motion"
+    },
+    {
+      "hash": "tJyWah5sdadf/p38aQVwl2VuvshHJwHI15KjozkYeSs=",
+      "count": 1,
+      "sourcePath": "templates/living-light/index.html",
+      "sourceBlobOrGitStyleWheelMember": "73acce0d259515c605b4a6762de83ab43a502ac9",
+      "role": "Finite Home/Find/Library/Reader/Panchang hash allowlist and local hero-loader injection"
+    },
+    {
+      "hash": "6nWT+j2EJj77hhA1eyvQK+nSK3OQCUyhJQ+niwwjhAU=",
+      "count": 1,
+      "sourcePath": "templates/living-light/index.html",
+      "sourceBlobOrGitStyleWheelMember": "73acce0d259515c605b4a6762de83ab43a502ac9",
+      "role": "Room arrival lighting, replay observer and motion checks"
+    },
+    {
+      "hash": "lnQbHzQWGaqfshmw6Qzf1TaPvdHUK9ALrPCb7dBI9ag=",
+      "count": 1,
+      "sourcePath": "templates/living-light/index.html",
+      "sourceBlobOrGitStyleWheelMember": "73acce0d259515c605b4a6762de83ab43a502ac9",
+      "role": "Relative local service worker registration on load, no file scheme"
+    }
+  ],
+  "sharedMaterialStatic": [
+    "Pi5FgO17CezL0W32yzsAH/vl5ZwL9zwGWFr4UORngH0=",
+    "+rHdFfCO2fF48vuB3zF1+Jsl9PGZN61w1MUwwBBiuzg=",
+    "DrEMJJ29sL7vIloQzly+VUGMxKcBTMII+OfW7Y8AkG4=",
+    "kno+7u9JUimPvdQtqKvSbmk3CTM8EhWUOPm4P5ePiHM=",
+    "/8wPdzX9q0NNJXyA5lzsLojXFpkeaXVxhbfkUOQaWy8="
+  ],
+  "materialScopeVariants": [
+    "0GFu787/AB2fAMyxux7Dp8eiOR0gFInKosPAeAkszqQ=",
+    "R6QAiGbHUYQHe1uKKd5diM8jOpDBBVRx5uZFSQ2tjVI=",
+    "/nhm8p50KJxvwWLggwJ1OF8Xgq5W/b3iKECITLASfOg=",
+    "/K9p2JtEqCycL2fSbEonMakkteWpAHv57x2wndLqMNo=",
+    "V+5uXAQq6L9KQPv087F3hhJELKYc6rtcD2RyVMgZumI="
+  ],
+  "externalScriptOrigin": "https://ashishbharani.github.io",
+  "projectPath": "/devotional/",
+  "requiredNoProviderTraffic": true,
+  "unapprovedOptional": [
+    "gstatic Firebase real transitive SDK/auth callback",
+    "unpkg ResizeObserver/Mermaid actual supported compatibility",
+    "worker-specific policy/Wasm if required"
+  ]
+}

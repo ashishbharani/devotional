@@ -1,0 +1,121 @@
+name: Exact immutable Phase 1 script CSP guest replay (no build or publication)
+on:
+  push:
+    branches: ['test/phase1-csp-immutable-replay-29dec']
+    paths: ['.github/workflows/phase1-csp-immutable-replay.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-csp-immutable-replay-29dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      EXPECTED_WRAPPER_BASE: 2eb3c025d63d39ab3bf4f72df19aa5035702f50d
+      HDC_CSP_REVIEWED: scripts/csp_nobuild_reviewed.json
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact test-only wrapper scope
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_WRAPPER_BASE"
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/csp-scope.txt"
+          printf '%s\n' .github/workflows/phase1-csp-immutable-replay.yml scripts/csp_nobuild_browser.mjs scripts/csp_nobuild_extract.py scripts/csp_nobuild_metadata.py scripts/csp_nobuild_reviewed.json scripts/csp_nobuild_static.py | LC_ALL=C sort | diff - "$RUNNER_TEMP/csp-scope.txt"
+          test "$(git hash-object scripts/csp_nobuild_metadata.py)" = 04cf962e1de58fcac65b8d902050c4c00fc0e4c4
+          test "$(git hash-object scripts/csp_nobuild_extract.py)" = 28c3fe63c167e2fdb81ef7f7d135cc2bb18f4d60
+          test "$(git hash-object scripts/csp_nobuild_static.py)" = c4a628d88dfb4e97a6a42c748e80e31b1c0ed871
+          test "$(git hash-object scripts/csp_nobuild_browser.mjs)" = 0538756048b323e5c8df34828e275a5cd8c87d57
+          test "$(git hash-object scripts/csp_nobuild_reviewed.json)" = e54e385a5cde11de07862a907e3c5254953ab7f6
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          mkdir -p work/phase1-csp
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Prepare exact patched CPython before metadata credentials
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/qualified_release.py)" = a779eadb57eb1ab5c86c0e1bf29505d6fcccb00c
+          test "$(git hash-object scripts/http_runtime_guard.py)" = f45404a6e33a8c0d6a59402b5ee4ea6f7a0ecc94
+          uv run --no-project --python 3.14.11 python --version
+          uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; assert sys.version_info[:3]==(3,14,11) and sys.version_info.releaselevel=="final"'
+      - name: Guarded immutable prior metadata and one exact ZIP read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_nobuild_metadata.py . "$RUNNER_TEMP/csp-artifact-metadata.json"
+          curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 240 -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" --output "$RUNNER_TEMP/csp-outer.zip" "https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/18079189920/zip"
+          echo "76a71eca06d1c4c14ca361b8aede0a385f5f494345caaf7741ef236f3a4306cf  $RUNNER_TEMP/csp-outer.zip" | sha256sum -c -
+      - name: Restore only nonmedia immutable files offline without credentials
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_nobuild_extract.py "$RUNNER_TEMP/csp-outer.zip" "$RUNNER_TEMP/csp-artifact-metadata.json" "$RUNNER_TEMP/csp-replay" | tee work/phase1-csp/immutable-restore.json
+          echo "HDC_CSP_SITE=$RUNNER_TEMP/csp-replay/site" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY=$RUNNER_TEMP/csp-replay/normalized-manifest.json" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/csp-replay/normalized-manifest.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          chmod -R a-w "$RUNNER_TEMP/csp-replay/site"
+      - name: CSP-specific reviewed fingerprints and zero inline event gate
+        id: static
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_nobuild_static.py --root "$HDC_CSP_SITE" --inventory "$HDC_CSP_INVENTORY" --inventory-sha "$HDC_CSP_INVENTORY_SHA" --commit 2eb3c025d63d39ab3bf4f72df19aa5035702f50d --reviewed "$HDC_CSP_REVIEWED" --mode static | tee work/phase1-csp/static.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - name: Existing frozen Playwright dependency only
+        id: browser
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --with-deps chromium
+          node --check scripts/csp_nobuild_browser.mjs
+          node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
+      - name: Report-only same-origin policy representative guests and synthetic
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=union-report node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-report.jsonl
+      - name: Enforcing isolated same-origin policy representative guests and synthetic
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=union-enforce node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/union-enforce.jsonl
+      - name: Exact direct path and same-host redirect negative probes
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=path-enforce node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/path-enforce.jsonl
+      - name: Separate project-path guest compatibility
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=path-guest node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/path-guest.jsonl
+      - name: Synthetic narrow Wasm exception only
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=wasm-synthetic node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/wasm-synthetic.jsonl
+      - name: Synthetic returning scope and sign-in failure using exact mock SDK
+        if: always() && steps.static.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CSP_MODE=firebase-mock node scripts/csp_nobuild_browser.mjs | tee work/phase1-csp/firebase-mock.jsonl
+      - name: Preserve bounded redacted test receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase1-csp-immutable-replay-evidence
+          path: work/phase1-csp
+          retention-days: 1
+          if-no-files-found: warn
