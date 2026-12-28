@@ -113,7 +113,8 @@ try{
    if(route==="tools/"){
     assert.equal(await p.locator(".abp-sacred-intro>.abp-sacred-emblem").first().isVisible(),false,"Unwanted circular intro badge remains visible");
     const motto=p.locator('.dhc-tools-chamber .dhc-chamber-motto.abp-sr');
-    assert.equal(await p.getByRole('heading',{name:'Royal Vedic Knowledge Chamber',level:1,exact:true}).count(),1,'Approved Tools chamber title');
+    assert.equal(await p.getByRole('heading',{name:'Tools',level:1,exact:true}).count(),1,'Plain Tools heading');
+    assert.equal((await p.locator('.dhc-tools-chamber .dhc-chamber-kicker').textContent()).trim(),'Royal Vedic Knowledge Chamber','Existing chamber identity remains as its subtitle');
     assert.equal(await motto.count(),1,'Original motto preserved once in the approved chamber');
     assert.equal((await motto.textContent()).trim(),'Explore · Read · Listen · Learn · Devote');
     assert.equal(await motto.getAttribute('aria-hidden'),null,'Screen-reader motto must remain available');

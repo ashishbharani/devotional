@@ -73,6 +73,8 @@ try{
   assert(await readerAudio.evaluate(el=>el.paused));
   assert.equal(await readerAudio.evaluate(el=>el.playbackRate),0.75,'changing quality preserves the Reader speed');
   await page.goto(home+'reader/');
+  assert.equal(await page.locator('#reader-guides').getAttribute('open'),null,'Reader tools initially collapsed');
+  await page.locator('#reader-guides > summary').click();
   await page.getByRole('link',{name:'Licensed Recording Shelf',exact:true}).click();
   await page.waitForURL(shelf);
   assert.deepEqual(errors,[]);

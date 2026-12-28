@@ -51,18 +51,21 @@ def install(site):
         if sha256((site / url).read_bytes()).hexdigest() != digest or not Path(url).stem == digest[:16]:
             raise ValueError("Approved homepage image bytes changed: " + url)
     new = (SOURCE / "index.html").read_text(encoding="utf-8")
-    guide = """<details class="shared-view" data-darshan-guide>
-<summary class="action">Guided Darshan</summary>
-<p>A quiet moment at your own pace. All steps are optional.</p>
-<ol>
-<li>Light a diya if you wish. <button type="button" class="action" data-guide-focus="diya" hidden>Find the diya button</button></li>
-<li>Ring the bells if you wish. <button type="button" class="action" data-guide-focus="temple-bell" hidden>Find the bells button</button></li>
-<li>Offer flowers if you wish. <button type="button" class="action" data-guide-focus="offer-flowers" hidden>Find the flowers button</button></li>
-</ol>
-<button type="button" class="action" data-guide-close hidden>Close this guide</button>
-</details>"""
-    new = new.replace("<!-- DHC_ROUND1_GUIDED_DARSHAN -->",
-                      guide if os.getenv("HDC_ROUND1_PREVIEW") == "1" else "")
+    # Owner requested the guided panel be removed. The regular animated
+    # Ganesha shrine is unchanged; this optional link opens other approved art.
+    marker = "<!-- DHC_ROUND1_GUIDED_DARSHAN -->"
+    if new.count(marker) != 1:
+        raise ValueError("Missing exact Darshan chooser insertion point")
+    new = new.replace(marker, '<div class="shared-view"><a class="action" id="darshan-artwork" href="./tools/art-gallery/">Choose deity</a></div>')
+    chooser_css = "stylesheets/hdc-darshan-artwork.css"
+    chooser_js = "javascripts/hdc-darshan-artwork.js"
+    new = new.replace("</head>", f'<link rel="stylesheet" href="{chooser_css}"><script defer src="{chooser_js}"></script></head>', 1)
+    if __package__:
+        from scripts.darshan_gallery import write_inventory
+    else:
+        from darshan_gallery import write_inventory
+    chooser_data = write_inventory(site)
+    chooser_payload = b"".join((site / path).read_bytes() for path in (chooser_css, chooser_js)) + chooser_data
     p = Page(new)
     need = {"living-light-home", "ghat-home-title", "welcome", "udhc-title", "udhc-query", "diya", "temple-bell", "find", "reader", "library", "panchang"}
     if not need.issubset(p.ids) or "Private design preview" in new or "Design preview only." in new:
@@ -111,6 +114,9 @@ def install(site):
         raise ValueError("Missing Living Light interaction script")
     if ritual_script not in shell:
         shell.append(ritual_script)
+    for path in (chooser_css, chooser_js):
+        if path not in shell:
+            shell.append(path)
     welcome_asset = "assets/images/royal-home/quiet-ghat-960.webp"
     if welcome_asset not in root_links:
         raise ValueError("Missing the Welcome homepage artwork")
@@ -214,7 +220,7 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + chooser_payload + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'

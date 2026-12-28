@@ -17,6 +17,11 @@ try{
   const info=await hero.evaluate(e=>{const q=s=>e.querySelector(s),c=s=>getComputedStyle(q(s)),a=q('.reader-lamp-scene img').getBoundingClientRect();return{overflow:document.documentElement.scrollWidth-innerWidth,ratio:a.width/a.height,bg:c('.reader-threshold').backgroundColor,ink:c('h1').color,copy:c('.reader-threshold-copy p:not(.sc-rail-kicker)').color,min:Math.min(...[...e.querySelectorAll('nav a')].map(x=>x.getBoundingClientRect().height)),inkReady:q('.hdc-reader-manuscript-ink').complete,controls:e.querySelectorAll('input[name="dhc-reader-light"]').length,books:[...document.querySelectorAll('[data-reader-edition]')].map(x=>x.getAttribute('data-reader-edition'))}});
   assert.equal(info.overflow,0);assert(Math.abs(info.ratio-1672/941)<.015);assert(cr(info.ink,info.bg)>=4.5&&cr(info.copy,info.bg)>=4.5);assert(info.min>=44);assert(info.inkReady);assert.equal(info.controls,js?4:0);assert(books.every(id=>info.books.includes(id)));assert.equal(await p.locator('h1#sacred-reader').count(),1);
   assert.equal(await p.locator('a[href$="source-explorer/"]').count()>0,true);assert.equal(await p.locator('a[href$="tools/saved-shelf/"]').count()>0,true);assert.equal(await p.locator('#reader-index-group').count(),1);assert.equal(await p.locator('#reader-index-passage').count(),1);
+  assert.equal(await p.locator('#reader-guides').count(),1,'Optional guides remain available behind one disclosure');
+  assert.equal(await p.locator('#reader-guides').getAttribute('open'),null,'Optional guides collapsed by default');
+  assert(await p.locator('#reader-book-catalogue').evaluate(h=>Boolean(h.compareDocumentPosition(document.querySelector('#reader-verse-index-title')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Books first, original verse-index anchor remains reachable');
+  assert(await p.locator('#reader-guides a[href="reading-plans/"]').count()===1,'Reading plans preserved');
+  assert(await p.locator('#reader-guides a[href="scripture-family-tree/"]').count()===1,'Family tree preserved');
   if(!js){assert(!await p.locator('[data-reader-verse-index]').isVisible());assert(await p.getByRole('link',{name:'Browse all verse links',exact:true}).isVisible())}
   if(js&&!save){
    const checkNight=async()=>{await p.waitForTimeout(300);

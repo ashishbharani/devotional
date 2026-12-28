@@ -485,7 +485,8 @@ try{
        if(cinematic){
          const chamber=p.locator('.dhc-tools-chamber');
          assert.equal(await chamber.count(),1,'Approved chamber must be present in the cinematic profile');
-         title=await chamber.getByRole('heading',{name:'Royal Vedic Knowledge Chamber',level:1,exact:true}).boundingBox();
+         title=await chamber.getByRole('heading',{name:'Tools',level:1,exact:true}).boundingBox();
+         assert.equal((await chamber.locator('.dhc-chamber-kicker').textContent()).trim(),'Royal Vedic Knowledge Chamber');
          const chooser=p.getByRole('heading',{name:'Choose a tool',level:2,exact:true});
          const chooserBox=await chooser.boundingBox(), chamberBox=await chamber.boundingBox();
          assert(chooserBox&&chamberBox&&chooserBox.y>=chamberBox.y+chamberBox.height-1,
