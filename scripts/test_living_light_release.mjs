@@ -5,10 +5,13 @@ import { createReadStream, statSync, readdirSync, readFileSync, mkdirSync } from
 import { resolve, extname, sep } from "node:path";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
 const build = resolve(process.env.HDC_SITE_DIR || "site");
+execFileSync("python", [fileURLToPath(new URL("./test_growth_metadata.py", import.meta.url)), "--form-boundary-only", build], {stdio:"inherit"});
 const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
@@ -49,7 +52,7 @@ for(const route of auditTocRoutes)assert(tocRoutes.has(resolve(build,route,"inde
 assert(auditHtml>=6771,"entire existing HTML route inventory retained");
 const baseMeta = [
   '<meta name="referrer" content="strict-origin-when-cross-origin">',
-  '<meta http-equiv="Content-Security-Policy" content="base-uri \'self\'; object-src \'none\'">'
+  '<meta http-equiv="Content-Security-Policy" content="base-uri \'self\'; object-src \'none\'; form-action \'self\'">'
 ];
 for(const route of ["assets/scripture-companion/recitation-studio.html","full-site-tools.html"]){
   const html=readFileSync(resolve(build,route),"utf8");
@@ -75,6 +78,49 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + prefix;
 const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
 try {
+  // Exercise the enforced meta policy on actual final Home and Reader pages.
+  // Never contact the synthetic external destination; record even an attempted request.
+  const cspContext = await browser.newContext({serviceWorkers:"block"});
+  try {
+    const page = await cspContext.newPage();
+    let attemptedExternalForm = 0;
+    await page.route("**/*", route => {
+      const url = route.request().url();
+      if (url.startsWith("https://csp-form-probe.invalid/")) attemptedExternalForm++;
+      return url.startsWith(base) ? route.continue() : route.abort();
+    });
+    for (const suffix of ["", "reader/"]) {
+      await page.goto(base + suffix, {waitUntil:"load"});
+      const originalUrl = page.url();
+      await page.evaluate(() => {
+        window.__dhcFormCspBlocked = false;
+        document.addEventListener("securitypolicyviolation", event => {
+          if (event.effectiveDirective === "form-action" && event.blockedURI.startsWith("https://csp-form-probe.invalid")) window.__dhcFormCspBlocked = true;
+        });
+        const probe = document.createElement("form");
+        probe.action = "https://csp-form-probe.invalid/blocked";
+        document.body.append(probe);
+        probe.submit();
+      });
+      await page.waitForFunction(() => window.__dhcFormCspBlocked === true);
+      assert.equal(page.url(), originalUrl, suffix + " blocked form did not navigate");
+      assert.equal(attemptedExternalForm, 0, suffix + " external submission never reached network");
+    }
+    // Same-origin native GET remains usable, with no actual data submission.
+    await Promise.all([
+      page.waitForURL(base + "find/?w=csp-local-fixture"),
+      page.evaluate(action => {
+        const form = document.createElement("form");
+        form.action = action;
+        form.method = "get";
+        const field = document.createElement("input");
+        field.name = "w"; field.value = "csp-local-fixture";
+        form.append(field); document.body.append(form); form.submit();
+      }, base + "find/")
+    ]);
+    assert.equal(attemptedExternalForm, 0);
+    console.log("PASS native form-action CSP on Home and Reader, same-origin GET retained");
+  } finally { await cspContext.close(); }
 
   // Real deep-link, Enter, cross-room and history journeys with the same
   // artwork geometry. Wait for native fragment scrolling and image decode.
@@ -219,7 +265,7 @@ try {
       ['property','og:type','website'],['property','og:site_name',title],['property','og:title',title],
       ['property','og:description',description],['property','og:url',canonical],['property','og:image',image],
       ['property','og:image:width','256'],['property','og:image:height','256'],['property','og:image:alt',alt],
-      ['name','referrer','strict-origin-when-cross-origin'],['http-equiv','Content-Security-Policy',"base-uri 'self'; object-src 'none'"],
+      ['name','referrer','strict-origin-when-cross-origin'],['http-equiv','Content-Security-Policy',"base-uri 'self'; object-src 'none'; form-action 'self'"],
       ['name','description',description],['name','twitter:card','summary'],['name','twitter:title',title],
       ['name','twitter:description',description],['name','twitter:image',image],['name','twitter:image:alt',alt]
     ]){

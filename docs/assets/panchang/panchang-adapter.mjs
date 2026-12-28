@@ -1,5 +1,6 @@
 import {
   calculatePanchangam,
+  astronomy,
   masaNames,
   nakshatraNames,
   tithiNames,
@@ -19,12 +20,13 @@ import { solarEvents, moonEvents, longitudes, julianDate, normalize360, limbAngl
 import { limbSegments, nextTithi, tithiIndex, boundary } from "./tithi.mjs";
 import { calculateShubhMuhurtas } from "./muhurta.mjs";
 
-export const CALCULATION_VERSION = "sunrise-intervals-v5-civil-boundaries-lahiri-ae2.1.19";
+export const CALCULATION_VERSION = "sunrise-intervals-v6-chaitradi-era-lahiri-ae2.1.19";
 
 const rawCache = new Map();
 const dayCache = new Map();
 const solarCache = new Map();
 const moonCache = new Map();
+const eraCache = new Map();
 
 function locationKey(location) {
   return [
@@ -126,6 +128,78 @@ function sankashtiForDate(dateKey, settings, tithis, moonrise, rawFestivals) {
       : "No local moonrise falls within this Chaturthi interval; verify the applicable exception rule."};
 }
 
+// Chaitradi lunar-era numbering only; not the National Civil Shaka,
+// Gujarati Kartikadi year, or the separate Brihaspati cycle.
+// Preserve the existing MIT-licensed vendor's Shaka-cycle name sequence.
+const shakaCycleNames = Object.freeze(["Prabhava","Vibhava","Shukla","Pramoda","Prajapati","Angira","Srimukha","Bhava","Yuva","Dhatru","Ishvara","Bahudhanya","Pramathi","Vikrama","Vrusha","Chitrabhanu","Subhanu","Tarana","Parthiva","Vyaya","Sarvajit","Sarvadhari","Virodhi","Vikriti","Khara","Nandana","Vijaya","Jaya","Manmatha","Durmukha","Hemalamba","Vilambi","Vikari","Sharvari","Plava","Shubhakrit","Shobhakrit","Krodhi","Vishvavasu","Parabhava","Plavanga","Kilaka","Saumya","Sadharana","Virodhikrit","Paridhavi","Pramadicha","Ananda","Rakshasa","Nala","Pingala","Kalayukti","Siddharthi","Raudra","Durmati","Dundubhi","Rudhirodgari","Raktakshi","Krodhana","Akshaya"]);
+const ERA_CONVENTION = "Chaitradi lunar";
+const eraHold = reason => ({ convention: ERA_CONVENTION, status: "review", reason, vikram: null, shaka: null, samvatsara: null });
+
+function localEraStart(year, settings) {
+  const key = `${CALCULATION_VERSION}|${year}|${locationKey(settings.location)}`;
+  if (eraCache.has(key)) return eraCache.get(key);
+  let value;
+  try {
+    const angle = instant => limbAngle("tithi", instant);
+    const sign = instant => { const {sun, ayanamsha} = longitudes(instant); return Math.floor(normalize360(sun - ayanamsha) / 30); };
+    const limit = new Date(Date.UTC(year, 5, 1));
+    let cursor = new Date(Date.UTC(year, 1, 1));
+    const candidates = [];
+    for (let i = 0; i < 5 && cursor < limit; i += 1) {
+      const found = astronomy.SearchMoonPhase(0, cursor, 35)?.date;
+      if (!found || found >= limit) break;
+      const start = boundary(new Date(+found + 120000), 0, -1, angle);
+      if (sign(start) === 11) candidates.push(start);
+      cursor = new Date(+start + 86400000);
+    }
+    if (candidates.length !== 1) throw new Error("Chaitra intercalation or month identification requires regional review.");
+    const start = candidates[0];
+    const following = astronomy.SearchMoonPhase(0, new Date(+start + 86400000), 35)?.date;
+    if (!following || sign(boundary(new Date(+following + 120000), 0, -1, angle)) !== 0) throw new Error("Chaitra intercalation or omitted month requires regional review.");
+    const end = boundary(new Date(+start + 120000), 12, 1, angle);
+    // Enumerate physical local civil dates, as in the existing civil-boundary
+    // repair. The exact tithi interval requires bounding consecutive sunrises.
+    const zone = settings.location.timezone, fallback = settings.location.timezoneOffset;
+    const startKey = localDateKey(start, zone);
+    let date = localDateKey(new Date(+localDayBounds(startKey, zone, fallback).start - 1), zone);
+    const rows = [];
+    for (let index = 0; index < 5; index += 1) {
+      const rise = solarForDate(date, settings).sunrise;
+      if (!rise || (rows.length && rise <= rows.at(-1).rise)) throw new Error("Consecutive local sunrises unavailable for Chaitradi era selection.");
+      rows.push({date, rise});
+      if (rise >= end) break;
+      date = localDateKey(localDayBounds(date, zone, fallback).end, zone);
+    }
+    const prior = rows.filter(row => row.rise < start).at(-1);
+    const after = rows.find(row => row.rise >= end);
+    const eligible = rows.filter(row => row.rise >= start && row.rise < end);
+    if (!prior || !after || eligible.length > 1) throw new Error("Chaitra Pratipada sunrise selection requires review.");
+    // Dharma Sindhu's skipped-Pratipada civil-day rule: when neither of
+    // the enclosing consecutive sunrises lies within it, choose the earlier.
+    value = { date: eligible[0]?.date || prior.date, rule: eligible.length ? "ordinary" : "skipped-pratipada" };
+  } catch (error) {
+    value = { reason: error.message || "Chaitradi era selection unavailable." };
+  }
+  eraCache.set(key, value);
+  return value;
+}
+
+function lunarEra(dateKey, settings) {
+  const {year} = parseDateKey(dateKey);
+  const start = localEraStart(year, settings);
+  if (!start.date) return eraHold(start.reason);
+  const effective = year - (dateKey < start.date ? 1 : 0);
+  // A prior-year boundary held for intercalation can still leave the prior
+  // era number uncertain; do not assert it until that year is qualified.
+  if (dateKey < start.date) {
+    const prior = localEraStart(year - 1, settings);
+    if (!prior.date) return eraHold(prior.reason);
+  }
+  const shaka = effective - 78;
+  return { convention: ERA_CONVENTION, status: "calculated", vikram: effective + 57, shaka,
+    samvatsara: shakaCycleNames[((shaka + 11) % 60 + 60) % 60], start: start.date, rule: start.rule };
+}
+
 function nameAt(names, index) {
   return names?.[index] || String(index ?? "Not available");
 }
@@ -208,7 +282,7 @@ export async function calculatePanchangDay(dateKey, settings) {
       name: raw.masa?.name || masaNames?.[raw.masa?.index] || "Not available",
       isAdhika: Boolean(raw.masa?.isAdhika),
     },
-    samvat: raw.samvat,
+    samvat: lunarEra(dateKey, settings),
     rahuKalam: eighth([8, 2, 7, 5, 6, 4, 3][weekdayIndex]),
     yamaganda: eighth([5, 4, 3, 2, 1, 7, 6][weekdayIndex]),
     gulika: eighth([7, 6, 5, 4, 3, 2, 1][weekdayIndex]),
@@ -246,6 +320,7 @@ export function clearPanchangCache() {
   dayCache.clear();
   solarCache.clear();
   moonCache.clear();
+  eraCache.clear();
 }
 
 // Opt-in diagnostics; called only by developers, never rendered in the UI.
