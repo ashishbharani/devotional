@@ -83,3 +83,8 @@ html[data-tone]:not([data-clear]) #welcome figure::after,html[data-tone]:not([da
 @media(max-width:380px){html[data-living-light-home] .atlas-room-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){html[data-living-light-home][data-comfort=largest] .atlas-room-grid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1200px){html[data-living-light-home] .taskbar .nav-inner{flex-wrap:wrap}}
+
+/* Darshan-only compositor recovery: the optional projected backdrop can suppress
+   the decoded shrine and its backing surface. Preserve the original plate, ornate
+   frame, responsive geometry and ritual effects; leave every other room intact. */
+html[data-living-light-home] #darshan > .atlas-room-shell{visibility:hidden!important}

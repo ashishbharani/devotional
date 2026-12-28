@@ -334,10 +334,9 @@ try {
         await p.keyboard.press("Escape");
       }
       for (const key of ["darshan","find","library","reader","panchang"]) {
-        if(key==='library') await p.getByRole('link',{name:'Preview the Library hall',exact:true}).click();
-        else await p.locator('.tabs a[href="#'+key+'"]').click();
+        await p.locator('.tabs a[href="#'+key+'"]').click();
         await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,key);
-        assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),key==='library'?"./library/":"#"+key);
+        assert.equal(await p.locator('.tabs a[aria-current]').getAttribute("href"),"#"+key);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" "+mode+" "+key);
         if(['find','library','panchang'].includes(key)){
           const eyebrow=p.locator('#'+key+' .gal-copy > .eyebrow');
@@ -345,21 +344,51 @@ try {
           if(key==='panchang'&&mode==='soft')assert(await p.locator('#panchang .gal-copy > .archive-mark').evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'),`Readable calendar subtitle ${width}`);
         }
       }
+      for(const room of ["library","panchang"]){
+        await p.locator('.taskbar .brand').click();
+        await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='welcome');
+        await p.locator('#welcome [data-room-link="'+room+'"]').click();
+        await p.waitForURL(base+"#"+room);
+        await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
+        const roomLinks=p.locator('[data-room-link="'+room+'"]');
+        assert(await roomLinks.count()>=3,room+" gateway links missing");
+        assert(await roomLinks.evaluateAll((es,room)=>es.every(a=>a.hash==="#"+room&&new URL(a.href).pathname===location.pathname),room));
+        await p.locator('.taskbar .brand').click();
+        await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='welcome');
+        await p.locator('.atlas-tile[data-room-link="'+room+'"]').click();
+        await p.waitForURL(base+"#"+room);
+        await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
+        assert(await p.locator('#'+room+' .feature-art img').isVisible());
+      }
+      const panchangAction=p.locator('#panchang .gal-copy .action.primary');
+      assert.equal(await panchangAction.getAttribute("href"),"./panchang/");
+      await panchangAction.click();
+      await p.waitForURL(base+"panchang/");
+      assert(await p.locator('#abp-panchang-location-full').count());
+      await p.goBack();
+      await p.waitForURL(base+"#panchang");
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='panchang');
       const library=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Library",exact:true});
-      assert.equal(await library.getAttribute("href"),"./library/");
-      assert(await p.locator('[data-room-link="library"]').evaluateAll(es=>es.every(a=>new URL(a.href).pathname.endsWith('/library/')&&!a.hash)));
+      assert.equal(await library.getAttribute("href"),"#library");
       await library.press("Enter");
+      await p.waitForURL(base+"#library");
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='library');
+      const libraryAction=p.locator('#library .gal-copy .action.primary');
+      assert.equal(await libraryAction.getAttribute("href"),"./library/");
+      await libraryAction.click();
       await p.waitForURL(base+"library/");
       await p.locator('[data-hdc-library]').waitFor({state:'visible'});
       assert.equal(await p.locator('.abp-book').count(),54,'canonical Library shelf inventory');
       mkdirSync("work/visual-route-proof",{recursive:true});
       await p.screenshot({path:"work/visual-route-proof/library-"+width+"-"+mode+".png"});
       await p.goBack();
-      await p.waitForURL(base+"#panchang");
-      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='panchang');
+      await p.waitForURL(base+"#library");
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==='library');
       await p.goForward();
       await p.waitForURL(base+"library/");
       await p.locator('[data-hdc-library]').waitFor({state:'visible'});
+      await p.goBack();
+      await p.waitForURL(base+"#library");
       await p.goBack();
       await p.waitForURL(base+"#panchang");
       const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
@@ -414,16 +443,30 @@ try {
     assert(monthNav && location && monthNav.y<location.y && monthNav.y<800, `month controls before settings at ${width}px`);
     assert.equal(await p.locator(".sc-room-layout.sc-room-gateway").count(),0);
     assert.equal(await p.locator(".sc-room-layout .sc-room-rail .sc-rail-art").count(),1,"monthly scene is retained as a rail");
-    // The same top-level Library destination is authoritative from every
-    // representative standalone or deep route, on each tested viewport.
+    // Primary navigation consistently opens the animated threshold; its
+    // explicit full-app action preserves the one canonical destination.
     for(const path of ['find/','reader/','panchang/','tools/','reader/bhagavad-gita/chapter-1/','categories/01-deities-sub-deities-and-divine-forms/']){
-      await p.goto(base+path,{waitUntil:'domcontentloaded'});
-      const link=p.locator('a[data-living-room="library"]:visible').first();
-      assert.equal(await link.evaluate(a=>new URL(a.href).pathname),new URL(base+"library/").pathname);
-      await link.press("Enter");
-      await p.waitForURL(base+"library/");
-      await p.locator('[data-hdc-library]').waitFor({state:'visible'});
-      assert.equal(await p.locator('.abp-book').count(),54);
+      for(const room of ['library','panchang']){
+        await p.goto(base+path,{waitUntil:'domcontentloaded'});
+        const link=p.locator('a[data-living-room="'+room+'"]:visible').first();
+        await p.waitForFunction(k=>[...document.querySelectorAll('a[data-living-room="'+k+'"]')].some(a=>a.getClientRects().length&&a.hash==='#'+k),room);
+        assert.equal(await link.evaluate(a=>a.href),base+"#"+room);
+        assert.equal(await link.getAttribute('target'),'_self');
+        await link.press("Enter");
+        await p.waitForURL(base+"#"+room);
+        await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
+        const action=p.locator('#'+room+' .gal-copy .action.primary');
+        assert.equal(await action.getAttribute('href'),'./'+room+'/');
+        await action.click();
+        await p.waitForURL(base+room+'/');
+        if(room==='library'){
+          await p.locator('[data-hdc-library]').waitFor({state:'visible'});
+          assert.equal(await p.locator('.abp-book').count(),54);
+        }else assert(await p.locator('#abp-panchang-location-full').count());
+        await p.goBack();await p.waitForURL(base+"#"+room);
+        await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
+        await p.goBack();await p.waitForURL(base+path);
+      }
     }
     assert.deepEqual(errors,[]);
     await p.close();
