@@ -1,0 +1,124 @@
+name: Exact actual-artwork outline diagnosis (no publish)
+on:
+  push:
+    branches: ['test/phase2-actual-outline-diagnosis-f60ad-20261228-context-boundary']
+    paths: ['.github/workflows/phase2-actual-outline-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase2-actual-outline-diagnostic
+  cancel-in-progress: false
+jobs:
+  actual-artwork:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-actual-outline-diagnosis-f60ad-20261228-context-boundary'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      HDC_SEASON_SCREENSHOTS: ${{ github.workspace }}/work/actual-outline-evidence/visual
+      MANIFEST_SHA: 6220fcdf5015720dd3cea5edb33010dcb97f0f7db24a73324d272b40305491ab
+      ARCHIVE_SHA: 47c8c5454fefd1358de9df94311a78c3224ecc02b9eb86ed7622f974aa914b5e
+      BUILD_ARTIFACT_ID: '18034807322'
+      BUILD_ARTIFACT_DIGEST: 25851d5980ed417730a58915f53fa66310df9b8f4ce3cbb838ce1d611749e8c1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify exact prior product and diagnostic-only additions
+        run: |
+          set -euo pipefail
+          mkdir -p work/actual-outline-evidence
+          baseline_dir="$RUNNER_TEMP/actual-baseline-site"
+          test ! -e "$baseline_dir"
+          python - "$baseline_dir" "$GITHUB_WORKSPACE" <<'PY'
+          import pathlib,sys
+          baseline,repo=map(lambda x:pathlib.Path(x).resolve(),sys.argv[1:])
+          assert not baseline.is_relative_to(repo), "Immutable public baseline must stay outside restricted repository source roots"
+          PY
+          printf 'HDC_SEASON_BASELINE_SITE_DIR=%s\n' "$baseline_dir" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = f60ad49bbb887d0bdf3437d547c94d4155c9d0c0
+          test "$(git rev-parse HEAD^^)" = 0e947cee32a6c68addcdc0a44b84f82567dbae92
+          test "$(git rev-parse HEAD^\^{tree})" = 126eb3b4216e8faa66ad801d4c7669ced34ee55a
+          diff -u <(printf '%s\t%s\n' A '.github/workflows/phase2-actual-outline-diagnostic.yml' A 'scripts/test_darshan_actual_outline_diagnostic.mjs' | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git hash-object scripts/test_darshan_actual_outline_diagnostic.mjs)" = 90a61635247524ddf84ecc8f07f69662b26aef39
+          test "$(git hash-object scripts/qualified_release.py)" = fe05b52a86bec52171d9b67a84f8bf5a775ed77f
+          test "$(git hash-object scripts/test_darshan_season_three_band_focus.mjs)" = 0f8e9441386a9cfbda5ef09764e77ce35d8836d6
+          test "$(git hash-object scripts/test_navigation_pager_material_fragment_diagnostic.mjs)" = 8808352c5f2540623ffe3b3aac26658f552a3ab0
+          test "$(sha256sum docs/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+          printf 'base=%s\nprior=%s\nactual=%s\n' '0e947cee32a6c68addcdc0a44b84f82567dbae92' 'f60ad49bbb887d0bdf3437d547c94d4155c9d0c0' "$GITHUB_SHA" > work/actual-outline-evidence/exact-identity.txt
+      - name: Read exact immutable baseline artifact metadata and bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          env GITHUB_SHA=0e947cee32a6c68addcdc0a44b84f82567dbae92 GITHUB_RUN_ID=52259159318 GITHUB_RUN_ATTEMPT=1 python scripts/qualified_release.py metadata 2>&1 | tee work/actual-outline-evidence/baseline-metadata.log
+          mkdir -p "$RUNNER_TEMP/actual-baseline-package"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/18034807322/zip" -o "$RUNNER_TEMP/actual-baseline.zip"
+          test "$(stat -c '%s' "$RUNNER_TEMP/actual-baseline.zip")" = 422123954
+          printf '%s  %s\n' "$BUILD_ARTIFACT_DIGEST" "$RUNNER_TEMP/actual-baseline.zip" | sha256sum -c - | tee work/actual-outline-evidence/baseline-zip.log
+          python - <<'PY'
+          import os,zipfile,shutil,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          with zipfile.ZipFile(root/'actual-baseline.zip') as z:
+              assert sorted(z.namelist())==['manifest.json','site.tar.gz']
+              for name in ['manifest.json','site.tar.gz']:
+                  with z.open(name) as source, (root/'actual-baseline-package'/name).open('xb') as target:
+                      shutil.copyfileobj(source,target)
+          PY
+      - name: Restore and verify exact complete original generated inventory
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$MANIFEST_SHA" "$RUNNER_TEMP/actual-baseline-package/manifest.json" "$ARCHIVE_SHA" "$RUNNER_TEMP/actual-baseline-package/site.tar.gz" | sha256sum -c - | tee work/actual-outline-evidence/baseline-inner.log
+          env GITHUB_SHA=0e947cee32a6c68addcdc0a44b84f82567dbae92 GITHUB_RUN_ID=52259159318 GITHUB_RUN_ATTEMPT=1 python scripts/qualified_release.py restore --package "$RUNNER_TEMP/actual-baseline-package" --site "$HDC_SEASON_BASELINE_SITE_DIR" 2>&1 | tee work/actual-outline-evidence/baseline-restore.log
+          test "$(sha256sum "$HDC_SEASON_BASELINE_SITE_DIR/assets/living-light/c143acafc1a27244.webp" | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Verify workflow security and exact prior seasonal gates
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          node --check scripts/test_darshan_actual_outline_diagnostic.mjs
+          node scripts/test_hero_season_state.mjs
+          node scripts/test_hero_season_integration.mjs
+      - name: Exact candidate strict production build (only build)
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/actual-outline-evidence/candidate-build.log
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          test "$(sha256sum site/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+      - name: Exact 320 control and independent outline diagnosis only
+        run: |
+          set -euo pipefail
+          node scripts/test_darshan_actual_outline_diagnostic.mjs 2>&1 | tee work/actual-outline-evidence/diagnostic.log
+      - name: Preserve raw diagnostic receipts and PNGs even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase2-actual-outline-diagnostic-evidence
+          path: work/actual-outline-evidence
+          retention-days: 1
+          if-no-files-found: error
