@@ -1,4 +1,4 @@
-/* Load three local route features only where their controls exist. */
+/* Load local route features only where their controls exist. */
 (() => {
   "use strict";
   const base = document.currentScript?.src;
@@ -7,6 +7,8 @@
     ["abp-ask-library.js", "[data-ask-library]"],
     ["abp-directory.js", ".abp-directory"],
     ["abp-gita-picker.js", "[data-gita-picker]"],
+    ["abp-japa.js", "#abp-japa"],
+    ["abp-daily.js", ".hdc-daily"],
   ].map(([name, selector]) => ({name, selector, url: new URL(name, base).href,
     loaded: false, pending: null, failed: new WeakSet(), directFailed: false}));
   let initial = true;
