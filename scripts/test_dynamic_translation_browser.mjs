@@ -8,7 +8,7 @@ import {chromium} from "playwright";
 
 const site=path.resolve(process.env.HDC_SITE_DIR||"site");
 const sourcePreview=process.env.HDC_TRANSLATION_FIXTURE_SOURCE==="1";
-const overlay=new Set(["assets/i18n.json","javascripts/abp-i18n.js","javascripts/abp.js","javascripts/abp-favourites.js"]);
+const overlay=new Set(["assets/i18n.json","javascripts/abp-i18n.js","javascripts/abp.js","javascripts/abp-favourites.js","stylesheets/abp.css"]);
 const catalogue=JSON.parse(await readFile("docs/assets/i18n.json","utf8"));
 const section=catalogue.sections.find(s=>s.name==="Find dynamic status and explicit favourites recovery");
 const languages=["hi","mr","gu","bn","pa","te","kn","ml","ta","en"];
@@ -22,6 +22,11 @@ for(const [keyIndex,key] of section.keys.entries()){
   assert.deepEqual(placeholders(actual),placeholders(source),key+" "+code+" parameters");
   if(code!=="en")assert.notEqual(actual,source,key+" "+code+" must not count copied English");
  }
+}
+const guestCopySection=catalogue.sections.find(s=>s.name==="Explicit new-project guest favourites copy");
+assert.equal(guestCopySection.keys.length,6);
+for(const [index,key] of guestCopySection.keys.entries()) for(const code of languages){
+ const value=guestCopySection.values[code][index];assert.ok(value.trim(),key+" "+code);assert.deepEqual(placeholders(value),placeholders(guestCopySection.values.en[index]));if(code!=="en")assert.notEqual(value,guestCopySection.values.en[index]);
 }
 const t=(key,code)=>{
  const s=catalogue.sections.find(s=>s.keys.includes(key));
@@ -42,17 +47,19 @@ const favFixture=`<!doctype html><html lang="en"><head><meta charset="utf-8"></h
 window.abpSiteRoot=new URL("../",location.href);
 window.make=id=>({id,title:${JSON.stringify(syntheticTitle)},category:"Test",group:"Fixture",language:"English",form:"Prayer",tier:"T2",location:"test/",youtube:"https://example.test/",savedAt:Date.now()});
 window.remote={A:[]};window.writes=[];
-window.abpFirebase={observe:f=>{window.publish=f;f({ready:true,user:null})},accountScopeKey:"test-scope",
+window.abpFirebase={projectId:"udhc-devotional",observe:f=>{window.publish=state=>f({...state,projectId:"udhc-devotional"});window.publish({ready:true,user:null})},accountScopeKey:"test-scope",
  readFavourites:uid=>Promise.resolve(remote[uid]||[]),
  writeFavourites:(uid,ops)=>{writes.push({uid,ops:structuredClone(ops)});return Promise.resolve()}};
 window.db=()=>new Promise((resolve,reject)=>{const o=indexedDB.open("udhc-favourites");o.onsuccess=()=>resolve(o.result);o.onerror=()=>reject(o.error)});
 window.seedLegacy=async ids=>{const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction(["favourites","pending"],"readwrite");ids.forEach(id=>{const record=make(id),key="A:"+id;tx.objectStore("favourites").put({...record,scope:"A",key});tx.objectStore("pending").put({id,action:"set",record,scope:"A",key});});tx.oncomplete=()=>{d.close();resolve()};tx.onerror=()=>reject(tx.error)})};
 </script><script src="../javascripts/abp-i18n.js"></script><script src="../javascripts/abp-favourites.js"></script></body></html>`;
+const guestCopyFixture=favFixture.replaceAll("udhc-devotional","divine-hindu-cosmos").replace("test-scope","test-scope:v2:divine-hindu-cosmos").replace("</head>",'<link rel="stylesheet" href="../stylesheets/abp.css"></head>').replace("<main>","<main class=\"md-typeset\">");
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".json":"application/json",".css":"text/css",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".wasm":"application/wasm",".woff2":"font/woff2"};
 const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,"http://localhost");
   if(url.pathname==="/devotional/test-favourites/")return res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(favFixture);
+  if(url.pathname==="/devotional/test-guest-copy/")return res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(guestCopyFixture);
   if(!url.pathname.startsWith("/devotional/"))return res.writeHead(404).end();
   let relative=decodeURIComponent(url.pathname.slice("/devotional/".length));
   if(relative.endsWith("/"))relative+="index.html";
@@ -209,6 +216,31 @@ try{
  await fav.waitForFunction(()=>!document.querySelector("#abp-favourites-review"));
  assert.equal(await fav.evaluate(()=>writes.length),0,"discard only uncertain local copy");
  await favContext.close();
+
+ const copyContext=await browser.newContext({viewport:{width:320,height:844},serviceWorkers:"block"});
+ await copyContext.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ const copyPage=await copyContext.newPage();await copyPage.goto(base+"test-guest-copy/");
+ await copyPage.waitForFunction(async()=>Boolean(window.abpI18n?.locales?.en?.strings?.favouritesGuestCopyHeading)&&Array.isArray(await abpFavourites.savedWorks()));
+ assert.equal(await copyPage.locator("#abp-favourites-guest-copy").count(),0);
+ await copyPage.evaluate(()=>publish({ready:true,user:{uid:"A"}}));
+ const copyPanel=copyPage.locator("#abp-favourites-guest-copy");
+ await copyPanel.waitFor();
+ await copyPage.evaluate(()=>document.documentElement.style.fontSize="150%");
+ for(const code of languages){
+  await selectLanguage(copyPage,code);
+  for(const [selector,key] of [["[data-guest-copy-title]","favouritesGuestCopyHeading"],["[data-guest-copy-explanation]","favouritesGuestCopyExplanation"],["[data-guest-copy-action]","favouritesGuestCopyAction"]]){
+   const node=copyPanel.locator(selector);assert.equal(await node.textContent(),t(key,code));assert.equal(await node.getAttribute("lang"),code);
+  }
+  const action=copyPanel.locator("[data-guest-copy-action]"),box=await action.boundingBox();
+  assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=320.5,code+" copy target visible at 320px enlarged");
+  assert.equal(await copyPage.evaluate(()=>writes.length),0,"no auto-copy across language changes");
+ }
+ await copyPanel.locator("[data-guest-copy-action]").focus();await copyPage.keyboard.press("Enter");
+ await copyPage.waitForFunction(()=>document.querySelector("[data-guest-copy-status]").textContent.includes("completed"));
+ for(const code of languages){await selectLanguage(copyPage,code);const status=copyPanel.locator("[data-guest-copy-status]");assert.equal(await status.textContent(),t("favouritesGuestCopyComplete",code));assert.equal(await status.getAttribute("lang"),code);}
+ assert.equal(await copyPage.evaluate(()=>writes.length),0,"copy of empty guest list sends no writes");
+ await copyContext.close();
+ console.log("PASS explicit new-project copy control: all10 languages, 320px enlarged 44px touch, keyboard and localized status; synthetic only");
  console.log("PASS stage1 legacy review: nine locales and English restore, escaped original title, explicit action semantics, no cloud writes on discard");
  console.log("PASS "+templateChecks+" exact template/parameter comparisons and "+liveChecks+" actual localized UI assertions");
 }finally{await browser.close();server.close();}

@@ -5,7 +5,13 @@
   const DB_NAME = "udhc-favourites";
   const DB_VERSION = 1;
   const GUEST = "guest";
-  const LAST_SCOPE = window.abpFirebase.accountScopeKey || "udhc-last-favourite-scope";
+  const LEGACY_PROJECT = "udhc-devotional";
+  const CONFIGURED_PROJECT = window.abpFirebase.projectId || null;
+  const LAST_SCOPE = window.abpFirebase.accountScopeKey || null;
+  // String keys are the exact legacy storage format. Typed IndexedDB keys
+  // make every new project disjoint even if an authenticated UID is reused.
+  const projectScope = (project, uid) => project === LEGACY_PROJECT ? uid : ["project-v2", project, uid];
+  const scopeIdentity = scope => Array.isArray(scope) ? JSON.stringify(scope) : scope;
   const esc = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]
   ));
@@ -33,7 +39,8 @@
   });
   const announceLocalChange = () => channel?.postMessage(true);
   const isCurrent = token => session === token;
-  const isAccount = token => token?.owner !== GUEST && !!token?.owner;
+  const isAccount = token => !!token?.uid;
+  const isNewProject = token => isAccount(token) && token.projectId !== LEGACY_PROJECT;
   const local = job => {
     const next = localTail.catch(() => {}).then(job);
     localTail = next;
@@ -57,7 +64,7 @@
     return dbPromise;
   }
 
-  const keyFor = (owner, id) => `${owner}:${id}`;
+  const keyFor = (owner, id) => Array.isArray(owner) ? [...owner, id] : `${owner}:${id}`;
   const saved = (owner, record) => ({ ...record, scope: owner, key: keyFor(owner, record.id) });
   const operationFor = (owner, operation) => ({
     ...operation, scope: owner, key: keyFor(owner, operation.id),
@@ -132,20 +139,21 @@
   async function loadActive(token) {
     return local(async () => {
       if (!isCurrent(token)) return;
-      const snapshot = await transaction(token.owner, "readonly",
+      const snapshot = await transaction(token.storageScope, "readonly",
         ({ records, operations }) => view(records, operations), false, token);
       applyView(token, snapshot);
     });
   }
 
   function network(token, task) {
-    const previous = syncLanes.get(token.owner) || Promise.resolve();
+    const lane = scopeIdentity(token.storageScope);
+    const previous = syncLanes.get(lane) || Promise.resolve();
     const run = () => isCurrent(token) ? task() : undefined;
     const next = previous.catch(() => {}).then(() => navigator.locks?.request
-      ? navigator.locks.request("udhc-favourites-sync:" + token.owner, run) : run());
-    syncLanes.set(token.owner, next);
+      ? navigator.locks.request("udhc-favourites-sync:" + lane, run) : run());
+    syncLanes.set(lane, next);
     next.finally(() => {
-      if (syncLanes.get(token.owner) === next) syncLanes.delete(token.owner);
+      if (syncLanes.get(lane) === next) syncLanes.delete(lane);
     }).catch(() => {});
     return next;
   }
@@ -203,7 +211,7 @@
   async function toggle(record) {
     const token = session;
     if (!scopeReady || !token || !record.id) return;
-    const owner = token.owner;
+    const owner = token.storageScope;
     await local(async () => {
       // A click already made for this account remains a local intent even if
       // sign-out occurs while IndexedDB opens. It never targets a new account.
@@ -236,35 +244,38 @@
   }
 
   async function flush(token) {
-    const owner = token.owner;
+    const owner = token.storageScope;
     while (isCurrent(token) && navigator.onLine) {
       const operations = await transaction(owner, "readonly", ({ operations }) => operations.filter(trusted), false, token);
       if (!isCurrent(token) || !operations?.length) return;
-      await window.abpFirebase.writeFavourites(owner, operations, () => isCurrent(token));
+      await window.abpFirebase.writeFavourites(token.uid, operations, () => isCurrent(token), token.projectId);
       // A revision identifies the exact acknowledged operation. Keep a newer
       // click replacing the same key (or any newly added key) in the outbox.
       // Legacy deletes without revisions are safe only if still the same.
       await local(() => transaction(owner, "readwrite", ({ pending, operations: current }) => {
-        const acknowledged = new Map(operations.map(op => [op.key, op]));
+        // Array IndexedDB keys are structurally equal, not the same JS object.
+        // The transaction is already restricted to this exact project scope.
+        const acknowledged = new Map(operations.map(op => [op.id, op]));
         current.forEach(op => {
-          const sent = acknowledged.get(op.key);
+          const sent = acknowledged.get(op.id);
           if (sent && op.revision === sent.revision && op.action === sent.action) pending.delete(op.key);
         });
       }));
     }
   }
 
-  async function reconcile(token) {
+  async function reconcile(token, copyGuest = false) {
     if (!isCurrent(token)) return;
     token.reconciled = false;
     let remote = null;
     if (navigator.onLine) {
       try {
-        remote = await window.abpFirebase.readFavourites(token.owner, () => isCurrent(token));
+        remote = await window.abpFirebase.readFavourites(token.uid, () => isCurrent(token), token.projectId);
       } catch (_) { /* a verified account may continue using its local cache */ }
     }
     if (!isCurrent(token)) return;
-    const owner = token.owner;
+    const owner = token.storageScope;
+    const includeGuest = token.projectId === LEGACY_PROJECT || copyGuest;
     await local(async () => {
       if (!isCurrent(token)) return;
       const snapshot = await transaction(owner, "readwrite", ({ favourites, pending, records, operations, guest }) => {
@@ -299,35 +310,85 @@
           // After a server-confirmed read, transfer is atomic with the
           // private cache and outbox, so guest
           // data survives a failed provider call and cannot migrate twice.
-          favourites.delete(item.key);
+          // Compatibility: only the verified original project keeps the
+          // existing move semantics. Explicit new-project copies retain guest.
+          if (token.projectId === LEGACY_PROJECT) favourites.delete(item.key);
         }
         records.forEach(item => favourites.delete(item.key));
         list.forEach(record => favourites.put(saved(owner, record)));
         return { list, uncertain };
-      }, true, token);
+      }, includeGuest, token);
       if (!snapshot || !isCurrent(token)) return;
       token.reconciled = remote !== null;
       applyView(token, snapshot);
       announceLocalChange();
     });
+    return isCurrent(token) && token.reconciled;
+  }
+
+  async function copyGuestFavourites(token) {
+    if (!isCurrent(token) || !isNewProject(token) || token.copyBusy) return;
+    token.copyBusy = true;
+    token.copyStatus = "favouritesGuestCopyPending";
+    renderPage();
+    try {
+      await network(token, async () => {
+        if (!await reconcile(token, true)) throw Error("Guest copy needs an authoritative account read");
+        await flush(token);
+        const waiting = await transaction(token.storageScope, "readonly", ({ operations }) => operations.filter(trusted), false, token);
+        if (!isCurrent(token) || !waiting || waiting.length) throw Error("Guest copy not server-confirmed");
+      });
+      if (isCurrent(token)) token.copyStatus = "favouritesGuestCopyComplete";
+    } catch (_) {
+      if (isCurrent(token)) token.copyStatus = "favouritesGuestCopyFailed";
+    } finally {
+      if (isCurrent(token)) { token.copyBusy = false; renderPage(); }
+    }
+  }
+
+  function renderGuestCopy(root) {
+    let panel = root.querySelector("#abp-favourites-guest-copy");
+    if (!isNewProject(session)) { panel?.remove(); return; }
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "abp-favourites-guest-copy";
+      panel.className = "abp-favourites-review";
+      panel.innerHTML = '<h2 data-guest-copy-title></h2><p data-guest-copy-explanation></p><button type="button" class="abp-btn" data-guest-copy-action></button><p data-guest-copy-status role="status" aria-live="polite"></p>';
+      root.querySelector("#abp-favourites-list").before(panel);
+    }
+    const message = (selector, key, fallback) => {
+      const node = panel.querySelector(selector);
+      if (key) {
+        node.lang = window.abpI18n?.messageLanguage?.(key) || "en";
+        node.textContent = formatUi(key, fallback);
+      } else node.textContent = "";
+      return node;
+    };
+    message("[data-guest-copy-title]", "favouritesGuestCopyHeading", "Copy guest favourites");
+    message("[data-guest-copy-explanation]", "favouritesGuestCopyExplanation", "Copy favourites saved as a guest to this signed-in account. Guest copies stay on this device. Choosing Copy again can restore items previously removed from this account.");
+    const button = message("[data-guest-copy-action]", "favouritesGuestCopyAction", "Copy guest favourites to this account");
+    button.disabled = !scopeReady || session.copyBusy;
+    const status = session.copyStatus;
+    const fallbacks = {favouritesGuestCopyPending: "Copying…", favouritesGuestCopyComplete: "Copy request completed. Guest favourites remain on this device.", favouritesGuestCopyFailed: "Copy not confirmed. Guest favourites remain; reconnect and retry."};
+    message("[data-guest-copy-status]", status, fallbacks[status]);
   }
 
   async function recoverLegacy(id, restore) {
     const token = session;
     if (!scopeReady || !isAccount(token) || !review.has(id)) return;
     await local(async () => {
-      const snapshot = await transaction(token.owner, "readwrite", ({ favourites, pending, records, operations }) => {
+      const snapshot = await transaction(token.storageScope, "readwrite", ({ favourites, pending, records, operations }) => {
         const current = view(records, operations);
         const op = operations.find(item => item.id === id);
         if (!op || trusted(op)) return current;
         const record = cleanRecord(op.record);
         if (restore) {
-          favourites.put(saved(token.owner, record));
-          pending.put(operationFor(token.owner, { id, action: "set", record }));
+          favourites.put(saved(token.storageScope, record));
+          pending.put(operationFor(token.storageScope, { id, action: "set", record }));
           current.list.set(id, record);
         } else {
           // Dismiss only the ambiguous local copy, never delete a remote item.
-          favourites.delete(keyFor(token.owner, id));
+          favourites.delete(keyFor(token.storageScope, id));
           pending.delete(op.key);
           current.list.delete(id);
         }
@@ -410,6 +471,7 @@
     const root = document.querySelector("#abp-favourites-page");
     if (!root || !root.querySelector("#abp-favourites-list") || !root.querySelector("#abp-favourites-status")) return;
     renderReview(root);
+    renderGuestCopy(root);
     const records = [...active.values()].sort((a, b) => b.savedAt - a.savedAt);
     const controls = {
       query: root.querySelector("#abp-favourites-search"), category: root.querySelector("#abp-favourites-category"),
@@ -461,6 +523,12 @@
   }
 
   document.addEventListener("click", (event) => {
+    const copy = event.target.closest("[data-guest-copy-action]");
+    if (copy) {
+      event.preventDefault();
+      copyGuestFavourites(session).catch(() => {});
+      return;
+    }
     const decision = event.target.closest("[data-review-restore],[data-review-discard]");
     if (decision) {
       event.preventDefault();
@@ -478,15 +546,20 @@
     // A cached UID is only a signal to attempt auth restoration, never proof
     // of identity. On a failed restoration show guest records, not private
     // cached records. A verified account may still work offline in-session.
-    const user = state.ready && !state.error ? state.user : null;
-    const owner = user?.uid || GUEST;
-    if (state.ready) try {
-      if (user) localStorage.setItem(LAST_SCOPE, owner);
+    const projectId = state.projectId && state.projectId === CONFIGURED_PROJECT && state.projectId === window.abpFirebase.projectId ? state.projectId : null;
+    // An old binary reserves the literal guest key. Do not treat a legacy
+    // account with that exact UID as an authenticated local scope.
+    const user = state.ready && !state.error && projectId && typeof state.user?.uid === "string" && state.user.uid &&
+      !(projectId === LEGACY_PROJECT && state.user.uid === GUEST) ? state.user : null;
+    const uid = user?.uid || null;
+    const storageScope = uid ? projectScope(projectId, uid) : GUEST;
+    if (state.ready && LAST_SCOPE && projectId) try {
+      if (user) localStorage.setItem(LAST_SCOPE, uid);
       else if (!state.error) localStorage.removeItem(LAST_SCOPE);
     } catch (_) { /* storage unavailable */ }
-    if (state.ready && session?.owner === owner) return;
+    if (state.ready && session && session.uid === uid && session.projectId === projectId) return;
     const previous = session;
-    session = state.ready ? { owner, reconciled: false, transactions: new Set() } : null;
+    session = state.ready ? { uid, projectId, storageScope, reconciled: false, copyBusy: false, copyStatus: null, transactions: new Set() } : null;
     previous?.transactions.forEach(tx => { try { tx.abort(); } catch (_) {} });
     scopeReady = false;
     active = new Map();
@@ -508,7 +581,7 @@
     if (!scopeReady || !token) return null;
     return local(async () => {
       if (!isCurrent(token) || !scopeReady) return null;
-      const snapshot = await transaction(token.owner, "readonly",
+      const snapshot = await transaction(token.storageScope, "readonly",
         ({ records, operations }) => view(records, operations), false, token);
       return snapshot && isCurrent(token) ? [...snapshot.list.values()] : null;
     });

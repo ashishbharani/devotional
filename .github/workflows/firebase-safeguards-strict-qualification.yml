@@ -1,0 +1,70 @@
+name: Firebase safeguards strict source qualification
+
+on:
+  push:
+    branches: [test/firebase-safeguards-strict-a64e93e-20261229]
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact isolated safeguards checkout and unchanged live configuration
+        run: |
+          test "$GITHUB_REPOSITORY" = ashishbharani/devotional
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = a64e93effaa020dd00125a8e97855604bc131fec
+          export GIT_INDEX_FILE="$RUNNER_TEMP/firebase-strict-product-index"
+          git read-tree HEAD
+          git rm --cached .github/workflows/firebase-safeguards-strict-qualification.yml
+          test "$(git write-tree)" = 4127313a3159822f3d6080b6f4a6602f42d62b8e
+          test "$(git rev-parse HEAD:docs/javascripts/abp-firebase-config.js)" = c2c44736fd320866047a446a402c27eb0a53e815
+          test "$(git rev-parse HEAD:firestore.rules)" = 4a4a2ca695aa842531c86819a9a009b5e54e5e09
+          test "$(git rev-parse HEAD:FIREBASE_SETUP.md)" = 771fd3a22ccbeeec40dda3e8578f923a67f49064
+          test "$(git rev-parse HEAD:docs/assets/i18n.json)" = df9c8aa18e011620b33fcb06d3e979947384a1bf
+          test "$(git rev-parse HEAD:docs/javascripts/abp-favourites.js)" = 02dbbd7590793e9da4dc3f78fac6026a535e89c3
+          test "$(git rev-parse HEAD:docs/javascripts/abp-firebase.js)" = 84b93e1f4cb7dbd14f3cca81e7f9ecf3492b592d
+          test "$(git rev-parse HEAD:docs/javascripts/abp-i18n.js)" = ba46e6d4ebd592c7a34d8905127138200adfb072
+          test "$(git rev-parse HEAD:docs/stylesheets/abp.css)" = 64b228595dd87869ffb39964fc9e3d760f30a535
+          test "$(git rev-parse HEAD:scripts/fixtures/abp-favourites-legacy-5aaec611.js)" = d8582ed93b471d9e4b15dea998d2f3a96200843a
+          test "$(git rev-parse HEAD:scripts/test_dynamic_translation_browser.mjs)" = 7b3d98b63f19f28bf1a7180f781670491e3bd68b
+          test "$(git rev-parse HEAD:scripts/test_favourites_links_browser.mjs)" = 36995dfb072fb5958b3f6d5b60637104108ca4be
+          test "$(git rev-parse HEAD:scripts/test_favourites_sync_browser.mjs)" = 9ac0e0c9db4fcd7d3d6be125875ad6b7c8fbc6bb
+          test "$(git rev-parse HEAD:scripts/test_firebase_guest_boundary.mjs)" = 4f26f4265475745120ccc9d46cc62a0a783c19bd
+          echo "PASS exact eleven-path safeguards; no configuration or rules switch"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Build exact production profile using the locked dependency set
+        run: |
+          uv sync --locked
+          uv run --locked mkdocs build --strict
+          uv run --locked python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+      - name: Verify all generated references, protected catalogue and public boundary
+        run: |
+          uv run --locked python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/check_public_boundary.py site
+      - name: Report qualification only
+        run: echo "PASS exact strict pre-PR qualification; no artifact upload, deployment or provider use"

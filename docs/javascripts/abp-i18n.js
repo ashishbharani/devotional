@@ -104,6 +104,12 @@
     favouritesRestoreLabel: "Restore favourite: {title}",
     favouritesDiscardLabel: "Discard local copy: {title}",
     favouritesCount: "{total} favourites",
+    favouritesGuestCopyHeading: "Copy guest favourites",
+    favouritesGuestCopyExplanation: "Copy favourites saved as a guest to this signed-in account. Guest copies stay on this device. Choosing Copy again can restore items previously removed from this account.",
+    favouritesGuestCopyAction: "Copy guest favourites to this account",
+    favouritesGuestCopyPending: "Copying…",
+    favouritesGuestCopyComplete: "Copy request completed. Guest favourites remain on this device.",
+    favouritesGuestCopyFailed: "Copy not confirmed. Guest favourites remain; reconnect and retry.",
   };
   const script = document.querySelector('script[src*="javascripts/abp-i18n.js"]');
   const rootUrl = script ? new URL("../", script.src) : new URL("./", location.href);
