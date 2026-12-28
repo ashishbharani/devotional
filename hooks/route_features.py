@@ -1,7 +1,7 @@
 """Keep parser-direct local feature scripts only on their owning routes."""
 import re
 
-FEATURES = (("abp-ask-library.js", 'data-ask-library='), ("abp-directory.js", 'class="abp-directory"'), ("abp-gita-picker.js", 'data-gita-picker'))
+FEATURES = (("abp-ask-library.js", 'data-ask-library='), ("abp-directory.js", 'class="abp-directory"'), ("abp-gita-picker.js", 'data-gita-picker'), ("abp-japa.js", 'id="abp-japa"'), ("abp-daily.js", 'data-daily-resume'))
 
 
 def rewrite(output):

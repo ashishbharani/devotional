@@ -6,6 +6,9 @@ import {chromium} from 'playwright';
 const KEY='hdc-japa-history-v1',COUNTER='abp-japa-state-v1',enabled=process.argv[2]!=='default';
 const site=process.env.HDC_SITE_DIR||'site',home=await readFile(site+'/index.html','utf8'),worker=await readFile(site+'/sw.js','utf8');
 const counterHTML=await readFile(site+'/japa-counter/index.html','utf8');
+const direct=(html,name)=>new RegExp('<script src="(?:[^"<>]*/)?javascripts/'+name.replace('.','\\.')+'"></script>').test(html);
+assert.equal(direct(counterHTML,'abp-japa.js'),true,'counter keeps the parser-direct authoritative controller');
+assert.equal(direct(home,'abp-japa.js'),false,'unrelated Home does not eagerly load the counter');
 assert.equal(home.includes('javascripts/abp-japa-history.js'),enabled,'activation follows staging flag');
 assert.equal(worker.includes('javascripts/abp-japa-history.js'),enabled,'offline shell follows staging flag');
 assert.equal(counterHTML.includes('data-japa-history-enabled'),enabled,'counter numeric bridge follows staging flag');
@@ -177,6 +180,22 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await context.close();
   console.log(`PASS 100,008 Japa cap, target, Undo, history preservation and fresh session at ${width}px`);
+ }
+ if(enabled){
+  // First Material navigation from a cold unrelated page: this controller has
+  // never loaded in the document. Preserve the existing counter/history bridge.
+  const fresh=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});await seed(fresh);
+  await fresh.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+  await fresh.route('https://www.gstatic.com/firebasejs/**',r=>r.abort());
+  const page=await fresh.newPage(),requests=[],errors=[];page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/javascripts/abp-japa.js'))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'journeys/');assert.equal(requests.length,0,'cold Journey omits counter code');
+  await page.evaluate(()=>{window.qaRouteFeatureMarker='same document';});
+  await page.getByRole('link',{name:'View local Japa session history and record a session with the existing counter'}).click();
+  await page.waitForURL(/japa-counter\/#japa-history$/);await page.waitForFunction(()=>document.querySelector('#abp-japa')?.hasAttribute('data-japa-count'));
+  assert.equal(await page.evaluate(()=>window.qaRouteFeatureMarker),'same document','actual first-entry Material navigation');
+  assert.equal(requests.length,1,'exactly one cold counter controller request');assert.equal(await count(page),7);
+  await start(page);await tap(page);await finish(page);assert.equal(await count(page),8);assert.equal((await history(page)).sessions[0].count,1);assert.deepEqual(errors,[]);await fresh.close();
+  console.log('PASS cold Journey to counter: same-document first activation, one controller fetch and exact authoritative counter/history');
  }
  if(enabled){
   const offline=await browser.newContext({serviceWorkers:'allow'});await seed(offline);const page=await offline.newPage(),errors=[];
