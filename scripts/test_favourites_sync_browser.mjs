@@ -3,9 +3,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 
 const script = await readFile(new URL("../docs/javascripts/abp-favourites.js", import.meta.url));
+const legacyScript = await readFile(new URL("./fixtures/abp-favourites-legacy-5aaec611.js", import.meta.url));
+assert.equal(createHash("sha1").update("blob "+legacyScript.length+"\0").update(legacyScript).digest("hex"),"d8582ed93b471d9e4b15dea998d2f3a96200843a");
 const html = `<!doctype html><html lang="en"><body>
 <div id="abp-favourites-page"><input id="abp-favourites-search" aria-label="search">
 <select id="abp-favourites-category"></select><select id="abp-favourites-language"></select>
@@ -17,15 +20,20 @@ window.make = id => ({id,title:"Synthetic "+id,category:"Test",group:"Fixture",l
 window.reads=[]; window.writes=[]; window.remote={A:[],B:[]}; window.holdRead=false; window.holdWrite=false; window.rejectWrite=false; let online=true;
 Object.defineProperty(navigator,"onLine",{configurable:true,get:()=>online});
 window.setOnline=value=>{online=value;if(value)dispatchEvent(new Event("online"));};
+window.fixtureProject=location.pathname.startsWith("/new-project/")?"divine-hindu-cosmos":"udhc-devotional";
+window.legacyBinary=location.pathname.startsWith("/old-binary/");
 window.abpFirebase={
- observe:fn=>{window.publish=fn;fn({ready:true,user:null});},
- accountScopeKey:"syn-scope",
- readFavourites: (uid,current) => new Promise((resolve,reject)=>{
+ projectId:fixtureProject,
+ observe:fn=>{window.publish=state=>fn({...state,projectId:fixtureProject});window.publish({ready:true,user:null});},
+ accountScopeKey:fixtureProject==="udhc-devotional"?"syn-scope":"syn-scope:v2:"+fixtureProject,
+ readFavourites: (uid,current,project) => new Promise((resolve,reject)=>{
+   if(project!==fixtureProject && !(legacyBinary && project===undefined)){reject(Error("fixture wrong project"));return;}
    const row={uid,completed:false,resolve:values=>{row.completed=true;resolve(values);},reject:()=>{row.completed=true;reject(Error("mock read failure"));}};
    reads.push(row);
    if(!holdRead)row.resolve(remote[uid]||[]);
  }),
- writeFavourites:(uid,ops,current)=>new Promise((resolve,reject)=>{
+ writeFavourites:(uid,ops,current,project)=>new Promise((resolve,reject)=>{
+   if(project!==fixtureProject && !(legacyBinary && project===undefined)){reject(Error("fixture wrong project"));return;}
    const row={uid,ops:structuredClone(ops),completed:false,resolve:()=>{
      const values=new Map((remote[uid]||[]).map(x=>[x.id,x]));
      ops.forEach(x=>x.action==="delete"?values.delete(x.id):values.set(x.id,x.record));
@@ -41,20 +49,20 @@ window.seedLegacy=async(ids)=>{const d=await db();return new Promise((resolve,re
 window.setUser=id=>publish({ready:true,user:id?{uid:id}:null});
 </script><script src="/test.js"></script></body></html>`;
 const server = createServer((req,res) => {
-  const js = req.url === "/test.js";
+  const js = req.url === "/test.js" || req.url === "/legacy-test.js";
   res.writeHead(200,{"Content-Type":js?"text/javascript; charset=utf-8":"text/html; charset=utf-8"});
-  res.end(js?script:html);
+  res.end(js?(req.url==="/legacy-test.js"?legacyScript:script):req.url.startsWith("/old-binary/")?html.replace("/test.js","/legacy-test.js"):html);
 });
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const url="http://127.0.0.1:"+server.address().port+"/";
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined,args:["--no-sandbox"]});
 const contexts=[];
-async function page(context) {
+async function page(context, path="") {
   if(!context){context=await browser.newContext();contexts.push(context);}
   const p=await context.newPage();
   p.on("pageerror",error=>console.error("Fixture page error:",error.message));
   await p.route("**/*",r=>r.request().url().startsWith(url)?r.continue():r.abort());
-  await p.goto(url);
+  await p.goto(url+path);
   await p.waitForFunction(async()=>Array.isArray(await abpFavourites.savedWorks()));
   return p;
 }
@@ -198,7 +206,74 @@ try{
     assert.deepEqual(await writes(second),[]);
     console.log("PASS two-tab locking prevents newer deletion arriving before an older pending save");
   }
-  console.log("PASS all eight synthetic browser account/privacy/outbox scenarios.");
+
+  // Same origin, same UID, different Firebase projects. The old binary is
+  // exact frozen source, and the actual browser IDB must preserve typed scopes.
+  {
+    const context=await browser.newContext();contexts.push(context);
+    const old=await page(context);
+    await click(old,"guest-shared");await expectIds(old,["guest-shared"]);
+    await old.evaluate(async()=>{
+      localStorage.setItem("syn-scope","A");
+      const d=await db();
+      await new Promise((resolve,reject)=>{
+        const tx=d.transaction(["favourites","pending"],"readwrite");
+        const record=make("legacy-private");
+        tx.objectStore("favourites").put({...record,scope:"A",key:"A:legacy-private"});
+        tx.objectStore("pending").put({id:record.id,action:"set",record,scope:"A",key:"A:legacy-private",revision:"old-rev"});
+        tx.oncomplete=resolve;tx.onerror=reject;
+      });d.close();
+    });
+    const rawOld=await pending(old,"A");
+    const stage=await page(context,"new-project/");const typed=["project-v2","divine-hindu-cosmos","A"];
+    await expectIds(stage,["guest-shared"]);
+    assert.equal(await stage.evaluate(()=>localStorage.getItem("syn-scope")),"A");
+    await user(stage,"A");await waitRead(stage,1);await expectIds(stage,[]);await pause(stage);
+    assert.deepEqual(await writes(stage),[]);
+    assert.deepEqual(await pending(stage,"A"),rawOld);
+    assert.deepEqual(await pending(stage,typed),[]);
+    assert.equal(await stage.locator("[data-guest-copy-action]").count(),1);
+    await stage.evaluate(()=>holdWrite=true);
+    await click(stage,"new-only");await waitWrite(stage,1);
+    const typedPending=(await pending(stage,typed))[0];
+    assert.deepEqual(typedPending.key,[...typed,"new-only"]);assert.deepEqual(typedPending.scope,typed);
+    await click(stage,"new-only");await expectIds(stage,[]);
+    const newer=(await pending(stage,typed))[0];assert.equal(newer.action,"delete");assert.notEqual(newer.revision,typedPending.revision);
+    await stage.evaluate(()=>writes[0].resolve());await waitWrite(stage,2);
+    assert.deepEqual((await writes(stage))[1].ops,[["delete","new-only"]]);
+    await stage.evaluate(()=>{holdWrite=false;writes[1].resolve();});
+    await wait(stage,async typed=>!(await pending(typed)).length,typed);
+    assert.deepEqual(await pending(stage,"A"),rawOld);
+    await stage.evaluate(()=>setOnline(false));
+    await stage.locator("[data-guest-copy-action]").click();
+    await wait(stage,()=>document.querySelector("[data-guest-copy-status]").textContent.includes("not confirmed"));
+    assert.equal((await writes(stage)).length,2);
+    await stage.evaluate(()=>setOnline(true));await waitRead(stage,2);await pause(stage);
+    assert.equal((await writes(stage)).length,2);
+    await stage.locator("[data-guest-copy-action]").click();await waitWrite(stage,3);
+    await wait(stage,async typed=>!(await pending(typed)).length,typed);
+    await wait(stage,()=>document.querySelector("[data-guest-copy-status]").textContent.includes("completed"));
+    await expectIds(stage,["guest-shared"]);
+    assert.deepEqual((await writes(stage))[2].ops,[["set","guest-shared"]]);
+    await stage.locator("[data-guest-copy-action]").click();
+    await wait(stage,()=>document.querySelector("[data-guest-copy-status]").textContent.includes("completed"));
+    assert.equal((await writes(stage)).length,3);
+    assert.deepEqual(await pending(stage,"A"),rawOld);
+    await user(stage,null);await expectIds(stage,["guest-shared"]);
+    assert.equal(await stage.evaluate(()=>localStorage.getItem("syn-scope")),"A");
+    assert.equal(await stage.evaluate(()=>localStorage.getItem("syn-scope:v2:divine-hindu-cosmos")),null);
+    const rollback=await page(context,"old-binary/");await expectIds(rollback,["guest-shared"]);
+    await rollback.evaluate(()=>setOnline(false));await user(rollback,"A");await expectIds(rollback,["legacy-private"]);
+    assert.deepEqual(await pending(rollback,"A"),rawOld);
+    assert.deepEqual(await writes(rollback),[]);
+    await user(rollback,null);await expectIds(rollback,["guest-shared"]);
+    const stageAgain=await page(context,"new-project/");
+    await stageAgain.evaluate(()=>remote.A=[make("guest-shared")]);
+    await user(stageAgain,"A");await expectIds(stageAgain,["guest-shared"]);
+    assert.deepEqual(await writes(stageAgain),[]);
+    console.log("PASS same-UID project isolation, typed IDB revision, opt-in guest copy and exact old binary rollback");
+  }
+  console.log("PASS all original synthetic browser scenarios plus project isolation and rollback.");
 } finally {
   for(const context of contexts)await context.close();
   await browser.close();await new Promise(resolve=>server.close(resolve));
