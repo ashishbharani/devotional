@@ -107,8 +107,17 @@ class DeityBrowseMarkup(unittest.TestCase):
 
     def test_exact_options_and_future_legacy_srcset_protection(self):
         for mode in ('gallery', 'category'):
-            panel = deity_browse_controls(mode)
-            sizes = re.search(r'<select data-browse-size>(.*?)</select>', panel).group(1)
+            panel = deity_browse_controls(mode, **({"total": 348, "illustrated": 348} if mode == "category" else {}))
+            sizes = re.search(r'<select data-browse-size(?: disabled)?>(.*?)</select>', panel).group(1)
+            if mode == "category":
+                self.assertIn('data-deity-pending>', panel)
+                self.assertIn('348 of 348 deities · 348 illustrated', panel)
+                self.assertIn('All 348 deities', panel)
+                self.assertIn('data-deity-fallback', panel)
+                self.assertEqual(len(re.findall(r'<(?:input|select|button)\b[^>]* disabled>', panel)), 7)
+            else:
+                self.assertIn('data-gallery-filter hidden>', panel)
+                self.assertNotIn('data-deity-pending', panel)
             self.assertEqual(re.findall(r'value="(\d+)"', sizes), ['10', '15', '25', '30', '50'])
             self.assertIn('value="15" selected', sizes)
             self.assertIn('value="thumbnails"', panel)

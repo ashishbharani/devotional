@@ -190,7 +190,7 @@
   function initGallery() {
     if(activeBrowse && !activeBrowse.grid.isConnected){activeBrowse.cleanup();activeBrowse=null;}
     const panel = document.querySelector('[data-deity-browser]');
-    if (!panel || !panel.hidden) return;
+    if (!panel) return;
     const mode=panel.dataset.deityBrowser;
     if(!['gallery','category'].includes(mode)) return;
     const grid=document.querySelector(`[data-deity-grid="${mode}"]`);
@@ -199,7 +199,7 @@
     const reset = panel.querySelector('[data-gallery-reset]');
     const count = panel.querySelector('[data-gallery-count]');
     const size=panel.querySelector('[data-browse-size]'),view=panel.querySelector('[data-browse-view]');
-    if(!grid || !search || !versions || !reset || !count || !size || !view) return;
+    if(!grid || !search || !versions || !reset || !count || !size || !view || browseControllers.has(grid)) return;
     const cards=Array.from(grid.children).filter(card=>card.hasAttribute('data-gallery-name'));
     const pagers=Array.from(document.querySelectorAll(`[data-browse-pagination="${mode}"]`));
     const pageStatus=panel.querySelector('[data-browse-page]');
@@ -289,6 +289,12 @@
     const target=hash&&document.getElementById(hash);
     const categoryTarget=pendingCategoryReturn?.path===location.pathname&&document.getElementById(pendingCategoryReturn.id);
     if(!(target&&revealCard(target))&&!(categoryTarget&&revealCard(categoryTarget))) render();
+    // The category controls were authored disabled. Enable them only after
+    // every handler is installed and the first real page has rendered.
+    for(const control of [search,versions,reset,size,view]) control.disabled=false;
+    panel.querySelector('[data-deity-fallback]')?.setAttribute('hidden','');
+    panel.removeAttribute('data-deity-pending');
+    panel.setAttribute('data-deity-ready','');
     if(mode==='category'&&target&&cards.includes(target))requestAnimationFrame(()=>{
       if(target.isConnected&&location.hash==='#'+target.id){
         target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});

@@ -1,0 +1,159 @@
+name: Private Category1 held-hydration qualification
+on:
+  push:
+    branches: [benchmark/category1-initial-layout-28dec]
+permissions:
+  contents: read
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  compare:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/benchmark/category1-initial-layout-28dec' && github.event.before == '0e947cee32a6c68addcdc0a44b84f82567dbae92' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact isolated candidate and reviewed scope
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 0e947cee32a6c68addcdc0a44b84f82567dbae92
+          test "$(git rev-parse "$(git rev-parse HEAD^)^{tree}")" = 4a238862b84837a521459f88e0f794fc760eb53d
+          python - <<'PY'
+          import subprocess
+          expected={
+            'hooks/devotional_artwork.py','hooks/generate.py','docs/stylesheets/deity-art.css',
+            'docs/javascripts/hdc-artwork-detail.js','scripts/test_deity_browse_markup.py',
+            'scripts/test_deity_browse_browser.mjs','.github/workflows/category1-layout-focused.yml',
+            'scripts/category1_layout_focused.mjs'
+          }
+          actual=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          assert actual==expected,actual
+          PY
+          export GIT_INDEX_FILE="$RUNNER_TEMP/category1-product.index"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/category1-layout-focused.yml scripts/category1_layout_focused.mjs
+          test "$(git write-tree)" = 615f6721f9d064adf0b4bfebd97f9179d7d6a2fb
+          rm "$GIT_INDEX_FILE"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 0e947cee32a6c68addcdc0a44b84f82567dbae92
+          path: layout-baseline
+          persist-credentials: false
+      - name: Guard exact independent baseline source and identical serving runtime
+        run: |
+          test "$(git -C layout-baseline rev-parse HEAD)" = 0e947cee32a6c68addcdc0a44b84f82567dbae92
+          test "$(git -C layout-baseline rev-parse HEAD^{tree})" = 4a238862b84837a521459f88e0f794fc760eb53d
+          cmp scripts/serve_header_preview.mjs layout-baseline/scripts/serve_header_preview.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Independently compile and verify exact baseline
+        working-directory: layout-baseline
+        run: |
+          uv run --locked mkdocs build --strict
+          uv run --locked python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/check_public_boundary.py site
+          uv run --locked python scripts/test_deity_browse_markup.py
+      - name: Independently compile and verify exact candidate
+        run: |
+          uv run --locked mkdocs build --strict
+          uv run --locked python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/check_public_boundary.py site
+          uv run --locked python scripts/test_deity_browse_markup.py
+      - name: Bind exact authored cards and both installed byte inventories
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.qualified_release import snapshot,canonical
+          import re,hashlib,json
+          root=Path('work/category-layout-focused')
+          root.mkdir(parents=True,exist_ok=True)
+          route='categories/01-deities-sub-deities-and-divine-forms/index.html'
+          old=(Path('layout-baseline/site')/route).read_text()
+          new=(Path('site')/route).read_text()
+          pattern=r'<section class="abp-group" id="deity-card-[^"]+".*?</section>'
+          a,b=(re.findall(pattern,s,re.S) for s in (old,new))
+          assert len(a)==len(b)==348 and a==b
+          assert len(set(re.findall(r'id="deity-card-([^"]+)"',new)))==348
+          assert len(re.findall(r'data-deity-src="[^"]+"',new))==348
+          assert new.count('class="dhc-deity-artwork-link"')==348
+          receipt={'exactCards':348,'cardSHA256':hashlib.sha256(''.join(b).encode()).hexdigest()}
+          for label,site in [('baseline',Path('layout-baseline/site')),('candidate',Path('site'))]:
+              inv=snapshot(site)
+              receipt[label]={'count':len(inv['files']),'sha256':hashlib.sha256(canonical(inv).encode()).hexdigest()}
+          (root/'source-preservation.json').write_text(json.dumps(receipt,indent=2))
+          print(receipt)
+          PY
+      - name: Capture exact matched actual browser hydration measurements
+        run: node scripts/category1_layout_focused.mjs layout-baseline/site site work/category-layout-focused
+      - name: Verify existing complete Category1 browsing and no-JavaScript route contracts
+        run: node scripts/test_deity_browse_browser.mjs
+      - name: Verify browser probes did not modify either installed payload
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.qualified_release import snapshot,canonical
+          import hashlib,json
+          receipt=json.loads(Path('work/category-layout-focused/source-preservation.json').read_text())
+          for label,site in [('baseline',Path('layout-baseline/site')),('candidate',Path('site'))]:
+              assert hashlib.sha256(canonical(snapshot(site)).encode()).hexdigest()==receipt[label]['sha256'],label
+          PY
+      - name: Retain bounded guest-only raw evidence
+        id: evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os,shutil,json
+          root=Path('work/category-layout-focused')
+          if not root.is_dir():
+              raise SystemExit(0)
+          extra=Path('work/deity-browse-proof/preview-receipt.json')
+          if extra.is_file():
+              shutil.copyfile(extra,root/'deity-browse-receipt.json')
+          (root/'source-identity.json').write_text(json.dumps({
+              'baseline':'0e947cee32a6c68addcdc0a44b84f82567dbae92',
+              'candidateProductTree':'615f6721f9d064adf0b4bfebd97f9179d7d6a2fb',
+              'checkout':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],
+              'attempt':os.environ['GITHUB_RUN_ATTEMPT']
+          },indent=2))
+          files=list(root.iterdir())
+          assert all(p.is_file() and not p.is_symlink() and p.suffix in {'.json','.png'} for p in files)
+          assert sum(p.stat().st_size for p in files)<=8*1024*1024,"Focused evidence exceeded 8 MiB bound"
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=true\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && steps.evidence.outputs.ready == 'true'
+        with:
+          name: category1-focused-${{ github.sha }}-${{ github.run_attempt }}
+          path: work/category-layout-focused/
+          if-no-files-found: error
+          retention-days: 1
