@@ -1,0 +1,149 @@
+name: Darshan original artwork paint qualification (no publish)
+on:
+  push:
+    branches: ['test/phase2-darshan-paint-focus-7ac316e-20261228-reader-release-marker']
+    paths: ['.github/workflows/phase2-darshan-paint-focus.yml']
+permissions:
+  contents: read
+concurrency:
+  group: phase2-darshan-paint-focus
+  cancel-in-progress: false
+jobs:
+  paint:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-darshan-paint-focus-7ac316e-20261228-reader-release-marker'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      HDC_DARSHAN_BASELINE_SITE: ${{ github.workspace }}/work/darshan-paint-baseline/source/site
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent no-publish source scope
+        run: |
+          set -euo pipefail
+          mkdir -p work/darshan-paint-focus
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          diff -u <(printf '%s\t%s\n' M 'docs/stylesheets/hdc-home-room-cohesion.css' A 'scripts/test_darshan_paint_browser.mjs' A '.github/workflows/phase2-darshan-paint-focus.yml' | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git hash-object docs/stylesheets/hdc-home-room-cohesion.css)" = 8c7c45a096880a3b904bd5b7fb9d09767924dbbe
+          test "$(git hash-object scripts/test_darshan_paint_browser.mjs)" = ab85ff153f86896d558384299549f580403b49a7
+          test "$(git rev-parse HEAD^:docs/stylesheets/hdc-home-room-cohesion.css)" = 2cd0a77bcc7c37f9be92947b174ea889a14c025d
+          test "$(git hash-object templates/living-light/index.html)" = 73acce0d259515c605b4a6762de83ab43a502ac9
+          test "$(git hash-object templates/living-light/assets.json)" = f9637c84d1aa00c61291e3ce1b94879b307a7faa
+          printf 'base=%s\nhead=%s\n' '7ac316e96b58fd567e8a2dfb98f73a42738f51f7' "$GITHUB_SHA" > work/darshan-paint-focus/exact-identity.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Immutable release security and tamper contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          node scripts/test_pages_deploy_contract.mjs
+          node --check scripts/test_darshan_paint_browser.mjs
+      - name: Candidate strict production build and preservation gates
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/darshan-paint-focus/candidate-build.log
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          test "$(sha256sum site/stylesheets/hdc-home-room-cohesion.css | cut -d' ' -f1)" = 04432cbf32637d30d47c2b5bf1c0ad7c720fa4bfc853f547454c43080f1a58f4
+          test "$(sha256sum site/assets/living-light/c143acafc1a27244.webp | cut -d' ' -f1)" = c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574
+      - name: Checkout exact baseline after candidate public boundary
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          path: work/darshan-paint-baseline/source
+          persist-credentials: false
+      - name: Baseline strict production build and boundary
+        run: |
+          set -euo pipefail
+          test "$(git -C work/darshan-paint-baseline/source rev-parse HEAD)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          (
+            cd work/darshan-paint-baseline/source
+            uv run mkdocs build --strict
+            python scripts/install_living_light.py site
+            python scripts/check_public_boundary.py site
+          ) 2>&1 | tee work/darshan-paint-focus/baseline-build.log
+      - name: Exact generated inventory and service worker change isolation
+        run: |
+          set -euo pipefail
+          python - <<'PY' | tee work/darshan-paint-focus/generated-inventory.log
+          from pathlib import Path
+          import hashlib,gzip,re
+          base=Path('work/darshan-paint-baseline/source/site')
+          cand=Path('site')
+          def files(root):return {p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file()}
+          old,new=files(base),files(cand)
+          assert old.keys()==new.keys()
+          a,b=old['sw.js'].read_bytes(),new['sw.js'].read_bytes()
+          pat=br'const VERSION = "([0-9a-f]{12})";'
+          va,vb=re.findall(pat,a),re.findall(pat,b)
+          assert len(va)==len(vb)==1 and va[0]!=vb[0]
+          assert a.replace(b'const VERSION = "'+va[0]+b'";',b'const VERSION = "'+vb[0]+b'";',1)==b,'worker changed outside coherent cache version'
+          old_marker=b'<meta name="hdc-reader-release" content="'+va[0]+b'">'
+          new_marker=b'<meta name="hdc-reader-release" content="'+vb[0]+b'">'
+          marker_re=br'<meta name="hdc-reader-release" content="(?:__HDC_READER_RELEASE__|[0-9a-f]{12})">'
+          changed=[];stamped=[]
+          for path in sorted(old):
+              aa,bb=old[path].read_bytes(),new[path].read_bytes()
+              if path.startswith('reader/') and path.endswith('.html'):
+                  am,bm=re.findall(marker_re,aa),re.findall(marker_re,bb)
+                  if am or bm:
+                      assert am==[old_marker] and bm==[new_marker],('invalid exact worker release marker',path)
+                      assert aa.replace(old_marker,new_marker,1)==bb,('Reader document differs beyond exact worker-release meta',path)
+                      stamped.append(path)
+                  else:
+                      assert b'hdc-reader-release' not in aa and b'hdc-reader-release' not in bb,('malformed release marker',path)
+                      assert aa==bb,('Reader document differs without release marker',path)
+              elif aa!=bb:
+                  changed.append(path)
+                  if path=='sitemap.xml.gz':
+                      assert gzip.decompress(aa)==gzip.decompress(bb),'sitemap gzip content changed'
+          assert len(stamped)==3428,('unexpected Reader version marker count',len(stamped))
+          assert set(changed)<= {'stylesheets/hdc-home-room-cohesion.css','sw.js','sitemap.xml.gz'},changed
+          assert {'stylesheets/hdc-home-room-cohesion.css','sw.js'}<=set(changed),changed
+          print('PASS exact generated file paths and all other file bytes; exact Reader release-marker replacement only',len(old),len(stamped),changed,va[0].decode(),vb[0].decode(),hashlib.sha256(a).hexdigest(),hashlib.sha256(b).hexdigest())
+          PY
+      - name: Actual approved original art pixels, frame, themes and route transitions
+        run: |
+          set -euo pipefail
+          node scripts/test_darshan_paint_browser.mjs 2>&1 | tee work/darshan-paint-focus/paint-browser.log
+      - name: Existing qualified guest navigation and art chooser regressions
+        run: |
+          set -euo pipefail
+          node scripts/test_living_nav_finish.mjs 2>&1 | tee work/darshan-paint-focus/living-navigation.log
+          node scripts/test_round1_practice_browser.mjs 2>&1 | tee work/darshan-paint-focus/round1-practice.log
+          node scripts/test_signature_rooms.mjs 2>&1 | tee work/darshan-paint-focus/signature-rooms.log
+      - name: Preserve only read-only qualification receipts even if a gate fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase2-darshan-paint-focus-evidence
+          path: work/darshan-paint-focus
+          if-no-files-found: error
+          retention-days: 1
