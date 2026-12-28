@@ -64,6 +64,20 @@ def entries(xml):
     return out
 
 
+def compact_rows(raw):
+    """Keep one readable XML record per line, without redundant indentation."""
+    items=entries(raw)
+    lines=raw.splitlines()
+    assert len(lines)==len(items)+3, "one compact row per canonical URL"
+    assert lines[0]==b'<?xml version="1.0" encoding="UTF-8"?>'
+    assert lines[1]==b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    assert lines[-1]==b'</urlset>'
+    for line in lines[2:-1]:
+        assert line.startswith(b"<url><loc>") and line.endswith(b"</url>")
+        assert b"</loc> " not in line and b"</lastmod> " not in line
+    return items
+
+
 def render(files, template=ROOT / "theme" / "sitemap.xml"):
     env = Environment(loader=FileSystemLoader(template.parent), auto_reload=False)
     ctx = on_template_context({"pages": files}, template_name="sitemap.xml", config={})
@@ -95,7 +109,7 @@ def contract():
     link = file("link.md", page(url=BASE+"link/",link=True))
     fallback = file("fallback.md", page(url=None,absolute=BASE+"fallback/"))
     raw = render([private, valid, file("missing.md", None), link, unknown, fallback])
-    assert entries(raw) == [(GOOD["canonical_url"],GOOD["date"]),(BASE+"unknown/?a=1&b=2",None),(BASE+"fallback/",None)]
+    assert compact_rows(raw) == [(GOOD["canonical_url"],GOOD["date"]),(BASE+"unknown/?a=1&b=2",None),(BASE+"fallback/",None)]
     assert b"&amp;b=2" in raw
     # Non-sitemap context unchanged.
     untouched={"pages":[private]}
@@ -137,7 +151,7 @@ def mini_build():
         build(config)
         raw=(fixture/"site"/"sitemap.xml").read_bytes()
         assert gzip.decompress((fixture/"site"/"sitemap.xml.gz").read_bytes())==raw
-        out=dict(entries(raw))
+        out=dict(compact_rows(raw))
         assert out=={
             "https://example.test/manual/":None,
             "https://example.test/manual/reviewed/":"2026-12-13",
@@ -160,7 +174,7 @@ def signed_replay(reference):
     stock=Path(mkdocs.__file__).resolve().parent/"templates"/"sitemap.xml"
     assert render(files,stock)==old,"pinned stock MkDocs template replay equals actual signed sitemap bytes"
     rendered=render(files)
-    output=entries(rendered)
+    output=compact_rows(rendered)
     assert [x[0] for x in output]==[x[0] for x in before],"exact signed canonical URL order and set"
     assert all(d is None for _,d in output)
     with TemporaryDirectory(prefix="dhc-sitemap-replay-") as temporary:
@@ -175,7 +189,7 @@ def signed_replay(reference):
 def built_site(site):
     raw=(site/"sitemap.xml").read_bytes()
     assert gzip.decompress((site/"sitemap.xml.gz").read_bytes())==raw
-    items=entries(raw)
+    items=compact_rows(raw)
     assert len(items)>2000
     # Current reviewed source has no qualifying dated page. A future genuine
     # editorial record must deliberately update this assertion and its fixture.
