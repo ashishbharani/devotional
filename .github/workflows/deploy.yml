@@ -133,11 +133,16 @@ jobs:
         with:
           name: pages-release-witnesses-${{ github.sha }}
           path: ${{ runner.temp }}/pages-release-evidence
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: false
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Confirm GitHub artifact identity before deploying
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_ARTIFACT_NAME: ${{ needs.build.outputs.pages_artifact_name }}
-        run: python scripts/pages_catalogue_provenance.py preflight "${RUNNER_TEMP}/pages-release-evidence/pages-catalogue-receipt.json"
+        run: uv run --offline --no-project --python 3.14.11 python scripts/pages_catalogue_provenance.py preflight "${RUNNER_TEMP}/pages-release-evidence/pages-catalogue-receipt.json"
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
@@ -161,5 +166,10 @@ jobs:
         with:
           name: pages-release-witnesses-${{ github.sha }}
           path: ${{ runner.temp }}/pages-release-evidence
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: false
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Verify public pages for the deployed commit
-        run: python scripts/pages_release_smoke.py verify --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-evidence/pages-release-witnesses.json"
+        run: uv run --offline --no-project --python 3.14.11 python scripts/pages_release_smoke.py verify --commit "$GITHUB_SHA" --manifest "${{ runner.temp }}/pages-release-evidence/pages-release-witnesses.json"

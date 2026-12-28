@@ -52,6 +52,7 @@ jobs:
       - name: Verify immutable release integrity and tamper-negative contracts
         run: |
           python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
           uv run python scripts/test_workflow_security.py
           node scripts/test_pages_deploy_contract.mjs
       - name: Build the approved Living Light site
@@ -103,10 +104,12 @@ jobs:
         with:
           enable-cache: true
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Bind exact immutable build artifact identity
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/qualified_release.py metadata
+        run: uv run --offline --no-project --python 3.14.11 python scripts/qualified_release.py metadata
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
@@ -156,10 +159,12 @@ jobs:
         with:
           enable-cache: true
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Bind exact immutable build artifact identity
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/qualified_release.py metadata
+        run: uv run --offline --no-project --python 3.14.11 python scripts/qualified_release.py metadata
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
@@ -198,15 +203,20 @@ jobs:
           persist-credentials: false
       - name: Verify exact release checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: false
       - name: Bind both complete disjoint shard receipts
         env:
           SHARD_A_RECEIPT: ${{ needs.shard-a.outputs.receipt }}
           SHARD_B_RECEIPT: ${{ needs.shard-b.outputs.receipt }}
         run: python scripts/qualified_release.py verify-receipts
+      - name: Prepare pinned HTTP runtime without release credentials
+        run: uv run --no-project --python 3.14.11 python --version
       - name: Bind exact immutable build artifact identity
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/qualified_release.py metadata
+        run: uv run --offline --no-project --python 3.14.11 python scripts/qualified_release.py metadata
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
