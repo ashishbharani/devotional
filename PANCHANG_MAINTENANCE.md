@@ -231,3 +231,25 @@ original independent USNO and polar fixtures and exercise both calendar
 conventions plus real calendar/converter browser paths. Historical very short
 or discontinuous local dates remain outside certification; review unusual
 geographic/date-line cases before relying on results.
+
+## Chaitradi lunar era
+
+The adapter derives the Chaitradi lunar Vikram and Shaka era numbers independently
+of the selected Amanta/Purnimanta *month* convention. It locates the Pisces
+sidereal new moon and exact Shukla Pratipada interval with the existing pinned
+astronomy and selects the local sunrise date. The ordinary skipped-Pratipada
+case selects the civil/Hindu day containing the whole interval between consecutive
+sunrises. Reference: [Hindu Calendar, p.31](https://ignca.gov.in/Asi_data/34958.pdf#page=48)
+and [Dharma Sindhu guidance](https://www.hindupriestcouncilofaustralia.com/panchang-calendar/hindu-new-year-determination).
+The independently published New Delhi 2017 and 2026 skipped cases and 2027/2028
+ordinary boundaries are recorded in the maintained regression tests. 
+The exact vendor's Shaka-cycle name list remains unchanged. Raw year metadata
+is retained for diagnostics; the new model does not assert the Indian National
+Civil Shaka, Gujarati Kartikadi, or Brihaspati convention.
+
+Ambiguous or intercalated Chaitra (including 2029), missing local sunrises,
+repeated Pratipada, or unavailable boundary comparisons are explicitly held
+for review, not computed by Gregorian heuristics. The converter reports an
+incomplete search when a Chaitradi era is unavailable. No changed tithi,
+masa, festival, or astronomical calculation is implied. Additional regional
+and ancient-date validation remains necessary.

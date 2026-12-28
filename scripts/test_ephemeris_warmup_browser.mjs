@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:net';
+import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 const socket=createServer();
 await new Promise(resolve=>socket.listen(0,'127.0.0.1',resolve));
@@ -100,6 +101,53 @@ try{
    await page.waitForFunction(async names=>(await Promise.all(names.map(n=>caches.match(new URL(n,location.origin+'/devotional/').href).then(Boolean)))).every(Boolean),demand,{timeout:45000});
    await c.setOffline(true);await page.reload();await page.locator(instant).waitFor({timeout:45000});passed++;
    console.log('PASS installed PWA cold optional assets absent, demand-cached, exact offline calculator');
+  }finally{await c.close()}
+ }
+ // Actual browser calculations use the pinned WASM/Swiss graph; no mocked positions.
+ for(const viewport of [{width:320,height:780},{width:1440,height:900}]){
+  const c=await context({viewport,permissions:['clipboard-read','clipboard-write']});try{
+   const page=await c.newPage(),req=trace(page),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base+route+'?lat=10&lon=20&alt=30&timezone=UTC');
+   await page.locator(instant).waitFor({timeout:45000});
+   await page.getByRole('tab',{name:'Current'}).focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');
+   assert.equal(await page.getByRole('tab',{name:'Monthly Ephemeris'}).getAttribute('aria-selected'),'true');
+   await page.locator('input[name=month]').fill('1800-01');
+   await page.locator('input[name=referenceTime]').fill('00:00:00');
+   await page.locator('input[name=events]').check();
+   await page.locator('details.eph-advanced summary').click();
+   await page.locator('input[name=modern]').check();
+   await page.locator('input[name=showLagna]').uncheck();
+   await page.locator('select[name=observerMode]').selectOption('geocentric');
+   await page.getByRole('button',{name:'Generate Month',exact:true}).click();
+   await page.locator('.eph-month').waitFor({timeout:60000});
+   assert.equal(await page.locator('.eph-month tbody tr').count(),31);
+   assert.match(await page.locator('.eph-month tbody tr').first().innerText(),/1800-01-01.*Unavailable/s);
+   assert.match(await page.locator('[data-summary]').innerText(),/30 valid daily samples.*1 unavailable/s);
+   assert.match(await page.locator('[data-events]').innerText(),/withheld/i);
+   assert.match(await page.locator('[data-status]').innerText(),/30 valid samples, 1 unavailable/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no page overflow');
+   const [dl]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download Monthly CSV',exact:true}).click()]);
+   assert.equal(dl.suggestedFilename(),'indian-ephemeris-1800-01-monthly.csv');
+   const csv=await readFile(await dl.path(),'utf8');
+   assert.ok(csv.includes('"Unavailable daily sample","1800-01-01"') && csv.includes('DATA_EDGE'));
+   assert.equal(csv.split('\r\n').filter(x=>/^"1800-01-\d{2}"/.test(x)).length,30*12);
+   await page.getByRole('button',{name:'Copy Table',exact:true}).click();
+   await page.waitForFunction(()=>document.querySelector('[data-status]')?.textContent.includes('Table copied'));
+   assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'),csv.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n'));
+   await page.getByRole('button',{name:'Copy Share Link',exact:true}).focus();
+   assert.ok(await page.getByRole('button',{name:'Copy Share Link',exact:true}).evaluate(el=>el===document.activeElement));
+   await page.keyboard.press('Enter');
+   await page.waitForFunction(()=>document.querySelector('[data-status]')?.textContent.includes('first valid monthly sample'));
+   const shared=new URL(await page.evaluate(()=>navigator.clipboard.readText()));
+   assert.equal(shared.searchParams.get('date'),'1800-01-02');assert.equal(shared.searchParams.get('timezone'),'UTC');
+   // Change to an ordinary month and run without events.
+   await page.locator('input[name=month]').fill('2026-10');await page.locator('input[name=events]').uncheck();
+   await page.getByRole('button',{name:'Generate Month',exact:true}).click();
+   await page.waitForFunction(()=>document.querySelector('[data-status]')?.textContent.includes('31 valid samples, 0 unavailable'),null,{timeout:60000});
+   assert.equal(await page.locator('.eph-month tbody tr').count(),31);
+   assert.equal(await page.locator('[data-events]').innerText(),'');
+   oneGraph(req);assert.deepEqual(errors,[]);passed++;
+   console.log('PASS ephemeris monthly boundaries, controls, readback and share at '+viewport.width+'px');
   }finally{await c.close()}
  }
  console.log('Strict ephemeris warmup browser groups passed:',passed);

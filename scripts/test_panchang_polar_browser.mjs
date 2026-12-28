@@ -199,6 +199,43 @@ async function civilBoundaryBrowser(width, location, convention, dates, skippedD
     console.log("PASS actual civil boundaries, calendar and converter",width,location.timezone,convention);
   } finally {await context.close();}
 }
+async function lunarEraBrowser(width,convention) {
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
+  await context.route("**/*",r=>r.request().url().startsWith(base)||r.request().url().startsWith("data:")?r.continue():r.abort());
+  await context.addInitScript(state=>localStorage.setItem("abp-panchang-settings-v1",JSON.stringify(state)),{location:delhi,convention});
+  const page=await context.newPage();
+  const value=label=>page.locator("dt").filter({hasText:label}).locator("xpath=following-sibling::dd[1]").textContent();
+  try {
+    for(const [date,expected] of [["2026-03-19","2083"],["2027-04-06","2083"],["2027-04-07","2084"]]){
+      await page.goto(base+"panchang/?date="+date);
+      await page.waitForFunction(date=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready"&&document.querySelector("[data-panchang-date]")?.value===date&&document.querySelector("[data-panchang-tithis] li"),date,{timeout:30000});
+      assert.equal(await value("Vikram Samvat (Chaitradi lunar)"),expected);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await page.goto(base+"panchang/?date=2029-04-14");
+    await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready"&&document.querySelector("[data-panchang-tithis] li"),null,{timeout:30000});
+    assert.match(await value("Chaitradi lunar era"),/Unavailable:.*intercalation/);
+    assert.equal(await page.locator("dt").filter({hasText:"Vikram Samvat (Chaitradi lunar)"}).count(),0);
+    await page.goto(base+"date-converter/?date=2029-04-14");
+    await page.waitForFunction(()=>document.querySelector("[data-panchang-view=converter]")?.dataset.panchangReady==="ready",null,{timeout:30000});
+    await page.locator("[data-convert-gregorian]").fill("2029-04-14");
+    await page.locator("[data-convert-gregorian-button]").click();
+    await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="partial",null,{timeout:30000});
+    assert.match(await page.locator("[data-panchang-status]").first().innerText(),/Chaitradi lunar era requires review/);
+    assert.match(await value("Chaitradi lunar era"),/Unavailable:.*intercalation/);
+    assert.ok(await page.locator("[data-converter-output]").isVisible());
+    await page.locator('input[name="abp-converter-mode"][value="hindu"]').check();
+    await page.locator("[data-hindu-year]").fill("2086");
+    await page.locator("[data-hindu-month]").selectOption("0");
+    await page.locator("[data-hindu-paksha]").selectOption("Shukla");
+    await page.locator("[data-hindu-tithi]").fill("1");
+    await page.locator("[data-convert-hindu-button]").click();
+    await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="partial"&&document.querySelector("[data-panchang-status]")?.textContent.includes("lunar-era dates require review"),null,{timeout:90000});
+    assert.match(await page.locator("[data-panchang-status]").first().innerText(),/Search incomplete/);
+    assert.equal(await page.locator("[data-converter-matches] a[href$='2029-04-14']").count(),0);
+    console.log("PASS actual Chaitradi lunar era daily, held Gregorian and reverse converter",width,convention);
+  } finally { await context.close(); }
+}
 const sao={id:"public-sao-fixture",name:"São Paulo (synthetic)",latitude:-23.5505,longitude:-46.6333,altitude:0,timezone:"America/Sao_Paulo",timezoneOffset:-120,source:"search"};
 const apia={id:"public-apia-fixture",name:"Apia (synthetic)",latitude:-13.8333,longitude:-171.75,altitude:0,timezone:"Pacific/Apia",timezoneOffset:840,source:"search"};
 try{
@@ -264,4 +301,6 @@ try{
    await civilBoundaryBrowser(width,location,convention,location===sao?["2018-11-03","2018-11-04"]:["2011-12-29","2011-12-31"],location===apia?"2011-12-30":null);
  }
 
+ await lunarEraBrowser(320,"amanta");
+ await lunarEraBrowser(1440,"purnimanta");
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

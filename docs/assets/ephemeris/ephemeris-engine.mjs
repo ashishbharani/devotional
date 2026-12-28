@@ -73,7 +73,7 @@ export function calculateEphemeris(engine, settings) {
   validateSettings(settings);
   const instant = new Date(settings.instantUTC);
   const jdUT = julianDayUT(instant);
-  if (instant < new Date("1800-01-01T00:00:00Z") || instant >= new Date("2400-01-01T00:00:00Z")) throw new RangeError("UTC instant is outside the loaded 1800–2399 dataset.");
+  if (instant < new Date("1800-01-01T00:00:00Z") || instant >= new Date("2400-01-01T00:00:00Z")) throw Object.assign(new RangeError("UTC instant is outside the loaded 1800–2399 dataset."), { code: "UTC_RANGE" });
   const sidereal = settings.ayanamsha !== "tropical";
   const selection = AYANAMSHAS[settings.ayanamsha];
   engine.setSiderealMode(selection.mode ?? Ayanamsa.Lahiri);
@@ -86,10 +86,10 @@ export function calculateEphemeris(engine, settings) {
     // bodies: Swiss keeps them geocentric. Explicitly report this convention.
     const bodyFlags = node ? flags & ~Flag.Topocentric : flags;
     const raw = engine.calc(jdUT, body.id, { flags: bodyFlags, ephemeris: "swiss" });
-    if (raw.ephemeris !== "swiss") throw new Error(`Moshier fallback detected for ${body.name}. Results withheld; restore the Swiss data files.`);
+    if (raw.ephemeris !== "swiss") throw Object.assign(new Error(`Moshier fallback detected for ${body.name}. Results withheld; verify Swiss data files and the earliest supported instant.`), { code: "SWISS_FALLBACK", instantUTC: instant.toISOString() });
     if (raw.warning) warning.push(raw.warning);
     const tropical = sidereal ? engine.calc(jdUT, body.id, { flags: node ? 0 : observerFlags }) : raw;
-    if (tropical.ephemeris !== "swiss") throw new Error("Moshier fallback detected. Results withheld.");
+    if (tropical.ephemeris !== "swiss") throw Object.assign(new Error("Moshier fallback detected. Results withheld."), { code: "SWISS_FALLBACK", instantUTC: instant.toISOString() });
     const result = { ...body, ...raw, ...classifyLongitude(raw.longitude), tropicalLongitude: tropical.longitude,
       speed: raw.longitudeSpeed, motion: motionForSpeed(raw.longitudeSpeed), observer: node ? "Geocentric orbital node" : settings.observerMode };
     if (!sidereal) Object.assign(result, { nakshatra: null, pada: null, nakshatraProgress: null });
