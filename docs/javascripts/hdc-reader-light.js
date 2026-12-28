@@ -12,7 +12,7 @@
  #else
  precision mediump float;
  #endif
- varying vec2 uv;uniform sampler2D art;uniform float illumination,clock,animateFlame;uniform vec4 localLight;
+ varying vec2 uv;uniform sampler2D art;uniform float illumination,clock,animateFlame;uniform vec4 localLight;uniform vec3 seasonAmbient;
  vec3 readPixel(vec2 p){
   vec3 rgb=texture2D(art,p).rgb;
   float x=p.x,y=1.-p.y;
@@ -55,7 +55,9 @@
    float light=localLight.z*metal*pool*(.55+.65*illumination);
    value*=vec3(1.+light*1.10,1.+light*.69,1.+light*.22);
   }
-  return value;
+  // Seasonal colour is confined to the existing window above the manuscript.
+   float windowSeason=(1.-smoothstep(.14,.22,x))*(1.-smoothstep(.22,.29,y));
+   return value*mix(vec3(1.),seasonAmbient,windowSeason);
  }
  void main(){
   vec3 rgb=readPixel(uv);
@@ -103,8 +105,8 @@
   const ctx=source.getContext("2d");ctx.drawImage(img,0,0);
   ctx.globalCompositeOperation="multiply";ctx.drawImage(ink,0,0,source.width,source.height);
   try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source)}catch{return null}
-  const il=gl.getUniformLocation(program,"illumination"),time=gl.getUniformLocation(program,"clock"),motion=gl.getUniformLocation(program,"animateFlame"),local=gl.getUniformLocation(program,"localLight");
-  return {draw(value,t,move){if(gl.isContextLost())return false;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(il,value);gl.uniform1f(time,t);gl.uniform1f(motion,move?1:0);if(move)gl.uniform4f(local,Math.sin(t*.52-.65),Math.cos(t*.52-.65),.058*Math.sin(t*4.2)+.029*Math.sin(t*8.8+1.3)+.017*Math.sin(t*12.6),49+5.4*Math.sin(t*3.5)+3.4*Math.sin(t*7.1+1.1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program)}};
+  const il=gl.getUniformLocation(program,"illumination"),time=gl.getUniformLocation(program,"clock"),motion=gl.getUniformLocation(program,"animateFlame"),local=gl.getUniformLocation(program,"localLight"),seasonAmbient=gl.getUniformLocation(program,"seasonAmbient");
+  return {draw(value,t,move,season){if(gl.isContextLost())return false;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(il,value);gl.uniform1f(time,t);gl.uniform1f(motion,move?1:0);gl.uniform3fv(seasonAmbient,season?.ambient||[1,1,1]);if(move)gl.uniform4f(local,Math.sin(t*.52-.65),Math.cos(t*.52-.65),.058*Math.sin(t*4.2)+.029*Math.sin(t*8.8+1.3)+.017*Math.sin(t*12.6),49+5.4*Math.sin(t*3.5)+3.4*Math.sin(t*7.1+1.1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true},dispose(){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteProgram(program)}};
  }
  const directPath=script?.src?new URL("../reader/",script.src).pathname:null;
  const onDirect=()=>!!directPath&&location.pathname===directPath;
@@ -127,7 +129,7 @@
   header.after(controls);
   const existingInk=scene.querySelector(".hdc-reader-manuscript-ink");const ink=existingInk||document.createElement("img"),canvas=document.createElement("canvas");if(!existingInk){ink.className="hdc-reader-manuscript-ink";ink.alt="";ink.setAttribute("aria-hidden","true");ink.hidden=true;ink.decoding="async";scene.append(ink);}
   canvas.className="hdc-reader-light-canvas";canvas.hidden=true;canvas.setAttribute("aria-hidden","true");scene.append(canvas);
-  let loading,stamp=0,timer=0,renderer=null,frame=0,started=null,last=0,visible=false,level=1,target=1,from=1,changedAt=0,slowUntil=0,average=0;
+  let season=null,loading,stamp=0,timer=0,renderer=null,frame=0,started=null,last=0,visible=false,level=1,target=1,from=1,changedAt=0,slowUntil=0,average=0;
   const isVisible=()=>!disposed&&room.isConnected&&(!directRoom||onDirect())&&!room.hidden&&!document.hidden&&!root.hasAttribute("data-reading-focus")&&visible;
   const saveData=()=>reducedData.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
   const canDraw=()=>isVisible()&&!forced.matches&&!saveData()&&!root.matches(".abp-hc,[data-clear]");
@@ -144,7 +146,7 @@
    return !!renderer;
   }
   function draw(value,t,motion){
-   if(!renderer||!renderer.draw(value,t,motion)){scene.removeAttribute("data-reader-graphics");canvas.hidden=true;return false;}
+   if(!renderer||!renderer.draw(value,t,motion,season)){scene.removeAttribute("data-reader-graphics");canvas.hidden=true;return false;}
    canvas.hidden=false;scene.dataset.readerGraphics="";scene.dataset.readerRender=canvas.width+"x"+canvas.height;return true;
   }
   function animate(now){
@@ -171,17 +173,19 @@
    const request=++stamp;if(!isVisible()&&!directRoom)return;
    // Direct controls can be visible while the manuscript is above the viewport.
    // A manual choice is reflected immediately, while canDraw() still pauses GL.
-   if(selected!=="auto"){show(selected,{day:0,evening:1,night:2}[selected],title(selected)+" interior light");return;}
-   if(!engineURL||saveData()){show("evening",1,"Auto unavailable with reduced data · Original evening light");return;}
+   if(selected!=="auto"){season=null;scene.dataset.heroSeason="neutral";show(selected,{day:0,evening:1,night:2}[selected],title(selected)+" interior light");return;}
+   if(!engineURL||saveData()){season=null;scene.dataset.heroSeason="neutral";show("evening",1,"Auto unavailable with reduced data · Original evening light");return;}
    if(!isVisible()){const message="Auto · Follows local time when the manuscript is visible";if(status.textContent!==message)status.textContent=message;return;}
    try{
     const m=await(loading??=import(engineURL).catch(e=>{loading=null;throw e}));
-    const sky=await m.getLocalSkyState(new Date());if(request!==stamp||selected!=="auto"||!isVisible())return;
+    const instant=new Date(),where=m.getSiteLocation(),sky=m.getLocalSkyState(instant,where);
+     const nextSeason=await m.getIllustrativeHeroSeason?.(instant,where);if(request!==stamp||selected!=="auto"||!isVisible())return;
+     season=nextSeason;scene.dataset.heroSeason=season?.id||"neutral";
     if(!Number.isFinite(sky.sunAltitude))throw Error("Solar altitude unavailable");
     const alt=sky.sunAltitude,mode=alt < -12?"night":alt < 8?"evening":"day";
     const v=alt>=0?1-smooth(alt/8):1+smooth((-alt)/12);
     show(mode,v,"Auto · "+title(mode)+" · "+sky.locationName+" ("+sky.timezone+")");
-   }catch{if(request===stamp&&selected==="auto")show("evening",1,"Auto unavailable offline · Original evening light");}
+   }catch{if(request===stamp&&selected==="auto"){season=null;scene.dataset.heroSeason="neutral";show("evening",1,"Auto unavailable offline · Original evening light");}}
   }
   function wake(){if(disposed)return;clearInterval(timer);refresh();updateGraphics();if(isVisible()&&selected==="auto")timer=setInterval(refresh,60000);}
   controls.addEventListener("change",e=>{if(!modes.includes(e.target.value))return;selected=e.target.value;try{localStorage.setItem(key,selected)}catch{}wake();},{signal});
@@ -190,7 +194,7 @@
   const ro=new ResizeObserver(updateGraphics);ro.observe(img);img.addEventListener("load",wake,{signal});ink.addEventListener("load",wake,{signal});
   for(const q of [reduce,forced,reducedData])q.addEventListener("change",wake,{signal});
   navigator.connection?.addEventListener("change",wake,{signal});document.addEventListener("visibilitychange",wake,{signal});window.addEventListener("storage",wake,{signal});window.addEventListener("abp:panchang-settings-change",wake,{signal});wake();
-  return ()=>{if(disposed)return;disposed=true;++stamp;listeners.abort();clearInterval(timer);cleanup();observer.disconnect();io.disconnect();ro.disconnect();if(renderer){renderer.dispose();canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();renderer=null;}canvas.remove();controls.remove();scene.removeAttribute("data-reader-graphics");scene.removeAttribute("data-reader-light");scene.removeAttribute("data-reader-render");};
+  return ()=>{if(disposed)return;disposed=true;++stamp;listeners.abort();clearInterval(timer);cleanup();observer.disconnect();io.disconnect();ro.disconnect();if(renderer){renderer.dispose();canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();renderer=null;}canvas.remove();controls.remove();scene.removeAttribute("data-reader-graphics");scene.removeAttribute("data-reader-light");scene.removeAttribute("data-reader-render");scene.removeAttribute("data-hero-season");};
  }
  function start(){
   if(!onDirect()){mount();return;}

@@ -7,6 +7,13 @@ import { solarEvents, moonEvents } from "./astronomy.mjs";
 import { loadSettings } from "./settings.mjs";
 
 export const getSiteLocation=()=>loadSettings().location;
+// Seasonal art is optional and independent of the astronomical result/cache.
+// A missing offline season module must never degrade calculated sky behavior.
+let seasonModule;
+export async function getIllustrativeHeroSeason(instant,where=getSiteLocation()){
+ try{const mod=await(seasonModule??=import("./hero-season-state.mjs").catch(()=>null));return mod?.getHeroSeasonState(instant,where)||null;}
+ catch{return null;}
+}
 const eventsCache=new Map(),stateCache=new Map();
 const smooth01=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 export function getLocalSkyState(instant=new Date(),where=getSiteLocation()){
