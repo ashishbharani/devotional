@@ -122,7 +122,7 @@ def install(site):
         raise ValueError("Missing the Welcome homepage artwork")
     if welcome_asset not in shell:
         shell.append(welcome_asset)
-    home_runtime = ['javascripts/hdc-home-hero-loader.js', 'javascripts/hdc-home-hero-motion.js', 'stylesheets/hdc-home-hero-motion.css', 'assets/panchang/hero-sky-state.mjs', 'javascripts/hdc-find-hero-loader.js', 'javascripts/hdc-find-hero-motion.js', 'stylesheets/hdc-find-hero-motion.css', 'assets/images/dhc-find-hero-960.webp', 'assets/images/royal-home/quiet-ghat.webp', 'assets/images/royal-home/quiet-ghat-960.webp', 'assets/images/royal-home/evening-aarti.webp', 'assets/images/royal-home/evening-aarti-960.webp', 'assets/images/royal-home/ghat-puja.webp', 'assets/images/royal-home/ghat-puja-960.webp', 'assets/images/royal-home/ghat-activities.webp', 'assets/images/royal-home/ghat-activities-960.webp', 'assets/images/royal-home/noon-ghat.webp', 'assets/images/royal-home/noon-ghat-960.webp']
+    home_runtime = ['javascripts/hdc-home-hero-loader.js', 'javascripts/hdc-home-hero-motion.js', 'stylesheets/hdc-home-hero-motion.css', 'assets/panchang/hero-sky-state.mjs', 'assets/panchang/hero-season-state.mjs', 'javascripts/hdc-find-hero-loader.js', 'javascripts/hdc-find-hero-motion.js', 'stylesheets/hdc-find-hero-motion.css', 'assets/images/dhc-find-hero-960.webp', 'assets/images/royal-home/quiet-ghat.webp', 'assets/images/royal-home/quiet-ghat-960.webp', 'assets/images/royal-home/evening-aarti.webp', 'assets/images/royal-home/evening-aarti-960.webp', 'assets/images/royal-home/ghat-puja.webp', 'assets/images/royal-home/ghat-puja-960.webp', 'assets/images/royal-home/ghat-activities.webp', 'assets/images/royal-home/ghat-activities-960.webp', 'assets/images/royal-home/noon-ghat.webp', 'assets/images/royal-home/noon-ghat-960.webp']
     # The isolated approved room gate constructs exactly one loader path
     # from the explicit allowlist; validate its full expression and naming
     # contract instead of requiring now-obsolete individual string literals.
@@ -226,7 +226,7 @@ def install(site):
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'
     if before.count(panchang_dispatch) != 1:
         raise ValueError("Missing protected Panchang fetch dispatch")
-    before = before.replace(panchang_dispatch, '    if (url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")) {\n      event.respondWith(networkFirst(request));\n      return;\n    }\n' + panchang_dispatch)
+    before = before.replace(panchang_dispatch, '    if (url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs") || url.pathname.endsWith("/assets/panchang/hero-season-state.mjs")) {\n      event.respondWith(networkFirst(request));\n      return;\n    }\n' + panchang_dispatch)
     # Retire archived editorial PDFs from the release artifact only. The
     # historically published documents remain intact in version control.
     for retired in ("assets/pdfs/about-me.pdf", "assets/pdfs/foreword.pdf", "assets/images/signature.png"):
