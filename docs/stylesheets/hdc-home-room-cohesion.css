@@ -88,3 +88,8 @@ html[data-tone]:not([data-clear]) #welcome figure::after,html[data-tone]:not([da
    the decoded shrine and its backing surface. Preserve the original plate, ornate
    frame, responsive geometry and ritual effects; leave every other room intact. */
 html[data-living-light-home] #darshan > .atlas-room-shell{visibility:hidden!important}
+
+/* Preserve the overlapping mobile Panchang caption as its own stacking context.
+   Exact no-build compositor diagnosis: isolation keeps the approved geometry
+   and full-gallery raster; forcing a transform does not. */
+@media(max-width:860px){html[data-living-light-home] #panchang .gallery.panorama.sky .gal-copy{isolation:isolate}}

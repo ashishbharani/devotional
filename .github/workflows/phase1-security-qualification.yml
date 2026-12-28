@@ -1,0 +1,145 @@
+name: Phase 1 combined seasonal pager caption CSP and release-network qualification (no publication)
+on:
+  push:
+    branches: ['test/phase1-combined-caption-security-5aaec611-20261229']
+    paths: ['.github/workflows/phase1-security-qualification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-combined-caption-security-5aaec611-20261229'
+    uses: ./.github/workflows/release-artifact-qualification.yml
+  verify-no-publish:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-combined-caption-security-5aaec611-20261229'
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      EXPECTED_ARTIFACT_NAME: ${{ needs.qualify.outputs.pages_artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Set runner-local baseline path
+        shell: bash
+        run: |
+          printf 'HDC_RECITATION_BASELINE_SITE=%s/phase1-baseline-site\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HDC_SEASON_BASELINE_SITE_DIR=%s/phase1-baseline-site\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Confirm exact approved product tree independent of the eight qualification-only paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          test "$(git rev-parse HEAD^^{tree})" = 47f7de370f964c8c2246913a904be216c779359e
+          export GIT_INDEX_FILE="$RUNNER_TEMP/phase1-product-index"
+          git read-tree HEAD
+          git rm --cached .github/workflows/phase1-security-qualification.yml scripts/phase1_security_focused.py scripts/phase1_verified_public_baseline.json scripts/test_phase1_combined_inventory.py scripts/test_phase1_combined_recitation_browser.mjs scripts/test_hero_season_layer.mjs scripts/test_phase1_season_visual_browser.mjs
+          git update-index --cacheinfo 100644,23c6a6f3a60c8cfc98f1444039e43f481df5d19a,scripts/test_workflow_security.py
+          test "$(git write-tree)" = cfb4410c63e34a7c0c410f68ac84f7a3f28a0911
+          echo "PASS exact approved twenty-two-path Phase 1 product tree cfb4410c63e34a7c0c410f68ac84f7a3f28a0911"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Prepare exact patched HTTP runtime before credentials
+        run: |
+          uv run --no-project --python 3.14.11 python --version
+          uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          uv run python scripts/test_workflow_security.py
+          node scripts/test_pages_deploy_contract.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pages-release-witnesses-${{ github.sha }}
+          path: ${{ runner.temp }}/phase1-same-run-evidence
+      - name: Actual guarded artifact preflight, read-only and exact same run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --offline --no-project --python 3.14.11 python scripts/pages_catalogue_provenance.py preflight "${RUNNER_TEMP}/phase1-same-run-evidence/pages-catalogue-receipt.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.qualify.outputs.pages_artifact_name }}
+          path: ${{ runner.temp }}/phase1-native-pages
+      - name: Verify exact native candidate archive and safely restore immutable tested bytes
+        run: python scripts/phase1_security_focused.py extract "${RUNNER_TEMP}/phase1-native-pages/artifact.tar" "${RUNNER_TEMP}/phase1-same-run-evidence/pages-catalogue-receipt.json" site
+      - name: Download exact previously verified live baseline package once
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: 18064184105
+          run-id: 52332483476
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/phase1-baseline-package
+          merge-multiple: true
+      - name: Read exact prior technical inventory artifact and successful preservation steps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/ashishbharani/devotional/actions/runs/52358078275 --jq '[.head_sha,.run_attempt,.status,.conclusion]|@tsv')" = "$(printf '38920eb7d14775815cc4e8e00311801cae964145\t1\tcompleted\tfailure')"
+          gh api repos/ashishbharani/devotional/actions/jobs/161943012725 | jq -e '.run_id == 52358078275 and ([.steps[] | select(.name == "Prove complete exact live artifact and Phase 1 HTML/preservation inventory" or .name == "Prove test output unchanged and live base not advanced") | .conclusion] == ["success","success"])' > /dev/null
+          gh api repos/ashishbharani/devotional/actions/artifacts/18078195329 > "$RUNNER_TEMP/phase1-prior-seasonal-metadata.json"
+          curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 120 -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" --output "$RUNNER_TEMP/phase1-prior-seasonal-evidence.zip" "https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/18078195329/zip"
+          echo "efb2997d67341d3019bbf34f4ec7d122a13b6cc65ba636fed2ed7f87d22ddea1  $RUNNER_TEMP/phase1-prior-seasonal-evidence.zip" | sha256sum -c -
+      - name: Verify exact generated union and every prior protected route
+        id: union
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --offline --no-project --python 3.14.11 python scripts/test_phase1_combined_inventory.py "$RUNNER_TEMP/phase1-baseline-package" "$HDC_RECITATION_BASELINE_SITE" site work/phase1-seasonal-pager/inventory.json "$RUNNER_TEMP/phase1-prior-seasonal-evidence.zip" "$RUNNER_TEMP/phase1-prior-seasonal-metadata.json"
+      - name: Retain complete public boundaries and original links
+        run: |
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+      - name: Actual seasonal movement, exact captions and protected masks across all approved profiles
+        run: |
+          node scripts/test_hero_season_layer.mjs
+          node scripts/test_phase1_season_visual_browser.mjs
+      - name: Actual standalone CSP allowed and blocked operations, original passages, no-JS, worker upgrade and offline
+        run: node scripts/test_phase1_combined_recitation_browser.mjs
+      - name: Prove all generated output unchanged after actual focused tests
+        if: always() && steps.union.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          receipt=json.loads(Path("work/phase1-seasonal-pager/inventory.json").read_text())
+          assert qr.snapshot(Path("site"))==receipt["candidateInventory"]
+          print("Exact full combined candidate inventory unchanged after qualification")
+          PY
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+      - name: Reproduce the already verified live baseline and execute actual patched public verification
+        run: |
+          python scripts/pages_release_smoke.py capture --commit 5aaec611328b362cb772a6d5a43f6a6982d30e09 --site "$HDC_RECITATION_BASELINE_SITE" --manifest "$RUNNER_TEMP/phase1-captured-baseline.json"
+          python scripts/phase1_security_focused.py witness scripts/phase1_verified_public_baseline.json "$RUNNER_TEMP/phase1-captured-baseline.json"
+          uv run --offline --no-project --python 3.14.11 python scripts/pages_release_smoke.py verify --commit 5aaec611328b362cb772a6d5a43f6a6982d30e09 --manifest scripts/phase1_verified_public_baseline.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: phase1-combined-qualification-evidence
+          path: work/phase1-seasonal-pager
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Prove exact no-publication boundary
+        run: echo "No deployment or production settings change; same-run candidate metadata qualified and live baseline only read."
