@@ -124,11 +124,11 @@ function dialCrop(w,h){
 }
 function setBox(el,box){for(const [k,v] of Object.entries(box))el.style.setProperty("--find-"+k,v.toFixed(2)+"px");}
 function setDialBox(r,box){if(r.crop){const c=r.crop;setBox(r.dial,{x:box.x+box.w*c.x,y:box.y+box.h*c.y,w:box.w*c.fw,h:box.h*c.fh});}}
-function active(r){return r===record&&r.visible&&!r.art.closest("[hidden]")&&r.art.getClientRects().length&&canGrade();}
+function active(r){return r===record&&!r.lost.size&&r.visible&&!r.art.closest("[hidden]")&&r.art.getClientRects().length&&canGrade();}
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;start=null;if(record)record.dial.hidden=true;}
 function animate(now){frame=0;const r=record;if(!r||!active(r)||!canMove()||!r.moving||!r.sky){stop();return}
  const slow=(navigator.hardwareConcurrency||8)<=4||now<slowUntil;
- if(!slow||now-last>=30){const t0=performance.now();last=now;if(start===null)start=now;r.dial.hidden=!r.moving.draw((now-start)/1000,r.sky);average=.94*average+.06*Math.min(32,performance.now()-t0);if(average>16.5)slowUntil=now+3000;}
+ if(!slow||now-last>=30){const t0=performance.now();last=now;if(start===null)start=now;if(!r.moving.draw((now-start)/1000,r.sky)){stop();return}r.dial.hidden=false;average=.94*average+.06*Math.min(32,performance.now()-t0);if(average>16.5)slowUntil=now+3000;}
  frame=requestAnimationFrame(animate);
 }
 function begin(){if(!frame&&record?.moving&&record.sky&&active(record)&&canMove())frame=requestAnimationFrame(animate);else if(!canMove())stop();}
@@ -164,10 +164,20 @@ async function sync(){const r=record;if(!r)return;if(!active(r)){stop();if(lowDa
   refreshSky(r);begin();
  }catch{r.grade.hidden=true;r.dial.hidden=true;stop();}
 }
-function unmount(){stop();observer?.disconnect();ro?.disconnect();clearInterval(timer);timer=0;if(record){record.fixed?.dispose();record.moving?.dispose();record.grade.remove();record.dial.remove();record.art.removeAttribute("data-find-hero");record=null;}}
+// A lost context invalidates its textures/program. Keep the exact still art
+// visible and let the browser restore the context; rebuild once per actual
+// restoration instead of drawing with stale GPU objects or polling retries.
+function watchContext(r,canvas,slot){
+ const lost=e=>{if(r!==record)return;e.preventDefault();r.lost.add(canvas);r.request++;r[slot]=null;stop();r.grade.hidden=r.dial.hidden=true;};
+ const restored=()=>{if(r!==record||!r.lost.delete(canvas)||r.lost.size)return;r.renderKey=null;r.skyKey=null;sync();};
+ canvas.addEventListener("webglcontextlost",lost);
+ canvas.addEventListener("webglcontextrestored",restored);
+ return ()=>{canvas.removeEventListener("webglcontextlost",lost);canvas.removeEventListener("webglcontextrestored",restored);};
+}
+function unmount(){stop();observer?.disconnect();ro?.disconnect();clearInterval(timer);timer=0;if(record){for(const cleanup of record.contextCleanup)cleanup();record.fixed?.dispose();record.moving?.dispose();record.grade.remove();record.dial.remove();record.art.removeAttribute("data-find-hero");record=null;}}
 function mount(){const el=findArt();if(el===art&&record){sync();return}unmount();art=el;if(!el||!canGrade())return;
  const image=el.querySelector("img")||null,grade=document.createElement("canvas"),dial=document.createElement("canvas");grade.className="hdc-find-hero-grade";dial.className="hdc-find-hero-dial";grade.hidden=dial.hidden=true;grade.setAttribute("aria-hidden","true");dial.setAttribute("aria-hidden","true");el.dataset.findHero="";el.append(grade,dial);
- record={art:el,image,grade,dial,visible:false,request:0};observer=new IntersectionObserver(entries=>{if(record?.art===el){record.visible=entries.some(e=>e.isIntersecting);sync()}},{threshold:.05});observer.observe(el);ro=new ResizeObserver(sync);ro.observe(el);if(image)ro.observe(image);timer=setInterval(()=>{if(record&&active(record))refreshSky(record)},60000);}
+ record={art:el,image,grade,dial,visible:false,request:0,lost:new Set(),contextCleanup:[]};record.contextCleanup=[watchContext(record,grade,"fixed"),watchContext(record,dial,"moving")];observer=new IntersectionObserver(entries=>{if(record?.art===el){record.visible=entries.some(e=>e.isIntersecting);sync()}},{threshold:.05});observer.observe(el);ro=new ResizeObserver(sync);ro.observe(el);if(image)ro.observe(image);timer=setInterval(()=>{if(record&&active(record))refreshSky(record)},60000);}
  addEventListener("hashchange",mount);addEventListener("pageshow",mount);addEventListener("pagehide",unmount);addEventListener("abp:panchang-settings-change",()=>{if(record){record.skyKey=null;refreshSky(record)}});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else mount()});
  for(const q of [reduce,forced,reducedData])q.addEventListener("change",mount);
