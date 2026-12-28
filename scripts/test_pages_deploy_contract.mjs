@@ -10,13 +10,16 @@ function job(s, name) {
 const ordered = (s, needles) => needles.reduce((last, needle) =>
   last < 0 ? -1 : s.indexOf(needle, last + 1), 0) >= 0;
 const checkout = j => j.includes('ref: ${{ github.sha }}') && j.includes('persist-credentials: false') && !j.includes('continue-on-error:');
-const beforeArtifact = ['scripts/qualified_release.py metadata', 'artifact-ids: ${{ needs.prepare.outputs.artifact_id }}',
+const networkPrefix = 'uv run --offline --no-project --python 3.14.11 python ';
+const prepared = 'uv run --no-project --python 3.14.11 python --version';
+const pinnedUV = 'astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e';
+const beforeArtifact = [networkPrefix+'scripts/qualified_release.py metadata', 'artifact-ids: ${{ needs.prepare.outputs.artifact_id }}',
   'scripts/qualified_release.py restore --package'];
 const boundary = ['scripts/test_protected_catalogue_links.py', 'scripts/check_public_boundary.py site'];
 function shardContract(j, shard) {
   return j.includes('    needs: prepare\n') &&
     checkout(j) &&
-    ordered(j, [...beforeArtifact, 'scripts/qualified_release.py test --shard '+shard,
+    ordered(j, [pinnedUV, prepared, ...beforeArtifact, 'scripts/qualified_release.py test --shard '+shard,
       ...boundary, 'if: always()', 'scripts/qualified_release.py verify-site --package',
       'scripts/qualified_release.py record-shard --shard '+shard]) &&
     (j.match(/\bif:/g)||[]).length===1 &&
@@ -36,14 +39,14 @@ function contract(s, shared) {
     deploy.includes("    needs: [base-grade, build]\n") &&
     verify.includes("    needs: deploy\n") &&
     deploy.includes('artifact_name: ${{ needs.build.outputs.pages_artifact_name }}') &&
-    ordered(deploy, ['pages_catalogue_provenance.py preflight', 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e']) &&
-    verify.includes("pages_release_smoke.py verify --commit") &&
+    ordered(deploy, [pinnedUV, prepared, networkPrefix+'scripts/pages_catalogue_provenance.py preflight', 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e']) &&
+    ordered(verify, [pinnedUV, prepared, networkPrefix+"scripts/pages_release_smoke.py verify --commit"]) &&
     [base, prepare, a, b, pack, deploy, verify].every(checkout) &&
     !final.includes('continue-on-error:') && final.includes('uses: ./.github/workflows/release-artifact-qualification.yml') &&
     shared.includes('value: ${{ jobs.package.outputs.pages_artifact_name }}') &&
     base.includes('node scripts/test_feedback_browser.mjs') &&
     !base.includes('upload-pages-artifact') && !base.includes('pages_release_smoke.py capture') &&
-    ordered(prepare,['test_qualified_release.py', 'uv run mkdocs build --strict',
+    ordered(prepare,['test_qualified_release.py', 'uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py', 'uv run mkdocs build --strict',
       'uv run python scripts/test_stylesheet_bundle.py','python scripts/install_living_light.py site',
       'scripts/check_public_boundary.py site','scripts/qualified_release.py pack --package',
       'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02']) &&
@@ -55,7 +58,7 @@ function contract(s, shared) {
     pack.includes('    needs: [prepare, shard-a, shard-b]\n') && !pack.includes('if: always()') &&
     pack.includes('SHARD_A_RECEIPT: ${{ needs.shard-a.outputs.receipt }}') &&
     pack.includes('SHARD_B_RECEIPT: ${{ needs.shard-b.outputs.receipt }}') &&
-    ordered(pack,['scripts/qualified_release.py verify-receipts',...beforeArtifact,...boundary,
+    ordered(pack,[pinnedUV, 'scripts/qualified_release.py verify-receipts',prepared,...beforeArtifact,...boundary,
       'scripts/qualified_release.py verify-site --package','pages_release_smoke.py capture',
       'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa',
       'scripts/qualified_release.py verify-pages','pages_catalogue_provenance.py record','name: pages-release-witnesses-']) &&
@@ -90,6 +93,12 @@ const mutations = [
   ['shared','uv run mkdocs build --strict','uv run mkdocs build'],
   ['shared','python scripts/install_living_light.py site','python scripts/disabled.py site'],
   ['shared','ref: ${{ github.sha }}','ref: main'],
+  ['deploy',networkPrefix+'scripts/pages_catalogue_provenance.py preflight','python scripts/pages_catalogue_provenance.py preflight'],
+  ['deploy',networkPrefix+'scripts/pages_release_smoke.py verify','python scripts/pages_release_smoke.py verify'],
+  ['shared',networkPrefix+'scripts/qualified_release.py metadata','python scripts/qualified_release.py metadata'],
+  ['deploy',prepared,'python --version'],
+  ['shared',prepared,'python --version'],
+  ['shared','uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py','true'],
 ];
 const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
 const shared = readFileSync(new URL('../.github/workflows/release-artifact-qualification.yml', import.meta.url), 'utf8');
