@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from hooks.reader_books import load_books, render, pages
 from hooks import reader_translations as tr
+from hooks.reader_public_presentation import public_translation_payload, public_source_markdown, PUBLIC_SOURCE_LINES
 
 books=load_books()
 book=books[0]
@@ -51,6 +52,11 @@ with TemporaryDirectory() as temporary:
         assert entry["totalPassages"]==701
         assert entry["sourceSha256"]==outputsha
         assert entry["path"] in assets
+        public = json.loads(public_translation_payload(assets[entry["path"]]))
+        assert set(public) == {"schema", "book", "language", "status", "sourceSha256", "translations", "editionSources"}
+        assert public["translations"][passage["id"]]["text"] == draft["translations"][passage["id"]]["text"]
+        assert public["translations"][passage["id"]]["sourcePage"] == draft["review"]["evidence"]
+        assert "SYNTHETIC TEST REVIEWER" not in json.dumps(public) and "reviewedOn" not in public
         inventory=tr.review_inventory(books)
         assert inventory["books"][book["id"]]["languages"]["hi"]["missingPassages"]==700
         assert inventory["books"][book["id"]]["languages"]["mr"]["missingPassages"]==701
@@ -87,3 +93,31 @@ with TemporaryDirectory() as temporary:
             except ValueError:pass
             else:raise AssertionError("Wrongly accepted "+name)
 print("PASS sourced book passages, protection and ten-language absence/strict rejection fixtures")
+
+# Actual validated production source stays intact; only public payloads are
+# projected, preserving the exact translated text and source hash per passage.
+_, source_assets = tr.collect(books)
+for path, original in source_assets.items():
+    full = json.loads(original)
+    public = json.loads(public_translation_payload(original))
+    assert set(public["translations"]) == set(full["translations"]), path
+    for pid, expected in full["translations"].items():
+        actual = public["translations"][pid]
+        assert actual["text"] == expected["text"] and actual["sourceSha256"] == expected["sourceSha256"], (path, pid)
+        for field in ("editionNote", "printedPage", "printedPages", "sourceLeaves", "historicalTypography", "historicalPrintedSegments"):
+            assert actual.get(field) == expected.get(field), (path, pid, field)
+        assert "reviewId" not in actual
+        assert actual["sourcePage"] in public["editionSources"]
+    assert not {"review", "reviewCohorts", "heldPassages"} & set(public)
+    assert all(not {"reviewDraftSha256", "ownerApprovedDossierSha256s", "reviewedChapterCoverage"} & set(edition)
+               for edition in public["editionSources"].values())
+# Every source information page keeps the original repository content, heading
+# anchors and canonical URLs; only the exact presentation lines are replaced.
+import re
+for path in PUBLIC_SOURCE_LINES:
+    original = (tr.ROOT / "docs" / path).read_text(encoding="utf-8")
+    public = public_source_markdown(path, original)
+    assert "**Review:**" in original and "**Review:**" not in public, path
+    assert re.findall(r"\]\(([^)]+)\)", original) == re.findall(r"\]\(([^)]+)\)", public), path
+    assert re.findall(r"^#+ .*", original, re.M) == re.findall(r"^#+ .*", public, re.M), path
+print("PASS public Reader delivery projection, source URL and heading preservation")

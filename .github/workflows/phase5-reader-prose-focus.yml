@@ -1,0 +1,172 @@
+name: Reader and prose public presentation qualification (no publish)
+on:
+  push:
+    branches: ['test/phase5-reader-prose-focus-7ac316e-20261228']
+    paths: ['.github/workflows/phase5-reader-prose-focus.yml']
+permissions:
+  contents: read
+concurrency:
+  group: phase5-reader-prose-focus
+  cancel-in-progress: false
+jobs:
+  presentation:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase5-reader-prose-focus-7ac316e-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SITE_URL: https://ashishbharani.github.io/devotional/
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_LAZY_MATERIAL_SEARCH: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent no-publish source scope
+        run: |
+          set -euo pipefail
+          mkdir -p work/reader-prose-focus
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          diff -u <(printf '%s\t%s\n' M 'hooks/generate.py' M 'hooks/reader_books.py' A 'hooks/reader_public_presentation.py' M 'scripts/check_public_boundary.py' M 'scripts/test_reader_translations.py' M 'scripts/test_reader_books.py' M 'scripts/test_reader_isha_historical.py' M 'scripts/test_reader_level50_corpus.py' M 'scripts/test_reader_iast_browser.mjs' M 'scripts/test_reader_source_explorer_browser.mjs' M 'docs/javascripts/abp-i18n.js' M 'scripts/test_prose_translation_browser.mjs' M 'scripts/test_reader_isha_historical_browser.mjs' M 'scripts/test_round1_parallel_browser.mjs' A 'scripts/test_reader_prose_public_projection_compiled.py' A '.github/workflows/phase5-reader-prose-focus.yml' | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git hash-object hooks/generate.py)" = 79ebbda53ed847414ab4af8d5038eb229993e3b9
+          test "$(git rev-parse HEAD^:hooks/generate.py)" = 87b2ec873618d55d45968508fdcee55ca0943abd
+          test "$(git hash-object hooks/reader_books.py)" = 81f6cbd333ed7592abbc9f6d96608fcc202f515d
+          test "$(git rev-parse HEAD^:hooks/reader_books.py)" = 7ff8702d041be8f609be9f63f404690926c9cbc4
+          test "$(git hash-object hooks/reader_public_presentation.py)" = 076cb3132ac222ec3e5857beb5ae9377560106ab
+          test "$(git hash-object scripts/check_public_boundary.py)" = d3b7774f3be082e35cfd89f4ca5a78cb4a3fa6c9
+          test "$(git rev-parse HEAD^:scripts/check_public_boundary.py)" = 1556c6bb7e9aa846ef8cfd428f4f78f1c65c07f6
+          test "$(git hash-object scripts/test_reader_translations.py)" = f0af623b437f1e8eb27a213fed4684cdd2e3035a
+          test "$(git rev-parse HEAD^:scripts/test_reader_translations.py)" = 833f5d683db1140d31b82316968961460010cbce
+          test "$(git hash-object scripts/test_reader_books.py)" = a6e27bb2e456cf7ed755c7c1646e4e658e3f5b94
+          test "$(git rev-parse HEAD^:scripts/test_reader_books.py)" = 987049f88c37609e3c90641c0cefa083feaea654
+          test "$(git hash-object scripts/test_reader_isha_historical.py)" = 1477e9f01c4e5a03871872b99b518677ba3867cc
+          test "$(git rev-parse HEAD^:scripts/test_reader_isha_historical.py)" = 9f735af3aa5882ab57735da6b7f2dea7a151b05c
+          test "$(git hash-object scripts/test_reader_level50_corpus.py)" = 126c63a711fc52666b20452059ae844a58364f61
+          test "$(git rev-parse HEAD^:scripts/test_reader_level50_corpus.py)" = dce58cca0c2bb7bdb8eec92c3d5770f2ea3726c1
+          test "$(git hash-object scripts/test_reader_iast_browser.mjs)" = 105913f94839efd9aea892e854888e74a2f7591e
+          test "$(git rev-parse HEAD^:scripts/test_reader_iast_browser.mjs)" = dab2d3c35d94025ea93402273caa05fef1c0aefd
+          test "$(git hash-object scripts/test_reader_source_explorer_browser.mjs)" = 11a30dfc34f8e4cb15de5a699b5da8b8b8e5eca2
+          test "$(git rev-parse HEAD^:scripts/test_reader_source_explorer_browser.mjs)" = 64e8aae95fd9496cc96b69fd4f30354e3093f846
+          test "$(git hash-object docs/javascripts/abp-i18n.js)" = 78e7b63bd670ed36e1fb79dc44429282b10bbf1d
+          test "$(git rev-parse HEAD^:docs/javascripts/abp-i18n.js)" = 5eeee995c70577aef6e294dc139e80cdae71083d
+          test "$(git hash-object scripts/test_prose_translation_browser.mjs)" = 74494e082b058cbbaf1d11355c23d1b0953c7c98
+          test "$(git rev-parse HEAD^:scripts/test_prose_translation_browser.mjs)" = 7150d006b7324ba54ec7ac063683f76f2683486b
+          test "$(git hash-object scripts/test_reader_isha_historical_browser.mjs)" = cec9eead2db2526391a34221b078bfc2288b8db2
+          test "$(git rev-parse HEAD^:scripts/test_reader_isha_historical_browser.mjs)" = 7aed0c65e454f3854f3c5db43b99c5070681ed00
+          test "$(git hash-object scripts/test_round1_parallel_browser.mjs)" = 2abbf963fa719a84013df360338382c2382ea99a
+          test "$(git rev-parse HEAD^:scripts/test_round1_parallel_browser.mjs)" = 6b92da36cf777fb7c7f91316f7d4d68126725119
+          test "$(git hash-object scripts/test_reader_prose_public_projection_compiled.py)" = c3c0c87af512cd916ec47f960b0e2001a292f1e1
+          printf 'base=%s\nhead=%s\n' '7ac316e96b58fd567e8a2dfb98f73a42738f51f7' "$GITHUB_SHA" > work/reader-prose-focus/exact-identity.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Immutable release security and tamper contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          node scripts/test_pages_deploy_contract.mjs
+      - name: Candidate strict production build and preservation gates
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict 2>&1 | tee work/reader-prose-focus/candidate-build.log
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+      - name: Checkout exact baseline after candidate public boundary
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          path: work/reader-prose-baseline/source
+          persist-credentials: false
+      - name: Baseline strict production build and boundary
+        run: |
+          set -euo pipefail
+          test "$(git -C work/reader-prose-baseline/source rev-parse HEAD)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          (
+            cd work/reader-prose-baseline/source
+            uv run mkdocs build --strict
+            python scripts/install_living_light.py site
+            python scripts/check_public_boundary.py site
+          ) 2>&1 | tee work/reader-prose-focus/baseline-build.log
+      - name: Exact compiled public and protected source comparison
+        run: |
+          set -euo pipefail
+          python scripts/test_reader_prose_public_projection_compiled.py work/reader-prose-baseline/source/site site 2>&1 | tee work/reader-prose-focus/generated-comparison.log
+      - name: Source, scripture, translation and rights regression checks
+        run: |
+          set -euo pipefail
+          (
+            uv run python scripts/test_reader_books.py enabled
+            uv run python scripts/test_reader_epics.py
+            uv run python scripts/test_reader_translations.py
+            uv run python scripts/test_reader_translation_drafts.py
+            uv run python scripts/test_reader_study.py site
+            uv run python scripts/test_reader_isha_historical.py
+            uv run python scripts/test_reader_additions.py enabled
+            uv run python scripts/test_reader_level10_corpus.py
+            uv run python scripts/test_reader_level50_corpus.py
+            uv run python scripts/test_reader_telang_1882.py
+            uv run python scripts/test_reader_maitri_1884.py
+            uv run python scripts/test_reader_kena1879.py
+            uv run python scripts/test_reader_iast.py
+            uv run python scripts/test_reader_generation_reuse.py
+            uv run python scripts/test_reader_mundaka1884.py
+            uv run python scripts/test_reader_katha1884.py
+            uv run python scripts/test_reader_prashna1884.py
+            uv run python scripts/test_reader_taittiriya1884.py
+            uv run python scripts/test_reader_devi1904.py
+            uv run python scripts/test_local_translation_catalogue.py
+            uv run python scripts/test_reader_panchang_operational_locale.py
+          ) 2>&1 | tee work/reader-prose-focus/source-tests.log
+      - name: Actual Reader, source-link and localized prose behavior
+        run: |
+          set -euo pipefail
+          (
+            node scripts/test_guest_reader_browser.mjs
+            node scripts/test_reader_model_browser.mjs
+            node scripts/test_reader_books_browser.mjs
+            node scripts/test_reader_translations_browser.mjs
+            node scripts/test_reader_cleanup_browser.mjs
+            node scripts/test_reader_isha_historical_browser.mjs
+            node scripts/test_reader_source_explorer_browser.mjs
+            node scripts/test_reader_iast_browser.mjs
+            node scripts/test_round1_parallel_browser.mjs
+            node scripts/test_reader_catalogue_discovery_browser.mjs
+            node scripts/test_reader_hub_family_browser.mjs
+            node scripts/test_reader_level50_browser.mjs
+            node scripts/test_reader_release_handoff_browser.mjs
+            node scripts/test_reader_study_browser.mjs
+            node scripts/test_translation_browser.mjs
+            node scripts/test_prose_translation_browser.mjs
+            node scripts/test_translation_labels_round2_browser.mjs
+            node scripts/test_dynamic_translation_browser.mjs
+            node scripts/test_reader_panchang_operational_locale_browser.mjs
+          ) 2>&1 | tee work/reader-prose-focus/browser-tests.log
+      - name: Preserve qualification receipts even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reader-prose-focus-evidence
+          path: work/reader-prose-focus
+          if-no-files-found: error
+          retention-days: 1

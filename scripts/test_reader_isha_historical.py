@@ -77,7 +77,7 @@ page = next(p for p in gp if any(v["id"] == "gita-2-47" for v in p["passages"]))
 body = render(gita,page,gp,{"en":merged})
 assert body.count("Annie Besant, 1922 · historical English translation") == 132
 assert body.count("<strong>Edition note:</strong>") == 34
-assert body.count("Annie Besant, 1922 · Source and review") == 1
+assert body.count("Annie Besant, 1922 · Edition and source") == 1
 for pid, unit in cohort["translations"].items():
  assert html.escape(unit["text"]) in body
 assert "not a certification" in (ROOT/"docs/reader/editions/gita-chapter-2-english/index.md").read_text()

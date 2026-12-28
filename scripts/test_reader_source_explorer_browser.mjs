@@ -94,13 +94,14 @@ try {
     const counts=await editions.count();
     assert.equal(counts,expectedEditions.length);
     assert.deepEqual((await editions.evaluateAll(rows=>rows.map(row=>row.dataset.readerEdition))).sort(),expectedEditions);
-    assert.match(await p.locator('[data-reader-edition="narayana-upanishad"] [data-reader-edition-status]').textContent(),/No reviewed translation hosted/);
+    assert.match(await p.locator('[data-reader-edition="narayana-upanishad"] [data-reader-edition-status]').textContent(),/Original text only/);
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
-      /English: 582 of 701 passages reviewed/);
+      /Translations available: English/);
     assert.match(await p.locator('[data-reader-edition="hanuman-chalisa"] [data-reader-edition-status]').textContent(),
-      /No reviewed translation hosted/);
+      /Original text only/);
+    assert.match(await p.locator('#translation-coverage').textContent(),/English: 582 of 701 passages/);
     await p.getByRole('link',{name:/Source Explorer: editions, credits and reuse/}).click();
     await p.waitForURL(root+route);
     await p.goto(root+'library/');
