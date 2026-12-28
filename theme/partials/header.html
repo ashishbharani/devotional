@@ -14,7 +14,7 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic" aria-label="{{ config.site_name }}">
-          <span class="hdc-brand-long">{{ config.site_name }}</span>
+          <span class="hdc-brand-long hdc-brand-title-static">{{ config.site_name }}</span>{% if config.extra.hdc_cinematic_review | string == '1' %}<a class="hdc-brand-home hdc-brand-long" href="{{ config.extra.navigation_base }}" target="_self" aria-label="Home — {{ config.site_name }}">{{ config.site_name }}</a>{% endif %}
         </div>
         <div class="md-header__topic" data-md-component="header-topic"><span class="md-ellipsis">{{ page.title }}</span></div>
         <p class="hdc-brand-motto">{% if config.extra.hdc_cinematic_review | string == '1' %}Devotional sanctuary{% else %}BHAKTI <span aria-hidden="true">|</span> JNANA <span aria-hidden="true">|</span> SANSKRUTI <span aria-hidden="true">|</span> SEVA{% endif %}</p>
