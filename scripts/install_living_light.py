@@ -168,6 +168,20 @@ def install(site):
     cohesion_bytes = (site / cohesion_css).read_bytes()
     if cohesion_css not in shell:
         shell.append(cohesion_css)
+    # The seasonal layer is a small, independently versioned offline payload.
+    season_runtime = ("javascripts/hdc-seasonal-layer.mjs", "stylesheets/hdc-seasonal-layer.css",
+                      "assets/panchang/hero-season-state.mjs")
+    if any(path not in root_links for path in season_runtime[:2]):
+        raise ValueError("Missing approved seasonal layer loader or stylesheet")
+    season_payload = [(site / path).read_bytes() for path in season_runtime]
+    season_entry_bytes = (site / "javascripts/hdc-cinematic-review.js").read_bytes()
+    if b"/* Load optional season art only on the existing illustrated room routes." not in season_entry_bytes:
+        raise ValueError("Missing guarded direct seasonal entrypoint")
+    if sum(map(len, season_payload)) > 24 * 1024:
+        raise ValueError("Seasonal layer exceeds its bounded offline shell budget")
+    for path in season_runtime:
+        if path not in shell:
+            shell.append(path)
     demand_only = (set(home_runtime) | set(reader_runtime) | set(panchang_runtime) | set(library_runtime) | set(tools_runtime)) - {welcome_asset}
     shell = [path for path in shell if path not in demand_only]
     if reader_asset not in shell:
@@ -220,13 +234,19 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + chooser_payload + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + b"".join(season_payload) + season_entry_bytes + chooser_payload + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'
     if before.count(panchang_dispatch) != 1:
         raise ValueError("Missing protected Panchang fetch dispatch")
     before = before.replace(panchang_dispatch, '    if (url.pathname.endsWith("/assets/panchang/hero-sky-state.mjs")) {\n      event.respondWith(networkFirst(request));\n      return;\n    }\n' + panchang_dispatch)
+    # The decoration module, stylesheet and helper belong to one shell
+    # generation. Do not mix them through background revalidation.
+    season_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'
+    if before.count(season_dispatch) != 1:
+        raise ValueError("Missing protected seasonal fetch dispatch")
+    before = before.replace(season_dispatch, '    if (["/javascripts/hdc-seasonal-layer.mjs", "/stylesheets/hdc-seasonal-layer.css", "/assets/panchang/hero-season-state.mjs"].some(path => url.pathname.endsWith(path))) {\n      event.respondWith(caches.open(SHELL_CACHE).then(async cache => (await cache.match(request)) || fetch(request)));\n      return;\n    }\n' + season_dispatch)
     # Retire archived editorial PDFs from the release artifact only. The
     # historically published documents remain intact in version control.
     for retired in ("assets/pdfs/about-me.pdf", "assets/pdfs/foreword.pdf", "assets/images/signature.png"):

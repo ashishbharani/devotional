@@ -1,0 +1,14 @@
+/* Separate seasonal decoration. Never changes source artwork, room styling or layout. */
+.hdc-season-layer {
+ position:absolute;display:block;pointer-events:none!important;user-select:none;
+ margin:0;padding:0;border:0;background:none;box-shadow:none;contain:strict;
+ z-index:2;overflow:hidden;
+}
+.hdc-season-layer[data-portal] {position:fixed;z-index:3}
+.hdc-season-layer[data-scene="welcome"] {mask-image:radial-gradient(ellipse at center,#000 58%,transparent 100%)}
+.hdc-season-layer[data-scene="darshan"] {clip-path:inset(0 4px)}
+@media (prefers-reduced-motion:reduce),(forced-colors:active),(prefers-reduced-data:reduce) {
+ .hdc-season-layer{display:none!important}
+}
+html.abp-still .hdc-season-layer,html.abp-hc .hdc-season-layer,html[data-still] .hdc-season-layer,
+html[data-clear] .hdc-season-layer,html[data-reading-focus] .hdc-season-layer{display:none!important}
