@@ -19,10 +19,10 @@ PINS = {
 
 
 REUSABLE = "release-artifact-qualification.yml"
-QUALIFIER = "phase3-sharded-qualification.yml"
+QUALIFIER = "phase1-security-qualification.yml"
 LOCAL_REUSABLE = "./.github/workflows/" + REUSABLE
 READ_ARTIFACT = {"contents": "read", "actions": "read"}
-QUALIFY_BRANCH = "test/phase3-sharded-release-ed8fa344-20261228"
+QUALIFY_BRANCH = "test/phase1-standalone-network-5aaec611-20261228"
 QUALIFY_GUARD = "github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/" + QUALIFY_BRANCH + "'"
 
 

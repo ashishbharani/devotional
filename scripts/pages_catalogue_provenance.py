@@ -38,6 +38,9 @@ def compare_catalogue_in_tar(site, archive):
 
 
 def github_metadata(receipt):
+    # Fail before opening any live HTTP connection on an unqualified interpreter.
+    from http_runtime_guard import require_patched_http_runtime
+    require_patched_http_runtime()
     repo = os.environ["GITHUB_REPOSITORY"]
     run_id, name = receipt["run_id"], receipt["artifact_name"]
     request = Request(f'{os.environ["GITHUB_API_URL"]}/repos/{repo}/actions/runs/{run_id}/artifacts?name={name}',

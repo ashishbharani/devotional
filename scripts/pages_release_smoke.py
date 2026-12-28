@@ -118,6 +118,9 @@ class RejectRedirects(HTTPRedirectHandler):
 
 
 def read_exact(path, commit, attempt):
+    # Fail before opening any live HTTP connection on an unqualified interpreter.
+    from http_runtime_guard import require_patched_http_runtime
+    require_patched_http_runtime()
     expected = PUBLIC + path
     url = expected + "?" + urlencode({"release_check": commit, "retry": attempt})
     request = Request(url, headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
