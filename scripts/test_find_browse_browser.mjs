@@ -51,6 +51,12 @@ try {
         assert.match(await page.locator("h1").textContent(), /Devotional Works/i);
       }
       assert((await page.goto(base + "find/")).ok());
+      for (const selector of [".hdc-find-browse",".hdc-find-occasion",".hdc-find-forms","#catalogue-assist"]) {
+        const optional=page.locator(selector);
+        assert.equal(await optional.count(),1);
+        assert(await optional.evaluate(e=>Boolean(document.querySelector("#abp-results").compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)),
+          "Results lead optional discovery panels; all original options remain available");
+      }
       const direct = page.locator("[data-find-direct-catalogue]");
       assert.equal(await direct.count(), 1, "Find has one direct complete-catalogue destination");
       const href = await direct.getAttribute("href");

@@ -477,9 +477,13 @@ def _new_subject(entry):
     return f'tools/art-gallery/{entry["gallery"]}/index.md', entry["title"], "\n\n".join(sections)
 
 
-def deity_browse_controls(mode):
+def deity_browse_controls(mode, *, total=None, illustrated=None):
     """One explicit guest-only browser for the two deity directories."""
     gallery = mode == "gallery"
+    if not gallery and not (isinstance(total, int) and isinstance(illustrated, int) and 0 <= illustrated <= total):
+        raise ValueError("Category browser requires exact authored counts")
+    disabled = '' if gallery else ' disabled'
+    initial_count = '' if gallery else f'{total} of {total} deities · {illustrated} illustrated'
     versions = (
         '<option value="all">All deities</option><option value="multiple">Multiple versions</option>'
         '<option value="single">One version</option>'
@@ -487,28 +491,30 @@ def deity_browse_controls(mode):
     )
     return (
         f'<div class="hdc-practice dhc-art-filter dhc-deity-controls" data-deity-browser="{mode}"'
-        + (' data-gallery-filter' if gallery else '') + ' hidden>'
+        + (' data-gallery-filter hidden' if gallery else ' data-deity-pending') + '>'
         + ('' if gallery else '<details class="dhc-deity-filter-disclosure"><summary>Search and filters</summary><div class="dhc-deity-filter-fields">')
         + '<label class="dhc-deity-search">Find a deity <input type="search" data-gallery-search autocomplete="off" '
-        'placeholder="e.g. Vishnu, Durga, Ganesha"></label>'
-        f'<label>{"Artwork versions" if gallery else "Artwork availability"} <select data-gallery-versions>{versions}</select></label>'
-        '<label>Deities per page <select data-browse-size><option value="10">10</option><option value="15" selected>15</option>'
+        f'placeholder="e.g. Vishnu, Durga, Ganesha"{disabled}></label>'
+        f'<label>{"Artwork versions" if gallery else "Artwork availability"} <select data-gallery-versions{disabled}>{versions}</select></label>'
+        f'<label>Deities per page <select data-browse-size{disabled}><option value="10">10</option><option value="15" selected>15</option>'
         '<option value="25">25</option><option value="30">30</option><option value="50">50</option></select></label>'
-        '<label>View <select data-browse-view><option value="thumbnails">Thumbnails</option><option value="list">List</option></select></label>'
-        '<button type="button" data-gallery-reset>Clear filters</button>'
-        + ('' if gallery else '</div><p class="dhc-deity-help">Choose a deity image or name to expand its works and forms.</p></details>')
-        + '<p data-gallery-count role="status"></p>'
-        + deity_browse_pager(mode, top=True) + '</div>'
+        f'<label>View <select data-browse-view{disabled}><option value="thumbnails">Thumbnails</option><option value="list">List</option></select></label>'
+        f'<button type="button" data-gallery-reset{disabled}>Clear filters</button>'
+        + ('' if gallery else '</div><p class="dhc-deity-help">Choose a deity image or name to expand its works and forms.</p><p class="dhc-deity-help" data-deity-fallback>Search, filters and page controls require JavaScript. All deity cards remain available below.</p></details>')
+        + f'<p data-gallery-count role="status">{initial_count}</p>'
+        + deity_browse_pager(mode, top=True, pending_total=None if gallery else total) + '</div>'
     )
 
 
-def deity_browse_pager(mode, *, top=False):
+def deity_browse_pager(mode, *, top=False, pending_total=None):
     position = "above" if top else "below"
+    disabled = ' disabled' if pending_total is not None else ''
+    status = f'All {pending_total} deities' if pending_total is not None else ''
     return (f'<nav class="dhc-deity-pagination" data-browse-pagination="{mode}" aria-label="Deity pages {position} results"'
             + ('' if top else ' hidden') + '>'
-            '<button type="button" data-browse-prev>Previous</button>'
-            '<span data-browse-page' + (' role="status" tabindex="-1"' if top else '') + '></span>'
-            '<button type="button" data-browse-next>Next</button></nav>')
+            f'<button type="button" data-browse-prev{disabled}>Previous</button>'
+            '<span data-browse-page' + (' role="status" tabindex="-1"' if top else '') + f'>{status}</span>'
+            f'<button type="button" data-browse-next{disabled}>Next</button></nav>')
 
 
 def defer_deity_thumbnail(markup):

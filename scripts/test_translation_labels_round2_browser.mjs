@@ -12,12 +12,21 @@ const routes={
  'find/':['Search full catalogue','Filters','Browse without typing','Search titles, names and traditions','See all categories and traditions'],
  'library/':['Find a title or browse the shelves','Looking for a complete text?','Open Sacred Reader','Find a book by title','Clear'],
  'reader/':['Sacred Reader','Continue reading','Verse index','Open verse','Choose a book','Reading level'],
- 'tools/':['Choose a tool','Search devotional works','Find and listen','Read scripture','Plan an observance','Practise and save','Help with the site','Site tools'],
+ 'tools/':['Choose a tool','Search devotional works','Find and listen','Read scripture','Plan an observance','Practise and save','Help with the site'],
  'panchang/':['Change city','Monthly calendar','Date converter','Today','Festival season','Share','Copy link'],
  'hindu-calendar/':['Hindu Monthly Calendar','Daily Panchang'],
 };
-const keys=[...new Set(Object.values(routes).flat())];
+const liveTextKeys=[...new Set(Object.values(routes).flat())];
+assert.equal(liveTextKeys.length,32);
+// Keep validating the existing legacy phrase even though the approved Tools title now uses an explicit UI key.
+const keys=[...liveTextKeys,'Site tools'];
 assert.equal(keys.length,33);
+const toolSections=catalogue.sections.filter(section=>section.keys.includes('tools'));
+assert.equal(toolSections.length,1,'One canonical Tools interface key');
+const toolSection=toolSections[0],toolIndex=toolSection.keys.indexOf('tools');
+const toolLabels=Object.fromEntries(['en',...languages].map(code=>[code,toolSection.values[code][toolIndex]]));
+assert.equal(toolLabels.en,'Tools');
+assert(languages.every(code=>toolLabels[code].trim()&&toolLabels[code]!==toolLabels.en),'Tools key has nine actual localized values');
 for(const key of keys){
   const translations=catalogue.textTranslations[key];
   assert.deepEqual(Object.keys(translations).sort(),languages.slice().sort(),key);
@@ -41,6 +50,14 @@ try {
    await page.goto(base+route);
    await page.waitForFunction(()=>Boolean(window.abpI18n?.locales?.en?.strings?.home));
    await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
+   if(route==='tools/'){
+    const heading=page.locator('.dhc-tools-chamber h1#site-tools[data-i18n="tools"]'),identity=page.locator('.dhc-tools-chamber .dhc-chamber-kicker');
+    assert.equal(await heading.count(),1,'Single concise keyed Tools title');
+    assert.equal((await heading.textContent()).trim(),toolLabels.en,'Authored English Tools title');
+    assert.equal(await identity.count(),1,'Single preserved chamber identity');
+    assert.equal((await identity.textContent()).trim(),'Royal Vedic Knowledge Chamber','Original chamber identity remains as kicker');
+    await page.evaluate(()=>{window.__auditToolsHeading=document.querySelector('.dhc-tools-chamber h1#site-tools[data-i18n="tools"]');window.__auditToolsIdentity=document.querySelector('.dhc-tools-chamber .dhc-chamber-kicker')});
+   }
    const original=await page.evaluate(labels=>{
     const norm=v=>v.replace(/\s+/g,' ').trim();
     const refs=new Map();
@@ -77,11 +94,28 @@ try {
       assert.equal(result.language,language,route+' '+language+' '+result.key+' language');
       checks++;
     }
+    if(route==='tools/'){
+     const toolWitness=await page.evaluate(()=>{const h=document.querySelector('.dhc-tools-chamber h1#site-tools[data-i18n="tools"]'),k=document.querySelector('.dhc-tools-chamber .dhc-chamber-kicker');return{headingConnected:h===window.__auditToolsHeading&&h?.isConnected,identityConnected:k===window.__auditToolsIdentity&&k?.isConnected,title:h?.textContent.trim(),titleLanguage:h?.closest('[lang]')?.lang,identity:k?.textContent.trim(),identityLanguage:k?.closest('[lang]')?.lang}});
+     assert.equal(toolWitness.headingConnected,true,'Tools '+language+' heading retained');
+     assert.equal(toolWitness.identityConnected,true,'Tools '+language+' chamber identity retained');
+     assert.equal(toolWitness.title,toolLabels[language],'Tools '+language+' exact keyed title');
+     assert.equal(toolWitness.titleLanguage,language,'Tools '+language+' keyed title language');
+     assert.equal(toolWitness.identity,'Royal Vedic Knowledge Chamber','Tools '+language+' original chamber identity');
+     assert.equal(toolWitness.identityLanguage,'en','Tools '+language+' honest English identity fallback');
+     checks++;
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' '+language+' overflow');
    }
    await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
    const restored=await page.evaluate(()=>[...window.__auditTranslationRefs].filter(([,node])=>node.isConnected).every(([source,node])=>node.nodeValue.replace(/\s+/g,' ').trim()===source));
    assert.equal(restored,true,route+' English source restoration');
+   if(route==='tools/'){
+    const heading=page.locator('.dhc-tools-chamber h1#site-tools[data-i18n="tools"]'),identity=page.locator('.dhc-tools-chamber .dhc-chamber-kicker');
+    assert.equal((await heading.textContent()).trim(),toolLabels.en,'Tools English keyed source restoration');
+    assert.equal((await identity.textContent()).trim(),'Royal Vedic Knowledge Chamber','Chamber identity restoration');
+    assert.equal(await heading.getAttribute('lang'),null,'Tools runtime language marker cleared in English');
+    assert.equal(await identity.getAttribute('lang'),null,'Chamber runtime language marker cleared in English');
+   }
   }
   await page.goto(base+'find/');await page.waitForFunction(()=>Boolean(window.abpI18n?.locales?.en?.strings?.home));
   await page.evaluate(async()=>{
@@ -118,5 +152,5 @@ try {
   await context.close();
  }
  assert.equal(checks,keys.length*languages.length*2,'all genuine route-label and language comparisons, not merely dictionary entries');
- console.log('PASS '+checks+' rendered label comparisons; 33 complete nine-language UI phrase mappings, not whole-site translation completeness');
+ console.log('PASS '+checks+' rendered label comparisons; 33 existing phrase dictionaries validated, 32 live phrase labels and one exact keyed Tools title, not whole-site translation completeness');
 } finally {await browser.close();preview.kill();}

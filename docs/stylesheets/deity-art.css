@@ -96,7 +96,7 @@
 .md-typeset [data-deity-grid="category"] .dhc-deity-summary::-webkit-details-marker { display:none; }
 .md-typeset [data-deity-grid="category"] .dhc-deity-summary::before,.md-typeset [data-deity-grid="category"] .dhc-deity-summary::after { content:none; display:none; }
 .md-typeset [data-deity-grid="category"] .dhc-deity-summary:focus-visible { outline:3px solid var(--abp-focus); outline-offset:2px; }
-.md-typeset [data-deity-grid="category"] .dhc-deity-summary__art { display:block; width:100%; min-width:0; }
+.md-typeset [data-deity-grid="category"] .dhc-deity-summary__art { display:block; width:100%; min-width:0; aspect-ratio:1; }
 .md-typeset [data-deity-grid="category"] .dhc-deity-summary__label { display:flex; align-items:center; justify-content:center; gap:.3rem; min-width:0; overflow-wrap:anywhere; font-size:calc(.78rem * var(--abp-scale,1)); line-height:1.35; }
 .md-typeset [data-deity-grid="category"] .dhc-deity-summary__chevron { flex:0 0 .45rem; height:.45rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); }
 .md-typeset [data-deity-grid="category"] .dhc-deity-disclosure[open] .dhc-deity-summary__chevron { transform:rotate(225deg); }
@@ -166,6 +166,9 @@
 .md-typeset [data-deity-browser="category"] .dhc-deity-filter-fields .dhc-deity-search {grid-column:1/-1}
 .md-typeset [data-deity-browser="category"] > p {font-size:.68rem;line-height:1.35}
 .md-typeset [data-deity-browser="category"] .dhc-deity-pagination {margin:.1rem 0;gap:.25rem}
+/* Reserve two status lines for the normal page range and pending fallback. */
+.md-typeset [data-deity-browser="category"] [data-browse-page] {min-block-size:2.8em;display:grid;align-content:center}
+.md-typeset [data-deity-browser="category"] [data-deity-fallback][hidden] {display:none}
 @media(max-width:600px){
  html:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .md-typeset [data-deity-browser="category"] .dhc-deity-pagination {grid-template-columns:minmax(44px,1fr) minmax(0,1.5fr) minmax(44px,1fr)}
  html:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .md-typeset [data-deity-browser="category"] .dhc-deity-pagination > :is(button,span) {grid-row:1;grid-column:auto}
