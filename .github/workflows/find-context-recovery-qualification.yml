@@ -1,0 +1,84 @@
+name: Focused Find context recovery, no publication
+on:
+  push:
+    branches: [test/find-context-recovery-rail-20261228]
+    paths: [.github/workflows/find-context-recovery-qualification.yml]
+permissions:
+  contents: read
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  focused:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/find-context-recovery-rail-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Guard exact candidate scope and original base
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 7ac316e96b58fd567e8a2dfb98f73a42738f51f7
+          test "$(git rev-parse HEAD:docs/javascripts/hdc-find-hero-motion.js)" = 4209a29ceccfe7371b6b7a81919e39c1f88a4fc9
+          test "$(git rev-parse HEAD^:docs/javascripts/hdc-find-hero-motion.js)" = 6577c7fa85762fef10f6e11ea91d0fb705dbf9d0
+          diff -u <(printf '%s\n' .github/workflows/find-context-recovery-qualification.yml docs/javascripts/hdc-find-hero-motion.js scripts/test_find_context_recovery_browser.mjs scripts/test_find_context_recovery_preservation.py) <(git diff --name-only HEAD^ HEAD)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Existing qualification and privacy security contracts
+        run: |
+          uv run python scripts/test_workflow_security.py
+          node scripts/test_pages_deploy_contract.mjs
+          node --test scripts/test_firebase_guest_boundary.mjs
+      - name: Build exact unchanged predecessor with approved production settings
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/find-baseline" HEAD^
+          cd "$RUNNER_TEMP/find-baseline"
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+      - name: Strictly build candidate and verify original catalogue and route contract
+        run: |
+          uv run mkdocs build --strict
+          uv run python scripts/check_site.py
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/test_find_context_recovery_preservation.py "$RUNNER_TEMP/find-baseline/site" site
+      - name: Actual pixels, context loss and recovery, accessibility fallback, lazy canonical rail
+        run: node scripts/test_find_context_recovery_browser.mjs
+      - name: Existing offline and upgrade safety tests
+        run: |
+          node scripts/test_pwa_release_browser.mjs
+          node scripts/test_pwa_upgrade_browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: find-context-recovery-evidence
+          path: work/find-context
+          if-no-files-found: warn
+          retention-days: 1
