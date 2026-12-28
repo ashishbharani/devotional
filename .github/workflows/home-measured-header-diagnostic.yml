@@ -1,0 +1,94 @@
+name: Isolated Home measured-header viewport and navigation qualification (no build or publish)
+on:
+  push:
+    branches: [test/phase2-home-measured-header-a64e93eff-20261229]
+    paths: [.github/workflows/home-measured-header-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-home-measured-header-a64e93eff-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact live security release parent and two diagnostic additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = a64e93effaa020dd00125a8e97855604bc131fec
+          test "$(git rev-parse HEAD^1^{tree})" = 1b7b534796161ab3657432dfbacacc182a74bcfe
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/home-measured-header-diagnostic.yml scripts/test_home_measured_header_diagnostic.mjs | sort)"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 2
+          echo "Only exact signed live archive and two pinned replacement response bytes; no production write."
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18091306245
+          run-id: 52391931640
+          github-token: ${{ github.token }}
+          path: work/home-header-package
+          merge-multiple: true
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Install and prove patched CPython before network metadata
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11); print(sys.version)'
+      - name: Verify exact immutable production archive metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/home-header-package/manifest.json")
+          digest="7c1d8bed6a39ed6e1559338e3d0b7459d5247f01fabdf443258f2a5e41fd1f4b"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="a64e93effaa020dd00125a8e97855604bc131fec" and ctx["run"]=="52391931640"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"756cdfcf4bfc96b96477a529d81ab91d5e4e7073931e2a860312fcb5cc3cd382","artifact_id":"18091306245","artifact_digest":"9643be16eeb8d385e2e11c957b59569a4472f3fe24d7308c33c83e6e05aa10a9"})
+          PY
+      - name: Restore exact archive offline without credentials or build
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/home-header-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/home-header-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"7c1d8bed6a39ed6e1559338e3d0b7459d5247f01fabdf443258f2a5e41fd1f4b")
+          assert len(manifest["files"])==9101
+          qr.check_archive(arc,"756cdfcf4bfc96b96477a529d81ab91d5e4e7073931e2a860312fcb5cc3cd382");qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+      - name: Actual viewport navigation, keyboard, and artwork qualification without token
+        run: |
+          set -euo pipefail
+          node scripts/test_home_measured_header_diagnostic.mjs work/home-header-site work/home-header-package/manifest.json
+          test "$(git diff --name-only)" = ""
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: home-measured-header-diagnostic
+          path: work/home-header-offset-diagnostic
+          retention-days: 1
