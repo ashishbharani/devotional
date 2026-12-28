@@ -1,0 +1,118 @@
+name: Exact standalone Recitation SRI compatibility (no build or publication)
+on:
+  push:
+    branches: ['test/phase1-recitation-sri-live-a64e93e-29dec']
+    paths: ['.github/workflows/phase1-recitation-sri-nobuild.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-recitation-sri-live-a64e93e-29dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      EXPECTED_WRAPPER_BASE: a64e93effaa020dd00125a8e97855604bc131fec
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact test-only wrapper scope
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_WRAPPER_BASE"
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/csp-scope.txt"
+          printf '%s\n' .github/workflows/phase1-recitation-sri-nobuild.yml scripts/recitation_sri_metadata.py scripts/recitation_sri_extract.py scripts/recitation_sri_browser.mjs scripts/recitation_sri_loopback.mjs | LC_ALL=C sort | diff - "$RUNNER_TEMP/csp-scope.txt"
+          test "$(git hash-object docs/assets/scripture-companion/recitation-studio.html)" = e059ab2ae57c972179065f503b9041e2d0fd77a0
+          test "$(git hash-object docs/javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js)" = 874cea4663389e75fe6123a413988b2b24c3c3c3
+          test "$(git hash-object scripts/recitation_sri_metadata.py)" = e662bf2a2668bfc1c24ea853efb1f77b8379fe01
+          test "$(git hash-object scripts/recitation_sri_extract.py)" = 8ae725fd6687e777b988f1080cc2c8c1109462cb
+          test "$(git hash-object scripts/recitation_sri_browser.mjs)" = d3fdac4a37c00b21c279279ef23a2897b7dd9e35
+          test "$(git hash-object scripts/recitation_sri_loopback.mjs)" = 739f2c237fe4d64668f43e41bf98a34a5b8ad9ac
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          mkdir -p work/phase1-csp
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Prepare exact patched CPython before metadata credentials
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/qualified_release.py)" = a779eadb57eb1ab5c86c0e1bf29505d6fcccb00c
+          test "$(git hash-object scripts/http_runtime_guard.py)" = f45404a6e33a8c0d6a59402b5ee4ea6f7a0ecc94
+          uv run --no-project --python 3.14.11 python --version
+          uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; assert sys.version_info[:3]==(3,14,11) and sys.version_info.releaselevel=="final"'
+      - name: Guarded immutable prior metadata and one exact ZIP read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/recitation_sri_metadata.py . "$RUNNER_TEMP/csp-artifact-metadata.json"
+          curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 240 -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" --output "$RUNNER_TEMP/csp-outer.zip" "https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/18091306245/zip"
+          echo "9643be16eeb8d385e2e11c957b59569a4472f3fe24d7308c33c83e6e05aa10a9  $RUNNER_TEMP/csp-outer.zip" | sha256sum -c -
+      - name: Restore only nonmedia immutable files offline without credentials
+        id: restore
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/recitation_sri_extract.py "$RUNNER_TEMP/csp-outer.zip" "$RUNNER_TEMP/csp-artifact-metadata.json" "$RUNNER_TEMP/csp-replay" | tee work/phase1-csp/immutable-restore.json
+          echo "HDC_CSP_SITE=$RUNNER_TEMP/csp-replay/site" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY=$RUNNER_TEMP/csp-replay/normalized-manifest.json" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/csp-replay/normalized-manifest.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          chmod -R a-w "$RUNNER_TEMP/csp-replay/site"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - name: Existing frozen Playwright dependencies, all three engines
+        id: browser
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --with-deps chromium firefox webkit
+          node --check scripts/recitation_sri_browser.mjs
+          node --check scripts/recitation_sri_loopback.mjs
+          node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
+      - name: chromium exact prospective Recitation meta and offline controls
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=chromium node scripts/recitation_sri_browser.mjs | tee work/phase1-csp/chromium-recitation.jsonl
+      - name: chromium independent static script integrity and request-vs-execution loopback
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=chromium node scripts/recitation_sri_loopback.mjs | tee work/phase1-csp/chromium-loopback.jsonl
+      - name: firefox exact prospective Recitation meta and offline controls
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=firefox node scripts/recitation_sri_browser.mjs | tee work/phase1-csp/firefox-recitation.jsonl
+      - name: firefox independent static script integrity and request-vs-execution loopback
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=firefox node scripts/recitation_sri_loopback.mjs | tee work/phase1-csp/firefox-loopback.jsonl
+      - name: webkit exact prospective Recitation meta and offline controls
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=webkit node scripts/recitation_sri_browser.mjs | tee work/phase1-csp/webkit-recitation.jsonl
+      - name: webkit independent static script integrity and request-vs-execution loopback
+        if: always() && steps.restore.outcome == 'success' && steps.browser.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_BROWSER=webkit node scripts/recitation_sri_loopback.mjs | tee work/phase1-csp/webkit-loopback.jsonl
+      - name: Preserve bounded redacted test receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase1-recitation-sri-nobuild-evidence
+          path: work/phase1-csp
+          retention-days: 1
+          if-no-files-found: warn
