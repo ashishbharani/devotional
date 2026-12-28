@@ -1,0 +1,107 @@
+name: Firebase project scope and rollback safeguards (no publication)
+
+on:
+  push:
+    branches: ['test/firebase-project-scope-5aaec611-20261229']
+    paths: ['.github/workflows/firebase-project-scope-qualification.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  focused:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/firebase-project-scope-5aaec611-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact approved eleven-path safeguards and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          test "$(git rev-parse HEAD^^{tree})" = 47f7de370f964c8c2246913a904be216c779359e
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          test "$(git hash-object docs/javascripts/abp-firebase-config.js)" = c2c44736fd320866047a446a402c27eb0a53e815
+          test "$(git hash-object firestore.rules)" = 4a4a2ca695aa842531c86819a9a009b5e54e5e09
+          export GIT_INDEX_FILE="$RUNNER_TEMP/firebase-scope-product-index"
+          git read-tree HEAD
+          git rm --cached .github/workflows/firebase-project-scope-qualification.yml scripts/test_firebase_project_scope_sw_browser.mjs
+          test "$(git write-tree)" = e286648fb43be2764d67a7f0b938942b2415953a
+          echo "PASS exact eleven-path safeguards; original production config and rules unchanged"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: false
+      - name: Exact source language and repository workflow safeguards
+        run: |
+          python scripts/check_i18n.py
+          uv run python scripts/test_workflow_security.py
+          node --test scripts/test_firebase_guest_boundary.mjs
+      - name: Actual isolated browser typed IndexedDB and original binary rollback
+        run: node scripts/test_favourites_sync_browser.mjs
+      - name: Actual same-origin worker template upgrade and rollback using synthetic project-only routes
+        run: node scripts/test_firebase_project_scope_sw_browser.mjs
+      - name: Fetch exact previously authenticated public baseline for unchanged catalogue and Find fixture
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: 18064184105
+          run-id: 52332483476
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/firebase-scope-baseline
+          merge-multiple: true
+      - name: Read exact historical artifact metadata, read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/ashishbharani/devotional/actions/artifacts/18064184105 > "$RUNNER_TEMP/firebase-scope-baseline/metadata.json"
+      - name: Bind exact historical output and safely restore from signed manifest
+        run: |
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"])/"firebase-scope-baseline"
+          ctx={"commit":"5aaec611328b362cb772a6d5a43f6a6982d30e09","run":"52332483476","attempt":"1"}
+          identity={"manifest_sha":"d4624d9e4bd13c3339e0c8c98d4ff7ee57b1b1f8381ed76e29afc2f936cd0ac0","archive_sha":"61dce85e11f6817ad0ddcf8b2b9d0bd99d93f419b28f61d6276cff287d8189fe","artifact_id":"18064184105","artifact_digest":"9f0f58ad331ff154ace7132c1d7325c25e4badef6e7eeac8e9f9e3602b9546ea"}
+          meta=json.loads((root/"metadata.json").read_text())
+          assert meta["size_in_bytes"]==422401254
+          qr.bind_metadata(ctx,identity,meta)
+          manifest=qr.read_manifest(root/"manifest.json",ctx,identity["manifest_sha"])
+          assert len(manifest["files"])==9100
+          qr.check_archive(root/"site.tar.gz",identity["archive_sha"])
+          qr.compare_tar(root/"site.tar.gz",manifest,"site",Path("site"))
+          qr.compare_site(Path("site"),manifest)
+          PY
+      - name: Canonical favourites links and all ten-language actual copy UI against exact source overlay
+        env:
+          HDC_TRANSLATION_FIXTURE_SOURCE: '1'
+        run: |
+          node scripts/test_favourites_links_browser.mjs
+          node scripts/test_dynamic_translation_browser.mjs
+      - name: Confirm no generated historical output modification and live source remains unchanged
+        run: |
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"])/"firebase-scope-baseline"
+          manifest=json.loads((root/"manifest.json").read_text())
+          qr.compare_site(Path("site"),manifest)
+          PY
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 5aaec611328b362cb772a6d5a43f6a6982d30e09
+          echo "Synthetic tests only; no real Firebase account, provider data or publication."

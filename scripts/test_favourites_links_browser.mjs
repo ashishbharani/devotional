@@ -13,7 +13,7 @@ const html = `<!doctype html><html lang="en"><body>
 <div data-saved-shelf hidden><ul data-shelf-bookmarks></ul><p data-shelf-bookmark-status></p>
 <ul data-shelf-routines></ul><p data-shelf-routine-status></p><ul data-shelf-favourites></ul><p data-shelf-favourite-status></p></div>
 <script>window.abpSiteRoot=new URL('/devotional/',location.href);
-window.abpFirebase={observe:f=>{window.publish=f;f({ready:true,user:null});},readFavourites:async()=>window.records,writeFavourites:async()=>{}};
+window.abpFirebase={projectId:"udhc-devotional",observe:f=>{window.publish=state=>f({...state,projectId:"udhc-devotional"});window.publish({ready:true,user:null});},readFavourites:async()=>window.records,writeFavourites:async()=>{}};
 window.make=(id,location,youtube)=>({id,title:'Synthetic '+id,category:'Fixture',group:'Test',language:'English',form:'Prayer',tier:'T2',location,youtube,savedAt:10});
 window.hdcLocalState={createReader:()=>({check:()=>({passages:{}})})};window.hdcSavedRoutines=()=>[];window.hdcDailyRoutineCount=()=>0;</script>
 <script src="/devotional/javascripts/abp-favourites.js"></script>

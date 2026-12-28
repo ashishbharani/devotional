@@ -5,13 +5,16 @@
   const SDK = "12.19.0";
   const base = `https://www.gstatic.com/firebasejs/${SDK}/`;
   const config = window.abpFirebaseConfig || {};
-  const configured = ["apiKey", "authDomain", "projectId", "appId"]
-    .every((key) => config[key] && config[key] !== "REPLACE_ME");
-  // Shared with local favourites. A legacy account scope only decides whether
-  // to try restoring Firebase; it is never proof of authentication.
-  const accountScopeKey = "udhc-last-favourite-scope";
+  const legacyProjectId = "udhc-devotional";
+  const projectId = typeof config.projectId === "string" && /^[a-z][a-z0-9-]{4,29}$/.test(config.projectId) ? config.projectId : null;
+  const configured = Boolean(projectId && ["apiKey", "authDomain", "appId"]
+    .every((key) => config[key] && config[key] !== "REPLACE_ME"));
+  // The old project keeps its exact hint for backward-compatible rollback.
+  // A different project must never consume or erase that legacy UID hint.
+  const accountScopeKey = !configured ? null : projectId === legacyProjectId
+    ? "udhc-last-favourite-scope" : "udhc-last-favourite-scope:v2:" + projectId;
   const observers = new Set();
-  let state = { user: null, configured, ready: false, error: null };
+  let state = { user: null, configured, projectId: configured ? projectId : null, ready: false, error: null };
   let servicesPromise = null;
 
   const publish = (next) => {
@@ -30,12 +33,16 @@
       ]).then(async ([appApi, authApi, dbApi]) => {
         const app = appApi.initializeApp(config);
         const auth = authApi.getAuth(app);
-        await authApi.setPersistence(auth, authApi.browserLocalPersistence);
         const db = dbApi.getFirestore(app);
+        requireProject(app, auth, db, projectId);
+        await authApi.setPersistence(auth, authApi.browserLocalPersistence);
         authApi.onAuthStateChanged(auth,
-          (user) => publish({ user, ready: true, error: null }),
+          (user) => {
+            try { requireProject(app, auth, db, projectId); publish({ user, ready: true, error: null }); }
+            catch (error) { publish({ user: null, ready: true, error }); }
+          },
           (error) => publish({ user: null, ready: true, error }));
-        return { auth, db, authApi, dbApi };
+        return { app, auth, db, authApi, dbApi };
       }).catch((error) => {
         servicesPromise = null;
         publish({ ready: true, error });
@@ -68,29 +75,39 @@
     return authApi.signOut(auth);
   }
 
-  function requireOwner(auth, uid, stillCurrent) {
-    if (auth.currentUser?.uid !== uid || !stillCurrent()) {
+  function requireProject(app, auth, db, expectedProject) {
+    if (!configured || expectedProject !== projectId || app?.options?.projectId !== projectId ||
+        auth?.app !== app || db?.app !== app) {
+      throw Object.assign(Error("Favourite Firebase project changed."), { code: "abp/project-changed" });
+    }
+  }
+
+  function requireOwner(app, auth, db, uid, stillCurrent, expectedProject) {
+    requireProject(app, auth, db, expectedProject);
+    if (typeof uid !== "string" || !uid || auth.currentUser?.uid !== uid || !stillCurrent()) {
       throw Object.assign(Error("Favourite account session changed."), { code: "abp/session-changed" });
     }
   }
 
-  async function readFavourites(uid, stillCurrent = () => true) {
-    const { db, dbApi, auth } = await services();
-    requireOwner(auth, uid, stillCurrent);
+  async function readFavourites(uid, stillCurrent = () => true, expectedProject = projectId) {
+    if (expectedProject !== projectId) throw Object.assign(Error("Favourite Firebase project changed."), { code: "abp/project-changed" });
+    const { app, db, dbApi, auth } = await services();
+    requireOwner(app, auth, db, uid, stillCurrent, expectedProject);
     // getDocs may return an incomplete/stale offline cache. Only an actual
     // server response may authorize membership reconciliation and deletion.
     const snapshot = await dbApi.getDocsFromServer(dbApi.collection(db, "users", uid, "favourites"));
-    requireOwner(auth, uid, stillCurrent);
+    requireOwner(app, auth, db, uid, stillCurrent, expectedProject);
     if (snapshot.metadata?.fromCache || snapshot.metadata?.hasPendingWrites) {
       throw Object.assign(Error("Favourite membership is not yet server-confirmed."), { code: "abp/unconfirmed-favourites" });
     }
     return snapshot.docs.map((item) => ({ ...item.data(), id: item.id }));
   }
 
-  async function writeFavourites(uid, operations, stillCurrent = () => true) {
-    const { db, dbApi, auth } = await services();
+  async function writeFavourites(uid, operations, stillCurrent = () => true, expectedProject = projectId) {
+    if (expectedProject !== projectId) throw Object.assign(Error("Favourite Firebase project changed."), { code: "abp/project-changed" });
+    const { app, db, dbApi, auth } = await services();
     for (let start = 0; start < operations.length; start += 400) {
-      requireOwner(auth, uid, stillCurrent);
+      requireOwner(app, auth, db, uid, stillCurrent, expectedProject);
       const batch = dbApi.writeBatch(db);
       operations.slice(start, start + 400).forEach((operation) => {
         const ref = dbApi.doc(db, "users", uid, "favourites", operation.id);
@@ -116,7 +133,7 @@
     }
   }
 
-  window.abpFirebase = { configured, accountScopeKey, observe, services, signIn, signOut, readFavourites, writeFavourites, friendlyError };
+  window.abpFirebase = { configured, projectId: configured ? projectId : null, legacyProjectId, accountScopeKey, observe, services, signIn, signOut, readFavourites, writeFavourites, friendlyError };
   // Public browsing and guest favourites need no provider requests. Returning
   // signed-in browsers keep their existing session restoration behaviour.
   if (configured && hasPriorAccountScope()) services().catch(() => {});
