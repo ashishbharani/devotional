@@ -410,18 +410,22 @@ def hub(external_resources=""):
     labels = {"en": "English", "hi": "Hindi", "mr": "Marathi", "gu": "Gujarati",
               "bn": "Bengali", "pa": "Punjabi", "te": "Telugu", "kn": "Kannada",
               "ml": "Malayalam", "ta": "Tamil"}
+    guides = []
+    if verse_index_enabled():
+        guides.extend([
+            '<p><a href="prayer-stories/">Stories Behind the Prayers</a> · <a href="sacred-symbols/">Sacred Symbols Guide</a></p>',
+            '<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>',
+            '<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>',
+        ])
+    if recording_shelf_enabled():
+        guides.append('<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>')
     out = [
            '<section aria-label="Hosted original-language and historical translation editions" markdown="0">',
            '<p class="hdc-reader-hub-resume" data-reader-hub-resume hidden>'
            '<a data-reader-hub-continue>Continue reading</a><small>Saved in this browser</small></p>',
-           *([verse_index_form(books)] if verse_index_enabled() else []),
-           *(['<p><a href="prayer-stories/">Stories Behind the Prayers</a> · '
-              '<a href="sacred-symbols/">Sacred Symbols Guide</a></p>'] if verse_index_enabled() else []),
-           *(['<p><a href="reading-plans/">Reading Plans</a> · Read over seven or thirty sessions.</p>'] if verse_index_enabled() else []),
-           *(['<p><a href="scripture-family-tree/">Scripture Family Tree</a> · Follow selected passages to their larger works.</p>'] if verse_index_enabled() else []),
-           *(['<p><a href="../tools/recording-shelf/">Licensed Recording Shelf</a> · Human recitation with source and license.</p>'] if recording_shelf_enabled() else []),
            '<h2>Choose a book</h2>',
            '<p>Open a book, choose a chapter, then read. Your bookmarks and reading progress stay in this browser.</p>',
+           *(['<details class="hdc-practice-details" id="reader-guides"><summary data-i18n="tools">Tools</summary>' + ''.join(guides) + '</details>'] if guides else []),
            coverage_summary(recordings.values()),
            *([reading_level_guide()] if verse_index_enabled() else []),
            '<form class="hdc-library-guide hdc-reader-catalogue-filter" role="search" '
@@ -471,6 +475,10 @@ def hub(external_resources=""):
                    f'data-reader-hosted-language="{html.escape(hosted_language)}" '
                    f'data-reader-reviewed-languages="{html.escape(reviewed_codes)}"><h3><a href="{slug}/">{title}</a></h3><p>{html.escape(desc)}</p>{edition_status}{coverage_badge(recordings[book["id"]])}<a href="{href}">{action}</a>{legacy}</article>')
     out.append('</div>')
+    # Keep the primary book catalogue first. The verse index retains its
+    # existing anchor and form, reachable directly from the hero shortcuts.
+    if verse_index_enabled():
+        out.append(verse_index_form(books))
     if additions_enabled():
         out.append('<section aria-label="Complete sections within the epics" data-reader-embedded-sections>'
                    '<h2>Read complete sections within the epics</h2>'

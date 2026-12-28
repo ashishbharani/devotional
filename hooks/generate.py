@@ -721,6 +721,10 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
         f'<a href="#library-shelf-{i}">{esc(shelf_label(shelf, books))}</a>'
         for i, shelf, books in shelves
     )
+    shelf_nav = f'<nav aria-label="Library shelves">{shelf_links}</nav>'
+    if reader_base == "../reader/":
+        shelf_nav = ('<details class="hdc-practice-details" data-library-shelves>'
+                     '<summary>Browse shelves</summary>' + shelf_nav + '</details>')
     out = [
         '<div class="hdc-library-guide" markdown="0" data-hdc-library>',
         '<div data-library-filter hidden><label for="hdc-library-query">Find a book by title</label>'
@@ -730,7 +734,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
            if show_hosted_filter else '')
         + '<p role="status" aria-live="polite" data-library-count></p></div>',
         library_moved_index(d, hosted, reader_base, moved),
-        f'<nav aria-label="Library shelves">{shelf_links}</nav></div>',
+        shelf_nav + '</div>',
     ]
     for i, shelf, books in shelves:
         out.append(f'<h2 class="abp-shelf" id="library-shelf-{i}">{esc(shelf_label(shelf, books))}</h2>\n')
@@ -1541,9 +1545,25 @@ def page_find(d, compact, quick_revision, regional_openings=()):
         '<select id="abp-form" aria-label="Devotional form"><option value="">All devotional forms</option></select>'
         '<select id="abp-country" aria-label="Country" data-i18n-aria="country"><option value="" data-i18n="allCountries">All countries</option></select>'
         '</div><p class="abp-country-note">Country indicates a catalogue association, not necessarily where a work was composed. The original v15 collection is classified as India.</p></details>'
+        '<p id="abp-legacy-tier-note" hidden>Only showing matches for the legacy filter in this link. <button type="button" id="abp-clear-legacy-tier">Remove old filter</button></p>\n'
+        f'{recent}{verse_find}'
+        '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
+        f'{combine_listings}'
+        '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
+        '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
+        '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
+        '<div id="abp-recovery-filters" class="abp-search-assist__actions"></div>'
+        '<button type="button" class="abp-btn" id="abp-clear-filters" hidden>Clear search filters</button></div>'
+        '<div class="abp-sheet"><table class="abp-table abp-table--finder" role="table"><caption class="abp-sr" data-i18n="searchResults">Search results</caption>'
+        '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="n">Number</th><th role="columnheader" scope="col" class="w" data-i18n="works">Works</th>'
+        '<th role="columnheader" scope="col" class="lang" data-i18n="language">Language</th><th role="columnheader" scope="col" class="form" data-i18n="form">Form</th>'
+        '<th role="columnheader" scope="col" class="tier" data-i18n="country">Country</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
+        '<tbody id="abp-results" role="rowgroup"></tbody></table></div>\n'
+        '<p class="abp-finder__more"><button type="button" class="abp-btn abp-btn--big" id="abp-more" data-i18n="showMore" hidden>Show more results</button></p>\n'
+        '<p><button type="button" class="abp-btn" id="abp-retry-full" hidden>Retry search</button></p>'
+        '<div id="abp-search-identities"></div><div id="abp-search-hierarchy"></div><div id="abp-search-related"></div>'
         + browse_panel(d) + occasion_panel(d) + form_panel(d, reader_available=PRACTICE_PREVIEW) +
         '<p><a class="abp-reading-link" href="../ask-library/">Ask the Library · Quick lookup for known titles and verses</a></p>'
-        '<p id="abp-legacy-tier-note" hidden>Only showing matches for the legacy filter in this link. <button type="button" id="abp-clear-legacy-tier">Remove old filter</button></p>\n'
         '<details class="abp-search-assist" id="catalogue-assist">'
         '<summary>Help me find a work</summary>'
         '<form data-assist-form hidden>'
@@ -1562,22 +1582,6 @@ def page_find(d, compact, quick_revision, regional_openings=()):
         '<p class="abp-search-assist__examples">Try <a href="?w=Ganesha+aarti&amp;language=Marathi">Marathi Ganesha aartis</a>'
         ' or <a href="?w=Hanuman+Chalisa">Hanuman Chalisa</a>.</p>'
         '</details>'
-        f'{recent}{verse_find}'
-        '<div id="abp-suggestions" class="abp-search-suggestions" role="group" aria-label="Search suggestions"></div>'
-        f'{combine_listings}'
-        '<p class="abp-finder__status" id="abp-status" role="status" aria-live="polite">Enter a work title to search.</p>\n'
-        '<div class="abp-search-recovery" id="abp-search-recovery" hidden>'
-        '<p>Try a shorter title, a deity name, or spelling it in its original script.</p>'
-        '<div id="abp-recovery-filters" class="abp-search-assist__actions"></div>'
-        '<button type="button" class="abp-btn" id="abp-clear-filters" hidden>Clear search filters</button></div>'
-        '<div class="abp-sheet"><table class="abp-table abp-table--finder" role="table"><caption class="abp-sr" data-i18n="searchResults">Search results</caption>'
-        '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="n">Number</th><th role="columnheader" scope="col" class="w" data-i18n="works">Works</th>'
-        '<th role="columnheader" scope="col" class="lang" data-i18n="language">Language</th><th role="columnheader" scope="col" class="form" data-i18n="form">Form</th>'
-        '<th role="columnheader" scope="col" class="tier" data-i18n="country">Country</th><th role="columnheader" scope="col" class="where" data-i18n="foundIn">Found in</th></tr></thead>'
-        '<tbody id="abp-results" role="rowgroup"></tbody></table></div>\n'
-        '<p class="abp-finder__more"><button type="button" class="abp-btn abp-btn--big" id="abp-more" data-i18n="showMore" hidden>Show more results</button></p>\n'
-        '<p><button type="button" class="abp-btn" id="abp-retry-full" hidden>Retry search</button></p>'
-        '<div id="abp-search-identities"></div><div id="abp-search-hierarchy"></div><div id="abp-search-related"></div>'
         "</div>\n"
     )
 

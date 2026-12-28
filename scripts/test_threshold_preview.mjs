@@ -91,6 +91,11 @@ try {
     const guide = page.locator("[data-hdc-library]");
     await input.waitFor();
     assert.equal(await page.locator(".abp-book:visible").count(),80);
+    const shelves=guide.locator("[data-library-shelves]");
+    assert.equal(await shelves.count(),1);
+    assert.equal(await shelves.getAttribute("open"),null);
+    assert.equal(await guide.locator("nav a:visible").count(),0);
+    await shelves.locator("summary").click();
     assert.equal(await guide.locator("nav a:visible").count(),10);
     const shelf = guide.locator("nav a").nth(1);
     await shelf.click();

@@ -17,6 +17,23 @@ try{
   const info=await hero.evaluate(e=>{const q=s=>e.querySelector(s),c=s=>getComputedStyle(q(s)),a=q('.reader-lamp-scene img').getBoundingClientRect();return{overflow:document.documentElement.scrollWidth-innerWidth,ratio:a.width/a.height,bg:c('.reader-threshold').backgroundColor,ink:c('h1').color,copy:c('.reader-threshold-copy p:not(.sc-rail-kicker)').color,min:Math.min(...[...e.querySelectorAll('nav a')].map(x=>x.getBoundingClientRect().height)),inkReady:q('.hdc-reader-manuscript-ink').complete,controls:e.querySelectorAll('input[name="dhc-reader-light"]').length,books:[...document.querySelectorAll('[data-reader-edition]')].map(x=>x.getAttribute('data-reader-edition'))}});
   assert.equal(info.overflow,0);assert(Math.abs(info.ratio-1672/941)<.015);assert(cr(info.ink,info.bg)>=4.5&&cr(info.copy,info.bg)>=4.5);assert(info.min>=44);assert(info.inkReady);assert.equal(info.controls,js?4:0);assert(books.every(id=>info.books.includes(id)));assert.equal(await p.locator('h1#sacred-reader').count(),1);
   assert.equal(await p.locator('a[href$="source-explorer/"]').count()>0,true);assert.equal(await p.locator('a[href$="tools/saved-shelf/"]').count()>0,true);assert.equal(await p.locator('#reader-index-group').count(),1);assert.equal(await p.locator('#reader-index-passage').count(),1);
+  assert.equal(await p.locator('#reader-guides').count(),1,'Optional guides remain available behind one disclosure');
+  assert.equal(await p.locator('#reader-guides').getAttribute('open'),null,'Optional guides collapsed by default');
+  assert(await p.locator('#reader-book-catalogue').evaluate(h=>Boolean(h.compareDocumentPosition(document.querySelector('#reader-verse-index-title')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Books first, original verse-index anchor remains reachable');
+  const guides=p.locator('#reader-guides'),guideSummary=guides.locator(':scope > summary'),guideAnchors=guides.locator('a[href]');
+  const expectedGuideUrls=['reader/prayer-stories/','reader/sacred-symbols/','reader/reading-plans/','reader/scripture-family-tree/','tools/recording-shelf/'].map(route=>new URL(route,base).href);
+  const actualGuideLinks=await guideAnchors.evaluateAll(links=>links.map(a=>({raw:a.getAttribute('href'),resolved:new URL(a.getAttribute('href'),document.baseURI).href,text:a.textContent.trim()})));
+  // The contract is the five unique exact canonical destinations, not a particular equivalent href serialization.
+  console.log('Reader guide link witnesses',width,mode,js,JSON.stringify(actualGuideLinks));
+  assert.deepEqual(actualGuideLinks.map(link=>link.resolved),expectedGuideUrls,'All five original Reader guide destinations preserved, unique, in order (raw href evidence above)');
+  assert.equal(await guideSummary.count(),1,'One native guide summary');
+  assert.equal(await guideAnchors.count(),5,'Exactly five guide links');
+  for(const link of await guideAnchors.all())assert(!await link.isVisible(),'Collapsed guide descendants are initially hidden');
+  await guideSummary.press('Enter');assert.notEqual(await guides.getAttribute('open'),null,'Native keyboard disclosure opens, including no JavaScript');
+  for(const link of await guideAnchors.all())assert(await link.isVisible(),'Every guide link becomes visible and available when opened');
+  if(!js){for(const url of expectedGuideUrls){const response=await p.request.get(url,{maxRedirects:0});assert.equal(response.status(),200,'Direct preserved guide route '+url);assert.equal(response.url(),url,'Exact guide URL without redirect');await response.dispose();}}
+  await guideSummary.press('Enter');assert.equal(await guides.getAttribute('open'),null,'Native keyboard disclosure recloses');
+  for(const link of await guideAnchors.all())assert(!await link.isVisible(),'Reclosed guide descendants are hidden');
   if(!js){assert(!await p.locator('[data-reader-verse-index]').isVisible());assert(await p.getByRole('link',{name:'Browse all verse links',exact:true}).isVisible())}
   if(js&&!save){
    const checkNight=async()=>{await p.waitForTimeout(300);
