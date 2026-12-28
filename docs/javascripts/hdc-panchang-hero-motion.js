@@ -342,7 +342,12 @@
   // Both the still and animated layers use this identical transfer. High-day
   // is calculated solar altitude, not the interface's light/dark preference.
   const observatoryDay=`
-   uniform float dayNeutral;
+   uniform float dayNeutral;uniform vec3 seasonSky;
+   vec3 seasonalObservatorySky(vec3 rgb,float x,float y){
+    float horizon=mix(.247,.372,smoothstep(.10,.23,x));
+    float openSky=(1.-smoothstep(.275,.320,x))*(1.-smoothstep(horizon-.035,horizon,y));
+    return rgb*mix(vec3(1.),seasonSky,openSky);
+   }
    vec3 observatoryRelight(vec3 original,vec3 nightOrTwilight,float y){
     if(dayNeutral<=0.)return nightOrTwilight;
     // Source sky is blue/cobalt; bronze, stone and foreground remain their
@@ -359,7 +364,7 @@
    }`;
   const skySource=`
    precision mediump float;
-   varying vec2 uv; uniform sampler2D surface; uniform float phase; uniform vec3 colorGrade; uniform vec3 cloudGrade;
+   varying vec2 uv; uniform sampler2D surface; uniform float phase; uniform vec3 colorGrade; uniform vec3 cloudGrade;uniform float seasonCloudPhase;
    ${observatoryDay}
    void main(){
     float x=uv.x,y=1.-uv.y;
@@ -367,8 +372,8 @@
     // Restrict BOTH destination and source samples to the open sky;
     // a wandering sample must never pull a nearby bronze sphere, roof or
     // crescent into the moving region.
-    float drift=.031*sin(phase)+.008*sin(phase*2.+y*11.);
-    float dy=.0025*sin(phase+y*8.);
+    float drift=.031*sin(seasonCloudPhase)+.008*sin(seasonCloudPhase*2.+y*11.);
+    float dy=.0025*sin(seasonCloudPhase+y*8.);
     float sx=clamp(x+drift,.001,.332),sy=y-dy;
     float horizon=mix(.247,.372,smoothstep(.10,.23,x));
     float sourceHorizon=mix(.247,.372,smoothstep(.10,.23,sx));
@@ -381,7 +386,7 @@
     // within a feathered sky mask. No painted-on blobs or synthetic clouds.
     float mask=edge*smoothstep(.05,.12,y)*moonKeep;
     vec3 rgb=texture2D(surface,vec2(sx,1.-sy)).rgb;
-    gl_FragColor=vec4(observatoryRelight(rgb,rgb*colorGrade*cloudGrade,sy),mask*.94);
+    gl_FragColor=vec4(seasonalObservatorySky(observatoryRelight(rgb,rgb*colorGrade*cloudGrade,sy),x,y),mask*.94);
    }
   `;
   const instrumentSource=`
@@ -455,7 +460,7 @@
      float repair=1.-smoothstep(.68,1.,length((vec2(x,y)-vec2(.235,.163))/vec2(.030,.043)));
      vec3 local=mix(texture2D(surface,vec2(.200,uv.y)).rgb,texture2D(surface,vec2(.270,uv.y)).rgb,clamp((x-.200)/.070,0.,1.));
      rgb=mix(rgb,local,repair);
-     gl_FragColor=vec4(observatoryRelight(rgb,rgb*colorGrade*mix(vec3(1.),cloudGrade,sky),y),1.);}`;
+     gl_FragColor=vec4(seasonalObservatorySky(observatoryRelight(rgb,rgb*colorGrade*mix(vec3(1.),cloudGrade,sky),y),x,y),1.);}`;
   const frag=compile(gl.FRAGMENT_SHADER,({panchang:skySource,find:instrumentSource,library:librarySource,reader:readerSource,
     "welcome-static":homeStatic,"panchang-static":panchangStatic,"aarti-static":aartiStatic,"aarti":aartiMotion,"matched-quiet":matchedQuietMotion,"matched-quiet-static":aartiStatic})[scene]||riverSource);
   if(!vert||!frag)return null;
@@ -514,11 +519,21 @@
   }
   const puja=gl.getUniformLocation(program,"pujaVisible"),actualRitual=gl.getUniformLocation(program,"ritualActive"),gather=gl.getUniformLocation(program,"gatherProgress");
   const activityTime=gl.getUniformLocation(program,"activityPhase"),bath=gl.getUniformLocation(program,"bathersVisible"),boats=gl.getUniformLocation(program,"boatsVisible");
+  const seasonSky=gl.getUniformLocation(program,"seasonSky"),seasonCloudPhase=gl.getUniformLocation(program,"seasonCloudPhase");
+  let cloudClock=0,cloudPrevious=null,seasonalClock=false;
   const phase=gl.getUniformLocation(program,"phase"),colorGrade=gl.getUniformLocation(program,"colorGrade"),suppressSun=gl.getUniformLocation(program,"suppressSun"),reflectionKeep=gl.getUniformLocation(program,"reflectionKeep"),cloudGrade=gl.getUniformLocation(program,"cloudGrade"),dayNeutral=gl.getUniformLocation(program,"dayNeutral");gl.clearColor(0,0,0,0);
   return {
    draw(t,state){if(gl.isContextLost())return false;gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);if(quietTexture){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,quietTexture);}if(activityTexture){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,activityTexture);}if(pujaTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,pujaTexture);}gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
     if(actualRitual)gl.uniform1f(actualRitual,state?.ritualActive?1:0);if(gather)gl.uniform1f(gather,state?.gatherProgress||0);
     if(puja)gl.uniform1f(puja,pujaTexture&&state?.puja?1:0);if(activityTime)gl.uniform1f(activityTime,(t%24)*tau/24);if(bath)gl.uniform1f(bath,activityTexture&&state?.bathers?1:0);if(boats)gl.uniform1f(boats,activityTexture&&state?.boats?1:0);
+    if(seasonSky)gl.uniform3fv(seasonSky,state?.season?.sky||[1,1,1]);
+    if(seasonCloudPhase){
+     const tempo=state?.season?.cloudTempo||1;
+     if(tempo!==1)seasonalClock=true;
+     if(cloudPrevious===null||t<cloudPrevious||!seasonalClock)cloudClock=t;
+     else cloudClock=(cloudClock+(t-cloudPrevious)*tempo)%8;
+     cloudPrevious=t;gl.uniform1f(seasonCloudPhase,(cloudClock%8)*tau/8);
+    }
     if(phase)gl.uniform1f(phase,(t%8)*tau/8);if(colorGrade)gl.uniform3fv(colorGrade,state?.grade||[1,1,1]);if(suppressSun)gl.uniform1f(suppressSun,state?.suppressSun||0);if(reflectionKeep)gl.uniform1f(reflectionKeep,state?.reflectionKeep||0);if(cloudGrade)gl.uniform3fv(cloudGrade,state?.cloudGrade||[1,1,1]);if(dayNeutral)gl.uniform1f(dayNeutral,state?.highDay||0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;},
    dispose(){if(pujaTexture)gl.deleteTexture(pujaTexture);if(activityTexture)gl.deleteTexture(activityTexture);if(quietTexture)gl.deleteTexture(quietTexture);gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vert);gl.deleteShader(frag);}
   };
@@ -1054,11 +1069,13 @@
    const currentDate=dates.localDateKey(now,where.timezone);
    const instant=selected&&picked!==currentDate?dates.instantForLocalTime(picked,{hour:12},where.timezone,where.timezoneOffset??0):now;
    const sky=sceneGrade(skyEngine.getLocalSkyState(instant,where),record.scene);
+   sky.season=await skyEngine.getIllustrativeHeroSeason?.(instant,where);
    const angle=sky.phaseAngle,fraction=sky.phaseFraction;
    if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
    if(!await ensureCleanSource(record,element)){record.phaseLabel.textContent="Calculated sky illustration unavailable · original artwork.";return;}
    if(record.phaseRequestKey!==requestKey||!element.isConnected||staticOnly())return;
-   record.phase={angle,fraction,key:requestKey,sky};
+   if(JSON.stringify(record.phase?.sky?.season)!==JSON.stringify(sky.season))record.phaseDrawn=null;
+   record.phase={angle,fraction,key:requestKey,sky};element.dataset.heroSeason=sky.season?.id||"neutral";
    const label=phaseName(angle,fraction);
    const at=new Intl.DateTimeFormat("en-IN",{timeZone:where.timezone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(instant);
    const ts=selected&&picked!==currentDate?picked+" · "+at:at;

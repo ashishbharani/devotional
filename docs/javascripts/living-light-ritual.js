@@ -556,3 +556,87 @@ if (darshanGuide) {
   darshanGuide.querySelector('summary').focus();
  });
 }
+
+// Optional seasonal illumination adjusts only the existing decorative temple-shot fade.
+// No change to the idol, offering controls, timing, audio, bell or flame motion.
+{
+ const script=document.currentScript,plate=shrine.querySelector(".temple-shot");
+ if(script?.src&&plate){
+  const base=new URL("../assets/panchang/",script.src),forced=matchMedia("(forced-colors: active)"),data=matchMedia("(prefers-reduced-data: reduce)");
+  const compact=matchMedia("(max-width:620px)"),tablet=matchMedia("(max-width:860px)");
+  // Exact existing cascade: compact mobile bottom fade, tablet bottom fade,
+  // or the wide text-side fade. Only existing color stops are seasonally tinted.
+  const definitions={
+   compact:{selector:"html:not([data-clear]) #darshan .temple-shot::after",stops:[["--darshan-season-fade-mid",[17,38,65],"1c"],["--darshan-season-fade-end",[20,42,69],""]]},
+   tablet:{selector:"#darshan .temple-shot::after",stops:[["--darshan-season-tablet-light",[18,39,66],"35"],["--darshan-season-tablet-mid",[18,39,66],"c7"],["--darshan-season-tablet-end",[18,39,66],""]]},
+   wide:{selector:"#darshan .temple-shot::after",stops:[["--darshan-season-wide-near",[11,27,48],"f2"],["--darshan-season-wide-mid",[12,28,48],"d9"],["--darshan-season-wide-far",[11,27,48],"94"]]}
+  };
+  const mode=()=>compact.matches?"compact":tablet.matches?"tablet":"wide";
+  // Read only same-origin inline sheet rules. A CSS style rule with a pending
+  // shorthand substitution is identified by its original background shorthand,
+  // not by potentially empty longhand serialization. Recurse only into active
+  // known conditional groups, fail closed if the exact target is not unique.
+  function findFadeRule(doc,key,mediaMatches,supportsMatches,styleType,mediaType,supportsType){
+   try{
+    const def=definitions[key],marker=def.stops[0][0],matches=[];
+    const visit=rules=>{
+     for(const rule of rules){
+      if(rule.type===styleType&&rule.selectorText===def.selector&&rule.style.getPropertyValue("background").includes(marker))matches.push(rule);
+      else if(rule.type===mediaType&&mediaMatches(rule.conditionText))visit(rule.cssRules);
+      else if(rule.type===supportsType&&supportsMatches(rule.conditionText))visit(rule.cssRules);
+     }
+    };
+    for(const owner of doc.querySelectorAll("head > style")){
+     const sheet=owner.sheet;
+     if(sheet&&!sheet.disabled)visit(sheet.cssRules);
+    }
+    return matches.length===1?matches[0]:null;
+   }catch{return null;}
+  }
+  function colors(key,ambient){
+   const stops=definitions[key].stops,clamp=v=>Math.max(0,Math.min(255,v));
+   return stops.map(([property,rgb,alpha])=>{
+    const shaded=rgb.map((v,i)=>clamp(v*ambient[i]));
+    // Wide gradients are dark and translucent, so preserve the actual
+    // palette's fractional channel values rather than exaggerating a rounded
+    // color to force a pixel difference. The existing compact mobile palette
+    // and tablet alpha/stop positions stay untouched. If wide rasterization
+    // legitimately yields identical pixels, the visible-effect gate still fails.
+    const value=key==="wide"
+     ? "rgb("+shaded.join(" ")+" / "+(alpha?parseInt(alpha,16)/255:1)+")"
+     : "#"+shaded.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("")+alpha;
+    return [property,value];
+   });
+  }
+  let request=0,modules,active=null;
+  const eligible=()=>root.dataset.roomActive==="darshan"&&!shrine.hidden&&!document.hidden&&!forced.matches&&!data.matches&&!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")&&!root.matches(".abp-hc,[data-clear]");
+  function clear(){
+   delete plate.dataset.heroSeason;
+   if(!active)return;
+   for(const [property] of definitions[active.key].stops)
+    if(active.rule.style.getPropertyValue(property))active.rule.style.removeProperty(property);
+   active=null;
+  }
+  async function refresh(){
+   const seq=++request;
+   if(!eligible()){clear();return;}
+   try{
+    const [season,settings]=await(modules??=Promise.all([import(new URL("hero-season-state.mjs",base)),import(new URL("settings.mjs",base))]).catch(()=>[null,null]));
+    if(seq!==request||!eligible())return;
+    const state=season?.getHeroSeasonState(new Date(),settings?.loadSettings().location);
+    if(!state||state.id==="neutral"){clear();return;}
+    const key=mode(),rule=findFadeRule(document,key,q=>matchMedia(q).matches,q=>CSS.supports(q),CSSRule.STYLE_RULE,CSSRule.MEDIA_RULE,CSSRule.SUPPORTS_RULE);
+    if(!rule){clear();return;}
+    if(active&&(active.rule!==rule||active.key!==key))clear();
+    active={key,rule};
+    for(const [property,value] of colors(key,state.ambient))
+     if(rule.style.getPropertyValue(property)!==value)rule.style.setProperty(property,value);
+    plate.dataset.heroSeason=state.id;
+   }catch{if(seq===request)clear();}
+  }
+  new MutationObserver(refresh).observe(root,{attributeFilter:["data-room-active","data-clear","class"]});
+  for(const q of [forced,data,compact,tablet])q.addEventListener("change",refresh);
+  navigator.connection?.addEventListener("change",refresh);document.addEventListener("visibilitychange",refresh);
+  addEventListener("abp:panchang-settings-change",refresh);addEventListener("pageshow",refresh);refresh();
+ }
+}

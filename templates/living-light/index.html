@@ -293,7 +293,7 @@ html[data-tone] .gallery.panorama .feature-art.panorama-picture::after {content:
 #darshan .sanctuary {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #859db7;border-radius:1.05rem;background:#122742;color:#eef5ff;box-shadow:0 17px 48px #0d1f4970}
 #darshan .temple-shot {position:relative;grid-area:1/1;margin:0;width:100%;align-self:center;min-width:0}
 #darshan .temple-shot img {display:block;width:100%;height:auto;object-fit:contain}
-#darshan .temple-shot::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1b30f2 0%,#0c1c30d9 20%,#0b1b3094 33%,transparent 53%)}
+#darshan .temple-shot::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--darshan-season-wide-near,#0b1b30f2) 0%,var(--darshan-season-wide-mid,#0c1c30d9) 20%,var(--darshan-season-wide-far,#0b1b3094) 33%,transparent 53%)}
 #darshan .temple-copy {align-self:center;grid-area:1/1;width:min(47%,35rem);z-index:2;padding:clamp(1.15rem,4vw,4rem);min-width:0}
 #darshan .temple-copy h1 {color:#f1f5fb;text-shadow:0 3px 24px #09172a;font-size:clamp(2.2rem,5vw,4.65rem);margin:.45rem 0;line-height:1.03}
 #darshan .temple-copy p {color:#dfe9f4;line-height:1.5;margin:.65rem 0 1rem}
@@ -456,7 +456,7 @@ html[data-light] .dhc-doors .path-door:focus-visible,html[data-light] .dhc-doors
 html[data-tone] .gallery.panorama .feature-art.panorama-picture::after{
 background:linear-gradient(to bottom,transparent 51%,rgba(var(--scene-rgb),.17) 63%,rgba(var(--scene-rgb),.55) 76%,rgba(var(--scene-rgb),.87) 88%,rgba(var(--scene-rgb),.98) 96%,var(--scene) 100%);
 }
-#darshan .temple-shot::after{background:linear-gradient(to bottom,transparent 76%,#12274235 84%,#122742c7 94%,#122742)}
+#darshan .temple-shot::after{background:linear-gradient(to bottom,transparent 76%,var(--darshan-season-tablet-light,#12274235) 84%,var(--darshan-season-tablet-mid,#122742c7) 94%,var(--darshan-season-tablet-end,#122742))}
 }
 /* One shared frame and quiet wayfinding, without putting artwork behind reading. */
 .room-way{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.26rem .8rem;margin:0 0 .65rem;padding:.26rem .65rem;border-radius:.65rem;border:1px solid #7894b5;background:#162f51;color:#e8f1fc;min-width:0}
@@ -1372,7 +1372,7 @@ html:not([data-clear]) #darshan .sanctuary{
 background:linear-gradient(178deg,#172f50,#10233c 53%,#0c1c30);
 }
 html:not([data-clear]) #darshan .temple-shot::after{
-background:linear-gradient(transparent 83%,#1126411c 91%,#142a45 100%);
+background:linear-gradient(transparent 83%,var(--darshan-season-fade-mid,#1126411c) 91%,var(--darshan-season-fade-end,#142a45) 100%);
 }
 html:not([data-clear]):not([data-comfort=largest]) #darshan .temple-copy{
 text-align:center;padding-inline:clamp(.72rem,4vw,1.45rem);
@@ -1615,43 +1615,6 @@ html[data-reading-focus] #reader .reader-threshold{grid-template-columns:minmax(
 </script>
 <script src="javascripts/living-light-atlas.js"></script>
 <script>(()=>{const loaded={};const start=()=>{const h=location.hash,room=!h||h==="#welcome"?"home":h==="#find"?"find":h==="#library"?"library":h==="#reader"?"reader":h==="#panchang"?"panchang":null;if(room&&!loaded[room]){loaded[room]=1;const s=document.createElement("script");s.src="javascripts/hdc-"+room+"-hero-loader.js";document.head.append(s)}};addEventListener("hashchange",start);start()})();</script>
-<script id="scene-motion">(() => {
- const doc=document.documentElement;
- const query=matchMedia('(prefers-reduced-motion:reduce)');
- const replay=document.getElementById('replay-scene');
- let current='', moving=null, raf=0, release=0;
- const paused=()=>query.matches||doc.matches('[data-still],[data-clear],[data-gentle-motion]');
- function clear(){
-   cancelAnimationFrame(raf);clearTimeout(release);
-   moving?.removeAttribute('data-light-entry');moving=null;doc.removeAttribute('data-living-arrival');
- }
- function launch(room) {
-   clear();
-   if(paused()||!room||room.id==='reader')return;
-   const animationRoom=room;
-   raf=requestAnimationFrame(()=>{
-    // A second frame makes repeat plays reliably re-arm the CSS timeline.
-    raf=requestAnimationFrame(()=>{
-     if(paused()||animationRoom.hidden)return;
-     moving=animationRoom;moving.dataset.lightEntry='';doc.dataset.livingArrival='';
-     release=setTimeout(clear,2100);
-    });
-   });
- }
- function sync(first=false){
-   const next=doc.dataset.roomActive||'darshan';
-   const changed=current!==next;
-   current=next;
-   replay.hidden=paused()||next==='reader';
-   if(paused()||next==='reader')clear();
-   else if(changed&&(!first||document.visibilityState==='visible'))launch(document.getElementById(next));
- }
- new MutationObserver(()=>sync()).observe(doc,{attributeFilter:['data-room-active','data-still','data-clear','data-gentle-motion']});
- query.addEventListener('change',()=>sync());
- replay.addEventListener('click',()=>{document.getElementById('screen-comfort-dialog')?.close();launch(document.getElementById(current));});
- // Non-blocking, silent arrival lighting; art and controls are immediately usable.
- sync(true);
-})();
-</script>
+<script id="scene-motion" src="javascripts/living-light-scene-motion.js"></script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}), {once:true}); }</script>
 </body></html>
