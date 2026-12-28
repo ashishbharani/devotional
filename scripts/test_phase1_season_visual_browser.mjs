@@ -1,0 +1,186 @@
+/* Test-only exact artifact weather proof. Production sources are never edited. */
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {createReadStream,statSync,mkdirSync,writeFileSync,readFileSync} from "node:fs";
+import {resolve,extname,sep} from "node:path";
+import {inflateSync} from "node:zlib";
+import {chromium} from "playwright";
+assert(process.env.HDC_SEASON_BASELINE_SITE_DIR,"exact restored live artifact required");
+const out=resolve("work/phase1-seasonal-pager"),prefix="/devotional/";
+mkdirSync(out,{recursive:true});
+const types={".js":"text/javascript",".mjs":"text/javascript",".html":"text/html",".css":"text/css",".webp":"image/webp",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".webmanifest":"application/manifest+json",".wasm":"application/wasm"};
+const media=/\.(?:mp3|wav|mp4|ogg|webm|vtt|m4a)(?:$|\?)/i;
+async function host(dir){
+ let root=resolve(dir);const server=createServer((req,res)=>{
+  const u=new URL(req.url,"http://localhost");if(req.method!=="GET"||!u.pathname.startsWith(prefix)||media.test(u.pathname))return res.writeHead(404).end();
+  const p=decodeURIComponent(u.pathname.slice(prefix.length)),f=resolve(root,!p||p.endsWith("/")?p+"index.html":p);
+  try{if(!f.startsWith(root+sep)||!statSync(f).isFile())throw Error();}catch{return res.writeHead(404).end();}
+  res.writeHead(200,{"Content-Type":types[extname(f)]||"application/octet-stream"});createReadStream(f).pipe(res);
+ });
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));return {server,base:"http://127.0.0.1:"+server.address().port+prefix,setRoot:dir=>{root=resolve(dir)}};
+}
+const [candidate,baseline]=await Promise.all([host("site"),host(process.env.HDC_SEASON_BASELINE_SITE_DIR)]);
+const browser=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+const modulePath="javascripts/hdc-seasonal-layer.mjs";
+const scenes=[
+ ["welcome","#welcome","#welcome .ghat-home-frame > figure",false],
+ ["darshan","#darshan","#darshan .temple-shot",false],
+ ["panchang","#panchang","#panchang .feature-art",false],
+ ["library","#library","#library .feature-art",false],
+ ["reader","#reader","#reader .reader-lamp-scene",false],
+ ["find","#find","#find .feature-art",false],
+ ["panchang","panchang/",".sc-room-gateway.sc-room-calendar .sc-rail-art",true],
+ ["library","library/",".sc-room-gateway.sc-room-library .sc-rail-art",true],
+ ["reader","reader/",".sc-reader-hub-hero .reader-lamp-scene",true],
+ ["find","find/",".sc-room-gateway.sc-room-discovery .sc-rail-art",true],
+ ["tools","tools/",".dhc-chamber-art",true]
+];
+function png(buf){
+ assert.equal(buf.subarray(1,4).toString(),"PNG");let w,h,depth,type,interlace,parts=[];
+ for(let k=8;k<buf.length;){let n=buf.readUInt32BE(k),id=buf.subarray(k+4,k+8).toString(),a=buf.subarray(k+8,k+8+n);k+=12+n;
+  if(id==="IHDR"){w=a.readUInt32BE(0);h=a.readUInt32BE(4);depth=a[8];type=a[9];interlace=a[12];}
+  if(id==="IDAT")parts.push(a);
+ }
+ assert.equal(depth,8);assert.equal(interlace,0);assert.ok(type===2||type===6,"RGB/RGBA PNG");
+ const channels=type===2?3:4,stride=w*channels,raw=inflateSync(Buffer.concat(parts)),data=Buffer.alloc(h*stride);
+ assert.equal(raw.length,(stride+1)*h);
+ function paeth(a,b,c){let p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;}
+ for(let y=0;y<h;y++){let f=raw[y*(stride+1)];assert.ok(f<=4);for(let x=0;x<stride;x++){
+  let i=y*stride+x,a=x>=channels?data[i-channels]:0,b=y?data[i-stride]:0,c=y&&x>=channels?data[i-stride-channels]:0;
+  data[i]=(raw[y*(stride+1)+1+x]+(f===1?a:f===2?b:f===3?((a+b)>>1):f===4?paeth(a,b,c):0))&255;
+ }}return {w,h,channels,data};
+}
+function diff(a,b,zones=null){
+ a=png(a);b=png(b);assert.deepEqual([a.w,a.h,a.channels],[b.w,b.h,b.channels],"art rectangle and PNG format");
+ let changed=0,outside=0,max=0;const {w,h,channels}=a;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0,k=(y*w+x)*channels;for(let i=0;i<channels;i++)m=Math.max(m,Math.abs(a.data[k+i]-b.data[k+i]));
+  if(!m)continue;changed++;max=Math.max(max,m);
+  if(zones&&!zones.some(([l,t,r,b])=>x>=l-2&&x<=r+2&&y>=t-2&&y<=b+2))outside++;
+ }return {changed,outside,max,w,h};
+}
+const evidence=[];
+async function open(host,path,width,date,reduced="reduce"){
+ const context=await browser.newContext({viewport:{width,height:950},deviceScaleFactor:1,timezoneId:"Asia/Kolkata",reducedMotion:reduced,serviceWorkers:"block"});
+ const page=await context.newPage(),errors=[],requests=[];page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>requests.push(r.url()));
+ await page.route("**/*",r=>r.request().url().startsWith(host.base)&&!media.test(r.request().url())&&r.request().resourceType()!=="media"?r.continue():r.abort());
+ await page.addInitScript(stamp=>{const D=Date;window.Date=class extends D{constructor(...args){super(...(args.length?args:[stamp]))}static now(){return stamp}}},Date.parse(date+"T12:00:00Z"));
+ await page.goto(host.base+path,{waitUntil:"domcontentloaded"});
+ return {page,context,errors,requests};
+}
+async function ready(x,selector){
+ let art=x.page.locator(selector).first();await art.waitFor({state:"visible",timeout:30000});await art.scrollIntoViewIfNeeded();
+ await x.page.evaluate(async s=>{await document.fonts.ready;const f=document.querySelector(s);for(const i of f?.querySelectorAll("img")||[]){if(i.decode)await i.decode().catch(()=>{});}},selector);
+ // Fixed readiness observation: direct calendar's source canvas can settle
+ // after scrolling. No retries or tolerance; two control frames must match.
+ await x.page.waitForTimeout(1800);return art;
+}
+async function snap(art,name){let b=await art.screenshot({animations:"disabled"});writeFileSync(resolve(out,name+".png"),b);return b;}
+async function visual(scene,width,date,tag){
+ const [id,path,selector,direct]=scene,[after,before]=await Promise.all([open(candidate,path,width,date),open(baseline,path,width,date)]);
+ try{
+  const [a,b]=await Promise.all([ready(after,selector),ready(before,selector)]);
+  const base=await snap(b,tag+"-original"),neutral=await snap(a,tag+"-neutral"),control=await snap(a,tag+"-control");
+  assert.equal(diff(base,neutral).changed,0,tag+" exact live neutral pixels");
+  assert.equal(diff(neutral,control).changed,0,tag+" baseline control");
+  const zones=await after.page.evaluate(async ([id,selector,direct,date])=>{
+   const {SCENES,paintSeasonLayer}=await import("/devotional/javascripts/hdc-seasonal-layer.mjs");
+   const {getHeroSeasonState}=await import("/devotional/assets/panchang/hero-season-state.mjs");
+   const data=SCENES.find(x=>x.id===id&&!!x.direct===direct),f=document.querySelector(selector),fr=f.getBoundingClientRect();assertLocal(!!data);
+   function assertLocal(v){if(!v)throw Error("Missing exact source mask");}
+   let r=fr;
+   if(data.background){const css=getComputedStyle(f);assertLocal(css.backgroundSize==="contain"&&css.backgroundPosition==="50% 50%"&&css.backgroundImage.includes(data.background));const scale=Math.min(r.width/620,r.height/413),w=620*scale,h=413*scale;r={left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h};}
+   else if(!data.figure){const img=f.querySelector("img");assertLocal(img?.naturalWidth);if(data.native)assertLocal(img.naturalWidth===data.native[0]&&img.naturalHeight===data.native[1]);r=img.getBoundingClientRect();}
+   const [l,t,rr,bb]=data.mask,q={left:r.left+r.width*l,top:r.top+r.height*t,width:r.width*(rr-l),height:r.height*(bb-t)};
+   const p=f.parentElement,pr=p.getBoundingClientRect(),portal=data.portal||getComputedStyle(p).position==="static",cv=document.createElement("canvas");
+   cv.className="hdc-season-layer";cv.dataset.scene=id;cv.setAttribute("aria-hidden","true");cv.toggleAttribute("data-portal",!!portal);
+   // Controlled painter under reduced motion to freeze original scene. Only
+   // test canvas display is overridden; no source style/asset/renderer changes.
+   cv.style.setProperty("display","block","important");
+   Object.assign(cv.style,{left:(portal?q.left:q.left-pr.left-p.clientLeft+p.scrollLeft)+"px",top:(portal?q.top:q.top-pr.top-p.clientTop+p.scrollTop)+"px",width:q.width+"px",height:q.height+"px"});
+   const scale=Math.min(1,1100/q.width,700/q.height);cv.width=Math.max(1,Math.round(q.width*scale));cv.height=Math.max(1,Math.round(q.height*scale));(portal?document.body:p).append(cv);
+   assertLocal(getComputedStyle(cv).pointerEvents==="none");
+   const s=getHeroSeasonState(new Date(date+"T12:00:00Z"),{latitude:28.61,longitude:77.21,timezone:"Asia/Kolkata"});
+   window.__testSeasonPhase=phase=>paintSeasonLayer(cv.getContext("2d"),cv.width,cv.height,id,s,phase);window.__testSeasonPhase(0);
+   return id==="welcome"?[[.50,.075,.67,.25],[.89,.065,.975,.37],[.835,.805,.98,.955]].map(([l,t,r,b])=>[l*fr.width,t*fr.height,r*fr.width,b*fr.height]):[[q.left-fr.left,q.top-fr.top,q.left-fr.left+q.width,q.top-fr.top+q.height]];
+  },[id,selector,direct,date]);
+  const first=await snap(a,tag+"-active");await after.page.evaluate(()=>window.__testSeasonPhase(1));const next=await snap(a,tag+"-next");
+  await after.page.evaluate(()=>window.__testSeasonPhase(0));const repeat=await snap(a,tag+"-repeat");
+  await after.page.evaluate(()=>{document.querySelector(".hdc-season-layer").remove();delete window.__testSeasonPhase;});
+  const restored=await snap(a,tag+"-restored"),active=diff(neutral,first,zones),motion=diff(first,next,zones);
+  assert.ok(active.changed>0&&active.outside===0,tag+" bounded visible effect");
+  assert.equal(motion.outside,0,tag+" bounded temporal effect");
+  if(["welcome","panchang"].includes(id))assert.ok(motion.changed>0,tag+" moving seasonal weather");else assert.equal(motion.changed,0,tag+" static indoor light");
+  assert.equal(diff(first,repeat).changed,0,tag+" same phase replay");
+  assert.equal(diff(neutral,restored).changed,0,tag+" restored neutral");
+  assert.deepEqual(after.errors,[],tag+" runtime errors");assert.deepEqual(before.errors,[],tag+" baseline runtime errors");
+  assert(!after.requests.some(u=>/weatherapi|openweather|geolocation/i.test(u)),tag+" no weather forecast/geolocation endpoint");
+  evidence.push({tag,active,motion,neutral:0,replay:0});console.log("PASS",tag,active,motion);
+ }finally{await after.context.close();await before.context.close();}
+}
+async function expectLayer(page,id){
+ await page.waitForFunction(id=>document.querySelectorAll(".hdc-season-layer").length===1&&document.querySelector(".hdc-season-layer").dataset.scene===id&&getComputedStyle(document.querySelector(".hdc-season-layer")).pointerEvents==="none"&&document.querySelector(".hdc-season-layer").getAttribute("aria-hidden")==="true",id,{timeout:15000});
+}
+async function expectNone(page){await page.waitForFunction(()=>document.querySelectorAll(".hdc-season-layer").length===0,undefined,{timeout:10000});}
+async function rootRuntime(width){
+ const x=await open(candidate,"",width,"2027-08-01","no-preference"),p=x.page;
+ try{
+  for(const id of ["welcome","darshan","find","library","reader","panchang","welcome","reader","find","welcome"]){
+   await p.evaluate(id=>location.hash=id,id);await ready(x,scenes.find(s=>s[0]===id&&!s[3])[2]);await expectLayer(p,id);
+  }
+  await p.emulateMedia({reducedMotion:"reduce"});await expectNone(p);await p.emulateMedia({reducedMotion:"no-preference"});await expectLayer(p,"welcome");
+  await p.emulateMedia({forcedColors:"active"});await expectNone(p);await p.emulateMedia({forcedColors:"none"});await expectLayer(p,"welcome");
+  await p.evaluate(()=>{Object.defineProperty(navigator.connection,"saveData",{configurable:true,get:()=>true});navigator.connection.dispatchEvent(new Event("change"));});await expectNone(p);
+  await p.evaluate(()=>{delete navigator.connection.saveData;navigator.connection.dispatchEvent(new Event("change"));});await expectLayer(p,"welcome");
+  for(const cl of ["abp-still","abp-hc"]){await p.evaluate(cl=>document.documentElement.classList.add(cl),cl);await expectNone(p);await p.evaluate(cl=>document.documentElement.classList.remove(cl),cl);await expectLayer(p,"welcome");}
+  if(width>=1440)await p.setViewportSize({width,height:420});await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expectNone(p);await ready(x,scenes[0][2]);await expectLayer(p,"welcome");
+  assert.deepEqual(x.errors,[]);console.log("PASS root lifecycle",width);
+ }finally{await x.context.close();}
+}
+async function directRuntime(scene,width){
+ const [id,path,selector]=scene,x=await open(candidate,path,width,"2027-08-01","no-preference");
+ try{await ready(x,selector);await expectLayer(x.page,id);await x.page.emulateMedia({reducedMotion:"reduce"});await expectNone(x.page);assert.deepEqual(x.errors,[]);console.log("PASS direct lifecycle",id,width);}finally{await x.context.close();}
+}
+async function material(){
+ const x=await open(candidate,"about/",390,"2027-08-01","no-preference"),p=x.page;
+ try{
+  assert(!x.requests.some(u=>u.includes("hdc-seasonal-layer")));await p.evaluate(()=>window.__seasonWitness="retained");
+  async function visit(path){await p.evaluate(path=>{const a=document.createElement("a");a.href="/devotional/"+path;a.textContent="private test route";document.querySelector("main").append(a);a.click();},path);await p.waitForURL("**/devotional/"+path);assert.equal(await p.evaluate(()=>window.__seasonWitness),"retained");}
+  await visit("reader/");await ready(x,scenes[8][2]);await expectLayer(p,"reader");assert.equal(await p.locator("link[data-hdc-season-style]").count(),1);
+  await visit("about/");await expectNone(p);
+  await visit("tools/");await ready(x,scenes[10][2]);await expectLayer(p,"tools");assert.equal(await p.locator("link[data-hdc-season-style]").count(),1);assert.deepEqual(x.errors,[]);
+  console.log("PASS actual Material retained-document lazy stylesheet and layer lifecycle");
+ }finally{await x.context.close();}
+}
+async function workerCycle(){
+ const baseDir=process.env.HDC_SEASON_BASELINE_SITE_DIR,h=await host(baseDir);
+ const version=dir=>{const m=/const VERSION = "([0-9a-f]{12})";/.exec(readFileSync(resolve(dir,"sw.js"),"utf8"));assert.ok(m);return m[1];};
+ const old=version(baseDir),fresh=version("site");assert.notEqual(old,fresh);
+ const ctx=await browser.newContext({viewport:{width:390,height:950},timezoneId:"Asia/Kolkata",serviceWorkers:"allow",reducedMotion:"no-preference"});
+ const p=await ctx.newPage();await ctx.route("**/*",r=>r.request().url().startsWith(h.base)&&!media.test(r.request().url())&&r.request().resourceType()!=="media"?r.continue():r.abort());
+ try{
+  await p.goto(h.base);await p.waitForFunction(v=>navigator.serviceWorker.controller&&caches.keys().then(k=>k.includes("udhc-shell-"+v)),old,{timeout:60000});
+  const change=async(dir,v)=>{h.setRoot(dir);await p.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
+   await p.waitForFunction(v=>navigator.serviceWorker.controller&&caches.keys().then(k=>k.includes("udhc-shell-"+v)&&!k.some(n=>n.startsWith("udhc-shell-")&&n!=="udhc-shell-"+v)),v,{timeout:90000});
+   await p.goto(h.base);};
+  await change("site",fresh);await p.locator("#welcome .ghat-home-frame > figure").scrollIntoViewIfNeeded();await expectLayer(p,"welcome");
+  const pins={"assets/panchang/hero-season-state.mjs":"72ffd6966a37fa056f9eecbac2839c1ccb19614d746ba852996fcbb99bbc52b6","javascripts/hdc-seasonal-layer.mjs":"2afebd7911632ff08655eca6b905fae2ade74725cb03de9a07bf761a7c8e105f","stylesheets/hdc-seasonal-layer.css":"7a3e5bccacaaca493a157ffdbce245fc9ef71d703028dfbddc77e50c5aed2f7b"};
+  const actual=await p.evaluate(async([v,pins])=>{const c=await caches.open("udhc-shell-"+v),out={};for(const key of Object.keys(pins)){const r=await c.match(new URL(key,location.href));if(!r)throw Error("Missing "+key);const hash=await crypto.subtle.digest("SHA-256",await r.arrayBuffer());out[key]=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");}return out;},[fresh,pins]);
+  assert.deepEqual(actual,pins,"exact same-version seasonal shell payload");
+  await ctx.setOffline(true);await p.reload({waitUntil:"domcontentloaded"});await p.locator("#welcome .ghat-home-frame > figure").scrollIntoViewIfNeeded();await expectLayer(p,"welcome");
+  await ctx.setOffline(false);await change(baseDir,old);await expectNone(p);
+  const stale=await p.evaluate(async([v,keys])=>{const c=await caches.open("udhc-shell-"+v);return Promise.all(keys.map(k=>c.match(new URL(k,location.href)).then(Boolean)));},[old,Object.keys(pins)]);
+  assert.deepEqual(stale,[false,false,false],"rollback shell contains no new seasonal payload");console.log("PASS exact worker upgrade, offline weather assets, rollback and old shell retirement",old,fresh);
+ }finally{await ctx.close();await new Promise(r=>h.server.close(r));}
+}
+try{
+ for(const width of [390,1440]){
+  for(const date of ["2027-08-01","2027-01-28"])await visual(scenes[0],width,date,"home-"+width+"-"+date);
+  for(const scene of scenes.slice(2))await visual(scene,width,scene[0]==="panchang"?"2027-08-01":"2027-01-28",scene[0]+"-"+(scene[3]?"direct":"home")+"-"+width);
+ }
+ for(const width of [320,390,1440])await visual(scenes[1],width,"2027-01-28","darshan-"+width);
+ assert.equal(evidence.length,25);writeFileSync(resolve(out,"visual-receipt.json"),JSON.stringify(evidence,null,2));
+ for(const width of [320,390,1440])await rootRuntime(width);
+ for(const scene of scenes.filter(s=>s[3]))for(const width of [390,1440])await directRuntime(scene,width);
+ await material();
+ await workerCycle();
+}finally{await browser.close();await Promise.all([candidate,baseline].map(x=>new Promise(r=>x.server.close(r))));}
