@@ -1,14 +1,14 @@
-name: Exact already-built script attribute CSP worker and remaining browser proof (no publication)
+name: Exact already-built script attribute CSP synthetic account-only proof (no publication)
 on:
   push:
-    branches: ['test/phase1-script-attr-worker-replay-29dec']
+    branches: ['test/phase1-script-attr-account-replay-29dec']
     paths: ['.github/workflows/phase1-script-attr-qualification.yml']
 permissions:
   contents: read
   actions: read
 jobs:
   replay:
-    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-script-attr-worker-replay-29dec'
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-script-attr-account-replay-29dec'
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:
@@ -21,11 +21,12 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "71b2b7b8a60d5b5e209b4656cbedadf9c4745433"
+          test "$(git rev-parse HEAD^)" = "bcea7d4426bb6abb92d6303bfea95ddd26512355"
           git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/attr-scope.txt"
-          printf '%s\n' .github/workflows/phase1-script-attr-qualification.yml scripts/csp_attr_browser.mjs scripts/csp_attr_metadata.py scripts/csp_attr_reconstruct.py | LC_ALL=C sort | diff - "$RUNNER_TEMP/attr-scope.txt"
-          test "$(git hash-object scripts/csp_attr_metadata.py)" = "c2d3febed685166edb87a6ef928ff006e0cc0845"
+          printf '%s\n' .github/workflows/phase1-script-attr-qualification.yml scripts/csp_attr_account_browser.mjs scripts/csp_attr_metadata.py | LC_ALL=C sort | diff - "$RUNNER_TEMP/attr-scope.txt"
+          test "$(git hash-object scripts/csp_attr_metadata.py)" = "659e9275205d508fea01ff39dabcdbadfb5594a3"
           test "$(git hash-object scripts/csp_attr_browser.mjs)" = "0d75dd57a74fe29341fde5ec8305aab677ce9475"
+          test "$(git hash-object scripts/csp_attr_account_browser.mjs)" = "0de76397ded06e43e02cb7ccf9ec50bdbee844f5"
           test "$(git hash-object scripts/csp_attr_reconstruct.py)" = "fd0e608a27bdcd28f76e321f53816f4ae2db0340"
           test "$(git hash-object scripts/csp_attr_extract.py)" = "71abe57d9072e56696b8c9f00ba857734d8dd584"
           test "$(git hash-object scripts/csp_attr_static.py)" = "2382f61c132fa3f9c1a164a5f3a5d132747c5398"
@@ -45,7 +46,7 @@ jobs:
           set -euo pipefail
           uv run --no-project --python 3.14.11 python --version
           uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
-      - name: Bind signed production baseline and failed prior exact strict candidate test metadata
+      - name: Bind signed production baseline and both prior exact qualification receipts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -74,13 +75,13 @@ jobs:
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile --ignore-scripts
-          node --check scripts/csp_attr_browser.mjs
+          node --check scripts/csp_attr_account_browser.mjs
           node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
-          pnpm exec playwright install --with-deps chromium firefox webkit
-      - name: Actual quick and explicit full Find worker, remaining browser engines and guest/offline lifecycle
+          pnpm exec playwright install --with-deps chromium
+      - name: Synthetic account API-shape positive and mismatched negatives only
         run: |
           set -euo pipefail
-          node scripts/csp_attr_browser.mjs | tee work/phase1-script-attr/browser.jsonl
+          node scripts/csp_attr_account_browser.mjs | tee work/phase1-script-attr/browser.jsonl
       - name: Prove exact reconstructed inventory unchanged after browser attempt
         if: always() && env.HDC_ATTR_CANDIDATE_INVENTORY != ''
         run: |
@@ -90,7 +91,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: phase1-script-attr-worker-replay-evidence
+          name: phase1-script-attr-account-replay-evidence
           path: work/phase1-script-attr
           retention-days: 1
           if-no-files-found: warn

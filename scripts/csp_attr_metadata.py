@@ -49,6 +49,14 @@ def main():
     assert all(step[i]=="success" for i in (11,12,13,15,16)) and step[14]=="failure"
     witness=get("actions/artifacts/18170381997")
     assert witness["id"]==18170381997 and witness["digest"]=="sha256:c64f40c44670fadc0050abdde633d6277f6599303580149ef29a899984ae3724" and witness["size_in_bytes"]==1325 and witness["workflow_run"]["id"]==52573412592
+    replay=get("actions/runs/52584004583")
+    assert replay["head_sha"]=="bcea7d4426bb6abb92d6303bfea95ddd26512355" and replay["run_attempt"]==1 and replay["status"]=="completed" and replay["conclusion"]=="failure"
+    replay_job=get("actions/jobs/162708008418")
+    assert replay_job["run_id"]==52584004583 and replay_job["conclusion"]=="failure"
+    replay_steps={s["number"]:s["conclusion"] for s in replay_job["steps"]}
+    assert all(replay_steps[i]=="success" for i in (7,10,12,13)) and replay_steps[11]=="failure"
+    replay_witness=get("actions/artifacts/18172431860")
+    assert replay_witness["id"]==18172431860 and replay_witness["digest"]=="sha256:1e341916514c9a159f69ed83f1bff3f4319c38c922ec6edb2560345043071c8d" and replay_witness["size_in_bytes"]==1941 and replay_witness["workflow_run"]["id"]==52584004583
     artifact=get("actions/artifacts/"+ARTIFACT)
     ctx={"commit":COMMIT,"run":RUN,"attempt":"1"}
     identity={"artifact_id":ARTIFACT,"artifact_digest":OUTER,"manifest_sha":MANIFEST,"archive_sha":ARCHIVE}
