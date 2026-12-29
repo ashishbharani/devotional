@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "endpoint": "https://nominatim.openstreetmap.org/search",
   "attribution": "© OpenStreetMap contributors",
   "attributionUrl": "https://www.openstreetmap.org/copyright"
