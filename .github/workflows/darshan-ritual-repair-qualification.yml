@@ -1,0 +1,182 @@
+name: Independent Darshan chooser and status UI qualification (no publish)
+on:
+  push:
+    branches: [test/darshan-ui-only-326-20261229]
+    paths: [.github/workflows/darshan-ritual-repair-qualification.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: darshan-ritual-repair-326
+  cancel-in-progress: false
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  qualification:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/darshan-ui-only-326-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact live parent, four source repairs, and three isolated qualification additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 4f4433659efa75ef853c48337513352d9791fb20
+          test "$(git rev-parse HEAD^1^{tree})" = c0a1d2eba346ecd4463162639d0aa0316d05b20b
+          diff -u <(printf '%s\t%s\n' M docs/javascripts/living-light-ritual.js M docs/stylesheets/hdc-darshan-artwork.css M scripts/install_living_light.py M scripts/test_round1_practice_browser.mjs A scripts/test_darshan_ritual_repair_qualification.mjs A scripts/test_darshan_ritual_exact_preservation.py A .github/workflows/darshan-ritual-repair-qualification.yml | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD^:docs/javascripts/living-light-ritual.js)" = 9a2192f03e09f5988b2a7ff767785356d7ddf1b4
+          test "$(git rev-parse HEAD:docs/javascripts/living-light-ritual.js)" = 1677b153e2b1851de74915dba5b71e0755a87871
+          test "$(git rev-parse HEAD^:docs/stylesheets/hdc-darshan-artwork.css)" = 914fde10ce91b195ad9f3185c675da2b89d533be
+          test "$(git rev-parse HEAD:docs/stylesheets/hdc-darshan-artwork.css)" = 78c58ff2af9a425bdc9ff4f1ce4916c56c2cef74
+          test "$(git rev-parse HEAD^:scripts/install_living_light.py)" = e40f3f91b4258eec437cbd22726259fbe2eca1ea
+          test "$(git rev-parse HEAD:scripts/install_living_light.py)" = 5268f260f55f47c62a9fd5b48bf0493efe597f06
+          test "$(git rev-parse HEAD^:scripts/test_round1_practice_browser.mjs)" = dde85bf4cd370222b6dc0b8a18dcc6399fc6ba02
+          test "$(git rev-parse HEAD:scripts/test_round1_practice_browser.mjs)" = 00ea2417135bd26a944bbb5b22aed5de5ab3236f
+          test "$(git rev-parse HEAD:scripts/test_darshan_ritual_repair_qualification.mjs)" = 0240468cca2d5b55a959850826592c402ba5b9ca
+          test "$(git rev-parse HEAD:scripts/test_darshan_ritual_exact_preservation.py)" = 0c110d116bf61d153b0df4b92ebc2aa40900ab8c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/darshan-product.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/darshan-ritual-repair-qualification.yml scripts/test_darshan_ritual_repair_qualification.mjs scripts/test_darshan_ritual_exact_preservation.py
+          test "$(git write-tree)" = 0ba1b2579e9abd711fd00b3f62885305fe8475b8
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Existing workflow security and exact source contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          node scripts/test_pages_deploy_contract.mjs
+          node scripts/test_local_state.mjs
+          node --check scripts/test_darshan_ritual_repair_qualification.mjs
+          python -m py_compile scripts/test_darshan_ritual_exact_preservation.py
+      - name: Exact full production strict build, no deploy
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python - <<'PY'
+          from pathlib import Path
+          home=Path("site/index.html").stat().st_size
+          assert home<=190000,home
+          print("PASS exact Home bytes",home)
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18107260647
+          run-id: 52429864592
+          github-token: ${{ github.token }}
+          path: work/darshan-baseline-package
+          merge-multiple: true
+      - name: Install and prove patched CPython before metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Verify signed production metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/darshan-baseline-package/manifest.json")
+          digest="79bfeea144d9c16f29074be69975833e841215b4d18c7360cb50d7a5d6343e35"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="4f4433659efa75ef853c48337513352d9791fb20" and ctx["run"]=="52429864592"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"b52ae55d30778d32e33dc9acf8e0f4092a5f8418efdc4d0281bed6c43111154c","artifact_id":"18107260647","artifact_digest":"ceeb81dc5f3f27257293f5cee271d5ee39cee3e7b679f68b8eff610f6312fa5b"})
+          PY
+      - name: Restore exact production archive offline and compare all actual generated bytes
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"79bfeea144d9c16f29074be69975833e841215b4d18c7360cb50d7a5d6343e35")
+          qr.check_archive(arc,"b52ae55d30778d32e33dc9acf8e0f4092a5f8418efdc4d0281bed6c43111154c")
+          qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+          python scripts/test_darshan_ritual_exact_preservation.py work/darshan-baseline-site site
+      - name: Exact original decoded and gzip helper budgets across both verified sites
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/test_pwa_release_browser.mjs)" = f956a1f5bdca5fe3adcea57398fa605872de9542
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,readdir} from 'node:fs/promises';
+          import {gzipSync} from 'node:zlib';
+          async function exact(root){
+            const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir(root+'/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
+            const bundled=JSON.parse(await readFile(root+'/assets/stylesheet-bundle.json','utf8'));
+            helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
+            let decoded=0,gzip=0;const items=[];
+            for(const path of helpers){
+              const bytes=await readFile(root+'/'+path),compressed=gzipSync(bytes).length;
+              decoded+=bytes.length;gzip+=compressed;items.push({path,decoded:bytes.length,gzip:compressed});
+            }
+            assert.ok(decoded<6*1024*1024,'decoded offline helpers stay below 6 MiB with full catalogue coverage');
+            assert.ok(gzip<1024*1024,'gzip-equivalent offline helper transfer stays below 1 MiB');
+            return{decoded,gzip,items};
+          }
+          const baseline=await exact('work/darshan-baseline-site'),candidate=await exact('site');
+          assert.deepEqual(baseline,candidate);
+          console.log('PASS exact original PWA offline-helper budget and signed baseline parity',JSON.stringify({baseline,candidate}));
+          JS
+      - name: Original mandatory PWA browser gate unchanged
+        run: node scripts/test_pwa_release_browser.mjs
+      - name: Independent actual chooser/status geometry, keyboard, locales, reduced motion and noJS
+        run: node scripts/test_darshan_ritual_repair_qualification.mjs site
+      - name: Original exact Living Light browser, audio preservation, ritual and offline regression gates
+        run: node scripts/test_living_light_release.mjs
+      - name: Original guest practice and complete artwork chooser, including exact 55/349 and gallery fallback
+        run: node scripts/test_round1_practice_browser.mjs
+      - name: Original responsive room and route visual regression
+        run: HDC_VISUAL_MATRIX=route-visual-matrix.json HDC_SHOTS=route-visual-shots node scripts/test_signature_rooms.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: darshan-ui-only-qualification
+          path: |
+            work/darshan-ui-only
+            work/release-qa/performance.json
+            route-visual-matrix.json
+            route-visual-shots
+          retention-days: 1
