@@ -504,6 +504,7 @@ jobs:
           uv run python scripts/test_reader_prashna1884.py
           uv run python scripts/test_reader_taittiriya1884.py
           uv run python scripts/test_reader_devi1904.py
+          uv run python scripts/test_reader_narayana_paduka.py
           node scripts/test_reader_additions_browser.mjs
           node scripts/test_reader_level10_browser.mjs
           node scripts/test_reader_level50_browser.mjs
