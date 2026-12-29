@@ -1,0 +1,345 @@
+name: No-publish exact normal Living qualification speed benchmark
+
+on:
+  push:
+    branches: ['test/normal-pr-living-two-private-sysfs-08bfe4b0-29dec']
+    paths: ['.github/workflows/normal-pr-living-speed-qualification.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Verify exact source, normal contracts and actual network isolation
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/normal-pr-living-two-private-sysfs-08bfe4b0-29dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact private normal speed product tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')" = "08bfe4b0b1afbfdc20432c962b1b850aaaa786cf"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/normal-speed-product-index"
+          git read-tree HEAD
+          git update-index --force-remove '.github/workflows/normal-pr-living-speed-qualification.yml'
+          test "$(git write-tree)" = "cb581eb3b6c2b72347b097f28f80e26e9a3a0858"
+          test "$(git rev-parse HEAD:.github/workflows/check.yml)" = "494858bfd5bab3174b781afdfc22c689a31ddf96"
+          test "$(git rev-parse HEAD:scripts/pr_living_qualification.py)" = "bf5e9dcb3db0b583f6a695e8da3f35d4df5fc84a"
+          test "$(git rev-parse HEAD:scripts/run_living_pr_network.sh)" = "07c45ee974057025682489960ac26fbc4179cd0e"
+          test "$(git rev-parse HEAD:scripts/test_pr_living_qualification.py)" = "e1016c1a4c22d0c80e52b44a9ae72670b7788467"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Verify original workflow security and exact normal inventory contracts
+        run: |
+          uv run --offline python scripts/test_workflow_security.py
+          uv run --offline python scripts/test_pr_living_qualification.py
+      - name: Prove actual isolated loopback-only process network before any browser builds
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+        run: bash scripts/run_living_pr_network.sh network-probe
+
+  living-light:
+    name: Approved Living Light build and browser checks (A)
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/normal-pr-living-two-private-sysfs-08bfe4b0-29dec'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      receipt: ${{ steps.living-light-standard.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact private normal speed product tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')" = "08bfe4b0b1afbfdc20432c962b1b850aaaa786cf"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/normal-speed-product-index"
+          git read-tree HEAD
+          git update-index --force-remove '.github/workflows/normal-pr-living-speed-qualification.yml'
+          test "$(git write-tree)" = "cb581eb3b6c2b72347b097f28f80e26e9a3a0858"
+          test "$(git rev-parse HEAD:.github/workflows/check.yml)" = "494858bfd5bab3174b781afdfc22c689a31ddf96"
+          test "$(git rev-parse HEAD:scripts/pr_living_qualification.py)" = "bf5e9dcb3db0b583f6a695e8da3f35d4df5fc84a"
+          test "$(git rev-parse HEAD:scripts/run_living_pr_network.sh)" = "07c45ee974057025682489960ac26fbc4179cd0e"
+          test "$(git rev-parse HEAD:scripts/test_pr_living_qualification.py)" = "e1016c1a4c22d0c80e52b44a9ae72670b7788467"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Verify exact normal qualification inventory and fail-closed receipts
+        run: uv run --offline python scripts/test_pr_living_qualification.py
+      - name: Build exact Living site and qualify original normal commands 1–32
+        id: living-light-standard
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+        run: bash scripts/run_living_pr_network.sh a
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: echo 'The website did not pass this check. Open the failed step above for the build or test output.' >> "$GITHUB_STEP_SUMMARY"
+
+  living-light-continuation:
+    name: Approved Living Light build and browser checks (B)
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/normal-pr-living-two-private-sysfs-08bfe4b0-29dec'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      receipt: ${{ steps.living-light-standard.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact private normal speed product tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')" = "08bfe4b0b1afbfdc20432c962b1b850aaaa786cf"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/normal-speed-product-index"
+          git read-tree HEAD
+          git update-index --force-remove '.github/workflows/normal-pr-living-speed-qualification.yml'
+          test "$(git write-tree)" = "cb581eb3b6c2b72347b097f28f80e26e9a3a0858"
+          test "$(git rev-parse HEAD:.github/workflows/check.yml)" = "494858bfd5bab3174b781afdfc22c689a31ddf96"
+          test "$(git rev-parse HEAD:scripts/pr_living_qualification.py)" = "bf5e9dcb3db0b583f6a695e8da3f35d4df5fc84a"
+          test "$(git rev-parse HEAD:scripts/run_living_pr_network.sh)" = "07c45ee974057025682489960ac26fbc4179cd0e"
+          test "$(git rev-parse HEAD:scripts/test_pr_living_qualification.py)" = "e1016c1a4c22d0c80e52b44a9ae72670b7788467"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Independently build identical Living site and qualify original normal commands 33–91
+        id: living-light-standard
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+        run: bash scripts/run_living_pr_network.sh b
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: echo 'The website did not pass this check. Open the failed step above for the build or test output.' >> "$GITHUB_STEP_SUMMARY"
+
+  living-light-audit:
+    name: Preserve exact historical supplemental Living audit
+    runs-on: ubuntu-24.04
+    needs: [living-light, living-light-continuation]
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'integration/qualified-five-technical-packages' && needs.living-light.result == 'success' && needs.living-light-continuation.result == 'success' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Rebuild and verify exact qualified Living snapshot for historical supplemental audit
+        id: living-light-standard
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+          LIVING_A_RECEIPT: ${{ needs.living-light.outputs.receipt }}
+          LIVING_B_RECEIPT: ${{ needs.living-light-continuation.outputs.receipt }}
+        run: bash scripts/run_living_pr_network.sh special-prepare
+      - name: Verify supplemental audit scope
+        id: responsive-scope
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'integration/qualified-five-technical-packages' && steps.living-light-standard.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$HDC_QA_BASE" = 7a1aac1068c678f4c14bd1afd2a6cd04a4b5c762
+          mkdir -p work/responsive-qa
+          printf 'base=%s\nhead=%s\ncheckout=%s\n' "$HDC_QA_BASE" "$HDC_QA_HEAD" "$GITHUB_SHA" > work/responsive-qa/exact-identity.txt
+      - name: Expanded header widths and ten languages
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_HEADER_WIDTHS: '320,360,375,390,414,430,600,768,820,844,1024,1280,1440,1536,1920,2560'
+          HDC_HEADER_LANGS: 'en,hi,mr,gu,bn,pa,te,kn,ml,ta'
+          HDC_HEADER_SIZES: '0,3'
+          HDC_HEADER_DISPLAY: 'light'
+        run: |
+          set -euo pipefail
+          node scripts/test_compact_header_words_browser.mjs 2>&1 | tee work/responsive-qa/header-light.log
+      - name: Targeted dark header geometry and language
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_HEADER_WIDTHS: '320,390,768,1440'
+          HDC_HEADER_LANGS: 'en,hi,mr,gu,bn,pa,te,kn,ml,ta'
+          HDC_HEADER_SIZES: '0,3'
+          HDC_HEADER_DISPLAY: 'dark'
+        run: |
+          set -euo pipefail
+          node scripts/test_compact_header_words_browser.mjs 2>&1 | tee work/responsive-qa/header-dark.log
+      - name: Expanded responsive accessibility matrix
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_A11Y_WIDTHS: '320,360,375,390,414,430,600,768,820,1024,1280,1440,1536,1920,2560'
+        run: |
+          set -euo pipefail
+          node scripts/test_post_audit_accessibility_browser.mjs 2>&1 | tee work/responsive-qa/accessibility.log
+      - name: Disclosure semantics theme and forced colors
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+          HDC_DISCLOSURE_WIDTHS: '320,390,768,1440'
+          HDC_DISCLOSURE_MODES: 'soft,dark,high,high-soft,forced,forced-dark'
+        run: |
+          set -euo pipefail
+          node scripts/test_disclosure_theme_browser.mjs work/responsive-qa/disclosure 2>&1 | tee work/responsive-qa/disclosure.log
+      - name: Bounded family geometry and landscape reflow
+        if: ${{ !cancelled() && steps.responsive-scope.outcome == 'success' }}
+        shell: bash
+        env:
+          HDC_QA_HEAD: ${{ github.event.pull_request.head.sha }}
+          HDC_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          HDC_QA_FAILURES_DIR: work/responsive-qa/failures
+        run: |
+          set -euo pipefail
+          node scripts/test_responsive_family_geometry_browser.mjs 2>&1 | tee work/responsive-qa/family.log
+      - name: Preserve expanded qualification receipts and failure screenshots
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'integration/qualified-five-technical-packages' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: expanded-responsive-qa-${{ github.sha }}
+          path: work/responsive-qa/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Explain problems in plain language
+        if: failure()
+        shell: bash
+        run: echo 'The website did not pass this check. Open the failed step above for the build or test output.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify historical supplemental tests did not change the approved site
+        if: ${{ always() && steps.living-light-standard.outcome == 'success' }}
+        env:
+          LIVING_A_RECEIPT: ${{ needs.living-light.outputs.receipt }}
+          LIVING_B_RECEIPT: ${{ needs.living-light-continuation.outputs.receipt }}
+        run: python scripts/pr_living_qualification.py special-verify
+
+  verify-no-publish:
+    name: Verify complete isolated normal Living qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [preflight, living-light, living-light-continuation, living-light-audit]
+    if: ${{ always() && github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/normal-pr-living-two-private-sysfs-08bfe4b0-29dec' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact private normal speed product tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')" = "08bfe4b0b1afbfdc20432c962b1b850aaaa786cf"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/normal-speed-product-index"
+          git read-tree HEAD
+          git update-index --force-remove '.github/workflows/normal-pr-living-speed-qualification.yml'
+          test "$(git write-tree)" = "cb581eb3b6c2b72347b097f28f80e26e9a3a0858"
+          test "$(git rev-parse HEAD:.github/workflows/check.yml)" = "494858bfd5bab3174b781afdfc22c689a31ddf96"
+          test "$(git rev-parse HEAD:scripts/pr_living_qualification.py)" = "bf5e9dcb3db0b583f6a695e8da3f35d4df5fc84a"
+          test "$(git rev-parse HEAD:scripts/run_living_pr_network.sh)" = "07c45ee974057025682489960ac26fbc4179cd0e"
+          test "$(git rev-parse HEAD:scripts/test_pr_living_qualification.py)" = "e1016c1a4c22d0c80e52b44a9ae72670b7788467"
+      - name: Require preflight, both exact Living lanes and ordinary historical skip
+        env:
+          PREFLIGHT_RESULT: ${{ needs.preflight.result }}
+          LIVING_A_RESULT: ${{ needs.living-light.result }}
+          LIVING_B_RESULT: ${{ needs.living-light-continuation.result }}
+          SPECIAL_RESULT: ${{ needs.living-light-audit.result }}
+          LIVING_A_RECEIPT: ${{ needs.living-light.outputs.receipt }}
+          LIVING_B_RECEIPT: ${{ needs.living-light-continuation.outputs.receipt }}
+        run: |
+          set -euo pipefail
+          test "$PREFLIGHT_RESULT" = success
+          test "$LIVING_A_RESULT" = success
+          test "$LIVING_B_RESULT" = success
+          test "$SPECIAL_RESULT" = skipped
+          python scripts/pr_living_qualification.py verify
