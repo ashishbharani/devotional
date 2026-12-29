@@ -1,0 +1,121 @@
+name: Signed legal ArrowRight focus and scroll diagnostic (no publish)
+on:
+  push:
+    branches: [test/legal-arrow-focus-signed-328-20261229]
+    paths: [.github/workflows/legal-arrow-focus-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: legal-arrow-focus-signed-328
+  cancel-in-progress: false
+jobs:
+  diagnosis:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/legal-arrow-focus-signed-328-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact production-parent and two test-only additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 9afdba6c7d36ec2c43959c73030c88342a377c8c
+          test "$(git rev-parse HEAD^1^{tree})" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          diff -u <(printf '%s\t%s\n' A .github/workflows/legal-arrow-focus-diagnostic.yml A scripts/test_legal_arrow_focus_diagnostic.mjs | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD:scripts/test_legal_arrow_focus_diagnostic.mjs)" = 63c60b7bd0ad91042bb4be9e67cf6fbb1d496309
+          test "$(git rev-parse HEAD:scripts/test_post_audit_accessibility_browser.mjs)" = dceef7ce1dab3878322574fd2cd34658d2850c5e
+          test "$(git rev-parse HEAD:docs/stylesheets/project-info.css)" = ceb09febb3c5cde417523156ff8d733176f5ca52
+          export GIT_INDEX_FILE="$RUNNER_TEMP/legal-arrow-diagnostic.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/legal-arrow-focus-diagnostic.yml scripts/test_legal_arrow_focus_diagnostic.mjs
+          test "$(git write-tree)" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Exact diagnostic syntax
+        run: node --check scripts/test_legal_arrow_focus_diagnostic.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18129556784
+          run-id: 52484057255
+          github-token: ${{ github.token }}
+          path: work/darshan-baseline-package
+          merge-multiple: true
+      - name: Install and prove patched CPython before metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Verify signed production metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/darshan-baseline-package/manifest.json")
+          digest="a8389b3864f482d9464707e6e8dea1c72e6aed9a0deef161b6cd54962f489f1b"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="9afdba6c7d36ec2c43959c73030c88342a377c8c" and ctx["run"]=="52484057255"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"5d1637990fdf86a9261950337e038752aebde5754055ee9123ff22cf94834590","artifact_id":"18129556784","artifact_digest":"ded57a7a8824b36bec8ca835f78991d8dce99e1a62d5bb9b5d7fc368b5a92e40"})
+          PY
+      - name: Restore and verify exact signed production archive offline
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"a8389b3864f482d9464707e6e8dea1c72e6aed9a0deef161b6cd54962f489f1b")
+          qr.check_archive(arc,"5d1637990fdf86a9261950337e038752aebde5754055ee9123ff22cf94834590")
+          qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+      - name: Targeted actual legal keyboard scrolling on unmodified signed production artifact
+        run: node scripts/test_legal_arrow_focus_diagnostic.mjs work/darshan-baseline-site
+      - name: Reverify exact signed production inventory after every diagnostic profile
+        if: always()
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"a8389b3864f482d9464707e6e8dea1c72e6aed9a0deef161b6cd54962f489f1b")
+          qr.check_archive(arc,"5d1637990fdf86a9261950337e038752aebde5754055ee9123ff22cf94834590")
+          qr.compare_site(dest,manifest)
+          print("PASS exact signed site unchanged after all browser profiles")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-legal-arrow-focus-trace
+          path: work/legal-arrow-signed/aggregate.json
+          retention-days: 1
+          if-no-files-found: warn
