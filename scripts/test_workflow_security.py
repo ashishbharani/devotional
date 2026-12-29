@@ -66,7 +66,9 @@ def check(workflows):
     assert d["jobs"]["verify-public"]["permissions"] == {"contents": "read", "actions": "read"}
     shared = workflows[REUSABLE]
     assert shared["permissions"] == READ_ARTIFACT and set(shared["on"]) == {"workflow_call"}
-    assert set(shared["jobs"]) == {"prepare", "shard-a", "shard-b", "package"}
+    assert set(shared["jobs"]) == {"prepare", "shard-a", "shard-b", "shard-c", "package"}
+    assert shared["jobs"]["package"]["needs"] == ["prepare", "shard-a", "shard-b", "shard-c"]
+    assert all(shared["jobs"][name]["needs"] == "prepare" for name in ("shard-a", "shard-b", "shard-c"))
     assert shared["on"]["workflow_call"]["outputs"]["pages_artifact_name"]["value"] == "${{ jobs.package.outputs.pages_artifact_name }}"
     if QUALIFIER in workflows:
         q = workflows[QUALIFIER]
@@ -86,7 +88,7 @@ assert uses > 0 and checkouts > 0
 # A mutable action tag, a persisted checkout token, or a broader build token must fail.
 mutations = ["moving_tag", "checkout_token", "build_write", "build_pages_read", "remote_reusable",
              "reusable_token", "reusable_write", "reusable_environment", "reusable_dispatch", "reusable_secret",
-             "reusable_deploy"]
+             "reusable_deploy", "missing_shard_c", "missing_shard_c_need", "shard_c_token", "shard_c_write"]
 if QUALIFIER in workflows:
     mutations.extend(["qualifier_guard", "qualifier_trigger"])
 for mutation in mutations:
@@ -116,6 +118,15 @@ for mutation in mutations:
         tampered["deploy.yml"]["jobs"]["build"]["secrets"] = "inherit"
     elif mutation == "reusable_deploy":
         tampered[REUSABLE]["jobs"]["package"]["steps"].append({"uses": "actions/deploy-pages@" + PINS["actions/deploy-pages"]})
+    elif mutation == "missing_shard_c":
+        del tampered[REUSABLE]["jobs"]["shard-c"]
+    elif mutation == "missing_shard_c_need":
+        tampered[REUSABLE]["jobs"]["package"]["needs"].remove("shard-c")
+    elif mutation == "shard_c_token":
+        checkout_c = next(s for s in tampered[REUSABLE]["jobs"]["shard-c"]["steps"] if s.get("uses", "").startswith("actions/checkout@"))
+        checkout_c["with"]["persist-credentials"] = "true"
+    elif mutation == "shard_c_write":
+        tampered[REUSABLE]["jobs"]["shard-c"]["permissions"] = {"contents": "read", "actions": "read", "pages": "write"}
     elif mutation == "qualifier_guard":
         tampered[QUALIFIER]["jobs"]["qualify"]["if"] = "always()"
     else:

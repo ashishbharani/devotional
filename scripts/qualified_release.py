@@ -95,7 +95,7 @@ COMMANDS = (
     "node scripts/test_reader_listen_browser.mjs",
     "node scripts/test_dhc_practice_companions.mjs",
 )
-SHARDS = {"a": (0, 39), "b": (39, 78)}
+SHARDS = {"a": (0, 15), "b": (15, 49), "c": (49, 78)}
 HEX = re.compile(r"[0-9a-f]{64}")
 SHA = re.compile(r"[0-9a-f]{40}")
 NUMBER = re.compile(r"[1-9][0-9]*")
@@ -276,7 +276,7 @@ def command_ids(shard):
     return list(range(start + 1, end + 1))
 
 def run_tests(shard, receipt_path):
-    require(len(COMMANDS) == len(set(COMMANDS)) == 78 and command_ids("a") + command_ids("b") == list(range(1, 79)), "Production command inventory drift")
+    require(len(COMMANDS) == len(set(COMMANDS)) == 78 and command_ids("a") + command_ids("b") + command_ids("c") == list(range(1, 79)), "Production command inventory drift")
     completed = []
     started = time.monotonic()
     for number in command_ids(shard):
@@ -297,8 +297,10 @@ def record_shard(shard, path, ctx, identity):
     require(json.loads(path.read_text(encoding="utf-8")) == expected, "Missing or incorrect test-command receipt")
     output("receipt", canonical(shard_receipt(shard, ctx, identity)))
 
-def validate_receipts(a, b, ctx, identity):
-    require(json.loads(a) == shard_receipt("a", ctx, identity) and json.loads(b) == shard_receipt("b", ctx, identity),
+def validate_receipts(a, b, c, ctx, identity):
+    require(json.loads(a) == shard_receipt("a", ctx, identity)
+            and json.loads(b) == shard_receipt("b", ctx, identity)
+            and json.loads(c) == shard_receipt("c", ctx, identity),
             "Missing, mismatched or incomplete shard receipt")
 
 def main():
@@ -332,8 +334,8 @@ def main():
         if args.mode == "metadata":
             fetch_metadata(ctx, identity)
         elif args.mode == "verify-receipts":
-            validate_receipts(os.environ["SHARD_A_RECEIPT"], os.environ["SHARD_B_RECEIPT"], ctx, identity)
-            print("Both disjoint 39-command shard receipts bound to identical artifact")
+            validate_receipts(os.environ["SHARD_A_RECEIPT"], os.environ["SHARD_B_RECEIPT"], os.environ["SHARD_C_RECEIPT"], ctx, identity)
+            print("All three disjoint 15/34/29-command shard receipts bound to identical artifact")
         elif args.mode == "record-shard":
             record_shard(args.shard, args.receipt, ctx, identity)
         else:
