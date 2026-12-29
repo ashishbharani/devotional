@@ -1,0 +1,125 @@
+name: Exact isolated strict safer location search (no publication)
+on:
+  push:
+    branches: ['test/phase1-geocoder-strict-9afdba6-20261229-room-aware']
+    paths: ['.github/workflows/phase1-geocoder-strict.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-geocoder-strict-9afdba6-20261229-room-aware'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact scoped product and private test-only wrapper
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 9afdba6c7d36ec2c43959c73030c88342a377c8c
+          test "$(git rev-parse HEAD^^{tree})" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/geocoder-scope.txt"
+          printf '%s\n' docs/assets/panchang/location-search.json docs/assets/panchang/location-controls.mjs LOCATION_DATA.md hooks/generate.py scripts/test_location_workflow_browser.mjs scripts/geocoder_qualification_metadata.py scripts/geocoder_qualification_extract.py scripts/test_geocoder_strict_inventory.py scripts/test_geocoder_strict_browser.mjs .github/workflows/phase1-geocoder-strict.yml | LC_ALL=C sort | diff - "$RUNNER_TEMP/geocoder-scope.txt"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 5
+          test "$(git rev-parse HEAD^:docs/assets/panchang/location-search.json)" = 76bf60fbb4679cd26975a091450d3b9e590fd8b3
+          test "$(git rev-parse HEAD^:docs/assets/panchang/location-controls.mjs)" = b80d30b6c8a8f59deb51570a4e127ea592645ece
+          test "$(git rev-parse HEAD^:LOCATION_DATA.md)" = fcd96e7a7ffad7afc6225fdd57ef701f8f889aaa
+          test "$(git rev-parse HEAD^:hooks/generate.py)" = 87b2ec873618d55d45968508fdcee55ca0943abd
+          test "$(git rev-parse HEAD^:scripts/test_location_workflow_browser.mjs)" = 9e7fd7de5b73bf2df4a1badca1d7f0492fe5fa90
+          test "$(git hash-object docs/assets/panchang/location-search.json)" = 6aa0402d70d307d9879aaef0182031c1dc7cf931
+          test "$(git hash-object docs/assets/panchang/location-controls.mjs)" = a21d38ea3787f2a70bc8db3ad5bfe9c31f31469a
+          test "$(git hash-object LOCATION_DATA.md)" = d56203a4272415fc5dd72bf11f73b3b29951d707
+          test "$(git hash-object hooks/generate.py)" = 07c0be6ae08a325d634a707de96d5744333c7008
+          test "$(git hash-object scripts/test_location_workflow_browser.mjs)" = 868495f37585bac1741455cb8a609b3007badd5e
+          test "$(git hash-object scripts/geocoder_qualification_metadata.py)" = d0fffb90b5a5c900480a17b850305bb22fc890ce
+          test "$(git hash-object scripts/geocoder_qualification_extract.py)" = a6254c002256831ec4beba8301d1d8b52b3dcb9e
+          test "$(git hash-object scripts/test_geocoder_strict_inventory.py)" = 208111c040d16ed380999841c74b85dbeaa092b3
+          test "$(git hash-object scripts/test_geocoder_strict_browser.mjs)" = a91ca791d77ff07ff48522fe619532cba3495087
+          GIT_INDEX_FILE="$RUNNER_TEMP/geocoder-product.index" git read-tree HEAD
+          GIT_INDEX_FILE="$RUNNER_TEMP/geocoder-product.index" git update-index --force-remove -- scripts/geocoder_qualification_metadata.py scripts/geocoder_qualification_extract.py scripts/test_geocoder_strict_inventory.py scripts/test_geocoder_strict_browser.mjs .github/workflows/phase1-geocoder-strict.yml
+          test "$(GIT_INDEX_FILE="$RUNNER_TEMP/geocoder-product.index" git write-tree)" = c2f6cc5f5e034d66d5a0aea13bd1bde507f76104
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git hash-object uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Pinned patched HTTP runtime before credentials
+        run: |
+          uv run --no-project --python 3.14.11 python --version
+          uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+      - name: Verify exact previously deployed attempt 2 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/geocoder_qualification_metadata.py . "$RUNNER_TEMP/geocoder-metadata.json"
+          curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 240 -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" --output "$RUNNER_TEMP/geocoder-outer.zip" "https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/18130963958/zip"
+          echo "ee743fc7dd7086cc13e93b06df648bbf505a6634a9ead3cdc984cce3b14decc7  $RUNNER_TEMP/geocoder-outer.zip" | sha256sum -c -
+      - name: Restore only exact nonmedia baseline; no credentials
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/geocoder_qualification_extract.py "$RUNNER_TEMP/geocoder-outer.zip" "$RUNNER_TEMP/geocoder-metadata.json" "$RUNNER_TEMP/geocoder-replay"
+          echo "HDC_CSP_SITE=$RUNNER_TEMP/geocoder-replay/site" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY=$RUNNER_TEMP/geocoder-replay/normalized-manifest.json" >> "$GITHUB_ENV"
+          echo "HDC_CSP_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/geocoder-replay/normalized-manifest.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          chmod -R a-w "$RUNNER_TEMP/geocoder-replay/site"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Existing exact source location and astronomy tests
+        run: |
+          node scripts/test_location_controls.mjs
+          node scripts/test_location_settings.mjs
+          node scripts/test_panchang.mjs
+          node scripts/test_ephemeris.mjs
+      - name: One actual strict production-profile Living Light build
+        env:
+          SITE_URL: https://ashishbharani.github.io/devotional/
+          HDC_PRACTICE_PREVIEW: '1'
+          HDC_LIVING_FESTIVAL_RELEASE: '1'
+          HDC_LAZY_MATERIAL_SEARCH: '1'
+          HDC_CINEMATIC_REVIEW: '1'
+          HDC_READER_ADDITIONS: '1'
+          HDC_ROUND1_PREVIEW: '1'
+          HDC_ROUND2_PREVIEW: '1'
+          HDC_ROUND3_PREVIEW: '1'
+          HDC_LEARNING_PATHS_PREVIEW: '1'
+        run: |
+          set -euo pipefail
+          uv run --locked mkdocs build --strict
+          python scripts/install_living_light.py site
+          uv run --locked python scripts/check_internal_refs.py site
+          uv run --locked python scripts/test_protected_catalogue_links.py
+          uv run --locked python scripts/check_public_boundary.py site
+      - name: Every generated file compared to exact live baseline
+        run: |
+          set -euo pipefail
+          python scripts/test_geocoder_strict_inventory.py "$RUNNER_TEMP/geocoder-replay" site "$RUNNER_TEMP/geocoder-candidate.json"
+          echo "HDC_CANDIDATE_INVENTORY=$RUNNER_TEMP/geocoder-candidate.json" >> "$GITHUB_ENV"
+      - name: Actual strict generated location and exact signed worker upgrade/rollback tests
+        run: node scripts/test_geocoder_strict_browser.mjs
+      - name: Prove immutable generated inventory after browser, including failure
+        if: always() && env.HDC_CANDIDATE_INVENTORY != ''
+        run: |
+          python scripts/test_geocoder_strict_inventory.py "$RUNNER_TEMP/geocoder-replay" site "$RUNNER_TEMP/geocoder-candidate-after.json"
+          cmp "$RUNNER_TEMP/geocoder-candidate-after.json" "$HDC_CANDIDATE_INVENTORY"
+      - name: Upload only bounded synthetic diagnostics
+        if: always() && env.HDC_CANDIDATE_INVENTORY != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: geocoder-strict-qualification
+          path: work/geocoder-strict-qualification.json
+          retention-days: 1
+          if-no-files-found: error
+      - run: echo "QUALIFICATION only; no provider calls, production changes or publication"
