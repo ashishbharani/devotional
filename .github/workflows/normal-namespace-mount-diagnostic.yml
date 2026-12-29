@@ -1,0 +1,34 @@
+name: No-publish synthetic namespace mount diagnostic
+
+on:
+  push:
+    branches: ['test/normal-namespace-mount-diagnostic-08bfe4b0-29dec']
+    paths: ['.github/workflows/normal-namespace-mount-diagnostic.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  namespace-only:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/normal-namespace-mount-diagnostic-08bfe4b0-29dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify source-only exact synthetic diagnostic scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git cat-file -p HEAD | sed -n '/^$/q; s/^parent //p')" = "08bfe4b0b1afbfdc20432c962b1b850aaaa786cf"
+          test "$(git rev-parse HEAD:scripts/test_normal_namespace_mount_diagnostic.py)" = "dd28177887ff5e77d67eca67d0f4f1584e21c61a"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/namespace-diagnostic-product-index"
+          git read-tree HEAD
+          git update-index --force-remove '.github/workflows/normal-namespace-mount-diagnostic.yml' 'scripts/test_normal_namespace_mount_diagnostic.py'
+          test "$(git write-tree)" = "cfa3733775533df32e8cf794c8c72645ecbed260"
+      - name: Diagnose network and private sysfs mount visibility using synthetic local witnesses only
+        run: python3 scripts/test_normal_namespace_mount_diagnostic.py
