@@ -108,6 +108,17 @@ try {
     process.exit(0);
   }
   await checkCatalogueControls();
+  if (process.env.HDC_NAV_LIVING_PAGER_ONLY === "1") {
+    // Living Light Home has its own qualified navigation; the unchanged
+    // standard Material Home/navigation suite runs on the strict base-grade
+    // profile separately. Exercise every canonical pager assertion here too.
+    const livingPager = await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
+    try { await checkCanonicalPager(livingPager); }
+    finally { await livingPager.close(); }
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+    process.exit(0);
+  }
   for (const width of [320,360,390,414,768,1024,1280,1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -375,6 +386,13 @@ try {
   await page.locator('.md-search__input').fill('Hanuman');
   await page.waitForFunction(() => document.querySelectorAll('.md-search-result__item').length > 0);
   console.log(`PASS all navigation routes, nested refresh, active states, ${edition.category_count} category links, work and global search`);
+  await checkCanonicalPager(page);
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
+
+async function checkCanonicalPager(page) {
   const places = JSON.parse(await readFile(path.join(site, 'assets/works-index.json'), 'utf8')).places;
   const first = places[0][0], last = places.at(-1)[0];
   const middle = places.find((entry, i) => i && entry[0].split('#')[0] === places[i - 1][0].split('#')[0]);
@@ -501,9 +519,6 @@ try {
   await nativeTop.waitForFunction(()=>scrollY<=1);
   await nativeTop.close();
   console.log('PASS delegated Back-to-top: retained route, keyboard, motion, focus and native no-JavaScript link');
-} finally {
-  await browser.close();
-  await new Promise(resolve => server.close(resolve));
 }
 
 async function assertEventuallyHref(control, expected) {
@@ -521,9 +536,57 @@ async function checkCatalogueControls() {
     try {
       const page = await context.newPage();
       await page.goto(base + category);
-      const forms = page.getByRole('navigation', {name: /^Forms of Ganesha$/i});
-      const links = forms.getByRole('link');
-      assert.ok(await links.count() > 10, 'actual Ganesha catalogue forms');
+      async function revealGaneshaForms() {
+        // hooks/generate.py::page_category uses round1_preview_enabled().
+        // Standard production base-grade does not enable Round 1, so forms
+        // are intentionally direct visible links; the full Living profile
+        // enables the deity browser and requires native closed disclosures.
+        if (process.env.HDC_NAV_LIVING_PAGER_ONLY !== "1") {
+          assert.equal(await page.locator('[data-deity-grid="category"]').count(), 0, 'standard base-grade direct catalogue profile');
+          assert.equal(await page.locator('details.dhc-deity-disclosure').count(), 0);
+          const forms = page.getByRole('navigation', {name: /^Forms of Ganesha$/i});
+          assert.equal(await forms.count(), 1);
+          const links = forms.getByRole('link');
+          assert.ok(await links.count() > 10, 'actual Ganesha catalogue forms');
+          return links;
+        }
+        const grid = page.locator('[data-deity-grid="category"]');
+        const retainedForms = page.getByRole('navigation', {name: /^Forms of Ganesha$/i, includeHidden: true});
+        await retainedForms.waitFor({state: 'attached'});
+        assert.equal(await retainedForms.count(), 1, 'one exact Ganesha forms navigation in real catalogue DOM');
+        const card = grid.locator(':scope > [data-gallery-name]').filter({has: retainedForms});
+        assert.equal(await card.count(), 1, 'one exact Ganesha disclosure card');
+        const disclosure = card.locator('details.dhc-deity-disclosure'), summary = disclosure.locator('summary.dhc-deity-summary');
+        assert.equal(await disclosure.count(), 1);
+        assert.equal(await disclosure.evaluate(el => el.open), false, 'initial native disclosure remains closed');
+        assert.ok(!await retainedForms.isVisible(), 'Ganesha form links are not exposed before disclosure');
+        if (javaScriptEnabled) {
+          const filter = page.locator('.dhc-deity-filter-disclosure');
+          if (!await filter.evaluate(el => el.open)) await filter.locator('summary').press('Enter');
+          const search = filter.locator('[data-gallery-search]');
+          await search.waitFor({state: 'visible'});
+          await search.fill('Ganesha');
+        }
+        await card.waitFor({state: 'visible'});
+        await summary.press('Enter');
+        assert.equal(await disclosure.evaluate(el => el.open), true, 'native keyboard opens actual Ganesha card');
+        const forms = card.getByRole('navigation', {name: /^Forms of Ganesha$/i});
+        await forms.waitFor({state: 'visible'});
+        assert.equal(await forms.count(), 1);
+        const links = forms.getByRole('link');
+        assert.ok(await links.count() > 10, 'actual Ganesha catalogue forms');
+        // Independently exercise native activation via pointer, including no-JS.
+        await summary.click();
+        assert.equal(await disclosure.evaluate(el => el.open), false);
+        assert.ok(!await forms.isVisible());
+        await summary.click();
+        assert.equal(await disclosure.evaluate(el => el.open), true);
+        await forms.waitFor({state: 'visible'});
+        assert.ok(await links.count() > 10, 'all exact Ganesha links survive native pointer reopen');
+        return links;
+      }
+      const links = await revealGaneshaForms();
+      const originalHrefs = await links.evaluateAll(es => es.map(el => el.href));
       const sample = links.first();
       if (dark) await page.locator('body').evaluate(el => el.setAttribute('data-md-color-scheme', 'abp-dark'));
       for (const control of (await links.all()).slice(0, 12)) {
@@ -548,7 +611,10 @@ async function checkCatalogueControls() {
       assert.ok(metric[0] >= 0 && metric[1] <= width + 1 && metric[2] <= metric[3] + 1 &&
         metric[4] <= metric[5] + 1, `Indic label fits without clipping at ${width}: ${metric}`);
       await page.reload();
-      await witnessRoute(page,href,()=>sample.press('Enter'));
+      const reloadedLinks = await revealGaneshaForms();
+      assert.deepEqual(await reloadedLinks.evaluateAll(es => es.map(el => el.href)), originalHrefs, 'native reveal after reload preserves every original Ganesha form href and count');
+      assert.equal(await reloadedLinks.first().evaluate(el => el.href), href, 'same original Ganesha form href after reload');
+      await witnessRoute(page,href,()=>reloadedLinks.first().press('Enter'));
       const fragment = decodeURIComponent(new URL(href).hash.slice(1));
       assert.ok(await page.evaluate(id => !!document.getElementById(id), fragment),
         'keyboard reaches the original exact form anchor');

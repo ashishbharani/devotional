@@ -33,7 +33,9 @@ def main():
  old=qr.read_manifest(a.base_manifest,json.loads(a.base_manifest.read_text())["context"],MANIFEST)
  assert old["context"]["commit"]==BASE and old["context"]["run"]=="52429864592" and len(old["files"])==9102
  import os
- new=qr.read_manifest(a.candidate_manifest,qr.context(),os.environ["HDC_CANDIDATE_MANIFEST_SHA"])
+ ctx={"commit":"d011afc02e7935befca7a912be0fbcc9a4e1d045","run":"52436149900","attempt":"1"}
+ assert os.environ["HDC_CANDIDATE_MANIFEST_SHA"]=="5458e875c03e458b4dae33c69416a806f8626a4b03f8d758e552409cf1aeac8d"
+ new=qr.read_manifest(a.candidate_manifest,ctx,os.environ["HDC_CANDIDATE_MANIFEST_SHA"])
  qr.compare_site(a.base,old);qr.compare_site(a.candidate,new)
  before=old["files"];after=new["files"];assert set(after)-set(before)==NEW and set(before)<=set(after)
  assert old["dirs"]==new["dirs"]

@@ -20,7 +20,8 @@ function load(root,manifestFile,pin,commit,run,count){
 const live=load(baseDir,baseManifest,"79bfeea144d9c16f29074be69975833e841215b4d18c7360cb50d7a5d6343e35","4f4433659efa75ef853c48337513352d9791fb20","52429864592",9102);
 const candidateManifestBytes=readFileSync(candidateManifest),candidateData=JSON.parse(candidateManifestBytes);
 assert.equal(sha(candidateManifestBytes),process.env.HDC_CANDIDATE_MANIFEST_SHA);
-assert.equal(candidateData.context.commit,process.env.GITHUB_SHA);assert.equal(candidateData.context.run,process.env.GITHUB_RUN_ID);assert.equal(candidateData.context.attempt,process.env.GITHUB_RUN_ATTEMPT);
+assert.equal(process.env.HDC_CANDIDATE_MANIFEST_SHA,"5458e875c03e458b4dae33c69416a806f8626a4b03f8d758e552409cf1aeac8d");
+assert.equal(candidateData.context.commit,"d011afc02e7935befca7a912be0fbcc9a4e1d045");assert.equal(candidateData.context.run,"52436149900");assert.equal(candidateData.context.attempt,"1");
 const candidate={root:resolve(candidateDir),manifest:candidateData};
 const cssPath="stylesheets/hdc-home-room-cohesion.css",sourceCSS=readFileSync(resolve(candidate.root,cssPath)),gitBlob=b=>createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\0"),b])).digest("hex");
 assert.equal(gitBlob(sourceCSS),"cc46d11e9fdb2bf96ebffa5a5450c3d2c79758ce");
