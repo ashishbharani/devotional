@@ -312,7 +312,7 @@ offerButton.onclick=()=>{
  if(offeringActive&&now-latestFlowerStart<560)return;
  const show=!document.hidden&&currentRoom==='darshan'&&!root.matches('[data-still],[data-gentle-motion]');
  if(show){latestFlowerStart=now;revealShrine();shower();}
- words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
+ words.textContent=show?'Flowers falling (15 sec).':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();

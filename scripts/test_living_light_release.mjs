@@ -52,7 +52,7 @@ for(const route of auditTocRoutes)assert(tocRoutes.has(resolve(build,route,"inde
 assert(auditHtml>=6771,"entire existing HTML route inventory retained");
 const baseMeta = '<meta name="referrer" content="strict-origin-when-cross-origin">';
 const ordinaryCsp = "base-uri 'self'; object-src 'none'; form-action 'self'";
-const studioCsp = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'";
+const studioCsp = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss='; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'";
 for(const [route,policy] of [["assets/scripture-companion/recitation-studio.html",studioCsp],["full-site-tools.html",ordinaryCsp]]){
   const html=readFileSync(resolve(build,route),"utf8");
   const exactCsp = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
