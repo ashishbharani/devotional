@@ -93,12 +93,12 @@ html[data-living-light-home] #darshan > .atlas-room-shell{visibility:hidden!impo
    Keep one scroll offset, not fixed room margins plus measured root padding.
    Short/large-text viewports retain every control in normal document flow. */
 html[data-living-light-home][data-hdc-home-header-measured]{scroll-padding-block-start:var(--hdc-home-header-space,8px)}
-html[data-living-light-home][data-hdc-home-header-measured] :is(#main,#main section[id],#darshan,#path-choices,#preview-verse){scroll-margin-block-start:0}
+html[data-living-light-home][data-hdc-home-header-measured] :is(#main,#main section[id],#path-choices,#preview-verse){scroll-margin-block-start:0}
 html[data-living-light-home][data-hdc-home-header-flow] header.taskbar{position:relative}
 /* Safe fallback if script is unavailable or cannot measure a narrow header. */
 @media(max-width:620px){
  html[data-living-light-home]:not([data-hdc-home-header-measured]) header.taskbar{position:relative}
- html[data-living-light-home]:not([data-hdc-home-header-measured]) :is(#main,#main section[id],#darshan,#path-choices,#preview-verse){scroll-margin-block-start:8px}
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) :is(#main,#main section[id],#path-choices,#preview-verse){scroll-margin-block-start:8px}
 }
 
 /* Retain the existing raised tab materials and icons. Allow the anonymous
@@ -145,4 +145,16 @@ html[data-living-light-home][data-hdc-home-header-stack] header.taskbar nav.tabs
  html[data-living-light-home][data-tone]:not([data-clear]) :is(#find,#library,#panchang) .gallery.panorama .feature-art.panorama-picture img{
   aspect-ratio:auto 3 / 2;
  }
+}
+
+/* Preserve the original Darshan native fragment entrance at page top.
+   Root padding now supplies the measured clearance; retain only the
+   residual of the former dedicated 16rem margin, never both full offsets.
+   Other room anchors stay unchanged; restore the old dedicated native margin
+   when the Home measurement is unavailable. */
+html[data-living-light-home][data-hdc-home-header-measured] #darshan{
+ scroll-margin-block-start:max(0px,calc(16rem - var(--hdc-home-header-space,8px)));
+}
+html[data-living-light-home]:not([data-hdc-home-header-measured]) #darshan{
+ scroll-margin-block-start:16rem;
 }
