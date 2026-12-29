@@ -53,6 +53,48 @@ async function query(page) {
   return result;
 }
 try {
+  // A first native fragment previously caused a second Material document
+  // injection, stealing focus before the next trusted keyboard action.
+  // The local server already maps sitemap canonical URLs to this exact origin.
+  const seasonRoute=base+'tools/seasonal-practice/';
+  const seasonalState=async p=>p.evaluate(()=>({same:window.__seasonArticle===document.querySelector('main article'),origin:performance.timeOrigin,hash:location.hash,active:document.activeElement?.id||null,length:history.length,pop:window.__seasonPop,documents:window.__seasonDocs}));
+  const markSeason=async p=>p.evaluate(()=>{window.__seasonArticle=document.querySelector('main article');window.__seasonPop=0;window.__seasonDocs=0;if(!window.__seasonMarkInstalled){window.__seasonMarkInstalled=true;window.addEventListener('popstate',()=>window.__seasonPop++);window.document$?.subscribe(()=>window.__seasonDocs++);}});
+  const seasonLink=(p,id)=>p.getByRole('navigation',{name:'Jump to a season'}).getByRole('link',{name:new RegExp('^'+id+' ·','i')});
+  async function jumpSeason(p,id,pointer=false){
+    const link=seasonLink(p,id);
+    assert.equal(new URL(await link.getAttribute('href'),p.url()).hash,'#'+id);
+    const start=await seasonalState(p);
+    if(pointer)await link.click();else{await link.focus();assert(await link.evaluate(e=>e===document.activeElement));await p.keyboard.press('Enter');}
+    await p.waitForURL(u=>u.hash==='#'+id,{waitUntil:'commit',timeout:4000});
+    await p.waitForFunction(id=>document.activeElement===document.querySelector('main article h2#'+CSS.escape(id))&&document.activeElement.isConnected,id,{timeout:4000});
+    const end=await seasonalState(p);assert(end.same);assert.equal(end.origin,start.origin);
+    assert.equal(end.hash,'#'+id);assert.equal(end.active,id);assert.equal(end.length,start.length+1);assert.equal(end.pop,start.pop+1);assert.equal(end.documents,start.documents);
+    assert(await p.locator('h2#'+id).evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight;}));
+  }
+  for(const held of [true,false]){
+    const c=await context({viewport:{width:1440,height:850},serviceWorkers:'block'}),p=await c.newPage();
+    let release,started,pending,timer;const gate=new Promise(r=>release=r),first=new Promise(r=>started=r);
+    const sitemap=base+'sitemap.xml';
+    const handler=route=>{pending=(async()=>{started();await gate;await route.continue();})();return pending;};
+    try{
+      if(held)await p.route(sitemap,handler,{times:1});
+      const ready=p.waitForResponse(r=>r.url()===sitemap);
+      await p.goto(seasonRoute,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!!window.document$);
+      if(held){try{await Promise.race([first,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('held sitemap request absent')),10000);})]);}finally{clearTimeout(timer);}}
+      else{assert((await ready).ok());await p.waitForFunction(url=>performance.getEntriesByType('resource').some(e=>e.name===url&&e.responseEnd>0),sitemap);}
+      await markSeason(p);await jumpSeason(p,'shishira');
+      if(held){const link=seasonLink(p,'vasanta');await link.focus();assert(await link.evaluate(e=>e===document.activeElement));const before=await seasonalState(p);release();if(pending)await pending;assert((await ready).ok());await p.waitForFunction(url=>performance.getEntriesByType('resource').some(e=>e.name===url&&e.responseEnd>0),sitemap);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const after=await seasonalState(p);assert(after.same);assert.equal(after.pop,before.pop);assert.equal(after.documents,before.documents);assert(await link.evaluate(e=>e===document.activeElement));}
+      await jumpSeason(p,'vasanta');await jumpSeason(p,'grishma',true);
+      const origin=await p.evaluate(()=>performance.timeOrigin);await p.goBack();await p.waitForURL(u=>u.hash==='#vasanta');await p.goForward();await p.waitForURL(u=>u.hash==='#grishma');assert((await seasonalState(p)).same);assert.equal(await p.evaluate(()=>performance.timeOrigin),origin);
+      // Real normalized-sitemap instant cross-page injection, neither a full
+      // reload nor same-page hash event. Then another native jump on the
+      // injected seasonal document proves the mixed history path.
+      await p.getByRole('link',{name:/published puja time references/}).press('Enter');await p.waitForURL(base+'panchang/');await p.getByRole('link',{name:'Read festival stories and regional traditions'}).waitFor();assert.equal(await p.evaluate(()=>performance.timeOrigin),origin);assert(!(await seasonalState(p)).same);
+      await p.getByRole('link',{name:'Read festival stories and regional traditions'}).press('Enter');await p.waitForURL(seasonRoute+'#festival-journeys');await p.locator('h2#festival-journeys').waitFor({state:'visible'});assert.equal(await p.evaluate(()=>performance.timeOrigin),origin);
+      await markSeason(p);await jumpSeason(p,'hemanta');await jumpSeason(p,'sharada');
+      console.log('PASS seeded Material native fragments, exact focus/history and true instant cross-page',held?'cold held sitemap':'ready sitemap');
+    }finally{release();if(pending)await pending;await c.close();}
+  }
   const guest = await context({serviceWorkers:'block'});
   const page = await guest.newPage();
   const requests = [];

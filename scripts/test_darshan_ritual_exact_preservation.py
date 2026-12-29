@@ -1,0 +1,133 @@
+"""Generated Darshan repair exact preservation, no broad byte ignores."""
+from pathlib import Path
+import gzip, hashlib, re, sys
+a,b=(Path(p) for p in sys.argv[1:3])
+def inventory(root):
+    return {p.relative_to(root).as_posix():p for p in root.rglob("*") if p.is_file()}
+def git_blob(raw):
+    return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def once(data,old,new,label):
+    assert data.count(old)==1,label
+    return data.replace(old,new,1)
+old,new=inventory(a),inventory(b)
+old_bundle="assets/javascripts/bundle.hdc-lazy-ba99cc3802519483.min.js"
+new_bundle="assets/javascripts/bundle.hdc-lazy-f37143d36c780734.min.js"
+assert set(old)-set(new)=={old_bundle} and set(new)-set(old)=={new_bundle},(set(old)-set(new),set(new)-set(old))
+old_bundle_bytes=old[old_bundle].read_bytes()
+new_bundle_bytes=new[new_bundle].read_bytes()
+assert len(old_bundle_bytes)==114372 and hashlib.sha256(old_bundle_bytes).hexdigest()=="ba99cc3802519483be6366b9fa2f58007ab25939a3e1bfed4cf504bbfea32320"
+assert hashlib.sha256(new_bundle_bytes).hexdigest()=="f37143d36c780734301dc78a8186b7287e69097194f5cb327c53a6a9cd5d3dc4"
+sys.path.insert(0,str(Path.cwd()))
+from hooks.material_search_loading import prepare,UPSTREAM,NAVIGATION_PATCH
+# Exactly the reviewed two native-fragment changes to the signed lazy bundle.
+patched=old_bundle_bytes
+assert len(NAVIGATION_PATCH)==2
+for before,after in NAVIGATION_PATCH:
+    patched=once(patched,before,after,"Exact Material native fragment patch")
+assert patched==new_bundle_bytes
+upstream=old[UPSTREAM].read_bytes()
+assert upstream==new[UPSTREAM].read_bytes()
+assert prepare(upstream,lazy=True)==(Path(new_bundle).name,new_bundle_bytes)
+bundle_delta=len(new_bundle_bytes)-len(old_bundle_bytes)
+worker_old,worker_new=old["sw.js"].read_bytes(),new["sw.js"].read_bytes()
+pattern=br'const VERSION = "([0-9a-f]{12})";'
+ov,nv=re.findall(pattern,worker_old),re.findall(pattern,worker_new)
+assert len(ov)==len(nv)==1 and ov[0]!=nv[0]
+expected_worker=once(worker_old,b'const VERSION = "'+ov[0]+b'";',b'const VERSION = "'+nv[0]+b'";',"Worker version")
+expected_worker=once(expected_worker,old_bundle.encode(),new_bundle.encode(),"Worker content-addressed Material shell migration")
+assert expected_worker==worker_new
+old_stamp=b'<meta name="hdc-reader-release" content="'+ov[0]+b'">'
+new_stamp=b'<meta name="hdc-reader-release" content="'+nv[0]+b'">'
+chooser=b'<div class="shared-view"><a class="action" id="darshan-artwork" href="./tools/art-gallery/">Choose deity</a></div>'
+prayer=b'<div class="shared-view"><a class="action" href="./categories/01-deities-sub-deities-and-divine-forms/ganesha/">Ganesha prayers</a></div>'
+link=b'<a class="darshan-artwork-link" id="darshan-artwork" href="./tools/art-gallery/">Other deity artworks</a>'
+assert new_stamp not in old["index.html"].read_bytes() and old_stamp not in new["index.html"].read_bytes()
+payloads={
+    "javascripts/living-light-ritual.js":("9a2192f03e09f5988b2a7ff767785356d7ddf1b4","1677b153e2b1851de74915dba5b71e0755a87871"),
+    "stylesheets/hdc-darshan-artwork.css":("914fde10ce91b195ad9f3185c675da2b89d533be","ed046eaca311009d5f5fe1b3545303fad49c1e51"),
+    "assets/scripture-companion/recitation-studio.html":("e059ab2ae57c972179065f503b9041e2d0fd77a0","eca052f4d0e7a2c1672c1cb60c7b81ebddf7990f"),
+}
+stamps=0
+nav_references=0
+checked=set()
+gzip_changed=[]
+for path in sorted(old):
+    if path==old_bundle:
+        continue
+    x,y=old[path].read_bytes(),new[path].read_bytes()
+    if path=="sw.js":
+        continue
+    if path in payloads:
+        assert (git_blob(x),git_blob(y))==payloads[path],path
+        assert y==Path("docs",path).read_bytes(),path
+        if path=="javascripts/living-light-ritual.js":
+            assert once(x,b"show?'A 15-second flower offering falls around the shrine.'",b"show?'Flowers falling (15 sec).'","Only active status copy")==y
+
+        if path=="assets/scripture-companion/recitation-studio.html":
+            sri=b"sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss="
+            z=once(x,b"script-src 'self';",b"script-src '"+sri+b"';","Recitation exact CSP script source")
+            z=once(z,b'<script src="../../javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js">',b'<script src="../../javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js" integrity="'+sri+b'">',"Recitation exact SRI")
+            assert z==y and len(y)-len(x)==111
+            import base64
+            assert sri==b"sha256-"+base64.b64encode(hashlib.sha256(new["javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js"].read_bytes()).digest())
+        checked.add(path)
+        continue
+    if path=="index.html":
+        x=once(x,chooser,b"","Removal of exact redundant chooser")
+        x=once(x,prayer,prayer[:-6]+link+b"</div>","Precise quiet chooser in existing prayer row")
+        status=b'<span class="status" id="diya-status" role="status"></span>'
+        reserve=b'<span class="darshan-status-reserve" aria-hidden="true">The flower offering is complete.</span>'
+        x=once(x,status,b'<div class="darshan-status-slot">'+status+reserve+b'</div>','Exact intrinsic status sizing sibling')
+        assert len(x)==189733 and hashlib.sha256(x).hexdigest()=="9e606ff4e32dfebda6916b59e411442e1e54c17a671ab6a44c9b2bbeafff7da2"
+    if path.endswith(".html"):
+        old_name=Path(old_bundle).name.encode()
+        new_name=Path(new_bundle).name.encode()
+        script_pattern=rb'(<script src="[^"<>]*?assets/javascripts/)'+re.escape(old_name)+rb'("></script>)'
+        expected_refs=x.count(old_name)
+        assert x.count(new_name)==0 and y.count(old_name)==0,path
+        x,count=re.subn(script_pattern,lambda m:m[1]+new_name+m[2],x)
+        assert count==expected_refs==y.count(new_name),(path,count,expected_refs)
+        nav_references+=count
+        if old_stamp in x:
+            assert x.count(old_stamp)==y.count(new_stamp)==1,path
+            x=once(x,old_stamp,new_stamp,path)
+            stamps+=1
+        else:
+            assert new_stamp not in y,path
+        assert old_stamp not in y,path
+    if x!=y:
+        assert path=="sitemap.xml.gz" and gzip.decompress(x)==gzip.decompress(y),path
+        gzip_changed.append(path)
+assert checked==set(payloads)
+assert stamps==3428,stamps
+assert nav_references>0,nav_references
+print('PASS exact Material native fragment generated bundle/reference migration',nav_references,bundle_delta)
+assert old["assets/stylesheet-bundle.json"].read_bytes()==new["assets/stylesheet-bundle.json"].read_bytes()
+assert old["search/search_index.json"].read_bytes()==new["search/search_index.json"].read_bytes()
+# Inventory the actual signed and candidate shell URL keys; permit only the
+# exact reviewed content-addressed Material path migration and size deltas.
+import json
+shell_pattern=br"const SHELL = (\[[^\n]*\]);"
+oshell,nshell=re.findall(shell_pattern,worker_old),re.findall(shell_pattern,worker_new)
+assert len(oshell)==len(nshell)==1
+entries=json.loads(oshell[0]);candidate_entries=json.loads(nshell[0])
+assert len(entries)==len(set(entries))==181 and len(candidate_entries)==len(set(candidate_entries))==181
+assert entries.count(old_bundle)==1 and candidate_entries==[new_bundle if p==old_bundle else p for p in entries]
+def shell_file(url):
+    return url+"index.html" if not url or url.endswith("/") else url
+known_changes={"index.html":125,"javascripts/living-light-ritual.js":-27,"stylesheets/hdc-darshan-artwork.css":1824,
+               "assets/scripture-companion/recitation-studio.html":111,old_bundle:bundle_delta}
+members=[(u,shell_file(u),shell_file(v)) for u,v in zip(entries,candidate_entries)]
+assert all(p in old and q in new for _,p,q in members),members
+assert {"index.html","javascripts/living-light-ritual.js","stylesheets/hdc-darshan-artwork.css",old_bundle}.issubset({p for _,p,_ in members})
+changes={}
+for url,p,q in members:
+    delta=new[q].stat().st_size-old[p].stat().st_size
+    assert delta==known_changes.get(p,0),(url,p,q,delta)
+    if delta:changes[url]=delta
+raw_old=sum(old[p].stat().st_size for _,p,_ in members)
+raw_new=sum(new[q].stat().st_size for _,_,q in members)
+assert raw_old==13465173 and raw_new-raw_old==sum(changes.values())
+print("PASS exact signed raw shell migration",json.dumps({"entries":len(entries),"baseline":raw_old,"candidate":raw_new,"changes":changes,"delta":raw_new-raw_old,
+ "recitation_shell_member":any(p=="assets/scripture-companion/recitation-studio.html" for _,p,_ in members)},sort_keys=True))
+print(f"PASS exact {len(old)} public files; Home UI, two pinned source payloads, exact SRI bytes, exact lazy Material migration + {nav_references} script references, SW version + {stamps} Reader markers only; all artwork, content, search, routes and other bytes preserved; gzip identity {gzip_changed}.")
