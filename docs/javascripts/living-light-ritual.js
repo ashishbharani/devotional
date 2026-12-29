@@ -312,7 +312,7 @@ offerButton.onclick=()=>{
  if(offeringActive&&now-latestFlowerStart<560)return;
  const show=!document.hidden&&currentRoom==='darshan'&&!root.matches('[data-still],[data-gentle-motion]');
  if(show){latestFlowerStart=now;revealShrine();shower();}
- words.textContent=show?'A 15-second flower offering falls around the shrine.':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
+ words.textContent=show?'Flowers falling (15 sec).':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
@@ -366,15 +366,19 @@ bells.push({
 });
 // Only erase the silhouette regions actually in motion. A smaller padded mask and
 // a tapered outer edge keep the neighbouring carved plate intact.
-let cleanPlates;
-function prepareCleanPlates() {
- if(cleanPlates)return cleanPlates;
+const cleanPlates=[];
+let bellSourcePixels=null;
+function prepareCleanPlate(index) {
+ if(cleanPlates[index])return cleanPlates[index];
  const {left,top,width,height}=area;
  const make=()=>Object.assign(document.createElement("canvas"),{width,height});
- const source=make(), sample=source.getContext("2d",{willReadFrequently:true});
- sample.drawImage(plate,left,top,width,height,0,0,width,height);
- const base=sample.getImageData(0,0,width,height).data;
- cleanPlates=bells.map(bell=>{
+ if(!bellSourcePixels){
+  const source=make(), sample=source.getContext("2d",{willReadFrequently:true});
+  sample.drawImage(plate,left,top,width,height,0,0,width,height);
+  bellSourcePixels=sample.getImageData(0,0,width,height).data;
+ }
+ const base=bellSourcePixels,bell=bells[index];
+ {
   const mask=make(), mark=mask.getContext("2d",{willReadFrequently:true});
   mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
   mark.lineWidth=11;mark.stroke(bell.p);mark.fill(bell.p);
@@ -408,10 +412,56 @@ function prepareCleanPlates() {
   const h=Math.min(height,Math.max(bell.box[1]+bell.box[3],bell.chain[1]+bell.chain[3])+9);
   const local=Object.assign(document.createElement('canvas'),{width:w,height:h});
   local.getContext('2d').drawImage(patch,x,y,w,h,0,0,w,h);
-  return {canvas:local,x,y};
- });
- return cleanPlates;
+  cleanPlates[index]={canvas:local,x,y};
+ }
+ if(cleanPlates.filter(Boolean).length===bells.length)bellSourcePixels=null;
+ return cleanPlates[index];
 }
+function prepareCleanPlates() {
+ return bells.map((_,index)=>prepareCleanPlate(index));
+}
+// Use otherwise idle time only after the actual Darshan artwork is available.
+// One native patch per idle callback; the original immediate path fills any
+// remaining patches if a visitor rings before the idle preparation completes.
+const originalBellPlateSource=plate.getAttribute("src"),originalBellPlateSrcset=plate.getAttribute("srcset");
+let bellWarmRequest=null;
+function canWarmBell(){
+ return !!ctx&&currentRoom==="darshan"&&!shrine.hidden&&!document.hidden&&!root.hasAttribute("data-still")&&
+  !document.getElementById("darshan-artwork-dialog")?.open&&plate.complete&&plate.naturalWidth&&
+  plate.getAttribute("src")===originalBellPlateSource&&plate.getAttribute("srcset")===originalBellPlateSrcset&&cleanPlates.filter(Boolean).length<bells.length;
+}
+function cancelBellWarmup(){
+ if(bellWarmRequest!==null){window.cancelIdleCallback?.(bellWarmRequest);bellWarmRequest=null;}
+}
+function warmBellPlates(){
+ if(bellWarmRequest!==null||!canWarmBell()||typeof window.requestIdleCallback!=="function")return;
+ bellWarmRequest=window.requestIdleCallback(deadline=>{
+  bellWarmRequest=null;
+  if(!canWarmBell())return;
+  if(deadline.timeRemaining()<8){warmBellPlates();return;}
+  const index=bells.findIndex((_,i)=>!cleanPlates[i]);
+  try{prepareCleanPlate(index);}catch{return;}
+  warmBellPlates();
+ });
+}
+function queueBellWarmup(){
+ if(!canWarmBell()){cancelBellWarmup();return;}
+ if(typeof plate.decode==="function")plate.decode().then(warmBellPlates,()=>{});
+ else warmBellPlates();
+}
+plate.addEventListener("load",queueBellWarmup);
+window.addEventListener("hashchange",queueBellWarmup);
+document.addEventListener("visibilitychange",queueBellWarmup);
+new MutationObserver(queueBellWarmup).observe(root,{attributeFilter:["data-still"]});
+new MutationObserver(()=>{
+ cancelBellWarmup();
+ if(plate.getAttribute("src")!==originalBellPlateSource||plate.getAttribute("srcset")!==originalBellPlateSrcset){
+  stopOriginalBell();cleanPlates.length=0;bellSourcePixels=null;
+ }
+ queueBellWarmup();
+}).observe(plate,{attributeFilter:["src","srcset"]});
+document.addEventListener("close",event=>{if(event.target.id==="darshan-artwork-dialog")queueBellWarmup();},true);
+queueBellWarmup();
 
 // Every existing strike contributes an independently damped impulse; preserve its
 // ordering and the established eight-second duration. Narrow motion keeps the brass
@@ -433,7 +483,7 @@ function stopOriginalBell(){
  bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;
 }
 function ringOriginalBell(clock=null){
- stopOriginalBell();
+ cancelBellWarmup();stopOriginalBell();
  if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still"))return;
  const backdrops=prepareCleanPlates();
  const started=performance.now();
