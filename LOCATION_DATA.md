@@ -24,8 +24,11 @@ presets. Multiple partial matches remain selectable; arbitrary text is never
 treated as coordinates or a known city. The small index loads only with location
 controls, not as a large dataset on every catalogue page.
 
-Unmatched explicit searches may use the configured, no-secret Nominatim endpoint
-for India only. No network autocomplete, GPS transmission or bulk queries.
+Optional online search is disabled by default. The retained provider config
+requires explicit activation, and the bundled search, manual coordinates and
+Current Location remain available. Existing selected locations are preserved.
+If deliberately enabled after a compliant provider review, unmatched explicit
+searches may use the configured, no-secret endpoint for India only. No network autocomplete, GPS transmission or bulk queries.
 Attribution, six-result limit, abort/cancellation, caching, throttling and failure
 fallback are retained. The provider may be disabled with `enabled: false` in
 `docs/assets/panchang/location-search.json`, or switched to a compatible provider.

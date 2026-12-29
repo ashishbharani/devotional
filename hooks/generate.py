@@ -2506,6 +2506,7 @@ def on_post_build(config, **kw):
     from scripts.panchang_retry_graph import publish as publish_panchang_retry_graph
     publish_panchang_retry_graph(site)
     shell.extend(path.relative_to(site).as_posix() for path in sorted((site / "assets" / "panchang").glob("*.mjs")))
+    shell.append("assets/panchang/location-search.json")
     shell.extend(path.relative_to(site).as_posix() for pattern in (
         "assets/stylesheets/main.*.min.css", "assets/stylesheets/palette.*.min.css",
         "assets/javascripts/bundle.*.min.js",
