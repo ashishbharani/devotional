@@ -1,0 +1,121 @@
+name: Exact Panchang decorative overflow causal diagnostic (no build, no publication)
+on:
+  push:
+    branches: ['test/panchang-caption-wash-causal-331-20261229']
+    paths: ['.github/workflows/panchang-caption-wash-causal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/panchang-caption-wash-causal-331-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact live parent and three test-only additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 274acb6b512ad096f2a2e7b79af7f927e211d2e8
+          test "$(git rev-parse HEAD^1^{tree})" = 0b731bce8b04eb3cecc1b1d49fcb238570acc144
+          diff -u <(printf '%s\t%s\n' A .github/workflows/panchang-caption-wash-causal.yml A scripts/test_panchang_caption_wash_causal.mjs A scripts/panchang-caption-causal-overlay.css | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git hash-object scripts/test_panchang_caption_wash_causal.mjs)" = a1381aafbe7e106f6cd0bf62cfb40e6890078d1e
+          test "$(git hash-object scripts/panchang-caption-causal-overlay.css)" = 70e8a8efaef0692516cc1097597884752ac84fb3
+          test "$(git hash-object docs/stylesheets/hdc-home-room-cohesion.css)" = aadcfb73d02c5145e8eba536ff6be4f3a9f5b1ed
+          test "$(git hash-object scripts/qualified_release.py)" = 6858d6e4d70b88361c5910e75cc8598e43e65c3e
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git hash-object uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+          export GIT_INDEX_FILE="$RUNNER_TEMP/caption-wash-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/panchang-caption-wash-causal.yml scripts/test_panchang_caption_wash_causal.mjs scripts/panchang-caption-causal-overlay.css
+          test "$(git write-tree)" = 0b731bce8b04eb3cecc1b1d49fcb238570acc144
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Prepare patched Python runtime
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+          node --check scripts/test_panchang_caption_wash_causal.mjs
+      - name: Bind exact immutable current production artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          qr.fetch_metadata({"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"},{"manifest_sha":"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660","archive_sha":"4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb","artifact_id":"18161564579","artifact_digest":"7feb026dfaf1aff244e4c1ab137b5da4a5c8c50d9c9aedc5bdd1cccc6fe1314d"})
+          assert qr.inventory_digest()=="3b6a2566bd444095f6dedb5a5bc3bc5cd4957a6fbd9ab0136c2dc1aad56963a0"
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18161564579
+          run-id: 52564902785
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/caption-wash-signed-package
+          merge-multiple: true
+      - name: Restore exact signed archive without build
+        id: restore
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import os,sys,hashlib
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"]);pkg=root/"caption-wash-signed-package";site=root/"caption-wash-signed-site"
+          ctx={"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"}
+          m=qr.read_manifest(pkg/"manifest.json",ctx,"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660")
+          assert len(m["files"])==9102 and len(m["dirs"])==7124
+          qr.check_archive(pkg/"site.tar.gz","4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb")
+          qr.compare_tar(pkg/"site.tar.gz",m,"site",site);qr.compare_site(site,m)
+          old=(site/"stylesheets/hdc-home-room-cohesion.css").read_bytes();new=Path("scripts/panchang-caption-causal-overlay.css").read_bytes()
+          def blob(b):return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
+          assert len(old)==11610 and len(new)==12993 and new.startswith(old)
+          assert blob(old)=="aadcfb73d02c5145e8eba536ff6be4f3a9f5b1ed" and blob(new)=="70e8a8efaef0692516cc1097597884752ac84fb3"
+          PY
+      - name: Actual bounded decoration isolation and noJS stage diagnostics
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 30m node scripts/test_panchang_caption_wash_causal.mjs "$RUNNER_TEMP/caption-wash-signed-site" "$RUNNER_TEMP/caption-wash-signed-package/manifest.json" scripts/panchang-caption-causal-overlay.css
+      - name: Exact signed inventory unchanged even when diagnosis fails
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"]);pkg=root/"caption-wash-signed-package";site=root/"caption-wash-signed-site"
+          m=qr.read_manifest(pkg/"manifest.json",{"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"},"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660")
+          assert len(m["files"])==9102 and len(m["dirs"])==7124
+          qr.check_archive(pkg/"site.tar.gz","4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb");qr.compare_site(site,m)
+          PY
+          test "$(git diff --name-only)" = ""
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.restore.outcome == 'success'
+        with:
+          name: panchang-caption-wash-causal-evidence
+          path: work/panchang-decoration-causal
+          retention-days: 1
+          if-no-files-found: error
