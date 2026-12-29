@@ -8,6 +8,42 @@
     return raw === null ? null : JSON.parse(raw);
   }
   function set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  function downloadJSON(filename, value) {
+    const file = new Blob([JSON.stringify(value, null, 2) + '\n'], {type: 'application/json'});
+    const url = URL.createObjectURL(file);
+    try {
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  }
+  // Read only this book's notes after an explicit export action. Never
+  // enumerate or export another store's values, change storage, or include a draft.
+  function bookNoteSnapshot(book) {
+    const prefix = 'dhc-private-passage-v1:' + book + ':';
+    function read() {
+      const keys = [], count = localStorage.length;
+      for (let i = 0; i < count; i++) {
+        const key = localStorage.key(i);
+        if (key === null) throw new Error('Storage changed');
+        if (key.startsWith(prefix)) keys.push(key);
+      }
+      if (localStorage.length !== count || new Set(keys).size !== keys.length) throw new Error('Storage changed');
+      return keys.sort().map(key => {
+        const raw = localStorage.getItem(key);
+        if (raw === null) throw new Error('Storage changed');
+        return [key.slice(prefix.length), raw];
+      });
+    }
+    const snapshot = read();
+    if (JSON.stringify(read()) !== JSON.stringify(snapshot)) throw new Error('Storage changed');
+    return snapshot.map(([passageId, raw]) => {
+      try {
+        const note = JSON.parse(raw);
+        if (!/^[a-z0-9-]{1,100}$/.test(passageId) || !note || !safeText(note.text) || !iso(note.updated)) throw new Error('Unreadable note');
+        return {passageId, note};
+      } catch { return {passageId, unreadable: true, raw}; }
+    });
+  }
   function q(root, name) { return root.querySelector('[data-local-' + name + ']'); }
   function status(root, value) { q(root, 'status').textContent = value; }
   function linkText(p) { return p.querySelector('h2')?.textContent.trim() || p.id; }
@@ -56,7 +92,7 @@
       if(!usable || !safeText(text.value)) { status(root,'Enter a note before saving.');return; }
       try {
         if(JSON.stringify(get(key(previous)))!==JSON.stringify(baselineRecord)){status(root,'This note changed in another tab. Reload before saving.');return;}
-        set(key(previous),{text:text.value.trim(),updated:new Date().toISOString()}); refresh();
+        set(key(previous),{...(baselineRecord || {}),text:text.value.trim(),updated:new Date().toISOString()}); refresh();
       }
       catch { status(root,'The browser did not save this note. Your text is still here.'); }
     });
@@ -67,6 +103,15 @@
         localStorage.removeItem(key(previous)); refresh();
       }
       catch { status(root,'The browser did not delete this note.'); }
+    });
+    q(root,'export-book')?.addEventListener('click',()=>{
+      try {
+        const records=bookNoteSnapshot(book);
+        if (!records.length) { status(root,'No saved notes for this book to export.'); return; }
+        const unreadable=records.filter(record=>record.unreadable).length;
+        downloadJSON('private-passage-notes-' + book + '.json',{version:1,book,records});
+        status(root,unreadable ? 'Saved notes exported, including ' + unreadable + ' unreadable record(s) as raw text. Nothing was changed.' : 'Saved notes for this book exported. Nothing was changed.');
+      } catch { status(root,'The browser could not export saved notes. If another tab changed them, reload and try again. Nothing was changed.'); }
     });
     form.hidden=false; refresh();
   }
@@ -121,15 +166,16 @@
       if(!safeText(text.value)){status(root,'Enter a journal note before saving.');return;}
       if(!editing && rows.length>=200){status(root,'The journal is full. Export entries and delete one before adding more.');return;}
       const randomId=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-      const row={id:editing||randomId,text:text.value.trim(),updated:new Date().toISOString()};
+      const row={...(editing ? rows.find(entry=>entry.id===editing) : {}),id:editing||randomId,text:text.value.trim(),updated:new Date().toISOString()};
       if(write([row,...rows.filter(entry=>entry.id!==row.id)])){reset();draw();status(root,'Saved on this device.');}
     });
     cancel.addEventListener('click',()=>{if(text.value!==baseline&&!window.confirm('Discard the unsaved draft?'))return;reset();text.focus();});
     q(root,'export').addEventListener('click',()=>{
       if(!rows.length)return;
-      const file=new Blob([JSON.stringify({version:1,entries:rows},null,2)+'\n'],{type:'application/json'});
-      const url=URL.createObjectURL(file); const a=document.createElement('a');
-      a.href=url;a.download='private-prayer-journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      try {
+        if(JSON.stringify(get(key))!==JSON.stringify(baselineRaw)){status(root,'This journal changed in another tab. Reload before exporting.');return;}
+        downloadJSON('private-prayer-journal.json',{version:1,entries:rows});
+      } catch { status(root,'The browser could not export the journal. Your saved entries have not been changed.'); }
     });
     form.hidden=false;draw();
   }
