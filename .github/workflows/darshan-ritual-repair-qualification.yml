@@ -1,0 +1,217 @@
+name: Combined Darshan UI, Recitation SRI, Apia and Panchang route ownership strict pre-PR proof (no publish)
+on:
+  push:
+    branches: [test/combined-darshan-sri-apia-native-panchang-route-326-prepr-20261229]
+    paths: [.github/workflows/darshan-ritual-repair-qualification.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: darshan-ritual-repair-326
+  cancel-in-progress: false
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  qualification:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/combined-darshan-sri-apia-native-panchang-route-326-prepr-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact live parent, thirteen product paths, and three isolated qualification additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 4f4433659efa75ef853c48337513352d9791fb20
+          test "$(git rev-parse HEAD^1^{tree})" = c0a1d2eba346ecd4463162639d0aa0316d05b20b
+          diff -u <(printf '%s\t%s\n' M docs/javascripts/living-light-ritual.js M docs/stylesheets/hdc-darshan-artwork.css M scripts/install_living_light.py M scripts/test_round1_practice_browser.mjs M docs/assets/scripture-companion/recitation-studio.html A scripts/fixtures/jpl-apia-moonset-reference.json M scripts/test_growth_metadata.py M scripts/test_living_light_release.mjs M scripts/test_panchang_usno_reference.mjs M scripts/test_sacred_site.mjs M hooks/material_search_loading.py M scripts/test_material_search_loading_browser.mjs M docs/assets/panchang/panchang-app.mjs A scripts/test_darshan_ritual_repair_qualification.mjs A scripts/test_darshan_ritual_exact_preservation.py A .github/workflows/darshan-ritual-repair-qualification.yml | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD^:docs/javascripts/living-light-ritual.js)" = 9a2192f03e09f5988b2a7ff767785356d7ddf1b4
+          test "$(git rev-parse HEAD:docs/javascripts/living-light-ritual.js)" = 1677b153e2b1851de74915dba5b71e0755a87871
+          test "$(git rev-parse HEAD^:docs/stylesheets/hdc-darshan-artwork.css)" = 914fde10ce91b195ad9f3185c675da2b89d533be
+          test "$(git rev-parse HEAD:docs/stylesheets/hdc-darshan-artwork.css)" = ed046eaca311009d5f5fe1b3545303fad49c1e51
+          test "$(git rev-parse HEAD^:scripts/install_living_light.py)" = e40f3f91b4258eec437cbd22726259fbe2eca1ea
+          test "$(git rev-parse HEAD:scripts/install_living_light.py)" = c46f62afe8e957b61054aa8efe8847743e7af43c
+          test "$(git rev-parse HEAD^:scripts/test_round1_practice_browser.mjs)" = dde85bf4cd370222b6dc0b8a18dcc6399fc6ba02
+          test "$(git rev-parse HEAD:scripts/test_round1_practice_browser.mjs)" = 00ea2417135bd26a944bbb5b22aed5de5ab3236f
+          test "$(git rev-parse HEAD:scripts/test_darshan_ritual_repair_qualification.mjs)" = 1548b0e916ad3a8bc3b6cb1bb7b025b452a4319d
+          test "$(git rev-parse HEAD:scripts/test_darshan_ritual_exact_preservation.py)" = a8f5e404a99b16005f9af28383e0da63c6acb8c1
+          test "$(git rev-parse HEAD^:docs/assets/scripture-companion/recitation-studio.html)" = e059ab2ae57c972179065f503b9041e2d0fd77a0
+          test "$(git rev-parse HEAD:docs/assets/scripture-companion/recitation-studio.html)" = eca052f4d0e7a2c1672c1cb60c7b81ebddf7990f
+          if git cat-file -e HEAD^:scripts/fixtures/jpl-apia-moonset-reference.json 2>/dev/null; then echo "Unexpected existing fixture"; exit 1; fi
+          test "$(git rev-parse HEAD:scripts/fixtures/jpl-apia-moonset-reference.json)" = 5792f1ba0f5fcbabb30b79396ee23e247dd87194
+          test "$(git rev-parse HEAD^:scripts/test_growth_metadata.py)" = 73dfd685027b02cc3286ce6f81264a6a2d0b5025
+          test "$(git rev-parse HEAD:scripts/test_growth_metadata.py)" = ceb10f2de311771cbda63751dba21d01176dc96d
+          test "$(git rev-parse HEAD^:scripts/test_living_light_release.mjs)" = 3bc7e96c791a1487d372be689cf3d0bb75338b91
+          test "$(git rev-parse HEAD:scripts/test_living_light_release.mjs)" = dee052bba9a7dc7c9f60df9f95578f021b866015
+          test "$(git rev-parse HEAD^:scripts/test_panchang_usno_reference.mjs)" = 2c55d8cbc7ffb20cc5ad33d87d0dbf444b212fb5
+          test "$(git rev-parse HEAD:scripts/test_panchang_usno_reference.mjs)" = 50268b20db87038cfc268dcd3db0c376b0bc9334
+          test "$(git rev-parse HEAD^:scripts/test_sacred_site.mjs)" = 6222e6cdb946e7f149dc637157b0b5fa52e6f753
+          test "$(git rev-parse HEAD:scripts/test_sacred_site.mjs)" = 39ce79459378600a31d215631af50efa8846ed0e
+          test "$(git rev-parse HEAD^:hooks/material_search_loading.py)" = 17205875a0c309d11d952484bd7e7b98c6088322
+          test "$(git rev-parse HEAD:hooks/material_search_loading.py)" = 973e9111df67e54ee6a31858ed6ac171551b2ef9
+          test "$(git rev-parse HEAD^:scripts/test_material_search_loading_browser.mjs)" = 7cf88da7c15fd34e101a25dcf298778037362de0
+          test "$(git rev-parse HEAD:scripts/test_material_search_loading_browser.mjs)" = ab3d9020dc9109f6d6d2648f5bcb366d8b4cf6d1
+          test "$(git rev-parse HEAD^:docs/assets/panchang/panchang-app.mjs)" = adf42b4eafe2a6805302385affb765ba6719edf3
+          test "$(git rev-parse HEAD:docs/assets/panchang/panchang-app.mjs)" = e09d10b4d9c19c169fe99d2e4c68d2785698c218
+          export GIT_INDEX_FILE="$RUNNER_TEMP/darshan-product.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/darshan-ritual-repair-qualification.yml scripts/test_darshan_ritual_repair_qualification.mjs scripts/test_darshan_ritual_exact_preservation.py
+          test "$(git write-tree)" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Existing workflow security and exact source contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          node scripts/test_pages_deploy_contract.mjs
+          node scripts/test_local_state.mjs
+          node scripts/test_panchang_usno_reference.mjs
+          node --check scripts/test_darshan_ritual_repair_qualification.mjs
+          node --check docs/assets/panchang/panchang-app.mjs
+          node --check scripts/test_material_search_loading_browser.mjs
+          python -m py_compile scripts/test_darshan_ritual_exact_preservation.py
+      - name: Exact full production strict build, no deploy
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/test_growth_metadata.py --form-boundary-only site
+          python - <<'PY'
+          from pathlib import Path
+          home=Path("site/index.html").stat().st_size
+          assert home<=190000,home
+          print("PASS exact Home bytes",home)
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18107260647
+          run-id: 52429864592
+          github-token: ${{ github.token }}
+          path: work/darshan-baseline-package
+          merge-multiple: true
+      - name: Install and prove patched CPython before metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Verify signed production metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/darshan-baseline-package/manifest.json")
+          digest="79bfeea144d9c16f29074be69975833e841215b4d18c7360cb50d7a5d6343e35"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="4f4433659efa75ef853c48337513352d9791fb20" and ctx["run"]=="52429864592"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"b52ae55d30778d32e33dc9acf8e0f4092a5f8418efdc4d0281bed6c43111154c","artifact_id":"18107260647","artifact_digest":"ceeb81dc5f3f27257293f5cee271d5ee39cee3e7b679f68b8eff610f6312fa5b"})
+          PY
+      - name: Restore exact production archive offline and compare all actual generated bytes
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"79bfeea144d9c16f29074be69975833e841215b4d18c7360cb50d7a5d6343e35")
+          qr.check_archive(arc,"b52ae55d30778d32e33dc9acf8e0f4092a5f8418efdc4d0281bed6c43111154c")
+          qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+          python scripts/test_darshan_ritual_exact_preservation.py work/darshan-baseline-site site
+      - name: Exact original decoded and gzip helper budgets across both verified sites
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/test_pwa_release_browser.mjs)" = f956a1f5bdca5fe3adcea57398fa605872de9542
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,readdir} from 'node:fs/promises';
+          import {gzipSync} from 'node:zlib';
+          async function exact(root){
+            const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir(root+'/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
+            const bundled=JSON.parse(await readFile(root+'/assets/stylesheet-bundle.json','utf8'));
+            helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
+            let decoded=0,gzip=0;const items=[];
+            for(const path of helpers){
+              const bytes=await readFile(root+'/'+path),compressed=gzipSync(bytes).length;
+              decoded+=bytes.length;gzip+=compressed;items.push({path,decoded:bytes.length,gzip:compressed});
+            }
+            assert.ok(decoded<6*1024*1024,'decoded offline helpers stay below 6 MiB with full catalogue coverage');
+            assert.ok(gzip<1024*1024,'gzip-equivalent offline helper transfer stays below 1 MiB');
+            return{decoded,gzip,items};
+          }
+          const baseline=await exact('work/darshan-baseline-site'),candidate=await exact('site');
+          assert.deepEqual(baseline,candidate);
+          console.log('PASS exact original PWA offline-helper budget and signed baseline parity',JSON.stringify({baseline,candidate}));
+          JS
+      - name: Actual changed route ownership, native history, Panchang and PWA gates
+        run: |
+          set -euo pipefail
+          result=0
+          check(){
+            echo "::group::$1"
+            local label="$1"; shift
+            local status=0
+            "$@" || status=$?
+            echo "GATE $label exit=$status"
+            echo "::endgroup::"
+            if [ "$status" -ne 0 ]; then result=1; fi
+          }
+          check 'Durable Panchang stale Worker and Calendar Today, true instant native fragments and original Material lazy search' node scripts/test_material_search_loading_browser.mjs
+          check 'Original polar and unsupported civil date browser' node scripts/test_panchang_polar_browser.mjs
+          check 'Original calendar export browser' env PANCHANG_CALENDAR_EXPORT_ONLY=1 node scripts/test_panchang_browser.mjs
+          check 'Original festival list browser' env PANCHANG_FESTIVAL_LIST_ONLY=1 node scripts/test_panchang_browser.mjs
+          check 'Living Light browser including Recitation exact CSP and real controls' node scripts/test_living_light_release.mjs
+          check 'Original round1 browser plus quiet artwork chooser checks' node scripts/test_round1_practice_browser.mjs
+          check 'Original mandatory PWA browser' node scripts/test_pwa_release_browser.mjs
+          check 'Actual generated UI status and AGENTS before/after screenshots' node scripts/test_darshan_ritual_repair_qualification.mjs work/darshan-baseline-site site
+          test "$result" = 0
+      - name: Preserve full ordinary PR mandatory checks after this strict pre-PR proof
+        run: echo "Prior correct base Sacred check is recorded, not run against the incompatible Living installer output. Ordinary unchanged check.yml retains every mandatory base and Living check before merge."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: combined-panchang-route-owner-prepr
+          path: |
+            work/darshan-ui-intrinsic-full
+            work/release-qa/performance.json
+            work/panchang
+          retention-days: 1

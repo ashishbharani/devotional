@@ -56,7 +56,20 @@ def install(site):
     marker = "<!-- DHC_ROUND1_GUIDED_DARSHAN -->"
     if new.count(marker) != 1:
         raise ValueError("Missing exact Darshan chooser insertion point")
-    new = new.replace(marker, '<div class="shared-view"><a class="action" id="darshan-artwork" href="./tools/art-gallery/">Choose deity</a></div>')
+    # Keep one compact artwork alternative inside the existing devotional row.
+    # The same accessible chooser ID and original Gallery fallback remain intact.
+    prayer_row = '<div class="shared-view"><a class="action" href="./categories/01-deities-sub-deities-and-divine-forms/ganesha/">Ganesha prayers</a></div>'
+    if new.count(prayer_row) != 1:
+        raise ValueError("Missing exact Darshan prayer row")
+    artwork_link = '<a class="darshan-artwork-link" id="darshan-artwork" href="./tools/art-gallery/">Other deity artworks</a>'
+    new = new.replace(marker, "").replace(prayer_row, prayer_row[:-6] + artwork_link + "</div>")
+    # The actual live region remains the only status node. Reserve the longest
+    # current offering announcement intrinsically in the same layout cell.
+    status_region = '<span class="status" id="diya-status" role="status"></span>'
+    if new.count(status_region) != 1:
+        raise ValueError("Missing exact Darshan live status region")
+    reserve = '<span class="darshan-status-reserve" aria-hidden="true">The flower offering is complete.</span>'
+    new = new.replace(status_region, '<div class="darshan-status-slot">' + status_region + reserve + '</div>')
     chooser_css = "stylesheets/hdc-darshan-artwork.css"
     chooser_js = "javascripts/hdc-darshan-artwork.js"
     new = new.replace("</head>", f'<link rel="stylesheet" href="{chooser_css}"><script defer src="{chooser_js}"></script></head>', 1)
