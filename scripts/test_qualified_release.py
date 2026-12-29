@@ -144,20 +144,46 @@ class ImmutableReleaseTests(unittest.TestCase):
     def test_exact_78_command_inventory_and_disjoint_receipts(self):
         self.assertEqual(len(release.COMMANDS), 78)
         self.assertEqual(len(set(release.COMMANDS)), 78)
-        self.assertEqual(release.command_ids("a") + release.command_ids("b"), list(range(1,79)))
+        self.assertEqual(release.command_ids("a"), list(range(1,16)))
+        self.assertEqual(release.command_ids("b"), list(range(16,50)))
+        self.assertEqual(release.command_ids("c"), list(range(50,79)))
+        self.assertEqual(release.command_ids("a") + release.command_ids("b") + release.command_ids("c"), list(range(1,79)))
         self.assertEqual(release.inventory_digest(), "3b6a2566bd444095f6dedb5a5bc3bc5cd4957a6fbd9ab0136c2dc1aad56963a0")
-        a, b = (release.shard_receipt(s, CTX, IDENTITY) for s in ("a","b"))
-        release.validate_receipts(release.canonical(a), release.canonical(b), CTX, IDENTITY)
-        for change in ({"ids":a["ids"][:-1]}, {"ids":a["ids"]+[1]}, {"shard":"b"},
-                       {"artifact":{**IDENTITY,"artifact_id":"1"}}, {"context":{**CTX,"attempt":"2"}},
-                       {"inventory_sha":"0"*64}):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                release.validate_receipts(release.canonical({**a,**change}), release.canonical(b), CTX, IDENTITY)
-        with self.assertRaises(ValueError):
-            release.validate_receipts(release.canonical(a), release.canonical(a), CTX, IDENTITY)
+        a, b, c = (release.shard_receipt(s, CTX, IDENTITY) for s in ("a","b","c"))
+        receipts = (a,b,c)
+        validate = lambda values: release.validate_receipts(*(release.canonical(v) for v in values), CTX, IDENTITY)
+        validate(receipts)
+        # Every lane, not only the first, must bind its complete exact sequence to
+        # the same artifact and commit/run/attempt. Foreign or duplicate lanes fail.
+        for index, receipt in enumerate(receipts):
+            for change in ({"ids":receipt["ids"][:-1]}, {"ids":receipt["ids"]+[receipt["ids"][0]]},
+                           {"ids":receipt["ids"]+[receipts[(index+1)%3]["ids"][0]]},
+                           {"ids":list(reversed(receipt["ids"]))}, {"shard":receipts[(index+1)%3]["shard"]},
+                           {"artifact":{**IDENTITY,"artifact_id":"1"}}, {"artifact":{**IDENTITY,"artifact_digest":"0"*64}},
+                           {"artifact":{**IDENTITY,"manifest_sha":"0"*64}}, {"artifact":{**IDENTITY,"archive_sha":"0"*64}},
+                           {"context":{**CTX,"attempt":"2"}}, {"context":{**CTX,"run":"99999"}},
+                           {"context":{**CTX,"commit":"f"*40}}, {"inventory_sha":"0"*64}):
+                changed = list(receipts)
+                changed[index] = {**receipt,**change}
+                with self.subTest(shard=receipt["shard"],change=change), self.assertRaises(ValueError):
+                    validate(changed)
+            changed = list(receipts)
+            changed[index] = receipts[(index+1)%3]
+            with self.assertRaises(ValueError):
+                validate(changed)
+            changed[index] = None
+            with self.assertRaises(ValueError):
+                validate(changed)
+        # Historic two-lane receipts (both old production and held proposal)
+        # cannot authorize a new three-lane package, even with a valid C receipt.
+        for split in (39,22,27):
+            with self.subTest(split=split), self.assertRaises(ValueError):
+                validate(({**a,"ids":list(range(1,split+1))},{**b,"ids":list(range(split+1,79))},c))
+        with self.assertRaises(TypeError):
+            release.validate_receipts(release.canonical(a), release.canonical(b), CTX, IDENTITY)
 
     def test_runner_strict_commands_exact_and_failure_no_receipt(self):
-        for shard in ("a","b"):
+        for shard in ("a","b","c"):
             receipt = self.root / ("receipt-"+shard)
             with patch.object(release.subprocess, "run") as mocked, contextlib.redirect_stdout(io.StringIO()):
                 release.run_tests(shard, receipt)
@@ -165,11 +191,12 @@ class ImmutableReleaseTests(unittest.TestCase):
                              [release.COMMANDS[n-1] for n in release.command_ids(shard)])
             self.assertTrue(all(call.kwargs == {"check":True} for call in mocked.call_args_list))
             self.assertEqual(json.loads(receipt.read_text()), {"shard":shard,"ids":release.command_ids(shard),"inventory_sha":release.inventory_digest()})
-        bad = self.root / "failed-shard"
-        with patch.object(release.subprocess, "run", side_effect=release.subprocess.CalledProcessError(1,"test")), contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaises(release.subprocess.CalledProcessError):
-                release.run_tests("a", bad)
-        self.assertFalse(bad.exists())
+        for shard in ("a","b","c"):
+            bad = self.root / ("failed-shard-"+shard)
+            with patch.object(release.subprocess, "run", side_effect=release.subprocess.CalledProcessError(1,"test")), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(release.subprocess.CalledProcessError):
+                    release.run_tests(shard, bad)
+            self.assertFalse(bad.exists())
 
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,7 @@ function contract(s, shared) {
   const prepare = job(shared, 'prepare');
   const a = job(shared, 'shard-a');
   const b = job(shared, 'shard-b');
+  const c = job(shared, 'shard-c');
   const pack = job(shared, 'package');
   return /(?:^|\n)concurrency:\n  group: pages\n(?:  #[^\n]*\n)*  cancel-in-progress: false\n/.test(s) &&
     deploy.includes("    if: github.ref == 'refs/heads/main'\n") &&
@@ -41,7 +42,7 @@ function contract(s, shared) {
     deploy.includes('artifact_name: ${{ needs.build.outputs.pages_artifact_name }}') &&
     ordered(deploy, [pinnedUV, prepared, networkPrefix+'scripts/pages_catalogue_provenance.py preflight', 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e']) &&
     ordered(verify, [pinnedUV, prepared, networkPrefix+"scripts/pages_release_smoke.py verify --commit"]) &&
-    [base, prepare, a, b, pack, deploy, verify].every(checkout) &&
+    [base, prepare, a, b, c, pack, deploy, verify].every(checkout) &&
     !final.includes('continue-on-error:') && final.includes('uses: ./.github/workflows/release-artifact-qualification.yml') &&
     shared.includes('value: ${{ jobs.package.outputs.pages_artifact_name }}') &&
     base.includes('node scripts/test_feedback_browser.mjs') &&
@@ -54,16 +55,17 @@ function contract(s, shared) {
     prepare.includes('artifact_digest: ${{ steps.artifact.outputs.artifact-digest }}') &&
     prepare.includes('manifest_sha: ${{ steps.inventory.outputs.manifest_sha }}') &&
     prepare.includes('archive_sha: ${{ steps.inventory.outputs.archive_sha }}') &&
-    shardContract(a,'a') && shardContract(b,'b') &&
-    pack.includes('    needs: [prepare, shard-a, shard-b]\n') && !pack.includes('if: always()') &&
+    shardContract(a,'a') && shardContract(b,'b') && shardContract(c,'c') &&
+    pack.includes('    needs: [prepare, shard-a, shard-b, shard-c]\n') && !pack.includes('if: always()') &&
     pack.includes('SHARD_A_RECEIPT: ${{ needs.shard-a.outputs.receipt }}') &&
     pack.includes('SHARD_B_RECEIPT: ${{ needs.shard-b.outputs.receipt }}') &&
+    pack.includes('SHARD_C_RECEIPT: ${{ needs.shard-c.outputs.receipt }}') &&
     ordered(pack,[pinnedUV, 'scripts/qualified_release.py verify-receipts',prepared,...beforeArtifact,...boundary,
       'scripts/qualified_release.py verify-site --package','pages_release_smoke.py capture',
       'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa',
       'scripts/qualified_release.py verify-pages','pages_catalogue_provenance.py record','name: pages-release-witnesses-']) &&
     pack.includes('pages_artifact_name: ${{ steps.package-name.outputs.name }}') &&
-    ![prepare,a,b].some(j=>j.includes('upload-pages-artifact')||j.includes('pages_release_smoke.py capture')) &&
+    ![prepare,a,b,c].some(j=>j.includes('upload-pages-artifact')||j.includes('pages_release_smoke.py capture')) &&
     !shared.includes('actions/deploy-pages@');
 }
 
@@ -99,7 +101,12 @@ const mutations = [
   ['deploy','pages_catalogue_provenance.py preflight', 'pages_catalogue_provenance.py bypass'],
   ['deploy','artifact_name: ${{ needs.build.outputs.pages_artifact_name }}', 'artifact_name: github-pages'],
   ['deploy','uses: ./.github/workflows/release-artifact-qualification.yml', 'uses: some/repo/.github/workflows/release.yml@main'],
-  ['shared','needs: [prepare, shard-a, shard-b]', 'needs: [prepare, shard-a]'],
+  ['shared','needs: [prepare, shard-a, shard-b, shard-c]', 'needs: [prepare, shard-a]'],
+  ['shared','needs: [prepare, shard-a, shard-b, shard-c]', 'needs: [prepare, shard-a, shard-b]'],
+  ['shared','SHARD_C_RECEIPT: ${{ needs.shard-c.outputs.receipt }}', 'SHARD_C_RECEIPT: ${{ needs.shard-b.outputs.receipt }}'],
+  ['shared','scripts/qualified_release.py test --shard c', 'scripts/qualified_release.py test --shard b'],
+  ['shared','scripts/qualified_release.py record-shard --shard c', 'scripts/qualified_release.py bypass'],
+  ['shared','  shard-c:\n', '  disabled-shard-c:\n'],
   ['shared','scripts/qualified_release.py test --shard a', 'scripts/qualified_release.py test --shard b'],
   ['shared','scripts/qualified_release.py record-shard --shard b', 'scripts/qualified_release.py bypass'],
   ['shared','scripts/qualified_release.py verify-receipts', 'scripts/qualified_release.py bypass'],
@@ -120,7 +127,7 @@ const mutations = [
 ];
 const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
 const shared = readFileSync(new URL('../.github/workflows/release-artifact-qualification.yml', import.meta.url), 'utf8');
-assert(contract(workflow, shared), 'Pages must serialize releases, require both exact-commit lanes and both immutable shards, and package guarded, verifiable files.');
+assert(contract(workflow, shared), 'Pages must serialize releases, require both exact-commit lanes and all three immutable shards, and package guarded, verifiable files.');
 for (const [scope, source, changed] of mutations) {
   const text = scope === 'deploy' ? workflow : shared;
   assert(text.includes(source));
