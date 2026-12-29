@@ -57,7 +57,7 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
   let sequence = 0, controller;
   const panel = document.createElement("div");
   panel.className = "abp-location-search";
-  panel.innerHTML = '<button type="button" class="abp-btn" data-location-search>Search places</button><p role="status" aria-live="polite" data-location-message></p><ul aria-label="Location search results" data-location-results></ul><small>Suggestions are offline. Enter or Search uses the online India search only when no bundled place matches. The typed query—not GPS—is sent. <a data-location-attribution href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">Worldwide preset centres: GeoNames (CC BY 4.0)</a></small>';
+  panel.innerHTML = '<button type="button" class="abp-btn" data-location-search>Search places</button><p role="status" aria-live="polite" data-location-message></p><ul aria-label="Location search results" data-location-results></ul><small>Suggestions are offline. Search for a bundled place, or use Current Location or manual coordinates. Optional online lookup is off by default. If explicitly enabled, only the typed query—not GPS—is sent. <a data-location-attribution href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">Worldwide preset centres: GeoNames (CC BY 4.0)</a></small>';
   input.closest("label").after(panel);
   const message = panel.querySelector("[data-location-message]");
   const results = panel.querySelector("ul");
@@ -76,7 +76,7 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
     cancel(); input.setCustomValidity("");
     const matches = searchLocalPlaces(input.value);
     renderPlaces(matches);
-    message.textContent = matches.length ? "Offline suggestions: choose a place to apply it." : "Previous selected location remains active. Press Enter or Search to resolve this place in India.";
+    message.textContent = matches.length ? "Offline suggestions: choose a place to apply it." : "Previous selected location remains active. Choose a bundled place, use Current Location, or enter coordinates manually.";
   };
   input.addEventListener("input", edit);
   const editCoordinates = (event) => {
@@ -97,10 +97,12 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
     const signal = controller.signal;
     const requestController = controller;
     const timeout = setTimeout(() => requestController.abort(), 15000);
-    message.textContent = "Searching India… Choose a result explicitly; your previous location remains active.";
+    message.textContent = "Checking available location search options… Your previous location remains active.";
     try {
-      const config = await fetch(new URL("./location-search.json", import.meta.url), { signal }).then((response) => { if (!response.ok) throw new Error(); return response.json(); });
-      if (config.enabled === false) throw new Error();
+      const config = await fetch(new URL("./location-search.json", import.meta.url), { signal, cache: "no-store" }).then((response) => { if (!response.ok) throw new Error(); return response.json(); });
+      if (run !== sequence || !root.isConnected || signal.aborted) return;
+      if (config?.enabled !== true) { message.textContent = "Online lookup is disabled. Your previous location is unchanged. Use a bundled place, Current Location, or manual coordinates."; return; }
+      message.textContent = "Searching India… Choose a result explicitly; your previous location remains active.";
       const endpoint = new URL(config.endpoint);
       if (endpoint.protocol !== "https:") throw new Error();
       const key = endpoint.href + normalizePlaceQuery(query);
