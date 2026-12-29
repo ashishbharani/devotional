@@ -144,6 +144,8 @@ class ImmutableReleaseTests(unittest.TestCase):
     def test_exact_78_command_inventory_and_disjoint_receipts(self):
         self.assertEqual(len(release.COMMANDS), 78)
         self.assertEqual(len(set(release.COMMANDS)), 78)
+        self.assertEqual(release.command_ids("a"), list(range(1,23)))
+        self.assertEqual(release.command_ids("b"), list(range(23,79)))
         self.assertEqual(release.command_ids("a") + release.command_ids("b"), list(range(1,79)))
         self.assertEqual(release.inventory_digest(), "3b6a2566bd444095f6dedb5a5bc3bc5cd4957a6fbd9ab0136c2dc1aad56963a0")
         a, b = (release.shard_receipt(s, CTX, IDENTITY) for s in ("a","b"))
@@ -155,6 +157,14 @@ class ImmutableReleaseTests(unittest.TestCase):
                 release.validate_receipts(release.canonical({**a,**change}), release.canonical(b), CTX, IDENTITY)
         with self.assertRaises(ValueError):
             release.validate_receipts(release.canonical(a), release.canonical(a), CTX, IDENTITY)
+        # An otherwise valid older equal-count plan cannot be reused after rebalance.
+        with self.assertRaises(ValueError):
+            release.validate_receipts(release.canonical({**a,"ids":list(range(1,40))}),
+                                      release.canonical({**b,"ids":list(range(40,79))}), CTX, IDENTITY)
+        for change in ({"ids":b["ids"][1:]}, {"ids":[22]+b["ids"]}, {"ids":b["ids"]+[23]},
+                       {"context":{**CTX,"attempt":"2"}}, {"artifact":{**IDENTITY,"artifact_digest":"0"*64}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                release.validate_receipts(release.canonical(a), release.canonical({**b,**change}), CTX, IDENTITY)
 
     def test_runner_strict_commands_exact_and_failure_no_receipt(self):
         for shard in ("a","b"):

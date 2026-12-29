@@ -95,7 +95,9 @@ COMMANDS = (
     "node scripts/test_reader_listen_browser.mjs",
     "node scripts/test_dhc_practice_companions.mjs",
 )
-SHARDS = {"a": (0, 39), "b": (39, 78)}
+# Keep contiguous order and every original command. The 22/56 boundary
+# balances observed release wall time without adding runners or changing gates.
+SHARDS = {"a": (0, 22), "b": (22, 78)}
 HEX = re.compile(r"[0-9a-f]{64}")
 SHA = re.compile(r"[0-9a-f]{40}")
 NUMBER = re.compile(r"[1-9][0-9]*")
@@ -333,7 +335,7 @@ def main():
             fetch_metadata(ctx, identity)
         elif args.mode == "verify-receipts":
             validate_receipts(os.environ["SHARD_A_RECEIPT"], os.environ["SHARD_B_RECEIPT"], ctx, identity)
-            print("Both disjoint 39-command shard receipts bound to identical artifact")
+            print(f"Both disjoint {len(command_ids('a'))}+{len(command_ids('b'))} command shard receipts bound to identical artifact")
         elif args.mode == "record-shard":
             record_shard(args.shard, args.receipt, ctx, identity)
         else:
