@@ -1,0 +1,122 @@
+name: Qualify exact script attribute CSP candidate (no publication)
+on:
+  push:
+    branches: ['test/phase1-script-attr-274acb6-29dec']
+    paths: ['.github/workflows/phase1-script-attr-qualification.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  qualify:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-script-attr-274acb6-29dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact source scope and source pins
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "274acb6b512ad096f2a2e7b79af7f927e211d2e8"
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/attr-scope.txt"
+          printf '%s\n' .github/workflows/phase1-script-attr-qualification.yml scripts/csp_attr_browser.mjs scripts/csp_attr_extract.py scripts/csp_attr_metadata.py scripts/csp_attr_static.py templates/living-light/index.html theme/main.html | LC_ALL=C sort | diff - "$RUNNER_TEMP/attr-scope.txt"
+          test "$(git hash-object scripts/csp_attr_metadata.py)" = "65b3306fb63a2ef12387b7d797924d322d328088"
+          test "$(git hash-object scripts/csp_attr_extract.py)" = "71abe57d9072e56696b8c9f00ba857734d8dd584"
+          test "$(git hash-object scripts/csp_attr_static.py)" = "2382f61c132fa3f9c1a164a5f3a5d132747c5398"
+          test "$(git hash-object scripts/csp_attr_browser.mjs)" = "95a9acecb109ab87437b137818d55a419af30960"
+          test "$(git hash-object theme/main.html)" = "4765e57d20fabcd9b3c51c0a075795ce1a99f3bc"
+          test "$(git hash-object templates/living-light/index.html)" = "2acdd60013cae10c30a599a66cd1391e6d2afac7"
+          test "$(git hash-object scripts/qualified_release.py)" = "6858d6e4d70b88361c5910e75cc8598e43e65c3e"
+          test "$(git hash-object scripts/http_runtime_guard.py)" = "f45404a6e33a8c0d6a59402b5ee4ea6f7a0ecc94"
+          test "$(git hash-object package.json)" = "5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04"
+          test "$(git hash-object pnpm-lock.yaml)" = "31538a985adfa6873bc53bb6e72a090aa3cb579a"
+          mkdir -p work/phase1-script-attr
+          python -m py_compile scripts/csp_attr_metadata.py scripts/csp_attr_extract.py scripts/csp_attr_static.py
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: false
+      - name: Qualify pinned HTTP runtime prior to credentials
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.14.11 python --version
+          uv run --offline --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+      - name: Bind signed exact production baseline and one immutable ZIP read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_attr_metadata.py . "$RUNNER_TEMP/attr-baseline.json"
+          curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --connect-timeout 15 --max-time 240 -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" --output "$RUNNER_TEMP/attr-outer.zip" "https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/18161564579/zip"
+          echo "7feb026dfaf1aff244e4c1ab137b5da4a5c8c50d9c9aedc5bdd1cccc6fe1314d  $RUNNER_TEMP/attr-outer.zip" | sha256sum -c -
+      - name: Offline nonmedia restoration with exact signed inventory
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_attr_extract.py "$RUNNER_TEMP/attr-outer.zip" "$RUNNER_TEMP/attr-baseline.json" "$RUNNER_TEMP/attr-baseline" | tee work/phase1-script-attr/baseline.json
+          chmod -R a-w "$RUNNER_TEMP/attr-baseline/site"
+          echo "HDC_CSP_BASE_SITE=$RUNNER_TEMP/attr-baseline/site" >> "$GITHUB_ENV"
+          echo "HDC_CSP_BASE_INVENTORY=$RUNNER_TEMP/attr-baseline/normalized-manifest.json" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - name: Existing pinned browser dependencies and original source security
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile --ignore-scripts
+          node --check scripts/csp_attr_browser.mjs
+          node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run python scripts/test_workflow_security.py
+          node scripts/test_pages_deploy_contract.mjs
+      - name: Build one strict exact candidate and retain protected boundaries
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/check_public_boundary.py site
+      - name: Parse every generated HTML and prove exact artifact delta
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_attr_static.py "$HDC_CSP_BASE_SITE" site "$RUNNER_TEMP/attr-baseline/package/manifest.json" "$RUNNER_TEMP/attr-candidate-inventory.json" | tee work/phase1-script-attr/static.json
+          echo "HDC_ATTR_CANDIDATE_INVENTORY=$RUNNER_TEMP/attr-candidate-inventory.json" >> "$GITHUB_ENV"
+          echo "HDC_ATTR_CANDIDATE_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/attr-candidate-inventory.json" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+      - name: Existing frozen browser package (three supported engines)
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Actual enforcing meta synthetic and guest route controls, real installed Chromium offline
+        run: |
+          set -euo pipefail
+          node scripts/csp_attr_browser.mjs | tee work/phase1-script-attr/browser.jsonl
+      - name: Verify generated candidate bytes unchanged after browser
+        if: always() && env.HDC_ATTR_CANDIDATE_INVENTORY != ''
+        run: |
+          set -euo pipefail
+          test "$(sha256sum "$HDC_ATTR_CANDIDATE_INVENTORY" | cut -d' ' -f1)" = "$HDC_ATTR_CANDIDATE_INVENTORY_SHA"
+          uv run --offline --no-project --python 3.14.11 python scripts/csp_attr_static.py "$HDC_CSP_BASE_SITE" site "$RUNNER_TEMP/attr-baseline/package/manifest.json" "$RUNNER_TEMP/attr-candidate-after.json"
+          cmp "$HDC_ATTR_CANDIDATE_INVENTORY" "$RUNNER_TEMP/attr-candidate-after.json"
+      - name: Preserve only compact redacted qualification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase1-script-attr-evidence
+          path: work/phase1-script-attr
+          retention-days: 1
+          if-no-files-found: warn
