@@ -13,7 +13,7 @@ NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 COMMON_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'"
 RECITATION_URL = BASE + "assets/scripture-companion/recitation-studio.html"
 # The standalone studio alone has this independently reviewed exact policy.
-RECITATION_CSP = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'"
+RECITATION_CSP = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss='; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'"
 
 
 class Head(HTMLParser):
@@ -98,7 +98,10 @@ def validate_form_fixture():
         (RECITATION_URL, meta),
         (BASE, strong_meta),
         (BASE + "assets/scripture-companion/recitation-studio.html/extra", strong_meta),
-        (RECITATION_URL, strong_meta.replace("script-src 'self';", "script-src 'self' 'unsafe-inline';")),
+        (RECITATION_URL, strong_meta.replace("script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=';", "script-src 'self';")),
+        (RECITATION_URL, strong_meta.replace("script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=';", "script-src 'self' 'unsafe-inline';")),
+        (RECITATION_URL, strong_meta.replace("script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=';", "script-src 'none';")),
+        (RECITATION_URL, strong_meta.replace("sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=", "sha256-AK8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=")),
         (RECITATION_URL, strong_meta.replace("script-src-attr 'none'", "script-src-attr 'unsafe-inline'")),
         (RECITATION_URL, strong_meta.replace("form-action 'self'", "form-action https://example.invalid")),
         (RECITATION_URL, strong_meta.replace("default-src 'none';", "default-src 'none'; script-src *;")),
@@ -112,6 +115,7 @@ def validate_form_fixture():
         (RECITATION_URL, strong_meta + '<button formaction="//example.invalid/">Go</button>'),
     ]
     for page_url, html in strict_negatives:
+        assert (page_url, html) != (RECITATION_URL, strong_meta), "standalone CSP negative mutated nothing"
         try:
             assert_form_boundary(html, page_url)
         except AssertionError:
