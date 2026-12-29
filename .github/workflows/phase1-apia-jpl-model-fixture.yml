@@ -1,0 +1,48 @@
+name: Phase 1 Apia model reference qualification
+on:
+  push:
+    branches:
+      - 'test/phase1-apia-jpl-model-fixture-csv-4f443365-20261229'
+permissions:
+  contents: read
+jobs:
+  isolated-apia-reference:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/test/phase1-apia-jpl-model-fixture-csv-4f443365-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact parent and scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA 4f4433659efa75ef853c48337513352d9791fb20"
+          test "$(git rev-parse HEAD^:)" = c0a1d2eba346ecd4463162639d0aa0316d05b20b
+          printf '%s\n' '.github/workflows/phase1-apia-jpl-model-fixture.yml' scripts/fixtures/jpl-apia-moonset-reference.json scripts/test_panchang_usno_reference.mjs > "$RUNNER_TEMP/expected-apia-paths"
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/actual-apia-paths"
+          diff -u "$RUNNER_TEMP/expected-apia-paths" "$RUNNER_TEMP/actual-apia-paths"
+          test "$(git rev-parse HEAD:scripts/fixtures/jpl-apia-moonset-reference.json)" = 5792f1ba0f5fcbabb30b79396ee23e247dd87194
+          test "$(git rev-parse HEAD:scripts/test_panchang_usno_reference.mjs)" = 50268b20db87038cfc268dcd3db0c376b0bc9334
+          test "$(git rev-parse HEAD^:scripts/test_panchang_usno_reference.mjs)" = 2c55d8cbc7ffb20cc5ad33d87d0dbf444b212fb5
+          test "$(git rev-parse HEAD:scripts/fixtures/usno-civil-boundary-reference.json)" = 923607dab75263b4470905b6f531625b438b0802
+          test "$(git rev-parse HEAD:docs/assets/panchang/panchang-engine.mjs)" = 6f7261c3aa3bcfd324a9b9ab5dbdc613a328c5b7
+          test "$(git rev-parse HEAD:docs/assets/panchang/date-time.mjs)" = db6fe40a96fc3d11cf6efb027a61f9f1ae48c71d
+          test "$(git rev-parse HEAD:docs/assets/panchang/astronomy.mjs)" = 2b2aa607bf041969010c2fe6e43bee105acbe716
+          git show HEAD^:scripts/test_panchang_usno_reference.mjs > "$RUNNER_TEMP/previous-apia-test"
+          cmp -n 8561 "$RUNNER_TEMP/previous-apia-test" scripts/test_panchang_usno_reference.mjs
+          test "$(git status --porcelain)" = ''
+          echo "PASS exact archived parent, two test-only paths, one workflow, previous fixtures and engine untouched"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Run unchanged reference suite plus independent precise Apia fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node scripts/test_panchang_usno_reference.mjs
+          test "$(git status --porcelain)" = ''
