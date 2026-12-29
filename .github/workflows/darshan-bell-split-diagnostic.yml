@@ -1,0 +1,124 @@
+name: Signed Darshan bell local crop timing and lifecycle qualification (no publish)
+on:
+  push:
+    branches: [test/darshan-bell-localcrop-signed-328-20261229]
+    paths: [.github/workflows/darshan-bell-split-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: darshan-bell-localcrop-signed-328
+  cancel-in-progress: false
+jobs:
+  diagnosis:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/darshan-bell-localcrop-signed-328-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact production-parent and three test-only additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 9afdba6c7d36ec2c43959c73030c88342a377c8c
+          test "$(git rev-parse HEAD^1^{tree})" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          diff -u <(printf '%s\t%s\n' A .github/workflows/darshan-bell-split-diagnostic.yml A scripts/test_darshan_bell_split_signed.mjs A scripts/darshan_bell_split_candidate.js | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD:scripts/test_darshan_bell_split_signed.mjs)" = 8a4fc941982c132d67321d0d9a8273b352090700
+          test "$(git rev-parse HEAD:scripts/darshan_bell_split_candidate.js)" = 9ff70708a136d227e4744f915582ee701fdf0e0f
+          test "$(git rev-parse HEAD:docs/javascripts/living-light-ritual.js)" = 1677b153e2b1851de74915dba5b71e0755a87871
+          test "$(git rev-parse HEAD:templates/living-light/index.html)" = 516ce2fad9c08cef971b689a01a386ef7fe7ce0b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/darshan-bell-diagnostic.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/darshan-bell-split-diagnostic.yml scripts/test_darshan_bell_split_signed.mjs scripts/darshan_bell_split_candidate.js
+          test "$(git write-tree)" = 66d11498dd8e8449820f4e1f45e0fb0e0b05096b
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Exact diagnostic syntax
+        run: |
+          node --check scripts/test_darshan_bell_split_signed.mjs
+          node --check scripts/darshan_bell_split_candidate.js
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18130963958
+          run-id: 52484057255
+          github-token: ${{ github.token }}
+          path: work/darshan-baseline-package
+          merge-multiple: true
+      - name: Install and prove patched CPython before metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Verify signed production metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/darshan-baseline-package/manifest.json")
+          digest="02a1de7eba34294ad33d9aacf21163867b8ef5b0cc8811698b836645bd7ce0f9"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="9afdba6c7d36ec2c43959c73030c88342a377c8c" and ctx["run"]=="52484057255" and ctx["attempt"]=="2"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"327bf739a6d73fbd86b929859fa93c2fdbf738d6d0f32e01adf5625a4fd05d2a","artifact_id":"18130963958","artifact_digest":"ee743fc7dd7086cc13e93b06df648bbf505a6634a9ead3cdc984cce3b14decc7"})
+          PY
+      - name: Restore and verify exact signed production archive offline
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"02a1de7eba34294ad33d9aacf21163867b8ef5b0cc8811698b836645bd7ce0f9")
+          qr.check_archive(arc,"327bf739a6d73fbd86b929859fa93c2fdbf738d6d0f32e01adf5625a4fd05d2a")
+          qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+      - name: Actual bell timing and lifecycle on signed site plus one in-memory source overlay (visibility held)
+        run: node scripts/test_darshan_bell_split_signed.mjs work/darshan-baseline-site scripts/darshan_bell_split_candidate.js timing-only
+      - name: Reverify exact signed production inventory after every diagnostic profile
+        if: always()
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/darshan-baseline-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("work/darshan-baseline-site")
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"02a1de7eba34294ad33d9aacf21163867b8ef5b0cc8811698b836645bd7ce0f9")
+          qr.check_archive(arc,"327bf739a6d73fbd86b929859fa93c2fdbf738d6d0f32e01adf5625a4fd05d2a")
+          qr.compare_site(dest,manifest)
+          print("PASS exact signed site unchanged after all browser profiles")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-darshan-bell-localcrop-trace
+          path: work/darshan-bell-idle-prewarm/receipt.json
+          retention-days: 1
+          if-no-files-found: warn
