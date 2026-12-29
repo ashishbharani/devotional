@@ -327,6 +327,21 @@
   }
   window.abpEnhanceTables = enhanceTables;
 
+  // The pager keeps its native top link when JavaScript is unavailable.
+  // Delegate once so the same behavior survives Material instant navigation.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.(".abp-pager__top");
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || root.classList.contains("abp-still");
+    window.scrollTo({top: 0, behavior: still ? "auto" : "smooth"});
+    const heading = document.querySelector(".md-content h1");
+    if (heading && !heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    (heading || document.body).focus({preventScroll: true});
+  }, true);
+
   let first = true;
   function onPage() {
     addButton();
