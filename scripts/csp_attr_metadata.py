@@ -41,6 +41,14 @@ def main():
     assert str(run["id"])==RUN and run["head_sha"]==COMMIT and run["run_attempt"]==1 and run["status"]=="completed" and run["conclusion"]=="success" and run["workflow_id"]==370866711
     for jid in ("162641456862","162641457454","162644280706","162644279802","162644279599","162655828673","162657249459","162658214988"):
         j=get("actions/jobs/"+jid);assert str(j["run_id"])==RUN and j["run_attempt"]==1 and j["conclusion"]=="success"
+    prior=get("actions/runs/52573412592")
+    assert prior["head_sha"]=="71b2b7b8a60d5b5e209b4656cbedadf9c4745433" and prior["run_attempt"]==1 and prior["status"]=="completed" and prior["conclusion"]=="failure"
+    prior_job=get("actions/jobs/162671170701")
+    assert prior_job["run_id"]==52573412592 and prior_job["conclusion"]=="failure"
+    step={s["number"]:s["conclusion"] for s in prior_job["steps"]}
+    assert all(step[i]=="success" for i in (11,12,13,15,16)) and step[14]=="failure"
+    witness=get("actions/artifacts/18170381997")
+    assert witness["id"]==18170381997 and witness["digest"]=="sha256:c64f40c44670fadc0050abdde633d6277f6599303580149ef29a899984ae3724" and witness["size_in_bytes"]==1325 and witness["workflow_run"]["id"]==52573412592
     artifact=get("actions/artifacts/"+ARTIFACT)
     ctx={"commit":COMMIT,"run":RUN,"attempt":"1"}
     identity={"artifact_id":ARTIFACT,"artifact_digest":OUTER,"manifest_sha":MANIFEST,"archive_sha":ARCHIVE}

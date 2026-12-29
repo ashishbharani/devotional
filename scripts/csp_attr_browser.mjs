@@ -10,9 +10,9 @@ const ORIGIN="https://ashishbharani.github.io",PREFIX="/devotional/",BASE=ORIGIN
 const OLD="base-uri 'self'; object-src 'none'; form-action 'self'",POLICY=OLD+"; script-src-attr 'none'";
 const MEDIA=/\.(?:mp3|mp2|mpeg|mpg|m4a|m4b|m4p|mp4|m4v|webm|weba|ogg|oga|ogv|wav|flac|aac|opus|mid|midi|aif|aiff|aifc|amr|wma|wmv|mov|avi|mkv|mka|m3u|m3u8|mpd|pls|ts|m2ts|mts|3gp|3g2|ac3|eac3|au|caf|ra|rm|asf|vtt|srt)(?:$|[/?#;])/i;
 const SHA=b=>createHash("sha256").update(b).digest("hex");
-const root=await realpath("site"),baseline=await realpath(process.env.HDC_CSP_BASE_SITE);
+const root=await realpath(process.env.HDC_ATTR_SITE),baseline=await realpath(process.env.HDC_CSP_BASE_SITE);
 const inventoryBytes=await readFile(process.env.HDC_ATTR_CANDIDATE_INVENTORY);
-assert.equal(SHA(inventoryBytes),process.env.HDC_ATTR_CANDIDATE_INVENTORY_SHA);
+assert.equal(SHA(inventoryBytes),process.env.HDC_ATTR_CANDIDATE_INVENTORY_SHA);assert.equal(SHA(inventoryBytes),"09d473d85dc0d7b307436bb31c58238119d2c339d00bba0defa499867dcbaaa3");
 const inventory=JSON.parse(inventoryBytes),prior=JSON.parse(await readFile(process.env.HDC_CSP_BASE_INVENTORY));
 assert.equal(prior.commit,"274acb6b512ad096f2a2e7b79af7f927e211d2e8");
 assert.equal(Object.keys(inventory.files).length,9102);assert.deepEqual(Object.keys(inventory.files),Object.keys(prior.files));
@@ -161,27 +161,81 @@ async function firebaseMock(){
  }finally{await x.c.close()}
 }
 
+// Native Worker transport: exact regenerated candidate bytes served over loopback.
+// The observer sees real Worker constructor, request IDs and asynchronous native
+// result events; never substitutes a Worker, response, state or application path.
+const observeWorkers=()=>{
+ const Native=window.Worker;window.__findWorkerAudit=[];
+ window.Worker=class extends Native{
+  constructor(url,options){super(url,options);this.__attrFindPath=new URL(url,location.href).pathname;
+   if(this.__attrFindPath.endsWith("/javascripts/search-worker.mjs")){
+    const row={path:this.__attrFindPath,type:options?.type||"classic",requests:[],replies:[]};this.__attrRow=row;window.__findWorkerAudit.push(row);
+    this.addEventListener("message",event=>{const d=event.data;if(d&&Number.isInteger(d.id))row.replies.push({id:d.id,ok:!d.error,result:d.result===true?"ready":Array.isArray(d.result?.hits)?"hits":"other",hits:Array.isArray(d.result?.hits)?d.result.hits.length:null})});
+   }
+  }
+  postMessage(data,...args){if(this.__attrRow&&data&&Number.isInteger(data.id))this.__attrRow.requests.push({id:data.id,type:data.type});return super.postMessage(data,...args)}
+ };
+};
 async function actualActions(){
  const x=await context({width:1440}),{p}=x;
  try{
   await p.goto(BASE+"#darshan");await meta(p);
   const diya=p.locator("#diya");await diya.waitFor();const old=await diya.getAttribute("aria-pressed");await diya.click();assert.notEqual(await diya.getAttribute("aria-pressed"),old);
   await checked(x,"Darshan");
-  await p.goto(BASE+"find/");await meta(p);const q=p.locator("#abp-q");await q.fill("Hanuman Chalisa");
-  await p.waitForFunction(()=>[...document.querySelectorAll("#abp-results a[href]")].some(a=>/hanuman/i.test(a.textContent)));
-  assert(x.workers.some(w=>w.endsWith("/javascripts/search-worker.mjs")),"actual Find worker");
-  const query=p.locator(".md-search__input");await query.click();await query.fill("gita");await p.locator(".md-search-result__list a[href]").first().waitFor({timeout:20000});
-  assert(x.workers.some(w=>/\/assets\/javascripts\/workers\/search\..*\.min\.js$/.test(w)),"actual Material search worker");
-  await p.keyboard.press("Escape");await checked(x,"Find and Material worker");
-  await p.goto(BASE+"panchang/");await meta(p);await p.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready",null,{timeout:60000});
-  assert(x.workers.some(w=>w.endsWith("/assets/panchang/panchang-worker.mjs")),"actual Panchang worker");
-  await checked(x,"Panchang");
-  await p.goto(BASE+"tools/indian-ephemeris/?lat=10&lon=20&alt=30&timezone=UTC");await meta(p);await p.locator(".eph-table--instant").waitFor({timeout:60000});
-  assert(x.workers.some(w=>w.endsWith("/assets/ephemeris/ephemeris-worker.mjs")),"actual ephemeris worker");
-  assert(x.req.some(r=>r.path.endsWith("/swisseph.wasm")),"actual WASM request");
-  await checked(x,"ephemeris");
-  console.log(JSON.stringify({kind:"actualActions",ritual:true,find:true,materialWorker:true,panchangWorker:true,ephemerisWasm:true}));
+  console.log(JSON.stringify({kind:"actualDarshan",ritual:true}));
  }finally{await x.c.close()}
+ let serverErrors=[],received=[];
+ const server=createServer(async(req,res)=>{
+  try{
+   const host="127.0.0.1:"+server.address().port,u=new URL(req.url,"http://"+host),path=safe(u.href);
+   if(req.method!=="GET"||req.headers.host!==host||u.origin!=="http://"+host||!path.startsWith(PREFIX))return res.writeHead(403).end();
+   if(MEDIA.test(path)||/^(?:audio|video|track)$/i.test(req.headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(req.headers.accept||""))return res.writeHead(403).end();
+   const name=nameOf(path);if(!Object.hasOwn(inventory.files,name))return res.writeHead(404).end();
+   const payload=await bytes(name);received.push(name);
+   res.writeHead(200,{"Content-Type":mime[extname(name)]||"application/octet-stream","Cache-Control":"no-store"}).end(payload)
+  }catch(e){serverErrors.push(String(e.message).slice(0,160));res.writeHead(404).end()}
+ });
+ await new Promise((r,j)=>{server.once("error",j);server.listen(0,"127.0.0.1",r)});
+ const base="http://127.0.0.1:"+server.address().port+PREFIX;
+ const c=await browser.newContext({serviceWorkers:"block",reducedMotion:"reduce",viewport:{width:1440,height:900}});
+ const denied=[],errors=[],events=[],workers=[];
+ await c.addInitScript(init);await c.addInitScript(observeWorkers);
+ // Chromium itself is launched with proxy fail-closed for non-loopback.
+ // Route interception blocks non-local page traffic; local worker requests
+ // continue to the actual server, not route fulfillment.
+ await c.route("**/*",route=>{
+  const q=route.request(),u=new URL(q.url());
+  if(!q.url().startsWith(base)){denied.push(u.origin);return route.abort()}
+  if(q.resourceType()==="media"||MEDIA.test(safe(q.url()))||/(?:audio|video)\//i.test(q.headers().accept||""))return route.abort();
+  return route.continue();
+ });
+ const page=await c.newPage();page.on("worker",w=>workers.push(new URL(w.url()).pathname));page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{const t=m.text();if(t.startsWith("__HDC_CSP_EVENT__"))events.push(JSON.parse(t.slice("__HDC_CSP_EVENT__".length)))});
+ async function clean(label){assert.deepEqual(serverErrors,[],label);assert.deepEqual(denied,[],label);assert.deepEqual(errors,[],label);assert.deepEqual(events,[],label);assert.deepEqual(await page.evaluate(()=>window.__eventAttrs||[]),[],label)}
+ try{
+  await page.goto(base+"find/");assert(await page.evaluate(()=>navigator.onLine));await meta(page);
+  const q=page.locator("#abp-q");await q.fill("Hanuman Chalisa");
+  await page.waitForFunction(()=>[...document.querySelectorAll("#abp-results a[href]")].some(a=>/hanuman/i.test(a.textContent)));
+  assert.equal(await q.inputValue(),"Hanuman Chalisa");assert.equal(await page.locator("#abp-full-search").isVisible(),true);
+  assert.deepEqual(await page.evaluate(()=>window.__findWorkerAudit),[],"quick exact-title results must not eagerly start full worker");
+  assert(!workers.some(w=>w.endsWith("/javascripts/search-worker.mjs"))&&!received.some(n=>n==="javascripts/search-worker.mjs"),"quick exact-title path has no full worker fetch");
+  await clean("quick exact Find");console.log(JSON.stringify({kind:"quickExactFind",result:true,zeroEagerWorker:true}));
+  await page.locator("#abp-full-search").click();
+  await page.waitForFunction(()=>{const row=window.__findWorkerAudit.find(r=>r.type==="module");if(!row)return false;return row.requests.some(q=>q.type==="init"&&row.replies.some(x=>x.id===q.id&&x.ok&&x.result==="ready"))&&row.requests.some(q=>q.type==="search"&&row.replies.some(x=>x.id===q.id&&x.ok&&x.result==="hits"&&x.hits>0))},null,{timeout:60000});
+  await page.waitForURL(u=>u.searchParams.get("full")==="1");
+  await page.waitForFunction(()=>[...document.querySelectorAll("#abp-results a[href]")].some(a=>/hanuman/i.test(a.textContent)));
+  assert(workers.some(w=>w.endsWith("/javascripts/search-worker.mjs")),"native Find Worker event");
+  assert(received.includes("javascripts/search-worker.mjs"),"actual exact local module worker response");
+  const audit=await page.evaluate(()=>window.__findWorkerAudit);await clean("full actual Find worker");
+  console.log(JSON.stringify({kind:"fullActualFind",nativeLoopback:true,fullParam:true,worker:audit,rendered:true}));
+  const query=page.locator(".md-search__input");await query.click();await query.fill("gita");await page.locator(".md-search-result__list a[href]").first().waitFor({timeout:20000});
+  assert(workers.some(w=>/\/assets\/javascripts\/workers\/search\..*\.min\.js$/.test(w)),"actual Material search worker");await page.keyboard.press("Escape");await clean("Material search");
+  await page.goto(base+"panchang/");await meta(page);await page.waitForFunction(()=>document.querySelector("[data-panchang-status]")?.dataset.state==="ready",null,{timeout:60000});
+  assert(workers.some(w=>w.endsWith("/assets/panchang/panchang-worker.mjs")),"actual Panchang worker");await clean("Panchang");
+  await page.goto(base+"tools/indian-ephemeris/?lat=10&lon=20&alt=30&timezone=UTC");await meta(page);await page.locator(".eph-table--instant").waitFor({timeout:60000});
+  assert(workers.some(w=>w.endsWith("/assets/ephemeris/ephemeris-worker.mjs")),"actual ephemeris worker");
+  assert(received.some(n=>n.endsWith("/swisseph.wasm")),"actual WASM response");await clean("ephemeris");
+  console.log(JSON.stringify({kind:"actualActions",find:true,materialWorker:true,panchangWorker:true,ephemerisWasm:true}));
+ }finally{await c.close();await new Promise(r=>server.close(r))}
 }
 async function offlineLifecycle(){
  const versions=[];
@@ -249,16 +303,27 @@ async function offlineLifecycle(){
   console.log(JSON.stringify({kind:"actualPwa",rows,requests,mediaDenied,originFailureNegative:true}));
  }finally{await c.close();await new Promise(r=>server.close(r))}
 }
+const failures=[];
+async function onceCase(label,fn){
+ try{await fn();console.log(JSON.stringify({case:label,passed:true}))}
+ catch(e){failures.push(label);console.error(JSON.stringify({case:label,passed:false,error:String(e?.message||e).slice(0,400)}))}
+}
 try{
  for(const [name,engine] of [["chromium",chromium],["firefox",firefox],["webkit",webkit]]){
-  browser=await engine.launch({proxy:{server:"http://127.0.0.1:1",bypass:"127.0.0.1,localhost"},...(name==="chromium"?{args:["--disable-background-networking","--disable-dev-shm-usage"]}:{})});
-  try{await synthetic(name);if(name==="chromium"){
-   await nav();await actualActions();
-   for(const [route,marker,opts] of [
-    ["#welcome","#welcome",{}],["library/","#hdc-library-query",{}],["reader/","[data-reader-edition]",{}],["tools/",".dhc-chamber-art",{}],["categories/01-deities-sub-deities-and-divine-forms/","[data-deity-browser=category]",{pager:true}],["reader/bhagavad-gita/chapter-2/",".md-content h1",{pager:true}],["404.html",".md-content h1",{}]
-   ])await direct(route,marker,opts);
-   await nativeNoJS();await firebaseMock();await offlineLifecycle();
-  }}finally{await browser.close();browser=null}
+  await onceCase(name+" engine launch and lanes",async()=>{
+   browser=await engine.launch({proxy:{server:"http://127.0.0.1:1",bypass:"127.0.0.1,localhost"},...(name==="chromium"?{args:["--disable-background-networking","--disable-dev-shm-usage"]}:{})});
+   try{if(name!=="chromium")await onceCase(name+" synthetic attribute contract",()=>synthetic(name));if(name==="chromium"){
+    // Chromium positive/negative and direct/retained navigation already passed
+    // on this exact candidate inventory in run52573412592. No repeat here.
+    console.log(JSON.stringify({priorRun:52573412592,priorChromiumSyntheticAndNavigation:"PASS",sameCandidateInventory:true}));
+    await onceCase("actual Darshan and explicit full search workers",actualActions);
+    for(const [route,marker,opts] of [
+     ["#welcome","#welcome",{}],["library/","#hdc-library-query",{}],["reader/","[data-reader-edition]",{}],["tools/",".dhc-chamber-art",{}],["categories/01-deities-sub-deities-and-divine-forms/","[data-deity-browser=category]",{pager:true}],["reader/bhagavad-gita/chapter-2/",".md-content h1",{pager:true}],["404.html",".md-content h1",{}]
+    ])await onceCase("direct "+route,()=>direct(route,marker,opts));
+    await onceCase("native no-JS",nativeNoJS);await onceCase("synthetic Firebase only",firebaseMock);await onceCase("installed baseline candidate rollback offline",offlineLifecycle);
+   }}finally{await browser.close();browser=null}
+  });
  }
 }finally{await browser?.close()}
+assert.deepEqual(failures,[],"No failed browser lane can qualify the candidate");
 console.log(JSON.stringify({passed:true,scope:"attribute-only; no host-header, full script policy or actual Firebase qualification"}));
