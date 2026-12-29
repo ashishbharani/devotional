@@ -1,4 +1,61 @@
 const tabs=document.querySelector('.tabs'), home=document.querySelector('.taskbar .brand'), anchors=[...tabs.querySelectorAll('a')], root=document.documentElement, motion=document.querySelector('#motion'),lamp=document.querySelector('#diya'), words=document.querySelector('#diya-status');
+// Keep the Home sanctuary's own taskbar clearance synchronized with its
+// actual rendered height. The inner Material pages have a separate header.
+// On small/short viewports, a tall header stays in flow instead of blocking
+// more than 30% of the viewport or leaving less than 320 CSS px of content.
+// Preserve the existing six links, account and comfort controls.
+const homeTaskbar=document.querySelector('header.taskbar');
+let homeHeaderFrame=0;
+function homeViewportHeight(){return window.visualViewport?.height||window.innerHeight;}
+function homeHeaderMeasure(){
+ homeHeaderFrame=0;if(!homeTaskbar)return;
+ // The live stress audit found the brand collapsed to 0px at 320/150%
+ // and 36px at 360/150%. Stack only the enlarged, narrow layouts; this
+ // decision depends on viewport/font, not the resulting grid width.
+ const width=root.clientWidth||window.innerWidth,font=parseFloat(getComputedStyle(root).fontSize);
+ root.toggleAttribute('data-hdc-home-header-stack',width<300||(width<=380&&font>=22));
+ root.setAttribute('data-hdc-home-header-measured','');
+ const height=Math.ceil(homeTaskbar.getBoundingClientRect().height),viewport=homeViewportHeight();
+ if(!(height>0&&viewport>0))return;
+ const flow=height>viewport*.30||viewport-height<320;
+ root.toggleAttribute('data-hdc-home-header-flow',flow);
+ const sticky=getComputedStyle(homeTaskbar).position==='sticky';
+ const value=(sticky?height+8:8)+'px';
+ if(root.style.getPropertyValue('--hdc-home-header-space')!==value)root.style.setProperty('--hdc-home-header-space',value);
+}
+function scheduleHomeHeaderMeasure(){if(!homeHeaderFrame)homeHeaderFrame=requestAnimationFrame(homeHeaderMeasure);}
+function homeVisibleTop(){
+ const start=window.visualViewport?.offsetTop||0;
+ if(!homeTaskbar||getComputedStyle(homeTaskbar).position!=='sticky')return start+8;
+ return Math.max(start,homeTaskbar.getBoundingClientRect().bottom)+8;
+}
+function revealHomeFocus(target){
+ if(!homeTaskbar||!target?.isConnected||!target.closest('#main')||target.closest('[hidden]'))return;
+ const viewportTop=window.visualViewport?.offsetTop||0,top=homeVisibleTop(),bottom=viewportTop+homeViewportHeight()-8,rect=target.getBoundingClientRect();
+ if(!rect.width||!rect.height||bottom<=top)return;
+ // Route heading focus uses preventScroll to preserve the animated room
+ // entrance when the heading already fits. On enlarged/short screens it
+ // can instead be entirely below the fold. Correct either edge with the
+ // smallest necessary movement, even when the taskbar is in normal flow.
+ // A tall semantic region (e.g. Skip -> main) exposes its top, not the
+ // entire region at once; ordinary controls/headings must fit fully.
+ let delta=0;
+ if(rect.height<=bottom-top){
+  if(rect.top<top)delta=rect.top-top;
+  else if(rect.bottom>bottom)delta=rect.bottom-bottom;
+ }else if(rect.top<top||rect.top>=bottom)delta=rect.top-top;
+ if(delta!==0)window.scrollTo({top:Math.max(0,window.scrollY+(delta>0?Math.ceil(delta):Math.floor(delta))),behavior:'instant'});
+}
+function queueHomeFocusReveal(target){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(document.activeElement===target)revealHomeFocus(target);}));}
+if(homeTaskbar){
+ homeHeaderMeasure();
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(scheduleHomeHeaderMeasure).observe(homeTaskbar);
+ window.addEventListener('resize',scheduleHomeHeaderMeasure,{passive:true});
+ window.visualViewport?.addEventListener('resize',scheduleHomeHeaderMeasure,{passive:true});
+ window.addEventListener('pageshow',scheduleHomeHeaderMeasure);
+ document.fonts?.ready.then(scheduleHomeHeaderMeasure);
+ document.addEventListener('focusin',e=>{if(e.target.closest?.('#main'))queueHomeFocusReveal(e.target);});
+}
 function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');tabs.style.setProperty('--w',a.offsetWidth+'px');tabs.dataset.motionReady='yes';}
 function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
 let currentRoom;
@@ -32,8 +89,16 @@ document.querySelector('.skip')?.addEventListener('click',event=>{
  event.preventDefault();
  main.focus({preventScroll:true});
  main.scrollIntoView({block:'start'});
+ queueHomeFocusReveal(main);
 });
 anchors.forEach(a=>{a.addEventListener('pointerenter',()=>move(a));a.addEventListener('focus',()=>move(a));});tabs.addEventListener('pointerleave',()=>move(current()));tabs.addEventListener('focusout',e=>{if(!tabs.contains(e.relatedTarget))move(current());});window.addEventListener('hashchange',()=>select(true));window.addEventListener('resize',()=>move(current()));select();
+// Initial fragment selection can reveal an element that was hidden during
+// native fragment scrolling. Preserve the native hash/history and adjust
+// only if the selected room begins under the sticky taskbar.
+if(location.hash&&location.hash!=='#main')requestAnimationFrame(()=>{
+ const id=location.hash.slice(1),target=document.getElementById(id);
+ if(target?.matches('[data-room]')&&!target.hidden&&root.dataset.roomActive===id)revealHomeFocus(target);
+});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let volatileDisplay=null;
 const intensity=document.createElement('select');
@@ -79,7 +144,7 @@ let lampTimers=[];
 function revealShrine(){
  if(root.hasAttribute('data-still')||innerWidth>760)return;
  const art=shrine.querySelector('.temple-shot'), box=art.getBoundingClientRect();
- const top=document.querySelector('.taskbar').getBoundingClientRect().bottom+8;
+ const top=homeVisibleTop();
  if(box.top<top||box.bottom>innerHeight-56)window.scrollTo({top:Math.max(0,window.scrollY+box.top-top),behavior:'smooth'});
 }
 function lightWicks(on){
