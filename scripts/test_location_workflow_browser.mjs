@@ -60,8 +60,22 @@ async function testDefaultLocation(browser,base,width,route){
   }finally{await context.close();}
 }
 async function openNavigation(page,width){
-  if(width<1200)await page.locator(".abp-menu-toggle").click();
-  await page.locator("#abp-navigation .abp-navigation__section").first().click();
+  const living=await page.locator(".abp-navigation-shell--living").count()>0;
+  const nav=page.locator("#abp-navigation");
+  await page.waitForFunction(()=>document.querySelector("#abp-navigation")?.dataset.ready==="true");
+  if(living||width<1200){
+    const toggle=page.locator(".abp-menu-toggle:visible");
+    assert.equal(await toggle.count(),1,"Exactly one actual drawer opener");
+    assert.equal(await toggle.getAttribute("aria-controls"),"abp-navigation");
+    assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+    await toggle.click();
+    assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+    assert.equal(await nav.isVisible(),true);
+    assert.equal(await nav.evaluate(e=>e.classList.contains("is-open")),true);
+  }
+  const section=nav.locator(".abp-navigation__section").first();
+  await section.click();
+  assert.equal(await section.getAttribute("aria-expanded"),"true");
 }
 async function assertLivingPanchangGateway(context,base,width){
   const page=await context.newPage();
@@ -84,6 +98,28 @@ async function assertLivingPanchangGateway(context,base,width){
     await page.waitForFunction(()=>document.querySelector("[data-panchang-view=full] [data-panchang-status]")?.dataset.state==="ready");
     assert.equal(await page.locator("[data-panchang-location]").inputValue(),"London, United Kingdom");
     assert.equal(await page.evaluate(()=>localStorage.getItem("abp-panchang-settings-v1")),saved);
+    // The desktop rail is a distinct primary affordance, not the drawer.
+    if(width>=1200){
+      await page.goto(base+"tools/indian-ephemeris/");
+      await page.waitForFunction(()=>document.querySelector("[data-status]")?.textContent.startsWith("Calculation complete"));
+      const rail=page.locator('nav:is(.ll-primary-rail,.ll-mobile-rooms):visible');
+      assert.equal(await rail.count(),1);
+      const railPrimary=rail.locator('a[data-living-room="panchang"]');
+      assert.equal(await railPrimary.count(),1);
+      assert.equal(await railPrimary.evaluate(e=>e.href),base+"#panchang");
+      assert.equal(await railPrimary.getAttribute("data-hdc-gateway-canonical"),base+"panchang/");
+      assert.equal(await railPrimary.getAttribute("target"),"_self");
+      await railPrimary.click();
+      await page.waitForURL(base+"#panchang");
+      const visibleRoom=page.locator("#panchang[data-room=panchang]");
+      await visibleRoom.waitFor({state:"visible"});
+      await visibleRoom.getByRole("link",{name:"Open today’s Panchang",exact:true}).click();
+      await page.waitForURL(u=>u.origin===new URL(base).origin&&u.pathname===new URL("panchang/",base).pathname);
+      await page.waitForFunction(()=>document.querySelector("[data-panchang-view=full] [data-panchang-status]")?.dataset.state==="ready");
+      assert.equal(await page.locator("[data-panchang-location]").inputValue(),"London, United Kingdom");
+      assert.equal(await page.evaluate(()=>localStorage.getItem("abp-panchang-settings-v1")),saved);
+      console.log("PASS actual desktop primary Panchang rail and canonical app",width);
+    }
     console.log("PASS Living primary animated room then canonical app and saved location",width);
   }finally{await page.close();}
 }

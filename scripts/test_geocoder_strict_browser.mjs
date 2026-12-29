@@ -4,10 +4,11 @@ import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const { chromium }=createRequire(import.meta.url)(process.env.HDC_GEOCODER_PLAYWRIGHT||"playwright");
 import { testLocationWorkflow } from "./test_location_workflow_browser.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex");
-const site=resolve("site"),replay=resolve(process.env.HDC_CSP_SITE),candidateRaw=await readFile(process.env.HDC_CANDIDATE_INVENTORY),oldRaw=await readFile(process.env.HDC_CSP_INVENTORY);
+const site=resolve(process.env.HDC_GEOCODER_SITE),replay=resolve(process.env.HDC_CSP_SITE),candidateRaw=await readFile(process.env.HDC_CANDIDATE_INVENTORY),oldRaw=await readFile(process.env.HDC_CSP_INVENTORY);
 const candidate=JSON.parse(candidateRaw),old=JSON.parse(oldRaw);
 assert.equal(candidate.candidateTree,"c2f6cc5f5e034d66d5a0aea13bd1bde507f76104");assert.equal(candidate.baselineNormalizedSHA,sha(oldRaw));assert.equal(sha(oldRaw),process.env.HDC_CSP_INVENTORY_SHA);
 assert.equal(old.commit,"9afdba6c7d36ec2c43959c73030c88342a377c8c");assert.equal(Object.keys(old.files).length,9102);assert.equal(Object.keys(candidate.files).length,9102);
@@ -24,10 +25,12 @@ const config="assets/panchang/location-search.json",module="assets/panchang/loca
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".json":"application/json",".xml":"application/xml",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".wasm":"application/wasm",".webmanifest":"application/manifest+json"};
 const counts={served:0,byPhase:{},externalBlocked:0,mediaBlocked:0,invalid:0},errors=[],failures=[],lifecycle=[],prefix="/devotional/";
 let phase="candidate",normalizeSitemap=true;
+const socketCounts={},socketNames=new Set(["candidate-online","candidate-offline-before","candidate-offline-after","rollback-online","rollback-offline-before","rollback-offline-after"]);
 const server=createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,"http://127.0.0.1");if(req.method!=="GET"||!u.pathname.startsWith(prefix)){counts.invalid++;return res.writeHead(404).end();}
   if(rejectedMedia(u.pathname,req.headers.accept,req.headers["sec-fetch-dest"])){counts.mediaBlocked++;return res.writeHead(403).end();}
+  if(u.pathname===prefix+"__geo_socket_probe"&&!normalizeSitemap){const name=u.searchParams.get("phase");assert(socketNames.has(name)&&u.searchParams.size===1);socketCounts[name]=(socketCounts[name]||0)+1;return res.writeHead(200,{"Cache-Control":"no-store","Content-Type":"text/plain"}).end("synthetic-noncached");}
   const rel=decodeURIComponent(u.pathname.slice(prefix.length)),key=!rel||rel.endsWith("/")?rel+"index.html":rel;
   const chosen=phase==="old"?{dir:replay,manifest:old.files}:{dir:site,manifest:candidate.files};
   const file=resolve(chosen.dir,key);
@@ -42,13 +45,14 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix,origin=new URL(base).origin;
 const native=await chromium.launch({proxy:{server:"http://127.0.0.1:1",bypass:"127.0.0.1"}});
+assert.equal(native.version(),process.env.HDC_GEOCODER_BROWSER_VERSION||"151.0.7922.34");
 async function guardedContext(options){
  const context=await native.newContext(options);
  await context.route("**/*",r=>{const req=r.request(),u=new URL(req.url()),h=req.headers();if(rejectedMedia(u.pathname,h.accept,req.resourceType())||mediaDestination(h["sec-fetch-dest"])){counts.mediaBlocked++;return r.abort();}if(u.protocol==="http:"&&u.origin===origin&&u.pathname.startsWith(prefix))return r.continue();counts.externalBlocked++;return r.abort();});
  return context;
 }
 const guardedBrowser={async newContext(options){assert.equal(options.serviceWorkers,"block");return guardedContext(options);}};
-async function scope(label,fn){try{await fn();console.log("PASS",label);}catch(e){failures.push({label,error:e.message});console.error("SCOPE_FAILED",label,e.message);}}
+async function scope(label,fn){try{await fn();console.log("PASS",label);}catch(e){const stack=e.stack?.split("\n").filter(x=>x.includes("test_geocoder_strict_browser.mjs")).map(x=>x.trim().replace(/^.*(?=test_geocoder_strict_browser\.mjs)/,"")).slice(0,6);failures.push({label,error:e.message,stack});console.error("SCOPE_FAILED",label,e.message,stack);}}
 async function stable(page,expected,label){
  const end=Date.now()+90000;let last;
  while(Date.now()<end){
@@ -74,11 +78,23 @@ async function shell(page,version,expectedFiles,checkAbsent){
   return digests;
  },{base,version,expectedFiles,checkAbsent});return result;
 }
+async function proveSocket(page,name,online){
+ const before=socketCounts[name]||0;
+ await page.waitForFunction(expected=>navigator.onLine===expected,online,{timeout:10000});
+ assert.equal(await page.evaluate(()=>navigator.onLine),online,name+" native online state");
+ const result=await page.evaluate(async url=>{try{const response=await fetch(url,{cache:"no-store"});return {status:response.status,text:await response.text()};}catch(e){return {rejected:e.name};}},base+"__geo_socket_probe?phase="+name);
+ if(online){assert.deepEqual(result,{status:200,text:"synthetic-noncached"});assert.equal(socketCounts[name],before+1);}
+ else{assert.deepEqual(result,{rejected:"TypeError"});assert.equal(socketCounts[name]||0,before,"zero actual socket delivery");}
+ lifecycle.push({label:name,nativeOnline:online,socketDelivered:(socketCounts[name]||0)-before,result});
+}
 async function actualUpgrade(){
  normalizeSitemap=false;phase="old";
- const context=await guardedContext({serviceWorkers:"allow",viewport:{width:390,height:950},reducedMotion:"reduce"}),control=await context.newPage();
+ // Do not install any route interception in the true worker context.
+ // The dead off-origin proxy and actual server media rejection remain in force.
+ // Request events independently count and fail any attempted external/media traffic.
+ const context=await native.newContext({serviceWorkers:"allow",viewport:{width:390,height:950},reducedMotion:"reduce"}),control=await context.newPage();
  let provider=0;
- await context.route("https://nominatim.openstreetmap.org/**",r=>{provider++;return r.abort()});
+ context.on("request",req=>{const u=new URL(req.url()),h=req.headers();if(rejectedMedia(u.pathname,h.accept,req.resourceType())||mediaDestination(h["sec-fetch-dest"]))counts.mediaBlocked++;if(u.protocol==="http:"&&u.origin===origin&&u.pathname.startsWith(prefix))return;counts.externalBlocked++;if(u.hostname==="nominatim.openstreetmap.org")provider++;});
  try{
   await control.goto(base+"reader/");
   await control.evaluate(()=>navigator.serviceWorker.ready);
@@ -97,9 +113,12 @@ async function actualUpgrade(){
   const input=app.locator("[data-panchang-location]");await input.fill("London");await input.press("Enter");
   await app.waitForFunction(()=>document.querySelector("[data-panchang-location]")?.value==="London, United Kingdom");
   const saved=await app.evaluate(()=>localStorage.getItem("abp-panchang-settings-v1"));assert.equal(JSON.parse(saved).location.id,"london");
+  await proveSocket(app,"candidate-online",true);
   await context.setOffline(true);
   try{
-   const before=counts.served,response=await app.reload();assert(response?.fromServiceWorker());await ready();assert.equal(await app.evaluate(()=>navigator.onLine),false);
+   await proveSocket(app,"candidate-offline-before",false);
+   const before=counts.served,response=await app.reload();assert(response?.fromServiceWorker());assert.equal(response.status(),200);await ready();
+   await proveSocket(app,"candidate-offline-after",false);
    settings=app.locator("[data-hdc-panchang-settings]");if(await settings.count()&&!(await settings.evaluate(e=>e.open)))await settings.locator(":scope > summary").click();
    const pending=app.waitForResponse(r=>r.url()===base+config);
    await input.fill("Unbundled synthetic location");await input.press("Enter");const conf=await pending;
@@ -113,8 +132,11 @@ async function actualUpgrade(){
   await control.evaluate(async()=>{(await navigator.serviceWorker.getRegistration()).update().catch(()=>{});});
   await stable(control,candidate.oldVersion,"exact previous rollback");
   assert.deepEqual(await shell(control,candidate.oldVersion,[module,alternate],true),{[module]:old.files[module],[alternate]:old.files[alternate]});
+  await proveSocket(control,"rollback-online",true);
   await context.setOffline(true);
-  const response=await control.reload();assert(response?.fromServiceWorker());assert.equal(await control.evaluate(()=>navigator.onLine),false);
+  await proveSocket(control,"rollback-offline-before",false);
+  const response=await control.reload();assert(response?.fromServiceWorker());assert.equal(response.status(),200);
+  await proveSocket(control,"rollback-offline-after",false);
   await control.getByRole("heading",{name:"Sacred Reader",exact:true}).waitFor();
   assert.equal(await control.evaluate(()=>localStorage.getItem("abp-panchang-settings-v1")),saved);
   assert.equal(await control.evaluate(()=>localStorage.getItem("qa-location-unrelated")),"untouched");
@@ -128,6 +150,6 @@ try{
  assert.deepEqual(errors,[]);assert.equal(counts.mediaBlocked,0,"no media requests");assert.equal(counts.externalBlocked,0,"no unexpected external request");
  assert.deepEqual(failures,[]);success=true;
 }finally{
- await mkdir("work",{recursive:true});await writeFile("work/geocoder-strict-qualification.json",JSON.stringify({success,counts:{served:counts.served,externalBlocked:counts.externalBlocked,mediaBlocked:counts.mediaBlocked,invalid:counts.invalid,configOld:counts.byPhase["old:"+config]||0,configNew:counts.byPhase["candidate:"+config]||0},failures,errors,lifecycle,candidateInventory:sha(candidateRaw),baselineInventory:sha(oldRaw)},null,2)+"\n");
- console.log("GEOCODER_STRICT",JSON.stringify({success,served:counts.served,externalBlocked:counts.externalBlocked,mediaBlocked:counts.mediaBlocked,invalid:counts.invalid,failures,lifecycle}));await native.close();await new Promise(r=>server.close(r));
+ await mkdir("work",{recursive:true});await writeFile("work/geocoder-strict-qualification.json",JSON.stringify({success,counts:{served:counts.served,externalBlocked:counts.externalBlocked,mediaBlocked:counts.mediaBlocked,invalid:counts.invalid,configOld:counts.byPhase["old:"+config]||0,configNew:counts.byPhase["candidate:"+config]||0},failures,errors,lifecycle,socketCounts,browserVersion:native.version(),candidateInventory:sha(candidateRaw),baselineInventory:sha(oldRaw)},null,2)+"\n");
+ console.log("GEOCODER_STRICT",JSON.stringify({success,served:counts.served,externalBlocked:counts.externalBlocked,mediaBlocked:counts.mediaBlocked,invalid:counts.invalid,failures,lifecycle,socketCounts,browserVersion:native.version()}));await native.close();await new Promise(r=>server.close(r));
 }
