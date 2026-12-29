@@ -52,6 +52,29 @@ function selectedDateFromURL() {
   return parseDateKey(value) ? value : null;
 }
 
+// Material can update location before replacing the old article. A connected
+// Panchang root therefore owns a date URL only on its actual generated view.
+// Path checks deliberately ignore query/hash, retaining native same-page history.
+function ownsPanchangRoute(root) {
+  const view = root.dataset.panchangView;
+  const route = view === "full" ? "panchang/" : view === "calendar" ? "hindu-calendar/" : null;
+  if (!route) return true;
+  const expected = new URL(route, root._siteRoot);
+  const actual = new URL(location.href);
+  return actual.origin === expected.origin && (
+    actual.pathname === expected.pathname ||
+    actual.pathname === expected.pathname.slice(0, -1) ||
+    actual.pathname === expected.pathname + "index.html"
+  );
+}
+
+function replaceOwnCivilDate(root, date) {
+  if (!root.isConnected || !["full", "calendar"].includes(root.dataset.panchangView) || !ownsPanchangRoute(root)) return;
+  const url = new URL(location.href);
+  url.searchParams.set("date", date);
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+
 function scopeContext(root, state, date) {
   const put = (field, value) => {
     root.querySelectorAll(`[data-panchang-setting="${field}"]`).forEach(node => { node.textContent = value; });
@@ -246,9 +269,7 @@ function renderUnsupported(root, result) {
   const details = root.querySelector("[data-panchang-details]");
   if (details) { renderRows(details, civilRows(result)); details.lang = "en"; details.dataset.panchangUnsupportedFallback = ""; }
   if (root.dataset.panchangView === "full") {
-    const url = new URL(location.href);
-    url.searchParams.set("date", result.date);
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    replaceOwnCivilDate(root, result.date);
   }
   const devotional = root.querySelector("[data-panchang-devotional]");
   if (devotional) { devotional.hidden = true; devotional.querySelector("ul")?.replaceChildren(); }
@@ -436,9 +457,7 @@ async function renderFull(root, state, isCurrent = () => true) {
   root._festivalShelf = connectFestivalList(festivals, rowsByName, followButtons, root._festivalListState);
   root._festivalShelf.open = Boolean(open);
   renderDevotionalLinks(root, result, root._siteRoot);
-  const url = new URL(location.href);
-  url.searchParams.set("date", selected);
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  replaceOwnCivilDate(root, selected);
 }
 
 function clearCalendarObservanceIndex(root) {
@@ -512,9 +531,7 @@ async function renderCalendar(root, state, isCurrent = () => true) {
   const incoming = selectedDateFromURL(), parts = parseDateKey(incoming);
   const selected = parts?.year === year && parts.month === month ? incoming : dateKeyFromParts({ year, month, day: 1 });
   scopeContext(root, state, selected);
-  const url = new URL(location.href);
-  url.searchParams.set("date", selected);
-  if (url.href !== location.href) history.replaceState(history.state, "", url);
+  replaceOwnCivilDate(root, selected);
   setStatus(root, "Calculating the monthly Hindu calendar…", "loading");
   const grid = root.querySelector("[data-calendar-grid]");
   clearCalendarObservanceIndex(root);
@@ -848,11 +865,10 @@ function setupCalendarNavigation(root, refresh) {
   root.querySelector("[data-month-prev]")?.addEventListener("click", () => shift(-1));
   root.querySelector("[data-month-next]")?.addEventListener("click", () => shift(1));
   root.querySelector("[data-month-today]")?.addEventListener("click", () => {
+    if (!root.isConnected || !ownsPanchangRoute(root)) return;
     const today = new Date();
     const now = localDateParts(today, root._panchangSettings.location.timezone);
-    const url = new URL(location.href);
-    url.searchParams.set("date", partsDate(today, root._panchangSettings.location.timezone));
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    replaceOwnCivilDate(root, partsDate(today, root._panchangSettings.location.timezone));
     month.value = now.month;
     year.value = now.year;
     refresh();
@@ -944,12 +960,12 @@ export function initializePanchang(root, { siteRoot }) {
   let generation = 0;
   const clearComparison = view === "full" ? setupCityComparison(root) : () => {};
   const refresh = async () => {
-    if (!root.isConnected) return;
+    if (!root.isConnected || !ownsPanchangRoute(root)) return;
     clearComparison();
     const run = ++generation;
     try {
       const state = { ...root._panchangSettings, location: { ...root._panchangSettings.location } };
-      const current = () => root.isConnected && run === generation;
+      const current = () => root.isConnected && run === generation && ownsPanchangRoute(root);
       if (view === "summary") await renderSummary(root, state, current);
       if (view === "full") await renderFull(root, state, current);
       if (view === "calendar") await renderCalendar(root, state, current);
@@ -961,7 +977,7 @@ export function initializePanchang(root, { siteRoot }) {
       }
       if (run !== generation) return;
     } catch (error) {
-      if (root.isConnected && run === generation) fail(root, error, refresh);
+      if (root.isConnected && run === generation && ownsPanchangRoute(root)) fail(root, error, refresh);
     }
   };
   populateLocationControl(root, root._panchangSettings, refresh);

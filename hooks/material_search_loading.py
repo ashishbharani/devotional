@@ -25,8 +25,24 @@ INPUT_PATCH = (
     (b'L(t.pipe(Re(zt)),h(e,"keyup"),o).pipe(m(()=>e.value),Y())',
      b'L(t.pipe(Re(zt)),h(e,"keyup"),h(e,"input"),o).pipe(m(()=>e.value),Y())'),
 )
-# Preserve the existing lazy variant byte-for-byte and in its original order.
-PATCHES = LAZY_PATCHES[:2] + INPUT_PATCH + LAZY_PATCHES[2:]
+NAVIGATION_PATCH = (
+    # Material 9.7.7's location subject is unseeded. Seed only the pathname
+    # distinct operator and drop the seed emission, not actual history events.
+    # Otherwise the first native fragment popstate fetches/replaces its own DOM.
+    (b'let s=t.pipe(ne("pathname"),b(a=>xr(a,{progress$:o})', b'let s=t.pipe(Q(we()),ne("pathname"),g((a,c)=>c>0),b(a=>xr(a,{progress$:o})'),
+    # Same-document nonempty fragment links retain native focus/scroll/history.
+    # Cross-page and query navigation, modifier and target behavior are unchanged.
+    (b'let o=new URL(r.href);return o.search=o.hash="",t.has(`${o}`)?(e.preventDefault(),$(r)):y',
+     b'let o=new URL(r.href),n=we();if(o.hash&&o.origin===n.origin&&o.pathname===n.pathname&&o.search===n.search)return y;return o.search=o.hash="",t.has(`${o}`)?(e.preventDefault(),$(r)):y'),
+    # After an instant document injection, the location-only scroll branch
+    # otherwise re-clicks a native hash with null history state (duplicate
+    # popstate). Let native fragments scroll/focus themselves; keep the real
+    # injected-document branch, non-null history offsets and no-hash unchanged.
+    (b's.pipe(b(()=>t),ne("hash"))',
+     b's.pipe(b(()=>t),ne("hash"),g(a=>history.state!==null||!a.hash))'),
+)
+# Preserve all existing search patches in their original order.
+PATCHES = LAZY_PATCHES[:2] + INPUT_PATCH + LAZY_PATCHES[2:] + NAVIGATION_PATCH
 SITE_SCRIPT = re.compile(
     r'(<script src="[^"<>]*?assets/javascripts/)bundle[.]d7400e89[.]min[.]js("></script>)'
 )
@@ -36,7 +52,7 @@ def prepare(source: bytes, *, lazy: bool = True) -> tuple[str, bytes]:
     """Fail on upstream drift; never silently ship a partially patched bundle."""
     if sha256(source).hexdigest() != UPSTREAM_DIGEST:
         raise ValueError("Material search needs review for the current upstream bundle")
-    for before, after in (PATCHES if lazy else INPUT_PATCH):
+    for before, after in (PATCHES if lazy else INPUT_PATCH + NAVIGATION_PATCH):
         if source.count(before) != 1:
             raise ValueError("Material search patch site is not unique")
         source = source.replace(before, after, 1)

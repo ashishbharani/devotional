@@ -220,7 +220,10 @@ try{
   assert.equal(await p.evaluate(()=>typeof bellContext),'undefined');
   assert.equal(await p.locator('.petal-layer .petal').count(),0);
   assert.match(await p.locator('#shrine-plate').getAttribute('src'),/c143acafc1a27244\.webp$/);
-  const darshanOpener=p.getByRole('link',{name:'Choose deity',exact:true});
+  const darshanOpener=p.getByRole('link',{name:'Other deity artworks',exact:true});
+  assert.equal(await p.getByRole('link',{name:'Choose deity',exact:true}).count(),0,'No redundant boxed chooser tab');
+  assert.equal(await p.locator('#darshan .temple-copy > .shared-view').count(),1,'Single devotional artwork/prayer row');
+  assert(await darshanOpener.evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&s.boxShadow==='none'&&s.textDecorationLine.includes('underline')&&Boolean(e.parentElement.querySelector('a[href$="/ganesha/"]'))}),'Quiet artwork link with accessible touch target shares Ganesha prayer row');
   const artRequests=[];const artObserve=r=>{if(/\/assets\/images\/(?:deities|deity-gallery)\//.test(r.url()))artRequests.push(r.url());};
   p.on('request',artObserve);
   await darshanOpener.focus();await p.keyboard.press('Enter');
@@ -327,7 +330,8 @@ try{
  await noJS.route('**/*', r=>r.request().url().startsWith(base)?r.continue():r.abort());
  await basic.goto(base+'#darshan');
  assert.equal(await basic.locator('[data-darshan-guide]').count(),0);
- const nativeArtLink=basic.getByRole('link',{name:'Choose deity',exact:true});
+ const nativeArtLink=basic.getByRole('link',{name:'Other deity artworks',exact:true});
+ assert.equal(await basic.getByRole('link',{name:'Choose deity',exact:true}).count(),0);
  assert(await nativeArtLink.isVisible());
  await nativeArtLink.click();
  await basic.waitForURL(base+'tools/art-gallery/');
