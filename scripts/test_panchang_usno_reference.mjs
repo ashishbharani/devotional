@@ -119,3 +119,80 @@ for(const convention of ["amanta","purnimanta"]){
   assert.equal(skipped[0].sunriseTithi,undefined);assert.equal(skipped[0].shubhMuhurtas,undefined);
 }
 console.log("PASS civil-date boundary repair: 22 USNO rounded fields, one reference membership HOLD, both traditions, exact adjacent dates and four actual monthly calendars.");
+
+// Independent, higher-resolution model comparison for the existing Apia
+// rounded-USNO HOLD. The standard sea-level model event is not an observation
+// and does not establish actual atmospheric or terrain-dependent membership.
+const apiaModel = JSON.parse(await readFile(new URL("./fixtures/jpl-apia-moonset-reference.json", import.meta.url), "utf8"));
+assert.equal(createHash("sha256").update(apiaModel.raw, "utf8").digest("hex"), apiaModel.rawSha256);
+assert.equal(Buffer.byteLength(apiaModel.raw, "utf8"), apiaModel.rawUtf8Bytes);
+assert.match(apiaModel.raw, /^API VERSION: 1\.2\nAPI SOURCE: NASA\/JPL Horizons API/);
+assert.match(apiaModel.raw, /Target body name: Moon \(301\)\s+\{source: DE441\}/);
+assert.match(apiaModel.raw, /Center body name: Earth \(399\)\s+\{source: DE441\}/);
+assert.match(apiaModel.raw, /Center geodetic : 188\.25, -13\.8333, 0\.0\s+\{E-lon\(deg\),Lat\(deg\),Alt\(km\)\}/);
+assert.match(apiaModel.raw, /Center pole\/equ : ITRF93/);
+assert.match(apiaModel.raw, /Atmos refraction: NO \(AIRLESS\)/);
+assert.match(apiaModel.raw, /Azi_\(a-app\), Elev_\(a-app\),\s+Ang-diam,/);
+assert.equal(apiaModel.nominalRefractionArcminutes, 34);
+assert.equal(apiaModel.cadenceSeconds, 1);
+assert.equal(apiaModel.expectedEpochs, 61);
+const modelMatch = apiaModel.raw.match(/\$\$SOE\n([\s\S]+?)\n\$\$EOE/);
+assert.ok(modelMatch);
+const modelSamples = modelMatch[1].trim().split("\n").map(line => {
+  const cells = line.split(",").map(x => x.trim());
+  assert.equal(cells.length, 6);
+  const epoch = cells[0].match(/^2011-Dec-30 (\d\d:\d\d:\d\d)\.000$/);
+  assert.ok(epoch, cells[0]);
+  const utc = Date.parse("2011-12-30T" + epoch[1] + "Z");
+  const elevation = Number(cells[4]);
+  const diameter = Number(cells[5]);
+  assert.ok(cells[4] && cells[5] && Number.isFinite(elevation) && Number.isFinite(diameter));
+  assert.ok(elevation >= -90 && elevation <= 90 && diameter > 0);
+  // Airless apparent elevation in degrees; diameter in arcseconds. Semidiameter
+  // converts diameter/(2*3600). Adopt USNO's 34' nominal horizon refraction.
+  return {utc, residual: elevation + diameter / 7200 + 34 / 60};
+});
+assert.equal(modelSamples.length, apiaModel.expectedEpochs);
+assert.equal(modelSamples[0].utc, Date.parse(apiaModel.referenceStart));
+assert.equal(modelSamples.at(-1).utc, Date.parse(apiaModel.referenceEnd));
+for (let i = 1; i < modelSamples.length; i++) {
+  assert.equal(modelSamples[i].utc - modelSamples[i - 1].utc, 1000);
+  assert.ok(modelSamples[i].residual < modelSamples[i - 1].residual);
+}
+const crossings = modelSamples.flatMap((row, i) =>
+  i && modelSamples[i - 1].residual > 0 && row.residual < 0
+    ? [[modelSamples[i - 1].utc, row.utc]] : []);
+assert.equal(crossings.length, 1);
+const [modelStart, modelEnd] = crossings[0];
+assert.deepEqual(crossings[0], apiaModel.expectedBracket.map(x => Date.parse(x)));
+const cutoff = Date.parse(apiaModel.civilCutoff);
+assert.equal(cutoff, Date.parse(civil.hold.event)); // original USNO minute HOLD
+assert.ok(modelEnd < cutoff);
+assert.ok(modelSamples.find(x => x.utc === cutoff).residual < 0);
+const before = civilResults.get(apiaModel.beforeDate);
+const after = civilResults.get(apiaModel.afterDate);
+const beforeLocation = before.location;
+const afterLocation = after.location;
+for (const location of [beforeLocation, afterLocation]) {
+  assert.equal(location.latitude, apiaModel.latitude);
+  assert.equal(location.longitude, apiaModel.longitude);
+  assert.equal(location.altitude, apiaModel.altitudeMetres);
+  assert.equal(location.timezone, apiaModel.timezone);
+}
+assert.equal(beforeLocation.timezoneOffset, apiaModel.beforeOffsetMinutes);
+assert.equal(afterLocation.timezoneOffset, apiaModel.afterOffsetMinutes);
+const beforeBounds = localDayBounds(apiaModel.beforeDate, apiaModel.timezone, apiaModel.beforeOffsetMinutes);
+const afterBounds = localDayBounds(apiaModel.afterDate, apiaModel.timezone, apiaModel.afterOffsetMinutes);
+assert.equal(+beforeBounds.start, Date.parse("2011-12-29T10:00:00Z"));
+assert.equal(+beforeBounds.end, cutoff);
+assert.equal(+afterBounds.start, cutoff);
+assert.equal(+afterBounds.end, Date.parse("2011-12-31T10:00:00Z"));
+assert.throws(() => localDayBounds(apiaModel.skippedDate, apiaModel.timezone, apiaModel.beforeOffsetMinutes), /Civil date does not exist/);
+const earlierMoonset = before.amanta.moonset;
+assert.ok(earlierMoonset instanceof Date);
+assert.ok(+earlierMoonset >= modelStart && +earlierMoonset < modelEnd);
+assert.equal(localDateKey(earlierMoonset, apiaModel.timezone), apiaModel.beforeDate);
+assert.equal(after.amanta.moonset, null);
+assert.equal(apiaMoonsets.length, 1);
+assert.equal(+apiaMoonsets[0], +earlierMoonset);
+console.log("PASS independent JPL DE441 Apia standard-model membership: 61 one-second samples, one descending crossing in 09:59:51–52 UTC, before IANA skip boundary; original rounded-USNO HOLD and observational uncertainty retained.");
