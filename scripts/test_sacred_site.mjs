@@ -20,6 +20,8 @@ assert.equal(categories.length,edition.category_count,'all verified canonical ca
 
 const studioScript='../../javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js';
 const studioScriptSHA='fcaf31edb7d929b62560a0a43754343125574dd47355c3e67f33dbb5f0ab2ecb';
+const studioSRI='sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=';
+const studioExecutable='<script src="'+studioScript+'" integrity="'+studioSRI+'">';
 function auditStudioShell(html) {
   // This route alone has an embedded edition and one reviewed same-origin executable.
   assert.match(html,/<style>[\s\S]+?<\/style>/i);
@@ -30,9 +32,9 @@ function auditStudioShell(html) {
   assert.deepEqual(html.match(/<script\b[^>]*>/gi), [
     '<script type="application/ld+json">',
     '<script type="application/json" id="book">',
-    '<script src="'+studioScript+'">'
+    studioExecutable
   ], 'standalone studio has only the exact permitted script tags');
-  assert.equal(html.split('<script src="'+studioScript+'"></script>').length,2,
+  assert.equal(html.split(studioExecutable+'</script>').length,2,
     'one local external executable with no inline fallback');
 }
 
@@ -49,17 +51,25 @@ async function audit(dir) {
         const script=await readFile(path.resolve(path.dirname(file),studioScript));
         assert.equal(createHash('sha256').update(script).digest('hex'),studioScriptSHA,
           'exact reviewed standalone executable bytes');
+        assert.equal('sha256-'+createHash('sha256').update(script).digest('base64'),studioSRI,
+          'exact integrity token matches executable bytes');
         for(const altered of [
           html.replace(studioScript,'https://example.invalid/extra.js'),
           html.replace(studioScript,'../../javascripts/other.js'),
-          html.replace('<script src="'+studioScript+'">','<script src="'+studioScript+'" async>'),
-          html.replace('<script src="'+studioScript+'"></script>','<script src="'+studioScript+'">alert(1)</script>'),
+          html.replace(studioExecutable,studioExecutable.slice(0,-1)+' async>'),
+          html.replace(studioExecutable+'</script>',studioExecutable+'alert(1)</script>'),
+          html.replace(studioExecutable,'<script src="'+studioScript+'">'),
+          html.replace(studioExecutable,studioExecutable.replace(studioSRI,'sha256-AK8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss=')),
+          html.replace(studioExecutable,studioExecutable.slice(0,-1)+' integrity="'+studioSRI+'">'),
           html.replace('</head>','<link rel="stylesheet" href="other.css"></head>'),
           html.replace('</head>','<link rel=stylesheet href=other.css></head>'),
           html.replace('</body>','<script>alert(1)</script></body>'),
           html.replace('</body>','<script src="'+studioScript+'"></script></body>'),
-          html.replace('<script src="'+studioScript+'"></script>','')
-        ]) assert.throws(()=>auditStudioShell(altered), 'unsafe standalone shell must fail');
+          html.replace(studioExecutable+'</script>','')
+        ]) {
+          assert.notEqual(altered,html,'standalone negative must mutate actual markup');
+          assert.throws(()=>auditStudioShell(altered), 'unsafe standalone shell must fail');
+        }
         assert.ok(html.includes('<h1>Recitation Studio</h1>'),`standalone practice heading: ${file}`);
       } else {
         assert.ok(html.includes(bundle?.bundle||'stylesheets/sacred-site.css'),`shared exact-source theme delivery: ${file}`);

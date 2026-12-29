@@ -1,0 +1,50 @@
+name: Exact Phase 1 Recitation SRI and Apia pre-PR strict (no publication)
+on:
+  push:
+    branches: ['test/phase1-sri-apia-prepr-strict-4f443365-20261229']
+    paths: ['.github/workflows/phase1-sri-apia-prepr-strict.yml']
+permissions:
+  contents: read
+jobs:
+  strict:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase1-sri-apia-prepr-strict-4f443365-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HDC_PRACTICE_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guard exact parent, all six product pins, no unrelated source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 4f4433659efa75ef853c48337513352d9791fb20
+          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/phase1-sri-apia-scope.txt"
+          printf '%s\n' '.github/workflows/phase1-sri-apia-prepr-strict.yml' 'docs/assets/scripture-companion/recitation-studio.html' 'scripts/fixtures/jpl-apia-moonset-reference.json' 'scripts/test_growth_metadata.py' 'scripts/test_living_light_release.mjs' 'scripts/test_panchang_usno_reference.mjs' 'scripts/test_sacred_site.mjs' | LC_ALL=C sort | diff - "$RUNNER_TEMP/phase1-sri-apia-scope.txt"
+          test "$(git hash-object 'docs/assets/scripture-companion/recitation-studio.html')" = eca052f4d0e7a2c1672c1cb60c7b81ebddf7990f
+          test "$(git hash-object 'scripts/test_growth_metadata.py')" = ceb10f2de311771cbda63751dba21d01176dc96d
+          test "$(git hash-object 'scripts/test_living_light_release.mjs')" = dee052bba9a7dc7c9f60df9f95578f021b866015
+          test "$(git hash-object 'scripts/test_sacred_site.mjs')" = 39ce79459378600a31d215631af50efa8846ed0e
+          test "$(git hash-object 'scripts/fixtures/jpl-apia-moonset-reference.json')" = 5792f1ba0f5fcbabb30b79396ee23e247dd87194
+          test "$(git hash-object 'scripts/test_panchang_usno_reference.mjs')" = 50268b20db87038cfc268dcd3db0c376b0bc9334
+          git diff --exit-code HEAD^ HEAD -- package.json pnpm-lock.yaml uv.lock mkdocs.yml
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Exact pre-PR strict build required by AGENTS
+        run: |
+          set -euo pipefail
+          uv sync --locked
+          uv run --locked mkdocs build --strict 2>&1 | tee "$RUNNER_TEMP/phase1-sri-apia-strict.log"
+          test "$(git hash-object site/assets/scripture-companion/recitation-studio.html)" = eca052f4d0e7a2c1672c1cb60c7b81ebddf7990f
+          echo "a9ef66711819aa665a7066e6572db67d8512c6bfc6eb4f19012e8a0df096f941  site/assets/scripture-companion/recitation-studio.html" | sha256sum -c -
+          echo "fcaf31edb7d929b62560a0a43754343125574dd47355c3e67f33dbb5f0ab2ecb  site/javascripts/hdc-recitation-studio-fcaf31edb7d929b6.js" | sha256sum -c -
+          uv run --locked python scripts/check_internal_refs.py site
+          uv run --locked python scripts/test_protected_catalogue_links.py
+          uv run --locked python scripts/test_growth_metadata.py --form-boundary-only
+          sha256sum "$RUNNER_TEMP/phase1-sri-apia-strict.log"
+          echo "PASS exact strict source, generated Recitation bytes, protected links and route CSP; no publication"
