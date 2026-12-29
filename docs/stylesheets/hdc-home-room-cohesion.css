@@ -88,3 +88,61 @@ html[data-tone]:not([data-clear]) #welcome figure::after,html[data-tone]:not([da
    the decoded shrine and its backing surface. Preserve the original plate, ornate
    frame, responsive geometry and ritual effects; leave every other room intact. */
 html[data-living-light-home] #darshan > .atlas-room-shell{visibility:hidden!important}
+
+/* Home-only sticky-header clearance; measured once and after real size changes.
+   Keep one scroll offset, not fixed room margins plus measured root padding.
+   Short/large-text viewports retain every control in normal document flow. */
+html[data-living-light-home][data-hdc-home-header-measured]{scroll-padding-block-start:var(--hdc-home-header-space,8px)}
+html[data-living-light-home][data-hdc-home-header-measured] :is(#main,#main section[id],#darshan,#path-choices,#preview-verse){scroll-margin-block-start:0}
+html[data-living-light-home][data-hdc-home-header-flow] header.taskbar{position:relative}
+/* Safe fallback if script is unavailable or cannot measure a narrow header. */
+@media(max-width:620px){
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) header.taskbar{position:relative}
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) :is(#main,#main section[id],#darshan,#path-choices,#preview-verse){scroll-margin-block-start:8px}
+}
+
+/* Retain the existing raised tab materials and icons. Allow the anonymous
+   label text to wrap at its real available width instead of overflowing
+   the narrow track (the Malayalam expansion audit found 7–40px overflow). */
+@media(max-width:820px){
+ html[data-living-light-home] header.taskbar nav.tabs a,
+ html[data-living-light-home][data-comfort=largest] header.taskbar nav.tabs a{
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;min-width:0;text-align:center;
+ }
+ html[data-living-light-home] header.taskbar nav.tabs a .tabmark{flex:none}
+}
+/* Only the measured enlarged/narrow header needs a full-width brand row.
+   All utilities remain visible and usable; the original six destinations
+   stay in their same grid and the measured flow policy handles its height. */
+html[data-living-light-home][data-hdc-home-header-stack] .taskbar .nav-inner{
+ grid-template-columns:minmax(0,1fr);gap:.35rem;align-items:center;
+}
+html[data-living-light-home][data-hdc-home-header-stack] .taskbar .brand{
+ grid-column:1;grid-row:1;width:100%;min-width:44px;min-height:44px;justify-content:center;overflow-wrap:anywhere;
+}
+html[data-living-light-home][data-hdc-home-header-stack] .taskbar .ll-home-utilities{
+ grid-column:1;grid-row:2;min-width:0;max-width:100%;justify-self:stretch;justify-content:center;flex-wrap:wrap;
+}
+html[data-living-light-home][data-hdc-home-header-stack] header.taskbar nav.tabs,
+html[data-living-light-home][data-hdc-home-header-stack] header.taskbar nav.tabs:has([aria-current]){
+ grid-column:1;grid-row:3;
+}
+/* No-script narrow fallback has no measurement; normal flow and a full
+   brand row preserve direct native navigation rather than collapse it. */
+@media(max-width:360px){
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) .taskbar .nav-inner{grid-template-columns:minmax(0,1fr)}
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) .taskbar .brand{grid-column:1;grid-row:1;min-width:44px;width:100%;justify-content:center;overflow-wrap:anywhere}
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) .taskbar .ll-home-utilities{grid-column:1;grid-row:2;justify-self:stretch;justify-content:center;flex-wrap:wrap}
+ html[data-living-light-home]:not([data-hdc-home-header-measured]) header.taskbar nav.tabs{grid-column:1;grid-row:3}
+}
+
+/* Reserve the three approved mobile panorama plates' native 1536 × 1024 ratio
+   before lazy image decode. The audited zero-height figure shifted the
+   focused heading after navigation; the loaded image keeps its exact
+   original ratio and object-fit. Leave desktop, clear and forced colors
+   and the native no-script fallback unchanged. */
+@media(max-width:860px) and (forced-colors:none){
+ html[data-living-light-home][data-tone]:not([data-clear]) :is(#find,#library,#panchang) .gallery.panorama .feature-art.panorama-picture img{
+  aspect-ratio:auto 3 / 2;
+ }
+}

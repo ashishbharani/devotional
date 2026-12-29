@@ -168,6 +168,12 @@ def install(site):
     cohesion_bytes = (site / cohesion_css).read_bytes()
     if cohesion_css not in shell:
         shell.append(cohesion_css)
+    control_depth_css = "stylesheets/hdc-shared-control-depth.css"
+    if control_depth_css not in root_links:
+        raise ValueError("Missing shared control depth stylesheet")
+    control_depth_bytes = (site / control_depth_css).read_bytes()
+    if control_depth_css not in shell:
+        shell.append(control_depth_css)
     demand_only = (set(home_runtime) | set(reader_runtime) | set(panchang_runtime) | set(library_runtime) | set(tools_runtime)) - {welcome_asset}
     shell = [path for path in shell if path not in demand_only]
     if reader_asset not in shell:
@@ -220,7 +226,7 @@ def install(site):
     for path in offline_art:
         if path not in shell:
             shell.append(path)
-    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + chooser_payload + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
+    render_key = sha256(new.encode() + (site / ritual_script).read_bytes() + (site / welcome_asset).read_bytes() + (site / reader_asset).read_bytes() + thumb_bytes + lettering_bytes + atlas_bytes + b"".join(atlas_payload) + b"".join(home_payload) + b"".join(reader_payload) + b"".join(panchang_payload) + b"".join(library_payload) + b"".join(tools_payload) + frame_bytes + cohesion_bytes + control_depth_bytes + chooser_payload + before.encode() + json.dumps(assets, sort_keys=True).encode() + json.dumps(shell, separators=(",", ":")).encode()).hexdigest()[:12]
     before = before[:match.start(1)] + json.dumps(shell, separators=(",", ":")) + before[match.end(1):]
     before = before.replace(release_key[0], f'const VERSION = "{render_key}";', 1)
     panchang_dispatch = '    if (url.pathname.includes("/assets/panchang/")) {'

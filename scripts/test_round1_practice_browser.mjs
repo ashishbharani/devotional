@@ -788,3 +788,4 @@ async function checkGalleryDocumentHistory() {
     console.log('PASS #105 native document Back restores erased fragment; new gallery visit remains unfocused');
   } finally { await context.close(); }
 }
+await import("./test_private_notes_data_browser.mjs");

@@ -134,3 +134,4 @@ test('invalid future Reader bookmarks cannot be replaced by the homepage marker'
  }
 });
 console.log(`Local-state regression checks passed: ${cases}/${cases}.`);
+await import("./test_private_notes_data_integrity.mjs");
