@@ -1,0 +1,210 @@
+name: Quiet Home diya native source-mask strict qualification (no publication)
+on:
+  push:
+    branches: [test/home-quiet-diya-333-20261230]
+    paths: [.github/workflows/home-quiet-diya-qualification.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  qualification:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/home-quiet-diya-333-20261230'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact live parent, two diya product paths and three isolated qualification additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 27d48c81eda23a980ff51016dbf2d58494c5343d
+          test "$(git rev-parse HEAD^1^{tree})" = e14f9d26940d6326f0b1acd28a2a81e3640a9ed7
+          diff -u <(printf '%s\t%s\n' M docs/javascripts/hdc-home-hero-motion.js M scripts/test_home_hero_scope_browser.mjs A .github/workflows/home-quiet-diya-qualification.yml A scripts/test_home_quiet_diya_motion_restore.mjs A scripts/test_home_quiet_diya_preservation.py | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD^:docs/javascripts/hdc-home-hero-motion.js)" = 40528f08a3ae860a85b4af7c180cdd99462dc1c0
+          test "$(git rev-parse HEAD:docs/javascripts/hdc-home-hero-motion.js)" = ed1dc1cb31188c789fc0968356f0fa33de5c6524
+          test "$(git rev-parse HEAD^:scripts/test_home_hero_scope_browser.mjs)" = 45f96119718e55a2100d2369ca129dec9410086a
+          test "$(git rev-parse HEAD:scripts/test_home_hero_scope_browser.mjs)" = ced9e2c787100d6fe459619abce8d366f77f36a6
+          test "$(git hash-object docs/stylesheets/hdc-home-room-cohesion.css)" = 4d59fc5448f5da83c31756625f75d4cff5fb7bde
+          test "$(git hash-object docs/stylesheets/hdc-home-hero-motion.css)" = ebb6e3fa3f816fe6dfc8d9e4d68a6969e102a69b
+          test "$(git hash-object scripts/test_home_quiet_diya_motion_restore.mjs)" = 9a1667c868a758002aebbcf0cd14747926eb3a16
+          test "$(git hash-object scripts/test_home_quiet_diya_preservation.py)" = 1669f211fad7b4f4e4fb17c59953f3d3fececf23
+          test "$(git hash-object scripts/install_living_light.py)" = c46f62afe8e957b61054aa8efe8847743e7af43c
+          test "$(git hash-object templates/living-light/index.html)" = 2acdd60013cae10c30a599a66cd1391e6d2afac7
+          test "$(git hash-object scripts/qualified_release.py)" = 6858d6e4d70b88361c5910e75cc8598e43e65c3e
+          test "$(git hash-object scripts/reader_release.py)" = 786af489029d86414e20ddc66ff118ebd9ee4073
+          test "$(git hash-object docs/javascripts/living-light-ritual.js)" = 1677b153e2b1851de74915dba5b71e0755a87871
+          test "$(git hash-object scripts/test_growth_metadata.py)" = c9a42156706fad64603973ba53c776b4c5201bdf
+          test "$(git hash-object scripts/test_living_light_release.mjs)" = 79c6a033f498a5774019c4676934758d64d860ac
+          test "$(git hash-object theme/main.html)" = 4765e57d20fabcd9b3c51c0a075795ce1a99f3bc
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git hash-object uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+          export GIT_INDEX_FILE="$RUNNER_TEMP/diya-product.index"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/home-quiet-diya-qualification.yml scripts/test_home_quiet_diya_motion_restore.mjs scripts/test_home_quiet_diya_preservation.py
+          test "$(git write-tree)" = a92d6a18497c446a82f48b8ab40ef4c24c6ad267
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Existing source and workflow contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          node scripts/test_pages_deploy_contract.mjs
+          node --check docs/javascripts/hdc-home-hero-motion.js
+          node --check scripts/test_home_hero_scope_browser.mjs
+          node --check scripts/test_home_quiet_diya_motion_restore.mjs
+          python -m py_compile scripts/test_home_quiet_diya_preservation.py
+      - name: One full production strict build, no deploy
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/test_growth_metadata.py --form-boundary-only site
+      - name: Install patched Python before signed metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Bind exact immutable #333 production artifact using read-only token
+        id: metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          qr.fetch_metadata({"commit":"27d48c81eda23a980ff51016dbf2d58494c5343d","run":"52627000158","attempt":"1"},{"manifest_sha":"e70248850a00ab3ba8564b2f98fb6a57a6b188480ecea73cfae1de2b1115d7df","archive_sha":"dbfb832c6dd4b8a2b5cbbee80ffc91adcaf7249e1f615351662683131ddf7e5a","artifact_id":"18190795293","artifact_digest":"102eaa013632f20c28517a2a641667bf249486ef149fc9ff4034b89f0e66b797"})
+          assert qr.inventory_digest()=="3b6a2566bd444095f6dedb5a5bc3bc5cd4957a6fbd9ab0136c2dc1aad56963a0"
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        id: download
+        with:
+          artifact-ids: 18190795293
+          run-id: 52627000158
+          github-token: ${{ github.token }}
+          path: work/diya-baseline-package
+          merge-multiple: true
+      - name: Restore exact signed baseline and check all generated bytes
+        id: restore
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/diya-baseline-package")
+          ctx={"commit":"27d48c81eda23a980ff51016dbf2d58494c5343d","run":"52627000158","attempt":"1"}
+          m=qr.read_manifest(pkg/"manifest.json",ctx,"e70248850a00ab3ba8564b2f98fb6a57a6b188480ecea73cfae1de2b1115d7df")
+          assert len(m["files"])==9102 and len(m["dirs"])==7124
+          qr.check_archive(pkg/"site.tar.gz","dbfb832c6dd4b8a2b5cbbee80ffc91adcaf7249e1f615351662683131ddf7e5a")
+          qr.compare_tar(pkg/"site.tar.gz",m,"site",Path("work/diya-baseline-site"))
+          qr.compare_site(Path("work/diya-baseline-site"),m)
+          PY
+      - name: Exact static generated preservation and candidate inventory
+        id: comparator
+        run: python scripts/test_home_quiet_diya_preservation.py work/diya-baseline-site site work/diya-candidate-inventory.json
+      - name: Exact original decoded and gzip helper budgets across both verified sites
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/test_pwa_release_browser.mjs)" = f956a1f5bdca5fe3adcea57398fa605872de9542
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,readdir} from 'node:fs/promises';
+          import {gzipSync} from 'node:zlib';
+          async function exact(root){
+            const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir(root+'/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
+            const bundled=JSON.parse(await readFile(root+'/assets/stylesheet-bundle.json','utf8'));
+            helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
+            let decoded=0,gzip=0;const items=[];
+            for(const path of helpers){
+              const bytes=await readFile(root+'/'+path),compressed=gzipSync(bytes).length;
+              decoded+=bytes.length;gzip+=compressed;items.push({path,decoded:bytes.length,gzip:compressed});
+            }
+            assert.ok(decoded<6*1024*1024,'decoded offline helpers stay below 6 MiB with full catalogue coverage');
+            assert.ok(gzip<1024*1024,'gzip-equivalent offline helper transfer stays below 1 MiB');
+            return{decoded,gzip,items};
+          }
+          const baseline=await exact('work/diya-baseline-site'),candidate=await exact('site');
+          assert.deepEqual(baseline,candidate);
+          console.log('PASS exact original PWA offline-helper budget and signed baseline parity',JSON.stringify({baseline,candidate}));
+          JS
+      - name: Independent actual native diya, motion restore, Living, navigation and original PWA browser gates
+        run: |
+          set -euo pipefail
+          result=0
+          check(){
+            echo "::group::$1"
+            local label="$1"; shift
+            local status=0
+            "$@" || status=$?
+            echo "GATE $label exit=$status"
+            echo "::endgroup::"
+            if [ "$status" -ne 0 ]; then result=1; fi
+          }
+          check 'Original full Home/Find and actual six native source-mask profiles plus cache' timeout --signal=TERM --kill-after=15s 12m node scripts/test_home_hero_scope_browser.mjs
+          check 'Actual quiet diya motion restoration (two profiles)' timeout --signal=TERM --kill-after=15s 4m node scripts/test_home_quiet_diya_motion_restore.mjs
+          check 'Original Living Light full browser' node scripts/test_living_light_release.mjs
+          check 'Original separate Living navigation and pager' env HDC_NAV_LIVING_PAGER_ONLY=1 node scripts/test_navigation.mjs
+          check 'Original mandatory PWA browser' node scripts/test_pwa_release_browser.mjs
+          test "$result" = 0
+      - name: Verify both generated inventories remain unchanged after all tests
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/diya-baseline-package")
+          m=qr.read_manifest(pkg/"manifest.json",{"commit":"27d48c81eda23a980ff51016dbf2d58494c5343d","run":"52627000158","attempt":"1"},"e70248850a00ab3ba8564b2f98fb6a57a6b188480ecea73cfae1de2b1115d7df")
+          qr.check_archive(pkg/"site.tar.gz","dbfb832c6dd4b8a2b5cbbee80ffc91adcaf7249e1f615351662683131ddf7e5a")
+          qr.compare_site(Path("work/diya-baseline-site"),m)
+          candidate=Path("work/diya-candidate-inventory.json")
+          if candidate.exists(): qr.compare_site(Path("site"),json.loads(candidate.read_text()))
+          PY
+          test "$(git diff --name-only)" = ""
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: home-quiet-diya-proof
+          path: |
+            work/diya-candidate-inventory.json
+            work/release-qa/performance.json
+          retention-days: 1
+          if-no-files-found: warn
