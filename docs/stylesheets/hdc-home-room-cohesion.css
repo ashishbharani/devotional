@@ -158,3 +158,27 @@ html[data-living-light-home][data-hdc-home-header-measured] #darshan{
 html[data-living-light-home]:not([data-hdc-home-header-measured]) #darshan{
  scroll-margin-block-start:16rem;
 }
+
+/* Keep the original mobile observatory label and place/date text in the text
+   panel's normal flow below the artwork. No sibling overlap or duplicate
+   caption. The clear-mode variant also keeps its label below the artwork. */
+@media(max-width:860px) and (forced-colors:none){
+ html[data-living-light-home][data-tone]:not([data-clear]) #panchang .gallery.panorama.sky .gal-copy,
+ html[data-living-light-home][data-clear] #panchang .gallery.panorama.sky .gal-copy{margin-top:0}
+}
+
+/* Panchang alone: the existing desktop copy occupies min(48%,38rem),
+   while its artwork previously began at 24%. Give the copy and original
+   contained plate separate tracks; do not stretch the artwork behind tall
+   enlarged-language copy or alter any other room. Preserve the edge trim. */
+@media(min-width:861px) and (forced-colors:none){
+ html[data-living-light-home][data-tone] #panchang .gallery.panorama.sky{
+  display:grid;grid-template-columns:min(48%,38rem) minmax(0,1fr);align-items:center;
+ }
+ html[data-living-light-home][data-tone] #panchang .gallery.panorama.sky .gal-copy{
+  grid-column:1;grid-row:1;width:100%;min-width:0;max-width:none;margin:0;
+ }
+ html[data-living-light-home][data-tone] #panchang .gallery.panorama.sky .feature-art.panorama-picture{
+  position:relative;inset:auto;grid-column:2;grid-row:1;align-self:center;width:100%;height:auto;min-width:0;margin:0;
+ }
+}

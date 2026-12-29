@@ -1,0 +1,199 @@
+name: Standalone Panchang caption strict pre-PR qualification (no publication)
+on:
+  push:
+    branches: [test/panchang-caption-standalone-331-20261229]
+    paths: [.github/workflows/panchang-caption-standalone-qualification.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+jobs:
+  qualification:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/panchang-caption-standalone-331-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact live parent, one CSS product path and three isolated qualification additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 274acb6b512ad096f2a2e7b79af7f927e211d2e8
+          test "$(git rev-parse HEAD^1^{tree})" = 0b731bce8b04eb3cecc1b1d49fcb238570acc144
+          diff -u <(printf '%s\t%s\n' M docs/stylesheets/hdc-home-room-cohesion.css A .github/workflows/panchang-caption-standalone-qualification.yml A scripts/test_panchang_caption_standalone_browser.mjs A scripts/test_panchang_caption_standalone_preservation.py | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD^:docs/stylesheets/hdc-home-room-cohesion.css)" = aadcfb73d02c5145e8eba536ff6be4f3a9f5b1ed
+          test "$(git rev-parse HEAD:docs/stylesheets/hdc-home-room-cohesion.css)" = 70e8a8efaef0692516cc1097597884752ac84fb3
+          test "$(git hash-object scripts/test_panchang_caption_standalone_browser.mjs)" = b8048453996f9f5c33942c330e140315e290556d
+          test "$(git hash-object scripts/test_panchang_caption_standalone_preservation.py)" = 73c9616b80d7f88b7537c692524a8eb5adcc8dc2
+          test "$(git hash-object scripts/install_living_light.py)" = c46f62afe8e957b61054aa8efe8847743e7af43c
+          test "$(git hash-object templates/living-light/index.html)" = 516ce2fad9c08cef971b689a01a386ef7fe7ce0b
+          test "$(git hash-object scripts/qualified_release.py)" = 6858d6e4d70b88361c5910e75cc8598e43e65c3e
+          test "$(git hash-object scripts/reader_release.py)" = 786af489029d86414e20ddc66ff118ebd9ee4073
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git hash-object uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+          export GIT_INDEX_FILE="$RUNNER_TEMP/caption-product.index"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/panchang-caption-standalone-qualification.yml scripts/test_panchang_caption_standalone_browser.mjs scripts/test_panchang_caption_standalone_preservation.py
+          test "$(git write-tree)" = db26ae73e34cd137e914a93a6a07c07d51719a33
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Existing source and workflow contracts
+        run: |
+          set -euo pipefail
+          uv run python scripts/test_workflow_security.py
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          node scripts/test_pages_deploy_contract.mjs
+          node --check scripts/test_panchang_caption_standalone_browser.mjs
+          python -m py_compile scripts/test_panchang_caption_standalone_preservation.py
+      - name: One full production strict build, no deploy
+        run: |
+          set -euo pipefail
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+          python scripts/check_internal_refs.py site
+          python scripts/test_protected_catalogue_links.py
+          python scripts/test_growth_metadata.py --form-boundary-only site
+      - name: Install patched Python before signed metadata request
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Bind exact immutable #331 production artifact using read-only token
+        id: metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          qr.fetch_metadata({"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"},{"manifest_sha":"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660","archive_sha":"4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb","artifact_id":"18161564579","artifact_digest":"7feb026dfaf1aff244e4c1ab137b5da4a5c8c50d9c9aedc5bdd1cccc6fe1314d"})
+          assert qr.inventory_digest()=="3b6a2566bd444095f6dedb5a5bc3bc5cd4957a6fbd9ab0136c2dc1aad56963a0"
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        id: download
+        with:
+          artifact-ids: 18161564579
+          run-id: 52564902785
+          github-token: ${{ github.token }}
+          path: work/caption-baseline-package
+          merge-multiple: true
+      - name: Restore exact signed baseline and check all generated bytes
+        id: restore
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/caption-baseline-package")
+          ctx={"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"}
+          m=qr.read_manifest(pkg/"manifest.json",ctx,"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660")
+          assert len(m["files"])==9102 and len(m["dirs"])==7124
+          qr.check_archive(pkg/"site.tar.gz","4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb")
+          qr.compare_tar(pkg/"site.tar.gz",m,"site",Path("work/caption-baseline-site"))
+          qr.compare_site(Path("work/caption-baseline-site"),m)
+          PY
+      - name: Exact static generated preservation and candidate inventory
+        id: comparator
+        run: python scripts/test_panchang_caption_standalone_preservation.py work/caption-baseline-site site work/caption-candidate-inventory.json
+      - name: Exact original decoded and gzip helper budgets across both verified sites
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/test_pwa_release_browser.mjs)" = f956a1f5bdca5fe3adcea57398fa605872de9542
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,readdir} from 'node:fs/promises';
+          import {gzipSync} from 'node:zlib';
+          async function exact(root){
+            const helpers=['sitemap.xml','assets/i18n.json','search/search_index.json',...(await readdir(root+'/assets/javascripts/workers')).filter(n=>/^search\..*\.min\.js$/.test(n)).map(n=>'assets/javascripts/workers/'+n)];
+            const bundled=JSON.parse(await readFile(root+'/assets/stylesheet-bundle.json','utf8'));
+            helpers.push(bundled.bundle,'assets/stylesheet-bundle.json');
+            let decoded=0,gzip=0;const items=[];
+            for(const path of helpers){
+              const bytes=await readFile(root+'/'+path),compressed=gzipSync(bytes).length;
+              decoded+=bytes.length;gzip+=compressed;items.push({path,decoded:bytes.length,gzip:compressed});
+            }
+            assert.ok(decoded<6*1024*1024,'decoded offline helpers stay below 6 MiB with full catalogue coverage');
+            assert.ok(gzip<1024*1024,'gzip-equivalent offline helper transfer stays below 1 MiB');
+            return{decoded,gzip,items};
+          }
+          const baseline=await exact('work/caption-baseline-site'),candidate=await exact('site');
+          assert.deepEqual(baseline,candidate);
+          console.log('PASS exact original PWA offline-helper budget and signed baseline parity',JSON.stringify({baseline,candidate}));
+          JS
+      - name: Independent actual caption, Living, native navigation and original PWA browser gates
+        run: |
+          set -euo pipefail
+          result=0
+          check(){
+            echo "::group::$1"
+            local label="$1"; shift
+            local status=0
+            "$@" || status=$?
+            echo "GATE $label exit=$status"
+            echo "::endgroup::"
+            if [ "$status" -ne 0 ]; then result=1; fi
+          }
+          check 'Actual protected art, 24+8 profiles plus synthetic clear and actual app largest, independent other rooms' node scripts/test_panchang_caption_standalone_browser.mjs work/caption-baseline-site work/caption-baseline-package/manifest.json site work/caption-candidate-inventory.json
+          check 'Original Living Light full browser' node scripts/test_living_light_release.mjs
+          check 'Original separate Living navigation and pager' env HDC_NAV_LIVING_PAGER_ONLY=1 node scripts/test_navigation.mjs
+          check 'Original mandatory PWA browser' node scripts/test_pwa_release_browser.mjs
+          test "$result" = 0
+      - name: Verify both generated inventories remain unchanged after all tests
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/caption-baseline-package")
+          m=qr.read_manifest(pkg/"manifest.json",{"commit":"274acb6b512ad096f2a2e7b79af7f927e211d2e8","run":"52564902785","attempt":"1"},"50fc0a1815ebf38a54b68719de51aca17bcc2341a11c79c4c03d95f6c4ebe660")
+          qr.check_archive(pkg/"site.tar.gz","4834aea1d9bccc183178a0f6a259592dd41e8c80b904e93e9473d93bba778deb")
+          qr.compare_site(Path("work/caption-baseline-site"),m)
+          candidate=Path("work/caption-candidate-inventory.json")
+          if candidate.exists(): qr.compare_site(Path("site"),json.loads(candidate.read_text()))
+          PY
+          test "$(git diff --name-only)" = ""
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: panchang-caption-standalone-proof
+          path: |
+            work/panchang-normal-flow-caption-diagnostic
+            work/release-qa/performance.json
+          retention-days: 1
+          if-no-files-found: warn
