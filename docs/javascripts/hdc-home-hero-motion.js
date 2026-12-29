@@ -599,6 +599,7 @@
   const cloudPhase=gl.getUniformLocation(program,"cloudPhase");
   const phase=gl.getUniformLocation(program,"phase"),colorGrade=gl.getUniformLocation(program,"colorGrade"),suppressSun=gl.getUniformLocation(program,"suppressSun"),reflectionKeep=gl.getUniformLocation(program,"reflectionKeep"),cloudGrade=gl.getUniformLocation(program,"cloudGrade"),dayNeutral=gl.getUniformLocation(program,"dayNeutral");gl.clearColor(0,0,0,0);
   return {
+   noonReady:!!noonTexture,
    draw(t,state){if(gl.isContextLost())return false;gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);if(quietTexture){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,quietTexture);}if(activityTexture){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,activityTexture);}if(pujaTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,pujaTexture);}if(noonTexture){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,noonTexture);}gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
     if(actualRitual)gl.uniform1f(actualRitual,state?.ritualActive?1:0);if(gather)gl.uniform1f(gather,state?.gatherProgress||0);
     if(puja)gl.uniform1f(puja,pujaTexture&&state?.puja?1:0);if(activityTime)gl.uniform1f(activityTime,(t%24)*tau/24);if(bath)gl.uniform1f(bath,activityTexture&&state?.bathers?1:0);if(boats)gl.uniform1f(boats,activityTexture&&state?.boats?1:0);
@@ -757,8 +758,8 @@
  // No added image request, whole-scene shader, generated flame geometry or
  // human displacement. The existing 2D overlay and static guards are reused.
  const opticalPatches=[
-  // Nearby foreground flames and their wet-stone reflections (paired seeds).
-  [.185,.887,.012,.025,.8,false],[.206,.866,.011,.023,2.2,false],[.223,.847,.011,.023,4.1,false],
+  // The actual foreground flame tips now use the independent source-registered
+  // diya renderer below. Preserve these existing wet-stone reflections.
   [.184,.938,.023,.052,.8,true],[.207,.913,.020,.041,2.2,true],[.227,.896,.017,.034,4.1,true],
   // Existing ceremonial lamp highlights, not the hands or bodies.
   [.397,.452,.018,.030,1.2,false],[.468,.498,.014,.023,2.1,false],
@@ -817,6 +818,114 @@
   }
   ctx.restore();
  }
+ // The same three real lit diya tips are registered in the approved quiet and
+ // evening illustrations; the noon relighting asset depicts unlit bowls.
+ // Source bounds are the flame-only tip-to-wick region, not the bowls or bank.
+ const foregroundDiyaROIs=[
+  [.185,.872,.903,.009,.8],[.206,.853,.881,.008,2.2],[.223,.834,.859,.007,4.1]
+ ];
+ const diyaClamp=v=>Math.max(0,Math.min(1,v));
+ function foregroundDiyaSource(record){
+  if(!allowed())return null;
+  const selected=record.quietImage?.naturalWidth?record.quietImage:record.image;
+  if(!selected?.complete||!selected.naturalWidth||!selected.naturalHeight)return null;
+  const asset=selected.currentSrc||selected.src||"";
+  let url;try{url=new URL(asset,location.href);}catch{return null;}
+  if(url.origin!==location.origin)return null;
+  const variant=url.pathname.match(/\/assets\/images\/royal-home\/quiet-ghat(-960)?\.webp$/);
+  if(!variant)return null;
+  const width=variant[1]?959:1672,height=variant[1]?540:941;
+  const exact=img=>img?.complete&&img.naturalWidth===width&&img.naturalHeight===height&&(img.currentSrc||img.src)===asset;
+  if(exact(selected))return {img:selected,asset,width,height};
+  // Responsive HTML images expose density-adjusted natural dimensions. A
+  // standalone same-URL image decodes the existing registered asset 1:1.
+  const cache=record.diyaDecodes??=new Map();
+  let entry=cache.get(asset);
+  if(!entry){
+   if(cache.size>=2)cache.delete(cache.keys().next().value);
+   const img=new Image();img.decoding="async";
+   entry={img,state:"pending"};cache.set(asset,entry);
+   const active=()=>record.diyaDecodes===cache&&cache.get(asset)===entry&&records.get(record.layer.parentElement)===record;
+   const finish=()=>{if(!active())return;entry.state=exact(img)?"ready":"failed";if(entry.state==="ready"&&allowed())schedule();};
+   img.src=asset;
+   if(typeof img.decode!=="function"){entry.state="failed";return null;}
+   img.decode().then(finish,()=>{if(active())entry.state="failed";});
+  }
+  return entry.state==="ready"&&exact(entry.img)?{img:entry.img,asset,width,height}:null;
+ }
+ function clearForegroundDiyaSource(record){
+  record.diyaDecodes?.clear();record.diyaDecodes=null;
+  record.diyaSource=null;record.diyaSourceKey=null;record.diyaSprites=[];
+ }
+ function prepareForegroundDiyas(record){
+  const decoded=foregroundDiyaSource(record);if(!decoded)return [];
+  const {img,asset,width,height}=decoded;
+  const sourceKey=asset+"|"+width+"x"+height;
+  if(record.diyaSource===img&&record.diyaSourceKey===sourceKey)return record.diyaSprites;
+  record.diyaSource=img;record.diyaSourceKey=sourceKey;const pieces=[];
+  for(const [cx,top,wick,rx,seed] of foregroundDiyaROIs){
+   const patch=document.createElement("canvas");patch.width=32;patch.height=48;
+   const c=patch.getContext("2d",{willReadFrequently:true});if(!c)continue;
+   try{
+    c.drawImage(img,(cx-rx)*img.naturalWidth,top*img.naturalHeight,2*rx*img.naturalWidth,(wick-top)*img.naturalHeight,0,0,32,48);
+    const pixels=c.getImageData(0,0,32,48),d=pixels.data;let weight=0,peak=0,sumR=0,sumG=0,sumB=0;
+    for(let y=0;y<48;y++)for(let x=0;x<32;x++){
+     const i=(y*32+x)*4,R=d[i],G=d[i+1],B=d[i+2],lum=.2126*R+.7152*G+.0722*B;
+     const edge=diyaClamp((1-Math.abs((x-15.5)/15.5))/.30)*diyaClamp((1-Math.abs((y-23.5)/23.5))/.20);
+     const a=edge*diyaClamp((lum-145)/95)*diyaClamp((R-B-8)/45)*diyaClamp((G-95)/65);
+     peak=Math.max(peak,lum);weight+=a;sumR+=R*a;sumG+=G*a;sumB+=B*a;
+     // Only the actual warm source silhouette is retained, never an invented
+     // flame-shaped vector or the unlit brass bowl's surrounding pixels.
+     d[i]=Math.round(R+(255-R)*.48);d[i+1]=Math.round(G+(247-G)*.38);d[i+2]=Math.round(B+(222-B)*.24);d[i+3]=Math.round(255*a);
+    }
+    // Exact quiet/evening assets have bright cores; the approved noon cups do
+    // not. Neither a failed asset nor an unlit cup may generate a new flame.
+    if(weight<80||peak<240)continue;
+    c.putImageData(pixels,0,0);
+    const halo=document.createElement("canvas");halo.width=halo.height=48;
+    const hc=halo.getContext("2d");if(!hc)continue;
+    const rgb=[sumR,sumG,sumB].map(v=>Math.round(v/weight));
+    const g=hc.createRadialGradient(24,24,1,24,24,24);
+    g.addColorStop(0,"rgba("+rgb.join(",")+",.6)");g.addColorStop(.46,"rgba("+rgb.join(",")+",.20)");g.addColorStop(1,"transparent");
+    hc.fillStyle=g;hc.fillRect(0,0,48,48);
+    pieces.push({patch,halo,cx,top,wick,rx,seed});
+   }catch{} // A missing/tainted image remains its untouched static original.
+  }
+  record.diyaSprites=pieces;return pieces;
+ }
+ function foregroundDiyas(record,t){
+  if(record.scene!=="welcome"||!record.ctx)return;
+  // Follow the actually displayed grade, not just the requested solar time.
+  // At full noon the original relit asset's bowls are unlit. If the GPU is
+  // unavailable the existing quiet illustration remains visibly lit.
+  const sky=record.lastGradeState||record.phase?.sky;
+  const usesNoon=record.gradeTexture?.noonReady&&record.gradeCanvas&&!record.gradeCanvas.hidden;
+  let strength=1;
+  if(usesNoon&&sky){
+   const q=diyaClamp(((sky.highDay||0)-.20)/.60);
+   const noonWeight=q*q*(3-2*q)*(sky.ritualActive?0:1)*(1-(sky.gatherProgress||0));
+   strength=1-diyaClamp(noonWeight);
+  }
+  if(strength<=.01)return;
+  const pieces=prepareForegroundDiyas(record);if(!pieces.length)return;
+  const ctx=record.ctx;
+  for(const {patch,halo,cx,top,wick,rx,seed} of pieces){
+   const h=wick-top;
+   // Slow, independently phased natural flame motion, with the wick pinned.
+   // Brightness and tip length breathe; the actual bowl and people remain still.
+   const flicker=diyaClamp(.5+.29*Math.sin(t*8.3+seed)+.14*Math.sin(t*15.7+seed*1.9)+.07*Math.sin(t*24.1+seed*.7));
+   const width=.86+.26*flicker,height=.86+.30*flicker,bend=.065*Math.sin(t*5.8+seed)+.025*Math.sin(t*13.2+seed);
+   ctx.save();
+   ctx.beginPath();ctx.rect((cx-rx*1.65)*1000,(top-h*.23)*1000,rx*3.30*1000,(h*1.23+.004)*1000);ctx.clip();
+   // Bounded source-colour warmth, cached with the actual flame silhouette.
+   ctx.globalAlpha=strength*(.10+.28*flicker);
+   ctx.drawImage(halo,(cx-rx*1.65)*1000,(top-h*.17)*1000,rx*3.30*1000,(h*1.26)*1000);
+   ctx.translate(cx*1000,wick*1000);ctx.transform(1,0,bend,1,0,0);ctx.scale(width,height);
+   ctx.globalAlpha=strength*(.35+.60*flicker);
+   ctx.drawImage(patch,-rx*1000,-h*1000,2*rx*1000,h*1000);
+   ctx.restore();
+  }
+ }
  function render(record,t){
   const {canvas,scene,image,layer}=record;
   if(!canvas||!layer.hasAttribute("data-running")||layer.hasAttribute("data-gentle"))return false;
@@ -835,6 +944,7 @@
   }
 
   localizedOptics(record,t);
+  foregroundDiyas(record,t);
   return true;
  }
  function animate(now){
@@ -1205,7 +1315,7 @@
   frame=0;
   for(const [element,record] of records){
    const {image,layer}=record;
-   if(!element.isConnected){clearSlot(record,"river");clearSlot(record,"grade");visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
+   if(!element.isConnected){clearSlot(record,"river");clearSlot(record,"grade");clearForegroundDiyaSource(record);visible.unobserve(element);resize.unobserve(element);if(image)resize.unobserve(image);records.delete(element);continue}
    record.sceneDirty=false;
    if(record.phaseCanvas)refreshMoon(record,element);
    const enabled=allowed()&&record.visible&&!element.closest("[hidden]")&&(!image||image.naturalWidth);
@@ -1301,7 +1411,7 @@
  setTimeout(refreshAllMoons,800);
  addEventListener("resize",schedule,{passive:true});
  addEventListener("pageshow",mount);
- addEventListener("pagehide",()=>{for(const record of records.values())record.layer.removeAttribute("data-running")});
+ addEventListener("pagehide",()=>{for(const record of records.values()){record.layer.removeAttribute("data-running");if(record.scene==="welcome")clearForegroundDiyaSource(record);}});
  for(const q of [reduce,forced,data])q.addEventListener("change",stopIfIneligible);
  navigator.connection?.addEventListener("change",stopIfIneligible);
  document.addEventListener("visibilitychange",()=>{stopIfIneligible();refreshAllMoons();});

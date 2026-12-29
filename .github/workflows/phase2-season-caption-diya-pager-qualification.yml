@@ -1,0 +1,324 @@
+# Focused no-publish qualification, verified signed #329 baseline; no production deployment.
+# Focused one Living production build. All 78 original commands and exact base-grade full navigation are mandatory normal PR acceptance later; this template is NOT release qualification.
+name: Phase 2 seasonal weather, caption, diya and pager exact no-publish qualification
+on:
+  push:
+    branches: [test/phase2-season-caption-diya-pager-7106129-20261229]
+    paths: [.github/workflows/phase2-season-caption-diya-pager-qualification.yml]
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SITE_URL: https://ashishbharani.github.io/devotional/
+  HDC_PRACTICE_PREVIEW: '1'
+  HDC_LIVING_FESTIVAL_RELEASE: '1'
+  HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_CINEMATIC_REVIEW: '1'
+  HDC_READER_ADDITIONS: '1'
+  HDC_ROUND1_PREVIEW: '1'
+  HDC_ROUND2_PREVIEW: '1'
+  HDC_ROUND3_PREVIEW: '1'
+  HDC_LEARNING_PATHS_PREVIEW: '1'
+
+jobs:
+  prepare:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase2-season-caption-diya-pager-7106129-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      manifest_sha: ${{ steps.inventory.outputs.manifest_sha }}
+      archive_sha: ${{ steps.inventory.outputs.archive_sha }}
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+      artifact_digest: ${{ steps.artifact.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact release checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Guard exact approved product source and test-only additions
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 7106129dca7673f283415a7ee904a3928c4f54ee
+          test "$(git rev-parse HEAD^)" = 7106129dca7673f283415a7ee904a3928c4f54ee
+          test "$(git rev-parse HEAD^1^{tree})" = 5a580cda8d887213ab97a3fa0a20181e12bf5d0d
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/phase2-season-caption-diya-pager-qualification.yml docs/assets/panchang/hero-season-state.mjs docs/javascripts/abp-a11y.js docs/javascripts/hdc-cinematic-review.js docs/javascripts/hdc-home-hero-motion.js docs/javascripts/hdc-seasonal-layer.mjs docs/stylesheets/hdc-home-room-cohesion.css docs/stylesheets/hdc-seasonal-layer.css scripts/install_living_light.py scripts/test_hero_season_layer.mjs scripts/test_home_hero_scope_browser.mjs scripts/test_navigation.mjs scripts/test_phase2_panchang_caption_browser.mjs scripts/test_phase2_season_inventory.py scripts/geocoder_stable_chromium_tools.py scripts/test_phase2_season_visual_browser.mjs templates/living-light/index.html theme/partials/abp-pager.html | sort)"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 9
+          test "$(git diff --diff-filter=M --name-only HEAD^ HEAD | wc -l)" = 9
+          test "$(git hash-object docs/assets/panchang/hero-season-state.mjs)" = 8f4df6993ac5e58e446e4e0ae6eaafec7cf65139
+          test "$(git hash-object docs/javascripts/hdc-seasonal-layer.mjs)" = e505796547c330f0d26fd58ac8e5129d0de7c4b7
+          test "$(git hash-object docs/stylesheets/hdc-seasonal-layer.css)" = 4241b338949790ba3acf47b066f8d5a2134cbb1d
+          test "$(git hash-object docs/javascripts/hdc-cinematic-review.js)" = df7ebacfee1b332d8845db072beb4f9d0947c230
+          test "$(git hash-object docs/javascripts/abp-a11y.js)" = f72cd3e504834fff5585e73080d5ff2ae439703c
+          test "$(git hash-object theme/partials/abp-pager.html)" = d9cf197fa13362f2753699d96c8a9ae6b81b53c4
+          test "$(git hash-object scripts/test_navigation.mjs)" = 14ceaa797ac251c8424331f0b5a7ab49f3ca1c76
+          test "$(git hash-object templates/living-light/index.html)" = bf6faf45af1ea8afe8d942ef7667104e02e67a60
+          test "$(git hash-object scripts/install_living_light.py)" = db9e303ed86adf2be15f646ad2735671d8117a65
+          test "$(git hash-object docs/stylesheets/hdc-home-room-cohesion.css)" = cc46d11e9fdb2bf96ebffa5a5450c3d2c79758ce
+          test "$(git hash-object docs/javascripts/hdc-home-hero-motion.js)" = ed1dc1cb31188c789fc0968356f0fa33de5c6524
+          test "$(git hash-object scripts/test_home_hero_scope_browser.mjs)" = ced9e2c787100d6fe459619abce8d366f77f36a6
+          test "$(git hash-object scripts/test_hero_season_layer.mjs)" = bbc0df9ab1ff9f8a24307eb45050413686e3e261
+          test "$(git hash-object scripts/test_phase2_season_visual_browser.mjs)" = b8e00dccd14e915407767d81c86abd99d95cd8b5
+          test "$(git hash-object scripts/test_phase2_panchang_caption_browser.mjs)" = a71e79a4fb8472bf1857ece2eeec3be593ea1860
+          test "$(git hash-object scripts/test_phase2_season_inventory.py)" = 9e76c5487423d9defdaaa857f8615139275b5168
+          test "$(git hash-object scripts/geocoder_stable_chromium_tools.py)" = ec3909fb31a37f0ced850ca0a36b1158b7b96e72
+          test "$(git hash-object package.json)" = 5ffb99a47c961bb2b95b9b81fdc6f9ea8be48c04
+          test "$(git hash-object pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git hash-object uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+          test "$(git hash-object docs/assets/panchang/location-search.json)" = 6aa0402d70d307d9879aaef0182031c1dc7cf931
+          test "$(git hash-object docs/assets/panchang/location-controls.mjs)" = a21d38ea3787f2a70bc8db3ad5bfe9c31f31469a
+          test "$(git hash-object LOCATION_DATA.md)" = d56203a4272415fc5dd72bf11f73b3b29951d707
+          test "$(git hash-object hooks/generate.py)" = 07c0be6ae08a325d634a707de96d5744333c7008
+          test "$(git hash-object scripts/test_location_workflow_browser.mjs)" = f9fe2d92745c181185e3b83f3283f583d7aa452c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/phase2-product-source-index"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/phase2-season-caption-diya-pager-qualification.yml scripts/test_phase2_season_visual_browser.mjs scripts/test_phase2_panchang_caption_browser.mjs scripts/test_phase2_season_inventory.py scripts/geocoder_stable_chromium_tools.py
+          test "$(git write-tree)" = c77a00536dfbf0400bb4c0e3db2684b129700852
+          rm "$GIT_INDEX_FILE"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+      - name: Verify immutable release integrity and tamper-negative contracts
+        run: |
+          python -m unittest discover -s scripts -p test_qualified_release.py -v
+          uv run --no-project --python 3.14.11 python scripts/test_http_runtime_guard.py
+          uv run python scripts/test_workflow_security.py
+          node scripts/test_pages_deploy_contract.mjs
+      - name: Build the approved Living Light site
+        run: |
+          uv run mkdocs build --strict
+          uv run python scripts/test_stylesheet_bundle.py
+          python scripts/install_living_light.py site
+          python scripts/check_public_boundary.py site
+      - name: Record and verify complete immutable build output
+        id: inventory
+        run: python scripts/qualified_release.py pack --package "$RUNNER_TEMP/qualified-site"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: artifact
+        with:
+          name: ${{ steps.inventory.outputs.artifact_name }}
+          path: |
+            ${{ runner.temp }}/qualified-site/site.tar.gz
+            ${{ runner.temp }}/qualified-site/manifest.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  focus:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MANIFEST_SHA: ${{ needs.prepare.outputs.manifest_sha }}
+      ARCHIVE_SHA: ${{ needs.prepare.outputs.archive_sha }}
+      BUILD_ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
+      BUILD_ARTIFACT_DIGEST: ${{ needs.prepare.outputs.artifact_digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact current-run candidate checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: uv run --no-project --python 3.14.11 python --version
+      - name: Verify exact isolated stable tools only for native worker offline lifecycle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/season-worker-stable"
+          for pkg in playwright playwright-core; do
+            curl --fail --silent --show-error --proto "=https" --connect-timeout 15 --max-time 120 --output "$RUNNER_TEMP/season-worker-stable/$pkg-1.66.1.tgz" "https://registry.npmjs.org/$pkg/-/$pkg-1.66.1.tgz"
+          done
+          uv run --offline --no-project --python 3.14.11 python scripts/geocoder_stable_chromium_tools.py "$RUNNER_TEMP/season-worker-stable"
+          test "$(node "$RUNNER_TEMP/season-worker-stable/node_modules/playwright/cli.js" --version)" = "Version 1.66.1"
+          # The locked151 install already provisioned OS dependencies. Do not
+          # change system libraries before its exact pixel measurements.
+          PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/season-worker-stable/browsers" node "$RUNNER_TEMP/season-worker-stable/node_modules/playwright/cli.js" install chromium
+          echo "HDC_SEASON_WORKER_BROWSERS=$RUNNER_TEMP/season-worker-stable/browsers" >> "$GITHUB_ENV"
+          echo "HDC_SEASON_WORKER_PLAYWRIGHT=$RUNNER_TEMP/season-worker-stable/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "HDC_SEASON_WORKER_BROWSER_VERSION=161.0.8219.4" >> "$GITHUB_ENV"
+      - name: Verify exact current-run candidate artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --offline --no-project --python 3.14.11 python scripts/qualified_release.py metadata
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: ${{ runner.temp }}/qualified-site
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18142852953
+          run-id: 52516622847
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/phase2-signed-base-package
+          merge-multiple: true
+      - name: Bind exact signed live baseline metadata with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path(os.environ["RUNNER_TEMP"])/"phase2-signed-base-package"
+          p=pkg/"manifest.json";ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="7106129dca7673f283415a7ee904a3928c4f54ee" and ctx["run"]=="52516622847" and ctx["attempt"]=="1"
+          identity={"manifest_sha":"ecedbd430e8198dbb68fb1be129cdff3ef401f7da383984e6d3f87010425c882","archive_sha":"60a39d3a31df159792cc3deecbe319a1dfd315edcd241d7634b01c14ad6f1f6c","artifact_id":"18142852953","artifact_digest":"85f2057d1f46056ff3599ebab93afd02a5989eae793769136c610df0b99006c3"}
+          assert qr.digest_file(p)==identity["manifest_sha"]
+          qr.fetch_metadata(ctx,identity)
+          PY
+      - name: Restore immutable live and current-run candidate outside source boundary
+        id: restore
+        run: |
+          set -euo pipefail
+          python scripts/qualified_release.py restore --package "$RUNNER_TEMP/qualified-site"
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"]).resolve()
+          pkg=root/"phase2-signed-base-package"
+          dest=root/"phase2-signed-base-site"
+          assert not dest.is_relative_to(Path.cwd().resolve())
+          p=pkg/"manifest.json";a=pkg/"site.tar.gz"
+          ctx=json.loads(p.read_text())["context"]
+          m=qr.read_manifest(p,ctx,"ecedbd430e8198dbb68fb1be129cdff3ef401f7da383984e6d3f87010425c882")
+          assert len(m["files"])==9102 and len(m["dirs"])==7124 and ctx["commit"]=="7106129dca7673f283415a7ee904a3928c4f54ee" and ctx["run"]=="52516622847"
+          qr.check_archive(a,"60a39d3a31df159792cc3deecbe319a1dfd315edcd241d7634b01c14ad6f1f6c");qr.compare_tar(a,m,"site",dest);qr.compare_site(dest,m)
+          PY
+      - name: Verify exact generated source, all anchors and worker budgets
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          HDC_CANDIDATE_MANIFEST_SHA="$MANIFEST_SHA" python scripts/test_phase2_season_inventory.py "$RUNNER_TEMP/phase2-signed-base-site" "$RUNNER_TEMP/phase2-signed-base-package/manifest.json" site "$RUNNER_TEMP/qualified-site/manifest.json" work/phase2-closure/inventory.json
+          python scripts/check_public_boundary.py site
+          python scripts/test_protected_catalogue_links.py
+          uv run python scripts/test_section_pager.py
+          node scripts/test_hero_season_layer.mjs
+      - name: Actual PWA budgets, caches and offline controls
+        if: always() && steps.restore.outcome == 'success'
+        run: node scripts/test_pwa_release_browser.mjs
+      - name: Actual Living-profile Ganesha catalogue and native pager
+        if: always() && steps.restore.outcome == 'success'
+        run: HDC_NAV_LIVING_PAGER_ONLY=1 node scripts/test_navigation.mjs
+      - name: Actual six native diya profiles and cache transfer
+        if: always() && steps.restore.outcome == 'success'
+        run: node scripts/test_home_hero_scope_browser.mjs
+      - name: Actual unchanged disabled location search and all native route scopes
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { createServer } from "node:http";
+          import { readFile, mkdir, writeFile } from "node:fs/promises";
+          import { resolve, extname, sep } from "node:path";
+          import { chromium } from "playwright";
+          import { testLocationWorkflow } from "./scripts/test_location_workflow_browser.mjs";
+          const sha=b=>createHash("sha256").update(b).digest("hex"),blob=b=>createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\0"),b])).digest("hex");
+          const site=resolve("site"),manifestRaw=await readFile(resolve(process.env.RUNNER_TEMP,"qualified-site/manifest.json"));
+          assert.equal(sha(manifestRaw),process.env.MANIFEST_SHA);
+          const m=JSON.parse(manifestRaw);assert.deepEqual(m.context,{commit:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT});assert.equal(Object.keys(m.files).length,9105);
+          const media=/\.(?:mp3|mp2|mpga|wav|wave|ogg|oga|ogv|opus|aac|m4a|m4b|flac|aif|aiff|aifc|au|snd|ac3|eac3|amr|wma|ra|mid|midi|mka|mp4|m4v|mpeg|mpg|mpeg4|webm|mov|qt|avi|mkv|wmv|flv|f4v|3gp|3g2|rm|rmvb|ts|m2ts|mts|m3u|m3u8|mpd|vtt|srt|ass|ssa|smi|sami|ttml|dfxp)$/i;
+          const mediaAccept=value=>/(?:^|[\s,;])(?:audio|video)\//i.test(String(value||""));
+          const mediaDestination=value=>/^(?:audio|video|track|media)$/i.test(String(value||""));
+          function rejectedMedia(path,accept,destination){let decoded;try{decoded=decodeURIComponent(path);}catch{return true;}return media.test(decoded)||mediaAccept(accept)||mediaDestination(destination);}
+          for(const [path,accept,dest,expected]of [
+           ["/x.MP3","","",true],["/x.aiff","","",true],["/x.mpga","","",true],["/x.ogv","","",true],["/x%2Em4b","","",true],["/x.m3u8","","",true],["/x.mpd","","",true],["/x.ttml","","",true],["/asset","audio/*","",true],["/asset","application/json, video/mp4;q=0.8","",true],["/asset","","media",true],["/asset","","track",true],["/image.webp","image/webp","image",false],["/find","text/html","document",false],["/script.js","*/*","script",false]
+          ])assert.equal(rejectedMedia(path,accept,dest),expected);
+          
+          
+          const pins={"assets/panchang/location-search.json":"6aa0402d70d307d9879aaef0182031c1dc7cf931","assets/panchang/location-controls.mjs":"a21d38ea3787f2a70bc8db3ad5bfe9c31f31469a"};
+          for(const [key,pin] of Object.entries(pins)){const bytes=await readFile(resolve(site,key));assert.equal(bytes.length,m.files[key].size);assert.equal(sha(bytes),m.files[key].sha256);assert.equal(blob(bytes),pin);}
+          assert.equal(JSON.parse(await readFile(resolve(site,"assets/panchang/location-search.json"),"utf8")).enabled,false);
+          const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".json":"application/json",".xml":"application/xml",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".wasm":"application/wasm",".webmanifest":"application/manifest+json"};
+          const counts={served:0,location:{},externalBlocked:0,mediaBlocked:0,invalid:0},errors=[],prefix="/devotional/";
+          const server=createServer(async(req,res)=>{
+           try{
+            const u=new URL(req.url,base);if(req.method!=="GET"||u.origin!==origin||req.headers.host!==new URL(base).host||!u.pathname.startsWith(prefix))return res.writeHead(404).end();
+            if(rejectedMedia(u.pathname,req.headers.accept,req.headers["sec-fetch-dest"])){counts.mediaBlocked++;return res.writeHead(403).end();}
+            const rel=decodeURIComponent(u.pathname.slice(prefix.length)),key=!rel||rel.endsWith("/")?rel+"index.html":rel,file=resolve(site,key);
+            if(!file.startsWith(site+sep)||!Object.hasOwn(m.files,key)){counts.invalid++;return res.writeHead(404).end();}
+            const actual=await readFile(file);assert.equal(actual.length,m.files[key].size,key);assert.equal(sha(actual),m.files[key].sha256,key);
+            let bytes=actual;if(Object.hasOwn(pins,key))counts.location[key]=(counts.location[key]||0)+1;
+            if(key==="sitemap.xml"){const canonical="https://ashishbharani.github.io/devotional/";const original=actual.toString("utf8");assert(Buffer.from(original).equals(actual));const n=original.split(canonical).length-1;assert(n>0&&!original.includes(base));const rewritten=original.replaceAll(canonical,base);assert.equal(rewritten.split(base).length-1,n);assert.equal(rewritten.replaceAll(base,canonical),original);bytes=Buffer.from(rewritten);}
+            counts.served++;return res.writeHead(200,{"Content-Type":mime[extname(key)]||"application/octet-stream","Cache-Control":"no-store"}).end(bytes);
+           }catch(e){errors.push(e.name);return res.writeHead(500).end();}
+          });
+          await new Promise(r=>server.listen(0,"127.0.0.1",r));
+          const base="http://127.0.0.1:"+server.address().port+prefix,origin=new URL(base).origin;
+          const native=await chromium.launch({proxy:{server:"http://127.0.0.1:1",bypass:"127.0.0.1"}});
+          const guardedBrowser={async newContext(options){
+           assert.equal(options.serviceWorkers,"block","Location focus test must not claim SW qualification");
+           const context=await native.newContext(options);
+           // The exact test registers the explicit synthetic provider mock later.
+           // No external delivery can escape the dead proxy and generic deny route.
+           await context.route("**/*",r=>{const req=r.request(),u=new URL(req.url()),h=req.headers();if(rejectedMedia(u.pathname,h.accept,req.resourceType())||mediaDestination(h["sec-fetch-dest"])){counts.mediaBlocked++;return r.abort();}if(req.method()==="GET"&&u.protocol==="http:"&&u.origin===origin&&u.pathname.startsWith(prefix))return r.continue();counts.externalBlocked++;return r.abort();});
+           return context;
+          }};
+          let success=false;
+          try{
+           await testLocationWorkflow(guardedBrowser,base);
+           assert.deepEqual(errors,[]);assert(counts.location["assets/panchang/location-search.json"]>=4&&counts.location["assets/panchang/location-controls.mjs"]>=4,"Both unchanged generated files served in actual route/profile controls");
+           success=true;
+          }finally{
+           await mkdir("work/phase2-closure",{recursive:true});await writeFile("work/phase2-closure/location-focus.json",JSON.stringify({scope:"actual immutable candidate, service workers blocked in location scopes; synthetic provider mock only",success,counts,pins,manifest:sha(manifestRaw),errors},null,2)+"\n");
+           console.log("GEOCODER_FOCUS",JSON.stringify({success,counts,errors}));await native.close();await new Promise(r=>server.close(r));
+          }
+          JS
+      - name: Actual all-season bounded visual, neutral and replay, worker and route lifecycle
+        if: always() && steps.restore.outcome == 'success'
+        run: HDC_SEASON_BASELINE_SITE_DIR="$RUNNER_TEMP/phase2-signed-base-site" HDC_CANDIDATE_MANIFEST="$RUNNER_TEMP/qualified-site/manifest.json" HDC_BASELINE_MANIFEST="$RUNNER_TEMP/phase2-signed-base-package/manifest.json" node scripts/test_phase2_season_visual_browser.mjs
+      - name: Actual 24 responsive caption profiles and 8 lifecycle, reachable art and labels
+        if: always() && steps.restore.outcome == 'success'
+        run: HDC_CANDIDATE_MANIFEST_SHA="$MANIFEST_SHA" node scripts/test_phase2_panchang_caption_browser.mjs "$RUNNER_TEMP/phase2-signed-base-site" "$RUNNER_TEMP/phase2-signed-base-package/manifest.json" site "$RUNNER_TEMP/qualified-site/manifest.json"
+      - name: Prove both exact immutable artifacts remained unchanged
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          python scripts/qualified_release.py verify-site --package "$RUNNER_TEMP/qualified-site"
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"]).resolve();pkg=root/"phase2-signed-base-package";dest=root/"phase2-signed-base-site"
+          p=pkg/"manifest.json";archive=pkg/"site.tar.gz";ctx={"commit":"7106129dca7673f283415a7ee904a3928c4f54ee","run":"52516622847","attempt":"1"}
+          manifest=qr.read_manifest(p,ctx,"ecedbd430e8198dbb68fb1be129cdff3ef401f7da383984e6d3f87010425c882")
+          qr.check_archive(archive,"60a39d3a31df159792cc3deecbe319a1dfd315edcd241d7634b01c14ad6f1f6c");qr.compare_site(dest,manifest)
+          assert len(manifest["files"])==9102 and len(manifest["dirs"])==7124
+          print("Exact signed production baseline remains unchanged")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase2-closure-focused-evidence
+          path: |
+            work/phase2-closure
+            work/phase1-seasonal-pager
+            work/panchang-normal-flow-caption-diagnostic
+          retention-days: 1
+          if-no-files-found: warn
