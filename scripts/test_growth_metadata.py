@@ -10,7 +10,9 @@ from xml.etree import ElementTree as ET
 
 BASE = "https://ashishbharani.github.io/devotional/"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-COMMON_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'"
+REDIRECT_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'"
+COMMON_CSP = REDIRECT_CSP + "; script-src-attr 'none'"
+REDIRECT_URL = BASE + "full-site-tools.html"
 RECITATION_URL = BASE + "assets/scripture-companion/recitation-studio.html"
 # The standalone studio alone has this independently reviewed exact policy.
 RECITATION_CSP = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss='; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'"
@@ -51,7 +53,7 @@ class Head(HTMLParser):
 class FormBoundary(HTMLParser):
     def __init__(self, page_url):
         super().__init__()
-        self.page_url, self.policies, self.actions = page_url, [], []
+        self.page_url, self.policies, self.actions, self.event_attributes = page_url, [], [], []
         self.executable_seen, self.early = False, False
 
     def handle_starttag(self, tag, pairs):
@@ -64,6 +66,7 @@ class FormBoundary(HTMLParser):
             self.early = not self.executable_seen
         if tag == "script" and (attrs.get("type") or "").lower() not in ("application/json", "application/ld+json"):
             self.executable_seen = True
+        self.event_attributes.extend(key for key, _ in pairs if re.fullmatch(r"on[a-z][a-z0-9]*", key, re.I))
         if tag == "form":
             self.actions.append(attrs.get("action") or "")
         if "formaction" in attrs:
@@ -73,8 +76,11 @@ class FormBoundary(HTMLParser):
 def assert_form_boundary(text, page_url):
     check = FormBoundary(page_url)
     check.feed(text)
-    expected = RECITATION_CSP if page_url == RECITATION_URL else COMMON_CSP
+    expected = RECITATION_CSP if page_url == RECITATION_URL else REDIRECT_CSP if page_url == REDIRECT_URL else COMMON_CSP
     assert check.policies == [expected] and check.early, (page_url, "one early exact CSP required")
+    assert not check.event_attributes, (page_url, "executable event attributes not permitted")
+    if page_url == REDIRECT_URL:
+        assert not check.executable_seen and not check.actions, (page_url, "legacy redirect must remain inert")
     origin = urlsplit(BASE)
     for action in check.actions:
         parsed = urlsplit(urljoin(page_url, action))
@@ -83,7 +89,9 @@ def assert_form_boundary(text, page_url):
 
 
 def validate_form_fixture():
-    meta = "<meta http-equiv=Content-Security-Policy content=\"base-uri 'self'; object-src 'none'; form-action 'self'\">"
+    meta = f'<meta http-equiv=Content-Security-Policy content="{COMMON_CSP}">'
+    redirect_meta = f'<meta http-equiv=Content-Security-Policy content="{REDIRECT_CSP}">'
+    assert assert_form_boundary(redirect_meta + '<meta http-equiv="refresh" content="0;url=./tools/"><p><a href="./tools/">Open tools</a></p>', REDIRECT_URL) == 0
     assert assert_form_boundary(meta + '<form action="../find/"><button formaction="?w=Rama">Search</button></form>', BASE + "tools/") == 2
     for html in [meta + '<form action="https://example.invalid/"></form>', meta + '<form><button formaction="//example.invalid/">Go</button></form>', meta + '<form action="javascript:example"></form>', meta + meta, '<script>void 0</script>' + meta]:
         try:
@@ -91,6 +99,24 @@ def validate_form_fixture():
         except AssertionError:
             continue
         raise AssertionError("form-boundary negative fixture incorrectly accepted")
+    extra_negatives = [
+        (BASE, redirect_meta),
+        (RECITATION_URL, redirect_meta),
+        (BASE + "about/", redirect_meta),
+        (BASE + "full-site-tools.html/extra", redirect_meta),
+        (REDIRECT_URL, meta),
+        (REDIRECT_URL, redirect_meta + '<script>void 0</script>'),
+        (REDIRECT_URL, redirect_meta + '<form action="./tools/"></form>'),
+        (BASE, meta.replace("script-src-attr 'none'", "script-src-attr 'unsafe-inline'")),
+        (BASE, meta + '<button onclick="void 0">Open</button>'),
+        (BASE, meta + '<img src="missing.png" ONERROR="void 0">'),
+    ]
+    for url, html in extra_negatives:
+        try:
+            assert_form_boundary(html, url)
+        except AssertionError:
+            continue
+        raise AssertionError("attribute-policy or redirect negative fixture incorrectly accepted")
     strong_meta = f'<meta http-equiv="Content-Security-Policy" content="{RECITATION_CSP}">'
     # A stronger policy is permitted only at the exact reviewed standalone URL.
     assert assert_form_boundary(strong_meta + '<form action="?practice=1"></form>', RECITATION_URL) == 1
@@ -167,7 +193,7 @@ def main():
         assert normalized not in seen, (description, seen.get(normalized), path)
         seen[normalized] = path
         assert head.meta["referrer"] == ["strict-origin-when-cross-origin"], path
-        assert head.meta["Content-Security-Policy"] == ["base-uri 'self'; object-src 'none'; form-action 'self'"], path
+        assert head.meta["Content-Security-Policy"] == [COMMON_CSP], path
         assert head.meta["og:title"] == head.meta["twitter:title"] == [head.title], path
         entries = [json.loads(value) for value in head.structured]
         webpages = [entry for entry in entries if entry.get("@type") == "WebPage"]

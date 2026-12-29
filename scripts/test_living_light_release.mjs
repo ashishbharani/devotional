@@ -51,9 +51,10 @@ for(const file of readdirSync(build,{recursive:true,withFileTypes:true})){
 for(const route of auditTocRoutes)assert(tocRoutes.has(resolve(build,route,"index.html")),route+" retained TOC");
 assert(auditHtml>=6771,"entire existing HTML route inventory retained");
 const baseMeta = '<meta name="referrer" content="strict-origin-when-cross-origin">';
-const ordinaryCsp = "base-uri 'self'; object-src 'none'; form-action 'self'";
+const redirectCsp = "base-uri 'self'; object-src 'none'; form-action 'self'";
+const ordinaryCsp = redirectCsp + "; script-src-attr 'none'";
 const studioCsp = "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'sha256-/K8x7bfZKbYlYKCkN1Q0MSVXTdRzVcPmfzPbtfCrLss='; script-src-attr 'none'; style-src 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-elem 'self' 'sha256-1CS1cj2UbPE+0t/FUz7/k3EHODNgvuHJxQPdEct8SHg='; style-src-attr 'none'; font-src 'self'; img-src 'none'; media-src 'none'; manifest-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'";
-for(const [route,policy] of [["assets/scripture-companion/recitation-studio.html",studioCsp],["full-site-tools.html",ordinaryCsp]]){
+for(const [route,policy] of [["assets/scripture-companion/recitation-studio.html",studioCsp],["full-site-tools.html",redirectCsp]]){
   const html=readFileSync(resolve(build,route),"utf8");
   const exactCsp = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
   for(const meta of [baseMeta,exactCsp])assert.equal(html.split(meta).length,2,route+" exact security metadata");
@@ -265,7 +266,7 @@ try {
       ['property','og:type','website'],['property','og:site_name',title],['property','og:title',title],
       ['property','og:description',description],['property','og:url',canonical],['property','og:image',image],
       ['property','og:image:width','256'],['property','og:image:height','256'],['property','og:image:alt',alt],
-      ['name','referrer','strict-origin-when-cross-origin'],['http-equiv','Content-Security-Policy',"base-uri 'self'; object-src 'none'; form-action 'self'"],
+      ['name','referrer','strict-origin-when-cross-origin'],['http-equiv','Content-Security-Policy',ordinaryCsp],
       ['name','description',description],['name','twitter:card','summary'],['name','twitter:title',title],
       ['name','twitter:description',description],['name','twitter:image',image],['name','twitter:image:alt',alt]
     ]){
