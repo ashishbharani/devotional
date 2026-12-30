@@ -149,7 +149,7 @@ html[data-living-light-home] header.taskbar nav.tabs a[data-home-tools] .tabmark
 /* The Home shell now uses the same compact bottom-room rail breakpoint as inner pages.
    Desktop placement and original six links remain unchanged. */
 @media(max-width:1199px),(max-height:599px) and (any-pointer:coarse){
- html[data-living-light-home]{--hdc-home-dock-size:72px;scroll-padding-block-end:calc(var(--hdc-home-dock-size) + 14px + env(safe-area-inset-bottom,0px))}
+ html[data-living-light-home]{--hdc-home-dock-size:79px;scroll-padding-block-end:calc(var(--hdc-home-dock-size) + 14px + env(safe-area-inset-bottom,0px))}
  html[data-living-light-home] body{padding-block-end:calc(var(--hdc-home-dock-size) + 14px + env(safe-area-inset-bottom,0px))}
  html[data-living-light-home] header.taskbar nav.tabs,
  html[data-living-light-home] header.taskbar nav.tabs:has([aria-current]),
