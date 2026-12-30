@@ -93,23 +93,49 @@ try {
       const p=await context.newPage(),errors=[];
       p.on("pageerror",e=>errors.push(e.message));
       await p.addInitScript(mode=>localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light"),mode);
-      for(const [route,selector,count] of [["library/",".sc-room-library .hdc-library-guide details.hdc-practice-details>summary",2],["reader/",".sc-reader-hub-layout details.hdc-practice-details>summary",5]]){
-        await p.goto(base+route,{waitUntil:"domcontentloaded"});
-        await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
-        const rows=p.locator(selector);assert.equal(await rows.count(),count,route);
-        for(const row of await rows.all()){
-          const state=()=>row.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {open:el.parentElement.open,background:s.backgroundImage,shadow:s.boxShadow,radius:s.borderRadius,w:r.width,h:r.height,focus:el.matches(":focus-visible"),outline:s.outlineStyle,ow:parseFloat(s.outlineWidth),label:el.textContent.trim()};});
-          let a=await state();assert(a.h>=44&&a.w>=44&&a.label.length);
-          if(a.open){await row.press("Enter");a=await state();}
-          assert(!a.open);
-          if(mode!=="forced"){assert(a.background.startsWith("linear-gradient"));assert.equal((a.shadow.match(/rgba?\(/g)||[]).length,4);}
-          await row.press("Enter");const b=await state();
-          assert(b.open&&b.label===a.label&&b.h>=44&&b.w>=44&&b.focus&&b.outline!=="none"&&b.ow>=(mode==="forced"?1:2),JSON.stringify({a,b,route,width,mode}));
-          assert.equal(b.w,a.w);assert.equal(b.h,a.h);
-          if(mode!=="forced"){assert(b.background.startsWith("linear-gradient"));assert.notEqual(b.background,a.background);assert.equal((b.shadow.match(/rgba?\(/g)||[]).length,4);}
-          await row.press("Enter");const c=await state();assert(!c.open&&c.label===a.label&&c.background===a.background&&c.shadow===a.shadow&&c.w===a.w&&c.h===a.h);
-        }
+      async function checkSummary(row,route){
+        assert.equal(await row.count(),1,route+" exact disclosure identity");
+        await row.waitFor({state:"visible"});
+        const state=()=>row.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {open:el.parentElement.open,background:s.backgroundImage,shadow:s.boxShadow,radius:s.borderRadius,w:r.width,h:r.height,focus:el.matches(":focus-visible"),outline:s.outlineStyle,ow:parseFloat(s.outlineWidth),label:el.textContent.trim()};});
+        let a=await state();assert(a.h>=44&&a.w>=44&&a.label.length);
+        if(a.open){await row.press("Enter");a=await state();}
+        assert(!a.open);
+        if(mode!=="forced"){assert(a.background.startsWith("linear-gradient"));assert.equal((a.shadow.match(/rgba?\(/g)||[]).length,4);}
+        await row.press("Enter");const b=await state();
+        assert(b.open&&b.label===a.label&&b.h>=44&&b.w>=44&&b.focus&&b.outline!=="none"&&b.ow>=(mode==="forced"?1:2),JSON.stringify({a,b,route,width,mode}));
+        assert.equal(b.w,a.w);assert.equal(b.h,a.h);
+        if(mode!=="forced"){assert(b.background.startsWith("linear-gradient"));assert.notEqual(b.background,a.background);assert.equal((b.shadow.match(/rgba?\(/g)||[]).length,4);}
+        await row.press("Enter");const c=await state();assert(!c.open&&c.label===a.label&&c.background===a.background&&c.shadow===a.shadow&&c.w===a.w&&c.h===a.h);
+        console.log("PASS native exact gateway disclosure",width,mode,route,a.label);
       }
+      const libraryScope=".sc-room-library .hdc-library-guide ";
+      const readerScope=".sc-reader-hub-layout ";
+      const libraryIds=["details.hdc-practice-details[data-library-moved-list]>summary","details.hdc-practice-details[data-library-shelves]>summary"];
+      const readerIds=["details.hdc-practice-details#reader-guides>summary","details.hdc-practice-details[data-reader-level-guide]>summary","details.hdc-practice-details>summary[data-reader-catalogue-filter-summary]","details.hdc-practice-details[data-reader-library-resources]>summary","details.hdc-practice-details#translation-coverage>summary"];
+      const recentSelector=readerScope+"details.hdc-practice-details.hdc-reader-recent[data-reader-recent]>summary";
+      await p.goto(base+"library/",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
+      assert.equal(await p.locator(libraryScope+"details.hdc-practice-details>summary").count(),2);
+      for(const id of libraryIds)await checkSummary(p.locator(libraryScope+id),"library/ "+id);
+      await p.goto(base+"reader/",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
+      const recent=p.locator(recentSelector);await recent.waitFor({state:"attached"});
+      assert.equal(await p.locator(readerScope+"details.hdc-practice-details>summary").count(),6);
+      assert.equal(await recent.count(),1);
+      assert.equal(await recent.evaluate(el=>el.parentElement.hidden),true,"empty guest Resume disclosure exists but is intentionally hidden");
+      assert.equal(await recent.isVisible(),false);
+      for(const id of readerIds)await checkSummary(p.locator(readerScope+id),"reader/ "+id);
+      // A genuine local reading action in this disposable guest context makes the
+      // sixth disclosure visible. Do not fabricate its DOM or touch real saved data.
+      await p.goto(base+"reader/bhagavad-gita/chapter-2/#gita-2-47",{waitUntil:"domcontentloaded"});
+      await p.getByRole("button",{name:"Mark passage read",exact:true}).click();
+      assert.equal(await p.locator("[data-read]").getAttribute("aria-pressed"),"true");
+      await p.goto(base+"reader/",{waitUntil:"domcontentloaded"});
+      await recent.waitFor({state:"visible"});
+      assert.equal(await p.locator(readerScope+"details.hdc-practice-details>summary").count(),6);
+      assert.equal(await recent.evaluate(el=>el.parentElement.hidden),false);
+      for(const id of readerIds)assert.equal(await p.locator(readerScope+id).count(),1);
+      await checkSummary(recent,"reader/ Resume your books");
       await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
       await p.locator("#welcome .ghat-home-copy nav .action").first().waitFor();
       const home=p.locator("#welcome .ghat-home-copy nav .action").first();
