@@ -144,16 +144,40 @@ try {
       assert.equal(icons.length,6);
       if(mode!=="forced")assert(icons.every(e=>e.display!=="none"&&e.mask!=="none"));
       else assert(icons.every(e=>e.display!=="none"));
+      const actionScope=room=>"#"+room+" .gallery.panorama .gal-copy .row>.action";
+      const actionIds={find:["[data-find-direct-catalogue]","[href='./ask-library/']","[href='./explore/']"],library:["[href='./library/']","[href='#reader']:not([data-resume-verse])"]};
+      async function checkAction(link,room,id){
+        assert.equal(await link.count(),1,JSON.stringify({width,mode,room,id}));
+        await link.waitFor({state:"visible"});
+        const t=await link.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {label:el.textContent.trim(),href:el.getAttribute("href"),hidden:el.hidden,display:s.display,w:r.width,h:r.height,shadow:s.boxShadow};});
+        assert(!t.hidden&&t.display!=="none"&&t.label&&t.w>=44&&t.h>=44,JSON.stringify({width,mode,room,id,t}));
+        if(mode!=="forced")assert.equal(t.shadow,ridge,JSON.stringify({width,mode,room,id,ridge,t}));
+        console.log("PASS native exact room action",width,mode,room,id,JSON.stringify(t));
+      }
       for(const room of ["find","library"]){
         await p.goto(base+"#"+room,{waitUntil:"domcontentloaded"});
         await p.waitForFunction(room=>document.documentElement.dataset.roomActive===room,room);
-        const links=p.locator("#"+room+" .gallery.panorama .gal-copy .row>.action");assert(await links.count()>0);
-        for(const link of await links.all()){
-          const t=await link.evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,shadow:getComputedStyle(el).boxShadow};});
-          assert(t.w>=44&&t.h>=44);
-          if(mode!=="forced")assert.equal(t.shadow,ridge,JSON.stringify({width,room,ridge,t}));
-        }
+        assert.equal(await p.locator(actionScope(room)).count(),3,JSON.stringify({width,mode,room}));
+        for(const id of actionIds[room])await checkAction(p.locator(actionScope(room)+id),room,id);
       }
+      const resume=p.locator(actionScope("library")+"#resume-from-library[data-resume-verse]");
+      assert.equal(await resume.count(),1);
+      assert.equal(await resume.evaluate(el=>el.hidden),true,"Mark passage read is not a preview bookmark");
+      assert.equal(await resume.isVisible(),false);
+      const hiddenResume=await resume.evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,display:getComputedStyle(el).display};});
+      assert.deepEqual(hiddenResume,{w:0,h:0,display:"none"});
+      console.log("PASS exact conditional room action hidden before local bookmark",width,mode,JSON.stringify(hiddenResume));
+      await p.goto(base+"#reader",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="reader");
+      const savePreview=p.locator("#save-preview-verse");
+      await savePreview.waitFor({state:"visible"});
+      assert.equal(await savePreview.getAttribute("aria-pressed"),"false");
+      await savePreview.click();
+      assert.equal(await savePreview.getAttribute("aria-pressed"),"true");
+      await p.goto(base+"#library",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="library");
+      await checkAction(resume,"library","#resume-from-library[data-resume-verse]");
+      assert.equal(await p.locator(actionScope("library")).count(),3);
       assert.deepEqual(errors,[]);
       console.log("PASS scoped control surface, icon and native disclosure parity",width,mode);
     }finally{await context.close();}
