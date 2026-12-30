@@ -74,7 +74,7 @@ expected, print_pages=project(raw); assert expected=={k:book[k] for k in expecte
 assert [len(p["passages"]) for p in pages(book)]==[9]
 assert len(set(p["id"] for p in book["chapters"][0]["passages"]))==9
 assert book["edition"]["numberedPassages"]==5 and book["edition"]["ancillaryUnits"]==4
-assert all(not v["reviewedPassages"] for v in review_inventory(all_with_kena)["books"][SLUG]["languages"].values())
+assert {k:v["reviewedPassages"] for k,v in review_inventory(all_with_kena)["books"][SLUG]["languages"].items() if v["reviewedPassages"]} == {"en":1}
 assert authentic.coverage_for_book(book, pages(book))["state"]=="unavailable"
 body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==9 and body.count('data-reader-passage ')==9
 assert "CC0 1.0 Universal" in body and "edition-sources-level50.json" in body and "1948 printed source witness" in body
@@ -90,7 +90,7 @@ for mutation in ("digest","text","extent"):
     try:validate_narayana(altered,edition,ROOT/"data/reader-additions")
     except ValueError:pass
     else:raise AssertionError("Tampered Narayana source passed")
-print("PASS Narayana exact five numbered + four separately labelled original units, source CC0, 151–152 proofing links, inherited IDs/routes, no translation/audio claim and tamper rejection")
+print("PASS Narayana exact five numbered + four separately labelled original units, source CC0, 151–152 proofing links, inherited IDs/routes, one historical English parallel, no audio claim and tamper rejection")
 
 # Exact print-based complete original Śvetāśvatara, added without changing previous books.
 from hooks.reader_corpus_shvetashvatara import SLUG as SHVETA, SOURCE as SHVETA_SOURCE, SHA as SHVETA_SHA, project as project_shveta, validate as validate_shveta, URL as SHVETA_URL
@@ -134,7 +134,7 @@ expected,locators=project_paduka(raw); assert expected=={k:book[k] for k in expe
 old=saved_passage_index(complete_books); new=saved_passage_index(all_current_books)
 assert new['routes']==old['routes']+[['reader/paduka-panchaka/chapter-1/','Paduka Panchaka']]
 assert all(new['passages'][k]==v for k,v in old['passages'].items()) and len(new['passages'])-len(old['passages'])==7
-assert not any(v['reviewedPassages'] for v in review_inventory(all_with_kena)['books'][PADUKA]['languages'].values())
+assert {k:v['reviewedPassages'] for k,v in review_inventory(all_with_kena)['books'][PADUKA]['languages'].items() if v['reviewedPassages']} == {'en':5}
 assert authentic.coverage_for_book(book,pages(book))['state']=='unavailable'
 assert len(pages(book))==1 and len(pages(book)[0]['passages'])==7
 body=render(book,pages(book)[0],pages(book)); assert body.count('data-reader-passage-source')==7 and body.count('data-reader-passage ')==7
@@ -152,7 +152,7 @@ for mutation in ('digest','text','extent','rights'):
     try: validate_paduka(altered,edition,ROOT/'data/reader-additions')
     except ValueError: pass
     else: raise AssertionError('Tampered Paduka source passed')
-print('PASS Paduka Panchaka separate exact 1924 seven numbered verses, seven source locators, earlier IDs unchanged, no translation/audio claim, tamper rejection')
+print('PASS Paduka Panchaka separate exact 1924 seven numbered verses, seven source locators, earlier IDs unchanged, five historical English parallels, no audio claim, tamper rejection')
 
 # Cowell is a standalone translation, not a Sanskrit edition or aligned pack.
 from hooks.reader_corpus_cowell1861 import (

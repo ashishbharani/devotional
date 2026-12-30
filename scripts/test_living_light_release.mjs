@@ -79,6 +79,91 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + prefix;
 const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
 try {
+  // The Offline Shelf must verify saved bytes on each explicit save/open.
+  // This guest fixture poisons only its own temporary cache; it never edits
+  // the approved source text, fetches protected media or touches user data.
+  const integrityContext=await browser.newContext({viewport:{width:320,height:850},serviceWorkers:"block",reducedMotion:"reduce"});
+  try {
+    const page=await integrityContext.newPage(), external=[], errors=[],requests=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    page.on("request",r=>requests.push(r.url()));
+    await integrityContext.route("**/*",r=>{
+      const req=r.request(),url=req.url();
+      if(!url.startsWith(base)){external.push(new URL(url).origin);return r.abort();}
+      let path;try{path=decodeURIComponent(new URL(url).pathname);}catch(_){return r.abort();}
+      if(req.resourceType()==="media"||/(?:audio|video)\//i.test(req.headers().accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
+      return r.continue();
+    });
+    const cacheName="dhc-offline-shelf-v1:"+prefix,relative="assets/reader-offline/bhagavad-gita-chapter-1.txt";
+    const chapterUrl=base+relative,shelfUrl=base+"tools/offline-shelf/";
+    const approved=readFileSync(resolve(build,relative)),digest=createHash("sha256").update(approved).digest("hex");
+    assert((await page.goto(base+"reader/bhagavad-gita/chapter-1/")).ok());
+    const save=page.getByRole("button",{name:"Save to Offline Shelf",exact:true});
+    await save.waitFor();
+    assert.equal(await save.getAttribute("data-sha256"),digest);
+    const inspect=()=>page.evaluate(async ([name,url])=>{
+      const response=await caches.match(url,{cacheName:name});
+      if(!response)return null;
+      const body=await response.arrayBuffer(),sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",body)),b=>b.toString(16).padStart(2,"0")).join("");
+      return {sha,digest:response.headers.get("X-DHC-SHA256"),size:body.byteLength};
+    },[cacheName,chapterUrl]);
+    const poison=()=>page.evaluate(async ([name,url])=>{
+      const cache=await caches.open(name),prior=await cache.match(url);
+      const bytes=new Uint8Array(await prior.arrayBuffer());bytes[0]^=1;
+      await cache.put(url,new Response(bytes,{headers:prior.headers}));
+    },[cacheName,chapterUrl]);
+    const good={sha:digest,digest,size:approved.length};
+    assert.equal(await inspect(),null,"visiting does not save a chapter");
+    await save.click();
+    const savedStatus=page.getByText("Bhagavad Gita chapter 1 is saved on your Offline Shelf.");
+    await savedStatus.waitFor();
+    assert.deepEqual(await inspect(),good);
+    await poison();
+    const damaged=await inspect();
+    assert.equal(damaged.digest,digest);assert.equal(damaged.size,approved.length);assert.notEqual(damaged.sha,digest);
+    const repair=page.waitForRequest(r=>r.url()===chapterUrl);
+    await save.click();await repair;await savedStatus.waitFor();
+    assert.deepEqual(await inspect(),good,"explicit online re-save repairs a same-size damaged copy");
+    const requestCount=requests.filter(url=>url===chapterUrl).length;
+    await integrityContext.setOffline(true);
+    await save.click();await savedStatus.waitFor();
+    assert.equal(requests.filter(url=>url===chapterUrl).length,requestCount,"valid re-save needs no network offline");
+    assert.deepEqual(await inspect(),good);
+    await integrityContext.setOffline(false);
+    // Missing-fingerprint fixture is also retained for intentional removal.
+    await page.evaluate(async ([name,url])=>
+      (await caches.open(name)).put(url,new Response("synthetic unverified copy")),[cacheName,base+"assets/reader-offline/bhagavad-gita-chapter-2.txt"]);
+    assert((await page.goto(shelfUrl)).ok());
+    await page.getByText(/2 chapters stored/).waitFor();
+    await integrityContext.setOffline(true);
+    const open=page.getByRole("button",{name:"Open Bhagavad Gita chapter 1",exact:true});
+    await open.focus();await page.keyboard.press("Enter");
+    await page.locator("[data-offline-text]").waitFor();
+    assert.equal(await page.locator("[data-offline-text]").textContent(),approved.toString("utf8"));
+    await page.getByRole("button",{name:"Close chapter"}).click();
+    assert(await open.evaluate(el=>el===document.activeElement));
+    await poison();
+    const bad=await inspect();
+    assert.equal(bad.digest,digest);assert.notEqual(bad.sha,digest);
+    await open.focus();await page.keyboard.press("Enter");
+    const rejected=page.getByText("This saved chapter could not be verified. Re-save it online or remove this copy.");
+    await rejected.waitFor();
+    assert.equal(await page.locator("[data-offline-reading]").isVisible(),false);
+    assert.equal(await page.locator("[data-offline-text]").textContent(),"");
+    assert.deepEqual(await inspect(),bad,"unverified copy remains available for intentional removal");
+    await page.getByRole("button",{name:"Remove Bhagavad Gita chapter 1",exact:true}).click();
+    await page.getByText(/1 chapter stored/).waitFor();
+    assert.equal(await inspect(),null);
+    await page.getByRole("button",{name:"Open Bhagavad Gita chapter 2",exact:true}).click();
+    await rejected.waitFor();
+    assert.equal(await page.locator("[data-offline-reading]").isVisible(),false);
+    assert.equal(await page.locator("[data-offline-text]").textContent(),"");
+    assert(await page.evaluate(async ([name,url])=>Boolean(await caches.match(url,{cacheName:name})),[cacheName,base+"assets/reader-offline/bhagavad-gita-chapter-2.txt"]));
+    assert.equal(requests.filter(url=>url===chapterUrl).length,requestCount,"offline reading/rejection performs no source re-fetch");
+    assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+    console.log("PASS Offline Shelf same-size cache corruption repaired on explicit save, valid offline re-save/read, damaged and missing-digest offline open refused, removable copies and zero source re-fetch");
+  } finally {await integrityContext.close();}
+
   // Exercise the enforced meta policy on actual final Home and Reader pages.
   // Never contact the synthetic external destination; record even an attempted request.
   const cspContext = await browser.newContext({serviceWorkers:"block"});

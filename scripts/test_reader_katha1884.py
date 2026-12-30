@@ -35,7 +35,7 @@ assert not metadata_findings(pack)
 index,assets=rt.collect(books);key="assets/reader-translations/katha-upanishad/en.json"
 assert json.loads(assets[key])==pack
 assert index["books"]["katha-upanishad"]["languages"]["en"]["reviewedPassages"]==79
-assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1363
+assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1369
 assert coverage_for_book(book,pages(book))["state"]=="unavailable"
 pg=pages(book);body="".join(render(book,p,pg,{"en":pack}) for p in pg)
 assert body.count("Max Müller, 1884 · historical English translation")==158
@@ -88,4 +88,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Kaṭha: 79 exact approved historical parallels, 40 numbered holds, 6 original closings, no new 6.19, 3 editorial directions held, both render modes, no audio or scholarly certification, 12 tamper cases and disabled gate; 1363 reviewed English passages, 35 editions.")
+print("PASS Kaṭha: 79 exact approved historical parallels, 40 numbered holds, 6 original closings, no new 6.19, 3 editorial directions held, both render modes, no audio or scholarly certification, 12 tamper cases and disabled gate; 1369 reviewed English passages, 35 editions.")

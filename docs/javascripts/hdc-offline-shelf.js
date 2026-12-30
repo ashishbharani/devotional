@@ -9,6 +9,15 @@
   let activeRoot;
   let listeners;
 
+  // A cached response header is not evidence that its current body is intact.
+  async function verifiedBytes(response, digest, size) {
+    if (!response || !/^[a-f0-9]{64}$/.test(digest || '')) return null;
+    const bytes = await response.arrayBuffer();
+    if (!bytes.byteLength || (size !== undefined && bytes.byteLength !== size)) return null;
+    const fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
+    return fingerprint === digest ? bytes : null;
+  }
+
   function chapterButton(text, action, number) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -45,17 +54,17 @@
       status.textContent = 'Saving chapter…';
       try {
         const saved = await caches.match(url, {cacheName});
-        if (saved?.headers.get('X-DHC-SHA256') !== digest) {
+        if (saved?.headers.get('X-DHC-SHA256') !== digest || !await verifiedBytes(saved, digest, size)) {
           const response = await fetch(url, {cache: 'no-store', redirect: 'error'});
           if (!response.ok) throw new Error('Chapter download failed');
-          const bytes = await response.arrayBuffer();
-          const fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
-          if (bytes.byteLength !== size || fingerprint !== digest) throw new Error('Chapter content mismatch');
+          const bytes = await verifiedBytes(response, digest, size);
+          if (!bytes) throw new Error('Chapter content mismatch');
           const cache = await caches.open(cacheName);
           await cache.put(url, new Response(bytes, {headers: {'Content-Type': 'text/plain; charset=utf-8', 'X-DHC-SHA256': digest}}));
         }
         const stored = await caches.match(url, {cacheName});
-        if (stored?.headers.get('X-DHC-SHA256') !== digest) throw new Error('Chapter was cleared during save');
+        if (stored?.headers.get('X-DHC-SHA256') !== digest || !await verifiedBytes(stored, digest, size))
+          throw new Error('Chapter was cleared or damaged during save');
         status.textContent = `${caption(number)} is saved on your Offline Shelf.`;
       } catch (_) {
         status.textContent = 'The chapter could not be saved. Check your connection or browser storage and try again.';
@@ -138,8 +147,13 @@
         if (button.dataset.offlineAction === 'open') {
           const response = await cache.match(url);
           if (!response) throw new Error('Chapter no longer stored');
-          const content = await response.text();
+          const bytes = await verifiedBytes(response, response.headers.get('X-DHC-SHA256'));
           if (signal.aborted) return;
+          if (!bytes) {
+            status.textContent = 'This saved chapter could not be verified. Re-save it online or remove this copy.';
+            return;
+          }
+          const content = new TextDecoder().decode(bytes);
           selection = number;
           title.textContent = caption(number);
           text.textContent = content;

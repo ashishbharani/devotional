@@ -1,10 +1,24 @@
 """Fast metadata-only tests: never request or read an audio file."""
+import subprocess
 import unittest
+from pathlib import Path
 from unittest import mock
 from urllib.parse import urlsplit
 from hooks.reader_authentic_recordings import coverage_for_book, coverage_summary, coverage_badge, coverage_panel
+from hooks.reader_single_verse_audio import RECORDINGS, recording_control
 
 BOOK_IDS = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana","hanuman-chalisa","ashtavakra-gita","patanjali-yoga-sutras","katha-upanishad","isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad","prashna-upanishad","taittiriya-upanishad","tiruppavai","manache-shlok","gunamala","yamuna-catuhshloki","yamuna-stotraratna","hatha-yoga-pradipika","devi-mahatmya","yajnavalkya-smriti","brahma-sutra","atharvaveda-paippalada","adhyatma-ramayanam-kilippattu","kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914"]
+
+# Existing published source identities, not newly qualified recordings.
+# Git blob IDs and sizes bind the committed entries; no audio payload is read,
+# decoded, fetched, or hashed by this metadata-only test.
+GITA_VERSE_ASSET_METADATA = {
+    "gita-2-48": ("योगस्थः कुरु कर्माणि", "48", "465464107", "e4dd78769e12b36512e86b847cd81c78c8cb8518", 121669),
+    "gita-2-49": ("दूरेण ह्यवरं कर्म", "49", "465452531", "60da3fb8912d42527d30118e95e09dc0f650c2c9", 120206),
+    "gita-2-50": ("बुद्धियुक्तो जहातीह", "50", "942797198", "a9c003aed93d1514373630021935a4a01efddb13", 118743),
+}
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def gita():
     chapters = [
@@ -73,6 +87,45 @@ class AuthenticCoverageTests(unittest.TestCase):
         self.assertIn("Separate source witness", isha)
         self.assertIn("no word timing", isha)
         self.assertIn("CC BY 4.0", isha)
+
+    def test_exact_committed_individual_verse_recording_metadata(self):
+        self.assertEqual(set(RECORDINGS), set(GITA_VERSE_ASSET_METADATA))
+        relative = lambda path: "/devotional/" + path + "/"
+        for passage_id, (incipit, number, revision, git_blob, size) in GITA_VERSE_ASSET_METADATA.items():
+            with self.subTest(passage_id=passage_id):
+                self.assertEqual(RECORDINGS[passage_id], (incipit, number, revision))
+                path = f"docs/assets/reader-audio/gita-verse/ch2-{number}.mp3"
+                # Query the local committed Git tree, never the media object.
+                result = subprocess.run(
+                    ["git", "-C", str(ROOT), "ls-tree", "-l", "HEAD", "--", path],
+                    check=True, capture_output=True, text=True,
+                ).stdout.splitlines()
+                self.assertEqual(len(result), 1, "Exactly one committed recording entry")
+                identity, listed_path = result[0].split("\t", 1)
+                mode, kind, object_id, object_size = identity.split()
+                self.assertEqual((mode, kind, object_id, int(object_size), listed_path),
+                                 ("100644", "blob", git_blob, size, path))
+                local = ROOT / path
+                self.assertFalse(local.is_symlink())
+                self.assertTrue(local.is_file())
+                self.assertEqual(local.stat().st_size, size, "Local file length metadata only")
+                passage = {"id": passage_id, "text": incipit}
+                control = recording_control({"id": "bhagavad-gita"}, passage, relative)
+                self.assertIn(f'src="{relative("assets/reader-audio/gita-verse")}ch2-{number}.mp3"', control)
+                self.assertIn(f'https://commons.wikimedia.org/wiki/Special:PermanentLink/{revision}', control)
+                self.assertIn("Original recording by NehalDaveND", control)
+                self.assertIn('https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0', control)
+                self.assertIn("Separate Sanskrit recording identified by the opening words", control)
+                self.assertIn("individual words are not timed", control)
+                self.assertIn("Re-encoded as mono MP3, with no excerpts or narration added", control)
+                self.assertIn('controls preload="none"', control)
+                self.assertNotIn("autoplay", control)
+                self.assertEqual(recording_control({"id": "hanuman-chalisa"}, passage, relative), "")
+                with self.assertRaises(ValueError):
+                    recording_control({"id": "bhagavad-gita"},
+                                      {"id": passage_id, "text": "synthetic wrong incipit"}, relative)
+        self.assertEqual(recording_control({"id": "bhagavad-gita"},
+                                           {"id": "gita-2-47", "text": "synthetic held example"}, relative), "")
 
     def test_failure_and_release_flags_are_honest(self):
         book, pages = gita()
