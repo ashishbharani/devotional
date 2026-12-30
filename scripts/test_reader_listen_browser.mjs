@@ -72,6 +72,35 @@ try {
   assert.equal(audioRequests.length,0,'audio is not downloaded before intentional play');
   assert.match(await progress.textContent(),/^Passage 3 of /);
   assert.equal(await p.locator('#gita-1-3 .hdc-verse').getAttribute('lang'),'sa');
+  // A filter changes the selected start, not an already active chapter queue.
+  // No recording or speech may be started by a filter or a start-choice change.
+  const searchOptions=p.locator('[data-reader-options]');
+  if(!await searchOptions.evaluate(el=>el.open))await searchOptions.locator('summary').click();
+  const search=p.locator('[data-reader-query]'), selected=p.locator('[data-reader-select]'), start=controls.locator('[data-listen-start]');
+  assert.equal(await start.inputValue(),'selected');
+  const readerBefore=await p.evaluate(()=>localStorage.getItem('hdc-reader-v1'));
+  await search.fill('Bhagavad Gita 1.4');
+  assert(await p.locator('[data-reader-passage]:visible').count()>1);
+  assert.equal(await p.locator('#gita-1-3').isVisible(),false);
+  const firstMatch=await p.locator('[data-reader-passage]:visible').first().getAttribute('id');
+  assert.equal(await selected.inputValue(),firstMatch);
+  const matchedHeading=await p.locator('#'+firstMatch+' > h2').textContent();
+  assert((await progress.textContent()).includes(matchedHeading.trim()));
+  await search.fill('NoSuchReaderPassage000');
+  assert.equal(await p.locator('[data-reader-passage]:visible').count(),0);
+  assert(await play.isDisabled());assert(await controls.locator('[data-listen-prev]').isDisabled());
+  assert(await controls.locator('[data-listen-next]').isDisabled());
+  assert.match(await progress.textContent(),/No matching passage is selected/);
+  await play.dispatchEvent('click');
+  assert.equal((await p.evaluate(()=>listenTest.calls)).length,0);
+  await start.selectOption('first');assert(await play.isEnabled());
+  assert.match(await progress.textContent(),/^Passage 1 of /);
+  await start.selectOption('selected');assert(await play.isDisabled());
+  await search.fill('');assert(await play.isEnabled());
+  await selected.selectOption('gita-1-3');
+  assert.match(await progress.textContent(),/^Passage 3 of /);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('hdc-reader-v1')),readerBefore);
+  assert.equal((await p.evaluate(()=>listenTest.calls)).length,0);assert.equal(audioRequests.length,0);
   for (const mode of ['abp-light','abp-dark']) {
    await p.evaluate(m=>document.body.setAttribute('data-md-color-scheme',m),mode);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px '+mode+' content fits');
@@ -124,6 +153,15 @@ try {
   assert.equal(await controls.locator('[data-listen-start]').inputValue(),'saved');
   assert.match(await progress.textContent(),/^Passage 4 of /);
   assert.equal((await p.evaluate(()=>listenTest.calls)).length,0,'resuming still requires an explicit click');
+  const savedOptions=p.locator('[data-reader-options]');
+  if(!await savedOptions.evaluate(el=>el.open))await savedOptions.locator('summary').click();
+  const savedSearch=p.locator('[data-reader-query]');
+  await savedSearch.fill('NoSuchReaderPassage000');
+  assert.equal(await controls.locator('[data-listen-start]').inputValue(),'saved');
+  assert(await play.isEnabled(),'explicit saved start does not depend on the chapter filter');
+  assert.match(await progress.textContent(),/^Passage 4 of /);
+  await savedSearch.fill('');
+  assert.equal((await p.evaluate(()=>listenTest.calls)).length,0);
   if (media) {
     await controls.getByText('Human recitation',{exact:true}).click();
     assert.equal(await controls.locator('[data-listen-human-speed]').inputValue(),'0.75');

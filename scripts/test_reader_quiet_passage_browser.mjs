@@ -70,6 +70,61 @@ try{
     await p.locator(toggle).waitFor();assert(!(await p.locator(toggle).isChecked()));assert.equal(await visible(p).count(),72);
     assert.equal(await readState(p),saved);
    }
+   // The chapter search must never leave a hidden passage as the active action target.
+   await p.goto(url);const fresh=await p.reload();assert(fresh?.ok());assert.equal(p.url(),url);await p.locator(toggle).waitFor();
+   const options=p.locator('[data-reader-options]');
+   if(!await options.evaluate(el=>el.open))await options.locator('summary').click();
+   const query=p.locator('[data-reader-query]'), selection=p.locator('[data-reader-select]');
+   const beforeSearch=await readState(p), address=p.url(), historyLength=await p.evaluate(()=>history.length);
+   await query.focus();await query.fill('Bhagavad Gita 2.6');
+   assert(await visible(p).count()>1);
+   assert.equal(await p.locator('#gita-2-47').isVisible(),false);
+   assert(await p.locator('#gita-2-6').isVisible()&&await p.locator('#gita-2-60').isVisible());
+   const selected=await visible(p).first().getAttribute('id');
+   assert.equal(await selection.inputValue(),selected,'multi-match search selects the first visible passage');
+   assert.equal(p.url(),address);assert.equal(await p.evaluate(()=>history.length),historyLength);
+   assert(await query.evaluate(el=>el===document.activeElement));
+   assert.equal(await readState(p),beforeSearch,'search is not a reading-history write');
+   // All outward actions use this exact selected visible passage; mock transfer
+   // APIs so the test cannot share, print or write to the system clipboard.
+   await p.evaluate(()=>{
+    window.__filteredActions=[];
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.__filteredActions.push(['copy',text])}});
+    Object.defineProperty(navigator,'share',{configurable:true,value:async data=>window.__filteredActions.push(['share',data.url])});
+    window.print=()=>window.__filteredActions.push(['print',document.querySelector('#dhc-passage-print')?.textContent||'']);
+   });
+   const target=new URL(address);target.hash=selected;
+   await p.locator('[data-bookmark]').click();await p.locator('[data-read]').click();
+   const marks=JSON.parse(await readState(p));
+   assert.equal(marks.passages[selected].bookmark,true);assert.equal(marks.passages[selected].read,true);
+   assert.equal(Boolean(marks.bookmark),false);assert.equal(Boolean(marks.read),false);
+   assert.equal(marks.history.at(-1).id,selected);
+   assert.equal(marks.history.at(-1).path,target.pathname);
+   for(const selector of ['[data-reader-cite]','[data-reader-share]','[data-reader-copy-full]','[data-reader-print]'])await p.locator(selector).click();
+   const sent=await p.evaluate(()=>window.__filteredActions);
+   assert.deepEqual(sent.map(call=>call[0]),['copy','share','copy','print']);
+   for(const [,value] of sent)assert(value.includes(target.href),'wrong visible-passage action target');
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+   await query.fill('NoSuchReaderPassage000');
+   assert.equal(await visible(p).count(),0);assert(await p.locator('[data-reader-empty]').isVisible());
+   const actions=['[data-bookmark]','[data-read]','[data-reader-cite]','[data-reader-share]','[data-reader-copy-full]','[data-reader-print]','[data-context-correction="passage"]'];
+   for(const selector of actions)assert(await p.locator(selector).isDisabled(),selector+' must be disabled with no matches');
+   const noHitState=await readState(p),sentCount=sent.length;
+   // Native disabled controls are inert, and even synthetic delivery cannot
+   // perform one of this runtime's selected-passage actions.
+   for(const selector of actions.slice(0,-1))await p.locator(selector).dispatchEvent('click');
+   assert.equal(await readState(p),noHitState);
+   assert.equal(await p.evaluate(()=>window.__filteredActions.length),sentCount);
+   assert(await selection.isEnabled());assert(await p.locator('[data-reader-size]').isEnabled());
+   assert(await p.locator('[data-reader-spacing]').isEnabled());assert(await p.locator('[data-reader-clear]').isEnabled());
+   await query.fill('');assert.equal(await visible(p).count(),count);
+   assert.equal(await selection.inputValue(),selected);
+   for(const selector of actions)assert(await p.locator(selector).isEnabled());
+   await query.fill('NoSuchReaderPassage000');await selection.selectOption('gita-2-47');
+   assert.equal(await query.inputValue(),'');assert.equal(await visible(p).count(),count);
+   assert.equal(await selection.inputValue(),'gita-2-47');assert.equal(await readState(p),noHitState);
+   assert.equal(p.url(),address);assert.equal(await p.evaluate(()=>history.length),historyLength);
+   assert.deepEqual(await identity(p),before);assert.deepEqual(errors,[]);
    console.log('PASS Quiet Reader',JSON.stringify({width,mode,original:count,focused:1,initialHeight,quietHeight:measured.height,buttons:measured.buttons}));
   }finally{await c.close()}
  }
