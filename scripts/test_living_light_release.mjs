@@ -704,8 +704,24 @@ try {
       const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
       assert.equal(await tools.getAttribute("href"),"./tools/");
       assert.equal(await tools.getAttribute("aria-current"),null);
-      const box=await tools.boundingBox();
-      assert(box && box.width>=44 && box.height>=44 && box.y>=0 && box.y+box.height<=170,JSON.stringify({width,mode,box}));
+      const placement=await tools.evaluate(el=>{
+        const nav=el.closest("nav.tabs"),header=nav.closest("header.taskbar"),box=el.getBoundingClientRect(),rail=nav.getBoundingClientRect(),style=getComputedStyle(nav);
+        const hit=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);
+        return {box:box.toJSON(),rail:rail.toJSON(),headerBottom:header.getBoundingClientRect().bottom,position:style.position,bottomInset:parseFloat(style.bottom),viewportWidth:document.documentElement.clientWidth,viewportHeight:innerHeight,compact:matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches,hit:el.contains(hit)};
+      });
+      const {box,rail}=placement,detail=JSON.stringify({width,mode,placement});
+      assert(box.width>=44&&box.height>=44&&box.y>=0&&box.x>=0&&box.right<=placement.viewportWidth&&box.bottom<=placement.viewportHeight&&placement.hit,detail);
+      assert.equal(placement.compact,width<=1199,detail);
+      if(placement.compact){
+        // Owner-approved mobile/tablet bottom rail, not the former top strip.
+        assert(placement.position==="fixed"&&rail.x>=0&&rail.right<=placement.viewportWidth&&rail.bottom<=placement.viewportHeight&&rail.y>placement.headerBottom,detail);
+        assert(placement.viewportHeight-rail.bottom>=6&&Math.abs(placement.viewportHeight-rail.bottom-placement.bottomInset)<=1,detail);
+        assert(box.x>=rail.x&&box.right<=rail.right&&box.y>=rail.y&&box.bottom<=rail.bottom,detail);
+      }else{
+        // Desktop retains the original top-strip target contract.
+        assert(placement.position!=="fixed"&&box.bottom<=170&&rail.bottom<=placement.headerBottom+1,detail);
+      }
+      console.log("PASS Tools native taskbar placement",width,mode,detail);
       await tools.focus();
       await p.keyboard.press("Enter");
       await p.waitForURL(base+"tools/");
