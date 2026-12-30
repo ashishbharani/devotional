@@ -1,0 +1,154 @@
+name: Final scoped Gallery and Reader queue regression (no publish)
+on:
+  push:
+    branches: [test/phase78-gallery-queue-342-20261231]
+    paths: [.github/workflows/phase78-gallery-queue.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase78-gallery-queue-342
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/phase78-gallery-queue-342-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HDC_SITE_DIR: site
+      HDC_PRACTICE_PREVIEW: '1'
+      HDC_LIVING_FESTIVAL_RELEASE: '1'
+      HDC_CINEMATIC_REVIEW: '1'
+      HDC_READER_ADDITIONS: '1'
+      HDC_ROUND1_PREVIEW: '1'
+      HDC_ROUND2_PREVIEW: '1'
+      HDC_ROUND3_PREVIEW: '1'
+      HDC_LEARNING_PATHS_PREVIEW: '1'
+      HDC_EXPECT_READER: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact parent and only three diagnostic additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 412193c05621bdec476d66fefd1da97c47cc4f84
+          test "$(git rev-parse HEAD^1^{tree})" = 6092c37d038ea2530b3f680deb1fa372e6804295
+          diff -u <(printf '%s\t%s\n' A .github/workflows/phase78-gallery-queue.yml A scripts/test_phase78_gallery_candidate.py A scripts/test_phase78_queue_candidate.mjs | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD:scripts/test_phase78_gallery_candidate.py)" = 1cdb92ba2399d0e02e1bf8a3c51d98a8219c2bf0
+          test "$(git rev-parse HEAD:scripts/test_phase78_queue_candidate.mjs)" = d5ea3e9b67c16bc51854fd20326b2955ca56dba6
+          test "$(git rev-parse HEAD:scripts/test_approved_december_gallery.py)" = 120443803fc354a663a7ae0567f8f707eafdfa46
+          test "$(git rev-parse HEAD:scripts/test_reader_chapter_queue_browser.mjs)" = 63ddcf253fca431304f4a09f5b9cbe6d43239dcc
+          test "$(git rev-parse HEAD:scripts/serve_header_preview.mjs)" = f2c9a690add93f16a5e9dbba12694aaeec826b33
+          test "$(git rev-parse HEAD:scripts/qualified_release.py)" = 6858d6e4d70b88361c5910e75cc8598e43e65c3e
+          test "$(git rev-parse HEAD:pnpm-lock.yaml)" = 31538a985adfa6873bc53bb6e72a090aa3cb579a
+          test "$(git rev-parse HEAD:uv.lock)" = 6eac98359a9a340e55101ccf0324dfa639f2b2db
+          export GIT_INDEX_FILE="$RUNNER_TEMP/phase78-diagnostic.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/phase78-gallery-queue.yml scripts/test_phase78_gallery_candidate.py scripts/test_phase78_queue_candidate.mjs
+          test "$(git write-tree)" = 6092c37d038ea2530b3f680deb1fa372e6804295
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18268063842
+          run-id: 52818904567
+          github-token: ${{ github.token }}
+          path: work/phase78-package
+          merge-multiple: true
+      - name: Prepare patched HTTP runtime
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+      - name: Verify signed immutable artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path("work/phase78-package/manifest.json")
+          digest="87f50beb4b0ef3c8f585634bb66e5384e8149cd89b10256f7f9b64d97584e5be"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="412193c05621bdec476d66fefd1da97c47cc4f84" and ctx["run"]=="52818904567" and ctx["attempt"]=="1"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"65c5e63572b080b413412ed697ef3ad2075bb6e2ef9b2226c491a8a7b0c54fdb","artifact_id":"18268063842","artifact_digest":"87ea0e478472a08ec6dc3c33afdfc49d6cbcbbff416a50f81ce40c4e4ec5fdcf"})
+          PY
+      - name: Restore exact signed site without building
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/phase78-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("site")
+          ctx=json.loads(p.read_text())["context"]
+          m=qr.read_manifest(p,ctx,"87f50beb4b0ef3c8f585634bb66e5384e8149cd89b10256f7f9b64d97584e5be")
+          assert len(m["files"])==9106 and len(m["dirs"])==7128
+          qr.check_archive(arc,"65c5e63572b080b413412ed697ef3ad2075bb6e2ef9b2226c491a8a7b0c54fdb")
+          qr.compare_tar(arc,m,"site",dest);qr.compare_site(dest,m)
+          PY
+      - name: Run bounded residual checks (no rebuild and no publish)
+        run: |
+          set -euo pipefail
+          mkdir -p work/phase78-receipts
+          receipt=work/phase78-receipts/results.tsv
+          printf 'test\tstatus\n' > "$receipt"
+          failed=0
+          runcheck() {
+            local name="$1"; shift
+            echo "BEGIN $name"
+            local status=0
+            timeout --kill-after=10s 150s "$@" > "work/phase78-receipts/$name.log" 2>&1 || status=$?
+            cat "work/phase78-receipts/$name.log"
+            printf '%s\t%s\n' "$name" "$status" >> "$receipt"
+            if [ "$status" -eq 0 ]; then echo "PASS $name"; else echo "HOLD $name ($status)"; failed=1; fi
+          }
+          runcheck gallery uv run --frozen python scripts/test_phase78_gallery_candidate.py
+          runcheck reader-queue node scripts/test_phase78_queue_candidate.mjs
+          cat "$receipt"
+          exit "$failed"
+      - name: Reverify exact complete original artifact inventory even on failure
+        if: always()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path("work/phase78-package")
+          p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path("site")
+          ctx=json.loads(p.read_text())["context"]
+          m=qr.read_manifest(p,ctx,"87f50beb4b0ef3c8f585634bb66e5384e8149cd89b10256f7f9b64d97584e5be")
+          assert len(m["files"])==9106 and len(m["dirs"])==7128
+          qr.check_archive(arc,"65c5e63572b080b413412ed697ef3ad2075bb6e2ef9b2226c491a8a7b0c54fdb");qr.compare_site(dest,m)
+          print("PASS full signed site unchanged:",len(m["files"]))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase78-gallery-queue-receipts
+          path: work/phase78-receipts/
+          retention-days: 1
+          if-no-files-found: warn
