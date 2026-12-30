@@ -94,7 +94,10 @@ try {
     const counts=await editions.count();
     assert.equal(counts,expectedEditions.length);
     assert.deepEqual((await editions.evaluateAll(rows=>rows.map(row=>row.dataset.readerEdition))).sort(),expectedEditions);
-    assert.match(await p.locator('[data-reader-edition="narayana-upanishad"] [data-reader-edition-status]').textContent(),/No reviewed translation hosted/);
+    assert.equal(await p.locator('[data-reader-edition="narayana-upanishad"] [data-reader-edition-status]').textContent(),
+      'Original text hosted here. English: 1 of 9 passages reviewed.');
+    assert.equal(await p.locator('[data-reader-edition="paduka-panchaka"] [data-reader-edition-status]').textContent(),
+      'Original text hosted here. English: 5 of 7 passages reviewed.');
     assert.equal(await editions.locator('[data-reader-edition-status]').count(),counts);
     assert.match(await editions.locator('[data-reader-edition-status]').first().textContent(),/Original text hosted here/);
     assert.match(await p.locator('[data-reader-edition="bhagavad-gita"] [data-reader-edition-status]').textContent(),
