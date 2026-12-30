@@ -79,6 +79,230 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + prefix;
 const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
 try {
+  // Native view-state parity for the verified gateway disclosures and animated room actions.
+  // No new navigation, artwork, provider, or media requests.
+  for(const [width,mode] of [[320,"forced"],[390,"dark"],[677,"soft"],[1363,"soft"],[1363,"dark"]]){
+    const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:"reduce",forcedColors:mode==="forced"?"active":"none"});
+    try{
+      await context.route("**/*",r=>{
+        const q=r.request(),url=q.url(),headers=q.headers();let path;
+        try{path=decodeURIComponent(new URL(url).pathname);}catch{return r.abort();}
+        if(q.method()!=="GET"||!url.startsWith(base)||q.resourceType()==="media"||/^(audio|video)$/i.test(headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(headers.accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
+        return r.continue();
+      });
+      const p=await context.newPage(),errors=[];
+      p.on("pageerror",e=>errors.push(e.message));
+      await p.addInitScript(mode=>localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light"),mode);
+      async function checkSummary(row,route){
+        assert.equal(await row.count(),1,route+" exact disclosure identity");
+        await row.waitFor({state:"visible"});
+        const state=()=>row.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {open:el.parentElement.open,background:s.backgroundImage,shadow:s.boxShadow,radius:s.borderRadius,w:r.width,h:r.height,focus:el.matches(":focus-visible"),outline:s.outlineStyle,ow:parseFloat(s.outlineWidth),label:el.textContent.trim()};});
+        let a=await state();assert(a.h>=44&&a.w>=44&&a.label.length);
+        if(a.open){await row.press("Enter");a=await state();}
+        assert(!a.open);
+        if(mode!=="forced"){assert(a.background.startsWith("linear-gradient"));assert.equal((a.shadow.match(/rgba?\(/g)||[]).length,4);}
+        await row.press("Enter");const b=await state();
+        assert(b.open&&b.label===a.label&&b.h>=44&&b.w>=44&&b.focus&&b.outline!=="none"&&b.ow>=(mode==="forced"?1:2),JSON.stringify({a,b,route,width,mode}));
+        assert.equal(b.w,a.w);assert.equal(b.h,a.h);
+        if(mode!=="forced"){assert(b.background.startsWith("linear-gradient"));assert.notEqual(b.background,a.background);assert.equal((b.shadow.match(/rgba?\(/g)||[]).length,4);}
+        await row.press("Enter");const c=await state();assert(!c.open&&c.label===a.label&&c.background===a.background&&c.shadow===a.shadow&&c.w===a.w&&c.h===a.h);
+        console.log("PASS native exact gateway disclosure",width,mode,route,a.label);
+      }
+      const libraryScope=".sc-room-library .hdc-library-guide ";
+      const readerScope=".sc-reader-hub-layout ";
+      const libraryIds=["details.hdc-practice-details[data-library-moved-list]>summary","details.hdc-practice-details[data-library-shelves]>summary"];
+      const readerIds=["details.hdc-practice-details#reader-guides>summary","details.hdc-practice-details[data-reader-level-guide]>summary","details.hdc-practice-details>summary[data-reader-catalogue-filter-summary]","details.hdc-practice-details[data-reader-library-resources]>summary","details.hdc-practice-details#translation-coverage>summary"];
+      const recentSelector=readerScope+"details.hdc-practice-details.hdc-reader-recent[data-reader-recent]>summary";
+      await p.goto(base+"library/",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
+      assert.equal(await p.locator(libraryScope+"details.hdc-practice-details>summary").count(),2);
+      for(const id of libraryIds)await checkSummary(p.locator(libraryScope+id),"library/ "+id);
+      await p.goto(base+"reader/",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
+      const recent=p.locator(recentSelector);await recent.waitFor({state:"attached"});
+      assert.equal(await p.locator(readerScope+"details.hdc-practice-details>summary").count(),6);
+      assert.equal(await recent.count(),1);
+      assert.equal(await recent.evaluate(el=>el.parentElement.hidden),true,"empty guest Resume disclosure exists but is intentionally hidden");
+      assert.equal(await recent.isVisible(),false);
+      for(const id of readerIds)await checkSummary(p.locator(readerScope+id),"reader/ "+id);
+      // A genuine local reading action in this disposable guest context makes the
+      // sixth disclosure visible. Do not fabricate its DOM or touch real saved data.
+      await p.goto(base+"reader/bhagavad-gita/chapter-2/#gita-2-47",{waitUntil:"domcontentloaded"});
+      await p.getByRole("button",{name:"Mark passage read",exact:true}).click();
+      assert.equal(await p.locator("[data-read]").getAttribute("aria-pressed"),"true");
+      await p.goto(base+"reader/",{waitUntil:"domcontentloaded"});
+      await recent.waitFor({state:"visible"});
+      assert.equal(await p.locator(readerScope+"details.hdc-practice-details>summary").count(),6);
+      assert.equal(await recent.evaluate(el=>el.parentElement.hidden),false);
+      for(const id of readerIds)assert.equal(await p.locator(readerScope+id).count(),1);
+      await checkSummary(recent,"reader/ Resume your books");
+      await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      await p.locator("#welcome .ghat-home-copy nav .action").first().waitFor();
+      const home=p.locator("#welcome .ghat-home-copy nav .action").first();
+      const ridge=await home.evaluate(el=>getComputedStyle(el).boxShadow);
+      const icons=await p.locator("header.taskbar nav.tabs .tabmark").evaluateAll(es=>es.map(e=>({display:getComputedStyle(e).display,mask:getComputedStyle(e,"::before").maskImage})));
+      assert.equal(icons.length,6);
+      if(mode!=="forced")assert(icons.every(e=>e.display!=="none"&&e.mask!=="none"));
+      else assert(icons.every(e=>e.display!=="none"));
+      const actionScope=room=>"#"+room+" .gallery.panorama .gal-copy .row>.action";
+      const actionIds={find:["[data-find-direct-catalogue]","[href='./ask-library/']","[href='./explore/']"],library:["[href='./library/']","[href='#reader']:not([data-resume-verse])"]};
+      async function checkAction(link,room,id){
+        assert.equal(await link.count(),1,JSON.stringify({width,mode,room,id}));
+        await link.waitFor({state:"visible"});
+        const t=await link.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {label:el.textContent.trim(),href:el.getAttribute("href"),hidden:el.hidden,display:s.display,w:r.width,h:r.height,shadow:s.boxShadow};});
+        assert(!t.hidden&&t.display!=="none"&&t.label&&t.w>=44&&t.h>=44,JSON.stringify({width,mode,room,id,t}));
+        if(mode!=="forced")assert.equal(t.shadow,ridge,JSON.stringify({width,mode,room,id,ridge,t}));
+        console.log("PASS native exact room action",width,mode,room,id,JSON.stringify(t));
+      }
+      for(const room of ["find","library"]){
+        await p.goto(base+"#"+room,{waitUntil:"domcontentloaded"});
+        await p.waitForFunction(room=>document.documentElement.dataset.roomActive===room,room);
+        assert.equal(await p.locator(actionScope(room)).count(),3,JSON.stringify({width,mode,room}));
+        for(const id of actionIds[room])await checkAction(p.locator(actionScope(room)+id),room,id);
+      }
+      const resume=p.locator(actionScope("library")+"#resume-from-library[data-resume-verse]");
+      assert.equal(await resume.count(),1);
+      assert.equal(await resume.evaluate(el=>el.hidden),true,"Mark passage read is not a preview bookmark");
+      assert.equal(await resume.isVisible(),false);
+      const hiddenResume=await resume.evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,display:getComputedStyle(el).display};});
+      assert.deepEqual(hiddenResume,{w:0,h:0,display:"none"});
+      console.log("PASS exact conditional room action hidden before local bookmark",width,mode,JSON.stringify(hiddenResume));
+      await p.goto(base+"#reader",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="reader");
+      const savePreview=p.locator("#save-preview-verse");
+      await savePreview.waitFor({state:"visible"});
+      assert.equal(await savePreview.getAttribute("aria-pressed"),"false");
+      await savePreview.click();
+      assert.equal(await savePreview.getAttribute("aria-pressed"),"true");
+      await p.goto(base+"#library",{waitUntil:"domcontentloaded"});
+      await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="library");
+      await checkAction(resume,"library","#resume-from-library[data-resume-verse]");
+      assert.equal(await p.locator(actionScope("library")).count(),3);
+      assert.deepEqual(errors,[]);
+      console.log("PASS scoped control surface, icon and native disclosure parity",width,mode);
+    }finally{await context.close();}
+  }
+  // Owner-approved compact bottom tray: native viewport, exact six routes, actual
+  // measured reserve, focus clearance, theme and no-script fallback. Desktop retains the top rail.
+  for(const [width,height,touch,text,mode,js] of [
+    [320,640,true,0,"soft",true],[360,640,true,0,"soft",true],[375,812,true,0,"soft",true],
+    [390,844,true,0,"dark",true],[414,896,true,0,"soft",true],[430,900,true,0,"soft",true],
+    [620,900,true,0,"soft",true],[677,900,true,0,"soft",true],[768,900,true,0,"soft",true],
+    [820,900,true,0,"soft",true],[1024,900,true,0,"soft",true],[1199,900,true,0,"soft",true],
+    [1200,900,false,0,"soft",true],[1440,900,false,0,"dark",true],
+    [844,390,true,0,"soft",true],[1280,550,true,0,"soft",true],
+    [390,844,true,1,"soft",true],[320,640,true,2,"dark",true],[844,390,true,2,"soft",true],
+    [390,844,true,0,"forced",true],[390,844,true,2,"clear",true],[320,640,true,0,"soft",false],[390,844,true,0,"soft",false],[677,900,true,0,"soft",false]
+  ]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:"reduce",forcedColors:mode==="forced"?"active":"none",javaScriptEnabled:js});
+    try{
+      await context.route("**/*",r=>{
+        const q=r.request(),url=q.url(),headers=q.headers();let path;
+        try{path=decodeURIComponent(new URL(url).pathname);}catch{return r.abort();}
+        if(q.method()!=="GET"||!url.startsWith(base)||q.resourceType()==="media"||/^(audio|video)$/i.test(headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(headers.accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
+        return r.continue();
+      });
+      const p=await context.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
+      if(js)await p.addInitScript(({text,mode})=>{
+        localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light");
+        localStorage.setItem("abp-a11y",JSON.stringify({text,contrast:mode==="clear",motion:true}));
+      },{text,mode});
+      await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      const rail=p.locator("header.taskbar nav.tabs"),links=rail.locator("a");assert.equal(await rail.count(),1);assert.equal(await links.count(),6);
+      if(js)await p.waitForFunction(()=>document.documentElement.hasAttribute("data-hdc-home-header-measured")&&document.documentElement.dataset.roomActive==="welcome");
+      const measure=()=>rail.evaluate(nav=>{
+        const r=nav.getBoundingClientRect(),h=document.querySelector("header.taskbar").getBoundingClientRect(),root=document.documentElement,s=getComputedStyle(nav);
+        const labels=[...nav.querySelectorAll("a")].map(a=>{const q=a.getBoundingClientRect(),i=a.querySelector(".tabmark"),hit=document.elementFromPoint((q.left+q.right)/2,(q.top+q.bottom)/2);
+          return {name:a.textContent.replace(i?.textContent||"","").trim(),href:a.getAttribute("href"),w:q.width,h:q.height,x:q.x,y:q.y,right:q.right,bottom:q.bottom,icon:getComputedStyle(i).display,iconW:i.getBoundingClientRect().width,iconH:i.getBoundingClientRect().height,mask:getComputedStyle(i,"::before").maskImage,hit:a.contains(hit)};});
+        return{width:root.clientWidth,height:innerHeight,scrollWidth:root.scrollWidth,nav:{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom},headerBottom:h.bottom,position:s.position,labels,pad:parseFloat(getComputedStyle(document.body).paddingBlockEnd),scrollPad:parseFloat(getComputedStyle(root).scrollPaddingBlockEnd),measured:root.style.getPropertyValue("--hdc-home-dock-size"),compact:matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches};
+      });
+      let measured;
+      if(js)await p.waitForFunction(()=>{const nav=document.querySelector("header.taskbar nav.tabs");const compact=matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches;return !compact||document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(nav.getBoundingClientRect().height)+"px";});
+      measured=await measure();
+      const expectCompact=width<=1199||(height<=599&&touch);
+      assert.equal(measured.compact,expectCompact,JSON.stringify({width,height,touch,measured}));
+      assert.deepEqual(measured.labels.map(a=>a.name),["Darshan","Find","Library","Reader","Panchang","Tools"]);
+      assert.equal(measured.scrollWidth,measured.width);
+      assert(measured.labels.every(a=>a.w>=44&&a.h>=44&&a.hit),JSON.stringify({width,height,text,mode,js,measured}));
+      for(let i=0;i<measured.labels.length;i++)for(let j=i+1;j<measured.labels.length;j++){
+        const a=measured.labels[i],b=measured.labels[j];assert(Math.min(a.right,b.right)<=Math.max(a.x,b.x)||Math.min(a.bottom,b.bottom)<=Math.max(a.y,b.y),"distinct non-overlapping targets");
+      }
+      if(expectCompact){
+        assert.equal(measured.position,"fixed");
+        assert(measured.nav.x>=0&&measured.nav.right<=measured.width&&measured.nav.bottom<=measured.height&&measured.height-measured.nav.bottom>=6&&measured.nav.y>measured.headerBottom,JSON.stringify({width,height,text,mode,measured}));
+        assert(measured.pad>=measured.nav.h+14&&measured.scrollPad>=measured.nav.h+14,JSON.stringify(measured));
+        if(js)assert.equal(measured.measured,Math.ceil(measured.nav.h)+"px");
+        assert(measured.labels.every(a=>a.icon!=="none"&&a.iconW>0&&a.iconH>0));
+        if(text===0)assert(measured.labels.every(a=>a.iconW===28&&a.iconH===28));
+        if(mode!=="forced"&&mode!=="clear")assert(measured.labels.every(a=>a.mask!=="none"));
+        if(js){
+          // Actual focused link near the document end must be above the fixed tray.
+          // Settle startup fonts and geometry before creating the deliberate overlap.
+          // Observe the same focused control on fixed consecutive real frames; no retry,
+          // polling for a favorable sample, or weakening of the 7px clearance.
+          await p.keyboard.press("Tab");
+          const target=p.locator("#main a[href]:visible,footer a[href]:visible").last();
+          assert.equal(await target.count(),1);
+          const trace=await target.evaluate(async el=>{
+            const nav=document.querySelector("header.taskbar nav.tabs");
+            const identity={label:el.textContent.trim(),href:el.getAttribute("href")};
+            const snap=()=>{
+              const r=el.getBoundingClientRect(),n=nav.getBoundingClientRect(),s=getComputedStyle(el);
+              return {top:r.top,bottom:r.bottom,dock:n.top,width:r.width,height:r.height,dockHeight:n.height,scrollY:window.scrollY,active:document.activeElement===el,focus:el.matches(":focus-visible"),visible:el.isConnected&&r.width>0&&r.height>0&&s.visibility==="visible"&&s.display!=="none"};
+            };
+            const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+            const stableKey=x=>[x.top,x.bottom,x.dock,x.width,x.height,x.dockHeight,x.scrollY].join("/");
+            const setup=[],after=[];
+            let fontTimer;
+            const fontsReady=await Promise.race([document.fonts.ready.then(()=>true),new Promise(resolve=>fontTimer=setTimeout(()=>resolve(false),5000))]);
+            clearTimeout(fontTimer);
+            if(!fontsReady)return {identity,fontsReady,setup,after,stable:false};
+            let stable=0,prior="";
+            for(let i=0;i<60;i++){
+              await frame();const q=snap();setup.push(q);
+              const key=stableKey(q);
+              stable=q.visible?(key===prior?stable+1:1):0;prior=key;
+              if(stable===4)break;
+            }
+            if(stable!==4)return {identity,fontsReady,setup,after,stable:false};
+            const r=el.getBoundingClientRect(),n=nav.getBoundingClientRect();
+            window.scrollBy({top:r.bottom-n.top-10,behavior:"instant"});
+            const before=snap();el.focus({preventScroll:true});
+            // The existing product queues reveal after two rAFs. Allow precisely
+            // three startup frames, then require nine consecutive passing frames.
+            for(let i=1;i<=12;i++){await frame();after.push({frame:i,...snap()});}
+            return {identity,fontsReady,setup,after,stable:true,before};
+          });
+          assert(trace.fontsReady&&trace.stable&&trace.before?.visible&&trace.before.bottom>trace.before.dock,JSON.stringify({width,height,text,mode,trace}));
+          assert.equal(trace.after.length,12,JSON.stringify({width,height,text,mode,trace}));
+          assert(trace.after.slice(3).every(q=>q.active&&q.focus&&q.visible&&q.bottom<=q.dock-7),JSON.stringify({width,height,text,mode,trace}));
+          console.log("PASS sustained native taskbar focus clearance",width,height,text,mode,JSON.stringify({identity:trace.identity,before:trace.before,frames:trace.after.slice(3).map(q=>({frame:q.frame,gap:q.dock-q.bottom,active:q.active,focus:q.focus,visible:q.visible}))}));
+          const darshan=links.first();
+          if(touch)await darshan.tap();else await darshan.press("Enter");
+          await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
+          assert.equal(await darshan.getAttribute("aria-current"),"location");
+          const reset=p.locator(".taskbar .brand");await reset.press("Enter");
+          await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="welcome");
+          if(width===390&&height===844&&text===0&&mode==="dark"){
+            // Actual viewport resize, labelled keyboard-sized rather than an OS keyboard simulation.
+            await p.setViewportSize({width,height:500});
+            await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().height)+"px");
+            const small=await measure();assert(small.position==="fixed"&&small.nav.bottom<=small.height&&small.nav.y>small.headerBottom&&small.pad>=small.nav.h+14&&small.labels.every(a=>a.w>=44&&a.h>=44&&a.hit),JSON.stringify(small));
+            await p.setViewportSize({width,height});
+            await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().height)+"px");
+            const restored=await measure();assert.deepEqual(restored.nav,measured.nav);assert.deepEqual(restored.labels,measured.labels);
+            console.log("PASS compact keyboard-sized viewport shrink and restore",JSON.stringify({small,restored}));
+          }
+        }else{
+          assert.deepEqual(measured.labels.map(a=>a.href),["#darshan","./find/","./library/","./reader/","./panchang/","./tools/"]);
+        }
+      }else{
+        assert.notEqual(measured.position,"fixed");assert(measured.nav.bottom<=measured.headerBottom+1);
+      }
+      assert.deepEqual(errors,[]);
+      console.log("PASS native compact bottom vs desktop rail",JSON.stringify({width,height,touch,text,mode,js,measured}));
+    }finally{await context.close();}
+  }
   // The Offline Shelf must verify saved bytes on each explicit save/open.
   // This guest fixture poisons only its own temporary cache; it never edits
   // the approved source text, fetches protected media or touches user data.
@@ -480,8 +704,24 @@ try {
       const tools=p.getByRole("navigation",{name:"Main navigation",exact:true}).getByRole("link",{name:"Tools",exact:true});
       assert.equal(await tools.getAttribute("href"),"./tools/");
       assert.equal(await tools.getAttribute("aria-current"),null);
-      const box=await tools.boundingBox();
-      assert(box && box.width>=44 && box.height>=44 && box.y>=0 && box.y+box.height<=170,JSON.stringify({width,mode,box}));
+      const placement=await tools.evaluate(el=>{
+        const nav=el.closest("nav.tabs"),header=nav.closest("header.taskbar"),box=el.getBoundingClientRect(),rail=nav.getBoundingClientRect(),style=getComputedStyle(nav);
+        const hit=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);
+        return {box:box.toJSON(),rail:rail.toJSON(),headerBottom:header.getBoundingClientRect().bottom,position:style.position,bottomInset:parseFloat(style.bottom),viewportWidth:document.documentElement.clientWidth,viewportHeight:innerHeight,compact:matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches,hit:el.contains(hit)};
+      });
+      const {box,rail}=placement,detail=JSON.stringify({width,mode,placement});
+      assert(box.width>=44&&box.height>=44&&box.y>=0&&box.x>=0&&box.right<=placement.viewportWidth&&box.bottom<=placement.viewportHeight&&placement.hit,detail);
+      assert.equal(placement.compact,width<=1199,detail);
+      if(placement.compact){
+        // Owner-approved mobile/tablet bottom rail, not the former top strip.
+        assert(placement.position==="fixed"&&rail.x>=0&&rail.right<=placement.viewportWidth&&rail.bottom<=placement.viewportHeight&&rail.y>placement.headerBottom,detail);
+        assert(placement.viewportHeight-rail.bottom>=6&&Math.abs(placement.viewportHeight-rail.bottom-placement.bottomInset)<=1,detail);
+        assert(box.x>=rail.x&&box.right<=rail.right&&box.y>=rail.y&&box.bottom<=rail.bottom,detail);
+      }else{
+        // Desktop retains the original top-strip target contract.
+        assert(placement.position!=="fixed"&&box.bottom<=170&&rail.bottom<=placement.headerBottom+1,detail);
+      }
+      console.log("PASS Tools native taskbar placement",width,mode,detail);
       await tools.focus();
       await p.keyboard.press("Enter");
       await p.waitForURL(base+"tools/");
