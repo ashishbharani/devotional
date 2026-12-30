@@ -203,6 +203,14 @@ def main():
             assert webpages[0]["description"] == description, path
         count += 1
     assert (Path("site") / "robots.txt").read_text(encoding="utf-8") == f"Sitemap: {BASE}sitemap.xml\n"
+    # Keep the operative public notices aligned with the disabled-by-default location policy.
+    policy = json.loads((Path("site") / "assets/panchang/location-search.json").read_text(encoding="utf-8"))
+    assert policy["enabled"] is False, "online place search must remain disabled by default"
+    for route in ("privacy", "browser"):
+        html = (Path("site") / f"legal/{route}/index.html").read_text(encoding="utf-8")
+        assert "Online India place search is disabled by default." in html, route
+        assert "If explicitly enabled by the Operator" in html and "rather than GPS" in html, route
+    print("PASS both rendered location notices match the default-off provider policy")
     # Preserve the original base/object restrictions and validate native form destinations.
     audit_form_boundaries(Path("site"))
     legacy_markup = re.compile(r"<(?:base|object|embed)(?:[\s/>])", re.IGNORECASE)

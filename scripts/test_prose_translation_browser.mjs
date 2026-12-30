@@ -133,6 +133,41 @@ try {
   await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
   assert.deepEqual(await readLegal(),legalUnits,'restore every current legal clause exactly');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  // Phase 5: actual generated Reader prose, using all nine non-English local packs.
+  await page.goto(base+'reader/bhagavad-gita/chapter-2/');await waitForI18n(page);
+  await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
+  const sourceNodes=page.locator('.hdc-verse,[data-reader-translation-text]');
+  const sourceReader=await sourceNodes.allTextContents();
+  assert.equal(await page.locator('.hdc-verse').count(),72,'retain all original Gita chapter 2 passages');
+  const readReaderControls=async()=>[
+   (await page.locator('[data-reader-options] > summary').textContent()).trim(),
+   await page.locator('[data-reader-query]').getAttribute('placeholder'),
+   (await page.locator('[data-reader-empty]').textContent()).trim()
+  ];
+  const readerControlSources=['Search, text size and more options','Original text or passage number','No matching passage on this reading page.'];
+  assert.deepEqual(await readReaderControls(),readerControlSources,'verify the actual source controls');
+  const sourceKeys=["Find a passage","Browse all books","Browse all verse links","Verse or passage","Read complete text","Choose a chapter →","Previous passage","Next passage","Show all passages","Search, text size and more options","Find on this reading page","Original text or passage number","No matching passage on this reading page.","Read one passage, then move to the next. Page search shows all matches; the full original remains available.","Open chapters online before reading them offline.","Focus on one passage at a time"];
+  for(const code of ['hi','mr','gu','bn','pa','te','kn','ml','ta']) {
+   const pack=JSON.parse(await readFile(`docs/assets/translations/${code}.json`,'utf8'));
+   assert.equal(pack.language,code);assert.equal(pack.status,'draft');
+   assert.ok(Object.keys(pack.translations).length>=(code==='hi'?562:33),'retain every base unit and 16 new units');
+   for(const key of sourceKeys)assert.ok(pack.translations[key]?.trim(),code+': registered Reader unit '+key);
+   const readerPackResponse=page.waitForResponse(response=>response.url().endsWith('/assets/translations/'+code+'.json'));
+   await page.evaluate(code=>window.abpI18n.applyLanguage(code),code);
+   assert.deepEqual(await (await readerPackResponse).json(),pack,'authored and compiled Reader prose packs agree');
+   assert.deepEqual(await readReaderControls(),readerControlSources.map(key=>pack.translations[key]),code+': visible Reader guidance and search placeholder');
+   assert.equal(await page.locator('[data-reader-options] > summary').getAttribute('lang'),code);
+   assert.deepEqual(await sourceNodes.allTextContents(),sourceReader,'original and historical translation passages must stay exact');
+   await page.locator('.abp-language-btn').evaluate(button=>button.click());
+   await page.locator('[data-local-prose-status]').waitFor({state:'visible'});
+   assert.equal(await page.locator('[data-local-prose-status]').textContent(),await page.evaluate(({count,code})=>window.abpI18n.t('localPackCount')+' '+count.toLocaleString(code),{count:Object.keys(pack.translations).length,code}));
+   await page.locator('.abp-language-dialog__close').click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),code+': localized Reader fits viewport');
+  }
+  await page.evaluate(()=>window.abpI18n.applyLanguage('en'));
+  assert.deepEqual(await readReaderControls(),readerControlSources,'restore exact English Reader controls');
+  assert.deepEqual(await sourceNodes.allTextContents(),sourceReader,'restore without modifying original or historical passages');
+  console.log('PASS Reader operational prose '+width+'px: nine local packs, registered counts, exact controls and unchanged passages');
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS prose '+width+'px: registered Hindi, exact source fallback/restoration, current 125-clause disclaimer, withheld contribution route, lazy loading/cache');
  }
