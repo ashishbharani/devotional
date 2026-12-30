@@ -10,7 +10,7 @@ collected & compiled by Ashish Bharani.
   red play icons, book-cover library cards and the seven-button footer
   (`<<< Previous section · << Previous · Top · Home · Back to index · Next >> · Next section >>>`)
 * Light "parchment" and dark "lamp-light" colour schemes, responsive card layout on phones
-* **Find a Work** page: instant client-side search over all works with category / language / tier filters
+* **Find a Work** page: responsive client-side search with category / language / tier filters; the full catalogue is loaded only when requested
   (link straight to a search with `find/?w=hanuman+chalisa`)
 * **Catalogue Search Assist**: turn a short English request into a search you can review. Guided search runs locally in the page. Supported desktop browsers can optionally use their on-device AI to suggest search terms. No API key or account is required.
 * **A–Z Directory**: fast, letter-by-letter browsing from the same canonical work index, rendered in small batches
@@ -22,28 +22,22 @@ collected & compiled by Ashish Bharani.
 
 Browsing never requires an account. The existing public Firebase Web configuration is present; Google-provider authorization and protected Firestore access remain owner-managed prerequisites described in [FIREBASE_SETUP.md](FIREBASE_SETUP.md). The service worker precaches only the application shell, including the existing makeover styles, and caches catalogue pages as they are visited; it does not download all generated pages, works, books, PDFs, YouTube content, or Firebase traffic. During activation it removes only obsolete `udhc-*` and legacy site-owned `abp-*` caches. Those cache prefixes, the `udhc-favourites` database, legacy CSS/anchor IDs and external Firebase project IDs are retained compatibility identifiers, not the Divine Hindu Cosmos display brand.
 
-## Accessibility (WCAG 2.2 AA)
+## Accessibility (WCAG 2.2 AA engineering target)
 
-Built so elderly readers and people using screen readers, keyboards, switches or magnification can use it:
+The site aims to support older readers and people who use screen readers, keyboards, switches or magnification.
+This is an engineering target, not a certification of every page, browser, assistive technology or external resource.
 
 * **"Aa" button** in the header (saved per device): text size (4 steps, up to 150% — large text switches
-  the tables to easy-to-read cards), **high contrast** (light and dark), **readable spacing**
-  (dyslexia-friendly letter/word/line spacing), **underline links**, **stop animations**.
-* **Screen readers (VoiceOver, TalkBack, NVDA):** every works table has a caption and real column/row
-  headers, and keeps them in the phone card layout; YouTube links say they open a new tab; empty fields
-  read "none"; buttons like *PREVIOUS* / *OPEN* / *LISTEN* have full names ("Listen to Bhagavad Gita on YouTube");
-  search results are announced; focus moves to the new page heading after navigation.
-* **Keyboard:** skip link on every page, logical tab order (also in the phone footer grid), strong two-tone
-  focus ring, focused items never hidden under the sticky header or search overlay, dialogs trap and return focus,
-  single-key shortcuts (S, N, P…) can be switched off in the Aa panel for voice-control users.
-* **Structure:** one `h1` per page and no skipped heading levels (category → group → form), landmarks,
-  status messages (search results, saving progress) announced, notices pause while hovered/focused.
-* **Touch:** every control is at least 24×24 px (44 px on touch screens); links inside text are underlined.
-* **Colour:** all text meets 4.5:1 contrast in both themes (category colours are darkened for text
-  automatically, `cat_ink()` in the hook); Windows High Contrast / forced colours supported;
-  respects *reduce motion*.
-* Checked with axe-core on every page type, light and dark, phone and desktop (0 issues; the only report
-  is a known false positive caused by off-screen `content-visibility` sections).
+  the tables to easy-to-read cards), **high contrast** (light and dark), **readable spacing**,
+  **underline links**, **stop animations**. The app text-size setting is not a substitute for browser zoom.
+* **Screen-reader support:** semantic tables and headings, accessible control names, announced search results
+  and status messages, and focus handling for navigation and dialogs.
+* **Keyboard:** skip links, visible focus, logical tab order and dialog focus return are engineering requirements;
+  single-key shortcuts can be switched off in the Aa panel.
+* **Touch and colour:** target sizes, readable contrast, forced-colour support and reduced-motion preferences
+  are checked by scoped automated and browser regressions.
+* Scoped axe-core and browser checks supplement, but do not replace, manual assistive-technology testing
+  and physical-device evaluation. Report barriers using the site's accessibility assistance and feedback channels.
 
 ## Phones & tablets
 
@@ -85,42 +79,29 @@ uv run mkdocs build     # static site in ./site (≈1 min, ~130 MB)
 
 ## How it is put together
 
-### Language selection and optional whole-page translation
+### Local language selection and translation coverage
 
-The header language picker offers the owner-supplied Google Website Translator
-**in the current page, at the same URL, with no new tab**:
+The header language picker offers ten built-in interface languages: English, Hindi, Marathi, Gujarati,
+Bengali, Punjabi, Telugu, Kannada, Malayalam and Tamil.
 
-- **Local interface/title script (secondary, expandable):** uses `docs/assets/i18n.json` and offline
-  transliteration. It does not promise to translate every page paragraph, tool
-  message, sacred work, or external PDF.
-- **Translate whole page (online, optional):** click **Enable Google Translate
-  here**, then select a language in Google's actual dropdown. The supplied
-  `https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit`
-  script is loaded only after consent. No Google search redirect, proxy URL,
-  embedded translated page, or replacement calculation/search engine is used.
+- **Interface labels and category names:** supported labels are translated using the local catalogue
+  `docs/assets/i18n.json`. Some sacred titles can be transliterated into the chosen script.
+  Transliteration changes script, not meaning.
+- **Descriptive prose:** local language packs supply selected passages. Coverage varies by language;
+  untranslated text retains the original wording. Draft prose entries are not a claim of scholarly
+  or native-language review.
+- **Sacred Reader:** reviewed historical passage translations are available where the edition has reviewed
+  coverage; separately sourced historical editions are identified independently. Untranslated or held passages
+  keep their original text. Device read-aloud is not an authentic human recording.
 
-Google's script can access page text, including displayed location information;
-the consent notice discloses this. Form values, account controls and the personal
-favourites list are marked notranslate; this is not a sandbox for third-party
-JavaScript. Enablement is remembered using `abp-google-translate-consent-v1`.
-Google manages its own translation cookie. Later pages may resume only after
-consent. The widget host survives picker close/reopen and instant navigation;
-script/constructor initialization is deduplicated. Provider attribution and its
-original/translated toolbar are not hidden. Loading/network failure offers retry
-without redirecting or claiming success. **English · Original**, or an explicit
-offline-language choice, clears only translation consent/cookies and reloads the
-same URL to remove provider DOM wrappers safely. Other saved data is untouched.
-That reload can reset unsaved form inputs; save/share tool inputs first.
+There is no Google whole-page translation widget. Legacy widget consent and translation cookies are
+retired without clearing account, favourites or other devotional data. Local language selection does
+not change canonical devotional content, work identifiers, source editions or astronomical calculations.
 
-Machine translation can misinterpret sacred/astronomical terminology and may not
-translate images, PDFs or every dynamic message. Provider availability varies by
-region/device. See [Google's website translation help](https://support.google.com/translate/answer/2534559).
-Canonical devotional content and astronomical algorithms remain unchanged.
-
-Regression: `node scripts/test_translation_browser.mjs` tests in-page mutation,
-explicit consent, no popup/navigation, failure/retry, one widget across picker
-reopens, reload/resume, local preferences and mobile/desktop layouts using a
-clearly mocked provider. Separate live checks verify Google's real output.
+Regression: `node scripts/test_translation_browser.mjs` covers the local interface and language selection,
+original-text fallback, preferences, mobile and desktop layouts, and zero Google translation requests
+even with previous widget consent. These checks do not establish whole-site translation coverage or
+independent linguistic certification.
 
 ```
 data/collection.json      structured data extracted from the PDF (single source of truth)

@@ -23,6 +23,17 @@
     const value = window.abpI18n?.t(key);
     return value && value !== key ? value : fallback[key];
   };
+  // Set the effective language before any live-region or disclosure text
+  // changes. These component messages already use the chosen local catalogue.
+  const writeLabel = (node, language, value) => {
+    if (node.lang !== language) node.lang = language;
+    if (node.getAttribute('translate') !== 'no') node.setAttribute('translate', 'no');
+    if (node.textContent !== value) node.textContent = value;
+  };
+  const writeMessage = (node, key, suffix = () => '') => {
+    const language = window.abpI18n?.messageLanguage?.(key) || 'en';
+    writeLabel(node, language, t(key) + suffix(language));
+  };
   const cache = new Map();
   let indexPromise;
   let requestToken = 0;
@@ -102,20 +113,20 @@
     const status = root.querySelector('[data-reader-translation-status]');
     clear(root);
     if (code === 'original') {
-      status.textContent = 'Showing original text only. No Reader translation was requested.';
+      writeLabel(status, 'en', 'Showing original text only. No Reader translation was requested.');
       return;
     }
     if (!codes.has(code)) {
-      status.textContent = t('readerOriginal');
+      writeMessage(status, 'readerOriginal');
       return;
     }
-    status.textContent = t('readerLoading');
+    writeMessage(status, 'readerLoading');
     try {
       const books = await readIndex();
       if (token !== requestToken || !root.isConnected) return;
       const entry = books[book]?.languages?.[code];
       if (!entry) {
-        status.textContent = t('readerMissing');
+        writeMessage(status, 'readerMissing');
         return;
       }
       const units = await translation(entry.path, book, code, entry.sourceSha256);
@@ -145,18 +156,21 @@
         text.setAttribute('translate', 'no'); // preserve the reviewed wording
         const context = details.querySelector('[data-reader-translation-context="' + code + '"]');
         if (context) context.hidden = false;
-        details.querySelector('summary').textContent = context?.dataset.readerTranslationTitle || t('readerTranslationTitle');
+        const summary = details.querySelector('summary');
+        const historicalTitle = context?.dataset.readerTranslationTitle;
+        if (historicalTitle) writeLabel(summary, 'en', historicalTitle);
+        else writeMessage(summary, 'readerTranslationTitle');
         details.hidden = false;
         details.open = true;
         if (selector) article.setAttribute('data-reader-parallel-pair', '');
         shown++;
       }
-      status.textContent = shown
-        ? t('readerPageCoverage') + ' ' + shown.toLocaleString(code) + '/' + articles.length.toLocaleString(code)
-        : t('readerPageMissing');
+      if (shown) writeMessage(status, 'readerPageCoverage', language =>
+        ' ' + shown.toLocaleString(language) + '/' + articles.length.toLocaleString(language));
+      else writeMessage(status, 'readerPageMissing');
     } catch (error) {
       if (token !== requestToken || !root.isConnected) return;
-      status.textContent = t('readerError');
+      writeMessage(status, 'readerError');
       console.warn('Divine Hindu Cosmos Reader translations:', error);
     }
   }
