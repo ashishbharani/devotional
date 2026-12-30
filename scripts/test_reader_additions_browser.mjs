@@ -84,6 +84,52 @@ try {
    assert.equal(new URL(await sanatsujatiya.locator("[data-library-related-reader]").getAttribute("href"),p.url()).href,base+"reader/sanatsujatiya-telang-1882/");
    assert.equal(new URL(await sanatsujatiya.getByRole("link",{name:"Read Sanatsujatiya in Sacred Reader",exact:true}).getAttribute("href"),p.url()).href,base+"reader/mahabharata/chapter-704/");
    assert.equal(await sanatsujatiya.locator("[data-library-related-reader]").getAttribute("data-book-reader"),null);
+   // Search the authored alternate-edition labels on the moved title rows.
+   // The original row still counts once; its historical edition is not the original.
+   await p.waitForLoadState("networkidle");
+   const catalogueLinks=()=>p.locator(".abp-book a[href], [data-library-moved-title] a[href]").evaluateAll(links=>links.map(a=>[a.getAttribute("href"),a.textContent,a.hasAttribute("data-book-reader")]));
+   const savedLinks=await catalogueLinks();
+   const readLocal=()=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+   const savedLocal=await readLocal(), requestStart=requests.length;
+   const cases=[
+    ["Sanatsujatiya","mahabharata/chapter-704/","sanatsujatiya-telang-1882/",["SANATSUJATIYA TELANG 1882"]],
+    ["Kaivalya Upanishad","kaivalya-upanishad/","kaivalya-upanishad-aiyar-1914/",["KĀIVALYA AIYAR 1914"]],
+    ["Kena Upanishad","kena-upanishad/","kena-upanishad-muller-1879/",["KENA MULLER 1879","Kena Müller 1879"]]
+   ];
+   for(const [title,original,related,queries] of cases){
+    for(const term of [title,...queries]){
+     await query.fill(term);
+     const rows=moved.locator("[data-library-moved-title]:visible");
+     assert.equal(await rows.count(),1,term+" must reveal its one moved title at "+width);
+     const main=rows.getByRole("link",{name:"Read "+title+" in Sacred Reader",exact:true});
+     assert.equal(await main.evaluate(a=>a.href),base+"reader/"+original);
+     const alternate=rows.locator("[data-library-related-reader]");
+     assert.equal(await alternate.count(),1);
+     assert.equal(await alternate.evaluate(a=>a.href),base+"reader/"+related);
+     assert.equal(await alternate.getAttribute("data-book-reader"),null);
+     assert.equal(await p.locator(".abp-book:visible").count(),0);
+     assert.equal(await p.locator("[data-library-count]").textContent(),"0 Library titles · 1 Sacred Reader title");
+    }
+   }
+   await facet.selectOption("direct");
+   assert.equal(await moved.isVisible(),false,"Related edition search must not bypass access filters");
+   await facet.selectOption("related");
+   assert.equal(await moved.locator("[data-library-moved-title]:visible").count(),1);
+   await query.fill("Kena Aiyar 1914");
+   assert.equal(await moved.isVisible(),false,"Unrelated author/year must not match the Kena row");
+   assert.equal(await p.locator(".abp-book:visible").count(),0);
+   assert.match(await p.locator("[data-library-count]").textContent(),/No matching titles/);
+   const clearRelated=p.locator("[data-library-clear]");
+   await clearRelated.focus(); await p.keyboard.press("Enter");
+   assert.equal(await facet.inputValue(),"all");
+   assert.equal(await query.inputValue(),"");
+   assert.equal(await query.evaluate(el=>el===document.activeElement),true);
+   assert.equal(await moved.getAttribute("open"),null);
+   assert.equal(await p.locator(".abp-book:visible").count(),baseline);
+   assert.equal(await moved.locator("[data-library-moved-title]").count(),originalRows);
+   assert.deepEqual(await catalogueLinks(),savedLinks,"Filtering never changes catalogue identities or links");
+   assert.deepEqual(await readLocal(),savedLocal,"Filtering never changes local reading state");
+   assert.ok(!requests.slice(requestStart).some(u=>!u.startsWith(base)||new URL(u).pathname.endsWith(".json")),"Related edition filtering must not request catalogue data or an external service");
    await query.fill("");
    await facet.selectOption("direct");
    const directCards=p.locator(".abp-book:visible");
@@ -135,6 +181,11 @@ try {
   assert.ok(await p.locator(".abp-book:visible").count()>0);
   await p.locator("[data-library-moved-list] > summary").click();
   assert.ok(await p.locator("[data-library-moved-title]:visible").count()>0);
+  for(const slug of ["sanatsujatiya-telang-1882","kaivalya-upanishad-aiyar-1914","kena-upanishad-muller-1879"]){
+   const link=p.locator('a[data-library-related-reader][href="../reader/'+slug+'/"]');
+   assert.equal(await link.count(),1);
+   assert.equal(await link.isVisible(),true,"Native related edition link remains visible without JavaScript");
+  }
  } finally {await noJs.close();}
  const tests=[
   ['hanuman-chalisa','chalisa-chaupai-40','awa',43],

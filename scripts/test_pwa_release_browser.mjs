@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdir,stat,writeFile,readdir,readFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {layoutMetrics} from './lab_metrics.mjs';
 import {runInNewContext} from 'node:vm';
@@ -127,12 +128,66 @@ try{
   await page.screenshot({path:`work/release-qa/lab-${width}.png`});
   await context.close();
  }
+ // Existing approved Home emblem uses the same two responsive payloads as
+ // inner headers. Verify exact bytes and native selection, not timing guesses.
+ const homeMarkup=await readFile('site/index.html','utf8');
+ const approvedHome=/<html[^>]*\bdata-living-light-home\b/.test(homeMarkup);
+ if(process.env.HDC_CINEMATIC_REVIEW==='1'&&process.env.HDC_LIVING_FESTIVAL_RELEASE==='1')
+  assert.ok(approvedHome,'approved Living Light profile must install literal Home');
+ const emblemPaths={
+  original:'assets/living-light/31adb186ec68cff4.png',
+  small:'assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp',
+  large:'assets/images/hdc-brand/header-living-light-256-cb9931cfb9037f4d.webp'
+ };
+ if(approvedHome){
+  for(const [key,hash] of Object.entries({
+   original:'31adb186ec68cff43440efac1abaaec547d698dc8c8eb3a20de247ca7860171c',
+   small:'77fbaeefa565468502e8c43e189d672b37c743525d7e36953bb6090fc80e9e85',
+   large:'cb9931cfb9037f4d07407f93c3cd977169c90a136163fe8c771067961f4c5a8f'
+  }))assert.equal(createHash('sha256').update(await readFile('site/'+emblemPaths[key])).digest('hex'),hash,'exact approved emblem '+key);
+  const emblemUrls=new Set(Object.values(emblemPaths).map(path=>base+path));
+  const media=/\.(?:mp3|mp2|mpeg|mpg|m4a|m4b|m4p|mp4|m4v|webm|weba|ogg|oga|ogv|wav|flac|aac|opus|mid|midi|aif|aiff|aifc|amr|wma|wmv|mov|avi|mkv|mka|m3u|m3u8|mpd|pls|ts|m2ts|mts|3gp|3g2|ac3|eac3|au|caf|ra|rm|asf|vtt|srt)(?:$|[/?#;])/i;
+  const cases=[
+   [320,1,'small',true,'#darshan'],[390,2,'small',false,'#darshan'],
+   [620,3,'small',true,''],[620,4,'large',true,'#darshan'],
+   [621,3,'large',true,''],[1440,2,'small',true,'#darshan'],
+   [1440,4,'large',true,'']
+  ];
+  for(const [width,dpr,expected,js,room] of cases){
+   const guest=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:dpr,isMobile:width<=620,hasTouch:width<=620,javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+   try{
+    await guest.route('**/*',route=>{
+     const q=route.request(),u=new URL(q.url());
+     return q.url().startsWith(base)&&q.resourceType()!=='media'&&!media.test(u.pathname)?route.continue():route.abort();
+    });
+    const p=await guest.newPage(),requests=[];
+    p.on('request',r=>{if(emblemUrls.has(r.url()))requests.push(r.url());});
+    const response=await p.goto(base+room,{waitUntil:'load'});assert.ok(response?.ok());
+    const logo=p.locator('.taskbar .brand img');await logo.waitFor({state:'visible'});
+    const measured=await logo.evaluate(async img=>{await img.decode();const r=img.getBoundingClientRect();return {src:img.currentSrc,width:r.width,height:r.height,alt:img.getAttribute('alt'),fallback:img.getAttribute('src')}});
+    assert.deepEqual(measured,{src:base+emblemPaths[expected],width:width<=620?34:49,height:width<=620?34:49,alt:'',fallback:emblemPaths.original},'native responsive emblem '+width+' @'+dpr+' '+room);
+    assert.deepEqual(requests,[base+emblemPaths[expected]],'single emblem request, no full PNG duplicate');
+    const link=p.locator('.taskbar .brand');
+    assert.equal(await link.getAttribute('href'),'#welcome');assert.equal(await link.getAttribute('aria-label'),'Divine Hindu Cosmos, home');
+    assert.ok(await link.isVisible());
+   }finally{await guest.close();}
+  }
+  console.log('PASS approved Home responsive emblem: 7 exact cold DPR/breakpoint cases, native no-JS, same geometry and one payload');
+ }
  const context=await browser.newContext({serviceWorkers:'allow'}),page=await context.newPage();
  await page.goto(base);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  for(const path of helpers)assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),base+path),'offline Material/language helper installed: '+path);
  await page.evaluate(()=>{localStorage.setItem('abp-japa-state-v1','{"count":54}');localStorage.setItem('hdc-journey-state-v1','{"name":"Offline test routine","minutes":10,"journal":"","sessions":[]}');});
  assert.equal(await page.evaluate(async url=>Boolean(await caches.match(url)),base+'sanctuary/'),false,'retired route is not precached');
  await context.setOffline(true);
+ if(approvedHome){
+  for(const path of Object.values(emblemPaths))assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),base+path),'existing installed emblem cached: '+path);
+  const home=await page.goto(base,{waitUntil:'load'});
+  assert.ok(home?.ok()&&home.fromServiceWorker(),'first-install offline Home is served by the actual controlling worker');
+  const logo=page.locator('.taskbar .brand img');await logo.waitFor({state:'visible'});
+  assert.equal(await logo.evaluate(async img=>{await img.decode();return img.currentSrc}),base+emblemPaths.small,'responsive emblem decodes in installed offline Home');
+  console.log('PASS installed offline Home retains both responsive emblems and original fallback; actual decoded emblem from controlled page');
+ }
  await page.goto(base+'journeys/');await page.locator('[data-routine-start]').click();await page.waitForURL(/reader\/$/);
  await page.getByRole('heading',{name:'Sacred Reader',exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>localStorage.getItem('abp-japa-state-v1')),'{"count":54}');
