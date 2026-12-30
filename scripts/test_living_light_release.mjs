@@ -79,6 +79,152 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + prefix;
 const browser = await chromium.launch({executablePath:process.env.HDC_CHROME || undefined});
 try {
+  // Native view-state parity for the verified gateway disclosures and animated room actions.
+  // No new navigation, artwork, provider, or media requests.
+  for(const [width,mode] of [[320,"forced"],[390,"dark"],[677,"soft"],[1363,"soft"],[1363,"dark"]]){
+    const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:"reduce",forcedColors:mode==="forced"?"active":"none"});
+    try{
+      await context.route("**/*",r=>{
+        const q=r.request(),url=q.url(),headers=q.headers();let path;
+        try{path=decodeURIComponent(new URL(url).pathname);}catch{return r.abort();}
+        if(q.method()!=="GET"||!url.startsWith(base)||q.resourceType()==="media"||/^(audio|video)$/i.test(headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(headers.accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
+        return r.continue();
+      });
+      const p=await context.newPage(),errors=[];
+      p.on("pageerror",e=>errors.push(e.message));
+      await p.addInitScript(mode=>localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light"),mode);
+      for(const [route,selector,count] of [["library/",".sc-room-library .hdc-library-guide details.hdc-practice-details>summary",2],["reader/",".sc-reader-hub-layout details.hdc-practice-details>summary",5]]){
+        await p.goto(base+route,{waitUntil:"domcontentloaded"});
+        await p.waitForFunction(()=>!!document.body.dataset.mdColorScheme);
+        const rows=p.locator(selector);assert.equal(await rows.count(),count,route);
+        for(const row of await rows.all()){
+          const state=()=>row.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {open:el.parentElement.open,background:s.backgroundImage,shadow:s.boxShadow,radius:s.borderRadius,w:r.width,h:r.height,focus:el.matches(":focus-visible"),outline:s.outlineStyle,ow:parseFloat(s.outlineWidth),label:el.textContent.trim()};});
+          let a=await state();assert(a.h>=44&&a.w>=44&&a.label.length);
+          if(a.open){await row.press("Enter");a=await state();}
+          assert(!a.open);
+          if(mode!=="forced"){assert(a.background.startsWith("linear-gradient"));assert.equal((a.shadow.match(/rgba?\(/g)||[]).length,4);}
+          await row.press("Enter");const b=await state();
+          assert(b.open&&b.label===a.label&&b.h>=44&&b.w>=44&&b.focus&&b.outline!=="none"&&b.ow>=(mode==="forced"?1:2),JSON.stringify({a,b,route,width,mode}));
+          assert.equal(b.w,a.w);assert.equal(b.h,a.h);
+          if(mode!=="forced"){assert(b.background.startsWith("linear-gradient"));assert.notEqual(b.background,a.background);assert.equal((b.shadow.match(/rgba?\(/g)||[]).length,4);}
+          await row.press("Enter");const c=await state();assert(!c.open&&c.label===a.label&&c.background===a.background&&c.shadow===a.shadow&&c.w===a.w&&c.h===a.h);
+        }
+      }
+      await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      await p.locator("#welcome .ghat-home-copy nav .action").first().waitFor();
+      const home=p.locator("#welcome .ghat-home-copy nav .action").first();
+      const ridge=await home.evaluate(el=>getComputedStyle(el).boxShadow);
+      const icons=await p.locator("header.taskbar nav.tabs .tabmark").evaluateAll(es=>es.map(e=>({display:getComputedStyle(e).display,mask:getComputedStyle(e,"::before").maskImage})));
+      assert.equal(icons.length,6);
+      if(mode!=="forced")assert(icons.every(e=>e.display!=="none"&&e.mask!=="none"));
+      else assert(icons.every(e=>e.display!=="none"));
+      for(const room of ["find","library"]){
+        await p.goto(base+"#"+room,{waitUntil:"domcontentloaded"});
+        await p.waitForFunction(room=>document.documentElement.dataset.roomActive===room,room);
+        const links=p.locator("#"+room+" .gallery.panorama .gal-copy .row>.action");assert(await links.count()>0);
+        for(const link of await links.all()){
+          const t=await link.evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,shadow:getComputedStyle(el).boxShadow};});
+          assert(t.w>=44&&t.h>=44);
+          if(mode!=="forced")assert.equal(t.shadow,ridge,JSON.stringify({width,room,ridge,t}));
+        }
+      }
+      assert.deepEqual(errors,[]);
+      console.log("PASS scoped control surface, icon and native disclosure parity",width,mode);
+    }finally{await context.close();}
+  }
+  // Owner-approved compact bottom tray: native viewport, exact six routes, actual
+  // measured reserve, focus clearance, theme and no-script fallback. Desktop retains the top rail.
+  for(const [width,height,touch,text,mode,js] of [
+    [320,640,true,0,"soft",true],[360,640,true,0,"soft",true],[375,812,true,0,"soft",true],
+    [390,844,true,0,"dark",true],[414,896,true,0,"soft",true],[430,900,true,0,"soft",true],
+    [620,900,true,0,"soft",true],[677,900,true,0,"soft",true],[768,900,true,0,"soft",true],
+    [820,900,true,0,"soft",true],[1024,900,true,0,"soft",true],[1199,900,true,0,"soft",true],
+    [1200,900,false,0,"soft",true],[1440,900,false,0,"dark",true],
+    [844,390,true,0,"soft",true],[1280,550,true,0,"soft",true],
+    [390,844,true,1,"soft",true],[320,640,true,2,"dark",true],[844,390,true,2,"soft",true],
+    [390,844,true,0,"forced",true],[390,844,true,2,"clear",true],[320,640,true,0,"soft",false],[390,844,true,0,"soft",false],[677,900,true,0,"soft",false]
+  ]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:"reduce",forcedColors:mode==="forced"?"active":"none",javaScriptEnabled:js});
+    try{
+      await context.route("**/*",r=>{
+        const q=r.request(),url=q.url(),headers=q.headers();let path;
+        try{path=decodeURIComponent(new URL(url).pathname);}catch{return r.abort();}
+        if(q.method()!=="GET"||!url.startsWith(base)||q.resourceType()==="media"||/^(audio|video)$/i.test(headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(headers.accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
+        return r.continue();
+      });
+      const p=await context.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
+      if(js)await p.addInitScript(({text,mode})=>{
+        localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light");
+        localStorage.setItem("abp-a11y",JSON.stringify({text,contrast:mode==="clear",motion:true}));
+      },{text,mode});
+      await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      const rail=p.locator("header.taskbar nav.tabs"),links=rail.locator("a");assert.equal(await rail.count(),1);assert.equal(await links.count(),6);
+      if(js)await p.waitForFunction(()=>document.documentElement.hasAttribute("data-hdc-home-header-measured")&&document.documentElement.dataset.roomActive==="welcome");
+      const measure=()=>rail.evaluate(nav=>{
+        const r=nav.getBoundingClientRect(),h=document.querySelector("header.taskbar").getBoundingClientRect(),root=document.documentElement,s=getComputedStyle(nav);
+        const labels=[...nav.querySelectorAll("a")].map(a=>{const q=a.getBoundingClientRect(),i=a.querySelector(".tabmark"),hit=document.elementFromPoint((q.left+q.right)/2,(q.top+q.bottom)/2);
+          return {name:a.textContent.replace(i?.textContent||"","").trim(),href:a.getAttribute("href"),w:q.width,h:q.height,x:q.x,y:q.y,right:q.right,bottom:q.bottom,icon:getComputedStyle(i).display,iconW:i.getBoundingClientRect().width,iconH:i.getBoundingClientRect().height,mask:getComputedStyle(i,"::before").maskImage,hit:a.contains(hit)};});
+        return{width:root.clientWidth,height:innerHeight,scrollWidth:root.scrollWidth,nav:{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom},headerBottom:h.bottom,position:s.position,labels,pad:parseFloat(getComputedStyle(document.body).paddingBlockEnd),scrollPad:parseFloat(getComputedStyle(root).scrollPaddingBlockEnd),measured:root.style.getPropertyValue("--hdc-home-dock-size"),compact:matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches};
+      });
+      let measured;
+      if(js)await p.waitForFunction(()=>{const nav=document.querySelector("header.taskbar nav.tabs");const compact=matchMedia("(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)").matches;return !compact||document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(nav.getBoundingClientRect().height)+"px";});
+      measured=await measure();
+      const expectCompact=width<=1199||(height<=599&&touch);
+      assert.equal(measured.compact,expectCompact,JSON.stringify({width,height,touch,measured}));
+      assert.deepEqual(measured.labels.map(a=>a.name),["Darshan","Find","Library","Reader","Panchang","Tools"]);
+      assert.equal(measured.scrollWidth,measured.width);
+      assert(measured.labels.every(a=>a.w>=44&&a.h>=44&&a.hit),JSON.stringify({width,height,text,mode,js,measured}));
+      for(let i=0;i<measured.labels.length;i++)for(let j=i+1;j<measured.labels.length;j++){
+        const a=measured.labels[i],b=measured.labels[j];assert(Math.min(a.right,b.right)<=Math.max(a.x,b.x)||Math.min(a.bottom,b.bottom)<=Math.max(a.y,b.y),"distinct non-overlapping targets");
+      }
+      if(expectCompact){
+        assert.equal(measured.position,"fixed");
+        assert(measured.nav.x>=0&&measured.nav.right<=measured.width&&measured.nav.bottom<=measured.height&&measured.height-measured.nav.bottom>=6&&measured.nav.y>measured.headerBottom,JSON.stringify({width,height,text,mode,measured}));
+        assert(measured.pad>=measured.nav.h+14&&measured.scrollPad>=measured.nav.h+14,JSON.stringify(measured));
+        if(js)assert.equal(measured.measured,Math.ceil(measured.nav.h)+"px");
+        assert(measured.labels.every(a=>a.icon!=="none"&&a.iconW>0&&a.iconH>0));
+        if(text===0)assert(measured.labels.every(a=>a.iconW===28&&a.iconH===28));
+        if(mode!=="forced"&&mode!=="clear")assert(measured.labels.every(a=>a.mask!=="none"));
+        if(js){
+          // Actual focused link near the document end must be above the fixed tray.
+          await p.keyboard.press("Tab");
+          const target=p.locator("#main a[href]:visible,footer a[href]:visible").last();
+          assert(await target.count());
+          const before=await target.evaluate(el=>{
+            const nav=document.querySelector("header.taskbar nav.tabs").getBoundingClientRect(),r=el.getBoundingClientRect();
+            window.scrollBy({top:r.bottom-nav.top-10,behavior:"instant"});
+            const q=el.getBoundingClientRect();el.focus({preventScroll:true});return {top:q.top,bottom:q.bottom,dock:nav.top};
+          });
+          assert(before.bottom>before.dock,"actual keyboard target initially intersects the tray");
+          await p.waitForFunction(()=>{const e=document.activeElement,nav=document.querySelector("header.taskbar nav.tabs").getBoundingClientRect();return e?.matches("a")&&e.getBoundingClientRect().bottom<=nav.top-7;});
+          const after=await target.evaluate(el=>({active:document.activeElement===el,focus:el.matches(":focus-visible"),bottom:el.getBoundingClientRect().bottom,dock:document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().top}));
+          assert(after.active&&after.focus&&after.bottom<=after.dock-7,JSON.stringify({before,after}));
+          const darshan=links.first();
+          if(touch)await darshan.tap();else await darshan.press("Enter");
+          await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
+          assert.equal(await darshan.getAttribute("aria-current"),"location");
+          const reset=p.locator(".taskbar .brand");await reset.press("Enter");
+          await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="welcome");
+          if(width===390&&height===844&&text===0&&mode==="dark"){
+            // Actual viewport resize, labelled keyboard-sized rather than an OS keyboard simulation.
+            await p.setViewportSize({width,height:500});
+            await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().height)+"px");
+            const small=await measure();assert(small.position==="fixed"&&small.nav.bottom<=small.height&&small.nav.y>small.headerBottom&&small.pad>=small.nav.h+14&&small.labels.every(a=>a.w>=44&&a.h>=44&&a.hit),JSON.stringify(small));
+            await p.setViewportSize({width,height});
+            await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--hdc-home-dock-size")===Math.ceil(document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().height)+"px");
+            const restored=await measure();assert.deepEqual(restored.nav,measured.nav);assert.deepEqual(restored.labels,measured.labels);
+            console.log("PASS compact keyboard-sized viewport shrink and restore",JSON.stringify({small,restored}));
+          }
+        }else{
+          assert.deepEqual(measured.labels.map(a=>a.href),["#darshan","./find/","./library/","./reader/","./panchang/","./tools/"]);
+        }
+      }else{
+        assert.notEqual(measured.position,"fixed");assert(measured.nav.bottom<=measured.headerBottom+1);
+      }
+      assert.deepEqual(errors,[]);
+      console.log("PASS native compact bottom vs desktop rail",JSON.stringify({width,height,touch,text,mode,js,measured}));
+    }finally{await context.close();}
+  }
   // The Offline Shelf must verify saved bytes on each explicit save/open.
   // This guest fixture poisons only its own temporary cache; it never edits
   // the approved source text, fetches protected media or touches user data.

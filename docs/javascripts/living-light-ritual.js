@@ -5,6 +5,7 @@ const tabs=document.querySelector('.tabs'), home=document.querySelector('.taskba
 // more than 30% of the viewport or leaving less than 320 CSS px of content.
 // Preserve the existing six links, account and comfort controls.
 const homeTaskbar=document.querySelector('header.taskbar');
+const homeCompactDock=matchMedia('(max-width: 1199px), (max-height: 599px) and (any-pointer: coarse)');
 let homeHeaderFrame=0;
 function homeViewportHeight(){return window.visualViewport?.height||window.innerHeight;}
 function homeHeaderMeasure(){
@@ -22,6 +23,9 @@ function homeHeaderMeasure(){
  const sticky=getComputedStyle(homeTaskbar).position==='sticky';
  const value=(sticky?height+8:8)+'px';
  if(root.style.getPropertyValue('--hdc-home-header-space')!==value)root.style.setProperty('--hdc-home-header-space',value);
+ const dockHeight=homeCompactDock.matches&&getComputedStyle(tabs).position==='fixed'?Math.ceil(tabs.getBoundingClientRect().height):0;
+ if(dockHeight>0){const next=dockHeight+'px';if(root.style.getPropertyValue('--hdc-home-dock-size')!==next)root.style.setProperty('--hdc-home-dock-size',next);}
+ else root.style.removeProperty('--hdc-home-dock-size');
 }
 function scheduleHomeHeaderMeasure(){if(!homeHeaderFrame)homeHeaderFrame=requestAnimationFrame(homeHeaderMeasure);}
 function homeVisibleTop(){
@@ -29,9 +33,16 @@ function homeVisibleTop(){
  if(!homeTaskbar||getComputedStyle(homeTaskbar).position!=='sticky')return start+8;
  return Math.max(start,homeTaskbar.getBoundingClientRect().bottom)+8;
 }
+function homeVisibleBottom(){
+ const end=(window.visualViewport?.offsetTop||0)+homeViewportHeight();
+ if(!homeCompactDock.matches||getComputedStyle(tabs).position!=='fixed')return end-8;
+ const r=tabs.getBoundingClientRect();
+ return r.height>0&&r.top<end?Math.min(end-8,r.top-8):end-8;
+}
+function homeFocusTarget(target){return target?.closest?.('#main')||(homeCompactDock.matches&&target?.closest?.('footer'));}
 function revealHomeFocus(target){
- if(!homeTaskbar||!target?.isConnected||!target.closest('#main')||target.closest('[hidden]'))return;
- const viewportTop=window.visualViewport?.offsetTop||0,top=homeVisibleTop(),bottom=viewportTop+homeViewportHeight()-8,rect=target.getBoundingClientRect();
+ if(!homeTaskbar||!target?.isConnected||!homeFocusTarget(target)||target.closest('[hidden]'))return;
+ const top=homeVisibleTop(),bottom=homeVisibleBottom(),rect=target.getBoundingClientRect();
  if(!rect.width||!rect.height||bottom<=top)return;
  // Route heading focus uses preventScroll to preserve the animated room
  // entrance when the heading already fits. On enlarged/short screens it
@@ -49,12 +60,13 @@ function revealHomeFocus(target){
 function queueHomeFocusReveal(target){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(document.activeElement===target)revealHomeFocus(target);}));}
 if(homeTaskbar){
  homeHeaderMeasure();
- if(typeof ResizeObserver!=='undefined')new ResizeObserver(scheduleHomeHeaderMeasure).observe(homeTaskbar);
+ if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(scheduleHomeHeaderMeasure);observer.observe(homeTaskbar);observer.observe(tabs);}
+ homeCompactDock.addEventListener('change',scheduleHomeHeaderMeasure);
  window.addEventListener('resize',scheduleHomeHeaderMeasure,{passive:true});
  window.visualViewport?.addEventListener('resize',scheduleHomeHeaderMeasure,{passive:true});
  window.addEventListener('pageshow',scheduleHomeHeaderMeasure);
  document.fonts?.ready.then(scheduleHomeHeaderMeasure);
- document.addEventListener('focusin',e=>{if(e.target.closest?.('#main'))queueHomeFocusReveal(e.target);});
+ document.addEventListener('focusin',e=>{if(homeFocusTarget(e.target))queueHomeFocusReveal(e.target);});
 }
 function move(a){if(!a)return;tabs.style.setProperty('--x',a.offsetLeft+'px');tabs.style.setProperty('--w',a.offsetWidth+'px');tabs.dataset.motionReady='yes';}
 function current(){return anchors.find(a=>a.getAttribute('aria-current'));}
