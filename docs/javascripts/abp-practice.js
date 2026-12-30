@@ -282,8 +282,19 @@
         localStorage.setItem(listenKey, JSON.stringify({version:1,rate:Number(speed.value),places}));
       } catch (_) { /* controls remain usable for this visit */ }
     };
+    // A chapter filter may leave no current passage, without invalidating an
+    // already positioned reading queue or explicit first/saved start choice.
+    const selectedUnavailable = () => start.value === 'selected' && active().hidden;
     const describe = () => {
       play.textContent = speaking ? 'Pause' : awaitingRecitation ? 'Play this passage again' : 'Play';
+      const unavailable = !positioned && selectedUnavailable();
+      play.disabled = unavailable;
+      if (unavailable) {
+        progress.textContent = 'No matching passage is selected. Clear page search or choose another start.';
+        prev.disabled = next.disabled = true;
+        if (reciteNext) reciteNext.hidden = true;
+        return;
+      }
       const current = positioned ? cursor : Math.max(0, passages.indexOf(active()));
       const passage = passages[current];
       progress.textContent = `Passage ${current+1} of ${passages.length}: ${passage.querySelector('h2').textContent.trim()}`;
@@ -478,12 +489,14 @@
       catch (_) { utterance.onerror(); }
     }
     function position() {
+      if (selectedUnavailable()) { positioned = false; describe(); return false; }
       positioned = true;
       cursor = start.value === 'first' ? 0 : Math.max(0, passages.findIndex(p=>p.id===(start.value==='saved'?saved:active().id)));
       describe();
+      return true;
     }
     function shift(offset) {
-      if (!positioned) position();
+      if (!positioned && !position()) return;
       const wasPlaying = speaking;
       stopSpeech();
       cursor = Math.max(0, Math.min(passages.length-1,cursor+offset));
@@ -492,8 +505,8 @@
     }
     on(play,'click',()=>{
       if (speaking) { stopSpeech(); status.textContent = 'Paused at this passage.'; return; }
+      if (!positioned && !position()) return;
       if (audio && !audio.paused) audio.pause();
-      if (!positioned) position();
       speak();
     });
     on(reciteNext,'click',()=>{
@@ -514,6 +527,8 @@
       }
     };
     on(root.querySelector('[data-reader-select]'),'change',followSelection);
+    // The earlier Reader input handler has already selected a visible match.
+    on(root.querySelector('[data-reader-query]'),'input',followSelection);
     on(window,'hashchange',followSelection);
     on(root,'focusin',event=>{ if(event.target.closest('[data-reader-passage]')) followSelection(); });
     const reviewedOption=kind.querySelector('[value="reviewed"]');
@@ -698,12 +713,15 @@
       let state={...previous,bookmark:previous.bookmark===true,read:previous.read===true,
         size:[1,1.25,1.5].includes(previous.size)?previous.size:1,
         spacing:[1.8,2.2].includes(previous.spacing)?previous.spacing:1.8};
+      const selectedActions=['[data-bookmark]','[data-read]','[data-reader-copy-full]','[data-reader-print]','[data-reader-cite]','[data-reader-share]','[data-context-correction="passage"]'];
+      const onSelected=(selector,listener)=>on(selector,'click',event=>{if(!active.hidden)listener(event);});
       const render=()=>{
         const current=flags(state,active.id);
+        for(const selector of selectedActions){const button=q(selector);if(button)button.disabled=active.hidden;}
         for(const [name,yes,no] of [['bookmark','Remove bookmark','Bookmark passage'],['read','Mark passage unread','Mark passage read']]){
           const button=q('[data-'+name+']');button.setAttribute('aria-pressed',String(current[name]===true));button.textContent=current[name]?yes:no;
         }
-        q('[data-reader-progress]').textContent=`${passages.filter(p=>flags(state,p.id).read).length} of ${passages.length} passages marked read.${current.bookmark?' Passage bookmarked.':''}`;
+        q('[data-reader-progress]').textContent=`${passages.filter(p=>flags(state,p.id).read).length} of ${passages.length} passages marked read.${active.hidden?' No matching passage is selected.':current.bookmark?' Passage bookmarked.':''}`;
         const last=byId.get(state.lastPassage);
         const marked=p=>{const f=flags(state,p.id);return f.bookmark||f.read;};
         const continued=last&&marked(last)?last:passages.find(marked);
@@ -729,11 +747,12 @@
         try{if(!reader)throw new Error('Unavailable local records');const value=reader.get();state=value;render();status.textContent='Reader progress and preferences updated from another tab.';}
         catch(_){unavailable(status);}
       },{signal:controller.signal});
-      on('[data-bookmark]','click',()=>persist(value=>editPassage(value,current=>({...current,bookmark:!current.bookmark}))));
-      on('[data-read]','click',()=>persist(value=>{const next=editPassage(value,current=>({...current,read:!current.read}));return flags(next,active.id).read?{...next,history:[...(value.history||[]),{id:active.id,path:location.pathname,at:new Date().toISOString()}].slice(-50)}:next;}));
+      onSelected('[data-bookmark]',()=>persist(value=>editPassage(value,current=>({...current,bookmark:!current.bookmark}))));
+      onSelected('[data-read]',()=>persist(value=>{const next=editPassage(value,current=>({...current,read:!current.read}));return flags(next,active.id).read?{...next,history:[...(value.history||[]),{id:active.id,path:location.pathname,at:new Date().toISOString()}].slice(-50)}:next;}));
       on('[data-reader-size]','change',()=>{const n=Number(q('[data-reader-size]').value);if([1,1.25,1.5].includes(n))persist(value=>({...value,size:n}));});
       on('[data-reader-spacing]','change',()=>{const n=Number(q('[data-reader-spacing]').value);if([1.8,2.2].includes(n))persist(value=>({...value,spacing:n}));});
       const filterPassage=()=>{
+        const wasHidden=active.hidden;
         const query=queryBox.value.normalize('NFC').trim().toLocaleLowerCase();
         for(const passage of passages){
           passage.hidden=!passage.textContent.normalize('NFC').toLocaleLowerCase().includes(query);
@@ -744,7 +763,8 @@
         }
         const visible=passages.filter(p=>!p.hidden);
         q('[data-reader-empty]').hidden=visible.length>0;
-        if(active.hidden&&visible.length===1){active=visible[0];render();}
+        if(active.hidden&&visible.length){active=visible[0];render();}
+        else if(wasHidden!==active.hidden)render();
       };
       const revealPassage=(id,canonical=false)=>{const passage=byId.get(id);if(!passage)return;active=passage;queryBox.value='';filterPassage();render();passage.focus({preventScroll:true});passage.scrollIntoView({block:'center',behavior:'auto'});if(canonical&&location.hash!=='#'+id)location.hash=id;};
       const exitQuiet=()=>{quietMode=false;reflectQuiet();};
@@ -807,12 +827,12 @@
           status.textContent=failure;
         }
       }
-      on('[data-reader-copy-full]','click',async()=>{
+      onSelected('[data-reader-copy-full]',async()=>{
         const x=selectedExport();if(!x)return;
         await copyText([x.label,x.words,x.credits.join('\n'),x.url].join('\n\n'),'[data-reader-full-fallback]',
           'Passage and edition credits copied.','Copy the passage and edition credits from the box below.');
       });
-      on('[data-reader-print]','click',()=>{
+      onSelected('[data-reader-print]',()=>{
         const x=selectedExport();
         if(!x){window.print();return;}
         document.querySelector('#dhc-passage-print')?.remove();
@@ -830,7 +850,7 @@
         window.addEventListener('pagehide',clean,{once:true});
         try{window.print();}catch(_){clean();status.textContent='Print is unavailable in this browser.';}
       });
-      on('[data-reader-cite]','click',async()=>{
+      onSelected('[data-reader-cite]',async()=>{
         const href=readingLink(location.pathname,active.id);
         const title=readerTitle();
         if(!href||!title)return;
@@ -838,7 +858,7 @@
         const citation=`${unit.startsWith(title) ? unit : title + " — " + unit}. Divine Hindu Cosmos, Sacred Reader. ${new URL(href,location.origin).href}`;
         await copyText(citation,'[data-reader-citation]','Passage citation copied.','Copy the passage citation manually below.');
       });
-      on('[data-reader-share]','click',async()=>{
+      onSelected('[data-reader-share]',async()=>{
         const url=new URL(location.pathname,location.origin);url.hash=active.id;
         try {
           if(navigator.share)await navigator.share({title:`${heading(active)} — Divine Hindu Cosmos`,url:url.href});
