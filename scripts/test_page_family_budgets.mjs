@@ -98,6 +98,15 @@ try {
         assert.equal(await page.getByRole('button',{name:'Retry search',exact:true}).isVisible(),false,'full catalogue completed without retry');
       }
       if(f.name==='art'){
+        const emblem=receipt.resources.filter(r=>/\/header-living-light-(?:128|256)-[a-f0-9]{16}\.webp$/.test(r.path));
+        assert.equal(emblem.length,1,'cold Darshan requests one responsive header emblem');
+        assert.ok(emblem[0].path.endsWith('/header-living-light-128-77fbaeefa5654685.webp'),'1x mobile Darshan uses approved 128px emblem');
+        assert.ok(emblem[0].bytes<32*1024,'cold Darshan emblem wire budget');
+        assert.ok(!receipt.resources.some(r=>r.path.endsWith('/31adb186ec68cff4.png')),'cold Darshan does not also download original PNG');
+        const brand=page.locator('.taskbar .brand img');
+        await brand.evaluate(image=>image.decode());
+        assert.equal(await brand.evaluate(image=>image.currentSrc),new URL('assets/images/hdc-brand/header-living-light-128-77fbaeefa5654685.webp',base).href);
+        receipt.emblemWireBytes=emblem[0].bytes;
         const part='assets/living-light/1a4c877e0e4094ea.webp';
         const asset=new URL(part,base).href;
         assert.ok(![...local.values()].includes(asset),'cold Darshan does not request the hidden Library artwork');

@@ -620,3 +620,6 @@ await import('./test_disclosure_theme_browser.mjs');
 await import("./test_living_light_atlas_browser.mjs");
 
 await import("./test_purpose_first_browser.mjs");
+
+// The approved production profile also qualifies native responsive Home assets and installed offline recovery.
+await import("./test_pwa_release_browser.mjs");

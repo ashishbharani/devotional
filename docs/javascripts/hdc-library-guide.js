@@ -64,7 +64,8 @@
       if (!input || !status || !shelves.length) return;
       const movedTitles = [...(moved?.querySelectorAll("[data-library-moved-title]") || [])]
         .map(row => ({row, access: {original: true, related: accessFor(row).related},
-          title: normalize(row.querySelector("a > span")?.textContent || "")}));
+          title: normalize([row.querySelector("a > span")?.textContent || "",
+            ...[...row.querySelectorAll("a[data-library-related-reader] > span")].map(title => title.textContent)].join(" "))}));
       // The migrated dedicated Library alone combines two shelves. Preserve
       // the original Home and feature-disabled Library filter.
       const accessFacet = moved && movedShell ? addAccessFacet(guide) : null;
