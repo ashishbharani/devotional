@@ -100,6 +100,15 @@
       return entries;
     }
     let run = 0, revealed = false;
+    function replaceResumeLinks(nodes = []) {
+      const focused = document.activeElement?.closest("a");
+      const restore = focused && list.contains(focused) ? focused.href : null;
+      list.replaceChildren(...nodes);
+      if (!restore) return;
+      const replacement = [...list.querySelectorAll("a")].find(a => a.href === restore);
+      if (replacement) replacement.focus();
+      else if (panel.open && !panel.hidden && panel.isConnected) summary.focus();
+    }
     async function refresh() {
       const current = ++run;
       let entries;
@@ -107,7 +116,7 @@
       catch (_) {
         panel.hidden = !revealed;
         message(status, "readerResumeUnavailable", "Saved reading marks are unavailable in this browser.");
-        list.replaceChildren();
+        replaceResumeLinks();
         return;
       }
       panel.hidden = !entries.length && !revealed;
@@ -115,7 +124,7 @@
       revealed = true;
       if (!entries.length) {
         message(status, "readerResumeEmpty", "No recently marked passages remain.");
-        list.replaceChildren();
+        replaceResumeLinks();
         return;
       }
       message(status, "readerResumeFinding", "Finding your saved passages…");
@@ -139,16 +148,13 @@
           result.push(li);
           found.add(entry.prefix);
         }
-        const focused = document.activeElement?.closest("a");
-        const restore = focused && list.contains(focused) ? focused.href : null;
-        list.replaceChildren(...result);
-        if (restore) [...list.querySelectorAll("a")].find(a => a.href === restore)?.focus();
+        replaceResumeLinks(result);
         if (result.length === 1) message(status, "readerResumeOne", "{count} edition ready to resume.", {count:result.length});
         else if (result.length) message(status, "readerResumeMany", "{count} editions ready to resume.", {count:result.length});
         else message(status, "readerResumeNoPassages", "No saved passages match the editions currently available.");
       } catch (_) {
         if (!signal.aborted && current === run && panel.open) {
-          list.replaceChildren();
+          replaceResumeLinks();
           message(status, "readerResumeLinksUnavailable", "Passage links are unavailable. Reconnect and reopen this panel to try again.");
         }
       }
