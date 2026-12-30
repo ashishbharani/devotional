@@ -71,7 +71,7 @@ try{
     assert.equal(await readState(p),saved);
    }
    // The chapter search must never leave a hidden passage as the active action target.
-   assert((await p.goto(url)).ok());await p.locator(toggle).waitFor();
+   await p.goto(url);const fresh=await p.reload();assert(fresh?.ok());assert.equal(p.url(),url);await p.locator(toggle).waitFor();
    const options=p.locator('[data-reader-options]');
    if(!await options.evaluate(el=>el.open))await options.locator('summary').click();
    const query=p.locator('[data-reader-query]'), selection=p.locator('[data-reader-select]');
