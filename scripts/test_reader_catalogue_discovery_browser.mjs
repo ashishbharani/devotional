@@ -277,9 +277,26 @@ try {
     },key);
     await recent.getByRole('status').filter({hasText:'2 editions ready to resume.'}).waitFor();
     assert.deepEqual((await links.evaluateAll(els=>els.map(a=>a.href))).sort(),[routeFor('manas-7-130'),routeFor('gita-2-47')].sort());
+    const gitaLink=recent.locator('li a[href='+JSON.stringify(routeFor('gita-2-47'))+']');
+    assert.equal(await gitaLink.count(),1);
+    await gitaLink.focus();
+    assert.equal(await gitaLink.evaluate(el=>document.activeElement===el),true);
+    await page.evaluate(k=>{
+      const state=JSON.parse(localStorage.getItem(k));
+      state.read=false;
+      state.bookmark=false;
+      localStorage.setItem(k,JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage',{key:k}));
+    },key);
+    await recent.getByRole('status').filter({hasText:'1 edition ready to resume.'}).waitFor();
+    assert.deepEqual(await links.evaluateAll(els=>els.map(a=>a.href)),[routeFor('manas-7-130')]);
+    assert.equal(await recent.locator('summary').evaluate(el=>document.activeElement===el),true,'removed resume link returns keyboard focus to the disclosure');
+    await links.first().focus();
+    assert.equal(await links.first().evaluate(el=>document.activeElement===el),true);
     await page.evaluate(k=>{localStorage.setItem(k,'bad json');window.dispatchEvent(new StorageEvent('storage',{key:k}));},key);
     await recent.getByRole('status').filter({hasText:'Saved reading marks are unavailable in this browser.'}).waitFor();
     assert.equal(await links.count(),0);
+    assert.equal(await recent.locator('summary').evaluate(el=>document.activeElement===el),true,'removed resume link returns keyboard focus to the disclosure');
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'bad json');
     assert.deepEqual(errors,[]);
     await ctx.close();
