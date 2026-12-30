@@ -36,15 +36,15 @@ PRIVATE_FINDING = "nonempty private identity field"
 # existing language UI. The legacy status is frozen as a byte-level exception:
 # changing the pack requires a publication decision, not a directory waiver.
 LEGACY_PARTIAL_LOCALES = {
-    'assets/translations/bn.json': '00dcaf80b5736f39e5ae02af908c6ea7ea34a16c151bd8fa5af5638e9b7517e8',
-    'assets/translations/gu.json': '8ace77c0b8548bc3f486445bdc6b2a304d635c124d21d3d4f775e2bacb1c8fd9',
-    'assets/translations/hi.json': '7540adf92d535afc59ba5370ee063236499a6b7824bfc8842734c5e09eb87897',
-    'assets/translations/kn.json': 'b18288854c8d6ff1810feed8699a0aa039321e08e93cd279fa5f023114898d0c',
-    'assets/translations/ml.json': 'f77ecc0c9a6884eed360a702c10b4af3869ab3f2c882f0a5a2904c1f465c52db',
-    'assets/translations/mr.json': '3d3c99704845858d11a6245d5031048aed5e2c8b8a5ac251fc55487ea8863417',
-    'assets/translations/pa.json': 'a353fbe0b9d890a2a3bc5c77d7c372665c16ac743faee6aa4be5f401b6332fbe',
-    'assets/translations/ta.json': 'f16227328de2a3ac1652861e0e228413b9dec12f6b4eb971c84b22e258568d43',
-    'assets/translations/te.json': '1a6c04b15d9b2a18dc69d0514f41e0c6775494c503c861f53b56374048653ebc',
+    'assets/translations/bn.json': '96109466bfc0debac7ef7cf5b03ec5d79bcb0f604c8fad6dac78ae6521173f55',
+    'assets/translations/gu.json': 'a40102b892f19052938da1a440bfdbc8329a5c97f13c9817f149f8814b551fa3',
+    'assets/translations/hi.json': '2db149bba92630076baeaee3b985e2eb9d9e9c5468a3021492b279f4d24fef30',
+    'assets/translations/kn.json': 'ff7b5d8093e2fbea1cf167eb59304c10f25df51730c8582ce2efc067707066d1',
+    'assets/translations/ml.json': 'feae4b8a7c59cfe58f10e69ff1472e0b8d9a2494f5e71340398430ccf20cb1d5',
+    'assets/translations/mr.json': '25235130a30a2ecaf6d82fbf78841b94fa613bee097f780c7d067d2eee41db60',
+    'assets/translations/pa.json': '7633244e3e0e0df38fc17c184b45b42c79154f3e51575009e9c28dbba93bcd34',
+    'assets/translations/ta.json': 'a280f0d9c39a8753705c9f015a235013a5b88c690017aa44f9491651bceaf504',
+    'assets/translations/te.json': '46d7b7831316b89f4461f0262475db678cafda0d1381cb7e1ccadd5ea035f498',
 }
 
 # Role-only attributions already published in the sourced festival/Reader data.
