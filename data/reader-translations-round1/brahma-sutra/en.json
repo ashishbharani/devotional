@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "book": "brahma-sutra",
+  "language": "en",
+  "sourceSha256": "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+    "reviewedOn": "2026-12-30",
+    "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+  },
+  "edition": {
+    "kind": "historical-english-translation",
+    "translator": "George Thibaut",
+    "year": 1890,
+    "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
+    "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
+    "sourceWitness": "Exact original print-page images checked for all six headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the six approved numbered heading bodies included.",
+    "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
+    "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
+    "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
+    "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
+    "numberedPassages": 545,
+    "reviewedScopePassages": 16,
+    "reviewedPassages": 6,
+    "heldNumberedPassages": 10,
+    "outsideScopePassages": 529,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.2.16 numbering gap is not silently reindexed."
+  },
+  "translations": {
+    "brahma-sutra-1-2-2": {
+      "sourceSha256": "fc6835d9b84e6a54aba52862a1be1c89e030b79db07c83a573e3f0ca27ee059e",
+      "text": "And because the qualities desired to be expressed are possible (in Brahman; therefore the passage refers to Brahman).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-2",
+      "historicalTextSha256": "6d42a1f327817f38dd92f8e247eec7b5926b3381ece75cfa54570586d5924f62",
+      "printedPages": [
+        109
+      ],
+      "sourceLeaves": [
+        239
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=239",
+      "editionNote": "Historically supplied parenthetical predicate and reference to Brahman are retained as Thibaut’s interpretive supplements; they are not separate words in the canonical root. Printed semicolon spacing and line wrapping normalized. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-4": {
+      "sourceSha256": "09bf07a1f11d9e2e4195c9793131ee4af19eee9559eda39a1f7624686f4fa851",
+      "text": "And because there is a (separate) denotation of the object of activity and of the agent.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-4",
+      "historicalTextSha256": "eaecd825ccd54e662713c651be12467efd427c60af177c70bdc28e656ab2debb",
+      "printedPages": [
+        112
+      ],
+      "sourceLeaves": [
+        242
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=242",
+      "editionNote": "The printed parenthetical ‘separate’ is retained as an interpretive supplement; the separately numbered heading ends before the commentary. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-5": {
+      "sourceSha256": "8167e3e6836c6b957b711bcc027f4a7d79ba055e13e2ec27f5838c2b44110cc3",
+      "text": "On account of the difference of words.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-5",
+      "historicalTextSha256": "7ed38b494a08a2147e3c88cb8540fafe3dbf6007d685917a423d0d42551f4119",
+      "printedPages": [
+        112
+      ],
+      "sourceLeaves": [
+        242
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=242",
+      "editionNote": "Complete numbered heading, using the historical term ‘difference of words’. No commentary sentences are incorporated. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-6": {
+      "sourceSha256": "688ba9a6a61d8a205c9083a078d8fa41e57d559a990e989b38294dc950024808",
+      "text": "And on account of Smṛiti.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-6",
+      "historicalTextSha256": "ecf2f6aaede50be740f830436cece7124cac6d70946f5e024c6b55bfb6157e02",
+      "printedPages": [
+        112
+      ],
+      "sourceLeaves": [
+        242
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=242",
+      "editionNote": "Historical transliteration Smṛiti retained in normalized Unicode/plain text; the canonical root has smṛteś. No modernization of the historical wording. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-10": {
+      "sourceSha256": "b2f4f19cc6aabffcd805f5ce6d19a27f2f5df4b9a0a5431b93d546ebb2bddea7",
+      "text": "And on account of the topic under discussion.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-10",
+      "historicalTextSha256": "17964f19089304ff09de89a3c752f14d21742b35e7560dde7e4355d9b153a718",
+      "printedPages": [
+        117
+      ],
+      "sourceLeaves": [
+        247
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=247",
+      "editionNote": "Complete numbered heading; the next commentary paragraph is excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-12": {
+      "sourceSha256": "2303c40bda4d888a1df37febce6622b94ec3c11846d34cae2287341a2a01eec6",
+      "text": "And on account of the distinctive qualities (mentioned).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-12",
+      "historicalTextSha256": "aa1184c7f80d456d5f10fb007ed1c54e3ef31d2410d36b0f43232c2bf6d129b4",
+      "printedPages": [
+        121
+      ],
+      "sourceLeaves": [
+        251
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=251",
+      "editionNote": "The printed parenthetical ‘mentioned’ is retained as Thibaut’s interpretive supplement. No commentary is included. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    }
+  },
+  "heldPassages": {
+    "brahma-sutra-1-2-1": "Substantial parenthetical identity and predicate supplementation; no parallel text supplied.",
+    "brahma-sutra-1-2-3": "Rendered primary-page confirmation and semantic review incomplete; no parallel text supplied.",
+    "brahma-sutra-1-2-7": "Substantial historical interpretive supplementation; no parallel text supplied.",
+    "brahma-sutra-1-2-8": "Substantial conditional clause supplied by the historical interpretation; no parallel text supplied.",
+    "brahma-sutra-1-2-9": "Parenthetical identity and contextual food supplied by interpretation; no parallel text supplied.",
+    "brahma-sutra-1-2-11": "Extended school-specific explanatory identity and interpretation; no parallel text supplied.",
+    "brahma-sutra-1-2-13": "Rendered primary-page confirmation and semantic review incomplete; no parallel text supplied.",
+    "brahma-sutra-1-2-14": "Primary text extraction and secondary transcription agree, but visual page confirmation incomplete; no parallel text supplied.",
+    "brahma-sutra-1-2-15": "Interpretive supplementation and emphatic-word correspondence unresolved; no parallel text supplied.",
+    "brahma-sutra-1-2-16": "Canonical 1.2.16 has no separate matching historical numbered heading. Printed 16 corresponds to canonical 1.2.17; do not shift canonical IDs."
+  }
+}

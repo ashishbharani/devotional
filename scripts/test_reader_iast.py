@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1369
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 6}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1375
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):
@@ -110,3 +110,106 @@ import runpy
 runpy.run_path(str(Path(__file__).with_name("test_reader_yoga1914.py")), run_name="__main__")
 runpy.run_path(str(Path(__file__).with_name("test_reader_devi1904.py")), run_name="__main__")
 runpy.run_path(str(Path(__file__).with_name("test_reader_narayana_paduka.py")), run_name="__main__")
+
+
+# Brahma Sutra: six owner-approved translation headings from the actual 1890
+# historical edition. Test the entire canonical corpus; do not renumber holds.
+import copy
+import json
+from unittest.mock import patch
+from hooks import reader_translations as rt
+from scripts.check_public_boundary import metadata_findings
+brahma = next(b for b in books if b["id"] == "brahma-sutra")
+brahma_source = rt.ROOT / "data/reader-additions/brahma-sutra.json"
+brahma_raw = brahma_source.read_bytes()
+brahma_passages = {p["id"]: p["text"] for c in brahma["chapters"] for p in c["passages"]}
+assert len(brahma_passages) == 545
+assert hashlib.sha256(brahma_raw).hexdigest() == rt.BRAHMA_SOURCE_SHA256
+brahma_pack = json.loads(rt.BRAHMA_PACK.read_bytes())
+brahma_units = brahma_pack["translations"]
+brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12)}
+brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)}
+assert set(brahma_units) == brahma_selected and set(brahma_pack["heldPassages"]) == brahma_held
+assert len(set(brahma_passages) - brahma_selected - brahma_held) == 529
+assert not metadata_findings(brahma_pack)
+assert all("audio" not in u for u in brahma_units.values())
+assert brahma_passages["brahma-sutra-1-2-16"] == "ata eva ca sa brahma"
+assert brahma_passages["brahma-sutra-1-2-17"] == "śrutopaniṣatkagatyabhidhānāc ca"
+brahma_index, brahma_assets = rt.collect(books)
+brahma_key = "assets/reader-translations/brahma-sutra/en.json"
+assert json.loads(brahma_assets[brahma_key]) == brahma_pack
+assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 6
+assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["totalPassages"] == 545
+brahma_pages = pages(brahma)
+brahma_body = "".join(render(brahma, page, brahma_pages, {"en": brahma_pack}) for page in brahma_pages)
+assert brahma_body.count('data-reader-translation-context="en"') == 6
+assert brahma_body.count("George Thibaut, 1890 · historical English translation") == 12
+assert brahma_body.count("<strong>Edition note:</strong>") == 12
+articles = {m[1]: m[0] for m in re.finditer(r'<article id="([^"]+)".*?</article>', brahma_body, re.S)}
+assert set(articles) == set(brahma_passages)
+for pid, source_text in brahma_passages.items():
+    article = articles[pid]
+    assert rt.digest(source_text) in article and f'href="#{pid}"' in article
+    if pid in brahma_units:
+        unit = brahma_units[pid]
+        assert unit["sourceSha256"] == rt.digest(source_text)
+        assert unit["historicalTextSha256"] == rt.digest(unit["text"])
+        assert 'data-reader-translation-context="en"' in article
+        fallback = re.search(re.escape(article) + r"(<noscript>.*?</noscript>)", brahma_body, re.S).group(1)
+        assert html.escape(unit["text"]) in fallback and html.escape(unit["editionNote"]) in fallback
+        assert html.escape(unit["editionNote"]) in article
+    else:
+        assert 'data-reader-translation-context="en"' not in article
+        assert "George Thibaut, 1890" not in article
+read_bytes = Path.read_bytes
+for label in ("held", "outside", "text", "source-hash", "page", "note", "rights", "audio", "missing", "locator", "hold-reason"):
+    altered = copy.deepcopy(brahma_pack)
+    unit = altered["translations"]["brahma-sutra-1-2-2"]
+    if label == "held":
+        altered["translations"]["brahma-sutra-1-2-16"] = unit
+    elif label == "outside":
+        altered["translations"]["brahma-sutra-1-2-17"] = unit
+    elif label == "text":
+        unit["text"] += " changed"
+    elif label == "source-hash":
+        unit["sourceSha256"] = "0" * 64
+    elif label == "page":
+        unit["printedPages"] = [110]
+    elif label == "note":
+        unit["editionNote"] = "changed"
+    elif label == "rights":
+        altered["review"]["rightsNote"] = "unverified"
+    elif label == "audio":
+        unit["audio"] = "https://example.invalid/"
+    elif label == "missing":
+        altered["translations"].pop("brahma-sutra-1-2-2")
+    elif label == "locator":
+        unit["sourceLeaves"] = [1]
+    else:
+        altered["heldPassages"].pop("brahma-sutra-1-2-16")
+    with patch.object(Path, "read_bytes", lambda self: json.dumps(altered).encode() if self == rt.BRAHMA_PACK else read_bytes(self)):
+        try:
+            rt.validate_brahma_historical(altered, rt.BRAHMA_PACK, brahma_passages, brahma)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(label)
+with patch.object(Path, "read_bytes", lambda self: b"changed" if self == brahma_source else read_bytes(self)):
+    try:
+        rt.validate_brahma_historical(brahma_pack, rt.BRAHMA_PACK, brahma_passages, brahma)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("changed Brahma Sutra original accepted")
+glob = Path.glob
+with patch.object(Path, "glob", lambda self, pat: (p for p in glob(self, pat) if p != rt.BRAHMA_PACK)):
+    try:
+        rt.collect(books)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("missing approved Brahma Sutra pack accepted")
+with patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "0"}):
+    assert brahma_key not in rt.collect(load_books())[1]
+assert brahma_source.read_bytes() == brahma_raw
+print("PASS Brahma Sutra: 545 exact canonical IDs, six historical headings, ten held units, 529 outside scope, preserved 1.2.16/17, both render modes, 13 tamper/missing cases and disabled gate; 1375 reviewed English passages.")
