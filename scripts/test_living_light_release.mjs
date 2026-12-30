@@ -237,18 +237,46 @@ try {
         if(mode!=="forced"&&mode!=="clear")assert(measured.labels.every(a=>a.mask!=="none"));
         if(js){
           // Actual focused link near the document end must be above the fixed tray.
+          // Settle startup fonts and geometry before creating the deliberate overlap.
+          // Observe the same focused control on fixed consecutive real frames; no retry,
+          // polling for a favorable sample, or weakening of the 7px clearance.
           await p.keyboard.press("Tab");
           const target=p.locator("#main a[href]:visible,footer a[href]:visible").last();
-          assert(await target.count());
-          const before=await target.evaluate(el=>{
-            const nav=document.querySelector("header.taskbar nav.tabs").getBoundingClientRect(),r=el.getBoundingClientRect();
-            window.scrollBy({top:r.bottom-nav.top-10,behavior:"instant"});
-            const q=el.getBoundingClientRect();el.focus({preventScroll:true});return {top:q.top,bottom:q.bottom,dock:nav.top};
+          assert.equal(await target.count(),1);
+          const trace=await target.evaluate(async el=>{
+            const nav=document.querySelector("header.taskbar nav.tabs");
+            const identity={label:el.textContent.trim(),href:el.getAttribute("href")};
+            const snap=()=>{
+              const r=el.getBoundingClientRect(),n=nav.getBoundingClientRect(),s=getComputedStyle(el);
+              return {top:r.top,bottom:r.bottom,dock:n.top,width:r.width,height:r.height,dockHeight:n.height,scrollY:window.scrollY,active:document.activeElement===el,focus:el.matches(":focus-visible"),visible:el.isConnected&&r.width>0&&r.height>0&&s.visibility==="visible"&&s.display!=="none"};
+            };
+            const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+            const stableKey=x=>[x.top,x.bottom,x.dock,x.width,x.height,x.dockHeight,x.scrollY].join("/");
+            const setup=[],after=[];
+            let fontTimer;
+            const fontsReady=await Promise.race([document.fonts.ready.then(()=>true),new Promise(resolve=>fontTimer=setTimeout(()=>resolve(false),5000))]);
+            clearTimeout(fontTimer);
+            if(!fontsReady)return {identity,fontsReady,setup,after,stable:false};
+            let stable=0,prior="";
+            for(let i=0;i<60;i++){
+              await frame();const q=snap();setup.push(q);
+              const key=stableKey(q);
+              stable=q.visible?(key===prior?stable+1:1):0;prior=key;
+              if(stable===4)break;
+            }
+            if(stable!==4)return {identity,fontsReady,setup,after,stable:false};
+            const r=el.getBoundingClientRect(),n=nav.getBoundingClientRect();
+            window.scrollBy({top:r.bottom-n.top-10,behavior:"instant"});
+            const before=snap();el.focus({preventScroll:true});
+            // The existing product queues reveal after two rAFs. Allow precisely
+            // three startup frames, then require nine consecutive passing frames.
+            for(let i=1;i<=12;i++){await frame();after.push({frame:i,...snap()});}
+            return {identity,fontsReady,setup,after,stable:true,before};
           });
-          assert(before.bottom>before.dock,"actual keyboard target initially intersects the tray");
-          await p.waitForFunction(()=>{const e=document.activeElement,nav=document.querySelector("header.taskbar nav.tabs").getBoundingClientRect();return e?.matches("a")&&e.getBoundingClientRect().bottom<=nav.top-7;});
-          const after=await target.evaluate(el=>({active:document.activeElement===el,focus:el.matches(":focus-visible"),bottom:el.getBoundingClientRect().bottom,dock:document.querySelector("header.taskbar nav.tabs").getBoundingClientRect().top}));
-          assert(after.active&&after.focus&&after.bottom<=after.dock-7,JSON.stringify({before,after}));
+          assert(trace.fontsReady&&trace.stable&&trace.before?.visible&&trace.before.bottom>trace.before.dock,JSON.stringify({width,height,text,mode,trace}));
+          assert.equal(trace.after.length,12,JSON.stringify({width,height,text,mode,trace}));
+          assert(trace.after.slice(3).every(q=>q.active&&q.focus&&q.visible&&q.bottom<=q.dock-7),JSON.stringify({width,height,text,mode,trace}));
+          console.log("PASS sustained native taskbar focus clearance",width,height,text,mode,JSON.stringify({identity:trace.identity,before:trace.before,frames:trace.after.slice(3).map(q=>({frame:q.frame,gap:q.dock-q.bottom,active:q.active,focus:q.focus,visible:q.visible}))}));
           const darshan=links.first();
           if(touch)await darshan.tap();else await darshan.press("Enter");
           await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
