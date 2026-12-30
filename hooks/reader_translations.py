@@ -489,6 +489,43 @@ def validate_np_historical(document, path, passages, book):
             raise ValueError("Changed approved historical passage or locator: " + pid)
 
 
+BRAHMA_PACK = ROOT / "data/reader-translations-round1/brahma-sutra/en.json"
+BRAHMA_PACK_SHA256 = "a5b41dec7a6d8d9d8a3b4129e3b347365a9af6119927a856b16dff845d4ae122"
+BRAHMA_SOURCE_SHA256 = "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
+BRAHMA_PDF_SHA256 = "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462"
+BRAHMA_SCOPE = frozenset(f"brahma-sutra-1-2-{n}" for n in range(1, 17))
+BRAHMA_PAGES = {f"brahma-sutra-1-2-{n}": p for n, p in ((2, 109), (4, 112), (5, 112), (6, 112), (10, 117), (12, 121))}
+BRAHMA_HELD = BRAHMA_SCOPE - BRAHMA_PAGES.keys()
+
+
+def validate_brahma_historical(document, path, passages, book):
+    """Six exact owner-approved historical headings, never a renumbered root text."""
+    if path != BRAHMA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != BRAHMA_PACK_SHA256:
+        raise ValueError("Unapproved historical Brahma Sutra pack")
+    if hashlib.sha256((ROOT / "data/reader-additions/brahma-sutra.json").read_bytes()).hexdigest() != BRAHMA_SOURCE_SHA256:
+        raise ValueError("Changed Brahma Sutra canonical original")
+    edition, units, held = document.get("edition", {}), document["translations"], document.get("heldPassages", {})
+    if (len(passages) != 545 or not BRAHMA_SCOPE <= passages.keys()
+            or set(units) != set(BRAHMA_PAGES) or set(held) != BRAHMA_HELD
+            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 529
+            or book.get("license") != "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen"
+            or edition.get("kind") != "historical-english-translation"
+            or edition.get("translator") != "George Thibaut" or edition.get("year") != 1890
+            or edition.get("sourcePDFSha256") != BRAHMA_PDF_SHA256
+            or [edition.get(k) for k in ("numberedPassages", "reviewedScopePassages", "reviewedPassages",
+                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 16, 6, 10, 529]):
+        raise ValueError("Changed approved Brahma Sutra scope or provenance")
+    for pid, unit in units.items():
+        page = BRAHMA_PAGES[pid]
+        if (unit.get("sourceSha256") != digest(passages[pid])
+                or unit.get("historicalPassageId") != "brahma-sutra-thibaut-1890-" + pid.removeprefix("brahma-sutra-")
+                or unit.get("historicalTextSha256") != digest(unit["text"])
+                or unit.get("printedPages") != [page] or unit.get("sourceLeaves") != [page + 130]
+                or unit.get("sourceURL") != edition["sourceURL"] + "#page=" + str(page + 130)
+                or not unit.get("editionNote") or "audio" in unit):
+            raise ValueError("Changed approved historical Brahma Sutra passage or locator: " + pid)
+
+
 def collect(books: list[dict]) -> tuple[dict, dict]:
     """Validate *all* candidate approved assets before returning published data."""
     book_by_id = {book["id"]: book for book in books}
@@ -503,6 +540,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
     from hooks.reader_books import verse_index_enabled
     if verse_index_enabled():
         paths.extend(sorted((ROOT / "data" / "reader-translations-round1").glob("*/*.json")))
+        if BRAHMA_PACK not in paths:
+            raise ValueError("Approved Brahma Sutra historical pack missing")
         if DEVI_PACK not in paths:
             raise ValueError("Approved Devī Māhātmya historical pack missing")
         if any(ROOT / spec["path"] not in paths for spec in NP_HISTORICAL.values()):
@@ -653,6 +692,8 @@ def collect(books: list[dict]) -> tuple[dict, dict]:
                         or (pid in required_notes and (not isinstance(unit.get("editionNote"), str)
                                                        or not unit["editionNote"].strip()))):
                     raise ValueError("Isha historical page locator or edition note missing: " + pid)
+        if book_id == "brahma-sutra" and code == "en":
+            validate_brahma_historical(document, path, passages, book_by_id[book_id])
         if book_id == "devi-mahatmya" and code == "en":
             validate_devi_historical(document, path, passages, book_by_id[book_id])
         if book_id in NP_HISTORICAL and code == "en":

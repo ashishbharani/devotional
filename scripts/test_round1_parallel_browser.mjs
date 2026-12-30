@@ -109,6 +109,40 @@ try {
    assert(await noteElement.locator('a[href*="gita-chapter-'+ch+'-english"]').count());
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
+  // Exact historical Brahma Sutra headings, independent of other pack selections.
+  const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
+  const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
+  assert.deepEqual(Object.keys(brahmaPack.translations),brahmaSelected.map(n=>'brahma-sutra-1-2-'+n));
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),brahmaHeld.map(n=>'brahma-sutra-1-2-'+n));
+  await p.goto(base+'reader/brahma-sutra/chapter-2/#brahma-sutra-1-2-2');
+  const brahmaSelector=p.locator('[data-reader-parallel]');
+  await brahmaSelector.selectOption('original');
+  await p.waitForFunction(()=>!Array.from(document.querySelectorAll('[data-reader-translation]')).some(el=>!el.hidden));
+  const originals=new Map();
+  for(const n of brahmaSelected){
+   const a=p.locator('#brahma-sutra-1-2-'+n);
+   assert.equal(await a.getAttribute('data-reader-source-sha256'),brahmaPack.translations['brahma-sutra-1-2-'+n].sourceSha256);
+   originals.set(n,await a.locator('.hdc-verse').allTextContents());
+  }
+  await brahmaSelector.selectOption('en');
+  await p.locator('#brahma-sutra-1-2-2 [data-reader-translation]').waitFor({state:'visible'});
+  assert.equal(await p.locator('[data-reader-translation]:visible').count(),6);
+  for(const n of brahmaSelected){
+   const a=p.locator('#brahma-sutra-1-2-'+n), unit=brahmaPack.translations['brahma-sutra-1-2-'+n];
+   assert.deepEqual(await a.locator('.hdc-verse').allTextContents(),originals.get(n));
+   assert.equal(await a.locator('[data-reader-translation-text]').textContent(),unit.text);
+   const credit=a.locator('[data-reader-translation-context]');
+   assert.match(await credit.textContent(),/George Thibaut, 1890/);
+   assert.match(await credit.textContent(),/Edition note:/);
+   assert.equal(await credit.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),brahmaPack.review.evidence);
+  }
+  for(const n of [...brahmaHeld,17])assert.equal(await p.locator('#brahma-sutra-1-2-'+n+' [data-reader-translation]').isVisible(),false);
+  await brahmaSelector.selectOption('original');
+  await p.locator('#brahma-sutra-1-2-2 [data-reader-translation]').waitFor({state:'hidden'});
+  assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
+  assert.equal(await p.locator('#brahma-sutra-1-2-16').count(),1);
+  assert.equal(await p.locator('#brahma-sutra-1-2-17').count(),1);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');

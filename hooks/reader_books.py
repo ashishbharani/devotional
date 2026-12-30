@@ -1031,7 +1031,8 @@ def devi_historical_context(pack, passage_id, dynamic=False):
 
 def np_historical_context(pack, passage_id, dynamic=False):
     credits = {"narayana-upanishad": "K. Nārāyaṇasvāmi Aiyar, 1914",
-               "paduka-panchaka": "Arthur Avalon, 1924"}
+               "paduka-panchaka": "Arthur Avalon, 1924",
+               "brahma-sutra": "George Thibaut, 1890"}
     if (not pack or pack.get("book") not in credits or pack.get("language") != "en"
             or pack.get("edition", {}).get("kind") != "historical-english-translation"):
         return ""
