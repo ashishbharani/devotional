@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and forty-five additional exact headings on 31 December 2026 (five, ten, thirteen, seven, six and four in six separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and fifty-one additional exact headings on 31 December 2026 (five, ten, thirteen, seven, six, four, two and four in eight separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,17 +16,17 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all fifty-one headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the fifty-one approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all fifty-seven headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the fifty-seven approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 72,
-    "reviewedPassages": 51,
-    "heldNumberedPassages": 21,
-    "outsideScopePassages": 473,
-    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text."
+    "reviewedScopePassages": 96,
+    "reviewedPassages": 57,
+    "heldNumberedPassages": 39,
+    "outsideScopePassages": 449,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text. The small raised irregular ink fleck after eternity in printed 1.3.29 is not a lexical mark; physical spacing is normalized to match the same-edition secondary witness. Canonical 1.3.34–35 and 1.3.38–39 are each combined into one printed heading (respectively print 1.3.35 and 1.3.38); neither is split, duplicated, or assembled as separate historical passages. Canonical 1.3.40–44 correspond to print 1.3.39–43."
   },
   "translations": {
     "brahma-sutra-1-2-2": {
@@ -746,6 +746,90 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=321",
       "editionNote": "Canonical 1.3.19; Thibaut’s numbered print 1.3.20, p. 191. The historical parenthesis identifies the individual soul as the contextual reference. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-28": {
+      "sourceSha256": "7dbaaae32da5cb64358aaf44554fb67d393b80027c3cf3759a794705b2a42b9c",
+      "text": "And from this very reason there follows the eternity of the Veda.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-29",
+      "historicalTextSha256": "7e98e6b6e56ec9fef71426880bfe920de3e4a05ac60fd9dbc123e3548efb585b",
+      "printedPages": [
+        211
+      ],
+      "sourceLeaves": [
+        341
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=341",
+      "editionNote": "Canonical 1.3.28; Thibaut’s numbered print 1.3.29, p. 211. The unparenthesized referent 'of the Veda' is supplied by the historical translator from context rather than literally present in the root. The nonlexical raised ink fleck after eternity is excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-29": {
+      "sourceSha256": "d6379433589e8b429b11ad09f1d112a782eb166d9828108e445f4781656a72cf",
+      "text": "And on account of the equality of names and forms there is no contradiction (to the eternity of the word of the Veda) in the renovation (of the world); as is seen from Sruti and Smriti.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-30",
+      "historicalTextSha256": "b8806f03543a16614ebc296416ac87a1be99e0bf8f4f83adc7fdc225c9facc02",
+      "printedPages": [
+        211
+      ],
+      "sourceLeaves": [
+        341
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=341",
+      "editionNote": "Canonical 1.3.29; Thibaut’s numbered print 1.3.30, p. 211. The historical parentheses identify the contextual referents to the eternity of the Vedic word and the world; root recurrence, names and forms, noncontradiction and attestation are preserved. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-41": {
+      "sourceSha256": "07034f8b2b8a94a11a0717404629b106f776e6aecfe7fafde4a2ac66d5cda268",
+      "text": "The light (is Brahman), on account of that (Brahman) being seen (in the scriptural passage).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-40",
+      "historicalTextSha256": "c47f7e458c5ae2d7654c0af90accdd485b596139451c4c425b5c699a8d9a5796",
+      "printedPages": [
+        231
+      ],
+      "sourceLeaves": [
+        361
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=361",
+      "editionNote": "Canonical 1.3.41; Thibaut’s numbered print 1.3.40, p. 231. The historical parentheses supply the identification with Brahman and reference to the scriptural passage; root light and seeing correspond. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-42": {
+      "sourceSha256": "96771aeae358571ac4d65465322f5f2e1cf4a06570c44f162afb6ce8fd49e188",
+      "text": "The ether is (Brahman), as it is designated as something different, &c. (from name and form).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-41",
+      "historicalTextSha256": "d78d493c3049dff9bc14592198ec0163fc4a31069f9ef4222e3ee5e2293a1b8e",
+      "printedPages": [
+        232
+      ],
+      "sourceLeaves": [
+        362
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=362",
+      "editionNote": "Canonical 1.3.42; Thibaut’s numbered print 1.3.41, p. 232. The historical parentheses supply Brahman and the contextual name and form reference; root ether, designation and difference correspond. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-43": {
+      "sourceSha256": "078c0ccb945a4a76b80e807190c0f12be7e382f0f5f8115ff094a6ccedc91754",
+      "text": "And (on account of the designation) (of the highest Self) as different (from the individual soul) in the states of deep sleep and departing.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-42",
+      "historicalTextSha256": "d90c2fe0a837db89f03ef5c6cb0ba9ca54c4b1f6c41a96a9a1726fdafbbf20b0",
+      "printedPages": [
+        233
+      ],
+      "sourceLeaves": [
+        363
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=363",
+      "editionNote": "Canonical 1.3.43; Thibaut’s numbered print 1.3.42, p. 233. The historical parentheses supply the grammatical relationship and referents highest Self and individual soul; root difference in deep sleep and departing corresponds. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-44": {
+      "sourceSha256": "0ed534629b652ce15fd29446484dea6dcffe611da1366b2b1d43b0d67f3929ae",
+      "text": "And on account of such words as Lord, &c.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-43",
+      "historicalTextSha256": "b54f572be5309ab6eb23788359585f3e5c96b7a909195de3c3050f3e53ba1af1",
+      "printedPages": [
+        236
+      ],
+      "sourceLeaves": [
+        366
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=366",
+      "editionNote": "Canonical 1.3.44; Thibaut’s numbered print 1.3.43, p. 236. The root expression for words such as Lord directly corresponds. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {
@@ -769,6 +853,24 @@
     "brahma-sutra-1-3-14": "Heading supplies extensive account of individual souls going into Brahman and interpretation of brahmaloka; do not render as a standalone root translation. No parallel text supplied.",
     "brahma-sutra-1-3-15": "Heading explicitly concludes the small ether must be the Lord and adds reference to other scriptural passages; hold doctrinal supplementation. No parallel text supplied.",
     "brahma-sutra-1-3-18": "Heading explicitly equates manifested nature with non-difference from Brahman and adds extended doctrinal framing; hold. No parallel text supplied.",
-    "brahma-sutra-1-3-20": "Heading supplies ether and an explicit objection that the Lord cannot be meant; substantive interpretive framing beyond compact root; hold. No parallel text supplied."
+    "brahma-sutra-1-3-20": "Heading supplies ether and an explicit objection that the Lord cannot be meant; substantive interpretive framing beyond compact root; hold. No parallel text supplied.",
+    "brahma-sutra-1-3-21": "Extended explanation of universal light as highest Self and sun/moon shining after it, beyond the short root reference. No parallel text supplied.",
+    "brahma-sutra-1-3-22": "Heading identifies prājña Self as universal light beyond the root’s simple reference to Smriti. No parallel text supplied.",
+    "brahma-sutra-1-3-23": "Explicit thumb measure, term lord and highest Lord identification are doctrinally supplied. No parallel text supplied.",
+    "brahma-sutra-1-3-24": "Historical heading supplies highest Self’s span and entitlement to Veda study; sensitive context and interpretation need deeper review. No parallel text supplied.",
+    "brahma-sutra-1-3-25": "Explicit Vedic study and practice qualification for beings above humans is an interpretive predicate beyond the compact root. No parallel text supplied.",
+    "brahma-sutra-1-3-26": "Heading supplies corporeal individuality of gods, sacrificial works and several forms; contextual doctrinal expansion held. No parallel text supplied.",
+    "brahma-sutra-1-3-27": "Historical heading identifies origin of the world from the word and requires deeper interpretation of the root and Vedic-word doctrine. No parallel text supplied.",
+    "brahma-sutra-1-3-30": "Heading elaborates gods’ lack of eligibility and explicitly limits Brahma-vidyā; sensitive contextual doctrinal qualification and historical typography difference require further review. No parallel text supplied.",
+    "brahma-sutra-1-3-31": "Extended nonqualification of devas and interpretation of divine names as spheres of light beyond compact root. No parallel text supplied.",
+    "brahma-sutra-1-3-32": "Historical heading supplies Bādarāyaṇa’s affirmative conclusion specifically about gods’ qualification for Brahma-vidyā; contextual continuation held. No parallel text supplied.",
+    "brahma-sutra-1-3-33": "Historical caste-term derivation, Jānaśruti/Raikva context and sensitive interpretive names require further review. No parallel text supplied.",
+    "brahma-sutra-1-3-34": "Canonical 1.3.34 and 1.3.35 share a single printed 1.3.35 heading (p. 226). No independent heading; sensitive caste/community conclusion also held. Do not split or duplicate. No parallel text supplied.",
+    "brahma-sutra-1-3-35": "Canonical 1.3.34 and 1.3.35 share a single printed 1.3.35 heading (p. 226). No independent heading; preserve source and do not split or duplicate. No parallel text supplied.",
+    "brahma-sutra-1-3-36": "Explicit hierarchical caste-based qualification in supplied historical parentheticals needs deeper contextual review. No parallel text supplied.",
+    "brahma-sutra-1-3-37": "Historical context of Gautama’s initiation of Jābāla and caste status is supplied; hold for review. No parallel text supplied.",
+    "brahma-sutra-1-3-38": "Canonical 1.3.38 and 1.3.39 share a single printed 1.3.38 heading (p. 228). Combined heading and sensitive historical exclusionary doctrine; do not split or duplicate. No parallel text supplied.",
+    "brahma-sutra-1-3-39": "Canonical 1.3.38 and 1.3.39 share a single printed 1.3.38 heading (p. 228). Smriti component belongs within combined heading; no independent heading. Do not split or duplicate. No parallel text supplied.",
+    "brahma-sutra-1-3-40": "Root gives only trembling as reason; historical heading supplies substantive identification of prāṇa as Brahman plus the entire world subject. Hold for deeper contextual review. No parallel text supplied."
   }
 }
