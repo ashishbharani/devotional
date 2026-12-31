@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 41}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1410
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 47}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1416
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):
@@ -112,7 +112,7 @@ runpy.run_path(str(Path(__file__).with_name("test_reader_devi1904.py")), run_nam
 runpy.run_path(str(Path(__file__).with_name("test_reader_narayana_paduka.py")), run_name="__main__")
 
 
-# Brahma Sutra: forty-one owner-approved translation headings from the actual 1890
+# Brahma Sutra: forty-seven owner-approved translation headings from the actual 1890
 # historical edition. Test the entire canonical corpus; do not renumber holds.
 import copy
 import json
@@ -127,21 +127,22 @@ assert len(brahma_passages) == 545
 assert hashlib.sha256(brahma_raw).hexdigest() == rt.BRAHMA_SOURCE_SHA256
 brahma_pack = json.loads(rt.BRAHMA_PACK.read_bytes())
 brahma_units = brahma_pack["translations"]
-brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12, 17, 24, 30, 31)} | {f"brahma-sutra-1-1-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, *range(13, 33))}
+brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12, 17, 24, 30, 31)} | {f"brahma-sutra-1-1-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, *range(13, 33))} | {f"brahma-sutra-1-3-{n}" for n in (1, 2, 4, 5, 8, 9)}
 brahma_print_offsets = {"brahma-sutra-1-2-17": "1-2-16", "brahma-sutra-1-2-24": "1-2-23",
                         "brahma-sutra-1-2-30": "1-2-29", "brahma-sutra-1-2-31": "1-2-30",
                         "brahma-sutra-1-1-10": "1-1-9", "brahma-sutra-1-1-11": "1-1-10", "brahma-sutra-1-1-12": "1-1-11"}
 brahma_print_offsets.update({f"brahma-sutra-1-1-{n}": f"1-1-{n-1}" for n in range(13,33)})
-assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 41
+brahma_print_offsets.update({f"brahma-sutra-1-3-{n}": f"1-3-{n+1}" for n in (4, 5, 8, 9)})
+assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 47
 for canonical_id in brahma_selected:
     print_id = brahma_print_offsets.get(canonical_id, canonical_id.removeprefix("brahma-sutra-"))
     assert brahma_units[canonical_id]["historicalPassageId"] == "brahma-sutra-thibaut-1890-" + print_id
 for canonical_id in brahma_print_offsets:
     assert canonical_id.replace("brahma-sutra-", "").replace("-", ".") in brahma_units[canonical_id]["editionNote"]
     assert brahma_print_offsets[canonical_id].replace("-", ".") in brahma_units[canonical_id]["editionNote"]
-brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)} | {"brahma-sutra-1-1-9"}
+brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)} | {"brahma-sutra-1-1-9"} | {f"brahma-sutra-1-3-{n}" for n in (3, 6, 7, 10)}
 assert set(brahma_units) == brahma_selected and set(brahma_pack["heldPassages"]) == brahma_held
-assert len(set(brahma_passages) - brahma_selected - brahma_held) == 493
+assert len(set(brahma_passages) - brahma_selected - brahma_held) == 483
 assert {pid: u["printedPages"] for pid, u in brahma_units.items() if len(u["printedPages"]) > 1} == {"brahma-sutra-1-1-14": [66,67], "brahma-sutra-1-1-16": [67,68]}
 assert not metadata_findings(brahma_pack)
 assert all("audio" not in u for u in brahma_units.values())
@@ -149,16 +150,18 @@ assert brahma_passages["brahma-sutra-1-1-9"] == "pratijñāvirodhāt"
 assert brahma_passages["brahma-sutra-1-1-10"] == "svāpyayāt"
 assert brahma_passages["brahma-sutra-1-2-16"] == "ata eva ca sa brahma"
 assert brahma_passages["brahma-sutra-1-2-17"] == "śrutopaniṣatkagatyabhidhānāc ca"
+assert brahma_passages["brahma-sutra-1-3-3"] == "nānumānam atacchabdāt prāṇabhṛc ca"
+assert brahma_passages["brahma-sutra-1-3-4"] == "bhedavyapadeśāt"
 brahma_index, brahma_assets = rt.collect(books)
 brahma_key = "assets/reader-translations/brahma-sutra/en.json"
 assert json.loads(brahma_assets[brahma_key]) == brahma_pack
-assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 41
+assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 47
 assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["totalPassages"] == 545
 brahma_pages = pages(brahma)
 brahma_body = "".join(render(brahma, page, brahma_pages, {"en": brahma_pack}) for page in brahma_pages)
-assert brahma_body.count('data-reader-translation-context="en"') == 41
-assert brahma_body.count("George Thibaut, 1890 · historical English translation") == 82
-assert brahma_body.count("<strong>Edition note:</strong>") == 82
+assert brahma_body.count('data-reader-translation-context="en"') == 47
+assert brahma_body.count("George Thibaut, 1890 · historical English translation") == 94
+assert brahma_body.count("<strong>Edition note:</strong>") == 94
 articles = {m[1]: m[0] for m in re.finditer(r'<article id="([^"]+)".*?</article>', brahma_body, re.S)}
 assert set(articles) == set(brahma_passages)
 for pid, source_text in brahma_passages.items():
@@ -229,7 +232,10 @@ for canonical_id, wrong_id in (("brahma-sutra-1-2-17", "1-2-17"), ("brahma-sutra
 for pid, field, bad in (("brahma-sutra-1-1-14", "printedPages", [66]), ("brahma-sutra-1-1-16", "sourceLeaves", [197]), ("brahma-sutra-1-1-25", "historicalPassageId", "brahma-sutra-thibaut-1890-1-1-25"),
                         ("brahma-sutra-1-1-26", "historicalPassageId", "brahma-sutra-thibaut-1890-1-1-26"),
                         ("brahma-sutra-1-1-27", "printedPages", [96]), ("brahma-sutra-1-1-29", "sourceLeaves", [228]),
-                        ("brahma-sutra-1-1-31", "sourceSha256", "0" * 64), ("brahma-sutra-1-1-32", "text", "Changed")):
+                        ("brahma-sutra-1-1-31", "sourceSha256", "0" * 64), ("brahma-sutra-1-1-32", "text", "Changed"),
+                        ("brahma-sutra-1-3-4", "historicalPassageId", "brahma-sutra-thibaut-1890-1-3-4"),
+                        ("brahma-sutra-1-3-5", "printedPages", [160]), ("brahma-sutra-1-3-8", "sourceLeaves", [297]),
+                        ("brahma-sutra-1-3-9", "historicalTextSha256", "0" * 64)):
     altered = copy.deepcopy(brahma_pack)
     altered["translations"][pid][field] = bad
     altered_raw = json.dumps(altered).encode()
@@ -259,4 +265,4 @@ with patch.object(Path, "glob", lambda self, pat: (p for p in glob(self, pat) if
 with patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "0"}):
     assert brahma_key not in rt.collect(load_books())[1]
 assert brahma_source.read_bytes() == brahma_raw
-print("PASS Brahma Sutra: 545 exact canonical IDs, forty-one historical headings, eleven held units, 493 outside scope, preserved 1.1.9/10 and 1.2.16/17 with explicit print mapping, both render modes, 15 tamper/missing cases, twelve independently tested print-mapping, locator and text/source hash rejections and disabled gate; 1410 reviewed English passages.")
+print("PASS Brahma Sutra: 545 exact canonical IDs, forty-seven historical headings, fifteen held units, 483 outside scope, preserved 1.1.9/10 and 1.2.16/17 and 1.3.3/4 split with explicit print mapping, both render modes, 15 tamper/missing cases, sixteen independently tested print-mapping, locator and text/source hash rejections and disabled gate; 1416 reviewed English passages.")
