@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# Enabled only in the reviewed fresh-account activation candidate.
+env:
+  HDC_FRESH_FIREBASE_ACCOUNT: '1'
+
 concurrency:
   group: pages
   # Let a running deployment and its public verification finish.

@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and twenty-eight additional exact headings on 31 December 2026 (five, ten and thirteen in three separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and thirty-five additional exact headings on 31 December 2026 (five, ten, thirteen and seven in four separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,16 +16,16 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all thirty-four headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the thirty-four approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all forty-one headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the forty-one approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 45,
-    "reviewedPassages": 34,
+    "reviewedScopePassages": 52,
+    "reviewedPassages": 41,
     "heldNumberedPassages": 11,
-    "outsideScopePassages": 500,
+    "outsideScopePassages": 493,
     "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps are not silently reindexed. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text."
   },
   "translations": {
@@ -508,6 +508,104 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=217",
       "editionNote": "Canonical 1.1.25 corresponds to Thibaut’s printed 1.1.24. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-26": {
+      "sourceSha256": "9b8e9370e3a9a2a35f892ec6f9403c66195ef5acb1db07587f7478d335eb2e87",
+      "text": "If it be objected that (Brahman is) not (denoted) on account of the metre being denoted; (we reply) not so, because thus (i.e. by means of the metre) the direction of the mind (on Brahman) is declared; for thus it is seen (in other passages also).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-25",
+      "historicalTextSha256": "c46b68f1cd8d3015fb3e915628a230d11b8dd999e10eab1314ff26c91eaede84",
+      "printedPages": [
+        93
+      ],
+      "sourceLeaves": [
+        223
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=223",
+      "editionNote": "Canonical 1.1.26 corresponds to Thibaut’s printed 1.1.25. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-27": {
+      "sourceSha256": "3101fc0dbb8701132420a416046f227cacfec4edcf1384d9e06cf0e70a2e7c1a",
+      "text": "And thus also (we must conclude, viz. that Brahman is the subject of the previous passage), because (thus only) the declaration as to the beings, &c. being the feet is possible.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-26",
+      "historicalTextSha256": "772da06eb9fadc5b19fbe9c5f054b1472e1e0570c45e933d99d95abb1de81c67",
+      "printedPages": [
+        95
+      ],
+      "sourceLeaves": [
+        225
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=225",
+      "editionNote": "Canonical 1.1.27 corresponds to Thibaut’s printed 1.1.26. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-28": {
+      "sourceSha256": "b34c15b996b01b1c36ecbb11581d99ca4f3c464ba2a85de9418e5903ec6a80e8",
+      "text": "The objection that (the Brahman of the former passage cannot be recognised in the latter) on account of the difference of designation, is not valid because in either (designation) there is nothing contrary (to the recognition).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-27",
+      "historicalTextSha256": "9c344667d0990c5f7baee70faa45c17772a9af199ab459b11afc8e70fd097198",
+      "printedPages": [
+        96
+      ],
+      "sourceLeaves": [
+        226
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=226",
+      "editionNote": "Canonical 1.1.28 corresponds to Thibaut’s printed 1.1.27. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-29": {
+      "sourceSha256": "836479463eadf7df3a28e37fa886716a6c51901a0a543c6065bf61dd25e0bed2",
+      "text": "Prâṇa (breath) is Brahman, that being understood from a connected consideration (of the passages referring to prâṇa).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-28",
+      "historicalTextSha256": "edfdbd658fa5a4bbe932121347bc1f0bff235956d4976c09d5706404a488aee2",
+      "printedPages": [
+        97
+      ],
+      "sourceLeaves": [
+        227
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=227",
+      "editionNote": "Canonical 1.1.29 corresponds to Thibaut’s printed 1.1.28. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-30": {
+      "sourceSha256": "c162c1333c390a0e02dc288470c7b3595f8018e7327b611ce795b78c3d8d4d77",
+      "text": "If it be said that (Brahman is) not (denoted) on account of the speaker denoting himself; (we reply that this objection is not valid) because there is in that (chapter) a multitude of references to the interior Self.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-29",
+      "historicalTextSha256": "7f4ce0c8f7988e51ec8304304a29529f2d07af3a71b74abcbff4377c9b4d976c",
+      "printedPages": [
+        99
+      ],
+      "sourceLeaves": [
+        229
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=229",
+      "editionNote": "Canonical 1.1.30 corresponds to Thibaut’s printed 1.1.29. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-31": {
+      "sourceSha256": "9e1c1db4218df646889038b890b2ff5c5e14b06dfcd2f534e43ec859c511af1a",
+      "text": "The declaration (made by Indra about himself, viz. that he is one with Brahman) (is possible) through intuition vouched for by Scripture, as in the case of Vâmadeva.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-30",
+      "historicalTextSha256": "8f45fecdc2511386087076e0b0fe0177ef26bffadead5925e9459d65ba07a72d",
+      "printedPages": [
+        101
+      ],
+      "sourceLeaves": [
+        231
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=231",
+      "editionNote": "Canonical 1.1.31 corresponds to Thibaut’s printed 1.1.30. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-32": {
+      "sourceSha256": "dfee93a3fe9fdc2c0187d66ef78d04e0214b5e3b5df7bcfd60feec8db77bb26c",
+      "text": "If it be said (that Brahman is) not (meant), on account of characteristic marks of the individual soul and the chief vital air (being mentioned); we say no, on account of the threefoldness of devout meditation (which would result from your interpretation); on account of (the meaning advocated by us) being accepted (elsewhere); and on account of (characteristic marks of Brahman) being connected (with the passage under discussion).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-31",
+      "historicalTextSha256": "5db5a6849f1e80c21ef9b3919a01443cac478e506f210e35339f86c195df5247",
+      "printedPages": [
+        102
+      ],
+      "sourceLeaves": [
+        232
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=232",
+      "editionNote": "Canonical 1.1.32 corresponds to Thibaut’s printed 1.1.31. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {

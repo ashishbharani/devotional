@@ -5,6 +5,10 @@ const SHELL_CACHE = `udhc-shell-${VERSION}`;
 const RUNTIME_CACHE = `udhc-runtime-${VERSION}`;
 const SHELL = __UDHC_SHELL__;
 const PRACTICE_GRAPH = __HDC_PRACTICE_GRAPH__;
+// Independent account-generation cache, never contains user records.
+const ACCOUNT_BUNDLES = __HDC_ACCOUNT_BUNDLES__;
+const ACCOUNT_CACHE = "hdc-immutable-firebase-account-v1";
+const immutableAccountPath = /^javascripts\/firebase-account-(?:config|core)-([0-9a-f]{64})\.js$/;
 const GRAPH_CACHE = "hdc-immutable-practice-graphs-v1";
 const READER_BOOKS = new Set(__UDHC_READER_BOOKS__);
 const scopeUrl = new URL(self.registration.scope);
@@ -16,7 +20,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
     await cache.addAll(shellUrls().map((url) => new Request(url, {
-      cache: "reload", integrity: PRACTICE_GRAPH[new URL(url).pathname.slice(scopeUrl.pathname.length)] || ""
+      cache: "reload", integrity: PRACTICE_GRAPH[new URL(url).pathname.slice(scopeUrl.pathname.length)] || ACCOUNT_BUNDLES[new URL(url).pathname.slice(scopeUrl.pathname.length)] || ""
     })));
     // Preserve exact immutable versions for already-open tabs, including
     // after activation and rollback. Never store user records here.
@@ -29,6 +33,19 @@ self.addEventListener("install", (event) => {
           if (response) await retained.put(url, response);
         }
       } catch (_) { console.warn("HDC could not retain old practice assets; current shell is intact."); }
+    }
+    // The immutable config and core must retain their exact bytes across
+    // mixed old/new controllers, offline reload and a separately approved rollback.
+    // Do not activate a partial pair if caching or verification failed.
+    if (Object.keys(ACCOUNT_BUNDLES).length) {
+      const entries = await Promise.all(Object.keys(ACCOUNT_BUNDLES).map(async path => {
+        const url = new URL(path, scopeUrl).href;
+        const response = await cache.match(url);
+        if (!(await verifyAccountResponse(path, response))) throw Error("Exact account shell asset missing or invalid");
+        return {url,response};
+      }));
+      const retained = await caches.open(ACCOUNT_CACHE);
+      for (const {url,response} of entries) await retained.put(url, response.clone());
     }
     await self.skipWaiting();
   })());
@@ -129,11 +146,41 @@ async function verifyUnknownGraph(directory) {
   return new Map(entries.map(entry => [entry.url, entry.response]));
 }
 
+// Old SRI-tagged pages retain their exact content-addressed pair; a stale
+// response from any cache is not a substitute for the selected generation.
+async function verifyAccountResponse(path, response) {
+  const match = immutableAccountPath.exec(path);
+  if (!match || !response || !response.ok || response.type !== "basic") return false;
+  const bytes = await response.clone().arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > 128 * 1024) return false;
+  const actual = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
+    .map(x => x.toString(16).padStart(2,"0")).join("");
+  return actual === match[1];
+}
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || !inScope(url)) return;
   const path = url.pathname.slice(scopeUrl.pathname.length);
+  if (!url.search && immutableAccountPath.test(path)) {
+    event.respondWith((async () => {
+      try {
+        let retained;
+        const candidates = [];
+        try { retained = await caches.open(ACCOUNT_CACHE); candidates.push(await retained.match(request)); } catch (_) {}
+        try { candidates.push(await (await caches.open(SHELL_CACHE)).match(request)); } catch (_) {}
+        for (const candidate of candidates) if (await verifyAccountResponse(path, candidate)) {
+          try { if (retained) await retained.put(request,candidate.clone()); } catch (_) {}
+          return candidate;
+        }
+        const response = await fetch(request, {cache:"reload", credentials:"same-origin"});
+        if (!(await verifyAccountResponse(path, response))) return Response.error();
+        try { if (retained) await retained.put(request,response.clone()); } catch (_) {}
+        return response;
+      } catch (_) { return Response.error(); }
+    })());
+    return;
+  }
   if (!url.search && /^javascripts\/practice-[0-9a-f]{64}\/abp-(?:local-state|practice-loader|practice|journeys)\.js$/.test(path)) {
     event.respondWith((async () => {
       try {

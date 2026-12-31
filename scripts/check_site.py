@@ -165,8 +165,16 @@ def main() -> int:
     favourites = (site / "favourites" / "index.html").read_text(encoding="utf-8")
     require('id="abp-favourites-page"' in favourites, "My Favourites application root is missing", errors)
     require('id="account"' in favourites, "My Favourites account section is missing", errors)
-    require("abp-firebase-config.js" in favourites, "Firebase configuration module is not loaded", errors)
-    require("abp-favourites.js" in favourites, "favourites module is not loaded", errors)
+    from firebase_fresh_release_contract import mode as fresh_account_mode, validate_site as validate_fresh_account
+    if fresh_account_mode():
+        try:
+            validate_fresh_account(site)
+        except (OSError, ValueError, KeyError) as error:
+            errors.append(f"Exact fresh account release contract: {error}")
+    else:
+        require("abp-firebase-config.js" in favourites, "Firebase configuration module is not loaded", errors)
+        require("abp-favourites.js" in favourites, "favourites module is not loaded", errors)
+        require(not re.search(r"firebase-account-(?:config|core)-[0-9a-f]{64}\.js", favourites), "Fresh Firebase entry must stay disabled without exact owner gate", errors)
 
     panchang = (site / "panchang" / "index.html").read_text(encoding="utf-8")
     require('data-panchang-view="full"' in panchang, "Full Panchang application root is missing", errors)
