@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and forty-one additional exact headings on 31 December 2026 (five, ten, thirteen, seven and six in five separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and forty-five additional exact headings on 31 December 2026 (five, ten, thirteen, seven, six and four in six separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,16 +16,16 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all forty-seven headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the forty-seven approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all fifty-one headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the fifty-one approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 62,
-    "reviewedPassages": 47,
-    "heldNumberedPassages": 15,
-    "outsideScopePassages": 483,
+    "reviewedScopePassages": 72,
+    "reviewedPassages": 51,
+    "heldNumberedPassages": 21,
+    "outsideScopePassages": 473,
     "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text."
   },
   "translations": {
@@ -690,6 +690,62 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=299",
       "editionNote": "Canonical 1.3.9; Thibaut’s numbered print 1.3.10, p. 169. Parenthetical identification with Brahman and supplied possessive/object are historical interpretive supplements. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-13": {
+      "sourceSha256": "4fb40856a56f068aa30a9578c8b291d910271fb35b1b982ae11b9b9fb1e86433",
+      "text": "The small (ether) (is Brahman) on account of the subsequent (arguments).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-14",
+      "historicalTextSha256": "ecb54d6bb28e4e30001cc116ea9c41b3f9dc51a9b4465f3b162b2c690a998b20",
+      "printedPages": [
+        174
+      ],
+      "sourceLeaves": [
+        304
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=304",
+      "editionNote": "Canonical 1.3.13; Thibaut’s numbered print 1.3.14, p. 174. The parenthetical ether, Brahman and arguments remain historical interpretive supplements. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-16": {
+      "sourceSha256": "c54fba93eb4b39493680811ba4737a30d6784e33f1497aef627ba8f31ab8d0d4",
+      "text": "And on account of the settled meaning.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-17",
+      "historicalTextSha256": "6b4fa6e7da0b0d77d76780fbd39001aacfc6005df1a69993b1a76c3bca5e2087",
+      "printedPages": [
+        182
+      ],
+      "sourceLeaves": [
+        312
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=312",
+      "editionNote": "Canonical 1.3.16; Thibaut’s numbered print 1.3.17, p. 182. The root expression refers to settled meaning. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-17": {
+      "sourceSha256": "143c7bf30667dc2254af08c5378bfff2330a88e7516c298ba7606583b6ac34f1",
+      "text": "If it be said that the other one (i.e. the individual soul) (is meant) on account of a reference to it (made in a complementary passage), (we say) no, on account of the impossibility.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-18",
+      "historicalTextSha256": "cd970aa95ac0c00df7b25700c7563a5f5595b7177c735f76614d2df22f4506f6",
+      "printedPages": [
+        182
+      ],
+      "sourceLeaves": [
+        312
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=312",
+      "editionNote": "Canonical 1.3.17; Thibaut’s numbered print 1.3.18, p. 182. The historical parentheses identify the individual soul and supply the complementary passage and speech context. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-3-19": {
+      "sourceSha256": "e0eb42b9c2137abd8c7d042fe3dc10c99f499197e63e9e91dcb2cb4281835eea",
+      "text": "And the reference (to the individual soul) has a different meaning.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-3-20",
+      "historicalTextSha256": "a127891e90ae8328f5c69635a1a7863dfa80b3748109d6260ddac2e1e470242e",
+      "printedPages": [
+        191
+      ],
+      "sourceLeaves": [
+        321
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=321",
+      "editionNote": "Canonical 1.3.19; Thibaut’s numbered print 1.3.20, p. 191. The historical parenthesis identifies the individual soul as the contextual reference. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {
@@ -707,6 +763,12 @@
     "brahma-sutra-1-3-3": "A single canonical passage is divided across two independently numbered printed headings; do not assemble them. No parallel text supplied.",
     "brahma-sutra-1-3-6": "Substantial doctrinal explanation in parentheses beyond wording of root passage. No parallel text supplied.",
     "brahma-sutra-1-3-7": "Printed heading adds interpretive identification of Brahman and vital air in deep sleep. No parallel text supplied.",
-    "brahma-sutra-1-3-10": "Printed heading expands the grammatical reference into an explicit highest-Lord doctrinal conclusion. No parallel text supplied."
+    "brahma-sutra-1-3-10": "Printed heading expands the grammatical reference into an explicit highest-Lord doctrinal conclusion. No parallel text supplied.",
+    "brahma-sutra-1-3-11": "Printed historical heading supplies Scripture as agent, the akshara as object and the specific Brahman comparison; the root only states exclusion of another nature. Hold for contextual review. No parallel text supplied.",
+    "brahma-sutra-1-3-12": "Heading adds an extended explicit highest-Self identification and the meditation on the highest person with Om, beyond the compact root designation. No parallel text supplied.",
+    "brahma-sutra-1-3-14": "Heading supplies extensive account of individual souls going into Brahman and interpretation of brahmaloka; do not render as a standalone root translation. No parallel text supplied.",
+    "brahma-sutra-1-3-15": "Heading explicitly concludes the small ether must be the Lord and adds reference to other scriptural passages; hold doctrinal supplementation. No parallel text supplied.",
+    "brahma-sutra-1-3-18": "Heading explicitly equates manifested nature with non-difference from Brahman and adds extended doctrinal framing; hold. No parallel text supplied.",
+    "brahma-sutra-1-3-20": "Heading supplies ether and an explicit objection that the Lord cannot be meant; substantive interpretive framing beyond compact root; hold. No parallel text supplied."
   }
 }

@@ -137,6 +137,17 @@ async function changeLanguage(p,test){
   }
   await ready(p,next);
   assert.equal(await p.evaluate(()=>localStorage.getItem("abp-language")),next,"language choice saved");
+  const installHints=await p.locator("[data-install-guidance],#hdc-install-announcement").evaluateAll(nodes=>nodes.map(node=>({
+    lang:node.getAttribute("lang"),translate:node.getAttribute("translate"),text:node.textContent,
+    live:node.getAttribute("aria-live"),role:node.getAttribute("role")
+  })));
+  assert.equal(installHints.length,2,"both existing installation status surfaces retained");
+  for(const hint of installHints){
+    assert.equal(hint.lang,"en","authored English installation status never inherits chosen UI language");
+    assert.equal(hint.translate,"no");
+    assert.equal(hint.text,"Installation is not available here yet. Use your browser's Install or Add to Home Screen menu where supported.");
+  }
+  assert.equal(installHints.filter(hint=>hint.live==="polite"&&hint.role==="status").length,1,"one existing live announcement");
   await geometry(p,{...test,lang:next});
 }
 async function actions(p,test){

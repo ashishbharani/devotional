@@ -25,6 +25,54 @@ function shardContract(j, shard) {
     (j.match(/\bif:/g)||[]).length===1 &&
     j.includes('receipt: ${{ steps.receipt.outputs.receipt }}');
 }
+// The optional export is exclusively post-witness. Exact text is intentionally
+// pinned here: an optional error must never weaken any required release step.
+const nonaudioClock = [
+  "      - name: Record optional non-audio export time budget",
+  "        id: nonaudio_clock",
+  "        if: github.ref == 'refs/heads/main'",
+  "        run: echo \"started=$(date +%s)\" >> \"$GITHUB_OUTPUT\" || true"
+].join('\n') + '\n';
+const nonaudioTail = [
+  "      - name: Prepare optional non-audio technical staging artifact",
+  "        id: nonaudio_export",
+  "        if: github.ref == 'refs/heads/main'",
+  "        continue-on-error: true",
+  "        timeout-minutes: 5",
+  "        env:",
+  "          EXPORT_STARTED: ${{ steps.nonaudio_clock.outputs.started }}",
+  "        run: |",
+  "          if [[ ! \"$EXPORT_STARTED\" =~ ^[0-9]+$ ]] || (( $(date +%s) - EXPORT_STARTED > 420 )); then",
+  "            echo \"::warning::Non-audio staging export held: insufficient optional package time budget.\"",
+  "            echo \"ready=false\" >> \"$GITHUB_OUTPUT\"",
+  "            exit 0",
+  "          fi",
+  "          python -m unittest discover -s scripts -p test_nonaudio_export.py -v",
+  "          python scripts/export_nonaudio.py --site site --manifest \"$RUNNER_TEMP/qualified-site/manifest.json\" --output \"$RUNNER_TEMP/nonaudio-export\"",
+  "          echo \"ready=true\" >> \"$GITHUB_OUTPUT\"",
+  "      - name: Retain optional verified non-audio technical staging artifact",
+  "        id: nonaudio_upload",
+  "        if: github.ref == 'refs/heads/main' && steps.nonaudio_export.outcome == 'success' && steps.nonaudio_export.outputs.ready == 'true'",
+  "        continue-on-error: true",
+  "        timeout-minutes: 5",
+  "        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4",
+  "        with:",
+  "          name: nonaudio-technical-staging-${{ github.sha }}-${{ github.run_attempt }}",
+  "          path: ${{ runner.temp }}/nonaudio-export",
+  "          compression-level: 0",
+  "          if-no-files-found: error",
+  "          retention-days: 1",
+  "      - name: Report optional non-audio export hold",
+  "        if: github.ref == 'refs/heads/main' && (steps.nonaudio_export.outcome != 'success' || steps.nonaudio_export.outputs.ready != 'true' || steps.nonaudio_upload.outcome != 'success')",
+  "        run: echo \"::warning::Non-audio technical staging export held; no private preview is authorized by this result.\""
+].join('\n') + '\n';
+function requiredPackage(pack) {
+  if (!pack.endsWith(nonaudioTail) ||
+      !pack.includes('    steps:\n' + nonaudioClock + '      - uses: actions/checkout@') ||
+      pack.indexOf(nonaudioClock) !== pack.lastIndexOf(nonaudioClock)) return '';
+  return pack.slice(0, -nonaudioTail.length).replace(nonaudioClock, '');
+}
+
 function contract(s, shared) {
   const deploy = job(s, 'deploy');
   const verify = job(s, 'verify-public');
@@ -34,7 +82,7 @@ function contract(s, shared) {
   const a = job(shared, 'shard-a');
   const b = job(shared, 'shard-b');
   const c = job(shared, 'shard-c');
-  const pack = job(shared, 'package');
+  const pack = requiredPackage(job(shared, 'package'));
   return /(?:^|\n)concurrency:\n  group: pages\n(?:  #[^\n]*\n)*  cancel-in-progress: false\n/.test(s) &&
     deploy.includes("    if: github.ref == 'refs/heads/main'\n") &&
     deploy.includes("    needs: [base-grade, build]\n") &&
@@ -87,6 +135,15 @@ function networkProbeContract(publicBoundary, festival) {
 }
 
 const mutations = [
+  ['shared','      - name: Prove packaging input identical to tested immutable build\n', '      - name: Prove packaging input identical to tested immutable build\n        continue-on-error: true\n'],
+  ['shared','      - name: Upload same-run verification evidence\n', '      - name: Upload same-run verification evidence\n        continue-on-error: true\n'],
+  ['shared', nonaudioTail, ''],
+  ['shared', "        id: nonaudio_export\n        if: github.ref == 'refs/heads/main'", "        id: nonaudio_export\n        if: always()"],
+  ['shared', "steps.nonaudio_export.outputs.ready == 'true'", "steps.nonaudio_export.outcome != 'cancelled'"],
+  ['shared', 'name: nonaudio-technical-staging-${{ github.sha }}-${{ github.run_attempt }}', 'name: github-pages-${{ github.sha }}-${{ github.run_attempt }}'],
+  ['shared', 'path: ${{ runner.temp }}/nonaudio-export', 'path: site'],
+  ['shared', 'EXPORT_STARTED: ${{ steps.nonaudio_clock.outputs.started }}', 'GH_TOKEN: ${{ github.token }}'],
+  ['shared', 'python scripts/export_nonaudio.py --site site', 'cat site/assets/reader-audio/gita-chapter-1-hebbar.mp3; python scripts/export_nonaudio.py --site site'],
   ['deploy','cancel-in-progress: false', 'cancel-in-progress: true'],
   ['deploy',"if: github.ref == 'refs/heads/main'", "if: always()"],
   ['deploy','needs: [base-grade, build]', 'needs: build'],
@@ -134,6 +191,10 @@ for (const [scope, source, changed] of mutations) {
   const altered = text.replace(source, changed);
   assert(!contract(scope === 'deploy' ? altered : workflow, scope === 'shared' ? altered : shared), 'Unsafe workflow mutation accepted: ' + source);
 }
+const movedExport = shared.slice(0, -nonaudioTail.length).replace(
+  '      - name: Capture exact release witnesses\n',
+  nonaudioTail + '      - name: Capture exact release witnesses\n');
+assert(!contract(workflow, movedExport), 'Optional export before qualification was accepted');
 console.log('PASS Pages release sequencing, fail-closed immutable sharding, guarded artifact contract and '+mutations.length+' negative fixtures');
 
 const publicBoundary = readFileSync(new URL('../.github/workflows/public-boundary.yml', import.meta.url), 'utf8');

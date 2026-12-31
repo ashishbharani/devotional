@@ -41,8 +41,8 @@ This is an engineering target, not a certification of every page, browser, assis
 
 Responsive design targets Safari (iPhone / iPad) and Chrome (Android phones & tablets). Scoped automated checks do not certify physical devices.
 
-* **Phones** – every work becomes a card; empty "—" fields are hidden; the seven footer buttons become a
-  thumb-friendly grid; the long "jump to form" list folds into a *Jump to a form* button.
+* **Phones** – every work becomes a card; empty "—" fields are hidden; the six main navigation destinations appear in a
+  thumb-friendly bottom taskbar; the long "jump to form" list folds into a *Jump to a form* button.
 * **Tablets** (iPad portrait, Android tablets, phones in landscape) – two cards per row; full table from
   ~960 px up (iPad landscape, desktops) with a sticky column header.
 * **Fast on mobile** – sections with more than ~250 works are split into numbered pages (a form that spans
