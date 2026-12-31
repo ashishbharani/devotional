@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify exact release checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -44,19 +44,21 @@ jobs:
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = 412193c05621bdec476d66fefd1da97c47cc4f84
           test "$(git rev-list --parents -n1 HEAD | awk '{print NF}')" = 2
-          test "$(git rev-parse HEAD^)" = 412193c05621bdec476d66fefd1da97c47cc4f84
-          test "$(git rev-parse HEAD^1^{tree})" = 6092c37d038ea2530b3f680deb1fa372e6804295
-          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/phase2-season-342-integrated.yml docs/assets/panchang/hero-season-state.mjs docs/javascripts/hdc-cinematic-review.js docs/javascripts/hdc-seasonal-layer.mjs docs/stylesheets/hdc-seasonal-layer.css scripts/install_living_light.py templates/living-light/index.html scripts/test_hero_season_layer.mjs scripts/test_phase2_season_inventory.py scripts/test_phase2_season_visual_browser.mjs scripts/geocoder_stable_chromium_tools.py | sort)"
-          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 8
-          test "$(git diff --diff-filter=M --name-only HEAD^ HEAD | wc -l)" = 3
+          test "$(git rev-parse HEAD^)" = 98b0aed72447234610d42c45aa1e80cd501ea9a8
+          test "$(git rev-parse HEAD~2)" = 412193c05621bdec476d66fefd1da97c47cc4f84
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/phase2-season-342-integrated.yml scripts/test_phase2_season_inventory.py templates/living-light/index.html | sort)"
+          test "$(git rev-parse HEAD~2^{tree})" = 6092c37d038ea2530b3f680deb1fa372e6804295
+          test "$(git diff --name-only HEAD~2 HEAD | sort)" = "$(printf '%s\n' .github/workflows/phase2-season-342-integrated.yml docs/assets/panchang/hero-season-state.mjs docs/javascripts/hdc-cinematic-review.js docs/javascripts/hdc-seasonal-layer.mjs docs/stylesheets/hdc-seasonal-layer.css scripts/install_living_light.py templates/living-light/index.html scripts/test_hero_season_layer.mjs scripts/test_phase2_season_inventory.py scripts/test_phase2_season_visual_browser.mjs scripts/geocoder_stable_chromium_tools.py | sort)"
+          test "$(git diff --diff-filter=A --name-only HEAD~2 HEAD | wc -l)" = 8
+          test "$(git diff --diff-filter=M --name-only HEAD~2 HEAD | wc -l)" = 3
           test "$(git hash-object docs/assets/panchang/hero-season-state.mjs)" = 8f4df6993ac5e58e446e4e0ae6eaafec7cf65139
           test "$(git hash-object docs/javascripts/hdc-cinematic-review.js)" = df7ebacfee1b332d8845db072beb4f9d0947c230
           test "$(git hash-object docs/javascripts/hdc-seasonal-layer.mjs)" = e505796547c330f0d26fd58ac8e5129d0de7c4b7
           test "$(git hash-object docs/stylesheets/hdc-seasonal-layer.css)" = 4241b338949790ba3acf47b066f8d5a2134cbb1d
           test "$(git hash-object scripts/install_living_light.py)" = db9e303ed86adf2be15f646ad2735671d8117a65
-          test "$(git hash-object templates/living-light/index.html)" = 5b2d84ca4dbf0747185c078ccb73267599adff59
+          test "$(git hash-object templates/living-light/index.html)" = 225582ff000495ab2cf4ebc3f5d8c1851c54cb34
           test "$(git hash-object scripts/test_hero_season_layer.mjs)" = 0b7bf6c0cb6c60a0724702c39f98ce4d7ff2f432
-          test "$(git hash-object scripts/test_phase2_season_inventory.py)" = 4345dee249a77897c81b40d7aa0ef548990e2e46
+          test "$(git hash-object scripts/test_phase2_season_inventory.py)" = e529bdc6ebabc8282b49777da1a84069b381c965
           test "$(git hash-object scripts/test_phase2_season_visual_browser.mjs)" = 7b853f3ae08dce9a5d6a03d1f563b14738c2a0aa
           test "$(git hash-object scripts/geocoder_stable_chromium_tools.py)" = ec3909fb31a37f0ced850ca0a36b1158b7b96e72
           test "$(git hash-object docs/stylesheets/hdc-home-room-cohesion.css)" = 4d59fc5448f5da83c31756625f75d4cff5fb7bde

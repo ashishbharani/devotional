@@ -8,6 +8,7 @@ MANIFEST="87f50beb4b0ef3c8f585634bb66e5384e8149cd89b10256f7f9b64d97584e5be"
 NEW={"assets/panchang/hero-season-state.mjs","javascripts/hdc-seasonal-layer.mjs","stylesheets/hdc-seasonal-layer.css"}
 STATIC_PINS={"assets/panchang/hero-season-state.mjs":"8f4df6993ac5e58e446e4e0ae6eaafec7cf65139","javascripts/hdc-seasonal-layer.mjs":"e505796547c330f0d26fd58ac8e5129d0de7c4b7","stylesheets/hdc-seasonal-layer.css":"4241b338949790ba3acf47b066f8d5a2134cbb1d","javascripts/hdc-cinematic-review.js":"df7ebacfee1b332d8845db072beb4f9d0947c230","stylesheets/hdc-home-room-cohesion.css":"4d59fc5448f5da83c31756625f75d4cff5fb7bde","javascripts/hdc-home-hero-motion.js":"ed1dc1cb31188c789fc0968356f0fa33de5c6524"}
 CHANGED_STATIC={"javascripts/hdc-cinematic-review.js"}
+HOME_COMMENT_REMOVALS=(b"/* One continuous canvas: the image uses its original aspect ratio. Only lighting overlaps. */",b"/* One shared frame and quiet wayfinding, without putting artwork behind reading. */")
 HOME_ADDITION=b"<link rel=stylesheet href=stylesheets/hdc-seasonal-layer.css><script type=module src=javascripts/hdc-seasonal-layer.mjs></script>"
 class HTML(HTMLParser):
  def __init__(self):
@@ -77,6 +78,9 @@ def main():
    if path=="index.html":
     assert HOME_ADDITION not in original and result.count(HOME_ADDITION)==1,path
     result=result.replace(HOME_ADDITION,b"",1)
+    for comment in HOME_COMMENT_REMOVALS:
+     assert expected.count(comment)==1 and comment not in result,path
+     expected=expected.replace(comment,b"",1)
    assert expected==result,path+" unexpected HTML byte change"
   elif path not in CHANGED_STATIC and path!="sw.js":
    assert before[path]==after[path],path

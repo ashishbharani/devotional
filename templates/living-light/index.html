@@ -267,7 +267,7 @@ html[data-tone] .gallery.panorama{display:grid;grid-template-columns:minmax(0,1f
 .gallery.panorama::after{background:linear-gradient(var(--scene) 0%,rgba(var(--scene-rgb),.87) 52%,transparent 76%)}
 .gallery.panorama .scene-wash{opacity:.28}
 }
-/* One continuous canvas: the image uses its original aspect ratio. Only lighting overlaps. */
+
 html[data-tone] .gallery.panorama {gap:0; min-height:clamp(31rem,48.4vw,44rem)}
 html[data-tone] .gallery.panorama .scene-wash {opacity:.31; filter:blur(35px) saturate(.75)}
 html[data-light] .gallery.panorama .scene-wash {opacity:.16}
@@ -458,7 +458,7 @@ background:linear-gradient(to bottom,transparent 51%,rgba(var(--scene-rgb),.17) 
 }
 #darshan .temple-shot::after{background:linear-gradient(to bottom,transparent 76%,#12274235 84%,#122742c7 94%,#122742)}
 }
-/* One shared frame and quiet wayfinding, without putting artwork behind reading. */
+
 .room-way{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.26rem .8rem;margin:0 0 .65rem;padding:.26rem .65rem;border-radius:.65rem;border:1px solid #7894b5;background:#162f51;color:#e8f1fc;min-width:0}
 .room-way a,.room-way span{font-size:.85rem}
 .room-way a{display:inline-flex;align-items:center;min-height:44px;padding:0 .27rem;color:inherit;text-underline-offset:.22em}
