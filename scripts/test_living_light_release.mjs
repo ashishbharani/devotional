@@ -837,7 +837,9 @@ try {
     });
     const baseline=await shrinePixels();
     await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-neutral.png"});
-    await bell.evaluate(()=>{document.documentElement.removeAttribute("data-still");document.documentElement.removeAttribute("data-gentle-motion");ringOriginalBell();});
+    await bell.evaluate(()=>{document.documentElement.removeAttribute("data-still");document.documentElement.removeAttribute("data-gentle-motion");});
+    await bell.waitForFunction(()=>{const button=document.getElementById("temple-bell");return button?.dataset.bellPreparation==="ready"&&!button.disabled&&!button.hasAttribute("aria-busy");});
+    await bell.evaluate(()=>ringOriginalBell());
     await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return getComputedStyle(c).visibility==="visible"&&c.dataset.swing?.split(",").length===4;});
     const frame=await canvas.evaluate(c=>{
       const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
@@ -854,7 +856,9 @@ try {
     await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-restored.png"});
     await bell.evaluate(()=>{document.documentElement.setAttribute("data-still","");ringOriginalBell();});
     assert.equal(await canvas.evaluate(c=>getComputedStyle(c).visibility),"hidden","still mode has no motion");
-    await bell.evaluate(()=>{document.documentElement.removeAttribute("data-still");ringOriginalBell();});
+    await bell.evaluate(()=>document.documentElement.removeAttribute("data-still"));
+    await bell.waitForFunction(()=>{const button=document.getElementById("temple-bell");return button?.dataset.bellPreparation==="ready"&&!button.disabled&&!button.hasAttribute("aria-busy");});
+    await bell.evaluate(()=>ringOriginalBell());
     await bell.waitForFunction(()=>document.querySelector("#original-bell")?.dataset.swing);
     await bell.locator('.tabs a[href="#find"]').click();
     await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return !c.dataset.swing&&getComputedStyle(c).visibility==="hidden";});
