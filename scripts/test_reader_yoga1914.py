@@ -27,7 +27,7 @@ assert not metadata_findings(pack)
 index,assets=rt.collect(books);key="assets/reader-translations/patanjali-yoga-sutras/en.json"
 assert json.loads(assets[key])==pack
 assert index["books"][book["id"]]["languages"]["en"]["reviewedPassages"]==165
-assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1375
+assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1380
 assert coverage_for_book(book,pages(book))["state"]=="unavailable"
 pg=pages(book);body="".join(render(book,p,pg,{"en":pack}) for p in pg)
 assert body.count("James Haughton Woods, 1914 · historical English translation")==330
@@ -73,4 +73,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Yoga: 165 exact approved correspondences, 30 original-only holds, 34 editorial groups excluded, explicit edition note, 2.55 ambiguity, 11 tamper cases, both render modes, no audio, disabled gate and 1375 aggregate.")
+print("PASS Yoga: 165 exact approved correspondences, 30 original-only holds, 34 editorial groups excluded, explicit edition note, 2.55 ambiguity, 11 tamper cases, both render modes, no audio, disabled gate and 1380 aggregate.")
