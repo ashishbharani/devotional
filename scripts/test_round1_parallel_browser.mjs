@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:13},(_,i)=>'1-1-'+(i+13))];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -129,24 +129,38 @@ try {
    "1-1-10":["1-1-9", 59, "On account of (the individual Soul) going to the Self (the Self cannot be the pradhâna)."],
    "1-1-11":["1-1-10", 60, "On account of the uniformity of view (of the Vedânta-texts, Brahman is to be considered the cause)."],
    "1-1-12":["1-1-11", 61, "And because it is directly stated in Scripture (therefore the all-knowing Brahman is the cause of the world)."],
+   "1-1-13":["1-1-12", 64, "(The Self) consisting of bliss (is the highest Self) on account of the repetition (of the word ‘bliss,’ as denoting the highest Self)."],
+   "1-1-14":["1-1-13", [66, 67], "If (it be objected that the term ânandamaya, consisting of bliss, can) not (denote the highest Self) on account of its being a word denoting a modification (or product); (we declare the objection to be) not (valid) on account of abundance, (the idea of which may be expressed by the affix maya.)"],
+   "1-1-15":["1-1-14", 67, "And because he is declared to be the cause of it, (i.e. of bliss; therefore maya is to be taken as denoting abundance.)"],
+   "1-1-16":["1-1-15", [67, 68], "Moreover (the ânandamaya is Brahman because) the same (Brahman) which had been referred to in the mantra is sung, (i.e. proclaimed in the Brâhmaṇa passage as the ânandamaya.)"],
+   "1-1-17":["1-1-16", 69, "(The Self consisting of bliss is the highest Self,) not the other (i.e. the individual Soul), on account of the impossibility (of the latter assumption)."],
+   "1-1-18":["1-1-17", 69, "And on account of the declaration of the difference (of the two, the ânandamaya cannot be the transmigrating soul)."],
+   "1-1-19":["1-1-18", 70, "And on account of desire (being mentioned as belonging to the ânandamaya) no regard is to be had to what is inferred, (i.e. to the pradhâna inferred by the Sâṅkhyas.)"],
+   "1-1-20":["1-1-19", 71, "And, moreover, it (i.e. Scripture) teaches the joining of this (i.e. the individual soul) with that, (i.e. the Self consisting of bliss), on that (being fully known)."],
+   "1-1-21":["1-1-20", 77, "The one within (the sun and the eye) (is the highest Lord), on account of his qualities being declared."],
+   "1-1-22":["1-1-21", 81, "And there is another one (i.e. the Lord who is different from the individual souls animating the sun, &c.), on account of the declaration of distinction."],
+   "1-1-23":["1-1-22", 81, "The âkâśa, i.e. ether (is Brahman) on account of characteristic marks (of the latter being mentioned)."],
+   "1-1-24":["1-1-23", 84, "For the same reason breath (is Brahman)."],
+   "1-1-25":["1-1-24", 87, "The ‘light’ (is Brahman), on account of the mention of feet (in a passage which is connected with the passage about the light)."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
   assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9')]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,21);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,34);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
    assert.equal(u.historicalPassageId,'brahma-sutra-thibaut-1890-'+historical);
-   assert.deepEqual(u.printedPages,[page]);
-   assert.deepEqual(u.sourceLeaves,[page+130]);
-   assert.equal(u.sourceURL,brahmaPack.edition.sourceURL+'#page='+(page+130));
+   const pages=Array.isArray(page)?page:[page];
+   assert.deepEqual(u.printedPages,pages);
+   assert.deepEqual(u.sourceLeaves,pages.map(p=>p+130));
+   assert.equal(u.sourceURL,brahmaPack.edition.sourceURL+'#page='+(pages[0]+130));
    assert(u.editionNote.includes(suffix.replaceAll('-','.')));
    assert(u.editionNote.includes(historical.replaceAll('-','.')));
   }
   for(const [route,selected,held] of [
    ['chapter-2/',[...brahmaSelected,17,24].map(n=>'1-2-'+n),[...brahmaHeld,18,19,20,21,22,23,25].map(n=>'1-2-'+n)],
-   ['chapter-1/',[1,2,3,4,5,6,7,8,10,11,12].map(n=>'1-1-'+n),['1-1-9',...Array.from({length:13},(_,i)=>'1-1-'+(i+13))]],
+   ['chapter-1/',[1,2,3,4,5,6,7,8,10,11,12,...Array.from({length:13},(_,i)=>i+13)].map(n=>'1-1-'+n),['1-1-9']],
    ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
@@ -187,7 +201,7 @@ try {
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  console.log('PASS '+width+'px actual Brahma Sutra: twenty-one headings across three routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: thirty-four headings across three routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
