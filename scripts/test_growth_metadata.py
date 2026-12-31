@@ -55,15 +55,38 @@ class FormBoundary(HTMLParser):
         super().__init__()
         self.page_url, self.policies, self.actions, self.event_attributes = page_url, [], [], []
         self.executable_seen, self.early = False, False
+        self.prefix, self.refreshes = [], []
+        self.legacy_head_open = True
+
+    def handle_data(self, data):
+        if data.strip():
+            if not self.policies:
+                self.prefix.append("#text")
+            self.legacy_head_open = False
+
+    def handle_endtag(self, tag):
+        if not self.policies:
+            self.prefix.append("/" + tag)
+        self.legacy_head_open = False
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
+        if not self.policies:
+            self.prefix.append(tag)
+        if tag not in ("html", "meta"):
+            self.legacy_head_open = False
+        if tag == "meta" and any(key == "http-equiv" and (value or "").lower() == "refresh" for key, value in pairs):
+            self.refreshes.append((attrs.get("content", ""), self.legacy_head_open and sum(key == "http-equiv" for key, _ in pairs) == 1 and sum(key == "content" for key, _ in pairs) == 1))
         if tag == "meta" and any(key == "http-equiv" and (value or "").lower() == "content-security-policy" for key, value in pairs):
             # Browser parsing retains the first duplicate; dict(pairs) does not.
             assert sum(key == "http-equiv" for key, _ in pairs) == 1
             assert sum(key == "content" for key, _ in pairs) == 1
             self.policies.append(attrs.get("content", ""))
-            self.early = not self.executable_seen
+            # Restrict the approved early policy to an unambiguous HTML head.
+            # Current full documents have an explicit head; the exact legacy
+            # compatibility redirect alone uses a valid omitted head.
+            head_prefix = ["html"] if self.page_url == REDIRECT_URL else ["html", "head"]
+            self.early = not self.executable_seen and self.prefix[:len(head_prefix)] == head_prefix and all(tag == "meta" for tag in self.prefix[len(head_prefix):])
         if tag == "script" and (attrs.get("type") or "").lower() not in ("application/json", "application/ld+json"):
             self.executable_seen = True
         self.event_attributes.extend(key for key, _ in pairs if re.fullmatch(r"on[a-z][a-z0-9]*", key, re.I))
@@ -81,6 +104,7 @@ def assert_form_boundary(text, page_url):
     assert not check.event_attributes, (page_url, "executable event attributes not permitted")
     if page_url == REDIRECT_URL:
         assert not check.executable_seen and not check.actions, (page_url, "legacy redirect must remain inert")
+        assert check.refreshes == [("0;url=./tools/", True)], (page_url, "one exact early legacy refresh required")
     origin = urlsplit(BASE)
     for action in check.actions:
         parsed = urlsplit(urljoin(page_url, action))
@@ -89,35 +113,55 @@ def assert_form_boundary(text, page_url):
 
 
 def validate_form_fixture():
-    meta = f'<meta http-equiv=Content-Security-Policy content="{COMMON_CSP}">'
-    redirect_meta = f'<meta http-equiv=Content-Security-Policy content="{REDIRECT_CSP}">'
-    assert assert_form_boundary(redirect_meta + '<meta http-equiv="refresh" content="0;url=./tools/"><p><a href="./tools/">Open tools</a></p>', REDIRECT_URL) == 0
-    assert assert_form_boundary(meta + '<form action="../find/"><button formaction="?w=Rama">Search</button></form>', BASE + "tools/") == 2
-    for html in [meta + '<form action="https://example.invalid/"></form>', meta + '<form><button formaction="//example.invalid/">Go</button></form>', meta + '<form action="javascript:example"></form>', meta + meta, '<script>void 0</script>' + meta]:
+    policy = f'<meta http-equiv=Content-Security-Policy content="{COMMON_CSP}">'
+    meta = '<!doctype html><html><head>' + policy + '</head>'
+    redirect_meta = f'<!doctype html><html><meta http-equiv=Content-Security-Policy content="{REDIRECT_CSP}">'
+    redirect_refresh = '<meta http-equiv="refresh" content="0;url=./tools/">'
+    redirect_valid = redirect_meta + redirect_refresh + '<p><a href="./tools/">Open tools</a></p></html>'
+    assert assert_form_boundary(redirect_valid, REDIRECT_URL) == 0
+    assert assert_form_boundary(meta + '<body><form action="../find/"><button formaction="?w=Rama">Search</button></form></body></html>', BASE + "tools/") == 2
+    for html in [meta + '<form action="https://example.invalid/"></form>', meta + '<form><button formaction="//example.invalid/">Go</button></form>', meta + '<form action="javascript:example"></form>', meta.replace("</head>", policy + "</head>"), meta.replace(policy, "<script>void 0</script>" + policy)]:
         try:
             assert_form_boundary(html, BASE)
         except AssertionError:
             continue
         raise AssertionError("form-boundary negative fixture incorrectly accepted")
+    old_policy = meta.replace(COMMON_CSP, REDIRECT_CSP)
     extra_negatives = [
-        (BASE, redirect_meta),
-        (RECITATION_URL, redirect_meta),
-        (BASE + "about/", redirect_meta),
-        (BASE + "full-site-tools.html/extra", redirect_meta),
-        (REDIRECT_URL, meta),
-        (REDIRECT_URL, redirect_meta + '<script>void 0</script>'),
-        (REDIRECT_URL, redirect_meta + '<form action="./tools/"></form>'),
+        (BASE, old_policy),
+        (RECITATION_URL, old_policy),
+        (BASE + "about/", old_policy),
+        (BASE + "full-site-tools.html/extra", old_policy),
+        (REDIRECT_URL, redirect_valid.replace(REDIRECT_CSP, COMMON_CSP)),
+        (REDIRECT_URL, redirect_valid.replace("</html>", "<script>void 0</script></html>")),
+        (REDIRECT_URL, redirect_valid.replace("</html>", '<form action="./tools/"></form></html>')),
         (BASE, meta.replace("script-src-attr 'none'", "script-src-attr 'unsafe-inline'")),
         (BASE, meta + '<button onclick="void 0">Open</button>'),
         (BASE, meta + '<img src="missing.png" ONERROR="void 0">'),
     ]
+    # A correct literal outside the active head is not browser enforcement.
+    misplaced_negatives = [
+        (BASE, '<!doctype html><html><head><title>Example</title></head><body>' + policy + '</body></html>'),
+        (BASE, meta.replace(policy, "<template>" + policy + "</template>")),
+        (BASE, meta.replace(policy, "<title>" + policy + "</title>")),
+        (BASE, meta.replace(policy, "<p>Body begins" + policy + "</p>")),
+        (BASE, meta.replace("<head>", "")),
+        (REDIRECT_URL, redirect_valid.replace(redirect_refresh, "")),
+        (REDIRECT_URL, redirect_valid.replace("0;url=./tools/", "0;url=https://example.invalid/")),
+        (REDIRECT_URL, redirect_valid.replace("0;url=./tools/", "0;url=./find/")),
+        (REDIRECT_URL, redirect_valid.replace(redirect_refresh, redirect_refresh + redirect_refresh)),
+        (REDIRECT_URL, redirect_valid.replace(redirect_refresh, "<body>" + redirect_refresh)),
+        (REDIRECT_URL, redirect_valid.replace('content="0;url=./tools/"', 'content="0;url=https://example.invalid/" content="0;url=./tools/"')),
+    ]
+    extra_negatives.extend(misplaced_negatives)
     for url, html in extra_negatives:
         try:
             assert_form_boundary(html, url)
         except AssertionError:
             continue
         raise AssertionError("attribute-policy or redirect negative fixture incorrectly accepted")
-    strong_meta = f'<meta http-equiv="Content-Security-Policy" content="{RECITATION_CSP}">'
+    strong_policy = f'<meta http-equiv="Content-Security-Policy" content="{RECITATION_CSP}">'
+    strong_meta = '<!doctype html><html><head>' + strong_policy + '</head>'
     # A stronger policy is permitted only at the exact reviewed standalone URL.
     assert assert_form_boundary(strong_meta + '<form action="?practice=1"></form>', RECITATION_URL) == 1
     strict_negatives = [
@@ -132,9 +176,9 @@ def validate_form_fixture():
         (RECITATION_URL, strong_meta.replace("form-action 'self'", "form-action https://example.invalid")),
         (RECITATION_URL, strong_meta.replace("default-src 'none';", "default-src 'none'; script-src *;")),
         (RECITATION_URL, strong_meta.replace("1CS1cj2U", "2CS1cj2U")),
-        (RECITATION_URL, strong_meta + strong_meta),
-        (RECITATION_URL, '<script type="application/ecmascript">void 0</script>' + strong_meta),
-        (RECITATION_URL, '<script type="importmap">{}</script>' + strong_meta),
+        (RECITATION_URL, strong_meta.replace("</head>", strong_policy + "</head>")),
+        (RECITATION_URL, strong_meta.replace(strong_policy, '<script type="application/ecmascript">void 0</script>' + strong_policy)),
+        (RECITATION_URL, strong_meta.replace(strong_policy, '<script type="importmap">{}</script>' + strong_policy)),
         (RECITATION_URL, strong_meta.replace('content="', 'content="script-src *" content="', 1)),
         (RECITATION_URL, strong_meta.replace('http-equiv="Content-Security-Policy"', 'http-equiv="refresh" http-equiv="Content-Security-Policy"')),
         (RECITATION_URL, strong_meta + '<form action="https://example.invalid/"></form>'),

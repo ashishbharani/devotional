@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and fifteen additional exact headings on 31 December 2026 (five in the earlier batch and ten in the later batch), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and twenty-eight additional exact headings on 31 December 2026 (five, ten and thirteen in three separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,17 +16,17 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all twenty-one headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the twenty-one approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all thirty-four headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the thirty-four approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 32,
-    "reviewedPassages": 21,
+    "reviewedScopePassages": 45,
+    "reviewedPassages": 34,
     "heldNumberedPassages": 11,
-    "outsideScopePassages": 513,
-    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps are not silently reindexed. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it."
+    "outsideScopePassages": 500,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps are not silently reindexed. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text."
   },
   "translations": {
     "brahma-sutra-1-2-2": {
@@ -322,6 +322,192 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=191",
       "editionNote": "Canonical 1.1.12 corresponds to Thibaut’s printed 1.1.11. Complete numbered heading; commentary excluded. Canonical 1.1.9 remains held and is not renumbered. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-13": {
+      "sourceSha256": "b43a21058b6ce8000617a51e5f674f382e8890dddca3a235f83eaa2a6fe42722",
+      "text": "(The Self) consisting of bliss (is the highest Self) on account of the repetition (of the word ‘bliss,’ as denoting the highest Self).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-12",
+      "historicalTextSha256": "edecacbd3608fc473a228bcc894cd3a90ebfbebd399116ed0e81ab91c820ccb2",
+      "printedPages": [
+        64
+      ],
+      "sourceLeaves": [
+        194
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=194",
+      "editionNote": "Canonical 1.1.13 corresponds to Thibaut’s printed 1.1.12. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-14": {
+      "sourceSha256": "fcca387196bbe2384c245cbd45d71c17898d46e6cc9deb112de256c5a7b3fa25",
+      "text": "If (it be objected that the term ânandamaya, consisting of bliss, can) not (denote the highest Self) on account of its being a word denoting a modification (or product); (we declare the objection to be) not (valid) on account of abundance, (the idea of which may be expressed by the affix maya.)",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-13",
+      "historicalTextSha256": "0de71e7792a7a01b4e34ecead72cee6999bd4f7e5b1d74944de4be039678d39f",
+      "printedPages": [
+        66,
+        67
+      ],
+      "sourceLeaves": [
+        196,
+        197
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=196",
+      "editionNote": "Canonical 1.1.14 corresponds to Thibaut’s printed 1.1.13. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-15": {
+      "sourceSha256": "d22b03405cd23ad2d093a78fb7780cd54f95dce177eb2fde6432cc4f5e7fc1ef",
+      "text": "And because he is declared to be the cause of it, (i.e. of bliss; therefore maya is to be taken as denoting abundance.)",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-14",
+      "historicalTextSha256": "76aaa685525fbbdc1cbfe62a80157bf0b054e5d88df14aa3d8ba15b76964ab9d",
+      "printedPages": [
+        67
+      ],
+      "sourceLeaves": [
+        197
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=197",
+      "editionNote": "Canonical 1.1.15 corresponds to Thibaut’s printed 1.1.14. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-16": {
+      "sourceSha256": "095707f7800b1ae39156bbf564333c354734f7b15bd3c60d9c5e616d440b40f9",
+      "text": "Moreover (the ânandamaya is Brahman because) the same (Brahman) which had been referred to in the mantra is sung, (i.e. proclaimed in the Brâhmaṇa passage as the ânandamaya.)",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-15",
+      "historicalTextSha256": "ccf50ba896db4a6857953bd7eb35d0200f7a85e337e7a6e56808607e93512683",
+      "printedPages": [
+        67,
+        68
+      ],
+      "sourceLeaves": [
+        197,
+        198
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=197",
+      "editionNote": "Canonical 1.1.16 corresponds to Thibaut’s printed 1.1.15. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-17": {
+      "sourceSha256": "7ebba34d7a9259968662397076cc15091a94776274080124d732cec3c7130447",
+      "text": "(The Self consisting of bliss is the highest Self,) not the other (i.e. the individual Soul), on account of the impossibility (of the latter assumption).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-16",
+      "historicalTextSha256": "d93a2a3e45b3524e9ef8d7e8fc16c25181ff4467832219e3e9ae82f5da1d38e1",
+      "printedPages": [
+        69
+      ],
+      "sourceLeaves": [
+        199
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=199",
+      "editionNote": "Canonical 1.1.17 corresponds to Thibaut’s printed 1.1.16. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-18": {
+      "sourceSha256": "e2c4b6ac2462339734d79ddf8ed5cc30460c3c7b6ffde1ecc8af6d6814262ee7",
+      "text": "And on account of the declaration of the difference (of the two, the ânandamaya cannot be the transmigrating soul).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-17",
+      "historicalTextSha256": "f28d476555dcb4ec8a9b116b2452d400e1d7bb83be54dcd802037053eacf6a30",
+      "printedPages": [
+        69
+      ],
+      "sourceLeaves": [
+        199
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=199",
+      "editionNote": "Canonical 1.1.18 corresponds to Thibaut’s printed 1.1.17. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-19": {
+      "sourceSha256": "857397725d9c4955905ad85b0cab257062a5c4a0ab3bb4da027015d4a43313a4",
+      "text": "And on account of desire (being mentioned as belonging to the ânandamaya) no regard is to be had to what is inferred, (i.e. to the pradhâna inferred by the Sâṅkhyas.)",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-18",
+      "historicalTextSha256": "20e195ea105594d9801c9ca3a9a0e05d911d0e0b6c0fb6755d4a54b141f34fa7",
+      "printedPages": [
+        70
+      ],
+      "sourceLeaves": [
+        200
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=200",
+      "editionNote": "Canonical 1.1.19 corresponds to Thibaut’s printed 1.1.18. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-20": {
+      "sourceSha256": "62703ce3a822798c8fdf132c6a34621140b472f5ca52f93b79a90d37252b2f50",
+      "text": "And, moreover, it (i.e. Scripture) teaches the joining of this (i.e. the individual soul) with that, (i.e. the Self consisting of bliss), on that (being fully known).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-19",
+      "historicalTextSha256": "ebe6e971de0bf6c79688a2dac89c8c687b987a06d519723f54b400225c1a1e18",
+      "printedPages": [
+        71
+      ],
+      "sourceLeaves": [
+        201
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=201",
+      "editionNote": "Canonical 1.1.20 corresponds to Thibaut’s printed 1.1.19. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-21": {
+      "sourceSha256": "a018ebd14e1ff992417eb0d62598bd7bbe3fbddbeb46fefef4a6c50dd63cefde",
+      "text": "The one within (the sun and the eye) (is the highest Lord), on account of his qualities being declared.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-20",
+      "historicalTextSha256": "804fe58e8b8929dc129920cc50ad16621deee1032fcded3259b8415671780320",
+      "printedPages": [
+        77
+      ],
+      "sourceLeaves": [
+        207
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=207",
+      "editionNote": "Canonical 1.1.21 corresponds to Thibaut’s printed 1.1.20. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-22": {
+      "sourceSha256": "5b8298cb8996fbf47fba8237a1d2a88aaf81482e418ba9a3c195aa24a4de6619",
+      "text": "And there is another one (i.e. the Lord who is different from the individual souls animating the sun, &c.), on account of the declaration of distinction.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-21",
+      "historicalTextSha256": "eb9efc8e2f3d3981724a3b245518b64cc05c128e1d4e5d75a7c6ad59772c8de1",
+      "printedPages": [
+        81
+      ],
+      "sourceLeaves": [
+        211
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=211",
+      "editionNote": "Canonical 1.1.22 corresponds to Thibaut’s printed 1.1.21. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-23": {
+      "sourceSha256": "9a18492ff7ddb5eac00a52d96a24ab23e1ca538286b66dedb479380629888016",
+      "text": "The âkâśa, i.e. ether (is Brahman) on account of characteristic marks (of the latter being mentioned).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-22",
+      "historicalTextSha256": "4da33d0615796d333aa378dca14ada75f20e27943e2b310fd259cb0fabde3342",
+      "printedPages": [
+        81
+      ],
+      "sourceLeaves": [
+        211
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=211",
+      "editionNote": "Canonical 1.1.23 corresponds to Thibaut’s printed 1.1.22. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-24": {
+      "sourceSha256": "8220a2838dd0b7ba0e2dc3ac187e66647ed094658ae208e32f6d073e138814ae",
+      "text": "For the same reason breath (is Brahman).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-23",
+      "historicalTextSha256": "2ee7beb7145cc1c89c7af8ce6ccb5ad49d9a651aaf73afe5cd0f749aa8a6bd65",
+      "printedPages": [
+        84
+      ],
+      "sourceLeaves": [
+        214
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=214",
+      "editionNote": "Canonical 1.1.24 corresponds to Thibaut’s printed 1.1.23. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-25": {
+      "sourceSha256": "410b2092aa477903b1affb8f336ad7516ffddae1d2541c42e665d173c5c2c915",
+      "text": "The ‘light’ (is Brahman), on account of the mention of feet (in a passage which is connected with the passage about the light).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-24",
+      "historicalTextSha256": "8157f9bd996f90f02f74ad198e75b498ebb3f929cb2d861a557720644abae17b",
+      "printedPages": [
+        87
+      ],
+      "sourceLeaves": [
+        217
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=217",
+      "editionNote": "Canonical 1.1.25 corresponds to Thibaut’s printed 1.1.24. Complete numbered heading; commentary and footnote references excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {

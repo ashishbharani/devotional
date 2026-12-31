@@ -88,7 +88,7 @@
     dlg.setAttribute("aria-labelledby", "abp-a11y-title");
     dlg.innerHTML =
       `<h2 id="abp-a11y-title">${htmlText(t("readingAccessibility"))}</h2>` +
-      '<label class="abp-a11y-toggle abp-easy-setting"><span>Easy Mode<small id="abp-easy-hint">Larger text, clearer contrast, wider spacing, and no decorative motion. Turn it off to restore your other choices.</small></span>' +
+      '<label class="abp-a11y-toggle abp-easy-setting" lang="en" translate="no"><span>Easy Mode<small id="abp-easy-hint">Larger text, clearer contrast, wider spacing, and no decorative motion. Turn it off to restore your other choices.</small></span>' +
       `<input type="checkbox" role="switch" name="easy" aria-label="Easy Mode" aria-describedby="abp-easy-hint"${p.easy ? " checked" : ""}></label>` +
       `<fieldset><legend>${htmlText(t("textSize"))}</legend><div class="abp-a11y-sizes">` +
       SIZES.map(([v, label, nameKey], i) =>

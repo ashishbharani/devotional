@@ -150,7 +150,20 @@ async function actions(p,test){
     // After focus is restored, the prior dialog must no longer block reopening.
     assert.equal(await p.locator(".abp-a11y-dialog").count(),0,"closed panel removed before reactivation");
   }
-  await press(p,a11y);await p.waitForSelector(visibleDialog);await p.keyboard.press("Escape");
+  await press(p,a11y);await p.waitForSelector(visibleDialog);
+  // The Easy Mode copy remains authored English until a reviewed local
+  // translation is available; explicitly label its visible and spoken text.
+  const easy=await p.locator(".abp-a11y-dialog .abp-easy-setting").evaluate(label=>{
+    const input=label.querySelector('input[name="easy"]'), hint=label.querySelector("#abp-easy-hint"), visible=label.querySelector("span");
+    const language=node=>node.closest("[lang]")?.lang||document.documentElement.lang;
+    return {document:document.documentElement.lang,label:language(visible),name:language(input),hint:language(hint),
+      text:visible.firstChild.textContent,nameText:input.getAttribute("aria-label"),description:hint.textContent,
+      describedBy:input.getAttribute("aria-describedby"),translate:label.getAttribute("translate")};
+  });
+  assert.deepEqual(easy,{document:test.lang,label:"en",name:"en",hint:"en",text:"Easy Mode",nameText:"Easy Mode",
+    description:"Larger text, clearer contrast, wider spacing, and no decorative motion. Turn it off to restore your other choices.",
+    describedBy:"abp-easy-hint",translate:"no"},"English Easy Mode fallback carries English language semantics in the selected interface");
+  await p.keyboard.press("Escape");
   await p.locator(".abp-a11y-dialog").waitFor({state:"detached"});
   assert(await a11y.evaluate(e=>document.activeElement===e),"keyboard closure restores opener focus");
   if(test.width===320&&test.lang==="en"&&test.size===3){
