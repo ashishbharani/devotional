@@ -16,6 +16,7 @@ env:
   HDC_PRACTICE_PREVIEW: '1'
   HDC_LIVING_FESTIVAL_RELEASE: '1'
   HDC_LAZY_MATERIAL_SEARCH: '1'
+  HDC_FRESH_FIREBASE_ACCOUNT: '1'
   HDC_CINEMATIC_REVIEW: '1'
   HDC_READER_ADDITIONS: '1'
   HDC_ROUND1_PREVIEW: '1'
@@ -61,6 +62,9 @@ jobs:
           uv run python scripts/test_stylesheet_bundle.py
           python scripts/install_living_light.py site
           python scripts/check_public_boundary.py site
+          if [ "${HDC_FRESH_FIREBASE_ACCOUNT:-0}" = 1 ]; then
+            python scripts/firebase_fresh_release_contract.py site
+          fi
       - name: Record and verify complete immutable build output
         id: inventory
         run: python scripts/qualified_release.py pack --package "$RUNNER_TEMP/qualified-site"

@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {resolve, extname, sep} from 'node:path';
 import {chromium} from 'playwright';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 
 execFileSync(process.execPath,['scripts/test_route_features_node.cjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/test_gita_picker_readiness_node.cjs'],{stdio:'inherit'});
@@ -317,6 +318,38 @@ try {
   await page.waitForTimeout(1400);
   assert.equal(requests.filter(p=>large.has(p)).length, 0, 'idle cold page requested a search index');
   const findPreloads = ["universal-search.js","section-pager.js","navigation.js","dhc-room-resume.js","abp-transliterate.js","abp-i18n.js","reader-translations.js","abp-firebase-config.js","hdc-personal-routine.js","hdc-practice-time.js","hdc-weekly-devotion.js","hdc-private-notes.js","hdc-saved-shelf.js","hdc-reader-backup.js","hdc-reading-plans.js","hdc-offline-shelf.js","hdc-artwork-detail.js"];
+  const freshGate = process.env.HDC_FRESH_FIREBASE_ACCOUNT ?? '0';
+  assert(['0','1'].includes(freshGate),'exact fresh account gate');
+  const fresh = freshGate === '1';
+  if (fresh) {
+    const accountAssets = [
+      ['config','14e14e18bccb7cb6c09a3f4b627194c76caa6eaa0a46390b4b8dd85c17c8d64d'],
+      ['core','df296a3f95c263394d3581696c837dbb91ff774ef167ffc6f21979d994007bcb']
+    ];
+    for (const [kind,digest] of accountAssets) {
+      const path = 'firebase-account-'+kind+'-'+digest+'.js';
+      const bytes = await readFile(resolve(root,'javascripts',path));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,'exact production account asset');
+      const sri = 'sha256-'+createHash('sha256').update(bytes).digest('base64');
+      const script = page.locator('script[src$="/'+path+'"]');
+      assert.equal(await script.count(),1);
+      assert.equal(await script.getAttribute('integrity'),sri);
+      assert.equal(await script.getAttribute('crossorigin'),'anonymous');
+      if(kind==='config'){
+        const preload=page.locator('link[rel="preload"][as="script"][href$="/'+path+'"]');
+        assert.equal(await preload.count(),1);
+        assert.equal(await preload.getAttribute('integrity'),sri);
+        assert.equal(await preload.getAttribute('crossorigin'),'anonymous');
+        findPreloads[findPreloads.indexOf('abp-firebase-config.js')]=path;
+      }
+    }
+    for(const name of ['abp-firebase-config.js','abp-firebase.js','abp-favourites.js','abp-auth.js']){
+      assert.equal(await page.locator('script[src$="/'+name+'"]').count(),0);
+      assert.equal(await page.locator('link[href$="/'+name+'"]').count(),0);
+      assert.equal(requests.filter(p=>p.endsWith('/'+name)).length,0,'no old account script request on fresh Find');
+    }
+    assert.equal(await page.evaluate(()=>window.abpFirebase?.projectId),null,'production account binding intentionally fails closed on unapproved test origin');
+  }
   const preloadPaths = findPreloads.map(name => '/devotional/javascripts/' + name);
   const authored = page.locator('link[rel="preload"][as="script"][href*="/javascripts/"]');
   const found = await authored.evaluateAll((links,expected)=>links.map(link=>({
@@ -329,6 +362,10 @@ try {
     const html=await readFile(resolve(root,path),'utf8');
     const authoredPreloads=[...html.matchAll(/<link rel="preload" as="script" href="([^"]+)" media="\(scripting: enabled\)">/g)].map(m=>m[1]);
     for(const name of findPreloads)assert(!authoredPreloads.some(href=>href.endsWith('/'+name)),'Find-only preload leaked to '+path);
+    if(fresh) {
+      const freshPreloads=[...html.matchAll(/<link rel="preload"[^>]*href="([^"]+)"[^>]*>/g)].map(m=>m[1]);
+      assert(!freshPreloads.some(href=>/firebase-account-(?:config|core)-[0-9a-f]{64}\.js$/.test(href)),'active account preload leaked to '+path);
+    }
   }
 
   const sheets = requests.filter(p=>/\/stylesheets\/hdc-preview-[0-9a-f]{16}\.css$/.test(p));

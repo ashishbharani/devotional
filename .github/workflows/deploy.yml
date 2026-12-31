@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# Enabled only in the reviewed fresh-account activation candidate.
+env:
+  HDC_FRESH_FIREBASE_ACCOUNT: '1'
+
 concurrency:
   group: pages
   # Let a running deployment and its public verification finish.
@@ -15,6 +19,10 @@ concurrency:
 
 jobs:
   base-grade:
+    # Keep the original base-profile compatibility checks. The separately
+    # qualified immutable Living Light artifact exercises the active service.
+    env:
+      HDC_FRESH_FIREBASE_ACCOUNT: '0'
     permissions:
       contents: read
       pages: read

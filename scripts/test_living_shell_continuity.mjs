@@ -7,6 +7,8 @@ await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no
 const browser=await chromium.launch({executablePath:process.env.HDC_CHROME||undefined});
 const root='http://127.0.0.1:4318/devotional/';
 const labels=['Darshan','Find','Library','Reader','Panchang','Tools'];
+const freshAccount=process.env.HDC_FRESH_FIREBASE_ACCOUNT==='1';
+const productionRoot='https://ashishbharani.github.io/devotional/';
 
 async function assertPrimaryHomeDarshan(page, label){
  const rail=page.locator('nav:is(.ll-primary-rail,.ll-mobile-rooms):visible');
@@ -160,10 +162,46 @@ try{
   await p.goto(root+'favourites/#account');
   assert.equal(externalAuth,0,'No provider activity during guest navigation');
   await p.waitForFunction(()=>window.abpFirebase && !document.querySelector('[data-account-panel-sign-in]').disabled);
+  // The new immutable production configuration intentionally fails closed
+  // on this loopback origin. Check the real guest fallback here and exercise
+  // the same popup fixture on the authorized origin with every byte intercepted
+  // from this local immutable site; never send traffic to the live provider.
+  if(freshAccount){
+   assert.deepEqual(await p.evaluate(()=>({configured:window.abpFirebase.configured,project:window.abpFirebase.projectId,hidden:document.querySelector('[data-account-panel-sign-in]').hidden,notice:!!document.querySelector('[data-hdc-fresh-account-notice]'),status:document.querySelector('[data-account-panel-status]').textContent})),{configured:false,project:null,hidden:true,notice:true,status:'Google sign-in is unavailable. You can still browse and save favourites on this device.'});
+   const guestLink=p.locator('.md-header__inner .ll-header-sign-in:visible');
+   assert.ok(await guestLink.isVisible(),'guest fallback remains available');
+   assert.equal(new URL(await guestLink.getAttribute('href'),p.url()).href,root+'favourites/#account');
+   const active=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+   try{
+    let externalProvider=0;
+    await active.route('**/*',async route=>{
+     const u=new URL(route.request().url());
+     if(u.origin!==new URL(productionRoot).origin){
+      if(u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))externalProvider++;
+      if(u.hostname==='fonts.googleapis.com')return route.fulfill({body:'',contentType:'text/css'});
+      return route.abort();
+     }
+     assert.ok(u.pathname.startsWith('/devotional/'),'only the immutable site is intercepted');
+     if(/\.(?:mp3|ogg|wav|m4a|mp4|webm|flac|aac)(?:$|[/?#])/i.test(u.pathname))return route.abort();
+     const response=await route.fetch({url:new URL(u.pathname+u.search,root).href,maxRedirects:0});
+     return route.fulfill({response});
+    });
+    const accountPage=await active.newPage();await accountPage.goto(productionRoot+'favourites/#account');
+    await accountPage.waitForFunction(()=>window.abpFirebase?.configured&&document.querySelector('[data-account-panel-sign-in]')&&!document.querySelector('[data-account-panel-sign-in]').disabled);
+    assert.equal(await accountPage.evaluate(()=>window.abpFirebase.projectId),'divine-hindu-cosmos');
+    assert.ok(await accountPage.locator('[data-hdc-fresh-account-notice]').isVisible());
+    await accountPage.evaluate(()=>{window.signInInvocations=0;window.abpFirebase.signIn=async()=>{window.signInInvocations++;throw Object.assign(new Error('synthetic blocked popup'),{code:'auth/popup-blocked'});};});
+    await accountPage.locator('#account').getByRole('button',{name:'Sign in with Google',exact:true}).click();
+    await accountPage.waitForFunction(()=>document.querySelector('[data-account-panel-status]').textContent.includes('popup'));
+    assert.equal(await accountPage.evaluate(()=>window.signInInvocations),1);
+    assert.equal(externalProvider,0,'intercepted authorized-origin fixture never contacts provider');
+   }finally{await active.close();}
+  }else{
   await p.evaluate(()=>{window.signInInvocations=0;window.abpFirebase.signIn=async()=>{window.signInInvocations++;throw Object.assign(new Error('synthetic blocked popup'),{code:'auth/popup-blocked'});};});
   await p.locator('#account').getByRole('button',{name:'Sign in with Google',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('[data-account-panel-status]').textContent.includes('popup'));
   assert.equal(await p.evaluate(()=>window.signInInvocations),1);
+  }
   assert.equal(externalAuth,0,'Fixture never signs into a real account');
   await ctx.close();
   console.log(`PASS ${width}px shared rail, active destinations, direct Tools, return and optional sign-in`);
@@ -269,8 +307,13 @@ try{
      assert.ok(await label.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} no clipped label`);
     }
     await assertPrimaryHomeDarshan(p,`${width} ${code} text=${scale}`);
-    const signIn=p.locator('.md-header__inner .abp-account-btn:visible > span:last-child');
+    const signIn=p.locator(freshAccount?'.md-header__inner .ll-header-sign-in:visible':'.md-header__inner .abp-account-btn:visible > span:last-child');
     assert.ok(await signIn.isVisible()&&await signIn.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),`${width} ${code} Sign in label remains readable`);
+    if(freshAccount){
+     assert.equal(new URL(await signIn.getAttribute('href'),p.url()).href,root+'favourites/#account');
+     const b=await signIn.boundingBox();
+     assert.ok(b.width>=43.5&&b.height>=43.5, 'guest account shortcut retains its 44px target');
+    }
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${code} overflow`);
    }
   }

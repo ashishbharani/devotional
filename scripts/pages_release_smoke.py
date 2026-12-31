@@ -87,7 +87,14 @@ class Elements(HTMLParser):
             self.links.add(attrs["href"])
 
 
-def assert_witnesses(files):
+def witness_paths(fresh=False):
+    if not fresh:
+        return EXPECTED
+    from firebase_fresh_release_contract import EXTRA_WITNESSES
+    return (*EXPECTED, *EXTRA_WITNESSES)
+
+
+def assert_witnesses(files, fresh=False):
     parsed = {path: Elements(files[path]) for path in HTML_WITNESSES}
     for path, ids in HTML_WITNESSES.items():
         missing = set(ids) - parsed[path].ids
@@ -97,18 +104,33 @@ def assert_witnesses(files):
         actual = {urljoin(PUBLIC + source, link) for link in parsed[source].links}
         if PUBLIC + destination not in actual:
             raise ValueError(f"/{source} missing link to /{destination}")
+    if fresh:
+        from firebase_fresh_release_contract import NOTICE_ROUTES, validate_assets, validate_page, validate_notice
+        entries = validate_assets(files)
+        for route in (*HTML_WITNESSES, "favourites/", *NOTICE_ROUTES):
+            validate_page(files[route].decode("utf-8"), entries, route + "index.html", required=route in {"", "find/", "favourites/"})
+        for route in NOTICE_ROUTES:
+            validate_notice(files[route].decode("utf-8"), route + "index.html")
+    else:
+        if any(re.search(rb"firebase-account-(?:config|core)-[0-9a-f]{64}\.js", files[path]) for path in HTML_WITNESSES):
+            raise ValueError("Fresh Firebase entry must stay disabled without exact owner gate")
 
 
 def hash_files(files):
     return {path: sha256(data).hexdigest() for path, data in files.items()}
 
 
-def capture(site, commit):
+def capture(site, commit, fresh=False):
+    if fresh:
+        from firebase_fresh_release_contract import NOTICE_ROUTES
+        html_paths = {*HTML_WITNESSES, "favourites/", *NOTICE_ROUTES}
+    else:
+        html_paths = set(HTML_WITNESSES)
     files = {
-        path: (site / (path + "index.html" if path in HTML_WITNESSES else path)).read_bytes()
-        for path in EXPECTED
+        path: (site / (path + "index.html" if path in html_paths else path)).read_bytes()
+        for path in witness_paths(fresh)
     }
-    assert_witnesses(files)
+    assert_witnesses(files, fresh)
     return {"commit": commit, "witnesses": hash_files(files)}
 
 
@@ -134,25 +156,26 @@ def read_exact(path, commit, attempt):
         return payload
 
 
-def compare(files, expected):
+def compare(files, expected, fresh=False):
     actual = hash_files(files)
-    differing = sorted(path for path in EXPECTED if actual.get(path) != expected[path])
+    differing = sorted(path for path in witness_paths(fresh) if actual.get(path) != expected[path])
     if differing:
         raise ValueError("public bytes differ: " + ", ".join("/" + path for path in differing))
-    assert_witnesses(files)
+    assert_witnesses(files, fresh)
 
 
-def verify(manifest, commit, reader=read_exact, attempts=5, sleep=time.sleep):
+def verify(manifest, commit, reader=read_exact, attempts=5, sleep=time.sleep, fresh=False):
     expected = manifest.get("witnesses", {})
-    if (manifest.get("commit") != commit or set(expected) != set(EXPECTED)
+    paths = witness_paths(fresh)
+    if (manifest.get("commit") != commit or set(expected) != set(paths)
             or any(not isinstance(v, str) or not DIGEST.fullmatch(v) for v in expected.values())):
         raise ValueError("witness manifest does not match the exact expected commit and paths")
     for attempt in range(attempts):
         try:
             # Verify a fresh complete batch. Never combine assets from separate attempts.
             with ThreadPoolExecutor(max_workers=4) as pool:
-                files = dict(zip(EXPECTED, pool.map(lambda p: reader(p, commit, attempt), EXPECTED)))
-            compare(files, expected)
+                files = dict(zip(paths, pool.map(lambda p: reader(p, commit, attempt), paths)))
+            compare(files, expected, fresh)
             return
         except (OSError, ValueError) as exc:
             if attempt == attempts - 1:
@@ -170,12 +193,14 @@ def main():
     args = cli.parse_args()
     if not COMMIT.fullmatch(args.commit):
         cli.error("--commit must be a full lowercase commit SHA")
+    from firebase_fresh_release_contract import mode as fresh_account_mode
+    fresh = fresh_account_mode()
     if args.operation == "capture":
-        args.manifest.write_text(json.dumps(capture(args.site, args.commit), indent=2) + "\n", encoding="utf-8")
+        args.manifest.write_text(json.dumps(capture(args.site, args.commit, fresh=fresh), indent=2) + "\n", encoding="utf-8")
         print("Captured exact release hashes and checked critical routes, links and anchors.")
     else:
-        verify(json.loads(args.manifest.read_text(encoding="utf-8")), args.commit)
-        print(f"Verified {len(EXPECTED)} exact bytes witnesses on live Pages for {args.commit}.")
+        verify(json.loads(args.manifest.read_text(encoding="utf-8")), args.commit, fresh=fresh)
+        print(f"Verified {len(witness_paths(fresh))} exact bytes witnesses on live Pages for {args.commit}.")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,8 @@ description: How to manage personal data and contact Divine Hindu Cosmos.
 
 **Effective 1 December 2026.** This page explains how to manage personal information associated with Divine Hindu Cosmos. See the [Privacy Policy](privacy.md) and [Browser Storage Policy](browser.md).
 
+**Account-service clarification: effective when the new account service becomes publicly available.**
+
 ## 1. Your browser and device
 
 Use the relevant feature's controls to remove saved works, counters, notes, routines, history or preferences where available. On shared devices, sign out and consider clearing the relevant local records. Browser-local records are not retrievable by Divine Hindu Cosmos merely because they were created through Divine Hindu Cosmos. Clearing all site data can remove unrelated records on the same browser origin. Check before deleting.
@@ -16,6 +18,8 @@ To revoke location permission, use your browser's site settings; select a named 
 ## 2. Synchronized favourites and account records
 
 Open <a href="../../favourites/#account">My Favourites and Account</a> and remove synchronized favourites while signed in to the relevant Google account. Sign out to end the current session. Sign-out, clearing browser data and revoking a Google connection do not by themselves delete Divine Hindu Cosmos cloud records or a Firebase identity record. Request account closure or cloud-data erasure using the contact below. Divine Hindu Cosmos will verify the request and act in accordance with applicable law. Your separate Google account is managed through Google's own controls.
+
+If your request concerns favourites synchronized through the earlier account service, identify them as earlier-service records when contacting us. Signing in to the new account service does not import or display those records. Their availability and recovery are not guaranteed. We will explain what can be verified and handled in response to your request.
 
 ## 3. Request access, correction, erasure or withdrawal
 

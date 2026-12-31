@@ -11,6 +11,16 @@ const current = JSON.parse(production.match(/^const PRACTICE_GRAPH = (.+);$/m)[1
 assert.equal(Object.keys(current).length,4);
 const currentDir = Object.keys(current)[0].split('/').at(-2);
 const old = {}, data = new Map(), oldMembers = [];
+// The graph fixture narrows the actual worker shell. Preserve the active
+// account pair in qualified synthetic generations, but not the legacy one.
+const accounts=JSON.parse(production.match(/^const ACCOUNT_BUNDLES = (.+);$/m)[1]);
+assert.equal(Object.keys(accounts).length,process.env.HDC_FRESH_FIREBASE_ACCOUNT==='1'?2:0);
+for(const [path,integrity] of Object.entries(accounts)){
+  const bytes=await readFile('site/'+path);
+  assert.equal(sri(bytes),integrity);
+  assert.ok(path.endsWith('-'+hash(bytes)+'.js'),'account payload content address');
+  data.set(path,bytes);
+}
 const oldDigest = createHash('sha256');
 for (const [path,integrity] of Object.entries(current)) {
   const bytes=await readFile('site/'+path);
@@ -38,11 +48,12 @@ let phase='legacy', corrupt=false, online=true;
 const legacyWorker=production.replace(/^const VERSION = .+;$/m,'const VERSION = "fixture-legacy";')
     .replace(/^const SHELL = .+;$/m,'const SHELL = ["offline/","javascripts/abp-journeys.js"];')
     .replace(/^const PRACTICE_GRAPH = .+;$/m,'const PRACTICE_GRAPH = {};')
+    .replace(/^const ACCOUNT_BUNDLES = .+;$/m,'const ACCOUNT_BUNDLES = {};')
     .replace(/  const path = url.pathname.slice\(scopeUrl.pathname.length\);\n  if \(!url.search[\s\S]*?\n  \/\/ Full-text locale packs/,'  // Full-text locale packs');
 assert.ok(!legacyWorker.includes('const integrity = PRACTICE_GRAPH[path] || request.integrity;'),'legacy fixture has no qualified-graph fetch route');
 function worker(manifest,version) {
   return production.replace(/^const VERSION = .+;$/m,'const VERSION = "'+version+'";')
-    .replace(/^const SHELL = .+;$/m,'const SHELL = '+JSON.stringify(['offline/', ...Object.keys(manifest)])+';')
+    .replace(/^const SHELL = .+;$/m,'const SHELL = '+JSON.stringify(['offline/', ...Object.keys(manifest), ...Object.keys(accounts)])+';')
     .replace(/^const PRACTICE_GRAPH = .+;$/m,'const PRACTICE_GRAPH = '+JSON.stringify(manifest)+';');
 }
 const server=createServer((req,res)=>{
@@ -158,6 +169,17 @@ try {
   assert.equal(await missingPage.locator('[data-journey-ready]').count(),0);
   await missing.close();
   await context.setOffline(true); online=false;
+  // Active account scripts, like graph assets, must remain exact even when
+  // this synthetic graph upgrade has no account session and no network.
+  for(const [path,integrity] of Object.entries(accounts)){
+    const actual=await oldTab.evaluate(async path=>{
+      const response=await fetch(new URL('/devotional/'+path,location.origin));
+      if(!response.ok)throw Error('Offline immutable account asset unavailable');
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
+      return 'sha256-'+btoa(String.fromCharCode(...digest));
+    },path);
+    assert.equal(actual,integrity,'exact offline account asset after graph upgrade');
+  }
   // Old exact graph retained after activate, and its own old markup works.
   await inject(oldTab,oldHtml);
   await oldTab.locator('[data-journey-ready]').waitFor({state:'attached'});

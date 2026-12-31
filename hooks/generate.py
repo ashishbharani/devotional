@@ -2436,6 +2436,17 @@ def on_post_build(config, **kw):
             updated = material_search_loading.rewrite_page(raw, MATERIAL_SEARCH_VARIANT[0])
             if updated != raw:
                 not_found.write_text(updated, encoding="utf-8")
+    # Fresh-account preparation is an explicit independent release gate.
+    # The default must retain the original production project and legacy URLs.
+    account_bundles = {}
+    fresh_account_gate = os.environ.get("HDC_FRESH_FIREBASE_ACCOUNT", "0")
+    if fresh_account_gate not in {"0", "1"}:
+        raise ValueError("Invalid fresh account release gate")
+    if fresh_account_gate == "1":
+        if not PRACTICE_PREVIEW or os.environ.get("HDC_LAZY_MATERIAL_SEARCH") != "1":
+            raise ValueError("Fresh account preparation requires the reviewed release layout")
+        from scripts.firebase_fresh_account_bundle import publish as publish_fresh_account
+        account_bundles = publish_fresh_account(site, str(config["site_url"]))
     if LIVING_FESTIVAL_RELEASE:
         policy_path = site / "assets" / "festivals" / "living-policy.json"
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
@@ -2518,6 +2529,10 @@ def on_post_build(config, **kw):
     if MATERIAL_SEARCH_VARIANT and os.environ.get("HDC_LAZY_MATERIAL_SEARCH") != "1":
         shell = [path for path in shell if path != material_search_loading.UPSTREAM]
     shell = [path for path in dict.fromkeys(shell) if path == "" or (site / path).exists()]
+    if account_bundles and (not all(path in shell for path in account_bundles) or not all(
+        "javascripts/" + name in shell for name in ("abp-firebase-config.js", "abp-firebase.js", "abp-favourites.js", "abp-auth.js")
+    )):
+        raise ValueError("Fresh and legacy account paths must coexist in the same shell")
     reader_book_ids = []
     if PRACTICE_PREVIEW:
         from hooks.reader_books import load_books
@@ -2526,6 +2541,7 @@ def on_post_build(config, **kw):
     signature = hashlib.sha256()
     signature.update(tpl.encode())
     signature.update(reader_cache_routes.encode())
+    signature.update(json.dumps(account_bundles, sort_keys=True, separators=(",", ":")).encode())
     # Optional language packs and section metadata are versioned, not globally precached.
     for target in sorted((site / "assets" / "translations").glob("*.json")):
         signature.update(target.relative_to(site).as_posix().encode())
@@ -2569,4 +2585,5 @@ def on_post_build(config, **kw):
     worker = worker.replace("__UDHC_SHELL__", json.dumps(shell, separators=(",", ":")))
     worker = worker.replace("__UDHC_READER_BOOKS__", reader_cache_routes)
     worker = worker.replace("__HDC_PRACTICE_GRAPH__", json.dumps(practice_graph, separators=(",", ":")))
+    worker = worker.replace("__HDC_ACCOUNT_BUNDLES__", json.dumps(account_bundles, separators=(",", ":")))
     (site / "sw.js").write_text(worker, encoding="utf-8")
