@@ -1,0 +1,138 @@
+name: Read exact 348 signed manifest metadata only
+on:
+  push:
+    branches:
+      - test/348-host-manifest-only-20261231
+    paths:
+      - .github/workflows/diagnose-348-host-manifest-only.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  manifest-metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Range-read only the exact manifest entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,re,struct,unicodedata,urllib.error,urllib.parse,urllib.request,zlib
+          from pathlib import PurePosixPath
+          ARTIFACT=18338337699
+          BYTES=423407098
+          DIGEST='sha256:0f5d278e41ff6ee91d3ddb69d092ffbfa673eb901fd0167690475e5d96c3c158'
+          MANIFEST='f0d4833e4468d0cfe8c0da5d3d42261c2d09c97bc3164513c6785e0799cb6ce5'
+          CTX={'commit':'9ad8bd8b72ded980c0c779156cb481eded4b3a9c','run':'52986018670','attempt':'1'}
+          NAME='qualified-site-'+CTX['commit']+'-'+CTX['run']+'-'+CTX['attempt']
+          BASE='https://api.github.com/repos/ashishbharani/devotional/actions/artifacts/'+str(ARTIFACT)
+          CAP=25*1024*1024
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kw): return None
+          op=urllib.request.build_opener(NoRedirect)
+          auth={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          def check(ok,why):
+              if not ok: raise ValueError(why)
+          with op.open(urllib.request.Request(BASE,headers=auth),timeout=30) as r:
+              check(r.status==200,'artifact metadata HTTP status')
+              data=json.load(r)
+          check(data['id']==ARTIFACT and data['name']==NAME and data['digest']==DIGEST and data['size_in_bytes']==BYTES and data['expired'] is False and data['workflow_run']['id']==int(CTX['run']) and data['workflow_run']['head_sha']==CTX['commit'],'artifact identity mismatch')
+          try:
+              with op.open(urllib.request.Request(BASE+'/zip',headers=auth),timeout=30) as r:
+                  raise ValueError('expected redirect; refuse direct body')
+          except urllib.error.HTTPError as e:
+              check(e.code in (302,303,307,308),'artifact redirect failed')
+              url=e.headers.get('Location','')
+              e.close()
+          u=urllib.parse.urlsplit(url)
+          check(u.scheme=='https' and u.hostname and not u.username and not u.password and (u.port is None or u.port==443) and (u.hostname.endswith('.blob.core.windows.net') or u.hostname.endswith('.actions.githubusercontent.com') or u.hostname.endswith('.githubusercontent.com')),'unexpected signed storage host; held')
+          transferred=0
+          byte_ranges=[]
+          def exact(start,end,max_bytes):
+              global transferred
+              check(0<=start<=end<BYTES and end-start+1<=max_bytes,'requested range exceeds metadata gate')
+              try:
+                  with op.open(urllib.request.Request(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'}),timeout=30) as r:
+                      check(r.status==206,'storage does not honor ranges; refuse full archive')
+                      check(r.headers.get('Content-Range')==f'bytes {start}-{end}/{BYTES}','bad exact content range')
+                      check(r.headers.get('Content-Encoding','identity').lower()=='identity','unexpected content encoding')
+                      check(r.headers.get('Content-Length')==str(end-start+1),'bad range size')
+                      blob=r.read(end-start+2)
+              except urllib.error.HTTPError as e:
+                  raise ValueError('signed storage range failed with HTTP '+str(e.code)) from None
+              check(len(blob)==end-start+1,'short or long range')
+              transferred+=len(blob); byte_ranges.append([start,end])
+              return blob
+          # This small tail locates the central directory only; it can overlap
+          # the final compressed ZIP member. It is never expanded or copied.
+          # The package contains exactly manifest.json and site.tar.gz.
+          # To avoid even a speculative tail past metadata, request the final
+          # 22 bytes first, and refuse archives with a ZIP comment/ZIP64 trailer.
+          tail=exact(BYTES-22,BYTES-1,22)
+          sig,disk,cd_disk,on_disk,n,cd_size,cd_offset,comment=struct.unpack('<4s4H2IH',tail)
+          check(sig==b'PK\x05\x06' and disk==cd_disk==0 and on_disk==n==2 and comment==0,'unexpected ZIP layout; no fallback')
+          check(0<cd_size<=16384 and cd_offset+cd_size==BYTES-22,'unexpected directory bounds')
+          cd=exact(cd_offset,cd_offset+cd_size-1,16384)
+          found={}; i=0
+          while i<len(cd):
+              check(i+46<=len(cd) and cd[i:i+4]==b'PK\x01\x02','bad central directory')
+              _,made,need,flag,method,t,d,crc,comp,raw,nlen,xlen,clen,disk,ia,ea,off=struct.unpack_from('<4s6H3I5H2I',cd,i)
+              end=i+46+nlen+xlen+clen
+              check(end<=len(cd) and disk==0 and off<cd_offset and not flag&1 and comp!=0xffffffff and raw!=0xffffffff,'unsupported directory entry')
+              name=cd[i+46:i+46+nlen].decode('utf-8','strict')
+              check(name in ('manifest.json','site.tar.gz') and name not in found,'unexpected artifact member')
+              found[name]=(flag,method,crc,comp,raw,off)
+              i=end
+          check(set(found)=={'manifest.json','site.tar.gz'},'unexpected members')
+          flag,method,crc,comp,raw,off=found['manifest.json']
+          check(method in (0,8) and 0<comp<=5*1024*1024 and 0<raw<=8*1024*1024,'metadata size/method gate')
+          hdr=exact(off,off+29,30)
+          magic,need,lf,lm,t,d,lcrc,lc,lr,ln,lx=struct.unpack('<4s5H3I2H',hdr)
+          check(magic==b'PK\x03\x04' and lf==flag and lm==method and ln==len('manifest.json') and lx<=8192,'local metadata header mismatch')
+          prefix=exact(off+30,off+30+ln+lx-1,8206)
+          check(prefix[:ln]==b'manifest.json','manifest local name mismatch')
+          start=off+30+ln+lx
+          other=found['site.tar.gz'][-1]
+          check(start+comp<=cd_offset and (other<off or start+comp<=other),'manifest overlaps site member')
+          payload=exact(start,start+comp-1,5*1024*1024)
+          if method==8:
+              d=zlib.decompressobj(-15); decoded=d.decompress(payload,raw+1)
+              check(d.eof and not d.unconsumed_tail and not d.unused_data,'invalid metadata deflate')
+          else: decoded=payload
+          check(len(decoded)==raw and zlib.crc32(decoded)&0xffffffff==crc and hashlib.sha256(decoded).hexdigest()==MANIFEST,'exact signed manifest mismatch')
+          doc=json.loads(decoded)
+          check(set(doc)=={'version','context','artifact','files','dirs'} and doc['version']==1 and doc['context']==CTX and doc['artifact']==NAME,'manifest release identity mismatch')
+          files,dirs=doc['files'],doc['dirs']
+          check(isinstance(files,dict) and len(files)==9115 and isinstance(dirs,list) and len(dirs)==7128 and dirs==sorted(set(dirs)) and not (set(files)&set(dirs)),'manifest inventory count/type')
+          allpaths=list(files)+dirs; normalized=set(); dset=set(dirs)
+          for path in allpaths:
+              check(isinstance(path,str) and not path.startswith('/') and '\\' not in path and all(32<=ord(c)!=127 for c in path) and all(x not in ('','.','..','.git','.github') for x in path.split('/')) and PurePosixPath(path).as_posix()==path,'unsafe path')
+              par=str(PurePosixPath(path).parent)
+              check(par=='.' or par in dset,'missing parent')
+              key=unicodedata.normalize('NFC',path).casefold()
+              check(key not in normalized,'case/NFC collision')
+              normalized.add(key)
+          for val in files.values():
+              check(set(val)=={'size','sha256'} and type(val['size']) is int and val['size']>=0 and re.fullmatch('[0-9a-f]{64}',val['sha256']),'invalid file entry')
+          sizes=sorted(({'path':p,**v} for p,v in files.items()),key=lambda x:(-x['size'],x['path']))
+          oversized=[v for v in sizes if v['size']>CAP]
+          required=['index.html','404.html','sw.js','manifest.webmanifest','robots.txt','sitemap.xml','assets/reader-books/mahabharata.json']
+          check(all(p in files for p in required),'required path missing')
+          ctl=[p for p in files if any(x in ('_headers','_redirects','_worker.js','.wrangler','functions') for x in p.split('/'))]
+          check(not ctl,'unexpected hosting control paths')
+          report={'source':CTX,'manifest_sha256':MANIFEST,'artifact_id':ARTIFACT,'artifact_zip_bytes':BYTES,'metadata_bytes_transferred':transferred,'metadata_ranges':byte_ranges,'files':len(files),'dirs':len(dirs),'total_raw_bytes':sum(v['size'] for v in sizes),'asset_limit_bytes':CAP,'oversized':oversized,'exact_limit':[v for v in sizes if v['size']==CAP],'largest':sizes[:20],'max_utf8_path_bytes':max(len(p.encode('utf8')) for p in allpaths),'media_metadata_count':sum(p.lower().endswith(('.mp3','.wav','.ogg','.m4a','.aac','.flac','.mp4','.webm','.mov')) for p in files),'cloudflare_file_capacity_remaining':20000-len(files)}
+          open('manifest-metadata.json','wb').write(decoded)
+          open('host-cap-report.json','w').write(json.dumps(report,sort_keys=True,indent=2))
+          print(json.dumps(report,sort_keys=True))
+          PY
+      - name: Retain verified metadata only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-348-host-manifest-metadata
+          path: |
+            manifest-metadata.json
+            host-cap-report.json
+          if-no-files-found: error
+          retention-days: 1
