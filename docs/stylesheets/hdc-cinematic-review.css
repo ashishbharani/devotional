@@ -1712,3 +1712,10 @@ html:has(meta[name="hdc-cinematic-review"]) .md-typeset details.hdc-panchang-set
 @media screen and (min-width:1200px) and (max-width:76.234375em) and (min-height:600px), screen and (min-width:1200px) and (max-width:76.234375em) and (not (any-pointer:coarse)){
  .abp-navigation-shell--living .hdc-header .md-header__button.md-logo{display:flex;align-items:center;visibility:visible;min-height:44px}
 }
+
+/* The guest account handoff is a direct link, not an authenticated control.
+   At narrow default-English widths it must occupy the same centered 44px
+   slot as the ready account button, instead of stretching into the menu. */
+@media(max-width:380px){
+ html[lang="en"]:not(.abp-text-1,.abp-text-2,.abp-text-3,.abp-spacing) .abp-navigation-shell--living .hdc-header .ll-header-sign-in{min-height:44px;align-self:center}
+}
