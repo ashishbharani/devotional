@@ -112,18 +112,28 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
    '1-2-24':['1-2-23',140,'And on account of its form being mentioned.'],
    '1-2-30':['1-2-29',150,'On account of the manifestation, so Âsmarathya opines.'],
-   '1-2-31':['1-2-30',151,'On account of remembrance; so Bâdari opines.']
+   '1-2-31':['1-2-30',151,'On account of remembrance; so Bâdari opines.'],
+   "1-1-2":["1-1-2", 15, "(Brahman is that) from which the origin, &c. (i.e. the origin, subsistence, and dissolution) of this (world proceed)."],
+   "1-1-3":["1-1-3", 19, "(The omniscience of Brahman follows) from its being the source of Scripture."],
+   "1-1-4":["1-1-4", 22, "But that (Brahman is to be known from Scripture), because it is connected (with the Vedânta-texts) as their purport."],
+   "1-1-5":["1-1-5", 47, "On account of seeing (i.e. thinking being attributed in the Upanishads. to the cause of the world; the pradhâna) is not (to be identified with the cause indicated by the Upanishads; for) it is not founded on Scripture."],
+   "1-1-6":["1-1-6", 53, "If it is said that (the word ‘seeing’) has a figurative meaning, we deny that, on account of the word Self (being applied to the cause of the world)."],
+   "1-1-7":["1-1-7", 55, "(The pradhâna cannot be designated by the term ‘Self’) because release is taught of him who takes his stand on that (the Sat)."],
+   "1-1-8":["1-1-8", 57, "And (the pradhâna cannot be denoted by the word ‘Self’) because there is no statement of its having to be set aside."],
+   "1-1-10":["1-1-9", 59, "On account of (the individual Soul) going to the Self (the Self cannot be the pradhâna)."],
+   "1-1-11":["1-1-10", 60, "On account of the uniformity of view (of the Vedânta-texts, Brahman is to be considered the cause)."],
+   "1-1-12":["1-1-11", 61, "And because it is directly stated in Scripture (therefore the all-knowing Brahman is the cause of the world)."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),brahmaHeld.map(n=>pid('1-2-'+n)));
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,11);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9')]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,21);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
@@ -136,7 +146,7 @@ try {
   }
   for(const [route,selected,held] of [
    ['chapter-2/',[...brahmaSelected,17,24].map(n=>'1-2-'+n),[...brahmaHeld,18,19,20,21,22,23,25].map(n=>'1-2-'+n)],
-   ['chapter-1/',['1-1-1'],Array.from({length:24},(_,i)=>'1-1-'+(i+2))],
+   ['chapter-1/',[1,2,3,4,5,6,7,8,10,11,12].map(n=>'1-1-'+n),['1-1-9',...Array.from({length:13},(_,i)=>'1-1-'+(i+13))]],
    ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
@@ -170,13 +180,14 @@ try {
    await brahmaSelector.selectOption('original');
    await p.locator('#'+pid(selected[0])+' [data-reader-translation]').waitFor({state:'hidden'});
    assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
+   if(route==='chapter-1/'){assert.equal(await p.locator('#brahma-sutra-1-1-9').count(),1);assert.equal(await p.locator('#brahma-sutra-1-1-10').count(),1);}
    if(route==='chapter-2/'){
     assert.equal(await p.locator('#brahma-sutra-1-2-16').count(),1);
     assert.equal(await p.locator('#brahma-sutra-1-2-17').count(),1);
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  console.log('PASS '+width+'px actual Brahma Sutra: eleven headings across three routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: twenty-one headings across three routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');

@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and five additional exact headings on 31 December 2026, with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and fifteen additional exact headings on 31 December 2026 (five in the earlier batch and ten in the later batch), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,17 +16,17 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all eleven headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the eleven approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all twenty-one headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the twenty-one approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 21,
-    "reviewedPassages": 11,
-    "heldNumberedPassages": 10,
-    "outsideScopePassages": 524,
-    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.2.16 numbering gap is not silently reindexed."
+    "reviewedScopePassages": 32,
+    "reviewedPassages": 21,
+    "heldNumberedPassages": 11,
+    "outsideScopePassages": 513,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps are not silently reindexed. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it."
   },
   "translations": {
     "brahma-sutra-1-2-2": {
@@ -182,6 +182,146 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=281",
       "editionNote": "Canonical 1.2.31 corresponds to Thibaut’s printed 1.2.30. Printed punctuation and historical transliteration retained. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-2": {
+      "sourceSha256": "a9d6a082873140faf81b9a5d11efdd16372f1b6037e6be1626d967648e5ce373",
+      "text": "(Brahman is that) from which the origin, &c. (i.e. the origin, subsistence, and dissolution) of this (world proceed).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-2",
+      "historicalTextSha256": "d05faa2eeb010b67383e2283555f69a9bb532361a69f1f5e4f1df74caf80d84f",
+      "printedPages": [
+        15
+      ],
+      "sourceLeaves": [
+        145
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=145",
+      "editionNote": "Canonical 1.1.2 corresponds to Thibaut’s printed 1.1.2. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-3": {
+      "sourceSha256": "59bfd3999eb7fcc06f85a616adaacf633b758799db548f3675a55769935a23b4",
+      "text": "(The omniscience of Brahman follows) from its being the source of Scripture.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-3",
+      "historicalTextSha256": "faa5e9c8201d37694f9b4d6306c5ad7d28d2a02ce3eddc99cdfb2987d22488d5",
+      "printedPages": [
+        19
+      ],
+      "sourceLeaves": [
+        149
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=149",
+      "editionNote": "Canonical 1.1.3 corresponds to Thibaut’s printed 1.1.3. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-4": {
+      "sourceSha256": "906a5be6c680e527cc3332d9f310b306298c24a316b7169fb19baa4226b092fe",
+      "text": "But that (Brahman is to be known from Scripture), because it is connected (with the Vedânta-texts) as their purport.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-4",
+      "historicalTextSha256": "2aaf3f0f1de1ed461c00a41321e88c7f809e5ea81aaf3b462a9313d852a74d76",
+      "printedPages": [
+        22
+      ],
+      "sourceLeaves": [
+        152
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=152",
+      "editionNote": "Canonical 1.1.4 corresponds to Thibaut’s printed 1.1.4. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-5": {
+      "sourceSha256": "0679aa1f575ee066d380a7080fdf7deafbbe5b7866f8fbcbb2d108a214e8689e",
+      "text": "On account of seeing (i.e. thinking being attributed in the Upanishads. to the cause of the world; the pradhâna) is not (to be identified with the cause indicated by the Upanishads; for) it is not founded on Scripture.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-5",
+      "historicalTextSha256": "44ccdb0d7d710743431c53738176da4a7d06ad2eef6993488e4e369b20cf6adf",
+      "printedPages": [
+        47
+      ],
+      "sourceLeaves": [
+        177
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=177",
+      "editionNote": "Canonical 1.1.5 corresponds to Thibaut’s printed 1.1.5. Complete numbered heading; commentary excluded. The original scan shows a dot after Upanishads in the first parenthesis, absent in Gutenberg; retained as visible print punctuation. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-6": {
+      "sourceSha256": "ce91fa9cf2a0dff8a36b556f93a5942ad0882442f79967786dd450427cefe9e4",
+      "text": "If it is said that (the word ‘seeing’) has a figurative meaning, we deny that, on account of the word Self (being applied to the cause of the world).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-6",
+      "historicalTextSha256": "fdd47ccb4f2ce9398750d52d44c6cd0b3c1839d18af5cf05425cde4115e7973d",
+      "printedPages": [
+        53
+      ],
+      "sourceLeaves": [
+        183
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=183",
+      "editionNote": "Canonical 1.1.6 corresponds to Thibaut’s printed 1.1.6. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-7": {
+      "sourceSha256": "90036f55a5bbe1318bdacbeac01f7a7f8239eb152389c490ccaad12c69e99abe",
+      "text": "(The pradhâna cannot be designated by the term ‘Self’) because release is taught of him who takes his stand on that (the Sat).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-7",
+      "historicalTextSha256": "7fd5a7a06a37fab5c1ff84dbd71e694287f5766d568a176014ffb506cc384c76",
+      "printedPages": [
+        55
+      ],
+      "sourceLeaves": [
+        185
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=185",
+      "editionNote": "Canonical 1.1.7 corresponds to Thibaut’s printed 1.1.7. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-8": {
+      "sourceSha256": "7ebaa2f1455522437a523b25c90df61e5132fc509838696a800b2ada64c6449e",
+      "text": "And (the pradhâna cannot be denoted by the word ‘Self’) because there is no statement of its having to be set aside.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-8",
+      "historicalTextSha256": "1e3c9703b2bc8d2d966bea13a3930b2b8d7c337e8819cb5ec559ccc9ce5a056e",
+      "printedPages": [
+        57
+      ],
+      "sourceLeaves": [
+        187
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=187",
+      "editionNote": "Canonical 1.1.8 corresponds to Thibaut’s printed 1.1.8. Complete numbered heading; commentary excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-10": {
+      "sourceSha256": "cfd10e7a99f6697bf53ae968c93895c2ad2f2abeaae5148ddeb28db6abce7a75",
+      "text": "On account of (the individual Soul) going to the Self (the Self cannot be the pradhâna).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-9",
+      "historicalTextSha256": "16eb59bba3f49773ee8b9a9cd4d4b54bacd5092ed81d1cf4033fb71779682404",
+      "printedPages": [
+        59
+      ],
+      "sourceLeaves": [
+        189
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=189",
+      "editionNote": "Canonical 1.1.10 corresponds to Thibaut’s printed 1.1.9. Complete numbered heading; commentary excluded. Canonical 1.1.9 remains held and is not renumbered. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-11": {
+      "sourceSha256": "378aa2de4510bfa377ca1ef0575a0fe85908dd4217ed122120e4a8faf64e3794",
+      "text": "On account of the uniformity of view (of the Vedânta-texts, Brahman is to be considered the cause).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-10",
+      "historicalTextSha256": "a472881334818ac1fa8c561a53a51cc3018c5cd41ef583064a46acc379996cf3",
+      "printedPages": [
+        60
+      ],
+      "sourceLeaves": [
+        190
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=190",
+      "editionNote": "Canonical 1.1.11 corresponds to Thibaut’s printed 1.1.10. Complete numbered heading; commentary excluded. Canonical 1.1.9 remains held and is not renumbered. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-12": {
+      "sourceSha256": "781ed573a6de30a4cd2fb44bb1dd63097ff2119816b53604b6db95463d0f1c6b",
+      "text": "And because it is directly stated in Scripture (therefore the all-knowing Brahman is the cause of the world).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-11",
+      "historicalTextSha256": "f888ce969a823a659145a6d61b533a3ea1f9f1202cf9797e3efcf29cc70478b7",
+      "printedPages": [
+        61
+      ],
+      "sourceLeaves": [
+        191
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=191",
+      "editionNote": "Canonical 1.1.12 corresponds to Thibaut’s printed 1.1.11. Complete numbered heading; commentary excluded. Canonical 1.1.9 remains held and is not renumbered. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {
@@ -194,6 +334,7 @@
     "brahma-sutra-1-2-13": "Rendered primary-page confirmation and semantic review incomplete; no parallel text supplied.",
     "brahma-sutra-1-2-14": "Primary text extraction and secondary transcription agree, but visual page confirmation incomplete; no parallel text supplied.",
     "brahma-sutra-1-2-15": "Interpretive supplementation and emphatic-word correspondence unresolved; no parallel text supplied.",
-    "brahma-sutra-1-2-16": "Canonical 1.2.16 has no separate matching historical numbered heading. Printed 16 corresponds to canonical 1.2.17; do not shift canonical IDs."
+    "brahma-sutra-1-2-16": "Canonical 1.2.16 has no separate matching historical numbered heading. Printed 16 corresponds to canonical 1.2.17; do not shift canonical IDs.",
+    "brahma-sutra-1-1-9": "Canonical 1.1.9 (pratijñāvirodhāt) is discussed within the commentary on Thibaut’s printed 1.1.8 (pp. 57–58), with no separately matching numbered heading. Printed 1.1.9 corresponds to canonical 1.1.10; do not shift canonical IDs."
   }
 }
