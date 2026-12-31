@@ -1,4 +1,5 @@
 /* Exercise the approved HTML entry point and real MkDocs destinations, with no remote dependencies. */
+import "./test_page_family_budgets.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createReadStream, statSync, readdirSync, readFileSync, mkdirSync } from "node:fs";
@@ -23,6 +24,28 @@ const silhouetteStart=ritualSource.indexOf("const area=");
 const silhouetteEnd=ritualSource.indexOf("});",ritualSource.indexOf("bells.push(",silhouetteStart))+3;
 assert.equal(digest(ritualSource.slice(silhouetteStart,silhouetteEnd)),"ae2a0fd795081779d196c995fcbe8e1186cdc6cb6371f12fedb5e20df9a9ba2a");
 assert.equal(digest(readFileSync(resolve(build,"assets/living-light/c143acafc1a27244.webp"))),"c143acafc1a27244d250099c7110f4051e8befd884ddf9c322bcda1bc163f574");
+// Exact demand-only clean bell plates. Keep the signed original artwork and
+// source silhouettes; validate complete lossless RGBA asset bytes at build time.
+const bellNativePlates = [
+  ["bell-clean-403057985705dcc0.png",29783,131,272,"b4d1d873e4edc6626cd0845fc5cedc554f1de724608928611a247474875abe58"],
+  ["bell-clean-dfc8c0e5cd0fcd81.png",17600,98,327,"9d92abe06c9a196229df0d0b4b3749b79630bf0c8b516a72ac05390bec495097"],
+  ["bell-clean-625f22b3a62266ef.png",27666,130,228,"1b1c04384088ec627c26504613c73d7bfb83f89cc9b84cf96b6d252e3c25567b"],
+  ["bell-clean-d0c895b8adf63c14.png",31677,107,324,"2514784bd25f6e0e0bc9cacb3fce0018635285aa567dcf7d9d1ce4e594e1ace9"]
+];
+let bellPlateBytes=0;
+for(const [name,size,w,h,sha] of bellNativePlates){
+  const png=readFileSync(resolve(build,"assets/living-light",name));
+  assert.equal(png.length,size,name+" exact size");
+  assert.equal(digest(png),sha,name+" exact PNG bytes");
+  assert.equal(png.subarray(0,8).toString("hex"),"89504e470d0a1a0a",name+" PNG signature");
+  assert.equal(png.subarray(12,16).toString(),"IHDR",name+" IHDR");
+  assert.equal(png.readUInt32BE(16),w,name+" native width");
+  assert.equal(png.readUInt32BE(20),h,name+" native height");
+  bellPlateBytes+=png.length;
+}
+assert.equal(bellPlateBytes,106726,"bounded native bell assets");
+console.log("PASS four exact demand-only bell PNG sizes, SHA256 and dimensions");
+
 
 
 // Every route must retain valid TOC semantics, including the 33 previously

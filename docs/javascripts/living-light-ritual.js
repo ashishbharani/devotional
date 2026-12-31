@@ -327,11 +327,12 @@ offerButton.onclick=()=>{
  words.textContent=show?'Flowers falling (15 sec).':root.hasAttribute('data-still')?'Flower offering made. Motion is off.':'Flower offering made.';
 };
 ring.onclick=()=>{
+ if(ring.disabled||!bellRouteVisible())return;
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
- const show=!root.hasAttribute('data-still');
+ const show=!bellVisualStill()&&bellReady();
  const ticket=latestRing;
  if(show)revealShrine();
- if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':'The bell offering is made. Sound and motion are off.';
+ if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':bellVisualStill()?'The bell offering is made. Sound and motion are off.':'The bell offering is made. Bell animation is unavailable. Sound is off.';
  if(sound){
   const playing=ringChime(); // The existing audio program and its scheduling are unchanged.
   if(show){
@@ -378,52 +379,251 @@ bells.push({
 });
 // Only erase the silhouette regions actually in motion. A smaller padded mask and
 // a tapered outer edge keep the neighbouring carved plate intact.
-let cleanPlates;
-function prepareCleanPlates() {
- if(cleanPlates)return cleanPlates;
+// Prepare exact detached patches only on the visible Darshan route.
+// The existing ring remains audio-only in still mode. A moving bell is never
+// offered as ready until every native pixel of its source-keyed patch is ready.
+let cleanPlates, bellReadyKey=null, bellWork=null, bellTask=null, bellDecode=null, bellFailure=null;
+let bellRouteMotion=null,bellMotionCheck=0,bellStillCheck=0,bellSystemStill=false;
+function bellRouteMotionChanged(){
+ applyMotion();syncBellPreparation();if(bellVisualStill())stopOriginalBell();
+}
+function syncBellMotionWatch(){
+ if(!bellRouteVisible()){
+  bellRouteMotion?.removeEventListener("change",bellRouteMotionChanged);bellRouteMotion=null;
+  if(bellMotionCheck)cancelAnimationFrame(bellMotionCheck);bellMotionCheck=0;
+  if(bellStillCheck)clearTimeout(bellStillCheck);bellStillCheck=0;bellSystemStill=false;return;
+ }
+ if(!bellRouteMotion){bellRouteMotion=matchMedia("(prefers-reduced-motion: reduce)");bellRouteMotion.addEventListener("change",bellRouteMotionChanged);}
+ if(reduce.matches||bellRouteMotion.matches){bellSystemStill=true;if(!bellStillCheck)bellStillCheck=setTimeout(checkBellStill,250);}
+ if(!bellMotionCheck&&(bellTask||bellWork||bellDecode))bellMotionCheck=requestAnimationFrame(checkBellMotion);
+}
+function checkBellStill(){
+ bellStillCheck=0;if(!bellRouteVisible()){syncBellMotionWatch();return;}
+ if(reduce.matches||bellRouteMotion?.matches){if(!root.hasAttribute("data-still"))applyMotion();syncBellMotionWatch();return;}
+ if(bellSystemStill){bellSystemStill=false;applyMotion();syncBellPreparation();}
+}
+function checkBellMotion(){
+ bellMotionCheck=0;
+ if(!bellRouteVisible()){syncBellMotionWatch();return;}
+ // A retained document can observe matches before its original MQL
+ // listener receives a change. Pending work must not keep a still-mode
+ // bell disabled, even while an idle/timer callback is delayed.
+ if(bellVisualStill()){
+  if(reduce.matches||bellRouteMotion?.matches)applyMotion();
+  syncBellPreparation();stopOriginalBell();return;
+ }
+ syncBellMotionWatch();
+}
+const bellNativeURL=()=>plate.currentSrc||plate.src||"";
+const bellSourceKey=()=>plate.complete&&plate.naturalWidth===1672&&plate.naturalHeight===941&&
+ new URL(bellNativeURL(),document.baseURI).pathname.endsWith("/assets/living-light/c143acafc1a27244.webp")
+ ?bellNativeURL()+"|1672x941":null;
+const bellVisualStill=()=>reduce.matches||!!bellRouteMotion?.matches||root.hasAttribute("data-still");
+const bellRouteVisible=()=>currentRoom==="darshan"&&!document.hidden&&!shrine.hidden;
+const bellReady=()=>!!(cleanPlates&&bellReadyKey&&bellReadyKey===bellSourceKey());
+function bellUnavailable(){
+ return !ctx||bellFailure===bellNativeURL()||plate.complete&&!bellSourceKey();
+}
+function updateBellControl(){
+ const still=bellVisualStill(),ready=bellReady(),unavailable=bellUnavailable();
+ const busy=!still&&!ready&&!unavailable,active=busy&&bellRouteVisible();
+ if(ring.disabled!==busy)ring.disabled=busy;
+ const state=still?"still":ready?"ready":unavailable?"unavailable":"pending";
+ if(ring.dataset.bellPreparation!==state)ring.dataset.bellPreparation=state;
+ if(active){if(ring.getAttribute("aria-busy")!=="true")ring.setAttribute("aria-busy","true");}
+ else ring.removeAttribute("aria-busy");
+ if(busy){
+  ring.setAttribute("title","Preparing temple bell animation");
+  ring.setAttribute("aria-label","Ring the bells (preparing animation)");
+  ring.style.opacity=".65";
+ }else{
+  if(!still&&unavailable){ring.setAttribute("title","Bell animation unavailable; offering still available");ring.setAttribute("aria-label","Ring the bells (animation unavailable)");}
+  else{ring.removeAttribute("title");ring.removeAttribute("aria-label");}
+  ring.style.removeProperty("opacity");
+ }
+}
+function cancelBellPreparation(){
+ if(bellTask){
+  try{if(bellTask.kind==="idle")window.cancelIdleCallback(bellTask.id);
+  else clearTimeout(bellTask.id);}catch{}
+  bellTask=null;
+ }
+ bellWork=null;if(bellDecode?.controller)bellDecode.controller.abort();bellDecode=null;
+}
+function bellPreparationAllowed(){
+ return bellRouteVisible()&&!bellVisualStill()&&!bellUnavailable()&&
+  !root.hasAttribute("data-living-arrival")&&!shrine.hasAttribute("data-light-entry");
+}
+function* buildBellPatches(){
  const {left,top,width,height}=area;
- const make=()=>Object.assign(document.createElement("canvas"),{width,height});
- const source=make(), sample=source.getContext("2d",{willReadFrequently:true});
- sample.drawImage(plate,left,top,width,height,0,0,width,height);
- const base=sample.getImageData(0,0,width,height).data;
- cleanPlates=bells.map(bell=>{
-  const mask=make(), mark=mask.getContext("2d",{willReadFrequently:true});
+ const make=(w=width,h=height)=>Object.assign(document.createElement("canvas"),{width:w,height:h});
+ const source=make(),sample=source.getContext("2d",{willReadFrequently:true});yield;
+ sample.drawImage(plate,left,top,width,height,0,0,width,height);yield;
+ const base=sample.getImageData(0,0,width,height).data;yield;
+ const patches=[];
+ for(const bell of bells){
+  const x=Math.max(0,Math.min(bell.box[0],bell.chain[0])-left-9),y=0;
+  const w=Math.min(width-x,Math.max(bell.box[0]+bell.box[2],bell.chain[0]+bell.chain[2])-left-x+9);
+  const h=Math.min(height,Math.max(bell.box[1]+bell.box[3],bell.chain[1]+bell.chain[3])+9);
+  const mask=make(),mark=mask.getContext("2d",{willReadFrequently:true});yield;
   mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
   mark.lineWidth=11;mark.stroke(bell.p);mark.fill(bell.p);
-  mark.lineWidth=7;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);
-  const core=mark.getImageData(0,0,width,height).data;
+  mark.lineWidth=7;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);yield;
+  let localX=x,localW=w,localH=h,core=mark.getImageData(x,y,w,h).data;yield;
   mark.lineWidth=15;mark.stroke(bell.p);
-  mark.lineWidth=11;mark.stroke(bell.chainSilhouette);
-  const padded=mark.getImageData(0,0,width,height).data;
-  const patch=make(), paint=patch.getContext("2d"), backdrop=paint.createImageData(width,height), rgba=backdrop.data;
-  for(let y=0;y<height;y++){
-   const off=y*width*4;let x=0;
-   while(x<width){
-    if(!padded[off+4*x+3]){x++;continue;}
-    const start=x;
-    while(x<width&&padded[off+4*x+3])x++;
-    const end=x-1,l=Math.max(0,start-1),r=Math.min(width-1,end+1);
+  mark.lineWidth=11;mark.stroke(bell.chainSilhouette);yield;
+  let padded=mark.getImageData(x,y,w,h).data,touches=false;
+  for(let row=0;row<h&&!touches;row++){
+   const o=row*w*4;
+   touches=(x>0&&padded[o+3]!==0)||(x+w<width&&padded[o+4*(w-1)+3]!==0);
+  }
+  yield;
+  if(touches){
+   localX=0;localW=width;localH=height;
+   const fallback=make(),fm=fallback.getContext("2d",{willReadFrequently:true});yield;
+   fm.translate(-left,-top);fm.fillStyle="#fff";fm.strokeStyle="#fff";fm.lineJoin="round";
+   fm.lineWidth=11;fm.stroke(bell.p);fm.fill(bell.p);
+   fm.lineWidth=7;fm.stroke(bell.chainSilhouette);fm.fill(bell.chainSilhouette);yield;
+   core=fm.getImageData(0,0,width,height).data;yield;
+   padded=mark.getImageData(0,0,width,height).data;yield;
+  }
+  const patch=make(localW,localH),paint=patch.getContext("2d"),backdrop=paint.createImageData(localW,localH),rgba=backdrop.data;yield;
+  for(let row=0;row<localH;row++){
+   const off=row*localW*4,baseOff=row*width*4;let px=0;
+   while(px<localW){
+    if(!padded[off+4*px+3]){px++;continue;}
+    const start=px;
+    while(px<localW&&padded[off+4*px+3])px++;
+    const end=px-1,l=Math.max(0,start+localX-1),r=Math.min(width-1,end+localX+1);
     for(let i=start;i<=end;i++){
-     const mix=(i-l)/Math.max(1,r-l);
+     const mix=(i+localX-l)/Math.max(1,r-l);
      for(let c=0;c<3;c++){
-      const lv=(2*base[off+4*l+c]+base[off+4*Math.max(l-2,0)+c])/3;
-      const rv=(2*base[off+4*r+c]+base[off+4*Math.min(r+2,width-1)+c])/3;
+      const lv=(2*base[baseOff+4*l+c]+base[baseOff+4*Math.max(l-2,0)+c])/3;
+      const rv=(2*base[baseOff+4*r+c]+base[baseOff+4*Math.min(r+2,width-1)+c])/3;
       rgba[off+4*i+c]=lv+(rv-lv)*mix;
      }
      rgba[off+4*i+3]=Math.max(core[off+4*i+3],Math.round(padded[off+4*i+3]*.42));
     }
    }
+   if((row+1)%24===0)yield;
   }
-  paint.putImageData(backdrop,0,0);
-  const x=Math.max(0,Math.min(bell.box[0],bell.chain[0])-left-9), y=0;
-  const w=Math.min(width-x,Math.max(bell.box[0]+bell.box[2],bell.chain[0]+bell.chain[2])-left-x+9);
-  const h=Math.min(height,Math.max(bell.box[1]+bell.box[3],bell.chain[1]+bell.chain[3])+9);
-  const local=Object.assign(document.createElement('canvas'),{width:w,height:h});
-  local.getContext('2d').drawImage(patch,x,y,w,h,0,0,w,h);
-  return {canvas:local,x,y};
- });
- return cleanPlates;
+  paint.putImageData(backdrop,0,0);yield;
+  const local=make(w,h);yield;
+  local.getContext("2d").drawImage(patch,x-localX,y,w,h,0,0,w,h);
+  patches.push({canvas:local,x,y});yield;
+ }
+ return patches;
 }
+function failBellPreparation(key){
+ if(key===bellSourceKey()||key===bellNativeURL()){
+  cancelBellPreparation();bellFailure=bellNativeURL();cleanPlates=undefined;bellReadyKey=null;
+  updateBellControl();
+ }
+}
+function queueBellChunk(){
+ if(bellTask||!bellWork||!bellPreparationAllowed())return;
+ const ticket={id:null,kind:null};
+ function run(deadline){
+  if(bellTask!==ticket)return;
+  bellTask=null;
+  const work=bellWork;
+  if(!work||work.key!==bellSourceKey()||!bellPreparationAllowed()){cancelBellPreparation();syncBellPreparation();return;}
+  const began=performance.now();let steps=0;
+  try{
+   do{
+    const next=work.iterator.next();steps++;
+    if(next.done){
+     if(bellWork===work&&work.key===bellSourceKey()&&bellPreparationAllowed()&&Array.isArray(next.value)&&next.value.length===bells.length){
+      cleanPlates=next.value;bellReadyKey=work.key;bellWork=null;updateBellControl();
+     }else{cancelBellPreparation();syncBellPreparation();}
+     return;
+    }
+    // A timer fallback yields after each native operation. Real idle
+    // callbacks may consume at most three and stop before the next one
+    // if either the elapsed chunk or idle deadline is exhausted.
+   }while(deadline&&steps<3&&performance.now()-began<6&&deadline.timeRemaining()>8);
+  }catch{failBellPreparation(work.key);return;}
+  queueBellChunk();
+ }
+ if(typeof window.requestIdleCallback==="function"&&typeof window.cancelIdleCallback==="function"){
+  try{ticket.kind="idle";ticket.id=window.requestIdleCallback(run,{timeout:150});}
+  catch{ticket.kind="timer";ticket.id=setTimeout(run,0);}
+ }else{ticket.kind="timer";ticket.id=setTimeout(run,0);}
+ bellTask=ticket;
+}
+// The four clean plates are exact PNG renditions of the existing native
+// reconstruction, independently decoded and pinned against the original WebP.
+// Only the visible Darshan route may request them. A failed/missing asset falls
+// back to the existing detached reconstruction; the original shrine never changes.
+const bellAssetSpecs=[
+ {file:"bell-clean-403057985705dcc0.png",x:58,y:0,w:131,h:272,size:29783,sha:"b4d1d873e4edc6626cd0845fc5cedc554f1de724608928611a247474875abe58"},
+ {file:"bell-clean-dfc8c0e5cd0fcd81.png",x:8,y:0,w:98,h:327,size:17600,sha:"9d92abe06c9a196229df0d0b4b3749b79630bf0c8b516a72ac05390bec495097"},
+ {file:"bell-clean-625f22b3a62266ef.png",x:965,y:0,w:130,h:228,size:27666,sha:"1b1c04384088ec627c26504613c73d7bfb83f89cc9b84cf96b6d252e3c25567b"},
+ {file:"bell-clean-d0c895b8adf63c14.png",x:912,y:0,w:107,h:324,size:31677,sha:"2514784bd25f6e0e0bc9cacb3fce0018635285aa567dcf7d9d1ce4e594e1ace9"}
+];
+async function loadBellAssetPatches(ticket){
+ if(!globalThis.crypto?.subtle||typeof createImageBitmap!=="function")throw Error("Native lossless decoding unavailable");
+ const source=new URL(bellNativeURL(),document.baseURI);
+ if(source.origin!==location.origin||source.search||source.hash||!source.pathname.endsWith("/assets/living-light/c143acafc1a27244.webp"))throw Error("Unapproved bell source");
+ const stillCurrent=()=>bellDecode===ticket&&ticket.key===bellSourceKey()&&bellPreparationAllowed()&&!ticket.controller.signal.aborted;
+ const tasks=await Promise.allSettled(bellAssetSpecs.map(async spec=>{
+  if(!stillCurrent())throw Error("Stale bell route");
+  const url=new URL(spec.file,source);
+  const response=await fetch(url,{signal:ticket.controller.signal,redirect:"error",credentials:"same-origin",cache:"force-cache"});
+  if(!response.ok||!stillCurrent())throw Error("Bell artwork unavailable");
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==spec.size)throw Error("Bell artwork size mismatch");
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+  if(digest!==spec.sha||!stillCurrent())throw Error("Bell artwork integrity mismatch");
+  const bitmap=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
+  try{
+   if(!stillCurrent()||bitmap.width!==spec.w||bitmap.height!==spec.h)throw Error("Bell artwork dimensions/staleness");
+   const canvas=document.createElement("canvas");canvas.width=spec.w;canvas.height=spec.h;
+   canvas.getContext("2d").drawImage(bitmap,0,0);
+   return {canvas,x:spec.x,y:spec.y};
+  }finally{bitmap.close();}
+ }));
+ if(!stillCurrent()||tasks.some(v=>v.status!=="fulfilled"))throw Error("Bell artwork asset preparation failed");
+ return tasks.map(v=>v.value);
+}
+function syncBellPreparation(){
+ syncBellMotionWatch();updateBellControl();
+ if(!bellPreparationAllowed()){cancelBellPreparation();return;}
+ if(bellReady())return;
+ const key=bellSourceKey();if(!key)return;
+ if(bellWork&&bellWork.key!==key)cancelBellPreparation();
+ if(bellWork){queueBellChunk();return;}
+ if(bellDecode?.key===key)return;
+ const ticket={key,controller:new AbortController()};bellDecode=ticket;syncBellMotionWatch();
+ Promise.resolve().then(()=>typeof plate.decode==="function"?plate.decode():undefined).then(async()=>{
+  if(bellDecode!==ticket)return;
+  try{
+   const plates=await loadBellAssetPatches(ticket);
+   if(bellDecode!==ticket)return;
+   bellDecode=null;
+   if(key!==bellSourceKey()||!bellPreparationAllowed()){syncBellPreparation();return;}
+   cleanPlates=plates;bellReadyKey=key;updateBellControl();
+  }catch{
+   if(bellDecode!==ticket)return;
+   bellDecode=null;
+   if(key!==bellSourceKey()||!bellPreparationAllowed()){syncBellPreparation();return;}
+   bellWork={key,iterator:buildBellPatches()};queueBellChunk();
+  }
+ }).catch(()=>{if(bellDecode===ticket)failBellPreparation(key);});
+}
+function invalidateBellSource(){
+ cancelBellPreparation();cleanPlates=undefined;bellReadyKey=null;bellFailure=null;stopOriginalBell();
+ syncBellPreparation();
+}
+new MutationObserver(syncBellPreparation).observe(root,{attributeFilter:["data-room-active","data-living-arrival","data-still"]});
+new MutationObserver(syncBellPreparation).observe(shrine,{attributeFilter:["data-light-entry","hidden"]});
+new MutationObserver(invalidateBellSource).observe(plate,{attributeFilter:["src","srcset","sizes"]});
+document.addEventListener("visibilitychange",syncBellPreparation);
+reduce.addEventListener("change",syncBellPreparation);
+plate.addEventListener("load",invalidateBellSource);
+plate.addEventListener("error",()=>{invalidateBellSource();failBellPreparation(bellNativeURL());});
+window.addEventListener("pagehide",()=>{cancelBellPreparation();stopOriginalBell();});
+window.addEventListener("pageshow",syncBellPreparation);
 
 // Every existing strike contributes an independently damped impulse; preserve its
 // ordering and the established eight-second duration. Narrow motion keeps the brass
@@ -446,12 +646,12 @@ function stopOriginalBell(){
 }
 function ringOriginalBell(clock=null){
  stopOriginalBell();
- if(!ctx||!plate.complete||!plate.naturalWidth||root.hasAttribute("data-still"))return;
- const backdrops=prepareCleanPlates();
+ if(!ctx||!bellReady()||bellVisualStill()||!bellRouteVisible())return;
+ const backdrops=cleanPlates;
  const started=performance.now();
  function advance(now){
   const t=clock?.context.state==='running'?Math.max(0,clock.context.currentTime-clock.start):(now-started)/1000;
-  if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden||currentRoom!=="darshan"){stopOriginalBell();return;}
+  if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
   const gentle=root.hasAttribute("data-gentle-motion");
   const moving=bells.map((b,index)=>({b,index,angle:bellAngle(b,index,t,gentle)}));
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);
@@ -486,6 +686,7 @@ new MutationObserver(()=>{
 window.addEventListener('hashchange',()=>{
  if(location.hash&&location.hash!=='#darshan'){stopOriginalBell();stopBellAudio();}
 });
+syncBellPreparation();
 
 const bigger=document.querySelector('#large-reading');bigger.onclick=()=>{const on=bigger.getAttribute('aria-pressed')==='false';bigger.setAttribute('aria-pressed',String(on));document.querySelector('.folio').classList.toggle('big',on);};
 

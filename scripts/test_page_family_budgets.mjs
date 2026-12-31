@@ -10,6 +10,7 @@ import {chromium} from 'playwright';
 // Darshan is a distinct room at #darshan; bare Home intentionally hides this scene.
 const families = [
   {name:'art', page:'#darshan', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000},
+  {name:'art-active', page:'#darshan', visible:'.temple-shot > img#shrine-plate', kib:2250, requests:140, readyMs:12000, motion:'no-preference'},
   {name:'search', page:'find/', visible:'#abp-q', kib:1700, requests:130, readyMs:10000},
   {name:'reader', page:'reader/bhagavad-gita/chapter-2/', visible:'article#gita-2-47[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
   {name:'reader-paippalada', page:'reader/atharvaveda-paippalada/chapter-1/', visible:'article#atharvaveda-paippalada-1-1-1[data-reader-passage] > h2', kib:1550, requests:125, readyMs:10000},
@@ -32,7 +33,7 @@ try {
   await Promise.race([once(server.stdout,'data'),once(server,'exit').then(([code])=>{throw Error('preview exited '+code);})]);
   browser=await chromium.launch();
   for(const f of families){
-    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:f.motion||'reduce'});
     try{
       await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
       const page=await context.newPage();
@@ -52,7 +53,7 @@ try {
       assert.equal(response?.status(),200,`expected compiled ${f.name} page at ${f.page || '/'}`);
       const surface=f.name==='calculator'?page.getByRole('table',{name:/Navagraha positions/}):page.locator(f.visible).first();
       await surface.waitFor({timeout:30000});
-      if(f.name==='art'){
+      if(f.name==='art'||f.name==='art-active'){
         const dimensions=await surface.evaluate(async image=>{
           await image.decode();
           return [image.naturalWidth,image.naturalHeight];
@@ -61,6 +62,8 @@ try {
       }
       if(f.name==='search')await surface.focus();
       const readinessMs=Math.round(performance.now()-start);
+      const expectedBellFiles=["bell-clean-403057985705dcc0.png","bell-clean-dfc8c0e5cd0fcd81.png","bell-clean-625f22b3a62266ef.png","bell-clean-d0c895b8adf63c14.png"];
+      if(f.name==='art-active')await page.waitForFunction(names=>names.every(name=>performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/'+name)&&e.responseEnd>0)),expectedBellFiles,{timeout:30000});
       await page.waitForLoadState('networkidle',{timeout:30000});
       const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
         errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
@@ -97,7 +100,7 @@ try {
         assert.ok(receipt.firstFullSearchMs<=35000, 'cold full search <=35 seconds on the existing slow-mobile profile');
         assert.equal(await page.getByRole('button',{name:'Retry search',exact:true}).isVisible(),false,'full catalogue completed without retry');
       }
-      if(f.name==='art'){
+      if(f.name==='art'||f.name==='art-active'){
         const emblem=receipt.resources.filter(r=>/\/header-living-light-(?:128|256)-[a-f0-9]{16}\.webp$/.test(r.path));
         assert.equal(emblem.length,1,'cold Darshan requests one responsive header emblem');
         assert.ok(emblem[0].path.endsWith('/header-living-light-128-77fbaeefa5654685.webp'),'1x mobile Darshan uses approved 128px emblem');
@@ -144,6 +147,10 @@ try {
         assert.ok(![...local.values()].some(url=>/\/assets\/reader-books\/(?:atharvaveda-paippalada|adhyatma-ramayanam-kilippattu|kaivalya-upanishad|edition-sources-level50)[^/]*\.json$/.test(new URL(url).pathname)),
           'Cold Reader page must not request complete corpus or scholarly witness data');
       }
+      const bellResources=resources.filter(r=>expectedBellFiles.some(name=>r.path.endsWith('/'+name)));
+      if(f.name==='art-active'){
+        assert.deepEqual(bellResources.map(r=>r.path.split('/').pop()).sort(),expectedBellFiles.slice().sort(),'active cold Darshan requests each exact native bell plate once');
+      }else assert.equal(bellResources.length,0,'no bell assets on reduced-motion or unrelated routes');
       results.push(receipt);
     } catch (error) {
       results.push({family:f.name,budget:f,measurementError:String(error)});

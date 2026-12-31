@@ -267,7 +267,7 @@ html[data-tone] .gallery.panorama{display:grid;grid-template-columns:minmax(0,1f
 .gallery.panorama::after{background:linear-gradient(var(--scene) 0%,rgba(var(--scene-rgb),.87) 52%,transparent 76%)}
 .gallery.panorama .scene-wash{opacity:.28}
 }
-/* One continuous canvas: the image uses its original aspect ratio. Only lighting overlaps. */
+
 html[data-tone] .gallery.panorama {gap:0; min-height:clamp(31rem,48.4vw,44rem)}
 html[data-tone] .gallery.panorama .scene-wash {opacity:.31; filter:blur(35px) saturate(.75)}
 html[data-light] .gallery.panorama .scene-wash {opacity:.16}
@@ -458,7 +458,7 @@ background:linear-gradient(to bottom,transparent 51%,rgba(var(--scene-rgb),.17) 
 }
 #darshan .temple-shot::after{background:linear-gradient(to bottom,transparent 76%,#12274235 84%,#122742c7 94%,#122742)}
 }
-/* One shared frame and quiet wayfinding, without putting artwork behind reading. */
+
 .room-way{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.26rem .8rem;margin:0 0 .65rem;padding:.26rem .65rem;border-radius:.65rem;border:1px solid #7894b5;background:#162f51;color:#e8f1fc;min-width:0}
 .room-way a,.room-way span{font-size:.85rem}
 .room-way a{display:inline-flex;align-items:center;min-height:44px;padding:0 .27rem;color:inherit;text-underline-offset:.22em}
@@ -1531,7 +1531,7 @@ html[data-reading-focus] #reader .reader-lamp-scene,html[data-clear] .reader-wic
 html[data-reading-focus] #reader .reader-threshold{grid-template-columns:minmax(0,1fr)}}@media(max-width:899px){#reader .reader-threshold .reader-threshold-copy{grid-area:2/1;width:auto;margin:0;background:linear-gradient(168deg,#172e4b,#101f33)}}.ll-home-utilities{display:flex;align-items:center;gap:.4rem;margin-inline-start:auto;min-width:0}.ll-account-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;white-space:nowrap}.ll-home-utilities #screen-comfort{margin-inline-start:0}@media(max-width:840px){.ll-home-utilities{margin-inline-start:0;flex-wrap:wrap}}@media(max-width:620px){.taskbar .ll-home-utilities{grid-column:2;grid-row:1;flex-wrap:nowrap;justify-self:end;gap:.26rem}}@media(max-width:360px){.taskbar .brand small{display:none}}
 </style><link rel="stylesheet" href="stylesheets/living-light-readable-lettering-e2e42c6ab8762a13.css">
 <link rel=stylesheet href=stylesheets/hdc-home-room-cohesion.css>
-<link rel=stylesheet href=stylesheets/hdc-shared-control-depth.css></head>
+<link rel=stylesheet href=stylesheets/hdc-shared-control-depth.css><link rel=stylesheet href=stylesheets/hdc-seasonal-layer.css><script type=module src=javascripts/hdc-seasonal-layer.mjs></script></head>
 <body>
 <a class="skip" href="#main">Skip to devotional content</a>
 <header class="taskbar"><div class="shell nav-inner">
