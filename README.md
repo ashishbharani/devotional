@@ -5,11 +5,9 @@ collected & compiled by Ashish Bharani.
 
 * 100,325 v15 listings · 43 master categories · 2,570 deity / tradition groups
 * Every work links to the same YouTube search the PDF uses
-* Custom **ABP Devotional** theme (on top of Material for MkDocs) that mirrors the PDF: parchment page,
-  glossy category-coloured title bars, the 42 coloured master-index bars, the orange-bordered works tables,
-  red play icons, book-cover library cards and the seven-button footer
-  (`<<< Previous section · << Previous · Top · Home · Back to index · Next >> · Next section >>>`)
-* Light "parchment" and dark "lamp-light" colour schemes, responsive card layout on phones
+* Custom Divine Hindu Cosmos visual theme (on top of Material for MkDocs), with devotional artwork,
+  category-coloured navigation, shared responsive surfaces and book-cover library cards
+* Soft and dark appearance modes, with responsive card layouts on phones
 * **Find a Work** page: responsive client-side search with category / language / tier filters; the full catalogue is loaded only when requested
   (link straight to a search with `find/?w=hanuman+chalisa`)
 * **Catalogue Search Assist**: turn a short English request into a search you can review. Guided search runs locally in the page. Supported desktop browsers can optionally use their on-device AI to suggest search terms. No API key or account is required.
@@ -41,7 +39,7 @@ This is an engineering target, not a certification of every page, browser, assis
 
 ## Phones & tablets
 
-Tuned for Safari (iPhone / iPad) and Chrome (Android phones & tablets):
+Responsive design targets Safari (iPhone / iPad) and Chrome (Android phones & tablets). Scoped automated checks do not certify physical devices.
 
 * **Phones** – every work becomes a card; empty "—" fields are hidden; the seven footer buttons become a
   thumb-friendly grid; the long "jump to form" list folds into a *Jump to a form* button.
@@ -74,7 +72,7 @@ Source: GitHub Actions**.
 ```bash
 uv sync                 # creates .venv with mkdocs + mkdocs-material
 uv run mkdocs serve     # http://127.0.0.1:8000
-uv run mkdocs build     # static site in ./site (≈1 min, ~130 MB)
+uv run mkdocs build     # static site in ./site (build time and size vary by release)
 ```
 
 ## How it is put together
@@ -105,7 +103,7 @@ independent linguistic certification.
 
 ```
 data/collection.json      structured data extracted from the PDF (single source of truth)
-scripts/extract_pdf.py    PDF -> data/collection.json + docs/assets/images/
+scripts/extract_hdc_v15.py  staged v15 PDF extraction; follow the migration review before installation
 hooks/generate.py         MkDocs hook: builds every page from the JSON at build time
 theme/                    ABP Devotional theme (Material custom_dir: main.html + partials)
 docs/stylesheets/abp.css  theme styles and colour tokens (sampled from the PDF)

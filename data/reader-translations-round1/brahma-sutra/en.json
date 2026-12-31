@@ -6,9 +6,9 @@
   "status": "reviewed",
   "review": {
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
-    "reviewedOn": "2026-12-30",
+    "reviewedOn": "2026-12-31",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and five additional exact headings on 31 December 2026, with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,16 +16,16 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all six headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the six approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all eleven headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the eleven approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 16,
-    "reviewedPassages": 6,
+    "reviewedScopePassages": 21,
+    "reviewedPassages": 11,
     "heldNumberedPassages": 10,
-    "outsideScopePassages": 529,
+    "outsideScopePassages": 524,
     "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.2.16 numbering gap is not silently reindexed."
   },
   "translations": {
@@ -112,6 +112,76 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=251",
       "editionNote": "The printed parenthetical ‘mentioned’ is retained as Thibaut’s interpretive supplement. No commentary is included. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-1-1": {
+      "sourceSha256": "7eab7d5de724a7f5a01442bb542c5a98f9fb1d0f18910364cf8425bc1e0572f4",
+      "text": "Then therefore the enquiry into Brahman.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-1-1",
+      "historicalTextSha256": "e0ec16929a3ad4a59f3ff9ff1c30fdefc1dbf227436303b702eda2e1914f408e",
+      "printedPages": [
+        9
+      ],
+      "sourceLeaves": [
+        139
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=139",
+      "editionNote": "Canonical 1.1.1 corresponds to Thibaut’s printed 1.1.1. Complete numbered heading; the ensuing commentary is excluded. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-17": {
+      "sourceSha256": "3b96f3e7b7c4686af2c7935a7dbc7df3dc74865370cde060907ae9fd0113b502",
+      "text": "And on account of the statement of the way of him who has heard the Upanishads.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-16",
+      "historicalTextSha256": "20af422ab7f66d936d6374caf122a918e07bab83820fef29e590a99a6859597d",
+      "printedPages": [
+        128
+      ],
+      "sourceLeaves": [
+        258
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=258",
+      "editionNote": "Canonical 1.2.17 corresponds to the separately numbered Thibaut heading 1.2.16. Canonical 1.2.16 remains held and is not renumbered. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-24": {
+      "sourceSha256": "fac30df9a4fa1e2df97cb0fabe21f823da1c420b6ab7aa5f2f2a3f10c56b802d",
+      "text": "And on account of its form being mentioned.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-23",
+      "historicalTextSha256": "6c219cdbf0c4578d16f098f997d05039097ec562fad4ff392c5a3ee2e7c07245",
+      "printedPages": [
+        140
+      ],
+      "sourceLeaves": [
+        270
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=270",
+      "editionNote": "Canonical 1.2.24 corresponds to Thibaut’s printed 1.2.23. Complete numbered heading before the commentary, with the historical wording retained. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-30": {
+      "sourceSha256": "aa408d5c7dabc9854d9009efaa0e15c84819649d54e2740f66a3bb7e6278b426",
+      "text": "On account of the manifestation, so Âsmarathya opines.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-29",
+      "historicalTextSha256": "01183e04c70d9cc93375e69d0134d56572b3ac105b23e569b3dd7bcfb05411d5",
+      "printedPages": [
+        150
+      ],
+      "sourceLeaves": [
+        280
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=280",
+      "editionNote": "Canonical 1.2.30 corresponds to Thibaut’s printed 1.2.29. Physical line wrap in the name is normalized; historical transliteration is retained. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-1-2-31": {
+      "sourceSha256": "964dcba5ac376d7abe364fc824157b282402a8c7536a4597b0c7287679e48ef5",
+      "text": "On account of remembrance; so Bâdari opines.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-1-2-30",
+      "historicalTextSha256": "726be9cd07054ad74e506c3c7819d86960c2f3e9148445a116541e83a2034e76",
+      "printedPages": [
+        151
+      ],
+      "sourceLeaves": [
+        281
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=281",
+      "editionNote": "Canonical 1.2.31 corresponds to Thibaut’s printed 1.2.30. Printed punctuation and historical transliteration retained. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {

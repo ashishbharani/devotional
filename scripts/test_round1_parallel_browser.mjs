@@ -112,37 +112,71 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  assert.deepEqual(Object.keys(brahmaPack.translations),brahmaSelected.map(n=>'brahma-sutra-1-2-'+n));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),brahmaHeld.map(n=>'brahma-sutra-1-2-'+n));
-  await p.goto(base+'reader/brahma-sutra/chapter-2/#brahma-sutra-1-2-2');
-  const brahmaSelector=p.locator('[data-reader-parallel]');
-  await brahmaSelector.selectOption('original');
-  await p.waitForFunction(()=>!Array.from(document.querySelectorAll('[data-reader-translation]')).some(el=>!el.hidden));
-  const originals=new Map();
-  for(const n of brahmaSelected){
-   const a=p.locator('#brahma-sutra-1-2-'+n);
-   assert.equal(await a.getAttribute('data-reader-source-sha256'),brahmaPack.translations['brahma-sutra-1-2-'+n].sourceSha256);
-   originals.set(n,await a.locator('.hdc-verse').allTextContents());
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31'];
+  const exactNew={
+   '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
+   '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
+   '1-2-24':['1-2-23',140,'And on account of its form being mentioned.'],
+   '1-2-30':['1-2-29',150,'On account of the manifestation, so Âsmarathya opines.'],
+   '1-2-31':['1-2-30',151,'On account of remembrance; so Bâdari opines.']
+  };
+  const pid=suffix=>'brahma-sutra-'+suffix;
+  assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),brahmaHeld.map(n=>pid('1-2-'+n)));
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,11);
+  for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
+   const u=brahmaPack.translations[pid(suffix)];
+   assert.equal(u.text,heading);
+   assert.equal(u.historicalPassageId,'brahma-sutra-thibaut-1890-'+historical);
+   assert.deepEqual(u.printedPages,[page]);
+   assert.deepEqual(u.sourceLeaves,[page+130]);
+   assert.equal(u.sourceURL,brahmaPack.edition.sourceURL+'#page='+(page+130));
+   assert(u.editionNote.includes(suffix.replaceAll('-','.')));
+   assert(u.editionNote.includes(historical.replaceAll('-','.')));
   }
-  await brahmaSelector.selectOption('en');
-  await p.locator('#brahma-sutra-1-2-2 [data-reader-translation]').waitFor({state:'visible'});
-  assert.equal(await p.locator('[data-reader-translation]:visible').count(),6);
-  for(const n of brahmaSelected){
-   const a=p.locator('#brahma-sutra-1-2-'+n), unit=brahmaPack.translations['brahma-sutra-1-2-'+n];
-   assert.deepEqual(await a.locator('.hdc-verse').allTextContents(),originals.get(n));
-   assert.equal(await a.locator('[data-reader-translation-text]').textContent(),unit.text);
-   const credit=a.locator('[data-reader-translation-context]');
-   assert.match(await credit.textContent(),/George Thibaut, 1890/);
-   assert.match(await credit.textContent(),/Edition note:/);
-   assert.equal(await credit.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),brahmaPack.review.evidence);
+  for(const [route,selected,held] of [
+   ['chapter-2/',[...brahmaSelected,17,24].map(n=>'1-2-'+n),[...brahmaHeld,18,19,20,21,22,23,25].map(n=>'1-2-'+n)],
+   ['chapter-1/',['1-1-1'],Array.from({length:24},(_,i)=>'1-1-'+(i+2))],
+   ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)]
+  ]){
+   await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
+   const brahmaSelector=p.locator('[data-reader-parallel]');
+   await brahmaSelector.selectOption('original');
+   await p.waitForFunction(()=>!Array.from(document.querySelectorAll('[data-reader-translation]')).some(el=>!el.hidden));
+   const originals=new Map();
+   for(const suffix of selected){
+    const a=p.locator('#'+pid(suffix)), unit=brahmaPack.translations[pid(suffix)];
+    assert.equal(await a.getAttribute('data-reader-source-sha256'),unit.sourceSha256);
+    originals.set(suffix,await a.locator('.hdc-verse').allTextContents());
+   }
+   await brahmaSelector.selectOption('en');
+   await p.locator('#'+pid(selected[0])+' [data-reader-translation]').waitFor({state:'visible'});
+   assert.equal(await p.locator('[data-reader-translation]:visible').count(),selected.length);
+   for(const suffix of selected){
+    const a=p.locator('#'+pid(suffix)), unit=brahmaPack.translations[pid(suffix)];
+    assert.deepEqual(await a.locator('.hdc-verse').allTextContents(),originals.get(suffix));
+    assert.equal(await a.locator('[data-reader-translation-text]').textContent(),unit.text);
+    const credit=a.locator('[data-reader-translation-context]');
+    assert.match(await credit.textContent(),/George Thibaut, 1890/);
+    assert.match(await credit.textContent(),/Edition note:/);
+    assert((await credit.textContent()).includes(unit.editionNote));
+    assert.equal(await credit.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),brahmaPack.review.evidence);
+   }
+   for(const suffix of held){
+    const article=p.locator('#'+pid(suffix));
+    assert.equal(await article.count(),1);
+    assert.equal(await article.locator('[data-reader-translation]').isVisible(),false);
+   }
+   await brahmaSelector.selectOption('original');
+   await p.locator('#'+pid(selected[0])+' [data-reader-translation]').waitFor({state:'hidden'});
+   assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
+   if(route==='chapter-2/'){
+    assert.equal(await p.locator('#brahma-sutra-1-2-16').count(),1);
+    assert.equal(await p.locator('#brahma-sutra-1-2-17').count(),1);
+   }
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  for(const n of [...brahmaHeld,17])assert.equal(await p.locator('#brahma-sutra-1-2-'+n+' [data-reader-translation]').isVisible(),false);
-  await brahmaSelector.selectOption('original');
-  await p.locator('#brahma-sutra-1-2-2 [data-reader-translation]').waitFor({state:'hidden'});
-  assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
-  assert.equal(await p.locator('#brahma-sutra-1-2-16').count(),1);
-  assert.equal(await p.locator('#brahma-sutra-1-2-17').count(),1);
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  console.log('PASS '+width+'px actual Brahma Sutra: eleven headings across three routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
