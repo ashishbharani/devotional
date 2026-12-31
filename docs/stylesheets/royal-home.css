@@ -191,7 +191,7 @@ html.abp-still .hdc-threshold.udhc-hero::after { animation:none!important; }
 .hdc-library-guide nav { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hdc-library-guide nav a { align-content: center; text-decoration: underline; }
 .hdc-library-guide :focus-visible { outline: 3px solid var(--abp-link); outline-offset: 2px; }
-.hdc-library-guide :is(a, div)[hidden], :is(.abp-books,.abp-book,.abp-shelf)[hidden] { display: none !important; }
+.hdc-library-guide :is(a, div, [data-library-shelves])[hidden], :is(.abp-books,.abp-book,.abp-shelf)[hidden] { display: none !important; }
 .abp-shelf[id^="library-shelf-"] { scroll-margin-block-start: 6rem; }
 
 /* A film-like composition even with all motion disabled. Effects stay behind controls. */

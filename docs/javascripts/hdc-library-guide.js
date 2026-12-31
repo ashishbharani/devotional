@@ -52,6 +52,7 @@
       const onlyHosted = guide.querySelector("[data-library-hosted-only]");
       const moved = guide.querySelector("[data-library-moved-list]");
       const movedShell = guide.querySelector("[data-library-moved-shell]");
+      const shelfList = guide.querySelector("[data-library-shelves]");
       const shelves = [...guide.querySelectorAll("nav a")].flatMap(link => {
         const heading = document.getElementById(link.hash.slice(1));
         const grid = heading?.nextElementSibling;
@@ -86,6 +87,8 @@
           shelf.heading.hidden = shelf.grid.hidden = shelf.link.hidden = matching === 0;
           count += matching;
         }
+        // A shelf disclosure without any matching links is not actionable.
+        if (shelfList) shelfList.hidden = count === 0;
         if (moved) {
           const filtering = terms.length > 0 || accessType !== "all";
           if (filtering && !previousFilter) wasOpen = moved.open;

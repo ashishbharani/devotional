@@ -24,9 +24,16 @@
       state === "ready" ? "Install Divine Hindu Cosmos using this browser's installation prompt." :
       state === "installed" ? "Divine Hindu Cosmos is installed." :
       "Installation is not available here yet. Use your browser's Install or Add to Home Screen menu where supported.");
-    document.querySelectorAll("[data-install-guidance]").forEach(node => node.textContent = hint);
+    // These state messages are authored English, not translated UI keys.
+    // Mark before mutating the live region so speech uses the source language.
+    const englishHint = node => {
+      node.setAttribute("lang", "en");
+      node.setAttribute("translate", "no");
+      node.textContent = hint;
+    };
+    document.querySelectorAll("[data-install-guidance]").forEach(englishHint);
     const announce = document.getElementById("hdc-install-announcement");
-    if (announce) announce.textContent = hint;
+    if (announce) englishHint(announce);
     const menu = document.querySelector(".hdc-mobile-install");
     if (menu) menu.hidden = state === "installed";
   }
@@ -36,8 +43,10 @@
     dialog.className = "hdc-install-help";
     dialog.setAttribute("aria-labelledby", "hdc-install-help-title");
     const title = document.createElement("h2");
-    title.id = "hdc-install-help-title"; title.textContent = "Install Divine Hindu Cosmos App";
+    title.id = "hdc-install-help-title"; title.lang = "en"; title.translate = false;
+    title.textContent = "Install Divine Hindu Cosmos App";
     const text = document.createElement("p");
+    text.lang = "en"; text.translate = false;
     text.textContent = "Open this website in Safari. Tap Share (the square with an upward arrow), choose Add to Home Screen, then Add. If you cannot find that option, check your browser's Share menu. This website cannot display a native installation prompt on iPhone or iPad.";
     const close = document.createElement("button");
     close.type = "button"; close.textContent = t("done");

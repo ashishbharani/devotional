@@ -24,7 +24,7 @@ line — fix the CSV row, don't silence the warning.
 | `data/corrections.csv` | community fixes to existing works | **Yes — preferred place for fixes** |
 | `data/additions.csv` | community-added works | **Yes — preferred place for new works** |
 | `hooks/generate.py` | builds every page from the JSON at build time (no hand-written Markdown for the catalogue) | Yes, carefully |
-| `hooks/sw.template.js` | one-time legacy service-worker/cache cleanup | Only for migration work |
+| `hooks/sw.template.js` | versioned service-worker runtime, bounded cache retention and obsolete site-cache cleanup | Only for migration or separately approved runtime maintenance |
 | `theme/` | Material `custom_dir` overrides (`main.html`, partials) | Yes |
 | `docs/stylesheets/abp.css` | the whole visual theme, colour tokens, mobile + accessibility layers | Yes |
 | `docs/javascripts/abp.js`, `abp-directory.js`, `abp-japa.js`, `abp-a11y.js` | Find, A–Z, counter and accessibility panel | Yes |

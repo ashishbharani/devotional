@@ -256,6 +256,10 @@ jobs:
       BUILD_ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
       BUILD_ARTIFACT_DIGEST: ${{ needs.prepare.outputs.artifact_digest }}
     steps:
+      - name: Record optional non-audio export time budget
+        id: nonaudio_clock
+        if: github.ref == 'refs/heads/main'
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT" || true
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
@@ -316,3 +320,34 @@ jobs:
             ${{ runner.temp }}/pages-catalogue-receipt.json
           if-no-files-found: error
           retention-days: 7
+      - name: Prepare optional non-audio technical staging artifact
+        id: nonaudio_export
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          EXPORT_STARTED: ${{ steps.nonaudio_clock.outputs.started }}
+        run: |
+          if [[ ! "$EXPORT_STARTED" =~ ^[0-9]+$ ]] || (( $(date +%s) - EXPORT_STARTED > 420 )); then
+            echo "::warning::Non-audio staging export held: insufficient optional package time budget."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python -m unittest discover -s scripts -p test_nonaudio_export.py -v
+          python scripts/export_nonaudio.py --site site --manifest "$RUNNER_TEMP/qualified-site/manifest.json" --output "$RUNNER_TEMP/nonaudio-export"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Retain optional verified non-audio technical staging artifact
+        id: nonaudio_upload
+        if: github.ref == 'refs/heads/main' && steps.nonaudio_export.outcome == 'success' && steps.nonaudio_export.outputs.ready == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: nonaudio-technical-staging-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/nonaudio-export
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Report optional non-audio export hold
+        if: github.ref == 'refs/heads/main' && (steps.nonaudio_export.outcome != 'success' || steps.nonaudio_export.outputs.ready != 'true' || steps.nonaudio_upload.outcome != 'success')
+        run: echo "::warning::Non-audio technical staging export held; no private preview is authorized by this result."
