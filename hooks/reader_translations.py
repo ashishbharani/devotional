@@ -490,7 +490,7 @@ def validate_np_historical(document, path, passages, book):
 
 
 BRAHMA_PACK = ROOT / "data/reader-translations-round1/brahma-sutra/en.json"
-BRAHMA_PACK_SHA256 = "7e0b6f345ef131ed4c34e23864cf1e29c752f7ca3fc5885a9687c7ba22ae4c6a"
+BRAHMA_PACK_SHA256 = "4a3a259c81e77be3605c45b4ceab6279a224456629a32abcf5187b1f25c326cd"
 BRAHMA_SOURCE_SHA256 = "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
 BRAHMA_PDF_SHA256 = "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462"
 BRAHMA_BASE_SCOPE = frozenset(f"brahma-sutra-1-2-{n}" for n in range(1, 17))
@@ -505,13 +505,23 @@ BRAHMA_PRINT.update({
     "brahma-sutra-1-2-24": ("1-2-23", 140),
     "brahma-sutra-1-2-30": ("1-2-29", 150),
     "brahma-sutra-1-2-31": ("1-2-30", 151),
+    "brahma-sutra-1-1-2": ("1-1-2", 15),
+    "brahma-sutra-1-1-3": ("1-1-3", 19),
+    "brahma-sutra-1-1-4": ("1-1-4", 22),
+    "brahma-sutra-1-1-5": ("1-1-5", 47),
+    "brahma-sutra-1-1-6": ("1-1-6", 53),
+    "brahma-sutra-1-1-7": ("1-1-7", 55),
+    "brahma-sutra-1-1-8": ("1-1-8", 57),
+    "brahma-sutra-1-1-10": ("1-1-9", 59),
+    "brahma-sutra-1-1-11": ("1-1-10", 60),
+    "brahma-sutra-1-1-12": ("1-1-11", 61),
 })
-BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys()
+BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys() | {"brahma-sutra-1-1-9"}
 BRAHMA_HELD = BRAHMA_SCOPE - BRAHMA_PRINT.keys()
 
 
 def validate_brahma_historical(document, path, passages, book):
-    """Eleven exact owner-approved historical headings, never a renumbered root text."""
+    """Twenty-one exact owner-approved historical headings, never a renumbered root text."""
     if path != BRAHMA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != BRAHMA_PACK_SHA256:
         raise ValueError("Unapproved historical Brahma Sutra pack")
     if hashlib.sha256((ROOT / "data/reader-additions/brahma-sutra.json").read_bytes()).hexdigest() != BRAHMA_SOURCE_SHA256:
@@ -519,14 +529,14 @@ def validate_brahma_historical(document, path, passages, book):
     edition, units, held = document.get("edition", {}), document["translations"], document.get("heldPassages", {})
     if (len(passages) != 545 or not BRAHMA_SCOPE <= passages.keys()
             or set(units) != set(BRAHMA_PRINT) or set(held) != BRAHMA_HELD
-            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 524
-            or len({unit.get("historicalPassageId") for unit in units.values()}) != 11
+            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 513
+            or len({unit.get("historicalPassageId") for unit in units.values()}) != 21
             or book.get("license") != "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen"
             or edition.get("kind") != "historical-english-translation"
             or edition.get("translator") != "George Thibaut" or edition.get("year") != 1890
             or edition.get("sourcePDFSha256") != BRAHMA_PDF_SHA256
             or [edition.get(k) for k in ("numberedPassages", "reviewedScopePassages", "reviewedPassages",
-                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 21, 11, 10, 524]):
+                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 32, 21, 11, 513]):
         raise ValueError("Changed approved Brahma Sutra scope or provenance")
     for pid, unit in units.items():
         print_number, page = BRAHMA_PRINT[pid]
