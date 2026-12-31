@@ -383,17 +383,24 @@ bells.push({
 // The existing ring remains audio-only in still mode. A moving bell is never
 // offered as ready until every native pixel of its source-keyed patch is ready.
 let cleanPlates, bellReadyKey=null, bellWork=null, bellTask=null, bellDecode=null, bellFailure=null;
-let bellRouteMotion=null,bellMotionCheck=0;
+let bellRouteMotion=null,bellMotionCheck=0,bellStillCheck=0,bellSystemStill=false;
 function bellRouteMotionChanged(){
  applyMotion();syncBellPreparation();if(bellVisualStill())stopOriginalBell();
 }
 function syncBellMotionWatch(){
  if(!bellRouteVisible()){
   bellRouteMotion?.removeEventListener("change",bellRouteMotionChanged);bellRouteMotion=null;
-  if(bellMotionCheck)cancelAnimationFrame(bellMotionCheck);bellMotionCheck=0;return;
+  if(bellMotionCheck)cancelAnimationFrame(bellMotionCheck);bellMotionCheck=0;
+  if(bellStillCheck)clearTimeout(bellStillCheck);bellStillCheck=0;bellSystemStill=false;return;
  }
  if(!bellRouteMotion){bellRouteMotion=matchMedia("(prefers-reduced-motion: reduce)");bellRouteMotion.addEventListener("change",bellRouteMotionChanged);}
+ if(reduce.matches||bellRouteMotion.matches){bellSystemStill=true;if(!bellStillCheck)bellStillCheck=setTimeout(checkBellStill,250);}
  if(!bellMotionCheck&&(bellTask||bellWork||bellDecode))bellMotionCheck=requestAnimationFrame(checkBellMotion);
+}
+function checkBellStill(){
+ bellStillCheck=0;if(!bellRouteVisible()){syncBellMotionWatch();return;}
+ if(reduce.matches||bellRouteMotion?.matches){if(!root.hasAttribute("data-still"))applyMotion();syncBellMotionWatch();return;}
+ if(bellSystemStill){bellSystemStill=false;applyMotion();syncBellPreparation();}
 }
 function checkBellMotion(){
  bellMotionCheck=0;
@@ -601,7 +608,7 @@ function ringOriginalBell(clock=null){
  const started=performance.now();
  function advance(now){
   const t=clock?.context.state==='running'?Math.max(0,clock.context.currentTime-clock.start):(now-started)/1000;
-  if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill())syncBellPreparation();return;}
+  if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
   const gentle=root.hasAttribute("data-gentle-motion");
   const moving=bells.map((b,index)=>({b,index,angle:bellAngle(b,index,t,gentle)}));
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);

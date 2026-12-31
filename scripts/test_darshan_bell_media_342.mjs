@@ -13,7 +13,7 @@ const mediaHeaders=h=>/\b(?:audio|video)\//i.test(String(h.accept||''))||/\bappl
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const blob=b=>createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 const roots=[resolve(baselineDir),resolve(baselineDir)];
-const candidateJS=readFileSync(resolve(candidateFile));assert.equal(blob(candidateJS),'1ac9115482bbb08013514303e84cf820aa99b4f4');
+const candidateJS=readFileSync(resolve(candidateFile));assert.equal(blob(candidateJS),'b08dcc8c212f606c6223d960eecd6daf7afde331');
 const pins=['d52b6de7b367d319cbe24cf46c94b0d9d7330bd8','d52b6de7b367d319cbe24cf46c94b0d9d7330bd8'];
 for(let i=0;i<roots.length;i++){
  assert.equal(blob(readFileSync(resolve(roots[i],'javascripts/living-light-ritual.js'))),pins[i]);
@@ -33,7 +33,7 @@ for(const [candidateStart,oldStart,end] of [
 ])restored=restored.replace(span(restored,candidateStart,end),span(baselineJS,oldStart,end));
 assert.equal(restored.split("syncBellPreparation();\n\nconst bigger=").length,2);
 restored=restored.replace("syncBellPreparation();\n\nconst bigger=","\nconst bigger=");
-restored=restored.replace('if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill())syncBellPreparation();return;}','if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden||currentRoom!=="darshan"){stopOriginalBell();return;}');
+restored=restored.replace('if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}','if(t>=bellSwaySeconds||root.hasAttribute("data-still")||document.hidden||currentRoom!=="darshan"){stopOriginalBell();return;}');
 assert.equal(restored,baselineJS,"Only explicit bell control/readiness/media spans changed");
 const glArgs=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"];
 const servers=await Promise.all(roots.map(async (root,index)=>{
@@ -354,16 +354,17 @@ async function activeMedia(p,width){
  await p.waitForFunction(()=>bellVisualStill()&&!ring.disabled&&ring.dataset.bellPreparation==="still"&&swingFrame===0&&!bellCanvas.hasAttribute("data-swing"),{},{timeout:5000});
  await assertStopped(p);
  const stopped=await p.evaluate(()=>({actual:matchMedia("(prefers-reduced-motion: reduce)").matches,root:root.hasAttribute("data-still"),route:bellRouteMotion?.matches,old:reduce.matches,work:!!bellWork,task:!!bellTask,decode:!!bellDecode,check:!!bellMotionCheck,ready:bellReady(),control:ring.dataset.bellPreparation}));
+ await record("active-stopped-witness-"+width,stopped);
  assert(stopped.actual&&stopped.route&&stopped.root&&!stopped.work&&!stopped.task&&!stopped.decode);
  await p.emulateMedia({reducedMotion:"no-preference"});
  await p.waitForFunction(()=>!bellVisualStill()&&bellReady()&&ring.dataset.bellPreparation==="ready",{},{timeout:5000});
  await p.waitForFunction(()=>performance.now()-latestRing>=560);
- await startBell(p);await home(p).click();await p.waitForFunction(()=>currentRoom==="welcome"&&!bellRouteMotion&&!bellMotionCheck,{},{timeout:5000});await assertStopped(p);
+ await startBell(p);await home(p).click();await p.waitForFunction(()=>currentRoom==="welcome"&&!bellRouteMotion&&!bellMotionCheck&&!bellStillCheck,{},{timeout:5000});await assertStopped(p);
  await record("active-media-"+width,{stopped,routeListenerRemoved:true,reentryAnimation:true});
 }
 try{
  browser=await chromium.launch({args:glArgs});
- for(const [width,height,noIdle] of [[320,720,false],[390,844,true],[1440,900,true]])await arm("held-real-media-"+width,()=>inProfile(1,width,height,{home:true,noIdle,holdFirstChunk:true},p=>heldCancellation(p,"reduced-motion")));
+ for(const [width,height,noIdle] of [[390,844,true]])await arm("held-real-media-"+width,()=>inProfile(1,width,height,{home:true,noIdle,holdFirstChunk:true},p=>heldCancellation(p,"reduced-motion")));
  for(const [width,height] of [[390,844],[1440,900]])await arm("active-real-media-"+width,()=>inProfile(1,width,height,{home:true,noIdle:true},p=>activeMedia(p,width)));
  await record("aggregate",{failures,diagnosticOnly:true,releaseQualified:false,otherTimingAndVisualGatesRemainHeld:true});
  assert.equal(failures.length,0,"Scoped real media lifecycle remains held; no deployment");

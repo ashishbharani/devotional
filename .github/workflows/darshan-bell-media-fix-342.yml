@@ -18,17 +18,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Exact production-parent and three test-only additions
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = 412193c05621bdec476d66fefd1da97c47cc4f84
-          test "$(git rev-parse HEAD^1^{tree})" = 6092c37d038ea2530b3f680deb1fa372e6804295
-          diff -u <(printf '%s\t%s\n' A .github/workflows/darshan-bell-media-fix-342.yml A scripts/test_darshan_bell_media_342.mjs A scripts/darshan_bell_media_342_candidate.js | sort) <(git diff --name-status HEAD^ HEAD | sort)
-          test "$(git rev-parse HEAD:scripts/test_darshan_bell_media_342.mjs)" = f3f25fe88c78fde3123906deaa1f932a1d3c9f64
-          test "$(git rev-parse HEAD:scripts/darshan_bell_media_342_candidate.js)" = 1ac9115482bbb08013514303e84cf820aa99b4f4
+          test "$(git rev-parse HEAD^)" = bda883931b585cf1a226661106793c82212dbf5b
+          test "$(git rev-parse HEAD~2)" = 412193c05621bdec476d66fefd1da97c47cc4f84
+          test "$(git rev-parse HEAD~2^{tree})" = 6092c37d038ea2530b3f680deb1fa372e6804295
+          diff -u <(printf '%s\t%s\n' A .github/workflows/darshan-bell-media-fix-342.yml A scripts/test_darshan_bell_media_342.mjs A scripts/darshan_bell_media_342_candidate.js | sort) <(git diff --name-status HEAD~2 HEAD | sort)
+          test "$(git rev-parse HEAD:scripts/test_darshan_bell_media_342.mjs)" = edf9119e64b7298e4b773f45bc84582426136c58
+          test "$(git rev-parse HEAD:scripts/darshan_bell_media_342_candidate.js)" = b08dcc8c212f606c6223d960eecd6daf7afde331
           test "$(git rev-parse HEAD:docs/javascripts/living-light-ritual.js)" = d52b6de7b367d319cbe24cf46c94b0d9d7330bd8
           test "$(git rev-parse HEAD:templates/living-light/index.html)" = 021c542b1d3ea8897ded1dc7f259757f9c55393d
           export GIT_INDEX_FILE="$RUNNER_TEMP/darshan-bell-diagnostic.index"
