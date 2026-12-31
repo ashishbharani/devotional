@@ -19,7 +19,50 @@ const prefix = "/devotional/";
 // Verify exact existing audio source, source silhouettes and approved shrine artwork.
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const ritualSource=readFileSync(resolve(build,"javascripts/living-light-ritual.js"),"utf8");
-assert.equal(digest(ritualSource.slice(ritualSource.indexOf("const shrineVoices="),ritualSource.indexOf("let showerGeneration="))),"9797126db6956016678e33a48f42ae10ddb09e8ed316be8d63c27f5179851d26");
+// Keep synthesis, geometry and curve pins independent of the approved lifecycle
+// wrapper. Retain the combined audio boundary as an extra exact guard; never
+// bless an audio-program change merely because a lifecycle edit is authorized.
+const protectedRitualSlices=[
+  ["sound synthesis","const shrineVoices=","let activeBellAudio=",2325,"93f32e921c4eb07aad0b465bfa554f6a0e66cbf95db5c064e2ceca42a070da52"],
+  ["approved audio lifecycle","let activeBellAudio=","let showerGeneration=",1455,"926658cee98742c5c0d7cfbf30475c9b7afa96b05e3829bce2ea3591c960e693"],
+  ["combined sound/lifecycle","const shrineVoices=","let showerGeneration=",3780,"05e7b011b3a70e1316d6b5f3dc9639c0ee22524043fbca0f9cd1b2abc4d62eb4"],
+  ["bell action token","const ring=document.querySelector('#temple-bell')","const shrineVoices=",247,"5cf5853a9ff8a46a333bbca703ae04d5b0908438534a056ba50b54c25b65da54"],
+  ["approved click lifecycle","ring.onclick=()=>{","/* Animate the four original source silhouettes",1093,"90e82334d5d8c683f2728bc39a36be6dfa570b50f104739528f08acd7b00963a"],
+  ["original bell geometry","const area=","// Only erase the silhouette regions",3575,"357ef4a30b1fc98282420ade4b8306c0c712b7bc484f94f2573c81fdb91e4fd3"],
+  ["approved readiness lifecycle","let cleanPlates, bellReadyKey=","const bellSwaySeconds=8;",13744,"b7ffef2aad1c4bc1ceff76da1a0d6b513ede2273bfcc3d38432987f2c7b75c36"],
+  ["original motion curve","const bellSwaySeconds=8;","let swingFrame=0;",561,"371e8864294ac0ee1c122f4ae6c43e50815f2dc19a6daa8ae85d6136d05bae63"],
+  ["approved visual lifecycle","let swingFrame=0;","const bigger=document.querySelector",2246,"19157829fe5433c61796889036bef293908efd81e608e997e51f6abcb9f60f69"],
+];
+function assertProtectedRitual(source){
+  for(const [label,start,end,length,sha] of protectedRitualSlices){
+    const a=source.indexOf(start),b=source.indexOf(end);
+    assert(a>=0&&b>a&&a===source.lastIndexOf(start)&&b===source.lastIndexOf(end),label+": unique ordered boundaries");
+    const slice=source.slice(a,b);
+    assert.equal(Buffer.byteLength(slice),length,label+": exact byte length");
+    assert.equal(digest(slice),sha,label+": exact SHA256");
+  }
+}
+assertProtectedRitual(ritualSource);
+// Tamper the text only: no code execution, audio rendering or media requests.
+const ritualTamperCases=[
+  ["sound synthesis","const bellDuration=8;","const bellDuration=9;"],
+  ["approved audio lifecycle","if(!sound||ticket!==audioGeneration||!bellRouteVisible())return false;","if(!sound||ticket!==audioGeneration)return false;"],
+  ["approved audio lifecycle","retiringBellAudio.add(run);setTimeout","retiringBellAudio.delete(run);setTimeout"],
+  ["bell action token","bellActionGeneration=0;","bellActionGeneration=1;"],
+  ["approved click lifecycle","ticket!==bellActionGeneration","ticket===bellActionGeneration"],
+  ["original bell geometry","const area={left:577","const area={left:578"],
+  ["approved readiness lifecycle","bellPageSuspended=true;syncBellPreparation();","bellPageSuspended=false;syncBellPreparation();"],
+  ["original motion curve","Math.exp(-1.4*age)","Math.exp(-1.5*age)"],
+  ["approved visual lifecycle","stopOriginalBell();stopBellAudio(true);","stopOriginalBell();stopBellAudio(false);"],
+  ["sound synthesis","const shrineVoices=","/* duplicate const shrineVoices= */ const shrineVoices="],
+  ["sound synthesis","let activeBellAudio=","let activeBellAudio ="],
+];
+for(const [label,before,after] of ritualTamperCases){
+  assert(ritualSource.includes(before)&&ritualSource.indexOf(before)===ritualSource.lastIndexOf(before),label+": exact negative fixture");
+  const changed=ritualSource.replace(before,after);
+  assert.throws(()=>assertProtectedRitual(changed),e=>e?.name==="AssertionError"&&String(e.message).includes(label+":"),label+": tamper must fail its exact pin");
+}
+console.log("PASS exact sound synthesis, approved lifecycle, geometry and motion pins with "+ritualTamperCases.length+" tamper negatives");
 const silhouetteStart=ritualSource.indexOf("const area=");
 const silhouetteEnd=ritualSource.indexOf("});",ritualSource.indexOf("bells.push(",silhouetteStart))+3;
 assert.equal(digest(ritualSource.slice(silhouetteStart,silhouetteEnd)),"ae2a0fd795081779d196c995fcbe8e1186cdc6cb6371f12fedb5e20df9a9ba2a");
