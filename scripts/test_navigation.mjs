@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 const site = path.resolve(process.env.HDC_TEST_SITE || 'site');
 const edition = JSON.parse(await readFile(new URL('../data/hdc-v15-edition.json', import.meta.url), 'utf8'));
 const allCategories = `Browse All ${edition.category_count} Categories`;
+let canonicalCategoryRows;
 const missingRoute = 'reader/bhagavad-gita/nonexistent-test-passage/';
 const server = createServer(async (req, res) => {
   try {
@@ -356,8 +357,9 @@ try {
     assert.equal(await page.locator('#abp-navigation [aria-current="page"]').count() >= 1, true, link);
   }
   await page.goto(base + 'master-index/');
-  const categories = await page.locator('main a[href*="categories/"]').evaluateAll(els => [...new Set(els.map(el => el.href))]);
+  const categories = await checkMasterCategoryRoots(page);
   assert.equal(categories.length, edition.category_count);
+  await checkFestivalCategoryContext();
   for (const link of categories) assert.equal((await page.request.get(link)).status(), 200);
   for (const link of [categories[0],categories[20],categories[41]]) {
     await page.goto(link);
@@ -390,6 +392,71 @@ try {
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+// The master index contains a dynamic festival panel in addition to the
+// canonical category bars. Check both contracts, not a timing-dependent
+// count of every link whose pathname happens to contain categories/.
+async function expectedCategoryRows(){
+ if(canonicalCategoryRows)return canonicalCategoryRows;
+ const data=JSON.parse(await readFile(new URL('../data/collection.json',import.meta.url),'utf8'));
+ const slug=s=>s.toLowerCase().replaceAll('&',' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'section';
+ canonicalCategoryRows=data.categories.map(c=>({id:String(c.num),href:new URL('categories/'+String(c.num).padStart(2,'0')+'-'+slug(c.title)+'/',base).href}));
+ assert.equal(canonicalCategoryRows.length,edition.category_count);
+ assert.equal(new Set(canonicalCategoryRows.map(c=>c.id)).size,edition.category_count);
+ assert.equal(new Set(canonicalCategoryRows.map(c=>c.href)).size,edition.category_count);
+ return canonicalCategoryRows;
+}
+function assertCanonicalCategoryRows(actual,expected){
+ assert.equal(actual.length,edition.category_count);
+ assert.deepEqual(actual,expected,'Exact canonical category IDs, order and root URLs');
+}
+async function checkMasterCategoryRoots(page){
+ const expected=await expectedCategoryRows();
+ const actual=await page.locator('main .abp-catbars > a.abp-catbar').evaluateAll(els=>els.map(a=>({id:a.querySelector('[data-category-name]')?.dataset.categoryName??null,href:a.href})));
+ assertCanonicalCategoryRows(actual,expected);
+ const categories=actual.map(row=>row.href);
+ const categorySet=new Set(categories);
+ const broad=await page.locator('main a[href*="categories/"]').evaluateAll(els=>els.map(a=>({href:a.href,festival:!!a.closest('[data-living-festival]'),related:a.hasAttribute('data-living-season-read')||a.hasAttribute('data-living-explore'),bar:a.matches('.abp-catbars > a.abp-catbar')})));
+ for(const extra of broad.filter(row=>!categorySet.has(row.href))){
+  assert(extra.festival&&extra.related&&!extra.bar,'Unexpected non-category-bar link: '+extra.href);
+  const url=new URL(extra.href);
+  assert(url.origin===new URL(base).origin&&url.pathname.startsWith(new URL(base).pathname+'categories/')&&!url.username&&!url.password&&!url.search&&!url.hash,'Festival link must be local catalogue content');
+  assert.equal((await page.request.get(extra.href)).status(),200,extra.href);
+ }
+ return categories;
+}
+async function checkFestivalCategoryContext(){
+ const expected=await expectedCategoryRows();
+ // Fail closed on a missing, duplicated, renumbered or rerouted category.
+ for(const corrupted of [expected.slice(1),[...expected,expected[0]],expected.map((v,i)=>i===0?{...v,id:'44'}:v),expected.map((v,i)=>i===0?{...v,href:expected[1].href}:v)]){
+  assert.throws(()=>assertCanonicalCategoryRows(corrupted,expected));
+ }
+ const context=await browser.newContext({viewport:{width:390,height:900},timezoneId:'UTC',serviceWorkers:'block',reducedMotion:'reduce'});
+ try{
+  await context.addInitScript(stamp=>{const D=Date;window.Date=class extends D{constructor(...args){super(...(args.length?args:[stamp]))}static now(){return stamp}};},Date.parse('2026-12-31T01:39:41Z'));
+  await context.route('https://fonts.googleapis.com/**',route=>route.fulfill({contentType:'text/css',body:''}));
+  const p=await context.newPage(),errors=[];p.on('pageerror',error=>errors.push(error.stack));
+  await p.goto(base+'master-index/');
+  // Disabled/base-only builds do not expose the festival feature. The
+  // canonical root contract above remains mandatory in every mode.
+  if(await p.locator('[data-living-festival]').count()){
+   await p.waitForFunction(()=>document.querySelector('[data-living-season-evidence]')?.dataset.event==='pongal-2027-chennai'&&document.querySelector('[data-living-season-read]')?.getAttribute('href')&&document.querySelector('[data-living-explore]')?.getAttribute('href'),{},{timeout:15000});
+   const target=new URL('categories/01-deities-sub-deities-and-divine-forms/surya/',base).href;
+   for(const selector of ['[data-living-season-read]','[data-living-explore]'])assert.equal(await p.locator(selector).evaluate(a=>a.href),target);
+   const roots=await checkMasterCategoryRoots(p);
+   assert.equal(roots.length,edition.category_count);
+   const broad=await p.locator('main a[href*="categories/"]').evaluateAll(els=>[...new Set(els.map(a=>a.href))]);
+   assert.equal(broad.length,edition.category_count+1,'Actual approved festival target remains a separate working link');
+   assert(broad.includes(target)&&!roots.includes(target));
+   assert.equal((await p.request.get(target)).status(),200,target);
+   assert.deepEqual(errors,[]);
+   console.log('PASS actual Pongal Surya links alongside all 43 canonical category bars; 44 broad links are not 44 categories');
+  }else{
+   assert.equal((await checkMasterCategoryRoots(p)).length,edition.category_count);
+   assert.deepEqual(errors,[]);
+  }
+ }finally{await context.close();}
 }
 
 async function checkCanonicalPager(page) {
