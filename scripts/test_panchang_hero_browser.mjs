@@ -1,4 +1,5 @@
 /* Compiled-artifact gate. Real existing date/location controls; approved Panchang art only. */
+import './test_hero_season_layer.mjs';
 import {createServer} from 'node:http';import {createReadStream,statSync,readFileSync} from 'node:fs';import {resolve,extname,sep} from 'node:path';import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)(process.env.HDC_PLAYWRIGHT||'playwright');
 const root=resolve(process.env.HDC_SITE_DIR||'site'),prefix='/devotional/';
