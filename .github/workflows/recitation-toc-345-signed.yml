@@ -1,0 +1,111 @@
+name: Signed Recitation TOC comparison (no build or publish)
+on:
+  push:
+    branches: [test/recitation-toc-345-signed-20261231]
+    paths: [.github/workflows/recitation-toc-345-signed.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/recitation-toc-345-signed-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MANIFEST_SHA: 7d972992d0ca67e21ae277ef062b17f31a4cd3b653d37dad5bd0e93d2aada512
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact signed production parent and two additions only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 4ff4eb028b84eb8c2e4026e1d4788f9ddcc81336
+          test "$(git rev-parse HEAD^1^{tree})" = 106068c4a239da16cc1aa66626494c90cb8f199a
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/recitation-toc-345-signed.yml scripts/test_recitation_toc_345_signed.mjs | sort)"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD | wc -l)" = 2
+          test "$(git hash-object scripts/test_recitation_toc_345_signed.mjs)" = 166d1f1e26ab6e452dfd9382875b82d69bc3bf9f
+          test "$(git hash-object scripts/qualified_release.py)" = 6858d6e4d70b88361c5910e75cc8598e43e65c3e
+          test "$(git hash-object scripts/test_living_light_release.mjs)" = e40b8284e2e67cbcbfddbd35baabfab93767096c
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: uv python install 3.14.11
+      - run: node --check scripts/test_recitation_toc_345_signed.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18299257152
+          run-id: 52891212759
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/baseline-package
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18313096513
+          run-id: 52923537767
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate-package
+          merge-multiple: true
+      - name: Verify exact signed artifact metadata and restore offline without build
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          from http_runtime_guard import require_patched_http_runtime
+          require_patched_http_runtime()
+          root=Path(os.environ["RUNNER_TEMP"])
+          for label,commit,run,manifest,archive,aid,adigest,count,dest in [
+           ("baseline","4ff4eb028b84eb8c2e4026e1d4788f9ddcc81336","52891212759","0bb39180f3fde1fd483188e4542290b470211daf86408b6ad1c7e4c214a553a9","f152f6ba1bd3e629342ede3231523a37f6ca69586752078c03bf879cf9d61fc6","18299257152","cae0a7a6fd78923279d23ffdce52538c1a5131a883a521b9dfa2df9a1e2b5149",9106,root/"baseline-site"),
+           ("candidate","6a3b9c4f06bdd893b8662af1a4dcb27dadbe7596","52923537767","7d972992d0ca67e21ae277ef062b17f31a4cd3b653d37dad5bd0e93d2aada512","bdbe774f6043127b11ed42c578a9b918cb2f947be79c6f45523c7a310ad73bf6","18313096513","f90edd6ea8f93bd3b7c0e6c971112a591789b43ad30dbf3ba7a3274fbd3db07c",9106,Path("site").resolve())
+          ]:
+           pkg=root/(label+"-package");p=pkg/"manifest.json";a=pkg/"site.tar.gz";ctx={"commit":commit,"run":run,"attempt":"1"}
+           assert qr.digest_file(p)==manifest
+           qr.fetch_metadata(ctx,{"manifest_sha":manifest,"archive_sha":archive,"artifact_id":aid,"artifact_digest":adigest})
+           m=qr.read_manifest(p,ctx,manifest);assert len(m["files"])==count
+           qr.check_archive(a,archive);qr.compare_tar(a,m,"site",dest);qr.compare_site(dest,m)
+          PY
+      - name: Compare exact keyboard arrival on both signed artifacts
+        run: |
+          HDC_BASELINE_SITE_DIR="$RUNNER_TEMP/baseline-site" HDC_CANDIDATE_SITE_DIR="$GITHUB_WORKSPACE/site" node scripts/test_recitation_toc_345_signed.mjs
+      - name: Reverify both exact signed artifacts after probe
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          root=Path(os.environ["RUNNER_TEMP"])
+          for label,digest,archive,dest in [
+           ("baseline","0bb39180f3fde1fd483188e4542290b470211daf86408b6ad1c7e4c214a553a9","f152f6ba1bd3e629342ede3231523a37f6ca69586752078c03bf879cf9d61fc6",root/"baseline-site"),
+           ("candidate","7d972992d0ca67e21ae277ef062b17f31a4cd3b653d37dad5bd0e93d2aada512","bdbe774f6043127b11ed42c578a9b918cb2f947be79c6f45523c7a310ad73bf6",Path("site").resolve())
+          ]:
+           pkg=root/(label+"-package");p=pkg/"manifest.json";m=qr.read_manifest(p,json.loads(p.read_text())["context"],digest)
+           qr.check_archive(pkg/"site.tar.gz",archive);qr.compare_site(dest,m)
+           print("PASS signed artifact unchanged",label,len(m["files"]))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.restore.outcome == 'success'
+        with:
+          name: signed-recitation-toc-345-comparison
+          path: work/recitation-345-compare
+          retention-days: 1
+          if-no-files-found: warn
