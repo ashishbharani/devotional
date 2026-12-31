@@ -34,7 +34,8 @@ const base = `http://127.0.0.1:${server.address().port}/devotional/`;
 const browser = await chromium.launch(process.env.HDC_NAV_CHROME ? {executablePath: process.env.HDC_NAV_CHROME} : {});
 
 const data=JSON.parse(await readFile(new URL('../data/collection.json',import.meta.url),'utf8'));
-const expected=data.categories.map(c=>new URL(c.dir+'/',base).href).sort();
+const slugify=s=>s.toLowerCase().replaceAll("&"," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80)||"section";
+const expected=data.categories.map(c=>new URL("categories/"+String(c.num).padStart(2,"0")+"-"+slugify(c.title)+"/",base).href).sort();
 assert.equal(expected.length,43);
 const expectedSet=new Set(expected);assert.equal(expectedSet.size,43);
 const report=[];
