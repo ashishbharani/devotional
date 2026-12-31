@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -159,11 +159,17 @@ try {
    "1-3-16":["1-3-17", 182, "And on account of the settled meaning."],
    "1-3-17":["1-3-18", 182, "If it be said that the other one (i.e. the individual soul) (is meant) on account of a reference to it (made in a complementary passage), (we say) no, on account of the impossibility."],
    "1-3-19":["1-3-20", 191, "And the reference (to the individual soul) has a different meaning."],
+   "1-3-28":["1-3-29", 211, "And from this very reason there follows the eternity of the Veda."],
+   "1-3-29":["1-3-30", 211, "And on account of the equality of names and forms there is no contradiction (to the eternity of the word of the Veda) in the renovation (of the world); as is seen from Sruti and Smriti."],
+   "1-3-41":["1-3-40", 231, "The light (is Brahman), on account of that (Brahman) being seen (in the scriptural passage)."],
+   "1-3-42":["1-3-41", 232, "The ether is (Brahman), as it is designated as something different, &c. (from name and form)."],
+   "1-3-43":["1-3-42", 233, "And (on account of the designation) (of the highest Self) as different (from the individual soul) in the states of deep sleep and departing."],
+   "1-3-44":["1-3-43", 236, "And on account of such words as Lord, &c."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20].map(n=>pid('1-3-'+n))]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,51);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,57);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
@@ -175,12 +181,19 @@ try {
    assert(u.editionNote.includes(suffix.replaceAll('-','.')));
    assert(u.editionNote.includes(historical.replaceAll('-','.')));
   }
+  assert(brahmaPack.translations[pid('1-3-28')].editionNote.includes("unparenthesized referent 'of the Veda' is supplied"));
+  assert(brahmaPack.translations[pid('1-3-29')].editionNote.includes('historical parentheses identify the contextual referents'));
+  assert(brahmaPack.heldPassages[pid('1-3-34')].includes('single printed 1.3.35'));
+  assert(brahmaPack.heldPassages[pid('1-3-35')].includes('single printed 1.3.35'));
+  assert(brahmaPack.heldPassages[pid('1-3-38')].includes('single printed 1.3.38'));
+  assert(brahmaPack.heldPassages[pid('1-3-39')].includes('single printed 1.3.38'));
   for(const [route,selected,held] of [
    ['chapter-2/',[...brahmaSelected,17,24].map(n=>'1-2-'+n),[...brahmaHeld,18,19,20,21,22,23,25].map(n=>'1-2-'+n)],
    ['chapter-1/',[1,2,3,4,5,6,7,8,10,11,12,...Array.from({length:13},(_,i)=>i+13)].map(n=>'1-1-'+n),['1-1-9']],
    ['chapter-1/part-2/',Array.from({length:7},(_,i)=>'1-1-'+(i+26)),[]],
    ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)],
-   ['chapter-3/',[1,2,4,5,8,9,13,16,17,19].map(n=>'1-3-'+n),[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25].map(n=>'1-3-'+n)]
+   ['chapter-3/',[1,2,4,5,8,9,13,16,17,19].map(n=>'1-3-'+n),[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25].map(n=>'1-3-'+n)],
+   ['chapter-3/part-2/',['1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44'],[26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>'1-3-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -220,7 +233,7 @@ try {
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  console.log('PASS '+width+'px actual Brahma Sutra: fifty-one headings across five routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: fifty-seven headings across six routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
