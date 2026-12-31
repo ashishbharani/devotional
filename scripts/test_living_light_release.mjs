@@ -564,7 +564,11 @@ try {
       const target=new URL(href,page.url()), current=new URL(page.url());
       assert(target.origin===current.origin&&target.pathname===current.pathname&&target.search===current.search&&target.hash,route+" same-document TOC fragment");
       await link.focus();
+      assert(await link.evaluate(el=>document.activeElement===el),route+" genuine TOC keyboard focus");
       await page.keyboard.press("Enter");
+      // Same-document navigation can settle asynchronously after keyboard input.
+      // A missing or wrong anchor must still fail, with a bounded wait.
+      await page.waitForURL(url=>url.origin===target.origin&&url.pathname===target.pathname&&url.search===target.search&&decodeURIComponent(url.hash)===decodeURIComponent(target.hash),{timeout:5000,waitUntil:"commit"});
       assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target.hash),route+" real TOC keyboard navigation");
       assert(await page.evaluate(hash=>!!document.getElementById(decodeURIComponent(hash.slice(1))),target.hash),route+" anchor retained");
     }
