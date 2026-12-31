@@ -490,7 +490,7 @@ def validate_np_historical(document, path, passages, book):
 
 
 BRAHMA_PACK = ROOT / "data/reader-translations-round1/brahma-sutra/en.json"
-BRAHMA_PACK_SHA256 = "d2332f379c3080e955afe6463aa275ded7ecac88954e3fcd45b1db46e07a938f"
+BRAHMA_PACK_SHA256 = "6ad7c2d95bff783c7cadb5ce03c705178524d66281d8b072258bacb10dfde8b5"
 BRAHMA_SOURCE_SHA256 = "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
 BRAHMA_PDF_SHA256 = "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462"
 BRAHMA_BASE_SCOPE = frozenset(f"brahma-sutra-1-2-{n}" for n in range(1, 17))
@@ -559,15 +559,22 @@ BRAHMA_PRINT.update({
     "brahma-sutra-1-4-9": ("1-4-9", 254),
     "brahma-sutra-1-4-12": ("1-4-12", 260),
     "brahma-sutra-1-4-13": ("1-4-13", 262),
+    "brahma-sutra-1-4-17": ("1-4-17", 271),
+    "brahma-sutra-1-4-18": ("1-4-18", 272),
+    "brahma-sutra-1-4-20": ("1-4-20", 276),
+    "brahma-sutra-1-4-23": ("1-4-23", 283),
+    "brahma-sutra-1-4-24": ("1-4-24", 286),
+    "brahma-sutra-1-4-28": ("1-4-27", 288),
+    "brahma-sutra-1-4-29": ("1-4-28", 288),
 })
-# The full heading crosses the printed page boundary in these four cases.
-BRAHMA_EXTRA_PAGE = {"brahma-sutra-1-1-14": 67, "brahma-sutra-1-1-16": 68, "brahma-sutra-1-4-4": 246, "brahma-sutra-1-4-8": 253}
-BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys() | {"brahma-sutra-1-1-9"} | frozenset(f"brahma-sutra-1-3-{n}" for n in range(1, 45)) | frozenset(f"brahma-sutra-1-4-{n}" for n in range(1, 15))
+# The full heading crosses the printed page boundary in these five cases.
+BRAHMA_EXTRA_PAGE = {"brahma-sutra-1-1-14": 67, "brahma-sutra-1-1-16": 68, "brahma-sutra-1-4-4": 246, "brahma-sutra-1-4-8": 253, "brahma-sutra-1-4-18": 273}
+BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys() | {"brahma-sutra-1-1-9"} | frozenset(f"brahma-sutra-1-3-{n}" for n in range(1, 45)) | frozenset(f"brahma-sutra-1-4-{n}" for n in range(1, 30))
 BRAHMA_HELD = BRAHMA_SCOPE - BRAHMA_PRINT.keys()
 
 
 def validate_brahma_historical(document, path, passages, book):
-    """Sixty-five exact owner-approved historical headings, never a renumbered root text."""
+    """Seventy-two exact owner-approved historical headings, never a renumbered root text."""
     if path != BRAHMA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != BRAHMA_PACK_SHA256:
         raise ValueError("Unapproved historical Brahma Sutra pack")
     if hashlib.sha256((ROOT / "data/reader-additions/brahma-sutra.json").read_bytes()).hexdigest() != BRAHMA_SOURCE_SHA256:
@@ -575,14 +582,14 @@ def validate_brahma_historical(document, path, passages, book):
     edition, units, held = document.get("edition", {}), document["translations"], document.get("heldPassages", {})
     if (len(passages) != 545 or not BRAHMA_SCOPE <= passages.keys()
             or set(units) != set(BRAHMA_PRINT) or set(held) != BRAHMA_HELD
-            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 435
-            or len({unit.get("historicalPassageId") for unit in units.values()}) != 65
+            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 420
+            or len({unit.get("historicalPassageId") for unit in units.values()}) != 72
             or book.get("license") != "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen"
             or edition.get("kind") != "historical-english-translation"
             or edition.get("translator") != "George Thibaut" or edition.get("year") != 1890
             or edition.get("sourcePDFSha256") != BRAHMA_PDF_SHA256
             or [edition.get(k) for k in ("numberedPassages", "reviewedScopePassages", "reviewedPassages",
-                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 110, 65, 45, 435]):
+                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 125, 72, 53, 420]):
         raise ValueError("Changed approved Brahma Sutra scope or provenance")
     for pid, unit in units.items():
         print_number, page = BRAHMA_PRINT[pid]
