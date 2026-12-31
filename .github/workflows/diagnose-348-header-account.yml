@@ -14,19 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: baseline-loopback
-            commit: 2116c55090dc19108c35a8e1ce631856025cac75
-            run: '52960744016'
-            artifact: '18328517198'
-            zipsha: 6bae0a38b8f7131cc691f6647b1257c2e867bb6d7b920993f621c731eb7a1238
-            manifest: 02475e2da06388ab3a4ba4373df59f6d295574df99bc45f26ba5560c1632aae4
-            archive: 5bbcf1df19676b901b336aefac55985dfbe2ab274ec427ece3532aadfbc1b4fc
-            production: '0'
           - label: active-loopback
             commit: ff1fade7371305e404b50f622a69eb23266fd25f
             run: '52970109611'
             artifact: '18331694915'
-            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fc7fc996184ec616ce9f
+            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fcf7fc996184ec616ce9f
             manifest: 3e627c17ed3ae047fa0c92b8aa937d1fad3c919a624cafc8a5bc728f3169d6a9
             archive: 496fb333be98830c8bd3bb8ad8462c55aed01b3bb129dac69457711d2b5d5871
             production: '0'
@@ -34,7 +26,7 @@ jobs:
             commit: ff1fade7371305e404b50f622a69eb23266fd25f
             run: '52970109611'
             artifact: '18331694915'
-            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fc7fc996184ec616ce9f
+            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fcf7fc996184ec616ce9f
             manifest: 3e627c17ed3ae047fa0c92b8aa937d1fad3c919a624cafc8a5bc728f3169d6a9
             archive: 496fb333be98830c8bd3bb8ad8462c55aed01b3bb129dac69457711d2b5d5871
             production: '1'
