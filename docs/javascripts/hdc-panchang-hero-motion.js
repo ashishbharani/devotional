@@ -10,6 +10,17 @@
  const data=matchMedia("(prefers-reduced-data: reduce)");
  const staticOnly=()=>data.matches||forced.matches||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"");
  const records=new Map();
+ // Read-only exact provenance for the separate decorative seasonal layer.
+ // Only the existing Panchang renderer can register its clean image. No
+ // astronomy, source pixels, coordinates or rendering parameters change.
+ const cleanArtworkKey=Symbol.for("dhc.panchang.cleanArtwork");
+ Object.defineProperty(window,cleanArtworkKey,{configurable:true,value:Object.freeze({
+  get(element,url){
+   const r=records.get(element);
+   return r?.scene==="panchang"&&r.cleanReady&&r.cleanUrl===url&&element.isConnected?r.cleanWitness??null:null;
+  }
+ })});
+ const cleanArtworkChanged=()=>window.dispatchEvent(new Event("dhc:panchang-clean-artwork-change"));
  let frame=0;
  const allowed=()=>!document.hidden&&!reduce.matches&&!forced.matches&&!data.matches&&
   !navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")&&
@@ -1186,6 +1197,7 @@
    c.putImageData(v,0,0);
    const blob=await new Promise(resolve=>clean.toBlob(resolve,"image/png"));if(!blob)return false;
    if(!element.isConnected||data.matches||forced.matches||navigator.connection?.saveData)return false;
+   const originalURL=img.currentSrc||img.src;
    const url=URL.createObjectURL(blob);
    record.cleanOriginal={src:img.getAttribute("src"),srcset:img.getAttribute("srcset"),sizes:img.getAttribute("sizes"),background:element.style.backgroundImage};
    record.cleanUrl=url;img.removeAttribute("srcset");img.src=url;await img.decode();
@@ -1193,6 +1205,7 @@
    if(!record.image)element.style.backgroundImage='url("'+url+'")';
    record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;
    record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;record.cleanReady=true;
+   if(record.scene==="panchang"){record.cleanWitness=Object.freeze({originalURL,cleanURL:url,width:w,height:h});cleanArtworkChanged();}
    return true;
   })().catch(()=>{restoreCleanSource(record,element);return false}).finally(()=>{record.cleanPromise=null;});
   return record.cleanPromise;
@@ -1206,7 +1219,9 @@
    if(!record.image)element.style.backgroundImage=original.background;
   }
   if(record.cleanUrl)URL.revokeObjectURL(record.cleanUrl);
-  record.cleanUrl=null;record.cleanOriginal=null;record.cleanReady=false;
+  const wasClean=!!record.cleanWitness;
+  record.cleanUrl=null;record.cleanOriginal=null;record.cleanReady=false;record.cleanWitness=null;
+  if(wasClean)cleanArtworkChanged();
   record.gradeTexture?.dispose();record.riverTexture?.dispose();record.gradeTexture=null;record.riverTexture=null;
   record.gradeAttempted=false;record.riverAttempted=false;record.phaseDrawn=null;record.phase=null;record.phaseRequestKey=null;
   if(record.phaseCanvas)record.phaseCanvas.hidden=true;if(record.gradeCanvas)record.gradeCanvas.hidden=true;
