@@ -1,0 +1,87 @@
+name: Exact active Firebase header witness (no build or publication)
+on:
+  push:
+    branches: ['test/348-exact-header-account-diagnostic-20261231']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    if: github.ref == 'refs/heads/test/348-exact-header-account-diagnostic-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: baseline-loopback
+            commit: 2116c55090dc19108c35a8e1ce631856025cac75
+            run: '52960744016'
+            artifact: '18328517198'
+            zipsha: 6bae0a38b8f7131cc691f6647b1257c2e867bb6d7b920993f621c731eb7a1238
+            manifest: 02475e2da06388ab3a4ba4373df59f6d295574df99bc45f26ba5560c1632aae4
+            archive: 5bbcf1df19676b901b336aefac55985dfbe2ab274ec427ece3532aadfbc1b4fc
+            production: '0'
+          - label: active-loopback
+            commit: ff1fade7371305e404b50f622a69eb23266fd25f
+            run: '52970109611'
+            artifact: '18331694915'
+            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fc7fc996184ec616ce9f
+            manifest: 3e627c17ed3ae047fa0c92b8aa937d1fad3c919a624cafc8a5bc728f3169d6a9
+            archive: 496fb333be98830c8bd3bb8ad8462c55aed01b3bb129dac69457711d2b5d5871
+            production: '0'
+          - label: active-production-origin-intercepted
+            commit: ff1fade7371305e404b50f622a69eb23266fd25f
+            run: '52970109611'
+            artifact: '18331694915'
+            zipsha: 05d3a5bb823c0c8f7c750167ba1639d210644fd7ec3fc7fc996184ec616ce9f
+            manifest: 3e627c17ed3ae047fa0c92b8aa937d1fad3c919a624cafc8a5bc728f3169d6a9
+            archive: 496fb333be98830c8bd3bb8ad8462c55aed01b3bb129dac69457711d2b5d5871
+            production: '1'
+    env:
+      HDC_DIAG_LABEL: ${{ matrix.label }}
+      HDC_DIAG_PRODUCTION: ${{ matrix.production }}
+      MANIFEST_SHA: ${{ matrix.manifest }}
+      ARCHIVE_SHA: ${{ matrix.archive }}
+      BUILD_ARTIFACT_ID: ${{ matrix.artifact }}
+      BUILD_ARTIFACT_DIGEST: ${{ matrix.zipsha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: false
+      - name: Bind exact previously built artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/test/348-exact-header-account-diagnostic-20261231'
+          uv run --no-project --python 3.14.11 python --version
+          env GITHUB_SHA="${{ matrix.commit }}" GITHUB_RUN_ID="${{ matrix.run }}" GITHUB_RUN_ATTEMPT=1 uv run --offline --no-project --python 3.14.11 python scripts/qualified_release.py metadata
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          repository: ashishbharani/devotional
+          run-id: ${{ matrix.run }}
+          artifact-ids: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/dhc-348-package
+      - name: Restore full signed output outside checkout
+        run: |
+          env GITHUB_SHA="${{ matrix.commit }}" GITHUB_RUN_ID="${{ matrix.run }}" GITHUB_RUN_ATTEMPT=1 python scripts/qualified_release.py restore --package "$RUNNER_TEMP/dhc-348-package" --site "$RUNNER_TEMP/dhc-348-site"
+      - name: Witness original navigation and exact header controls
+        env:
+          HDC_SITE_DIR: ${{ runner.temp }}/dhc-348-site
+        run: node scripts/diagnose_348_header_account.mjs
+      - name: Verify protected signed website bytes including on failure
+        if: always()
+        run: env GITHUB_SHA="${{ matrix.commit }}" GITHUB_RUN_ID="${{ matrix.run }}" GITHUB_RUN_ATTEMPT=1 python scripts/qualified_release.py verify-site --package "$RUNNER_TEMP/dhc-348-package" --site "$RUNNER_TEMP/dhc-348-site"
