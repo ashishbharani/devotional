@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13))];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -149,11 +149,17 @@ try {
    "1-1-30":["1-1-29", 99, "If it be said that (Brahman is) not (denoted) on account of the speaker denoting himself; (we reply that this objection is not valid) because there is in that (chapter) a multitude of references to the interior Self."],
    "1-1-31":["1-1-30", 101, "The declaration (made by Indra about himself, viz. that he is one with Brahman) (is possible) through intuition vouched for by Scripture, as in the case of Vâmadeva."],
    "1-1-32":["1-1-31", 102, "If it be said (that Brahman is) not (meant), on account of characteristic marks of the individual soul and the chief vital air (being mentioned); we say no, on account of the threefoldness of devout meditation (which would result from your interpretation); on account of (the meaning advocated by us) being accepted (elsewhere); and on account of (characteristic marks of Brahman) being connected (with the passage under discussion)."],
+   "1-3-1":["1-3-1", 154, "The abode of heaven, earth, and so on (is Brahman), on account of the term 'own,' i. e. Self."],
+   "1-3-2":["1-3-2", 157, "And on account of its being designated as that to which the Released have to resort."],
+   "1-3-4":["1-3-5", 159, "On account of the declaration of difference."],
+   "1-3-5":["1-3-6", 159, "On account of the subject-matter."],
+   "1-3-8":["1-3-9", 168, "And on account of the agreement of the attributes (mentioned in the text)."],
+   "1-3-9":["1-3-10", 169, "The Imperishable (is Brahman) on account of (its) supporting (all things) up to ether."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9')]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,41);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10].map(n=>pid('1-3-'+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,47);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
@@ -169,7 +175,8 @@ try {
    ['chapter-2/',[...brahmaSelected,17,24].map(n=>'1-2-'+n),[...brahmaHeld,18,19,20,21,22,23,25].map(n=>'1-2-'+n)],
    ['chapter-1/',[1,2,3,4,5,6,7,8,10,11,12,...Array.from({length:13},(_,i)=>i+13)].map(n=>'1-1-'+n),['1-1-9']],
    ['chapter-1/part-2/',Array.from({length:7},(_,i)=>'1-1-'+(i+26)),[]],
-   ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)]
+   ['chapter-2/part-2/',['1-2-30','1-2-31'],[26,27,28,29,32,33].map(n=>'1-2-'+n)],
+   ['chapter-3/',[1,2,4,5,8,9].map(n=>'1-3-'+n),[3,6,7,10,...Array.from({length:15},(_,i)=>i+11)].map(n=>'1-3-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -209,7 +216,7 @@ try {
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  console.log('PASS '+width+'px actual Brahma Sutra: forty-one headings across four routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: forty-seven headings across five routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
