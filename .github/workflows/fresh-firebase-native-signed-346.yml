@@ -1,0 +1,171 @@
+name: Signed fresh Firebase rollback-only qualification #346 (no publish)
+on:
+  push:
+    branches: [test/fresh-firebase-native-signed-346-20261231-corrected-clean-root-rollback-only]
+    paths: [.github/workflows/fresh-firebase-native-signed-346.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fresh-firebase-native-signed-346
+  cancel-in-progress: false
+jobs:
+  private-qualification:
+    if: github.repository == 'ashishbharani/devotional' && github.ref == 'refs/heads/test/fresh-firebase-native-signed-346-20261231-corrected-clean-root-rollback-only'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact production predecessor, six isolated test-only additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = b9db993ef37f124f87075b487bfcef2807997fa1
+          test "$(git rev-parse HEAD^1^{tree})" = aaf2a4d1e9fef31c7a472d40dbf487530d19cfe0
+          diff -u <(printf '%s\t%s\n' A .github/workflows/fresh-firebase-native-signed-346.yml A scripts/firebase_fresh_account_bundle.py A scripts/test_fresh_firebase_overlay_346.py A scripts/test_fresh_firebase_native_346.mjs A scripts/fixtures/firebase-fresh-worker-candidate-346.js A scripts/geocoder_stable_chromium_tools.py | sort) <(git diff --name-status HEAD^ HEAD | sort)
+          test "$(git rev-parse HEAD:scripts/firebase_fresh_account_bundle.py)" = eee80148a31fac7a69acd82c14e71f316926fae9
+          test "$(git rev-parse HEAD:scripts/test_fresh_firebase_overlay_346.py)" = f87e33a8797fc0b14c577f1f3a149416724b302c
+          test "$(git rev-parse HEAD:scripts/test_fresh_firebase_native_346.mjs)" = 3c1917bc8fc53a72b0cb59c7f2c16aafd98ece1f
+          test "$(git rev-parse HEAD:scripts/fixtures/firebase-fresh-worker-candidate-346.js)" = f39b50fe9e38374cb3b9d2d9ce2f044494c7bef7
+          test "$(git rev-parse HEAD:scripts/geocoder_stable_chromium_tools.py)" = ec3909fb31a37f0ced850ca0a36b1158b7b96e72
+          test "$(git rev-parse HEAD:hooks/sw.template.js)" = 55c69f678669b3521dcbbfd1485535918af1493d
+          test "$(git rev-parse HEAD:docs/javascripts/abp-firebase-config.js)" = c2c44736fd320866047a446a402c27eb0a53e815
+          test "$(git rev-parse HEAD:docs/javascripts/abp-firebase.js)" = 84b93e1f4cb7dbd14f3cca81e7f9ecf3492b592d
+          test "$(git rev-parse HEAD:docs/javascripts/abp-favourites.js)" = 02dbbd7590793e9da4dc3f78fac6026a535e89c3
+          test "$(git rev-parse HEAD:docs/javascripts/abp-auth.js)" = c910c44885d8568be55c3cc57bfd4d505fb35d6d
+          export GIT_INDEX_FILE="$RUNNER_TEMP/fresh-firebase-test-only.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/fresh-firebase-native-signed-346.yml scripts/firebase_fresh_account_bundle.py scripts/test_fresh_firebase_overlay_346.py scripts/test_fresh_firebase_native_346.mjs scripts/fixtures/firebase-fresh-worker-candidate-346.js scripts/geocoder_stable_chromium_tools.py
+          test "$(git write-tree)" = aaf2a4d1e9fef31c7a472d40dbf487530d19cfe0
+          unset GIT_INDEX_FILE
+          test "$(git diff --name-only)" = ""
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.19.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Install and prove patched HTTP runtime; syntax only
+        run: |
+          set -euo pipefail
+          uv python install 3.14.11
+          uv run --offline --no-project --python 3.14.11 python -c 'import sys; sys.path.insert(0,"scripts"); from http_runtime_guard import require_patched_http_runtime; require_patched_http_runtime(); assert sys.version_info[:3] == (3,14,11)'
+          uv run --offline --no-project --python 3.14.11 python -m py_compile scripts/firebase_fresh_account_bundle.py scripts/test_fresh_firebase_overlay_346.py
+          node --check scripts/test_fresh_firebase_native_346.mjs
+      - name: Prove private test paths outside repository boundary inventory
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import os
+          from pathlib import Path
+          repo=Path.cwd().resolve()
+          root=Path(os.environ["RUNNER_TEMP"])/"fresh-firebase-346"
+          root.mkdir(mode=0o700)
+          assert root.resolve().is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve())
+          assert not root.resolve().is_relative_to(repo)
+          for path in ("package","baseline","candidate","evidence"):
+              target=(root/path).resolve()
+              assert target.is_relative_to(root.resolve()) and not target.is_relative_to(repo)
+              assert not target.exists()
+          print("PASS all four temporary test paths outside repository")
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 18321461240
+          run-id: 52944382595
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/fresh-firebase-346/package
+          merge-multiple: true
+      - name: Verify exact signed production artifact metadata read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          p=Path(__import__("os").environ["RUNNER_TEMP"])/"fresh-firebase-346/package/manifest.json"
+          digest="d14fab9709001dae193a39e5787f61c05544e497b5bbab4a9128541f21cffbe5"
+          assert qr.digest_file(p)==digest
+          ctx=json.loads(p.read_text())["context"]
+          assert ctx["commit"]=="b9db993ef37f124f87075b487bfcef2807997fa1" and ctx["run"]=="52944382595" and ctx["attempt"]=="1"
+          qr.fetch_metadata(ctx,{"manifest_sha":digest,"archive_sha":"9791e6da784b830f5ce84cc310d9001321de013afb609e1fe33109f1a06e1ad5","artifact_id":"18321461240","artifact_digest":"5b951b550bd5a79d20f9cd014047128181929dcd576f01afffd55d8e4819d627"})
+          PY
+      - name: Restore exact signed production baseline
+        id: restore
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path(__import__("os").environ["RUNNER_TEMP"])/"fresh-firebase-346/package";p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path(__import__("os").environ["RUNNER_TEMP"])/"fresh-firebase-346/baseline"
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"d14fab9709001dae193a39e5787f61c05544e497b5bbab4a9128541f21cffbe5")
+          assert len(manifest["files"])==9109 and len(manifest["dirs"])==7128
+          qr.check_archive(arc,"9791e6da784b830f5ce84cc310d9001321de013afb609e1fe33109f1a06e1ad5")
+          qr.compare_tar(arc,manifest,"site",dest);qr.compare_site(dest,manifest)
+          PY
+      - name: Exact private prepared account overlay and inverse inventory
+        id: overlay
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python scripts/test_fresh_firebase_overlay_346.py "$RUNNER_TEMP/fresh-firebase-346/baseline" "$RUNNER_TEMP/fresh-firebase-346/candidate" "$RUNNER_TEMP/fresh-firebase-346/evidence/receipt.json" scripts/fixtures/firebase-fresh-worker-candidate-346.js
+          uv run --offline --no-project --python 3.14.11 python scripts/check_internal_refs.py "$RUNNER_TEMP/fresh-firebase-346/candidate"
+          uv run --offline --no-project --python 3.14.11 python scripts/check_public_boundary.py "$RUNNER_TEMP/fresh-firebase-346/candidate"
+      - name: Verify exact stable Chromium fixture for native offline lifecycle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fresh-worker-stable"
+          for pkg in playwright playwright-core; do
+            curl --fail --silent --show-error --proto "=https" --connect-timeout 15 --max-time 120 --output "$RUNNER_TEMP/fresh-worker-stable/$pkg-1.66.1.tgz" "https://registry.npmjs.org/$pkg/-/$pkg-1.66.1.tgz"
+          done
+          uv run --offline --no-project --python 3.14.11 python scripts/geocoder_stable_chromium_tools.py "$RUNNER_TEMP/fresh-worker-stable"
+          test "$(node "$RUNNER_TEMP/fresh-worker-stable/node_modules/playwright/cli.js" --version)" = "Version 1.66.1"
+          PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/fresh-worker-stable/browsers" node "$RUNNER_TEMP/fresh-worker-stable/node_modules/playwright/cli.js" install --with-deps chromium
+          echo "HDC_SEASON_WORKER_BROWSERS=$RUNNER_TEMP/fresh-worker-stable/browsers" >> "$GITHUB_ENV"
+          echo "HDC_SEASON_WORKER_PLAYWRIGHT=$RUNNER_TEMP/fresh-worker-stable/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "HDC_SEASON_WORKER_BROWSER_VERSION=161.0.8219.4" >> "$GITHUB_ENV"
+      - name: Native two remaining exact rollback cases, setup actual worker lifecycle
+        env:
+          HDC_BASELINE_SITE: ${{ runner.temp }}/fresh-firebase-346/baseline
+          HDC_STAGE_SITE: ${{ runner.temp }}/fresh-firebase-346/candidate
+          HDC_STAGE_BUNDLE_RECEIPT: ${{ runner.temp }}/fresh-firebase-346/evidence/receipt.json
+        run: |
+          set -euo pipefail
+          node scripts/test_fresh_firebase_native_346.mjs | tee "$RUNNER_TEMP/fresh-firebase-346/evidence/native.log"
+      - name: Reverify exact signed predecessor inventory after all activity
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          uv run --offline --no-project --python 3.14.11 python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import qualified_release as qr
+          pkg=Path(__import__("os").environ["RUNNER_TEMP"])/"fresh-firebase-346/package";p=pkg/"manifest.json";arc=pkg/"site.tar.gz";dest=Path(__import__("os").environ["RUNNER_TEMP"])/"fresh-firebase-346/baseline"
+          ctx=json.loads(p.read_text())["context"]
+          manifest=qr.read_manifest(p,ctx,"d14fab9709001dae193a39e5787f61c05544e497b5bbab4a9128541f21cffbe5")
+          assert len(manifest["files"])==9109 and len(manifest["dirs"])==7128
+          qr.check_archive(arc,"9791e6da784b830f5ce84cc310d9001321de013afb609e1fe33109f1a06e1ad5");qr.compare_site(dest,manifest)
+          print("PASS exact signed baseline remains unchanged",len(manifest["files"]))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fresh-firebase-signed-346-native-evidence
+          path: ${{ runner.temp }}/fresh-firebase-346/evidence/
+          retention-days: 1
+          if-no-files-found: warn
