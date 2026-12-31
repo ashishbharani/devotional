@@ -19,6 +19,10 @@ concurrency:
 
 jobs:
   base-grade:
+    # Keep the original base-profile compatibility checks. The separately
+    # qualified immutable Living Light artifact exercises the active service.
+    env:
+      HDC_FRESH_FIREBASE_ACCOUNT: '0'
     permissions:
       contents: read
       pages: read

@@ -48,7 +48,25 @@ def validate_assets(files):
             raise ValueError("Fresh account content-address mismatch")
     return integrity_map(generated)
 
+# The approved literal Home deliberately uses a normal link to the account
+# section, not Firebase script execution. Preserve that existing boundary.
+LIVING_HOME_MARKER = '<html lang=en data-light data-living-light-home>'
+LIVING_HOME_ID = '<meta id=living-light-home name=description '
+LIVING_HOME_ACCOUNT_LINK = '<a class="motion ll-account-link" href="./favourites/#account">Sign in</a>'
+
+def validate_living_home(html):
+    if (html.count(LIVING_HOME_MARKER) != 1 or html.count(LIVING_HOME_ID) != 1
+            or html.count(LIVING_HOME_ACCOUNT_LINK) != 1):
+        raise ValueError("Missing exact approved literal Home account handoff")
+    if any(name in html for name in NAMES) or re.search(r"firebase-account-(?:config|core)-[0-9a-f]{64}\.js", html):
+        raise ValueError("Account code must remain off the literal Home")
+    if FRESH_NOTICE in html:
+        raise ValueError("Migration notice belongs on the Favourites route")
+
 def validate_page(html, entries, route, required=False):
+    if route == "index.html":
+        validate_living_home(html)
+        return False
     if any(name in html for name in NAMES):
         raise ValueError("Legacy account reference on active route: " + route)
     matches = list(PAIR.finditer(html))
@@ -126,7 +144,9 @@ def validate_site(site):
     paths = (*PRODUCTION_ASSETS, *LEGACY_ASSETS)
     entries = validate_assets({p:(site/p).read_bytes() for p in paths})
     count = 0
-    must = {"index.html", "find/index.html", "favourites/index.html"}
+    # Root is an exact account-free handoff, not an active account page.
+    validate_living_home((site/"index.html").read_text(encoding="utf-8"))
+    must = {"find/index.html", "favourites/index.html"}
     seen = set()
     for page in sorted(site.rglob("*.html")):
         route = page.relative_to(site).as_posix()
