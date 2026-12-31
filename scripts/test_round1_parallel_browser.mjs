@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -180,11 +180,24 @@ try {
    "1-4-24":["1-4-24",286,"And on account of the statement of reflection (on the part of the Self)."],
    "1-4-28":["1-4-27",288,"And because Brahman is called the source."],
    "1-4-29":["1-4-28",288,"Hereby all (the doctrines concerning the origin of the world which are opposed to the Vedânta) are explained, are explained."],
+   "2-1-1":["2-1-1",290,"If it be objected that (from the doctrine expounded hitherto) there would result the fault of there being no room for (certain) Smritis; we do not admit that objection, because (from the rejection of our doctrine) there would result the fault of want of room for other Smritis."],
+   "2-1-3":["2-1-3",296,"Thereby the Yoga (Smriti) is refuted."],
+   "2-1-5":["2-1-5",303,"But (there takes place) denotation of the superintending (deities), on account of the difference and the connexion."],
+   "2-1-6":["2-1-6",305,"But it is seen."],
+   "2-1-7":["2-1-7",309,"If (it is said that the effect is) non-existent (before its origination); we do not allow that because it is a mere negation (without an object)."],
+   "2-1-8":["2-1-8",[309,310],"On account of such consequences at the time of reabsorption (the doctrine maintained hitherto) is objectionable."],
+   "2-1-9":["2-1-9",310,"Not so; as there are parallel instances."],
+   "2-1-10":["2-1-10",313,"And because the objections (raised by the Sâṅkhya against the Vedânta doctrine) apply to his view also."],
+   "2-1-13":["2-1-12",317,"Thereby those (theories) also which are not accepted by competent persons are explained."],
+   "2-1-16":["2-1-15",330,"And because only on the existence (of the cause) (the effect) is observed."],
+   "2-1-17":["2-1-16",332,"And on account of that which is posterior (i.e. the effect) being that which is."],
+   "2-1-19":["2-1-19",342,"And like a piece of cloth."],
+   "2-1-20":["2-1-20",342,"And as in the case of the different vital airs."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n))]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,72);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18].map(n=>pid("2-1-"+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,85);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
@@ -210,7 +223,8 @@ try {
    ['chapter-3/',[1,2,4,5,8,9,13,16,17,19].map(n=>'1-3-'+n),[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25].map(n=>'1-3-'+n)],
    ['chapter-3/part-2/',['1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44'],[26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>'1-3-'+n)],
    ['chapter-4/',[2,4,6,7,8,9,12,13,17,18,20,23,24].map(n=>'1-4-'+n),[1,3,5,10,11,14,15,16,19,21,22,25].map(n=>'1-4-'+n)],
-   ['chapter-4/part-2/',['1-4-28','1-4-29'],['1-4-26','1-4-27']]
+   ['chapter-4/part-2/',['1-4-28','1-4-29'],['1-4-26','1-4-27']],
+   ['chapter-5/',[1,3,5,6,7,8,9,10,13,16,17,19,20].map(n=>'2-1-'+n),[2,4,11,12,14,15,18,21,22,23,24,25].map(n=>'2-1-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -251,7 +265,19 @@ try {
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   for(const n of [26,27]) assert(brahmaPack.heldPassages[pid('1-4-'+n)].includes('single printed 1.4.26'));
-  console.log('PASS '+width+'px actual Brahma Sutra: seventy-two headings across eight translated routes, original holds and numbering intact');
+  for(const n of [11,12]) assert(brahmaPack.heldPassages[pid('2-1-'+n)].includes('single printed 2.1.11'));
+  assert(brahmaPack.heldPassages[pid('2-1-18')].includes('two independently numbered printed headings 2.1.17'));
+  await p.goto(base+'reader/brahma-sutra/chapter-5/part-2/#'+pid('2-1-26'));
+  for(const n of Array.from({length:11},(_,i)=>i+26)){
+   const suffix='2-1-'+n, article=p.locator('#'+pid(suffix));
+   assert.equal(await article.count(),1);
+   assert(await article.locator('.hdc-verse').count()>0);
+   assert(!brahmaPack.translations[pid(suffix)]);
+   assert.equal(await article.locator('[data-reader-translation]').isVisible(),false);
+  }
+  assert.equal(await p.locator('[data-reader-translation]:visible').count(),0);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  console.log('PASS '+width+'px actual Brahma Sutra: eighty-five headings across nine translated routes and an original-only continuation, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');

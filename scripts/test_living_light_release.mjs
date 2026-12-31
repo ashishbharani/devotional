@@ -871,6 +871,67 @@ try {
     console.log("PASS source-preserving bell framebuffer, gentle/still motion and interruption",width,JSON.stringify(frame));
   }
 
+  // Lifecycle regression: use the actual route handlers, but inject only a
+  // deferred promise and inert graph nodes. No audible signal/media is created.
+  const bellLife=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:"block"});
+  await bellLife.route("**/*",r=>r.request().url().startsWith(base)&&r.request().resourceType()!=="media"&&!/\.(?:mp3|wav|ogg|m4a|aac|flac)(?:$|\?)/i.test(r.request().url())?r.continue():r.abort());
+  await bellLife.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+  await bellLife.waitForFunction(()=>{const b=document.getElementById("temple-bell");return b?.dataset.bellPreparation==="ready"&&!b.disabled;});
+  const lifecycle=await bellLife.evaluate(async()=>{
+    const original={schedule:scheduleBellQuartet,visual:ringOriginalBell,context:bellContext,hidden:Object.getOwnPropertyDescriptor(document,"hidden")};
+    let hidden=false,deferred,audioStarts=0,visualStarts=0,connected=0;
+    Object.defineProperty(document,"hidden",{configurable:true,get:()=>hidden});
+    scheduleBellQuartet=()=>{
+      audioStarts++;connected++;
+      const inert={disconnect(){}};
+      return {master:inert,compressor:inert,output:{disconnect(){connected--;},gain:{cancelScheduledValues(){},setTargetAtTime(){}}},positions:[]};
+    };
+    ringOriginalBell=()=>{visualStarts++;};
+    function begin(){
+      if(!bellReady()||!bellRouteVisible()||ring.disabled||bellVisualStill())throw Error("Bell not ready for lifecycle test");
+      latestRing=0;
+      bellContext={state:"running",currentTime:1,destination:{},resume:()=>new Promise(resolve=>{deferred=resolve;})};
+      ring.click();
+      if(typeof deferred!=="function")throw Error("Deferred bell action not started");
+    }
+    async function settle(){
+      const resolve=deferred;deferred=null;resolve();
+      for(let i=0;i<7;i++)await Promise.resolve();
+    }
+    function visibility(value){hidden=value;document.dispatchEvent(new Event("visibilitychange"));}
+    function snapshot(){return {audioStarts,visualStarts,active:!!activeBellAudio,connected};}
+    function reset(){stopBellAudio(true);if(connected!==0)throw Error("Bell graph still connected");audioStarts=0;visualStarts=0;}
+    async function navigate(hash){
+      if(location.hash===hash)return;
+      const changed=new Promise(resolve=>window.addEventListener("hashchange",resolve,{once:true}));
+      location.hash=hash;await changed;
+    }
+    try{
+      const result={};
+      begin();visibility(true);visibility(false);await settle();result.hiddenPending=snapshot();reset();
+      begin();await settle();visibility(true);result.hiddenActive=snapshot();visibility(false);reset();
+      begin();window.dispatchEvent(new Event("pagehide"));window.dispatchEvent(new Event("pageshow"));await settle();result.pagehidePending=snapshot();reset();
+      begin();await settle();window.dispatchEvent(new Event("pagehide"));result.pagehideActive=snapshot();window.dispatchEvent(new Event("pageshow"));reset();
+      begin();await settle();begin();await settle();visibility(true);result.retiringActive=snapshot();visibility(false);reset();
+      begin();await settle();await navigate("#main");result.darshanSkipHash=snapshot();
+      await navigate("");result.clearHash=snapshot();reset();
+      await navigate("#darshan");
+      begin();await navigate("#find");await navigate("#darshan");await settle();result.routePending=snapshot();
+      return result;
+    }finally{
+      stopBellAudio(true);scheduleBellQuartet=original.schedule;ringOriginalBell=original.visual;bellContext=original.context;
+      if(original.hidden)Object.defineProperty(document,"hidden",original.hidden);else delete document.hidden;
+    }
+  });
+  for(const key of ["hiddenPending","pagehidePending","routePending"])
+    assert.deepEqual(lifecycle[key],{audioStarts:0,visualStarts:0,active:false,connected:0},key+" cannot resurrect a cancelled offering");
+  for(const key of ["hiddenActive","pagehideActive","clearHash"])
+    assert.deepEqual(lifecycle[key],{audioStarts:1,visualStarts:1,active:false,connected:0},key+" stops active audio and motion");
+  assert.deepEqual(lifecycle.retiringActive,{audioStarts:2,visualStarts:2,active:false,connected:0},"offscreen disconnects active and retiring graphs");
+  assert.deepEqual(lifecycle.darshanSkipHash,{audioStarts:1,visualStarts:1,active:true,connected:1},"same-room skip hash preserves the current offering");
+  await bellLife.close();
+  console.log("PASS deferred/active bell lifecycle, visibility and page events (synthetic), native route handoffs (no audio output)");
+
   const noJs = await browser.newPage({viewport:{width:320,height:740},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
   await noJs.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
   await noJs.goto(base,{waitUntil:"domcontentloaded"});

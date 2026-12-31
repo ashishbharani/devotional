@@ -7,8 +7,6 @@ description: Recently verified improvements to browsing, reading, listening and 
 
 Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md) are a separate record of published devotional-work additions.
 
-## 14 December 2026
-
 <form class="hdc-practice" data-updates-filter hidden>
 <div class="hdc-practice-controls">
 <div><label for="updates-language">Content language</label>
@@ -40,6 +38,18 @@ Find out what’s ready to use. The [catalogue updates](../catalogue-updates.md)
 </div>
 <p data-updates-count role="status"></p>
 </form>
+
+## 1 January 2027
+
+<div data-site-update data-language="sanskrit english" data-topic="scripture" data-tool="reader" markdown="1">
+
+### More English reading alongside the original Sanskrit
+
+[Open Sacred Reader](../reader/index.md) and choose Brahma Sūtra. English is available for selected passages alongside the original Sanskrit, not for the full work.
+
+</div>
+
+## 14 December 2026
 
 <div data-site-update data-language="" data-topic="discovery" data-tool="find" markdown="1">
 
