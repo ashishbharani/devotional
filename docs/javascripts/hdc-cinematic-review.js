@@ -102,3 +102,22 @@
  if(typeof document$!=="undefined")document$.subscribe(stage);
  stage();
 })();
+/* Load optional season art only on the existing illustrated room routes.
+   Keep the common generated stylesheet order intact. */
+(()=>{
+ const entry=document.currentScript?.src,key=Symbol.for("hdc.season.lazy");if(!entry||window[key])return;window[key]=true;
+ const eligible=()=>!document.documentElement.hasAttribute("data-living-light-home")&&!!document.querySelector(".sc-room-gateway.sc-room-calendar .sc-rail-art,.sc-room-gateway.sc-room-library .sc-rail-art,.sc-room-gateway.sc-room-discovery .sc-rail-art,.sc-reader-hub-hero .reader-lamp-scene,.dhc-chamber-art");
+ let pending=false,loaded=false;
+ const start=()=>{
+  if(loaded||pending||!eligible())return;pending=true;
+  let link=document.querySelector('link[data-hdc-season-style]');
+  if(!link){link=document.createElement("link");link.rel="stylesheet";link.href=new URL("../stylesheets/hdc-seasonal-layer.css",entry).href;link.setAttribute("data-hdc-season-style","");}
+  const ready=()=>import(new URL("hdc-seasonal-layer.mjs",entry).href).then(()=>{loaded=true;pending=false;}).catch(()=>{pending=false;});
+  if(link.sheet){ready();return;}
+  link.addEventListener("load",ready,{once:true});
+  link.addEventListener("error",()=>{link.remove();pending=false;},{once:true});
+  if(!link.isConnected)document.head.append(link);
+ };
+ if(typeof document$!=="undefined")document$.subscribe(start);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
