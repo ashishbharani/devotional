@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36','2-2-6','2-2-7','2-2-9','2-2-12','2-2-13','2-2-14','2-2-15','2-2-16','2-2-19','2-2-20','2-2-21','2-2-22','2-2-24','2-2-25','2-2-26','2-2-27','2-2-28','2-2-30','2-2-33','2-2-34','2-2-38','2-2-40','2-2-42','2-3-4','2-3-7','2-3-8','2-3-9','2-3-10','2-3-15','2-3-18','2-3-19','2-3-24','2-3-25','2-3-26','2-3-31','2-3-32','2-3-33','2-3-35','2-3-36','2-3-37','2-3-38','2-3-39','2-3-43','2-3-44','2-3-46','2-3-47','2-3-48','2-3-50','2-3-51','2-4-1','2-4-3','2-4-5','2-4-6','2-4-7','2-4-8','2-4-10','2-4-11','2-4-12','2-4-14','2-4-15','2-4-17','2-4-18','3-1-1','3-1-2','3-1-3','3-1-4','3-1-6','3-1-10','3-1-11','3-1-14','3-1-15'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36','2-2-6','2-2-7','2-2-9','2-2-12','2-2-13','2-2-14','2-2-15','2-2-16','2-2-19','2-2-20','2-2-21','2-2-22','2-2-24','2-2-25','2-2-26','2-2-27','2-2-28','2-2-30','2-2-33','2-2-34','2-2-38','2-2-40','2-2-42','2-3-4','2-3-7','2-3-8','2-3-9','2-3-10','2-3-15','2-3-18','2-3-19','2-3-24','2-3-25','2-3-26','2-3-31','2-3-32','2-3-33','2-3-35','2-3-36','2-3-37','2-3-38','2-3-39','2-3-43','2-3-44','2-3-46','2-3-47','2-3-48','2-3-50','2-3-51','2-4-1','2-4-3','2-4-5','2-4-6','2-4-7','2-4-8','2-4-10','2-4-11','2-4-12','2-4-14','2-4-15','2-4-17','2-4-18','3-1-1','3-1-2','3-1-3','3-1-4','3-1-6','3-1-10','3-1-11','3-1-14','3-1-15','3-1-16','3-1-17','3-1-18','3-1-22','3-1-23','3-1-26','3-1-27'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -274,21 +274,33 @@ try {
    "3-1-11":["3-1-11", 121, "But (karaṇa means) nothing but good and evil works; thus Bâdari opines."],
    "3-1-14":["3-1-14", 123, "The Smritis also declare this."],
    "3-1-15":["3-1-15", 123, "Moreover there are seven (hells)."],
+   "3-1-16":["3-1-16", 123, "On account of his activity there also no contradiction exists."],
+   "3-1-17":["3-1-17", 123, "But on (the two roads) of knowledge and works, those two being under discussion."],
+   "3-1-18":["3-1-18", 125, "Not in (the case of) the third place, as it is thus perceived."],
+   "3-1-22":["3-1-22", [126, 127], "(On the part of the soul's descending from the moon) there is entering into similarity of being (with ether and so on); as this (only) is possible."],
+   "3-1-23":["3-1-23", 128, "(The soul passes through the stages of its descent) in a not very long time; on account of the special statement."],
+   "3-1-26":["3-1-26", 131, "After that (there takes place) conjunction (of the soul) with him who performs the act of generation."],
+   "3-1-27":["3-1-27", 132, "From the yoni a (new) body (springs)."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n)),...[1,2,3,4,5,8,10,11,17,18,23,29,31,32,35,36,37,39,41].map(n=>pid("2-2-"+n)),...[1,2,3,5,6,11,12,13,14,16,17,20,21,22,23,27,28,29,30,34,40,41,42,45,49,52].map(n=>pid("2-3-"+n)),...[2,4,9,13,16,19].map(n=>pid("2-4-"+n)),...[5,7,8,9,12,13].map(n=>pid("3-1-"+n))]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,166);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n)),...[1,2,3,4,5,8,10,11,17,18,23,29,31,32,35,36,37,39,41].map(n=>pid("2-2-"+n)),...[1,2,3,5,6,11,12,13,14,16,17,20,21,22,23,27,28,29,30,34,40,41,42,45,49,52].map(n=>pid("2-3-"+n)),...[2,4,9,13,16,19].map(n=>pid("2-4-"+n)),...[5,7,8,9,12,13,19,20,21,24,25].map(n=>pid("3-1-"+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,173);
   const part2ReviewId="thibaut-1896-part-ii-2-3";
   const part2FourthReviewId="thibaut-1896-part-ii-2-4";
   const part2ThirdAdhyayaId="thibaut-1896-part-ii-3-1";
+  const part2RestId="thibaut-1896-part-ii-3-1-rest";
   const part2Evidence="https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf";
   const part2Cohort=brahmaPack.reviewCohorts[part2ReviewId];
-  assert.deepEqual(Object.keys(brahmaPack.reviewCohorts),[part2ReviewId,part2FourthReviewId,part2ThirdAdhyayaId]);
+  assert.deepEqual(Object.keys(brahmaPack.reviewCohorts),[part2ReviewId,part2FourthReviewId,part2ThirdAdhyayaId,part2RestId]);
   assert.equal(brahmaPack.reviewCohorts[part2ThirdAdhyayaId].edition.year,1896);
   assert.equal(brahmaPack.reviewCohorts[part2ThirdAdhyayaId].edition.sourcePDFSha256,part2Cohort.edition.sourcePDFSha256);
   assert.equal(brahmaPack.reviewCohorts[part2ThirdAdhyayaId].review.evidence,part2Evidence);
   assert.equal(Object.values(brahmaPack.translations).filter(u=>u.reviewId===part2ThirdAdhyayaId).length,9);
+  assert.equal(brahmaPack.reviewCohorts[part2RestId].edition.year,1896);
+  assert.equal(brahmaPack.reviewCohorts[part2RestId].edition.sourcePDFSha256,part2Cohort.edition.sourcePDFSha256);
+  assert.equal(brahmaPack.reviewCohorts[part2RestId].review.evidence,part2Evidence);
+  assert.equal(Object.values(brahmaPack.translations).filter(u=>u.reviewId===part2RestId).length,7);
   assert.equal(brahmaPack.reviewCohorts[part2FourthReviewId].edition.year,1896);
   assert.equal(brahmaPack.reviewCohorts[part2FourthReviewId].edition.sourcePDFSha256,part2Cohort.edition.sourcePDFSha256);
   assert.equal(brahmaPack.reviewCohorts[part2FourthReviewId].review.evidence,part2Evidence);
@@ -311,7 +323,7 @@ try {
    assert.equal(u.text,heading);
    const part2=(suffix.startsWith('2-3-')||suffix.startsWith('2-4-')||suffix.startsWith('3-1-')), year=part2?1896:1890, offset=part2?11:130;
    assert.equal(u.historicalPassageId,`brahma-sutra-thibaut-${year}-`+historical);
-   if(part2) assert.equal(u.reviewId,suffix.startsWith("3-1-")?part2ThirdAdhyayaId:suffix.startsWith("2-4-")?part2FourthReviewId:part2ReviewId); else assert(!Object.hasOwn(u,'reviewId'));
+   if(part2) assert.equal(u.reviewId,suffix.startsWith("3-1-")?(Number(suffix.split("-").at(-1))>=16?part2RestId:part2ThirdAdhyayaId):suffix.startsWith("2-4-")?part2FourthReviewId:part2ReviewId); else assert(!Object.hasOwn(u,'reviewId'));
    const pages=Array.isArray(page)?page:[page];
    assert.deepEqual(u.printedPages,pages);
    assert.deepEqual(u.sourceLeaves,pages.map(p=>p+offset));
@@ -342,7 +354,8 @@ try {
    ['chapter-7/part-2/',[26,31,32,33,35,36,37,38,39,43,44,46,47,48,50].map(n=>'2-3-'+n),[27,28,29,30,34,40,41,42,45,49].map(n=>'2-3-'+n)],
    ['chapter-7/part-3/',[51].map(n=>'2-3-'+n),[52].map(n=>'2-3-'+n)],
    ['chapter-8/',[1,3,5,6,7,8,10,11,12,14,15,17,18].map(n=>'2-4-'+n),[2,4,9,13,16,19].map(n=>'2-4-'+n)],
-   ['chapter-9/',[1,2,3,4,6,10,11,14,15].map(n=>'3-1-'+n),[5,7,8,9,12,13,16,17,18,19,20,21,22,23,24,25].map(n=>'3-1-'+n)]
+   ['chapter-9/',[1,2,3,4,6,10,11,14,15,16,17,18,22,23].map(n=>'3-1-'+n),[5,7,8,9,12,13,19,20,21,24,25].map(n=>'3-1-'+n)],
+   ['chapter-9/part-2/',[26,27].map(n=>'3-1-'+n),[]]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -391,7 +404,7 @@ try {
   assert(brahmaPack.heldPassages[pid('2-1-35')].includes('separately numbered independent headings'));
   assert.equal(brahmaPack.translations[pid('2-1-10')].sourceSha256,brahmaPack.translations[pid('2-1-29')].sourceSha256);
   assert.notEqual(brahmaPack.translations[pid('2-1-10')].text,brahmaPack.translations[pid('2-1-29')].text);
-  console.log('PASS '+width+'px actual Brahma Sutra: 166 headings across seventeen translated routes, distinct 1890/1896 source attribution, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: 173 headings across eighteen translated routes, distinct 1890/1896 source attribution, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
@@ -414,7 +427,8 @@ try {
    ['chapter-7/part-2/',[26,31,32,33,35,36,37,38,39,43,44,46,47,48,50].map(n=>'2-3-'+n),[27,28,29,30,34,40,41,42,45,49].map(n=>'2-3-'+n)],
    ['chapter-7/part-3/',[51].map(n=>'2-3-'+n),[52].map(n=>'2-3-'+n)],
    ['chapter-8/',[1,3,5,6,7,8,10,11,12,14,15,17,18].map(n=>'2-4-'+n),[2,4,9,13,16,19].map(n=>'2-4-'+n)],
-   ['chapter-9/',[1,2,3,4,6,10,11,14,15].map(n=>'3-1-'+n),[5,7,8,9,12,13,16,17,18,19,20,21,22,23,24,25].map(n=>'3-1-'+n)]
+   ['chapter-9/',[1,2,3,4,6,10,11,14,15,16,17,18,22,23].map(n=>'3-1-'+n),[5,7,8,9,12,13,19,20,21,24,25].map(n=>'3-1-'+n)],
+   ['chapter-9/part-2/',[26,27].map(n=>'3-1-'+n),[]]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#brahma-sutra-'+selected[0]);
    assert.equal(await p.locator('[data-reader-parallel]').isVisible(),false);
