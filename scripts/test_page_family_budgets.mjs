@@ -62,8 +62,9 @@ try {
       }
       if(f.name==='search')await surface.focus();
       const readinessMs=Math.round(performance.now()-start);
-      const expectedBellFiles=["bell-clean-403057985705dcc0.png","bell-clean-dfc8c0e5cd0fcd81.png","bell-clean-625f22b3a62266ef.png","bell-clean-d0c895b8adf63c14.png"];
-      if(f.name==='art-active')await page.waitForFunction(names=>names.every(name=>performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/'+name)&&e.responseEnd>0)),expectedBellFiles,{timeout:30000});
+      const expectedBellFiles=["bell-film.mp4","bell-film.webm","bell-film-matte.png"];
+      const supersededBellFiles=["bell-clean-403057985705dcc0.png","bell-clean-dfc8c0e5cd0fcd81.png","bell-clean-625f22b3a62266ef.png","bell-clean-d0c895b8adf63c14.png"];
+      if(f.name==='art-active')await page.waitForFunction(()=>{const b=document.querySelector('#temple-bell');return b?.dataset.bellPreparation==='ready'&&!b.disabled;},undefined,{timeout:30000});
       await page.waitForLoadState('networkidle',{timeout:30000});
       const receipt={family:f.name,bytes:transferBytes,requests:completedRequests,readinessMs,budget:f,
         errors:[...errors],failed:[...failed],resources:[...resources].sort((a,b)=>b.bytes-a.bytes)};
@@ -149,8 +150,13 @@ try {
       }
       const bellResources=resources.filter(r=>expectedBellFiles.some(name=>r.path.endsWith('/'+name)));
       if(f.name==='art-active'){
-        assert.deepEqual(bellResources.map(r=>r.path.split('/').pop()).sort(),expectedBellFiles.slice().sort(),'active cold Darshan requests each exact native bell plate once');
+        const names=bellResources.map(r=>r.path.split('/').pop());
+        assert.equal(names.length,2,'active Darshan requests one silent film and one matte');
+        assert.equal(names.filter(n=>n==='bell-film-matte.png').length,1);
+        assert.equal(names.filter(n=>n==='bell-film.mp4'||n==='bell-film.webm').length,1);
+        assert(bellResources.reduce((sum,r)=>sum+r.bytes,0)<700*1024,'bounded silent film and matte transfer');
       }else assert.equal(bellResources.length,0,'no bell assets on reduced-motion or unrelated routes');
+      assert(!resources.some(r=>supersededBellFiles.some(n=>r.path.endsWith('/'+n))),'no superseded cutout assets fetched');
       results.push(receipt);
     } catch (error) {
       results.push({family:f.name,budget:f,measurementError:String(error)});
