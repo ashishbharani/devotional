@@ -99,12 +99,14 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
     const timeout = setTimeout(() => requestController.abort(), 15000);
     message.textContent = "Checking available location search options… Your previous location remains active.";
     try {
-      const config = await fetch(new URL("./location-search.json", import.meta.url), { signal, cache: "no-store" }).then((response) => { if (!response.ok) throw new Error(); return response.json(); });
+      const config = await fetch(new URL("./location-search.json", import.meta.url), { signal, cache: "no-store", redirect: "error" }).then((response) => { if (!response.ok) throw new Error(); return response.json(); });
       if (run !== sequence || !root.isConnected || signal.aborted) return;
       if (config?.enabled !== true) { message.textContent = "Online lookup is disabled. Your previous location is unchanged. Use a bundled place, Current Location, or manual coordinates."; return; }
       message.textContent = "Searching India… Choose a result explicitly; your previous location remains active.";
       const endpoint = new URL(config.endpoint);
-      if (endpoint.protocol !== "https:") throw new Error();
+      // The public privacy notice names Nominatim specifically. Do not let a
+      // stale or misconfigured optional setting send a visitor query elsewhere.
+      if (endpoint.href !== "https://nominatim.openstreetmap.org/search") throw new Error();
       const key = endpoint.href + normalizePlaceQuery(query);
       let places = cache.get(key);
       if (!places) {
@@ -114,7 +116,7 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
         await new Promise((resolve) => setTimeout(resolve, wait));
         if (signal.aborted || run !== sequence || !root.isConnected) return;
         for (const [name, value] of Object.entries({ q: query, format: "jsonv2", countrycodes: "in", addressdetails: "1", limit: "6" })) endpoint.searchParams.set(name, value);
-        const response = await fetch(endpoint, { signal, referrerPolicy: "strict-origin-when-cross-origin" });
+        const response = await fetch(endpoint, { signal, credentials: "omit", redirect: "error", referrerPolicy: "strict-origin-when-cross-origin" });
         if (response.status === 429) { nextSearch = Math.max(nextSearch, Date.now() + 10000); throw new Error("The search service is busy. Wait before trying again; presets and manual coordinates still work."); }
         if (!response.ok) throw new Error();
         const data = await response.json();
@@ -125,7 +127,7 @@ export function attachLocationControls({ root, input, geolocate, timezone, apply
       if (run !== sequence || !root.isConnected) return;
       const attribution = panel.querySelector("a");
       if (config.attribution) attribution.textContent = config.attribution;
-      if (config.attributionUrl && new URL(config.attributionUrl).protocol === "https:") attribution.href = config.attributionUrl;
+      if (config.attributionUrl === "https://www.openstreetmap.org/copyright") attribution.href = config.attributionUrl;
       renderPlaces(places);
       message.textContent = places.length ? "Choose the correct place below. No result is selected automatically." : "Location not found. Try another spelling, use Current Location, or enter coordinates manually. Online search covers India only.";
     } catch (error) {

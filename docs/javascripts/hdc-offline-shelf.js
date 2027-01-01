@@ -109,7 +109,10 @@
         const saved = rows.filter(Boolean).sort(([a], [b]) => a - b);
         const snapshot = JSON.stringify(saved);
         if (rendered === snapshot) return;
-        const focus = list.contains(document.activeElement) ? document.activeElement.dataset : null;
+        const active = document.activeElement;
+        const focus = list.contains(active) ? active.dataset : null;
+        const closingSelection = selection && !saved.some(([number]) => number === selection);
+        const orphanedFocus = (closingSelection && reading.contains(active)) || (!saved.length && clear.contains(active));
         rendered = snapshot;
         list.replaceChildren();
         for (const [number, size] of saved) {
@@ -123,14 +126,18 @@
         const size = saved.reduce((total, [, bytes]) => total + bytes, 0);
         inventory.textContent = saved.length ? `${saved.length} ${saved.length === 1 ? 'chapter' : 'chapters'} stored · ${size.toLocaleString()} bytes total.` : 'Your Offline Shelf is empty.';
         clear.hidden = !saved.length;
-        if (selection && !saved.some(([number]) => number === selection)) closeChapter();
+        if (closingSelection) closeChapter();
         if (focus) (list.querySelector(`[data-offline-action="${focus.offlineAction}"][data-offline-chapter="${focus.offlineChapter}"]`) || listHeading).focus();
+        else if (orphanedFocus) listHeading.focus();
       } catch (_) {
         if (signal.aborted || request !== run) return;
+        const active = document.activeElement;
+        const orphanedFocus = list.contains(active) || reading.contains(active) || clear.contains(active);
         rendered = '';
         list.replaceChildren();
         clear.hidden = true;
         closeChapter();
+        if (orphanedFocus) listHeading.focus();
         inventory.textContent = 'Browser storage is unavailable.';
       }
     }

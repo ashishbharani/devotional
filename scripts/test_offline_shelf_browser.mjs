@@ -31,7 +31,7 @@ try {
   await page.getByText('Your Offline Shelf is empty.').waitFor();
   assert.equal(await cached(page, 1), false);
 
-  for (const number of [1, 2]) {
+  for (const number of [1, 2, 3]) {
     await page.goto(base + chapter(number));
     const save = page.getByRole('button', {name: 'Save to Offline Shelf', exact: true});
     assert.equal(await cached(page, number), false, 'visiting the chapter does not save its offline text');
@@ -54,7 +54,25 @@ try {
   await page.waitForURL(base + shelf);
   const firstText = await readFile(resolve(process.env.HDC_SITE_DIR || 'site', asset(1)), 'utf8');
   const firstBytes = Buffer.byteLength(firstText);
+  await page.getByText(/3 chapters stored/).waitFor();
+  const third = page.getByRole('button', {name: 'Open Bhagavad Gita chapter 3', exact: true});
+  await third.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('[data-offline-reading]').waitFor({state: 'visible'});
+  assert.equal(await page.locator('[data-offline-reading-title]').evaluate(el => document.activeElement === el), true);
+  // Another tab can remove the selected stored chapter while this shelf remains
+  // open. Reproduce the shared cache change, then trigger the real focus refresh.
+  await page.evaluate(async ([name, url]) => {
+    const cache = await caches.open(name);
+    if (!await cache.delete(url)) throw Error('third chapter fixture missing');
+    window.dispatchEvent(new Event('focus'));
+  }, [cacheName, base + asset(3)]);
   await page.getByText(/2 chapters stored/).waitFor();
+  await page.locator('[data-offline-reading]').waitFor({state: 'hidden'});
+  assert.equal(await page.locator('#offline-shelf-items').evaluate(el => document.activeElement === el), true);
+  assert.equal(await cached(page, 1), true);
+  assert.equal(await cached(page, 2), true);
+  assert.equal(await cached(page, 3), false);
   const chapterOne = page.locator('[data-offline-items] li').filter({hasText: 'Bhagavad Gita chapter 1 ·'});
   assert((await chapterOne.innerText()).includes(`${firstBytes.toLocaleString()} bytes`));
   const open = page.getByRole('button', {name: 'Open Bhagavad Gita chapter 1', exact: true});
@@ -70,6 +88,27 @@ try {
   await page.getByRole('button', {name: 'Remove Bhagavad Gita chapter 1', exact: true}).click();
   await page.getByText(/1 chapter stored/).waitFor();
   assert.equal(await cached(page, 1), false);
+  assert.equal(await cached(page, 2), true);
+  // A failed shared-cache refresh also removes the focused list control. Only
+  // the test context's exact offline cache access is faulted; other state remains.
+  await page.getByRole('button', {name: 'Open Bhagavad Gita chapter 2', exact: true}).focus();
+  await page.evaluate(name => {
+    const original = CacheStorage.prototype.open;
+    CacheStorage.prototype.open = function(cache) {
+      if (cache === name) return Promise.reject(new Error('isolated unavailable-storage fixture'));
+      return original.call(this, cache);
+    };
+    window.restoreOfflineShelfFixture = () => { CacheStorage.prototype.open = original; };
+    window.dispatchEvent(new Event('focus'));
+  }, cacheName);
+  await page.getByText('Browser storage is unavailable.', {exact: true}).waitFor();
+  assert.equal(await page.locator('#offline-shelf-items').evaluate(el => document.activeElement === el), true);
+  await page.evaluate(() => {
+    window.restoreOfflineShelfFixture();
+    delete window.restoreOfflineShelfFixture;
+    window.dispatchEvent(new Event('focus'));
+  });
+  await page.getByText(/1 chapter stored/).waitFor();
   assert.equal(await cached(page, 2), true);
   await page.getByText('Clear saved chapters', {exact: true}).click();
   const clear = page.getByRole('button', {name: 'Clear all stored chapters'});
@@ -102,7 +141,7 @@ try {
   await attempt.getByText('The chapter could not be saved.', {exact: false}).waitFor();
   assert.equal(await cached(attempt, 1), false);
   await corrupted.close();
-  console.log('PASS verified chapter bytes saved by explicit action, real offline reload and reading, per-item removal, confirmed clear, cache isolation and corrupt-download rejection');
+  console.log('PASS verified chapter bytes saved by explicit action, real offline reload and reading, per-item removal, confirmed clear, cache isolation, background-focus recovery and corrupt-download rejection');
 } finally {
   await browser.close();
   server.kill();

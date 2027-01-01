@@ -145,6 +145,7 @@ export async function testLocationWorkflow(browser, base) {
       const query = new URL(route.request().url()).searchParams;
       assert.equal(query.get("countrycodes"), "in");
       assert.equal(query.get("limit"), "6");
+      if (query.get("q") === "Redirect test place") return route.fulfill({ status: 302, headers: { "Access-Control-Allow-Origin": "*", location: "https://location-sink.invalid/redirected" }, body: "" });
       if (query.get("q") === "Unavailable") return route.fulfill({ status: 429, body: "Busy" });
       await route.fulfill({ contentType: "application/json", body: JSON.stringify([
         { osm_id: 1, osm_type: "relation", display_name: "Vrindavan, Mathura, Uttar Pradesh, India", lat: "27.58", lon: "77.7", address: { country_code: "in" } },
@@ -160,7 +161,37 @@ export async function testLocationWorkflow(browser, base) {
     const input = page.locator("[data-panchang-location]");
     const configPattern = "**/assets/panchang/location-search.json";
     // Existing positive tests use only explicit synthetic config and mock provider.
-    await page.route(configPattern, route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ enabled: true, endpoint: "https://nominatim.openstreetmap.org/search", attribution: "© OpenStreetMap contributors", attributionUrl: "https://www.openstreetmap.org/copyright" }) }));
+    const approvedConfig = { enabled: true, endpoint: "https://nominatim.openstreetmap.org/search", attribution: "© OpenStreetMap contributors", attributionUrl: "https://www.openstreetmap.org/copyright" };
+    let fixtureConfig = approvedConfig;
+    await page.route(configPattern, route => route.fulfill({ contentType: "application/json", body: JSON.stringify(fixtureConfig) }));
+    if (width === widths[0]) {
+      let unexpectedRequests = 0;
+      page.on("request", request => { if (new URL(request.url()).hostname === "location-sink.invalid") unexpectedRequests++; });
+      await context.route("https://location-sink.invalid/**", route => route.abort());
+      const before = await page.evaluate(() => localStorage.getItem("abp-panchang-settings-v1"));
+      const unavailable = () => page.waitForFunction(() => document.querySelector("[data-location-message]")?.textContent.startsWith("Search unavailable or timed out."));
+      let caseNumber = 0;
+      for (const endpoint of ["https://location-sink.invalid/search", "https://nominatim.openstreetmap.org/not-search",
+        "https://nominatim.openstreetmap.org/search?unexpected=1", "https://nominatim.openstreetmap.org/search#unexpected",
+        "https://user:pass@nominatim.openstreetmap.org/search"]) {
+        fixtureConfig = { ...approvedConfig, endpoint };
+        await input.fill("Synthetic place fixture " + ++caseNumber);
+        await input.press("Enter");
+        await unavailable();
+        assert.equal(requests, 0, "misconfigured endpoint must not reach Nominatim");
+        assert.equal(unexpectedRequests, 0, "typed query must not reach an unapproved destination");
+      }
+      fixtureConfig = approvedConfig;
+      await input.fill("Redirect test place");
+      await input.press("Enter");
+      await unavailable();
+      assert.equal(requests, 1, "only the initial authorized mocked provider request is permitted");
+      assert.equal(unexpectedRequests, 0, "provider redirect must not be followed");
+      assert.equal(await page.evaluate(() => localStorage.getItem("abp-panchang-settings-v1")), before, "failed lookup must not change saved location");
+      assert.equal(await page.locator("[data-location-results] button").count(), 0);
+      console.log("PASS exact online location destination and redirect boundary; no unapproved request");
+      requests = 0;
+    }
     await input.fill("No");
     await input.press("Enter");
     assert.match(await page.locator("[data-location-message]").innerText(), /at least 3/);

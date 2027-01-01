@@ -181,7 +181,7 @@ lamp.onclick=()=>{
 };
 new MutationObserver(()=>{if(root.hasAttribute('data-still')&&lamp.getAttribute('aria-pressed')==='true')lightWicks(true);}).observe(root,{attributeFilter:['data-still']});
 const ring=document.querySelector('#temple-bell'), petals=document.querySelector('.petal-layer');
-let bellContext, petalTimer, latestRing=0;
+let bellContext, petalTimer, latestRing=0, bellActionGeneration=0;
 // Four separate tunings and strengths. Attacks occur inside 145ms, then overlap.
 const shrineVoices=[
  {delay:0,pan:-.44,hz:[220,463,595,792,1091,1618],gain:[.227,.131,.073,.047,.032,.014],decay:[2.56,1.94,1.32,.86,.50,.27]},
@@ -222,15 +222,23 @@ function scheduleBellQuartet(ac, destination, start) {
  return {master,compressor,output,positions};
 }
 let activeBellAudio=null, audioGeneration=0;
-function stopBellAudio(){
+const retiringBellAudio=new Set();
+function stopBellAudio(immediate=false){
  ++audioGeneration;
+ if(immediate){
+  const runs=new Set(retiringBellAudio);
+  if(activeBellAudio)runs.add(activeBellAudio);
+  activeBellAudio=null;
+  for(const run of runs)run.finish();
+  return;
+ }
  if(!activeBellAudio)return;
  const run=activeBellAudio;
  activeBellAudio=null;
  const now=bellContext.currentTime;
  run.output.gain.cancelScheduledValues(now);
  run.output.gain.setTargetAtTime(0,now,.018);
- setTimeout(()=>run.finish(),120);
+ retiringBellAudio.add(run);setTimeout(()=>run.finish(),120);
 }
 function ringChime() {
  const AC=window.AudioContext||window.webkitAudioContext;
@@ -240,11 +248,12 @@ function ringChime() {
   const ticket=audioGeneration;
   bellContext??=new AC();
   return bellContext.resume().then(()=>{
-   if(!sound||ticket!==audioGeneration)return false;
+   if(!sound||ticket!==audioGeneration||!bellRouteVisible())return false;
    const run=scheduleBellQuartet(bellContext,bellContext.destination,bellContext.currentTime+.014);
-   let timer;
+   let timer,finished=false;
    run.finish=()=>{
-    clearTimeout(timer);
+    if(finished)return;finished=true;
+    clearTimeout(timer);retiringBellAudio.delete(run);
     if(activeBellAudio===run)activeBellAudio=null;
     new Set([run.master,run.compressor,run.output,...run.positions]).forEach(node=>node.disconnect());
    };
@@ -330,7 +339,7 @@ ring.onclick=()=>{
  if(ring.disabled||!bellRouteVisible())return;
  if(performance.now()-latestRing<560&&latestRing>0)return;latestRing=performance.now();
  const show=!bellVisualStill()&&bellReady();
- const ticket=latestRing;
+ const ticket=++bellActionGeneration;
  if(show)revealShrine();
  if(!offeringActive)words.textContent=sound?'The four temple bells ring.':show?'The bells sway. Sound is off.':bellVisualStill()?'The bell offering is made. Sound and motion are off.':'The bell offering is made. Bell animation is unavailable. Sound is off.';
  if(sound){
@@ -338,7 +347,7 @@ ring.onclick=()=>{
   if(show){
    let launched=false;
    const launch=(clock=null)=>{
-    if(launched||ticket!==latestRing||currentRoom!=='darshan'||document.hidden)return;
+    if(launched||ticket!==bellActionGeneration||!bellRouteVisible())return;
     launched=true;ringOriginalBell(clock);
    };
    const fallback=setTimeout(()=>launch(),150);
@@ -383,7 +392,7 @@ bells.push({
 // The existing ring remains audio-only in still mode. A moving bell is never
 // offered as ready until every native pixel of its source-keyed patch is ready.
 let cleanPlates, bellReadyKey=null, bellWork=null, bellTask=null, bellDecode=null, bellFailure=null;
-let bellRouteMotion=null,bellMotionCheck=0,bellStillCheck=0,bellSystemStill=false;
+let bellRouteMotion=null,bellMotionCheck=0,bellStillCheck=0,bellSystemStill=false,bellPageSuspended=false;
 function bellRouteMotionChanged(){
  applyMotion();syncBellPreparation();if(bellVisualStill())stopOriginalBell();
 }
@@ -419,7 +428,7 @@ const bellSourceKey=()=>plate.complete&&plate.naturalWidth===1672&&plate.natural
  new URL(bellNativeURL(),document.baseURI).pathname.endsWith("/assets/living-light/c143acafc1a27244.webp")
  ?bellNativeURL()+"|1672x941":null;
 const bellVisualStill=()=>reduce.matches||!!bellRouteMotion?.matches||root.hasAttribute("data-still");
-const bellRouteVisible=()=>currentRoom==="darshan"&&!document.hidden&&!shrine.hidden;
+const bellRouteVisible=()=>currentRoom==="darshan"&&!bellPageSuspended&&!document.hidden&&!shrine.hidden;
 const bellReady=()=>!!(cleanPlates&&bellReadyKey&&bellReadyKey===bellSourceKey());
 function bellUnavailable(){
  return !ctx||bellFailure===bellNativeURL()||plate.complete&&!bellSourceKey();
@@ -587,6 +596,7 @@ async function loadBellAssetPatches(ticket){
  return tasks.map(v=>v.value);
 }
 function syncBellPreparation(){
+ if(!bellRouteVisible())stopOffscreenBell();
  syncBellMotionWatch();updateBellControl();
  if(!bellPreparationAllowed()){cancelBellPreparation();return;}
  if(bellReady())return;
@@ -622,8 +632,8 @@ document.addEventListener("visibilitychange",syncBellPreparation);
 reduce.addEventListener("change",syncBellPreparation);
 plate.addEventListener("load",invalidateBellSource);
 plate.addEventListener("error",()=>{invalidateBellSource();failBellPreparation(bellNativeURL());});
-window.addEventListener("pagehide",()=>{cancelBellPreparation();stopOriginalBell();});
-window.addEventListener("pageshow",syncBellPreparation);
+window.addEventListener("pagehide",()=>{bellPageSuspended=true;syncBellPreparation();});
+window.addEventListener("pageshow",()=>{bellPageSuspended=false;syncBellPreparation();});
 
 // Every existing strike contributes an independently damped impulse; preserve its
 // ordering and the established eight-second duration. Narrow motion keeps the brass
@@ -644,6 +654,9 @@ function stopOriginalBell(){
  cancelAnimationFrame(swingFrame);swingFrame=0;
  bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;
 }
+function stopOffscreenBell(){
+ ++bellActionGeneration;stopOriginalBell();stopBellAudio(true);
+}
 function ringOriginalBell(clock=null){
  stopOriginalBell();
  if(!ctx||!bellReady()||bellVisualStill()||!bellRouteVisible())return;
@@ -651,7 +664,7 @@ function ringOriginalBell(clock=null){
  const started=performance.now();
  function advance(now){
   const t=clock?.context.state==='running'?Math.max(0,clock.context.currentTime-clock.start):(now-started)/1000;
-  if(t>=bellSwaySeconds||bellVisualStill()||document.hidden||currentRoom!=="darshan"){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
+  if(t>=bellSwaySeconds||bellVisualStill()||!bellRouteVisible()){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
   const gentle=root.hasAttribute("data-gentle-motion");
   const moving=bells.map((b,index)=>({b,index,angle:bellAngle(b,index,t,gentle)}));
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);
@@ -679,12 +692,11 @@ function ringOriginalBell(clock=null){
  }
  swingFrame=requestAnimationFrame(advance);
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopOriginalBell();});
 new MutationObserver(()=>{
  if(root.hasAttribute('data-still'))stopOriginalBell();
 }).observe(root,{attributeFilter:['data-still']});
 window.addEventListener('hashchange',()=>{
- if(location.hash&&location.hash!=='#darshan'){stopOriginalBell();stopBellAudio();}
+ if(!bellRouteVisible())stopOffscreenBell();
 });
 syncBellPreparation();
 
