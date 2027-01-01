@@ -13,7 +13,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
 const build = resolve(process.env.HDC_SITE_DIR || "site");
 execFileSync("python", [fileURLToPath(new URL("./test_growth_metadata.py", import.meta.url)), "--form-boundary-only", build], {stdio:"inherit"});
-const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
+// The compiled site uses ES modules; Chromium rejects module responses with
+// a non-JavaScript MIME type. Match the other native browser fixtures.
+const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
 // Verify exact existing audio source, source silhouettes and approved shrine artwork.
@@ -269,6 +271,13 @@ try {
         return r.continue();
       });
       const p=await context.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
+      const seasonModulePaths=["javascripts/hdc-seasonal-layer.mjs","assets/panchang/hero-season-state.mjs","assets/panchang/date-time.mjs","assets/panchang/settings.mjs"];
+      const seasonModuleResponses=new Map();
+      if(fullTablet)p.on("response",r=>{
+        if(!r.url().startsWith(base))return;
+        const path=r.url().slice(base.length);
+        if(seasonModulePaths.includes(path))seasonModuleResponses.set(path,{status:r.status(),type:r.headers()["content-type"]});
+      });
       if(js)await p.addInitScript(({text,mode,fullTablet})=>{
         localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light");
         localStorage.setItem("abp-a11y",JSON.stringify({text,contrast:mode==="clear",motion:!fullTablet}));
@@ -281,6 +290,13 @@ try {
         }
       },{text,mode,fullTablet});
       await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      if(fullTablet){
+        // The actual module graph must be served correctly before asserting
+        // renderer geometry. A MIME regression must fail here, not at a canvas timeout.
+        const seen=seasonModulePaths.map(path=>({path,...seasonModuleResponses.get(path)}));
+        assert.deepEqual(seen,seasonModulePaths.map(path=>({path,status:200,type:"text/javascript"})),"native seasonal module graph response contract");
+        console.log("PASS 1280×800 native seasonal module HTTP responses",JSON.stringify(seen));
+      }
       const rail=p.locator("header.taskbar nav.tabs"),links=rail.locator("a");assert.equal(await rail.count(),1);assert.equal(await links.count(),6);
       if(js)await p.waitForFunction(()=>document.documentElement.hasAttribute("data-hdc-home-header-measured")&&document.documentElement.dataset.roomActive==="welcome");
       const measure=()=>rail.evaluate(nav=>{
@@ -377,6 +393,14 @@ try {
         // bottom dock. Exercise actual touch, artwork and route geometry.
         assert.deepEqual(await p.evaluate(()=>({w:innerWidth,h:innerHeight,coarse:matchMedia("(any-pointer: coarse)").matches,touch:navigator.maxTouchPoints>0})),{w:1280,h:800,coarse:true,touch:true});
         assert.equal(measured.compact,false);
+        const seasonalGate=await p.evaluate(()=>({
+          instant:new Date().toISOString(),hidden:document.hidden,
+          roomHidden:document.querySelector("#welcome").hidden,
+          motionBlocked:document.documentElement.matches(".abp-still,.abp-hc,[data-still],[data-clear],[data-reading-focus]"),
+          mediaBlocked:["(prefers-reduced-motion:reduce)","(forced-colors:active)","(prefers-reduced-data:reduce)"].some(q=>matchMedia(q).matches),
+          dataBlocked:!!navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")
+        }));
+        assert.deepEqual(seasonalGate,{instant:"2027-08-01T06:30:00.000Z",hidden:false,roomHidden:false,motionBlocked:false,mediaBlocked:false,dataBlocked:false},"exact tablet seasonal fixture must allow the authored renderer");
         async function season(scene,selector,mask,figure=true){
           const art=p.locator(selector);await art.scrollIntoViewIfNeeded();
           const layer=p.locator('.hdc-season-layer[data-scene="'+scene+'"]');
