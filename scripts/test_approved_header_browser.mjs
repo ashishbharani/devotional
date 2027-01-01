@@ -19,6 +19,29 @@ async function offer(page,outcome){await page.evaluate(outcome=>{
   event.userChoice=Promise.resolve({outcome,platform:'web'});
   dispatchEvent(event);window.__installPrevented=event.defaultPrevented;
 },outcome);}
+// The header and drawer deliberately contain one install entry each. The
+// open drawer makes the header inert, but Playwright role matching may
+// still enumerate a rendered inert descendant. Require the exact active
+// control inside its own container and verify the inactive entry's state.
+async function assertInstallName(page,drawerOpen,state){
+ const opts={name:'Install App Divine Hindu Cosmos',exact:true};
+ const headerScope=page.locator('.hdc-header'),drawer=page.locator('#abp-navigation');
+ const header=headerScope.locator('#hdc-install-header'),menu=drawer.locator('#hdc-install-menu');
+ assert.equal(await page.locator('[data-install-app]').count(),2,'exactly two intended install entries');
+ assert.equal(await header.count(),1,'one install control in the header');
+ assert.equal(await menu.count(),1,'one install control in the drawer');
+ assert.ok(await header.isVisible(),'header entry remains rendered '+state);
+ assert.equal(await menu.isVisible(),drawerOpen,'drawer entry visible only in an open drawer '+state);
+ assert.equal(await header.evaluate(el=>!!el.closest('[inert]')),drawerOpen,'header inert exactly while drawer is open '+state);
+ assert.equal(await menu.evaluate(el=>!!el.closest('[inert]')),false,'drawer entry never inherits background inertness '+state);
+ const activeScope=drawerOpen?drawer:headerScope,activeId=drawerOpen?'hdc-install-menu':'hdc-install-header';
+ const active=activeScope.getByRole('button',opts);
+ assert.equal(await active.count(),1,'one exact named install entry in active container '+state);
+ assert.equal(await active.getAttribute('id'),activeId,'accessible name belongs to the intended control '+state);
+ const matches=await page.getByRole('button',opts).evaluateAll(nodes=>nodes.map(el=>({id:el.id,inert:!!el.closest('[inert]')})));
+ assert.deepEqual(matches.filter(x=>!x.inert).map(x=>x.id),[activeId],'exactly one non-inert named entry across the page '+state);
+ assert.ok(matches.every(x=>x.id===activeId||(drawerOpen&&x.id==='hdc-install-header'&&x.inert)),'no unrelated exact-name controls '+state);
+}
 try{
  for(const width of [320,390,768,1024,1280,1440])for(const scheme of ['abp-light','abp-dark']){
   const context=await setup({viewport:{width,height:1000},isMobile:width<600,hasTouch:width<600});
@@ -29,7 +52,7 @@ try{
   assert.equal(await page.locator('[data-install-app]').count(),2,'one control per intended entry point');
   assert.equal(await header.getAttribute('aria-label'),null,'no competing hardcoded accessible name');
   assert.equal(await header.getAttribute('aria-labelledby'),'hdc-install-header-label hdc-install-header-brand');
-  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'actual accessible name starts with the visible caption');
+  await assertInstallName(page,false,'unavailable');
   assert.equal(await header.getAttribute('title'),'Install Divine Hindu Cosmos');
   assert.ok(await header.isVisible(),'header install icon remains visible on desktop and mobile, even unavailable');
   assert.ok(await header.isDisabled(),'no unsolicited or unsupported prompt');
@@ -39,7 +62,7 @@ try{
   await offer(page,'dismissed');
   assert.equal(await page.evaluate(()=>window.__installCalls||0),0,'offering install never prompts without a click');
   assert.equal(await page.evaluate(()=>window.__installPrevented),true);
-  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'ready state keeps the same accessible name');
+  await assertInstallName(page,false,'ready');
   await page.screenshot({path:`${shots}/header-${width}-${scheme}.png`});
   if(mobile){
     await page.locator('[data-open-section]').click();
@@ -49,7 +72,7 @@ try{
     assert.ok(await menu.isVisible());
     assert.equal(await menu.locator('.hdc-install-label').innerText(),'Install App');
     assert.equal(await menu.getAttribute('aria-labelledby'),'hdc-install-menu-label hdc-install-menu-brand');
-    assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'open drawer names its visible install control from the caption');
+    await assertInstallName(page,true,'open drawer');
     await page.screenshot({path:`${shots}/menu-${width}-${scheme}.png`});
   }
   const entry=mobile?menu:header;
@@ -57,15 +80,17 @@ try{
   await page.waitForFunction(()=>document.querySelector('#hdc-install-header').dataset.installState==='unavailable');
   assert.equal(await page.evaluate(()=>window.__installCalls),1);
   assert.match(await page.locator('#hdc-install-announcement').textContent(),/dismissed/);
-  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'dismissed state keeps the same accessible name');
+  await assertInstallName(page,mobile,'dismissed');
   await offer(page,'accepted');await entry.click();
   await page.waitForFunction(()=>document.querySelector('#hdc-install-header').dataset.installState==='requested');
   assert.notEqual(await header.getAttribute('hidden'),'','acceptance alone is not a claim of installation');
-  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'requested state keeps the same accessible name');
+  await assertInstallName(page,mobile,'requested');
   await page.evaluate(()=>dispatchEvent(new Event('appinstalled')));
   assert.equal(await header.getAttribute('data-install-state'),'installed');
   assert.ok(await header.isHidden());assert.ok(await menu.isHidden());
+   assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),0,'installed state exposes neither named control');
   if(mobile){await page.locator('.abp-menu-close').click();
+     assert.equal(await header.evaluate(el=>!!el.closest('[inert]')),false,'closing the drawer restores header interactivity');
     const feedback=page.locator('.abp-feedback-float');
     assert.equal(await feedback.evaluate(el=>getComputedStyle(el).position),'static','homepage feedback is in flow, never floating over content');
     await feedback.scrollIntoViewIfNeeded();
