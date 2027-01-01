@@ -938,9 +938,31 @@ try {
     assert.equal(await p.locator(".sc-room-layout .sc-room-rail .sc-rail-art").count(),1,"monthly scene is retained as a rail");
     // Primary navigation consistently opens the animated threshold; its
     // explicit full-app action preserves the one canonical destination.
+    // The full Panchang app uses replaceState to persist its selected civil
+    // date. With the ES-module MIME fixed it no longer remains a bare URL.
+    // Require the exact settled route, exactly one valid date, and the
+    // actual date input; do not accept a wrong path or arbitrary query.
+    const settledPanchangURL=async ()=>{
+      await p.waitForFunction(expected=>{
+        const view=document.querySelector('[data-panchang-view="full"]');
+        const date=view?.querySelector('[data-panchang-date]')?.value;
+        const url=new URL(expected);
+        if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+        url.searchParams.set('date',date);
+        return view.dataset.panchangReady==='ready'&&
+          view.querySelector('[data-panchang-status]')?.dataset.state==='ready'&&
+          location.href===url.href;
+      },base+'panchang/');
+      const date=await p.locator('[data-panchang-view="full"] [data-panchang-date]').inputValue();
+      const expected=new URL(base+'panchang/');
+      expected.searchParams.set('date',date);
+      assert.equal(p.url(),expected.href);
+      return expected.href;
+    };
     for(const path of ['find/','reader/','panchang/','tools/','reader/bhagavad-gita/chapter-1/','categories/01-deities-sub-deities-and-divine-forms/']){
       for(const room of ['library','panchang']){
         await p.goto(base+path,{waitUntil:'domcontentloaded'});
+        const originURL=path==='panchang/'?await settledPanchangURL():base+path;
         const link=p.locator('a[data-living-room="'+room+'"]:visible').first();
         await p.waitForFunction(k=>[...document.querySelectorAll('a[data-living-room="'+k+'"]')].some(a=>a.getClientRects().length&&a.hash==='#'+k),room);
         assert.equal(await link.evaluate(a=>a.href),base+"#"+room);
@@ -951,14 +973,21 @@ try {
         const action=p.locator('#'+room+' .gal-copy .action.primary');
         assert.equal(await action.getAttribute('href'),'./'+room+'/');
         await action.click();
-        await p.waitForURL(base+room+'/');
         if(room==='library'){
+          await p.waitForURL(base+room+'/');
           await p.locator('[data-hdc-library]').waitFor({state:'visible'});
           assert.equal(await p.locator('.abp-book').count(),54);
-        }else assert(await p.locator('#abp-panchang-location-full').count());
+        }else {
+          await settledPanchangURL();
+          assert(await p.locator('#abp-panchang-location-full').count());
+        }
         await p.goBack();await p.waitForURL(base+"#"+room);
         await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
-        await p.goBack();await p.waitForURL(base+path);
+        await p.goBack();await p.waitForURL(originURL);
+        if(path==='panchang/') {
+          assert.equal(await settledPanchangURL(),originURL,'Back preserves the initial Panchang civil date');
+          console.log('PASS exact dated Panchang Back route',width,room,originURL);
+        }
       }
     }
     assert.deepEqual(errors,[]);
