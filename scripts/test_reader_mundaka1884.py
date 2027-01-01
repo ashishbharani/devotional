@@ -30,7 +30,7 @@ assert not metadata_findings(pack)
 index,assets=rt.collect(books);key="assets/reader-translations/mundaka-upanishad/en.json"
 assert json.loads(assets[key])==pack
 assert index["books"]["mundaka-upanishad"]["languages"]["en"]["reviewedPassages"]==44
-assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1542
+assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1552
 assert coverage_for_book(book,pages(book))["state"]=="unavailable"
 pg=pages(book); body="".join(render(book,p,pg,{"en":pack}) for p in pg)
 assert body.count("Max Müller, 1884 · historical English translation")==88
@@ -79,4 +79,4 @@ with patch.object(Path,"read_bytes",lambda self: b"altered" if self==original el
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Muṇḍaka: exact 44 historical correspondences, 20 numbered and 12 ancillary holds, both render modes, no audio/credential claim, 10 tamper cases, disabled gate and 1542 aggregate reviewed English passages; 35 editions unchanged")
+print("PASS Muṇḍaka: exact 44 historical correspondences, 20 numbered and 12 ancillary holds, both render modes, no audio/credential claim, 10 tamper cases, disabled gate and 1552 aggregate reviewed English passages; 35 editions unchanged")
