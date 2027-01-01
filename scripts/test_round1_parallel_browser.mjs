@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36','2-2-6','2-2-7','2-2-9','2-2-12','2-2-13','2-2-14','2-2-15','2-2-16','2-2-19','2-2-20','2-2-21','2-2-22','2-2-24','2-2-25','2-2-26','2-2-27','2-2-28','2-2-30','2-2-33','2-2-34','2-2-38','2-2-40','2-2-42'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36','2-2-6','2-2-7','2-2-9','2-2-12','2-2-13','2-2-14','2-2-15','2-2-16','2-2-19','2-2-20','2-2-21','2-2-22','2-2-24','2-2-25','2-2-26','2-2-27','2-2-28','2-2-30','2-2-33','2-2-34','2-2-38','2-2-40','2-2-42','2-3-4','2-3-7','2-3-8','2-3-9','2-3-10','2-3-15','2-3-18','2-3-19','2-3-24','2-3-25','2-3-26','2-3-31','2-3-32','2-3-33','2-3-35','2-3-36','2-3-37','2-3-38','2-3-39','2-3-43','2-3-44','2-3-46','2-3-47','2-3-48','2-3-50','2-3-51'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -226,11 +226,48 @@ try {
    "2-2-38":["2-2-41",438,"And (there would follow from that doctrine) either finite duration or absence of omniscience (on the Lord's part)."],
    "2-2-40":["2-2-43",441,"And (it is) not (observed that) the instrument is produced from the agent."],
    "2-2-42":["2-2-45",442,"And on account of contradictions."],
+   "2-3-4":["2-3-5",7,"The one (word ‘sprang’) may be (taken in its secondary as well as in its primary sense), like the word ‘Brahman.’"],
+   "2-3-7":["2-3-7",13,"But wherever there are effects, there is division; as in ordinary life."],
+   "2-3-8":["2-3-8",18,"Hereby air (also) is explained."],
+   "2-3-9":["2-3-9",19,"But there is no origin of that which is (i.e. of Brahman), on account of the impossibility (of such an origin)."],
+   "2-3-10":["2-3-10",20,"Fire (is produced) thence (i.e. from air); for thus (the text) declares."],
+   "2-3-15":["2-3-14",25,"The order (in which the elements are retracted into Brahman) is the reverse of that (i.e. the order in which they are created); this is proved (by its agreement with observation)."],
+   "2-3-18":["2-3-17",29,"The (living) Self is not (produced) as there is no scriptural statement, and as it is eternal according to them (i.e. scriptural passages)."],
+   "2-3-19":["2-3-18",33,"For this very reason (the individual soul is) intelligent."],
+   "2-3-24":["2-3-23",38,"There is no contradiction, as in the case of sandal-ointment."],
+   "2-3-25":["2-3-24",38,"If it be said (that the two cases are not parallel), on account of the specialisation of abode (present in the case of the sandal-ointment, absent in the case of the soul); we deny that, on account of the acknowledgment (by scripture, of a special place of the soul), viz. within the heart."],
+   "2-3-26":["2-3-25",39,"Or on account of (its) quality (viz. intelligence), as in cases of ordinary experience."],
+   "2-3-31":["2-3-31",47,"On account of the appropriateness of the manifestation of that (connexion) which exists (potentially); like virile power."],
+   "2-3-32":["2-3-32",48,"Otherwise (if no manas existed) there would result either constant perception or constant non-perception, or else a limitation of either of the two (i.e. of the soul or of the senses)."],
+   "2-3-33":["2-3-33",49,"(The soul is) an agent, on account of scripture having a purport (thereby)."],
+   "2-3-35":["2-3-36",50,"(The soul is an agent) also because it is designated as such with regard to actions; if it were not such, there would be a change of designation."],
+   "2-3-36":["2-3-37",51,"The absence of restriction is as in the case of perception."],
+   "2-3-37":["2-3-38",51,"On account of the reversal of power."],
+   "2-3-38":["2-3-39",52,"And on account of the impossibility of meditation (samâdhi)."],
+   "2-3-39":["2-3-40",52,"And as the carpenter, in double fashion."],
+   "2-3-43":["2-3-44",62,"And on account of the mantra."],
+   "2-3-44":["2-3-45",63,"Moreover it is so stated in Smriti."],
+   "2-3-46":["2-3-47",65,"And the Smritis state (that)."],
+   "2-3-47":["2-3-48",66,"(The possibility of) injunctions and prohibitions (results) from the connexion (of the Self) with bodies; as in the case of light and so on."],
+   "2-3-48":["2-3-49",68,"And on account of the non-extension (of the individual soul), there is no confusion (of the results of actions)."],
+   "2-3-50":["2-3-51",70,"On account of the unseen principle being non-limitative."],
+   "2-3-51":["2-3-52",71,"And this is also the case in resolutions, &c."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n)),...[1,2,3,4,5,8,10,11,17,18,23,29,31,32,35,36,37,39,41].map(n=>pid("2-2-"+n))]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,118);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n)),...[1,2,3,4,5,8,10,11,17,18,23,29,31,32,35,36,37,39,41].map(n=>pid("2-2-"+n)),...[1,2,3,5,6,11,12,13,14,16,17,20,21,22,23,27,28,29,30,34,40,41,42,45,49,52].map(n=>pid("2-3-"+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,144);
+  const part2ReviewId="thibaut-1896-part-ii-2-3";
+  const part2Evidence="https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf";
+  const part2Cohort=brahmaPack.reviewCohorts[part2ReviewId];
+  assert.deepEqual(Object.keys(brahmaPack.reviewCohorts),[part2ReviewId]);
+  assert.equal(part2Cohort.edition.year,1896);
+  assert.equal(part2Cohort.edition.sourcePDFSha256,"31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5");
+  assert.equal(part2Cohort.review.evidence,part2Evidence);
+  assert.equal(brahmaPack.edition.year,1890);
+  assert.equal(brahmaPack.review.evidence,"https://archive.org/download/india.history.resource.90109/90109.pdf");
+  assert.equal(Object.values(brahmaPack.translations).filter(u=>u.reviewId===part2ReviewId).length,26);
+  assert.equal(Object.values(brahmaPack.translations).filter(u=>!Object.hasOwn(u,'reviewId')).length,118);
   for(const printNumber of [31,38]) assert(!Object.values(brahmaPack.translations).some(u=>u.historicalPassageId===`brahma-sutra-thibaut-1890-2-2-${printNumber}`));
   assert(brahmaPack.translations[pid("2-2-20")].text.includes("cause; while"));
   assert(brahmaPack.heldPassages[pid("2-2-1")].includes("independently numbered printed headings 1 and 2"));
@@ -240,11 +277,13 @@ try {
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
-   assert.equal(u.historicalPassageId,'brahma-sutra-thibaut-1890-'+historical);
+   const part2=suffix.startsWith('2-3-'), year=part2?1896:1890, offset=part2?11:130;
+   assert.equal(u.historicalPassageId,`brahma-sutra-thibaut-${year}-`+historical);
+   if(part2) assert.equal(u.reviewId,part2ReviewId); else assert(!Object.hasOwn(u,'reviewId'));
    const pages=Array.isArray(page)?page:[page];
    assert.deepEqual(u.printedPages,pages);
-   assert.deepEqual(u.sourceLeaves,pages.map(p=>p+130));
-   assert.equal(u.sourceURL,brahmaPack.edition.sourceURL+'#page='+(pages[0]+130));
+   assert.deepEqual(u.sourceLeaves,pages.map(p=>p+offset));
+   assert.equal(u.sourceURL,(part2?part2Evidence:brahmaPack.edition.sourceURL)+'#page='+(pages[0]+offset));
    assert(u.editionNote.includes(suffix.replaceAll('-','.')));
    assert(u.editionNote.includes(historical.replaceAll('-','.')));
   }
@@ -266,7 +305,10 @@ try {
    ['chapter-5/',[1,3,5,6,7,8,9,10,13,16,17,19,20,23,24,25].map(n=>'2-1-'+n),[2,4,11,12,14,15,18,21,22].map(n=>'2-1-'+n)],
    ['chapter-5/part-2/',[26,27,29,30,31,33,36].map(n=>'2-1-'+n),[28,32,34,35].map(n=>'2-1-'+n)],
    ['chapter-6/',[6,7,9,12,13,14,15,16,19,20,21,22,24,25].map(n=>'2-2-'+n),[1,2,3,4,5,8,10,11,17,18,23].map(n=>'2-2-'+n)],
-   ['chapter-6/part-2/',[26,27,28,30,33,34,38,40,42].map(n=>'2-2-'+n),[29,31,32,35,36,37,39,41].map(n=>'2-2-'+n)]
+   ['chapter-6/part-2/',[26,27,28,30,33,34,38,40,42].map(n=>'2-2-'+n),[29,31,32,35,36,37,39,41].map(n=>'2-2-'+n)],
+   ['chapter-7/',[4,7,8,9,10,15,18,19,24,25].map(n=>'2-3-'+n),[1,2,3,5,6,11,12,13,14,16,17,20,21,22,23].map(n=>'2-3-'+n)],
+   ['chapter-7/part-2/',[26,31,32,33,35,36,37,38,39,43,44,46,47,48,50].map(n=>'2-3-'+n),[27,28,29,30,34,40,41,42,45,49].map(n=>'2-3-'+n)],
+   ['chapter-7/part-3/',[51].map(n=>'2-3-'+n),[52].map(n=>'2-3-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -286,10 +328,13 @@ try {
     assert.deepEqual(await a.locator('.hdc-verse').allTextContents(),originals.get(suffix));
     assert.equal(await a.locator('[data-reader-translation-text]').textContent(),unit.text);
     const credit=a.locator('[data-reader-translation-context]');
-    assert.match(await credit.textContent(),/George Thibaut, 1890/);
-    assert.match(await credit.textContent(),/Edition note:/);
-    assert((await credit.textContent()).includes(unit.editionNote));
-    assert.equal(await credit.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),brahmaPack.review.evidence);
+    const part2=suffix.startsWith('2-3-'), year=part2?1896:1890;
+    const creditText=await credit.textContent();
+    assert(creditText.includes(`George Thibaut, ${year} · historical English translation`));
+    assert(!creditText.includes(`George Thibaut, ${part2?1890:1896}`));
+    assert.match(creditText,/Edition note:/);
+    assert(creditText.includes(unit.editionNote));
+    assert.equal(await credit.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),part2?part2Evidence:brahmaPack.review.evidence);
    }
    for(const suffix of held){
     const article=p.locator('#'+pid(suffix));
@@ -312,7 +357,7 @@ try {
   assert(brahmaPack.heldPassages[pid('2-1-35')].includes('separately numbered independent headings'));
   assert.equal(brahmaPack.translations[pid('2-1-10')].sourceSha256,brahmaPack.translations[pid('2-1-29')].sourceSha256);
   assert.notEqual(brahmaPack.translations[pid('2-1-10')].text,brahmaPack.translations[pid('2-1-29')].text);
-  console.log('PASS '+width+'px actual Brahma Sutra: 118 headings across twelve translated routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: 144 headings across fifteen translated routes, distinct 1890/1896 source attribution, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');
@@ -323,5 +368,43 @@ try {
  assert.equal(await nojs.locator('[data-reader-parallel]').isVisible(),false);
  assert.equal(await nojs.locator('#gita-2-47 [data-reader-translation]').isVisible(),false);
  await nojs.close();
+ // All newly approved 1896 headings and representative unchanged 1890 credit
+ // must also work in the actual no-JS fallback at all three browser widths.
+ for(const width of [320,390,1440]){
+  const p=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:800}});
+  const pack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
+  const cohort=pack.reviewCohorts["thibaut-1896-part-ii-2-3"];
+  for(const [route,selected,held] of [
+   ['chapter-1/',['1-1-1'],['1-1-9']],
+   ['chapter-7/',[4,7,8,9,10,15,18,19,24,25].map(n=>'2-3-'+n),[1,2,3,5,6,11,12,13,14,16,17,20,21,22,23].map(n=>'2-3-'+n)],
+   ['chapter-7/part-2/',[26,31,32,33,35,36,37,38,39,43,44,46,47,48,50].map(n=>'2-3-'+n),[27,28,29,30,34,40,41,42,45,49].map(n=>'2-3-'+n)],
+   ['chapter-7/part-3/',[51].map(n=>'2-3-'+n),[52].map(n=>'2-3-'+n)]
+  ]){
+   await p.goto(base+'reader/brahma-sutra/'+route+'#brahma-sutra-'+selected[0]);
+   assert.equal(await p.locator('[data-reader-parallel]').isVisible(),false);
+   for(const suffix of selected){
+    const pid='brahma-sutra-'+suffix, article=p.locator('#'+pid), unit=pack.translations[pid];
+    assert(await article.locator('.hdc-verse').first().isVisible());
+    assert.equal(await article.locator('[data-reader-translation]').isVisible(),false);
+    const fallback=p.locator('#'+pid+' + noscript details');
+    assert.equal(await fallback.count(),1);
+    await fallback.locator('summary').click();
+    assert.equal(await fallback.locator('p').first().textContent(),unit.text);
+    const historical=await fallback.textContent(), part2=suffix.startsWith('2-3-');
+    assert(historical.includes(`George Thibaut, ${part2?1896:1890} · historical English translation`));
+    assert(!historical.includes(`George Thibaut, ${part2?1890:1896}`));
+    assert(historical.includes(unit.editionNote));
+    assert.equal(await fallback.getByRole('link',{name:'Source and edition notes'}).getAttribute('href'),part2?cohort.review.evidence:pack.review.evidence);
+   }
+   for(const suffix of held){
+    const pid='brahma-sutra-'+suffix;
+    assert.equal(await p.locator('#'+pid).count(),1);
+    assert.equal(await p.locator('#'+pid+' [data-reader-translation]').isVisible(),false);
+    assert.equal(await p.locator('#'+pid+' + noscript details').count(),0);
+   }
+  }
+  await p.close();
+  console.log('PASS '+width+'px no-JS Brahma: exact Part II headings, distinct Part I source and original-only holds');
+ }
  console.log('PASS no-JS canonical original and hidden interactive controls');
 }finally{await browser.close();server.close()}

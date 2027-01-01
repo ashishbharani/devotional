@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 118}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1487
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 144}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1513
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):
@@ -127,7 +127,7 @@ assert len(brahma_passages) == 545
 assert hashlib.sha256(brahma_raw).hexdigest() == rt.BRAHMA_SOURCE_SHA256
 brahma_pack = json.loads(rt.BRAHMA_PACK.read_bytes())
 brahma_units = brahma_pack["translations"]
-brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12, 17, 24, 30, 31)} | {f"brahma-sutra-1-1-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, *range(13, 33))} | {f"brahma-sutra-1-3-{n}" for n in (1, 2, 4, 5, 8, 9, 13, 16, 17, 19, 28, 29, 41, 42, 43, 44)} | {f"brahma-sutra-1-4-{n}" for n in (2, 4, 6, 7, 8, 9, 12, 13, 17, 18, 20, 23, 24, 28, 29)} | {f"brahma-sutra-2-1-{n}" for n in (1, 3, 5, 6, 7, 8, 9, 10, 13, 16, 17, 19, 20, 23, 24, 25, 26, 27, 29, 30, 31, 33, 36)} | {f"brahma-sutra-2-2-{n}" for n in (6, 7, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 24, 25, 26, 27, 28, 30, 33, 34, 38, 40, 42)}
+brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12, 17, 24, 30, 31)} | {f"brahma-sutra-1-1-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, *range(13, 33))} | {f"brahma-sutra-1-3-{n}" for n in (1, 2, 4, 5, 8, 9, 13, 16, 17, 19, 28, 29, 41, 42, 43, 44)} | {f"brahma-sutra-1-4-{n}" for n in (2, 4, 6, 7, 8, 9, 12, 13, 17, 18, 20, 23, 24, 28, 29)} | {f"brahma-sutra-2-1-{n}" for n in (1, 3, 5, 6, 7, 8, 9, 10, 13, 16, 17, 19, 20, 23, 24, 25, 26, 27, 29, 30, 31, 33, 36)} | {f"brahma-sutra-2-2-{n}" for n in (6, 7, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 24, 25, 26, 27, 28, 30, 33, 34, 38, 40, 42)} | {f"brahma-sutra-2-3-{n}" for n in (4, 7, 8, 9, 10, 15, 18, 19, 24, 25, 26, 31, 32, 33, 35, 36, 37, 38, 39, 43, 44, 46, 47, 48, 50, 51)}
 brahma_print_offsets = {"brahma-sutra-1-2-17": "1-2-16", "brahma-sutra-1-2-24": "1-2-23",
                         "brahma-sutra-1-2-30": "1-2-29", "brahma-sutra-1-2-31": "1-2-30",
                         "brahma-sutra-1-1-10": "1-1-9", "brahma-sutra-1-1-11": "1-1-10", "brahma-sutra-1-1-12": "1-1-11"}
@@ -162,16 +162,61 @@ brahma_print_offsets.update({
     "brahma-sutra-2-2-40": "2-2-43",
     "brahma-sutra-2-2-42": "2-2-45"
 })
-assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 118
+brahma_print_offsets.update({
+    "brahma-sutra-2-3-4": "2-3-5",
+    "brahma-sutra-2-3-7": "2-3-7",
+    "brahma-sutra-2-3-8": "2-3-8",
+    "brahma-sutra-2-3-9": "2-3-9",
+    "brahma-sutra-2-3-10": "2-3-10",
+    "brahma-sutra-2-3-15": "2-3-14",
+    "brahma-sutra-2-3-18": "2-3-17",
+    "brahma-sutra-2-3-19": "2-3-18",
+    "brahma-sutra-2-3-24": "2-3-23",
+    "brahma-sutra-2-3-25": "2-3-24",
+    "brahma-sutra-2-3-26": "2-3-25",
+    "brahma-sutra-2-3-31": "2-3-31",
+    "brahma-sutra-2-3-32": "2-3-32",
+    "brahma-sutra-2-3-33": "2-3-33",
+    "brahma-sutra-2-3-35": "2-3-36",
+    "brahma-sutra-2-3-36": "2-3-37",
+    "brahma-sutra-2-3-37": "2-3-38",
+    "brahma-sutra-2-3-38": "2-3-39",
+    "brahma-sutra-2-3-39": "2-3-40",
+    "brahma-sutra-2-3-43": "2-3-44",
+    "brahma-sutra-2-3-44": "2-3-45",
+    "brahma-sutra-2-3-46": "2-3-47",
+    "brahma-sutra-2-3-47": "2-3-48",
+    "brahma-sutra-2-3-48": "2-3-49",
+    "brahma-sutra-2-3-50": "2-3-51",
+    "brahma-sutra-2-3-51": "2-3-52",
+})
+assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 144
+part2_id = "thibaut-1896-part-ii-2-3"
+part2_url = "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf"
+assert set(brahma_pack["reviewCohorts"]) == {part2_id}
+part2_cohort = brahma_pack["reviewCohorts"][part2_id]
+assert part2_cohort["edition"]["year"] == 1896 and part2_cohort["edition"]["sourcePDFSha256"] == "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
+assert part2_url == part2_cohort["review"]["evidence"] == part2_cohort["edition"]["sourceURL"]
+assert brahma_pack["edition"]["year"] == 1890 and brahma_pack["review"]["evidence"] == "https://archive.org/download/india.history.resource.90109/90109.pdf"
 for canonical_id in brahma_selected:
     print_id = brahma_print_offsets.get(canonical_id, canonical_id.removeprefix("brahma-sutra-"))
-    assert brahma_units[canonical_id]["historicalPassageId"] == "brahma-sutra-thibaut-1890-" + print_id
+    is_part2 = canonical_id.startswith("brahma-sutra-2-3-")
+    unit = brahma_units[canonical_id]
+    assert unit["historicalPassageId"] == f"brahma-sutra-thibaut-{1896 if is_part2 else 1890}-" + print_id
+    if is_part2:
+        assert unit["reviewId"] == part2_id
+        assert unit["sourceLeaves"] == [page + 11 for page in unit["printedPages"]]
+        assert unit["sourceURL"] == part2_url + "#page=" + str(unit["sourceLeaves"][0])
+    else:
+        assert "reviewId" not in unit
+        assert unit["sourceLeaves"] == [page + 130 for page in unit["printedPages"]]
+        assert unit["sourceURL"] == brahma_pack["review"]["evidence"] + "#page=" + str(unit["sourceLeaves"][0])
 for canonical_id in brahma_print_offsets:
     assert canonical_id.replace("brahma-sutra-", "").replace("-", ".") in brahma_units[canonical_id]["editionNote"]
     assert brahma_print_offsets[canonical_id].replace("-", ".") in brahma_units[canonical_id]["editionNote"]
-brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)} | {"brahma-sutra-1-1-9"} | {f"brahma-sutra-1-3-{n}" for n in (3, 6, 7, 10, 11, 12, 14, 15, 18, 20, 21, 22, 23, 24, 25, 26, 27, 30, *range(31, 41))} | {f"brahma-sutra-1-4-{n}" for n in (1, 3, 5, 10, 11, 14, 15, 16, 19, 21, 22, 25, 26, 27)} | {f"brahma-sutra-2-1-{n}" for n in (2, 4, 11, 12, 14, 15, 18, 21, 22, 28, 32, 34, 35)} | {f"brahma-sutra-2-2-{n}" for n in (1, 2, 3, 4, 5, 8, 10, 11, 17, 18, 23, 29, 31, 32, 35, 36, 37, 39, 41)}
+brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)} | {"brahma-sutra-1-1-9"} | {f"brahma-sutra-1-3-{n}" for n in (3, 6, 7, 10, 11, 12, 14, 15, 18, 20, 21, 22, 23, 24, 25, 26, 27, 30, *range(31, 41))} | {f"brahma-sutra-1-4-{n}" for n in (1, 3, 5, 10, 11, 14, 15, 16, 19, 21, 22, 25, 26, 27)} | {f"brahma-sutra-2-1-{n}" for n in (2, 4, 11, 12, 14, 15, 18, 21, 22, 28, 32, 34, 35)} | {f"brahma-sutra-2-2-{n}" for n in (1, 2, 3, 4, 5, 8, 10, 11, 17, 18, 23, 29, 31, 32, 35, 36, 37, 39, 41)} | {f"brahma-sutra-2-3-{n}" for n in (1, 2, 3, 5, 6, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23, 27, 28, 29, 30, 34, 40, 41, 42, 45, 49, 52)}
 assert set(brahma_units) == brahma_selected and set(brahma_pack["heldPassages"]) == brahma_held
-assert len(set(brahma_passages) - brahma_selected - brahma_held) == 342
+assert len(set(brahma_passages) - brahma_selected - brahma_held) == 290
 assert {pid: u["printedPages"] for pid, u in brahma_units.items() if len(u["printedPages"]) > 1} == {"brahma-sutra-1-1-14": [66,67], "brahma-sutra-1-1-16": [67,68], "brahma-sutra-1-4-4": [245,246], "brahma-sutra-1-4-8": [252,253], "brahma-sutra-1-4-18": [272,273], "brahma-sutra-2-1-8": [309,310]}
 assert not metadata_findings(brahma_pack)
 assert all("audio" not in u for u in brahma_units.values())
@@ -196,13 +241,14 @@ assert "cause; while" in brahma_units["brahma-sutra-2-2-20"]["text"]
 brahma_index, brahma_assets = rt.collect(books)
 brahma_key = "assets/reader-translations/brahma-sutra/en.json"
 assert json.loads(brahma_assets[brahma_key]) == brahma_pack
-assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 118
+assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 144
 assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["totalPassages"] == 545
 brahma_pages = pages(brahma)
 brahma_body = "".join(render(brahma, page, brahma_pages, {"en": brahma_pack}) for page in brahma_pages)
-assert brahma_body.count('data-reader-translation-context="en"') == 118
+assert brahma_body.count('data-reader-translation-context="en"') == 144
 assert brahma_body.count("George Thibaut, 1890 · historical English translation") == 236
-assert brahma_body.count("<strong>Edition note:</strong>") == 236
+assert brahma_body.count("George Thibaut, 1896 · historical English translation") == 52
+assert brahma_body.count("<strong>Edition note:</strong>") == 288
 articles = {m[1]: m[0] for m in re.finditer(r'<article id="([^"]+)".*?</article>', brahma_body, re.S)}
 assert set(articles) == set(brahma_passages)
 for pid, source_text in brahma_passages.items():
@@ -216,9 +262,16 @@ for pid, source_text in brahma_passages.items():
         fallback = re.search(re.escape(article) + r"(<noscript>.*?</noscript>)", brahma_body, re.S).group(1)
         assert html.escape(unit["text"]) in fallback and html.escape(unit["editionNote"]) in fallback
         assert html.escape(unit["editionNote"]) in article
+        part2 = pid.startswith("brahma-sutra-2-3-")
+        credit = f"George Thibaut, {1896 if part2 else 1890} · historical English translation"
+        wrong_credit = f"George Thibaut, {1890 if part2 else 1896}"
+        evidence = html.escape(part2_url if part2 else brahma_pack["review"]["evidence"])
+        for markup in (article, fallback):
+            assert credit in markup and wrong_credit not in markup
+            assert f'href="{evidence}">Source and edition notes</a>' in markup
     else:
         assert 'data-reader-translation-context="en"' not in article
-        assert "George Thibaut, 1890" not in article
+        assert "George Thibaut, 1890" not in article and "George Thibaut, 1896" not in article
 read_bytes = Path.read_bytes
 for label in ("held", "outside", "text", "source-hash", "page", "note", "rights", "audio", "missing", "locator", "hold-reason", "historical-id-offset", "historical-id-duplicate"):
     altered = copy.deepcopy(brahma_pack)
@@ -457,6 +510,104 @@ for number in (1, 2, 3, 4, 5, 8, 10, 11, 17, 18, 23, 29, 31, 32, 35, 36, 37, 39,
     altered["translations"][canonical_id] = unit
     altered["heldPassages"].pop(canonical_id)
     reject_second_pada_repin(altered, canonical_id + " hold promotion")
+# Mixed-volume exact negative gates; repinning the enclosing pack alone cannot
+# silently relabel, reassign, relocate or edit either historical edition.
+def reject_mixed_volume_repin(altered, label):
+    altered_raw = json.dumps(altered).encode()
+    with patch.object(rt, "BRAHMA_PACK_SHA256", hashlib.sha256(altered_raw).hexdigest()):
+        with patch.object(Path, "read_bytes", lambda self: altered_raw if self == rt.BRAHMA_PACK else read_bytes(self)):
+            try:
+                rt.validate_brahma_historical(altered, rt.BRAHMA_PACK, brahma_passages, brahma)
+            except ValueError:
+                return
+    raise AssertionError("mixed-volume repinned mutation accepted: " + label)
+
+for number in (4, 7, 8, 9, 10, 15, 18, 19, 24, 25, 26, 31, 32, 33, 35, 36, 37, 38, 39, 43, 44, 46, 47, 48, 50, 51):
+    pid = f"brahma-sutra-2-3-{number}"
+    for field, wrong in (
+        ("reviewId", "unapproved-cohort"),
+        ("sourceURL", brahma_pack["review"]["evidence"] + "#page=" + str(brahma_units[pid]["printedPages"][0]+130)),
+        ("sourceLeaves", [page+130 for page in brahma_units[pid]["printedPages"]]),
+        ("historicalPassageId", brahma_units[pid]["historicalPassageId"].replace("1896", "1890")),
+    ):
+        altered = copy.deepcopy(brahma_pack)
+        altered["translations"][pid][field] = wrong
+        reject_mixed_volume_repin(altered, pid + " " + field)
+    altered = copy.deepcopy(brahma_pack)
+    unit = altered["translations"][pid]
+    unit["text"] += " changed"
+    unit["historicalTextSha256"] = rt.digest(unit["text"])
+    reject_mixed_volume_repin(altered, pid + " changed text with fresh digest")
+
+for number in (1, 2, 3, 5, 6, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23, 27, 28, 29, 30, 34, 40, 41, 42, 45, 49, 52):
+    pid = f"brahma-sutra-2-3-{number}"
+    assert pid in brahma_held
+    altered = copy.deepcopy(brahma_pack)
+    altered["translations"][pid] = copy.deepcopy(brahma_units["brahma-sutra-2-3-4"])
+    altered["heldPassages"].pop(pid)
+    reject_mixed_volume_repin(altered, pid + " held promotion")
+
+# Explicitly reject old unit cohort reassignment, cross-volume duplicated ID,
+# altered prior text with recomputed digest, and prior hold modification.
+for label in ("old-unit-cohort", "old-unit-text", "old-hold", "cross-volume-duplicate", "missing-cohort", "invented-cohort",
+              "wrong-cohort-year", "wrong-cohort-evidence", "wrong-cohort-source", "wrong-cohort-pdf",
+              "old-evidence", "old-source", "missing-new-unit-review", "extra-unit-edition", "renumbered-print"):
+    altered = copy.deepcopy(brahma_pack)
+    old = altered["translations"]["brahma-sutra-1-1-1"]
+    new = altered["translations"]["brahma-sutra-2-3-4"]
+    if label == "old-unit-cohort":
+        old["reviewId"] = part2_id
+    elif label == "old-unit-text":
+        old["text"] += " changed"
+        old["historicalTextSha256"] = rt.digest(old["text"])
+    elif label == "old-hold":
+        altered["heldPassages"]["brahma-sutra-1-1-9"] += " changed"
+    elif label == "cross-volume-duplicate":
+        new["historicalPassageId"] = old["historicalPassageId"]
+    elif label == "missing-cohort":
+        altered.pop("reviewCohorts")
+    elif label == "invented-cohort":
+        altered["reviewCohorts"]["invented"] = copy.deepcopy(part2_cohort)
+    elif label == "wrong-cohort-year":
+        altered["reviewCohorts"][part2_id]["edition"]["year"] = 1890
+    elif label == "wrong-cohort-evidence":
+        altered["reviewCohorts"][part2_id]["review"]["evidence"] = brahma_pack["review"]["evidence"]
+    elif label == "wrong-cohort-source":
+        altered["reviewCohorts"][part2_id]["edition"]["sourceURL"] = brahma_pack["review"]["evidence"]
+    elif label == "wrong-cohort-pdf":
+        altered["reviewCohorts"][part2_id]["edition"]["sourcePDFSha256"] = brahma_pack["edition"]["sourcePDFSha256"]
+    elif label == "old-evidence":
+        altered["review"]["evidence"] = part2_url
+    elif label == "old-source":
+        altered["edition"]["sourceURL"] = part2_url
+    elif label == "missing-new-unit-review":
+        new.pop("reviewId")
+    elif label == "extra-unit-edition":
+        new["edition"] = {"year": 1890}
+    else:
+        new["historicalPassageId"] = "brahma-sutra-thibaut-1896-2-3-4"
+    reject_mixed_volume_repin(altered, label)
+
+# Rendering independently refuses a missing/wrong Part II cohort and old
+# reassignment rather than falling back to a misleading Part I credit.
+from hooks.reader_books import np_historical_context
+for dynamic in (False, True):
+    for pid, label in (("brahma-sutra-2-3-4", "missing-new-review"), ("brahma-sutra-2-3-4", "wrong-year"), ("brahma-sutra-2-3-4", "wrong-source"), ("brahma-sutra-1-1-1", "old-reassignment")):
+        altered = copy.deepcopy(brahma_pack)
+        if label == "missing-new-review":
+            altered["translations"][pid].pop("reviewId")
+        elif label == "wrong-year":
+            altered["reviewCohorts"][part2_id]["edition"]["year"] = 1890
+        elif label == "wrong-source":
+            altered["reviewCohorts"][part2_id]["edition"]["sourceURL"] = brahma_pack["review"]["evidence"]
+        else:
+            altered["translations"][pid]["reviewId"] = part2_id
+        try:
+            np_historical_context(altered, pid, dynamic=dynamic)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("mislabeled historical volume render accepted: " + label)
 with patch.object(Path, "read_bytes", lambda self: b"changed" if self == brahma_source else read_bytes(self)):
     try:
         rt.validate_brahma_historical(brahma_pack, rt.BRAHMA_PACK, brahma_passages, brahma)
@@ -475,4 +626,4 @@ with patch.object(Path, "glob", lambda self, pat: (p for p in glob(self, pat) if
 with patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "0"}):
     assert brahma_key not in rt.collect(load_books())[1]
 assert brahma_source.read_bytes() == brahma_raw
-print("PASS Brahma Sutra: 545 exact canonical IDs, 118 historical headings, 85 held units, 342 outside scope, preserved 1.1.9/10 and 1.2.16/17 and 1.3.3/4 split with explicit print mapping, both render modes, 15 tamper/missing cases, sixty-one independently tested print-mapping, locator and text/source hash rejections plus four combined-heading, fourteen fourth-pāda and thirteen first-pāda and nineteen second-pāda hold promotion rejections, 72 second-pāda repinned mapping/text/page/punctuation rejections and disabled gate; 1487 reviewed English passages.")
+print("PASS Brahma Sutra: 545 exact canonical IDs, 144 historical headings across two separately pinned volumes, 111 held units, 290 outside scope, preserved 1.1.9/10 and 1.2.16/17 and 1.3.3/4 split with explicit print mapping, both render modes, 15 tamper/missing cases, sixty-one independently tested print-mapping, locator and text/source hash rejections plus four combined-heading, fourteen fourth-pāda and thirteen first-pāda and nineteen second-pāda hold promotion rejections, 72 second-pāda repinned mapping/text/page/punctuation rejections, 171 mixed-volume repinned source/identity/text/hold/edition rejections, eight attribution-render rejections and disabled gate; 1513 reviewed English passages.")
