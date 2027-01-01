@@ -16,9 +16,9 @@
       control.disabled = disabled;
       control.dataset.installState = state;
       control.setAttribute("aria-disabled", String(disabled));
-      control.setAttribute("aria-label", "Install Divine Hindu Cosmos App");
-      control.title = "Install Divine Hindu Cosmos";
-      control.querySelector(".hdc-install-label").textContent = t("installApp");
+      // The template names this control from the actual localized caption and
+      // the fixed brand. State changes must not overwrite that accessible name
+      // or the central interface translation's caption and tooltip.
     });
     const hint = message || (state === "ios" ? "In Safari, use Share, then Add to Home Screen. Select Install App for instructions." :
       state === "ready" ? "Install Divine Hindu Cosmos using this browser's installation prompt." :

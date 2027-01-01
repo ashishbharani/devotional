@@ -27,7 +27,9 @@ try{
   await page.evaluate(s=>document.body.setAttribute('data-md-color-scheme',s),scheme);
   const mobile=width<1200,header=page.locator('#hdc-install-header'),menu=page.locator('#hdc-install-menu');
   assert.equal(await page.locator('[data-install-app]').count(),2,'one control per intended entry point');
-  assert.equal(await header.getAttribute('aria-label'),'Install Divine Hindu Cosmos App');
+  assert.equal(await header.getAttribute('aria-label'),null,'no competing hardcoded accessible name');
+  assert.equal(await header.getAttribute('aria-labelledby'),'hdc-install-header-label hdc-install-header-brand');
+  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'actual accessible name starts with the visible caption');
   assert.equal(await header.getAttribute('title'),'Install Divine Hindu Cosmos');
   assert.ok(await header.isVisible(),'header install icon remains visible on desktop and mobile, even unavailable');
   assert.ok(await header.isDisabled(),'no unsolicited or unsupported prompt');
@@ -37,6 +39,7 @@ try{
   await offer(page,'dismissed');
   assert.equal(await page.evaluate(()=>window.__installCalls||0),0,'offering install never prompts without a click');
   assert.equal(await page.evaluate(()=>window.__installPrevented),true);
+  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'ready state keeps the same accessible name');
   await page.screenshot({path:`${shots}/header-${width}-${scheme}.png`});
   if(mobile){
     await page.locator('[data-open-section]').click();
@@ -45,6 +48,8 @@ try{
     assert.equal(await page.locator('.abp-account').count(),1);
     assert.ok(await menu.isVisible());
     assert.equal(await menu.locator('.hdc-install-label').innerText(),'Install App');
+    assert.equal(await menu.getAttribute('aria-labelledby'),'hdc-install-menu-label hdc-install-menu-brand');
+    assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'open drawer names its visible install control from the caption');
     await page.screenshot({path:`${shots}/menu-${width}-${scheme}.png`});
   }
   const entry=mobile?menu:header;
@@ -52,9 +57,11 @@ try{
   await page.waitForFunction(()=>document.querySelector('#hdc-install-header').dataset.installState==='unavailable');
   assert.equal(await page.evaluate(()=>window.__installCalls),1);
   assert.match(await page.locator('#hdc-install-announcement').textContent(),/dismissed/);
+  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'dismissed state keeps the same accessible name');
   await offer(page,'accepted');await entry.click();
   await page.waitForFunction(()=>document.querySelector('#hdc-install-header').dataset.installState==='requested');
   assert.notEqual(await header.getAttribute('hidden'),'','acceptance alone is not a claim of installation');
+  assert.equal(await page.getByRole('button',{name:'Install App Divine Hindu Cosmos',exact:true}).count(),1,'requested state keeps the same accessible name');
   await page.evaluate(()=>dispatchEvent(new Event('appinstalled')));
   assert.equal(await header.getAttribute('data-install-state'),'installed');
   assert.ok(await header.isHidden());assert.ok(await menu.isHidden());

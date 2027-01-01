@@ -490,7 +490,7 @@ def validate_np_historical(document, path, passages, book):
 
 
 BRAHMA_PACK = ROOT / "data/reader-translations-round1/brahma-sutra/en.json"
-BRAHMA_PACK_SHA256 = "de774b414336cb48b494dbc9b6a0a5471bc3dc9413c05d7cc07921f889fa1132"
+BRAHMA_PACK_SHA256 = "a70c8d8bccf7a2fbe160ba70bbf3e8e38fd274f3aa5246f94c79f8bee2a6b6ac"
 BRAHMA_SOURCE_SHA256 = "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
 BRAHMA_PDF_SHA256 = "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462"
 BRAHMA_PARTI_SOURCE_URL = "https://archive.org/download/india.history.resource.90109/90109.pdf"
@@ -503,6 +503,10 @@ BRAHMA_PARTII_REST_REVIEW_ID = "thibaut-1896-part-ii-3-1-rest"
 BRAHMA_PARTII_REST_COHORT_SHA256 = "1e2a518749a741017090f5d053b78ee1423e04e1ad3a15406c0749ce59bda13b"
 BRAHMA_PARTII_REST_UNITS_SHA256 = "fd37f1de11487329f120b9cec9bf8398d583f5f8f25055c39529cf7317e733cb"
 BRAHMA_PARTII_REST_HELD_SHA256 = "07a490233f2a6016eb430fee28c0e16d26757cf3c2b112f0911e51eb2c6e0c8b"
+BRAHMA_PARTII_SECOND_PADA_REVIEW_ID = "thibaut-1896-part-ii-3-2-first"
+BRAHMA_PARTII_SECOND_PADA_COHORT_SHA256 = "321cca841f33125891d891aa957577ab08f4bf8a009f6fe09aa49fb084daf24f"
+BRAHMA_PARTII_SECOND_PADA_UNITS_SHA256 = "549759c433d991b2e1777bdbcc28c805d1e83d766a1cc6909e1b1fd29053c6c6"
+BRAHMA_PARTII_SECOND_PADA_HELD_SHA256 = "9c88be594b237bbee01f0366632ed4580b97ef3882bbe97fd02e52644591ad46"
 BRAHMA_PARTII_SOURCE_URL = "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf"
 BRAHMA_PARTII_PDF_SHA256 = "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
 BRAHMA_PARTII_COHORT_SHA256 = "d6dd23a999c240459af3c0283b7f05def5ae101e302f397b159a89cb1ff7dc66"
@@ -715,6 +719,16 @@ BRAHMA_PARTII_PRINT = {
     "brahma-sutra-3-1-23": ("3-1-23", 128),
     "brahma-sutra-3-1-26": ("3-1-26", 131),
     "brahma-sutra-3-1-27": ("3-1-27", 132),
+    "brahma-sutra-3-2-3": ("3-2-3", 134),
+    "brahma-sutra-3-2-8": ("3-2-8", 146),
+    "brahma-sutra-3-2-9": ("3-2-9", 147),
+    "brahma-sutra-3-2-11": ("3-2-11", 152),
+    "brahma-sutra-3-2-12": ("3-2-12", 153),
+    "brahma-sutra-3-2-13": ("3-2-13", 154),
+    "brahma-sutra-3-2-14": ("3-2-14", 155),
+    "brahma-sutra-3-2-16": ("3-2-16", 156),
+    "brahma-sutra-3-2-17": ("3-2-17", 157),
+    "brahma-sutra-3-2-18": ("3-2-18", 157),
 }
 BRAHMA_PARTII_TEXT_SHA256 = {
     "brahma-sutra-2-3-4": "78f924a1bb30197a80c335f9a0b6c4427bf5c1e048b628d5852db1e6d679d9ac",
@@ -772,8 +786,19 @@ BRAHMA_PARTII_TEXT_SHA256 = {
     "brahma-sutra-3-1-23": "9916ef338848ca3ae61700ba253f6d1cb69b20e4ee3776f00d73a23feadda057",
     "brahma-sutra-3-1-26": "99003321c44bec0bc5134821fb2db112b028295247ba5685468585bd7799bbe7",
     "brahma-sutra-3-1-27": "640fb1ac062bd8e09d5ba9b08a75ee0707c35deb2427ecaf9d48c97e1893bbe2",
+    "brahma-sutra-3-2-3": "26da5a4fede1dab8d991d56c281c98be9fa8eb28d5941eff647b454e06e44c51",
+    "brahma-sutra-3-2-8": "af5e53868aec7071f08648bba3dde97e652d68d8133dbeb6bbfe8099b3a473a0",
+    "brahma-sutra-3-2-9": "0e457c6091f8f23ac56e32e45aac38e893d779c854014d23862b670392e38902",
+    "brahma-sutra-3-2-11": "06e0c5abd83524138c4ef9a4b1363796ccd25e0154659a9771d5f036f29b428e",
+    "brahma-sutra-3-2-12": "cff0d05bae2a7764288a022809c00fa2a284fd4cd4ce9256b25a34e44dd42475",
+    "brahma-sutra-3-2-13": "5f0458de27137d999c5262127b2fcbaf92f376841bae8fa833e855314eb343cc",
+    "brahma-sutra-3-2-14": "aaf9ae9b935443fd9ca5a12ba9483eabf7a45fbd719de69539a8fef7344e2c09",
+    "brahma-sutra-3-2-16": "d4c51ad77e1c299a2c449d5cdb85cf49a03f0cb692a6e1fef983c98848710b8f",
+    "brahma-sutra-3-2-17": "d8ab9d94ebb2c30939a528933f31e6065208e4dff52bbbb48179ed189a6694a2",
+    "brahma-sutra-3-2-18": "1579acaba8000bb1cb5443e0636a99be840d9854fce2c1a9076f059991b1499d",
 }
-BRAHMA_PARTII_REVIEW_FOR = {pid: (BRAHMA_PARTII_REST_REVIEW_ID if pid.startswith("brahma-sutra-3-1-") and int(pid.rsplit("-",1)[1]) >= 16
+BRAHMA_PARTII_REVIEW_FOR = {pid: (BRAHMA_PARTII_SECOND_PADA_REVIEW_ID if pid.startswith("brahma-sutra-3-2-")
+                                  else BRAHMA_PARTII_REST_REVIEW_ID if pid.startswith("brahma-sutra-3-1-") and int(pid.rsplit("-",1)[1]) >= 16
                                   else BRAHMA_PARTII_THIRD_ADHYAYA_REVIEW_ID if pid.startswith("brahma-sutra-3-1-")
                                   else BRAHMA_PARTII_FOURTH_REVIEW_ID if pid.startswith("brahma-sutra-2-4-")
                                   else BRAHMA_PARTII_REVIEW_ID) for pid in BRAHMA_PARTII_PRINT}
@@ -784,8 +809,9 @@ BRAHMA_PARTI_HELD = BRAHMA_PARTI_SCOPE - BRAHMA_PRINT.keys()
 BRAHMA_PARTII_PRIOR_SCOPE = frozenset(f"brahma-sutra-2-3-{n}" for n in range(1, 53)) | frozenset(f"brahma-sutra-2-4-{n}" for n in range(1, 20))
 BRAHMA_PARTII_THIRD_ADHYAYA_SCOPE = frozenset(f"brahma-sutra-3-1-{n}" for n in range(1, 16))
 BRAHMA_PARTII_REST_SCOPE = frozenset(f"brahma-sutra-3-1-{n}" for n in range(16, 28))
-BRAHMA_PARTII_EXTRA_PAGE = {"brahma-sutra-3-1-22": 127}
-BRAHMA_PARTII_SCOPE = BRAHMA_PARTII_PRIOR_SCOPE | BRAHMA_PARTII_THIRD_ADHYAYA_SCOPE | BRAHMA_PARTII_REST_SCOPE
+BRAHMA_PARTII_SECOND_PADA_SCOPE = frozenset(f"brahma-sutra-3-2-{n}" for n in range(1, 21))
+BRAHMA_PARTII_EXTRA_PAGE = {"brahma-sutra-3-1-22": 127, "brahma-sutra-3-2-12": 154}
+BRAHMA_PARTII_SCOPE = BRAHMA_PARTII_PRIOR_SCOPE | BRAHMA_PARTII_THIRD_ADHYAYA_SCOPE | BRAHMA_PARTII_REST_SCOPE | BRAHMA_PARTII_SECOND_PADA_SCOPE
 BRAHMA_SCOPE = BRAHMA_PARTI_SCOPE | BRAHMA_PARTII_SCOPE
 BRAHMA_HELD = BRAHMA_SCOPE - (BRAHMA_PRINT.keys() | BRAHMA_PARTII_PRINT.keys())
 
@@ -796,7 +822,7 @@ def _brahma_value_sha256(value):
 
 
 def validate_brahma_historical(document, path, passages, book):
-    """173 exact owner-approved historical headings, with distinct Part I/II provenance."""
+    """183 exact owner-approved historical headings, with distinct Part I/II provenance."""
     if path != BRAHMA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != BRAHMA_PACK_SHA256:
         raise ValueError("Unapproved historical Brahma Sutra pack")
     if hashlib.sha256((ROOT / "data/reader-additions/brahma-sutra.json").read_bytes()).hexdigest() != BRAHMA_SOURCE_SHA256:
@@ -805,14 +831,15 @@ def validate_brahma_historical(document, path, passages, book):
     review = document.get("review")
     cohorts = document.get("reviewCohorts")
     if (not isinstance(edition, dict) or not isinstance(review, dict)
-            or not isinstance(cohorts, dict) or set(cohorts) != {BRAHMA_PARTII_REVIEW_ID, BRAHMA_PARTII_FOURTH_REVIEW_ID, BRAHMA_PARTII_THIRD_ADHYAYA_REVIEW_ID, BRAHMA_PARTII_REST_REVIEW_ID}
+            or not isinstance(cohorts, dict) or set(cohorts) != {BRAHMA_PARTII_REVIEW_ID, BRAHMA_PARTII_FOURTH_REVIEW_ID, BRAHMA_PARTII_THIRD_ADHYAYA_REVIEW_ID, BRAHMA_PARTII_REST_REVIEW_ID, BRAHMA_PARTII_SECOND_PADA_REVIEW_ID}
             or not isinstance(units, dict) or not isinstance(held, dict)
             or any(not isinstance(unit, dict) for unit in units.values())):
         raise ValueError("Changed approved Brahma Sutra volume records")
     for review_id, cohort_sha in ((BRAHMA_PARTII_REVIEW_ID, BRAHMA_PARTII_COHORT_SHA256),
                                   (BRAHMA_PARTII_FOURTH_REVIEW_ID, BRAHMA_PARTII_FOURTH_COHORT_SHA256),
                                   (BRAHMA_PARTII_THIRD_ADHYAYA_REVIEW_ID, BRAHMA_PARTII_THIRD_ADHYAYA_COHORT_SHA256),
-                                  (BRAHMA_PARTII_REST_REVIEW_ID, BRAHMA_PARTII_REST_COHORT_SHA256)):
+                                  (BRAHMA_PARTII_REST_REVIEW_ID, BRAHMA_PARTII_REST_COHORT_SHA256),
+                                  (BRAHMA_PARTII_SECOND_PADA_REVIEW_ID, BRAHMA_PARTII_SECOND_PADA_COHORT_SHA256)):
         cohort = cohorts[review_id]
         if (not isinstance(cohort, dict) or set(cohort) != {"review", "edition"}
                 or not isinstance(cohort["edition"], dict) or not isinstance(cohort["review"], dict)):
@@ -830,8 +857,8 @@ def validate_brahma_historical(document, path, passages, book):
             or set(units) != BRAHMA_PRINT.keys() | BRAHMA_PARTII_PRINT.keys()
             or BRAHMA_PRINT.keys() & BRAHMA_PARTII_PRINT.keys()
             or set(held) != BRAHMA_HELD or set(units) & set(held)
-            or len(set(passages) - BRAHMA_SCOPE) != 244
-            or len({unit.get("historicalPassageId") for unit in units.values()}) != 173
+            or len(set(passages) - BRAHMA_SCOPE) != 224
+            or len({unit.get("historicalPassageId") for unit in units.values()}) != 183
             or book.get("license") != "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen"
             or edition.get("kind") != "historical-english-translation"
             or edition.get("translator") != "George Thibaut" or edition.get("year") != 1890
@@ -839,7 +866,7 @@ def validate_brahma_historical(document, path, passages, book):
             or review.get("evidence") != BRAHMA_PARTI_SOURCE_URL
             or edition.get("sourcePDFSha256") != BRAHMA_PDF_SHA256
             or [edition.get(k) for k in ("numberedPassages", "reviewedScopePassages", "reviewedPassages",
-                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 301, 173, 128, 244]):
+                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 321, 183, 138, 224]):
         raise ValueError("Changed approved Brahma Sutra scope or provenance")
     if (_brahma_value_sha256({pid: units[pid] for pid in BRAHMA_PRINT}) != BRAHMA_PARTI_UNITS_SHA256
             or _brahma_value_sha256({pid: held[pid] for pid in BRAHMA_PARTI_HELD}) != BRAHMA_PARTI_HELD_SHA256):
@@ -853,6 +880,9 @@ def validate_brahma_historical(document, path, passages, book):
     if (_brahma_value_sha256({pid: units[pid] for pid in BRAHMA_PARTII_PRINT.keys() & BRAHMA_PARTII_REST_SCOPE}) != BRAHMA_PARTII_REST_UNITS_SHA256
             or _brahma_value_sha256({pid: held[pid] for pid in BRAHMA_PARTII_REST_SCOPE - BRAHMA_PARTII_PRINT.keys()}) != BRAHMA_PARTII_REST_HELD_SHA256):
         raise ValueError("Changed approved Adhyaya 3 Pada 1 remaining unit or hold values")
+    if (_brahma_value_sha256({pid: units[pid] for pid in BRAHMA_PARTII_PRINT.keys() & BRAHMA_PARTII_SECOND_PADA_SCOPE}) != BRAHMA_PARTII_SECOND_PADA_UNITS_SHA256
+            or _brahma_value_sha256({pid: held[pid] for pid in BRAHMA_PARTII_SECOND_PADA_SCOPE - BRAHMA_PARTII_PRINT.keys()}) != BRAHMA_PARTII_SECOND_PADA_HELD_SHA256):
+        raise ValueError("Changed approved Adhyaya 3 Pada 2 unit or hold values")
     for pid, unit in units.items():
         part2 = pid in BRAHMA_PARTII_PRINT
         if part2:

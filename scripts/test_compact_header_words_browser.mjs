@@ -61,6 +61,25 @@ const ready = async (p,lang) => {
       every(e=>!e.dataset.i18n||e.textContent.trim()===t(e.dataset.i18n));
   },lang,{timeout:30000});
   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const install=await p.evaluate(()=>{
+    const caption=window.abpI18n.t("installApp");
+    const controls=[...document.querySelectorAll("[data-install-app]")].map(control=>{
+      const label=control.querySelector(".hdc-install-label"), ids=control.getAttribute("aria-labelledby")?.split(/\s+/)||[];
+      const names=ids.map(id=>document.getElementById(id));
+      return {id:control.id,caption:label?.textContent.trim(),competingName:control.getAttribute("aria-label"),
+        refsMatch:names.length===2&&names[0]===label&&names[1]===control.querySelector("#"+control.id+"-brand"),
+        brand:names[1]?.textContent.trim(),brandHidden:names[1]?.hidden,brandLang:names[1]?.lang,
+        description:control.getAttribute("aria-describedby")};
+    });
+    return {caption,controls};
+  });
+  assert.equal(install.controls.length,2,"both original install entry points");
+  for(const control of install.controls)assert.deepEqual(control,{
+    id:control.id,caption:install.caption,competingName:null,refsMatch:true,brand:"Divine Hindu Cosmos",
+    brandHidden:true,brandLang:"en",description:"hdc-install-announcement"
+  },"install name uses the actual localized caption and retained brand");
+  assert.equal(await p.getByRole("button",{name:install.caption+" Divine Hindu Cosmos",exact:true}).count(),1,
+    "native accessible name matches the current visible header caption");
 };
 async function geometry(p, test) {
   const result=await p.evaluate(()=>{
@@ -130,12 +149,30 @@ async function changeLanguage(p,test){
   await dialog.waitFor({state:"visible"});
   const current=dialog.locator('[data-lang="'+test.lang+'"]');
   assert.equal(await current.getAttribute("aria-current"),"true","current language marked in actual picker");
+  await p.evaluate(()=>{
+    // Registered after the PWA handler: inspect the same synchronous language
+    // event, before any later MutationObserver translation pass.
+    document.addEventListener("abp-languagechange",()=>{
+      window.__hdcInstallLanguageWitness=[...document.querySelectorAll("[data-install-app]")].map(control=>({
+        caption:control.querySelector(".hdc-install-label").textContent.trim(),
+        expected:window.abpI18n.t("installApp"),competingName:control.getAttribute("aria-label"),
+        firstId:control.getAttribute("aria-labelledby")?.split(/\s+/)[0]
+      }));
+    },{once:true});
+  });
   await activate(dialog.locator('[data-lang="'+next+'"]'),test.touch);
   await dialog.waitFor({state:"detached"});
   if(await p.locator("#abp-navigation").evaluate(e=>e.classList.contains("is-open"))){
     await activate(p.locator(".abp-menu-close"),test.touch);await menuClosed(p);
   }
   await ready(p,next);
+  const immediate=await p.evaluate(()=>window.__hdcInstallLanguageWitness);
+  assert.equal(immediate.length,2,"language event captured both install names synchronously");
+  for(const witness of immediate){
+    assert.equal(witness.caption,witness.expected,"visible caption already in chosen language");
+    assert.equal(witness.competingName,null,"state rendering cannot momentarily restore an English aria-label");
+    assert.match(witness.firstId,/^hdc-install-(header|menu)-label$/);
+  }
   assert.equal(await p.evaluate(()=>localStorage.getItem("abp-language")),next,"language choice saved");
   const installHints=await p.locator("[data-install-guidance],#hdc-install-announcement").evaluateAll(nodes=>nodes.map(node=>({
     lang:node.getAttribute("lang"),translate:node.getAttribute("translate"),text:node.textContent,
