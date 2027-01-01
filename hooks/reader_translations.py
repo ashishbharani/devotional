@@ -490,7 +490,7 @@ def validate_np_historical(document, path, passages, book):
 
 
 BRAHMA_PACK = ROOT / "data/reader-translations-round1/brahma-sutra/en.json"
-BRAHMA_PACK_SHA256 = "7f5505acdc82db6910e695c294d722d7630028f1255bf268b2db2471661ec94e"
+BRAHMA_PACK_SHA256 = "c649dcf31792d436403921d6d6367e309cdd28b333c660dcadbf8b7870e5bf04"
 BRAHMA_SOURCE_SHA256 = "4920a1d7b23442d252c1d8e7aff7adb91b65458dbf714a65e42c56e8369ac8fb"
 BRAHMA_PDF_SHA256 = "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462"
 BRAHMA_BASE_SCOPE = frozenset(f"brahma-sutra-1-2-{n}" for n in range(1, 17))
@@ -589,15 +589,64 @@ BRAHMA_PRINT.update({
     "brahma-sutra-2-1-31": ("2-1-31", 355),
     "brahma-sutra-2-1-33": ("2-1-33", 356),
     "brahma-sutra-2-1-36": ("2-1-37", 361),
+    "brahma-sutra-2-2-6": ("2-2-8", 374),
+    "brahma-sutra-2-2-7": ("2-2-9", 375),
+    "brahma-sutra-2-2-9": ("2-2-10", 376),
+    "brahma-sutra-2-2-12": ("2-2-13", 389),
+    "brahma-sutra-2-2-13": ("2-2-14", 390),
+    "brahma-sutra-2-2-14": ("2-2-15", 391),
+    "brahma-sutra-2-2-15": ("2-2-16", 393),
+    "brahma-sutra-2-2-16": ("2-2-17", 394),
+    "brahma-sutra-2-2-19": ("2-2-20", 407),
+    "brahma-sutra-2-2-20": ("2-2-21", 409),
+    "brahma-sutra-2-2-21": ("2-2-22", 410),
+    "brahma-sutra-2-2-22": ("2-2-23", 411),
+    "brahma-sutra-2-2-24": ("2-2-25", 413),
+    "brahma-sutra-2-2-25": ("2-2-26", 415),
+    "brahma-sutra-2-2-26": ("2-2-27", 417),
+    "brahma-sutra-2-2-27": ("2-2-28", 418),
+    "brahma-sutra-2-2-28": ("2-2-29", 424),
+    "brahma-sutra-2-2-30": ("2-2-32", 427),
+    "brahma-sutra-2-2-33": ("2-2-35", 432),
+    "brahma-sutra-2-2-34": ("2-2-36", 433),
+    "brahma-sutra-2-2-38": ("2-2-41", 438),
+    "brahma-sutra-2-2-40": ("2-2-43", 441),
+    "brahma-sutra-2-2-42": ("2-2-45", 442),
 })
+# Independently reviewed historical text digests for this exact second-pada batch.
+BRAHMA_SECOND_PADA_TEXT_SHA256 = {
+    "brahma-sutra-2-2-6": "d8f21c52c2fa6296ac324c8ffae9649b85398b61fb8abfa40eb1284eb3979e62",
+    "brahma-sutra-2-2-7": "51a3efab38a0ae749010b74be73e2c983a5147c77178cf451a9cb6cfc15df19c",
+    "brahma-sutra-2-2-9": "521aad19b2cdb7273810a254e627d8928fe430ff8c53788b775ba462954f7e61",
+    "brahma-sutra-2-2-12": "1bdd855b2eeab35754705b7d5012e132d0d2a6591f25221577836cba5fdc8272",
+    "brahma-sutra-2-2-13": "ab5a0ca5ca5d9ea9a156297510221b2a82147d81cf68280e5555698a92972222",
+    "brahma-sutra-2-2-14": "5de924993d12a50723566553b2e771bf9cb234e4134ac66fcccdfb773c2b499a",
+    "brahma-sutra-2-2-15": "6d16f84f08ad9ed9894ebe3a7410fc10dff48fd833fe4b9a200a0e6a13216c09",
+    "brahma-sutra-2-2-16": "21dea43826bbba81d124718a3110dcdcde3ea04fb3730990bb24a8dff4cce8b6",
+    "brahma-sutra-2-2-19": "a474b328495f00cd291ceeb64a192991fedc812409ecb0ee81414cf83d93d755",
+    "brahma-sutra-2-2-20": "749eb3ffc5365cfff3b7b6b54171d13fb7757dda7f554f2e6c97e4ba45f9bc11",
+    "brahma-sutra-2-2-21": "a0217a3c02458a844c90cdf8a9aa725891dae11b4370f1bbb6c691115ccf0edb",
+    "brahma-sutra-2-2-22": "8aa10c0d2f99495c5c38b921b5638931dafca1fdecf456c952825b55250372cc",
+    "brahma-sutra-2-2-24": "2b448fe6c660b14caab59319c4168cb901b772f6c63c8f1f17e207d5dcce9c16",
+    "brahma-sutra-2-2-25": "3dd1b4ef9d4c71ebdc03d837670a04c77ab80d8ef84ee6531e84994bce271d57",
+    "brahma-sutra-2-2-26": "7f088c3222fcd26121c4eea6a7469115c64d42aa45f64c1f4a605936823ba91e",
+    "brahma-sutra-2-2-27": "e0ccbc9b5e2a37f5e238bfad5f2feea1fa261b20a3c85796bcca93d58371e16d",
+    "brahma-sutra-2-2-28": "3d9fb7c4e4db1ebb3a90447b7c7d9f5919219d6fdf88515283f864a2b8df6b50",
+    "brahma-sutra-2-2-30": "fd7ffd496286708032ca67930018f7817e04e5fc9c00b2d57ce3ac69a86597f1",
+    "brahma-sutra-2-2-33": "e9c9847e6bc59d499be4f90bbb2f8569098365cb0549088cbcb7831cc3bd4f5b",
+    "brahma-sutra-2-2-34": "b09cd0b08a2e6da4a0a560d041090deb7e40144ccad9850d58f1c58269897e58",
+    "brahma-sutra-2-2-38": "060d870cd367b4cd059fb412348bcefbed1ede913ecda30edf4d12c1d99981cb",
+    "brahma-sutra-2-2-40": "fbb6e0e9bca976279e37ae8a2396829765e1857f145a9b734be21d5d594bb360",
+    "brahma-sutra-2-2-42": "418b3c64d32c142f14956f240a7b3ed16a78c380215d2ed521c25f52c2195f6c",
+}
 # The full heading crosses the printed page boundary in these six cases.
 BRAHMA_EXTRA_PAGE = {"brahma-sutra-1-1-14": 67, "brahma-sutra-1-1-16": 68, "brahma-sutra-1-4-4": 246, "brahma-sutra-1-4-8": 253, "brahma-sutra-1-4-18": 273, "brahma-sutra-2-1-8": 310}
-BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys() | {"brahma-sutra-1-1-9"} | frozenset(f"brahma-sutra-1-3-{n}" for n in range(1, 45)) | frozenset(f"brahma-sutra-1-4-{n}" for n in range(1, 30)) | frozenset(f"brahma-sutra-2-1-{n}" for n in range(1, 37))
+BRAHMA_SCOPE = BRAHMA_BASE_SCOPE | BRAHMA_PRINT.keys() | {"brahma-sutra-1-1-9"} | frozenset(f"brahma-sutra-1-3-{n}" for n in range(1, 45)) | frozenset(f"brahma-sutra-1-4-{n}" for n in range(1, 30)) | frozenset(f"brahma-sutra-2-1-{n}" for n in range(1, 37)) | frozenset(f"brahma-sutra-2-2-{n}" for n in range(1, 43))
 BRAHMA_HELD = BRAHMA_SCOPE - BRAHMA_PRINT.keys()
 
 
 def validate_brahma_historical(document, path, passages, book):
-    """Ninety-five exact owner-approved historical headings, never a renumbered root text."""
+    """One hundred and eighteen exact owner-approved historical headings, never a renumbered root text."""
     if path != BRAHMA_PACK or hashlib.sha256(path.read_bytes()).hexdigest() != BRAHMA_PACK_SHA256:
         raise ValueError("Unapproved historical Brahma Sutra pack")
     if hashlib.sha256((ROOT / "data/reader-additions/brahma-sutra.json").read_bytes()).hexdigest() != BRAHMA_SOURCE_SHA256:
@@ -605,14 +654,14 @@ def validate_brahma_historical(document, path, passages, book):
     edition, units, held = document.get("edition", {}), document["translations"], document.get("heldPassages", {})
     if (len(passages) != 545 or not BRAHMA_SCOPE <= passages.keys()
             or set(units) != set(BRAHMA_PRINT) or set(held) != BRAHMA_HELD
-            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 384
-            or len({unit.get("historicalPassageId") for unit in units.values()}) != 95
+            or set(units) & set(held) or len(set(passages) - BRAHMA_SCOPE) != 342
+            or len({unit.get("historicalPassageId") for unit in units.values()}) != 118
             or book.get("license") != "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen"
             or edition.get("kind") != "historical-english-translation"
             or edition.get("translator") != "George Thibaut" or edition.get("year") != 1890
             or edition.get("sourcePDFSha256") != BRAHMA_PDF_SHA256
             or [edition.get(k) for k in ("numberedPassages", "reviewedScopePassages", "reviewedPassages",
-                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 161, 95, 66, 384]):
+                                         "heldNumberedPassages", "outsideScopePassages")] != [545, 203, 118, 85, 342]):
         raise ValueError("Changed approved Brahma Sutra scope or provenance")
     for pid, unit in units.items():
         print_number, page = BRAHMA_PRINT[pid]
@@ -620,6 +669,8 @@ def validate_brahma_historical(document, path, passages, book):
         if (unit.get("sourceSha256") != digest(passages[pid])
                 or unit.get("historicalPassageId") != "brahma-sutra-thibaut-1890-" + print_number
                 or unit.get("historicalTextSha256") != digest(unit["text"])
+                or (pid in BRAHMA_SECOND_PADA_TEXT_SHA256
+                    and unit.get("historicalTextSha256") != BRAHMA_SECOND_PADA_TEXT_SHA256[pid])
                 or unit.get("printedPages") != printed_pages or unit.get("sourceLeaves") != [p + 130 for p in printed_pages]
                 or unit.get("sourceURL") != edition["sourceURL"] + "#page=" + str(page + 130)
                 or not unit.get("editionNote") or "audio" in unit):

@@ -112,7 +112,7 @@ try {
   // Exact historical Brahma Sutra headings, independent of other pack selections.
   const brahmaPack=await(await p.request.get(base+'assets/reader-translations/brahma-sutra/en.json')).json();
   const brahmaSelected=[2,4,5,6,10,12], brahmaHeld=[1,3,7,8,9,11,13,14,15,16];
-  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36'];
+  const brahmaNew=['1-1-1','1-2-17','1-2-24','1-2-30','1-2-31','1-1-2','1-1-3','1-1-4','1-1-5','1-1-6','1-1-7','1-1-8','1-1-10','1-1-11','1-1-12',...Array.from({length:20},(_,i)=>'1-1-'+(i+13)), '1-3-1','1-3-2','1-3-4','1-3-5','1-3-8','1-3-9','1-3-13','1-3-16','1-3-17','1-3-19','1-3-28','1-3-29','1-3-41','1-3-42','1-3-43','1-3-44','1-4-2','1-4-4','1-4-6','1-4-7','1-4-8','1-4-9','1-4-12','1-4-13','1-4-17','1-4-18','1-4-20','1-4-23','1-4-24','1-4-28','1-4-29','2-1-1','2-1-3','2-1-5','2-1-6','2-1-7','2-1-8','2-1-9','2-1-10','2-1-13','2-1-16','2-1-17','2-1-19','2-1-20','2-1-23','2-1-24','2-1-25','2-1-26','2-1-27','2-1-29','2-1-30','2-1-31','2-1-33','2-1-36','2-2-6','2-2-7','2-2-9','2-2-12','2-2-13','2-2-14','2-2-15','2-2-16','2-2-19','2-2-20','2-2-21','2-2-22','2-2-24','2-2-25','2-2-26','2-2-27','2-2-28','2-2-30','2-2-33','2-2-34','2-2-38','2-2-40','2-2-42'];
   const exactNew={
    '1-1-1':['1-1-1',9,'Then therefore the enquiry into Brahman.'],
    '1-2-17':['1-2-16',128,'And on account of the statement of the way of him who has heard the Upanishads.'],
@@ -203,11 +203,40 @@ try {
    "2-1-31":["2-1-31",355,"If it be said that (Brahman is devoid of powers) on account of the absence of organs; (we reply that) this has been explained (before)."],
    "2-1-33":["2-1-33",356,"But (Brahman's creative activity) is mere sport, such as we see in ordinary life."],
    "2-1-36":["2-1-37",361,"And because all the qualities (required in the cause of the world) are present (in Brahman)."],
+   "2-2-6":["2-2-8",374,"And, again, (the pradhâna cannot be active) because the relation of principal (and subordinate matter) is impossible (between the three gunas)."],
+   "2-2-7":["2-2-9",375,"And although another inference be made, (the objections remain in force) on account of the (pradhâna) being devoid of the power of intelligence."],
+   "2-2-9":["2-2-10",376,"And moreover (the Sâṅkhya doctrine) is objectionable on account of its contradictions."],
+   "2-2-12":["2-2-13",389,"And because in consequence of samavâya being admitted a regressus in infinitum results from parity of reasoning."],
+   "2-2-13":["2-2-14",390,"And on account of the permanent existence (of activity or non-activity)."],
+   "2-2-14":["2-2-15",391,"And on account of the atoms having colour, &c., the reverse (of the Vaiseshika tenet would take place); as thus it is observed."],
+   "2-2-15":["2-2-16",393,"And as there are difficulties in both cases."],
+   "2-2-16":["2-2-17",394,"And as the (atomic theory) is not accepted (by any authoritative persons) it is to be disregarded altogether."],
+   "2-2-19":["2-2-20",407,"(Nor can there be a causal relation between Nescience, &c.), because on the origination of the subsequent (moment) the preceding one ceases to be."],
+   "2-2-20":["2-2-21",409,"On the supposition of there being no (cause; while yet the effect takes place), there results contradiction of the admitted principle; otherwise simultaneousness (of cause and effect)."],
+   "2-2-21":["2-2-22",410,"Cessation dependent on a sublative act of the mind, and cessation not so dependent cannot be established, there being no (complete) interruption."],
+   "2-2-22":["2-2-23",411,"And on account of the objections presenting themselves in either case."],
+   "2-2-24":["2-2-25",413,"And on account of remembrance."],
+   "2-2-25":["2-2-26",415,"(Entity) does not spring from non-entity on account of that not being observed."],
+   "2-2-26":["2-2-27",417,"And thus (on that doctrine) there would be an accomplishment (of ends) in the case of non-active people also."],
+   "2-2-27":["2-2-28",418,"The non-existence (of external things) cannot be maintained, on account of (our) consciousness (of them)."],
+   "2-2-28":["2-2-29",424,"And on account of their difference of nature (the ideas of the waking state) are not like those of a dream."],
+   "2-2-30":["2-2-32",427,"And on account of its general deficiency in probability."],
+   "2-2-33":["2-2-35",432,"Nor is non-contradiction to be derived from the succession (of parts acceding to and departing from the soul), on account of the change, &c. (of the soul)."],
+   "2-2-34":["2-2-36",433,"And on account of the permanency of the final (size of the soul) and the resulting permanency of the two (preceding sizes) there is no difference (of size, at any time)."],
+   "2-2-38":["2-2-41",438,"And (there would follow from that doctrine) either finite duration or absence of omniscience (on the Lord's part)."],
+   "2-2-40":["2-2-43",441,"And (it is) not (observed that) the instrument is produced from the agent."],
+   "2-2-42":["2-2-45",442,"And on account of contradictions."],
   };
   const pid=suffix=>'brahma-sutra-'+suffix;
   assert.deepEqual(Object.keys(brahmaPack.translations),[...brahmaSelected.map(n=>'1-2-'+n),...brahmaNew].map(pid));
-  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n))]);
-  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,95);
+  assert.deepEqual(Object.keys(brahmaPack.heldPassages),[...brahmaHeld.map(n=>pid('1-2-'+n)),pid('1-1-9'),...[3,6,7,10,11,12,14,15,18,20,21,22,23,24,25,26,27,30,...Array.from({length:10},(_,i)=>i+31)].map(n=>pid('1-3-'+n)),...[1,3,5,10,11,14,15,16,19,21,22,25,26,27].map(n=>pid('1-4-'+n)),...[2,4,11,12,14,15,18,21,22,28,32,34,35].map(n=>pid("2-1-"+n)),...[1,2,3,4,5,8,10,11,17,18,23,29,31,32,35,36,37,39,41].map(n=>pid("2-2-"+n))]);
+  assert.equal(new Set(Object.values(brahmaPack.translations).map(u=>u.historicalPassageId)).size,118);
+  for(const printNumber of [31,38]) assert(!Object.values(brahmaPack.translations).some(u=>u.historicalPassageId===`brahma-sutra-thibaut-1890-2-2-${printNumber}`));
+  assert(brahmaPack.translations[pid("2-2-20")].text.includes("cause; while"));
+  assert(brahmaPack.heldPassages[pid("2-2-1")].includes("independently numbered printed headings 1 and 2"));
+  assert(brahmaPack.heldPassages[pid("2-2-8")].includes("different antecedent"));
+  assert.equal(brahmaPack.translations[pid("2-2-15")].sourceSha256,brahmaPack.translations[pid("2-2-22")].sourceSha256);
+  assert.notEqual(brahmaPack.translations[pid("2-2-15")].text,brahmaPack.translations[pid("2-2-22")].text);
   for(const [suffix,[historical,page,heading]] of Object.entries(exactNew)){
    const u=brahmaPack.translations[pid(suffix)];
    assert.equal(u.text,heading);
@@ -235,7 +264,9 @@ try {
    ['chapter-4/',[2,4,6,7,8,9,12,13,17,18,20,23,24].map(n=>'1-4-'+n),[1,3,5,10,11,14,15,16,19,21,22,25].map(n=>'1-4-'+n)],
    ['chapter-4/part-2/',['1-4-28','1-4-29'],['1-4-26','1-4-27']],
    ['chapter-5/',[1,3,5,6,7,8,9,10,13,16,17,19,20,23,24,25].map(n=>'2-1-'+n),[2,4,11,12,14,15,18,21,22].map(n=>'2-1-'+n)],
-   ['chapter-5/part-2/',[26,27,29,30,31,33,36].map(n=>'2-1-'+n),[28,32,34,35].map(n=>'2-1-'+n)]
+   ['chapter-5/part-2/',[26,27,29,30,31,33,36].map(n=>'2-1-'+n),[28,32,34,35].map(n=>'2-1-'+n)],
+   ['chapter-6/',[6,7,9,12,13,14,15,16,19,20,21,22,24,25].map(n=>'2-2-'+n),[1,2,3,4,5,8,10,11,17,18,23].map(n=>'2-2-'+n)],
+   ['chapter-6/part-2/',[26,27,28,30,33,34,38,40,42].map(n=>'2-2-'+n),[29,31,32,35,36,37,39,41].map(n=>'2-2-'+n)]
   ]){
    await p.goto(base+'reader/brahma-sutra/'+route+'#'+pid(selected[0]));
    const brahmaSelector=p.locator('[data-reader-parallel]');
@@ -281,7 +312,7 @@ try {
   assert(brahmaPack.heldPassages[pid('2-1-35')].includes('separately numbered independent headings'));
   assert.equal(brahmaPack.translations[pid('2-1-10')].sourceSha256,brahmaPack.translations[pid('2-1-29')].sourceSha256);
   assert.notEqual(brahmaPack.translations[pid('2-1-10')].text,brahmaPack.translations[pid('2-1-29')].text);
-  console.log('PASS '+width+'px actual Brahma Sutra: ninety-five headings across ten translated routes, original holds and numbering intact');
+  console.log('PASS '+width+'px actual Brahma Sutra: 118 headings across twelve translated routes, original holds and numbering intact');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('PASS '+width+'px actual Gita 2.47: original only default, exact English, partial coverage, attribution/privacy, original restoration and review route');

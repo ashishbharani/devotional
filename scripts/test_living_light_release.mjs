@@ -972,8 +972,50 @@ try {
     assert.deepEqual(lifecycle[key],{audioStarts:1,visualStarts:1,active:false,connected:0},key+" stops active audio and motion");
   assert.deepEqual(lifecycle.retiringActive,{audioStarts:2,visualStarts:2,active:false,connected:0},"offscreen disconnects active and retiring graphs");
   assert.deepEqual(lifecycle.darshanSkipHash,{audioStarts:1,visualStarts:1,active:true,connected:1},"same-room skip hash preserves the current offering");
-  await bellLife.close();
   console.log("PASS deferred/active bell lifecycle, visibility and page events (synthetic), native route handoffs (no audio output)");
+  // Use native live page DOM and route listeners, with no media access.
+  // A hidden/away page must not resume a pending flower or lamp sequence.
+  const offeringLife=await bellLife.evaluate(async()=>{
+    const originalHidden=Object.getOwnPropertyDescriptor(document,"hidden");
+    let hidden=false;
+    Object.defineProperty(document,"hidden",{configurable:true,get:()=>hidden});
+    function visibility(value){hidden=value;document.dispatchEvent(new Event("visibilitychange"));}
+    function snapshot(){return {lit:shrine.querySelectorAll(".wick-flame.is-lit").length,pressed:lamp.getAttribute("aria-pressed"),pending:lampTimers.length,active:offeringActive,petals:petals.children.length,status:words.textContent};}
+    function start(flowers=true){
+      if(lamp.getAttribute("aria-pressed")==="true")lamp.click();
+      latestFlowerStart=-Infinity;
+      lamp.click();if(flowers)offerButton.click();
+      return snapshot();
+    }
+    async function navigate(hash){
+      if(location.hash===hash)return;
+      const changed=new Promise(resolve=>window.addEventListener("hashchange",resolve,{once:true}));
+      location.hash=hash;await changed;
+    }
+    const pagehide=()=>window.dispatchEvent(new Event("pagehide"));
+    const pageshow=()=>window.dispatchEvent(new Event("pageshow"));
+    try{
+      const result={};
+      result.started=start();pagehide();result.pagehide=snapshot();pageshow();
+      await new Promise(resolve=>setTimeout(resolve,1000));result.returned=snapshot();
+      start();visibility(true);result.hidden=snapshot();visibility(false);
+      start();await navigate("#main");result.skip=snapshot();await navigate("");result.clearHash=snapshot();
+      await navigate("#darshan");start();await navigate("#find");result.find=snapshot();await navigate("#darshan");
+      start(false);words.textContent="A newer ritual announcement.";pagehide();result.newerStatus=snapshot();pageshow();
+      return result;
+    }finally{
+      if(lamp.getAttribute("aria-pressed")==="true")lamp.click();
+      stopShower();hidden=false;
+      if(originalHidden)Object.defineProperty(document,"hidden",originalHidden);else delete document.hidden;
+    }
+  });
+  assert(offeringLife.started.lit>0&&offeringLife.started.lit<24&&offeringLife.started.pending>0&&offeringLife.started.active&&offeringLife.started.petals>0,"actual in-room lamp and flower sequences begin");
+  for(const key of ["pagehide","returned","hidden","clearHash","find"])
+    assert.deepEqual(offeringLife[key],{lit:24,pressed:"true",pending:0,active:false,petals:0,status:"Flower offering made."},key+" settles lit diyas, cancels petals and prevents stale restart");
+  assert(offeringLife.skip.active&&offeringLife.skip.pending>0,"same-room skip preserves the current offerings");
+  assert.deepEqual(offeringLife.newerStatus,{lit:24,pressed:"true",pending:0,active:false,petals:0,status:"A newer ritual announcement."},"settling diyas preserves a newer ritual announcement");
+  await bellLife.close();
+  console.log("PASS native flower and diya lifecycle; hidden, pagehide, same-room skip and route exit (synthetic events; no audio)");
 
   const noJs = await browser.newPage({viewport:{width:320,height:740},isMobile:true,hasTouch:true,javaScriptEnabled:false,serviceWorkers:"block"});
   await noJs.route("**/*", r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
