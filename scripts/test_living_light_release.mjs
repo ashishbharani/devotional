@@ -31,7 +31,7 @@ const protectedRitualSlices=[
   ["bell action token","const ring=document.querySelector('#temple-bell')","const shrineVoices=",247,"5cf5853a9ff8a46a333bbca703ae04d5b0908438534a056ba50b54c25b65da54"],
   ["approved click lifecycle","ring.onclick=()=>{","/* Animate the four original source silhouettes",1093,"90e82334d5d8c683f2728bc39a36be6dfa570b50f104739528f08acd7b00963a"],
   ["original bell geometry","const area=","// Only erase the silhouette regions",3575,"357ef4a30b1fc98282420ade4b8306c0c712b7bc484f94f2573c81fdb91e4fd3"],
-  ["approved readiness lifecycle","let bellReadyKey=null,bellDecode=null","const bellSwaySeconds=8;",9653,"a3917382dd9965a4fac0bd3864792ca7a031f5dfd0339bc38cdbfdd5bb323800"],
+  ["approved readiness lifecycle","let bellReadyKey=null,bellDecode=null","const bellSwaySeconds=8;",10464,"c07afbc255615c545f28854b2543b48033f6bbfffd0709320483ac98c828f174"],
   ["original motion curve","const bellSwaySeconds=8;","let swingFrame=0,visualGeneration=0;",2623,"149957929ee673b9911e340ee60dbebcc0d7b17e44fe32c8d11760ca2872db57"],
   ["approved visual lifecycle","let swingFrame=0,visualGeneration=0;","const bigger=document.querySelector",2850,"7f764bcaef7885047eabaa93b75376af1f8feac9ab420ed6025f1f78e2d94c27"],
 ];
@@ -59,6 +59,8 @@ const ritualTamperCases=[
   ["sound synthesis","const shrineVoices=","/* duplicate const shrineVoices= */ const shrineVoices="],
   ["sound synthesis","let activeBellAudio=","let activeBellAudio ="],
   ["approved readiness lifecycle","bytes.byteLength!==spec.size","bytes.byteLength===spec.size"],
+  ["approved readiness lifecycle","bellDecode?.key===bellSourceKey()&&bellPreparationContextAllowed()","bellDecode?.key===bellSourceKey()&&!bellPreparationContextAllowed()"],
+  ["approved readiness lifecycle","event?.type===\"load\"&&key","event?.type!==\"load\"&&key"],
   ["approved readiness lifecycle","digest!==spec.sha","digest===spec.sha"],
   ["approved readiness lifecycle","v.videoWidth!==776","v.videoWidth!==775"],
   ["approved readiness lifecycle","v.audioTracks?.length","!v.audioTracks?.length"],
@@ -1097,7 +1099,11 @@ try {
   });
   await corruptBell.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
   await corruptBell.waitForFunction(()=>document.getElementById("temple-bell")?.dataset.bellPreparation==="unavailable");
-  assert.equal(corruptRequests.length,1,"only one generated film attempt; no cutout fallback");
+  // Exercise the actual redundant same-source load event after integrity rejection.
+  await corruptBell.evaluate(()=>{const p=document.querySelector("#shrine-plate");p.dispatchEvent(new Event("load"));p.dispatchEvent(new Event("load"));});
+  await corruptBell.waitForTimeout(350);
+  assert.equal(corruptRequests.length,1,"only one generated film attempt; no cutout fallback or duplicate-source retry");
+  assert.equal(await corruptBell.locator("#temple-bell").getAttribute("data-bell-preparation"),"unavailable");
   assert(await corruptBell.evaluate(()=>{ringOriginalBell();return !bellFilm&&!shotSaved&&getComputedStyle(bellCanvas).visibility==="hidden"&&!ring.disabled;}),"tampered film leaves original artwork and offering available");
   await corruptBell.close();
   console.log("PASS actual same-size silent film tamper rejected without cutout fallback");

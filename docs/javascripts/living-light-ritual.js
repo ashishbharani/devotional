@@ -477,8 +477,11 @@ function clearBellFilm(){
 function cancelBellPreparation(){
  const pending=bellDecode;bellDecode=null;pending?.controller.abort();
 }
+function bellPreparationContextAllowed(){
+ return bellRouteVisible()&&!bellVisualStill()&&!bellUnavailable();
+}
 function bellPreparationAllowed(){
- return bellRouteVisible()&&!bellVisualStill()&&!bellUnavailable()&&
+ return bellPreparationContextAllowed()&&
   !root.hasAttribute("data-living-arrival")&&!shrine.hasAttribute("data-light-entry");
 }
 function failBellPreparation(key){
@@ -489,7 +492,7 @@ function failBellPreparation(key){
 }
 const cinematicFilmSpecs={"video":[{"file":"bell-film.webm","size":272197,"sha":"b3cc45611d40a9ca807c27158ef6f26ae784ebfefbfa20322a43d6b8b9a056aa","mime":"video/webm; codecs=\"vp9\""},{"file":"bell-film.mp4","size":568683,"sha":"0fd746499e25c8c10e50d8a2680ea4ff83a482e82f48fd52e50c15498e571439","mime":"video/mp4; codecs=\"avc1.42C01F\""}],"mask":{"file":"bell-film-matte.png","size":21404,"sha":"6e5e5beaf9f24f8fdc6003272b3bd0c1c51bc1f0490dfa081f16ae724a83e183"}};
 async function verifiedBellAsset(source,spec,ticket){
- const stillCurrent=()=>bellDecode===ticket&&ticket.key===bellSourceKey()&&bellPreparationAllowed()&&!ticket.controller.signal.aborted;
+ const stillCurrent=()=>bellDecode===ticket&&ticket.key===bellSourceKey()&&bellPreparationContextAllowed()&&!ticket.controller.signal.aborted;
  if(!stillCurrent())throw Error("Stale bell route");
  const response=await fetch(new URL(spec.file,source),{signal:ticket.controller.signal,redirect:"error",credentials:"same-origin",cache:"force-cache"});
  if(!response.ok||!stillCurrent())throw Error("Bell film unavailable");
@@ -539,6 +542,9 @@ function syncBellPreparation(){
  if(!bellRouteVisible())stopOffscreenBell();
  syncBellMotionWatch();updateBellControl();
  if(!bellPreparationAllowed()){
+  // Same-room entry effects can briefly reappear. Keep already-authorized
+  // decoding for the exact visible source; never restart its network requests.
+  if(bellDecode?.key===bellSourceKey()&&bellPreparationContextAllowed())return;
   cancelBellPreparation();
   if(!bellRouteVisible()||bellVisualStill()){stopOriginalBell();updateBellControl();}
   return;
@@ -549,13 +555,21 @@ function syncBellPreparation(){
  cancelBellPreparation();clearBellFilm();
  const ticket={key,controller:new AbortController()};bellDecode=ticket;syncBellMotionWatch();
  Promise.resolve().then(()=>typeof plate.decode==="function"?plate.decode():undefined).then(()=>loadCinematicBell(ticket)).then(film=>{
-  if(bellDecode!==ticket||key!==bellSourceKey()||!bellPreparationAllowed()){
+  if(bellDecode!==ticket||key!==bellSourceKey()||!bellPreparationContextAllowed()){
    releaseBellFilm(film);if(bellDecode===ticket){bellDecode=null;syncBellPreparation();}return;
   }
   bellDecode=null;bellFilm=film;bellReadyKey=key;updateBellControl();
  }).catch(()=>{if(bellDecode===ticket)failBellPreparation(key);});
 }
-function invalidateBellSource(){
+function invalidateBellSource(event){
+ const key=bellSourceKey();
+ // A real load may be delivered after decode/fetch has already begun. A
+ // duplicate load of the same exact source neither revokes the active ticket
+ // nor clears its failed-integrity quarantine. Actual attribute changes and
+ // errors still invalidate immediately, even before currentSrc updates.
+ if(event?.type==="load"&&key&&(bellDecode?.key===key||bellReadyKey===key||bellFailure===bellNativeURL())){
+  syncBellPreparation();return;
+ }
  cancelBellPreparation();clearBellFilm();bellFailure=null;stopOriginalBell();syncBellPreparation();
 }
 new MutationObserver(syncBellPreparation).observe(root,{attributeFilter:["data-room-active","data-living-arrival","data-still"]});
