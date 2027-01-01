@@ -29,7 +29,7 @@ assert not metadata_findings(pack)
 index,assets=rt.collect(books);key="assets/reader-translations/aitareya-upanishad/en.json"
 assert json.loads(assets[key])==pack
 assert index["books"]["aitareya-upanishad"]["languages"]["en"]["reviewedPassages"]==21
-assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1526
+assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1535
 assert coverage_for_book(book,pages(book))["state"]=="unavailable"
 pg=pages(book);body="".join(render(book,p,pg,{"en":pack}) for p in pg)
 assert body.count("Max Müller, 1879 · historical English translation")==42
@@ -82,4 +82,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Aitareya: 21 approved historical parallels, 12 holds and 10 ancillary units, corrected typography, 12 tamper cases, disabled gate, both render modes, 1526 reviewed English passages, 35 editions.")
+print("PASS Aitareya: 21 approved historical parallels, 12 holds and 10 ancillary units, corrected typography, 12 tamper cases, disabled gate, both render modes, 1535 reviewed English passages, 35 editions.")
