@@ -8,7 +8,7 @@
     "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
     "reviewedOn": "2027-01-01",
     "evidence": "https://archive.org/download/india.history.resource.90109/90109.pdf",
-    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and fifty-one additional exact headings on 31 December 2026 (five, ten, thirteen, seven, six, four, two and four in eight separately approved batches), and twenty-eight additional exact headings on 1 January 2027 (eight, seven and thirteen in three separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
+    "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part I, Oxford: Clarendon Press, 1890. Historical translation; the original 1890 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Canonical GRETIL Sanskrit text, CC BY-NC-SA 4.0, and its attribution are unchanged. Owner approved six exact numbered historical translation headings on 30 December 2026 and fifty-one additional exact headings on 31 December 2026 (five, ten, thirteen, seven, six, four, two and four in eight separately approved batches), and thirty-eight additional exact headings on 1 January 2027 (eight, seven, thirteen and ten in four separately approved batches), with edition notes. Numbering differs between editions; no independent scholarly or manuscript certification and no audio added."
   },
   "edition": {
     "kind": "historical-english-translation",
@@ -16,17 +16,17 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original print-page images checked for all eighty-five headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the eighty-five approved numbered heading bodies included.",
+    "sourceWitness": "Exact original print-page images checked for all ninety-five headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Only the ninety-five approved numbered heading bodies included.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 145,
-    "reviewedPassages": 85,
-    "heldNumberedPassages": 60,
-    "outsideScopePassages": 400,
-    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text. The small raised irregular ink fleck after eternity in printed 1.3.29 is not a lexical mark; physical spacing is normalized to match the same-edition secondary witness. Canonical 1.3.34–35 and 1.3.38–39 are each combined into one printed heading (respectively print 1.3.35 and 1.3.38); neither is split, duplicated, or assembled as separate historical passages. Canonical 1.3.40–44 correspond to print 1.3.39–43. In fourth-pāda headings 1.4.8–9 and 1.4.12, historical print ĝ/j and nk/ñk conventions normalize to the same-edition secondary witness (ajâ, pañkajanâh); both page fragments of 1.4.4 and 1.4.8 checked. Fourth-pāda canonical 1.4.26–27 share a single printed heading 1.4.26 and are not split, duplicated, or assembled. Canonical 1.4.28–29 correspond to printed 1.4.27–28. Heading 1.4.18 spans pp. 272–273; page marker excluded and historical italic Gaimini normalized to same-edition secondary Jaimini. In second-adhyāya first-pāda canonical 2.1.11–12 share the single printed heading 2.1.11 and canonical 2.1.18 spans two independently numbered printed headings 2.1.17 and 2.1.18; none is split, duplicated, or assembled. Canonical 2.1.13–17 correspond to print 2.1.12–16, and 2.1.19–20 realign with print 2.1.19–20. Heading 2.1.8 spans pp. 309–310, page marker excluded. The printed historical Smṛiti typography in 2.1.1 and 2.1.3 is normalized as same-edition secondary Smritis and Smriti; printed ṅ in 2.1.10 is normalized from the secondary @n convention. The irregular ink fleck in 2.1.20 is not part of the heading."
+    "reviewedScopePassages": 161,
+    "reviewedPassages": 95,
+    "heldNumberedPassages": 66,
+    "outsideScopePassages": 384,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text. The small raised irregular ink fleck after eternity in printed 1.3.29 is not a lexical mark; physical spacing is normalized to match the same-edition secondary witness. Canonical 1.3.34–35 and 1.3.38–39 are each combined into one printed heading (respectively print 1.3.35 and 1.3.38); neither is split, duplicated, or assembled as separate historical passages. Canonical 1.3.40–44 correspond to print 1.3.39–43. In fourth-pāda headings 1.4.8–9 and 1.4.12, historical print ĝ/j and nk/ñk conventions normalize to the same-edition secondary witness (ajâ, pañkajanâh); both page fragments of 1.4.4 and 1.4.8 checked. Fourth-pāda canonical 1.4.26–27 share a single printed heading 1.4.26 and are not split, duplicated, or assembled. Canonical 1.4.28–29 correspond to printed 1.4.27–28. Heading 1.4.18 spans pp. 272–273; page marker excluded and historical italic Gaimini normalized to same-edition secondary Jaimini. In second-adhyāya first-pāda canonical 2.1.11–12 share the single printed heading 2.1.11 and canonical 2.1.18 spans two independently numbered printed headings 2.1.17 and 2.1.18; none is split, duplicated, or assembled. Canonical 2.1.13–17 correspond to print 2.1.12–16, and 2.1.19–20 realign with print 2.1.19–20. Heading 2.1.8 spans pp. 309–310, page marker excluded. The printed historical Smṛiti typography in 2.1.1 and 2.1.3 is normalized as same-edition secondary Smritis and Smriti; printed ṅ in 2.1.10 is normalized from the secondary @n convention. The irregular ink fleck in 2.1.20 is not part of the heading. In second-adhyāya first-pāda, canonical 2.1.35 spans two independently numbered printed headings 2.1.35 and 2.1.36 and remains original-only; canonical 2.1.36 maps printed 2.1.37. The separately identified 2.1.10 and 2.1.29 retain distinct historical headings even though their canonical Sanskrit is the same."
   },
   "translations": {
     "brahma-sutra-1-2-2": {
@@ -1230,6 +1230,146 @@
       ],
       "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=472",
       "editionNote": "Canonical 2.1.20; Thibaut’s numbered print 2.1.20, p. 342. Explicit prāṇa etc analogy. Irregular ink fleck after And visible in print, no corresponding footnote or secondary character; normalized to same-edition secondary heading. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-23": {
+      "sourceSha256": "e05581b6423ed86b6f5f1f767fab96ec24ce0e77ccbbb40668a9c340ac58f656",
+      "text": "And because the case is analogous to that of stones, &c. (the objections raised) cannot be established.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-23",
+      "historicalTextSha256": "e655b5c404a861ed2dd665ec22d341486fa337937f6223e2479be31e1a54aabf",
+      "printedPages": [
+        345
+      ],
+      "sourceLeaves": [
+        475
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=475",
+      "editionNote": "Canonical 2.1.23; Thibaut’s numbered print 2.1.23, p. 345. Root stones analogy and nonestablishment explicit; objection referent supplied in parentheses. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-24": {
+      "sourceSha256": "aa41a60857eb50df9a50022a93ca631075dc105670047c95898c55d83af20c62",
+      "text": "If you object on the ground of the observation of the employment (of instruments); (we say), No; because as milk (transforms itself, so Brahman does).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-24",
+      "historicalTextSha256": "9e91cbbba226add826e5bf66addce6832aca12fc1d59ee8ea1d543f969601e18",
+      "printedPages": [
+        346
+      ],
+      "sourceLeaves": [
+        476
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=476",
+      "editionNote": "Canonical 2.1.24; Thibaut’s numbered print 2.1.24, p. 346. Objection to means, explicit rejection, and milk analogy; historical parentheses supply instruments and transformation referents. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-25": {
+      "sourceSha256": "3415d1599b358652879aaf6e088d8343959cca08386ccc1acdea4a58867169dd",
+      "text": "And (the case of Brahman is) like that of gods and other beings in ordinary experience.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-25",
+      "historicalTextSha256": "2c636e998fa4fcc551a353fa1e4bfcad277e4312b6e3a55950817f2afd8aa05f",
+      "printedPages": [
+        347
+      ],
+      "sourceLeaves": [
+        477
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=477",
+      "editionNote": "Canonical 2.1.25; Thibaut’s numbered print 2.1.25, p. 347. Direct analogy gods and others in ordinary experience; Brahman supplied historically in parentheses. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-26": {
+      "sourceSha256": "fda98cbae6cabfd7bc83fc2626db3762915a2569c7d38bcb25d219779d8cb87c",
+      "text": "Either the consequence of the entire (Brahman undergoing change) has to be accepted, or else a violation of the texts declaring Brahman to be without parts.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-26",
+      "historicalTextSha256": "b89fa52a2778463736681114758d82828711d3103718bc090c2d657086d20098",
+      "printedPages": [
+        349
+      ],
+      "sourceLeaves": [
+        479
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=479",
+      "editionNote": "Canonical 2.1.26; Thibaut’s numbered print 2.1.26, p. 349. Explicit dilemma entirety versus scriptural partlessness; preserve historical objection rather than represent author's final conclusion. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-27": {
+      "sourceSha256": "e76921460ffcfba078a028427a69a6b41cd961f0b9164b3adb94af0adfaa9ba5",
+      "text": "But (this is not so), on account of scriptural passages, and on account of (Brahman) resting on Scripture (only).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-27",
+      "historicalTextSha256": "6de720b2dfe1703418c9aa5ce19ee29838978ce9e01c8957fedbda68b1d1f813",
+      "printedPages": [
+        350
+      ],
+      "sourceLeaves": [
+        480
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=480",
+      "editionNote": "Canonical 2.1.27; Thibaut’s numbered print 2.1.27, p. 350. Root scriptural basis and contrast explicit, historical referent and explanatory only remain in parentheses. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-29": {
+      "sourceSha256": "527dadcdb30631bc772c8577a242c8f71861da11fbb3b73f819502810acf4bb4",
+      "text": "And because the objection (raised against our view) lies against his (the opponent's) view likewise.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-29",
+      "historicalTextSha256": "78f39e9566e0fb388dc2e8d8fc740738f2e41f64f73cebe8591a354a9ecd36a6",
+      "printedPages": [
+        353
+      ],
+      "sourceLeaves": [
+        483
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=483",
+      "editionNote": "Canonical 2.1.29; Thibaut’s numbered print 2.1.29, p. 353. Direct defect in one's own side; historical contextual parentheses; same canonical text as 2.1.10 but distinct canonical ID and distinct exact historical heading, do not merge. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-30": {
+      "sourceSha256": "72889bb6e073b1d5966722ccd54878fb92e126bc75a35cb1e62a96962897c2ad",
+      "text": "And (the highest divinity is) endowed with all (powers) because that is seen (from Scripture).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-30",
+      "historicalTextSha256": "f0b7c72fbc150fb45186150803bfb93e459772d40e1e82d96ac864226a27f6ef",
+      "printedPages": [
+        354
+      ],
+      "sourceLeaves": [
+        484
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=484",
+      "editionNote": "Canonical 2.1.30; Thibaut’s numbered print 2.1.30, p. 354. Root all-endowed and observation; referents identified in historical parentheses. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-31": {
+      "sourceSha256": "11b570c962c231f80d93a8dfc45cf0b566ab2616bf5814b4e2df106d14ed9b35",
+      "text": "If it be said that (Brahman is devoid of powers) on account of the absence of organs; (we reply that) this has been explained (before).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-31",
+      "historicalTextSha256": "4bfccd592bd3a70a6df6aa290382d87477b11abad3f33c8d851981151d409df3",
+      "printedPages": [
+        355
+      ],
+      "sourceLeaves": [
+        485
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=485",
+      "editionNote": "Canonical 2.1.31; Thibaut’s numbered print 2.1.31, p. 355. Direct objection absence of organs and prior explanation; parenthetical referents retained. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-33": {
+      "sourceSha256": "ec0ef648b8f9d5c9cd1f0de99e7bd41af8f11411962ce3e43d3f397c4b899605",
+      "text": "But (Brahman's creative activity) is mere sport, such as we see in ordinary life.",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-33",
+      "historicalTextSha256": "86b1ab61ab8815dfb827a8a2c3d4d44730e62867d2c03e3345b488e190322e94",
+      "printedPages": [
+        356
+      ],
+      "sourceLeaves": [
+        486
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=486",
+      "editionNote": "Canonical 2.1.33; Thibaut’s numbered print 2.1.33, p. 356. Root līlā alone and ordinary analogy; creative activity supplied in parentheses, historical sport term maintained rather than modernize. Historical Thibaut edition, not independent scholarly or manuscript certification."
+    },
+    "brahma-sutra-2-1-36": {
+      "sourceSha256": "6b6ee8a9ff0fc2b57dad89398e43686f4269ecaa2d139b27722ef841f611ffb9",
+      "text": "And because all the qualities (required in the cause of the world) are present (in Brahman).",
+      "historicalPassageId": "brahma-sutra-thibaut-1890-2-1-37",
+      "historicalTextSha256": "33c800bf79781aa2d1319c80c2fc8778e455a7c83caf5dddfb981104e792c0b3",
+      "printedPages": [
+        361
+      ],
+      "sourceLeaves": [
+        491
+      ],
+      "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf#page=491",
+      "editionNote": "Canonical 2.1.36; Thibaut’s numbered print 2.1.37, p. 361. Root all attributes being possible explicit; historical parentheticals clarify context; canonical 2.1.36 corresponds to print 2.1.37 after canonical35 spans separate print35–36. Historical Thibaut edition, not independent scholarly or manuscript certification."
     }
   },
   "heldPassages": {
@@ -1292,6 +1432,12 @@
     "brahma-sutra-2-1-12": "Canonical 2.1.11 and 2.1.12 share a single printed 2.1.11 heading (p. 314). Conditional alternative reasoning/non-release belongs within the combined heading; do not split or duplicate. Hold for contextual review. No parallel text supplied.",
     "brahma-sutra-2-1-14": "Canonical 2.1.14; printed 2.1.13, p. 318. Historical parenthetical reciprocal passing of objects/enjoyer is a substantive expansion. Hold for contextual review. No parallel text supplied.",
     "brahma-sutra-2-1-15": "Canonical 2.1.15; printed 2.1.14, p. 320. Historical rendering of ārambhaṇa as origin and cause/effect identification requires deeper lexical review. No parallel text supplied.",
-    "brahma-sutra-2-1-18": "Single canonical 2.1.18 spans two independently numbered printed headings 2.1.17 (pp. 332–333) and 2.1.18 (p. 334). Do not assemble or split canonical text. Hold for contextual review. No parallel text supplied."
+    "brahma-sutra-2-1-18": "Single canonical 2.1.18 spans two independently numbered printed headings 2.1.17 (pp. 332–333) and 2.1.18 (p. 334). Do not assemble or split canonical text. Hold for contextual review. No parallel text supplied.",
+    "brahma-sutra-2-1-21": "Canonical 2.1.21; Print 2.1.21, p343, leaf473. Historical specific individual-soul non-difference and Brahman identification materially contextual; hold. No parallel text supplied.",
+    "brahma-sutra-2-1-22": "Canonical 2.1.22; Print 2.1.22, p344, leaf474. Historical separate Brahman creator and extensive supplied referents require doctrinal/context review. No parallel text supplied.",
+    "brahma-sutra-2-1-28": "Canonical 2.1.28; Print 2.1.28, p352, leaf482. Historical supplied creations in gods and footnote marker (print superscript1, secondary embeds 305); contextual ambiguity, hold. No parallel text supplied.",
+    "brahma-sutra-2-1-32": "Canonical 2.1.32; Print 2.1.32, p356, leaf486. Historical parenthetical denial of Brahman being creator materially contextual doctrinal objection, not standalone assertion; hold. No parallel text supplied.",
+    "brahma-sutra-2-1-34": "Canonical 2.1.34; Print 2.1.34, pp357–358, leaves487–488. Both fragments visually checked. Historical parenthetical merit/demerit interpretation of dependence materially contextual; hold. No parallel text supplied.",
+    "brahma-sutra-2-1-35": "Canonical 2.1.35; Print 2.1.35 p359 leaf489, and 2.1.36 p360 leaf490, separately numbered independent headings. One canonical 2.1.35 combines their root clauses; do not assemble or split. Hold. No parallel text supplied."
   }
 }
