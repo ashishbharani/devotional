@@ -106,9 +106,14 @@ try {
 
     const other = await context.newPage();
     await other.goto(base + manas);
+    await bookmarkedLinks.nth(1).focus();
+    assert(await bookmarkedLinks.nth(1).evaluate(el => document.activeElement === el));
     await other.getByRole('button', {name: 'Remove bookmark', exact: true}).click();
     await page.getByText('1 Reader bookmark.', {exact: true}).waitFor();
     assert.equal(await bookmarkedLinks.count(), 1);
+    assert.deepEqual(await bookmarkedLinks.evaluateAll(links => links.map(a => a.href)), [base + gita]);
+    const bookmarkHeading = shelf.getByRole('heading', {name: 'Reader bookmarks', exact: true});
+    assert(await bookmarkHeading.evaluate(el => document.activeElement === el), 'Cross-tab removal returns focus to the bookmark section');
     await shelf.getByRole('link', {name: 'Evening reading', exact: true}).click();
     await page.waitForURL(url => url.pathname.endsWith('/journeys/') && url.hash.startsWith('#routine='));
     assert.equal(await page.getByRole('textbox', {name: 'Routine name'}).inputValue(), 'Evening reading');

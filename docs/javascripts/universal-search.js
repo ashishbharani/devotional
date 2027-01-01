@@ -3,6 +3,23 @@
   'use strict';
   const script = document.currentScript;
   const base = new URL('../', script.src);
+
+  // Match the same published catalogue-location contract as Favourites.
+  function catalogueHref(value, base) {
+    const fallback = new URL("find/", base).href;
+    try {
+      const url = new URL(value, base);
+      if (url.origin !== base.origin || url.protocol !== base.protocol ||
+          url.username || url.password || url.search || !url.pathname.startsWith(base.pathname)) return fallback;
+      const path = url.pathname.slice(base.pathname.length);
+      // Published catalogue directories, their legacy index.html links and
+      // numbered parts. No encoded path separators, sibling apps or redirects.
+      if (!/^categories\/[a-z0-9-]+(?:\/[a-z0-9-]+(?:\/part-[1-9]\d*)?)?(?:\/(?:index\.html)?)?$/i.test(path)) return fallback;
+      if (url.hash && !/^[a-z0-9_-]+$/i.test(decodeURIComponent(url.hash.slice(1)))) return fallback;
+      return url.href;
+    } catch (_) { return fallback; }
+  }
+
   let loading, worker, serial = 0;
   const pending = new Map();
   function stopWorker(error) {
@@ -131,7 +148,7 @@
           for (const hit of result.hits.slice(0, 5)) {
             const work = service.compact.works[hit.index], place = service.compact.places[work[5]];
             const a = document.createElement('a');
-            a.href = new URL(place[0], base).href;
+            a.href = catalogueHref(place[0], base);
             if (hit.titleSpellingRecovery) {
               const label = document.createElement('span');
               label.textContent = 'Possible work-title match (one-letter spelling difference; review title)';

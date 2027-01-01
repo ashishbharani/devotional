@@ -61,6 +61,15 @@
       const run = ++bookmarkRun;
       const list = get('[data-shelf-bookmarks]');
       const status = get('[data-shelf-bookmark-status]');
+      // A cross-tab change can remove the active link while its replacement
+      // is being resolved. Keep focus in this section, without preserving stale data.
+      const focused = document.activeElement;
+      const heading = status.previousElementSibling;
+      const restore = focused?.matches('a') && list.contains(focused) ? focused.href : null;
+      if (restore && heading?.matches('h2')) {
+        heading.tabIndex = -1;
+        heading.focus();
+      }
       list.replaceChildren();
       try {
         const raw = localStorage.getItem(readerKey);
@@ -83,6 +92,9 @@
           return item(label, url.href);
         });
         rows.forEach(row => list.append(row));
+        if (restore && document.activeElement === heading) {
+          [...list.querySelectorAll('a')].find(link => link.href === restore)?.focus();
+        }
         status.textContent = `${ids.length} Reader ${ids.length === 1 ? 'bookmark' : 'bookmarks'}.`;
       } catch (_) {
         if (!signal.aborted && bookmarkRun === run) status.textContent = 'Reader bookmarks or passage links are unavailable. Try again when connected.';
