@@ -71,6 +71,52 @@ class NonaudioExportTests(unittest.TestCase):
                     m.selection(manifest)
         self.assertEqual(self.opens, [])
 
+    def test_exact_silent_video_metadata_only_allowlist(self):
+        manifest = fixture()
+        manifest["files"].update({p: dict(v) for p, v in m.VERIFIED_SILENT_VIDEO.items()})
+        included, _ = m.selection(manifest)
+        self.assertEqual(set(included), set(BODY) | set(m.VERIFIED_SILENT_VIDEO))
+        for name, pinned in m.VERIFIED_SILENT_VIDEO.items():
+            for changes in ({"sha256": "d" * 64}, {"size": pinned["size"] + 1}):
+                with self.subTest(name=name, changes=changes):
+                    manifest["files"][name] = {**pinned, **changes}
+                    with self.assertRaises(ValueError):
+                        m.selection(manifest)
+                    manifest["files"][name] = dict(pinned)
+            del manifest["files"][name]
+            with self.assertRaises(ValueError):
+                m.selection(manifest)
+            manifest["files"][name] = dict(pinned)
+        self.assertEqual(self.opens, [])
+
+    def test_silent_video_archive_hash_and_no_media_bypass(self):
+        synthetic = {name: b"synthetic inert video fixture " + bytes([i])
+                     for i, name in enumerate(m.VERIFIED_SILENT_VIDEO)}
+        pins = {name: info(data) for name, data in synthetic.items()}
+        manifest = fixture()
+        manifest["files"].update(pins)
+        with patch.object(m, "VERIFIED_SILENT_VIDEO", pins):
+            included, large = m.selection(manifest)
+            def source(name):
+                self.opens.append(name)
+                return io.BytesIO(synthetic[name] if name in synthetic else BODY[name])
+            out = io.BytesIO()
+            m.write_archive(out, manifest["dirs"], included, large, source)
+            self.assertEqual(m.verify_archive(io.BytesIO(out.getvalue()), manifest["dirs"], included), len(included))
+            self.assertEqual(set(self.opens), set(BODY) | set(synthetic))
+            name = next(iter(synthetic))
+            tamper = {p: dict(v) for p, v in included.items()}
+            tamper[name]["sha256"] = "b" * 64
+            with self.assertRaises(ValueError):
+                m.verify_archive(io.BytesIO(out.getvalue()), manifest["dirs"], tamper)
+            with self.assertRaises(ValueError):
+                m.write_archive(io.BytesIO(), manifest["dirs"], tamper, large, source)
+            def corrupted(name):
+                data = synthetic[name] if name in synthetic else BODY[name]
+                return io.BytesIO(bytes([data[0] ^ 1]) + data[1:] if name in synthetic else data)
+            with self.assertRaises(ValueError):
+                m.write_archive(io.BytesIO(), manifest["dirs"], included, large, corrupted)
+
     def test_missing_expected_audio_metadata_refused(self):
         self.manifest["files"].pop(next(iter(m.BLOCKED_AUDIO)))
         with self.assertRaises(ValueError):
