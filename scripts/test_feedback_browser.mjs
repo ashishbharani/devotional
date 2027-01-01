@@ -31,7 +31,7 @@ const errors = [];
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: "block", reducedMotion: "reduce" });
 const page = await context.newPage();
 page.on("pageerror", (error) => errors.push(error.message));
-let mode = "success", requests = [], release;
+let mode = "success", requests = [], release, receiptBody;
 await context.route("**/javascripts/feedback.js", async (route) => {
   const source = await readFile(path.join(root, "docs/javascripts/feedback.js"), "utf8");
   await route.fulfill({ contentType: "text/javascript", body: source.replace(/const FEEDBACK_ENDPOINT = "[^"]*";/, 'const FEEDBACK_ENDPOINT = "https://feedback.test/submit";') });
@@ -40,7 +40,7 @@ await context.route("https://feedback.test/submit", async (route) => {
   requests.push({ headers: route.request().headers(), body: route.request().postData() });
   if (mode === "hold") await new Promise((resolve) => { release = resolve; });
   if (mode === "network") return route.abort("failed");
-  await route.fulfill({ status: mode === "failure" ? 422 : 200, contentType: "application/json", body: mode === "failure" ? '{"errors":[{"message":"<script>bad</script>"}]}' : '{"ok":true}' });
+  await route.fulfill({ status: mode === "failure" ? 422 : 200, contentType: "application/json", body: mode === "failure" ? '{"errors":[{"message":"<script>bad</script>"}]}' : mode === "receipt" ? receiptBody : '{"ok":true}' });
 });
 const dialog = page.getByRole("dialog", { name: "Help Improve the Divine Hindu Cosmos", exact: true });
 const floating = page.getByRole("button", { name: "💡 Suggestion / Report Issue", exact: true });
@@ -130,6 +130,36 @@ try {
   mode = "network"; await send.click(); await page.waitForFunction(() => !document.querySelector("dialog form").hasAttribute("aria-busy"));
   assert.equal(await send.isEnabled(), true); await close();
   passed("provider failure/network failure retain text and permit retry; response/input never injected as HTML");
+
+  // Intercept all responses at the synthetic endpoint; no real report is sent.
+  mode = "receipt"; await open();
+  const retainedMessage = "Synthetic ambiguous receipt draft", retainedName = "Synthetic Name", retainedEmail = "fixture@example.test";
+  const nameField = page.getByLabel("Name (optional)"), emailField = page.getByLabel("Email (optional)");
+  await message.fill(retainedMessage); await nameField.fill(retainedName); await emailField.fill(retainedEmail);
+  for (const body of ['{}', '[]', '{"status":"queued"}', '{"ok":null}', '{"ok":"true"}',
+    '{"next":""}', '{"next":"   "}', '{"next":42}', '{"ok":false,"next":"/thanks"}',
+    '{"ok":true,"error":"blocked"}', '{"ok":true,"errors":[{"message":"blocked"}]}', 'null', '<html>challenge</html>']) {
+    receiptBody = body; const before = requests.length;
+    await send.click();
+    await page.waitForFunction(() => !document.querySelector("dialog form").hasAttribute("aria-busy") &&
+      document.querySelector("[data-feedback-status]").classList.contains("is-error"));
+    assert.equal(requests.length, before + 1, body);
+    assert.match(await page.locator("[data-feedback-status]").innerText(), /could not confirm receipt/);
+    assert.equal(await message.inputValue(), retainedMessage, body);
+    assert.equal(await nameField.inputValue(), retainedName, body);
+    assert.equal(await emailField.inputValue(), retainedEmail, body);
+    assert.equal(await send.isEnabled(), true, body);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("abp-feedback-last-success")), null, body);
+  }
+  const beforeReceiptURL = page.url();
+  receiptBody = '{"next":"/thanks"}'; await send.click();
+  await page.getByText("🙏 Thank you. Your feedback has been received.", { exact: true }).waitFor();
+  assert.equal(await message.inputValue(), "");
+  assert.equal(await nameField.inputValue(), ""); assert.equal(await emailField.inputValue(), "");
+  assert.equal(page.url(), beforeReceiptURL, "provider next is never followed");
+  assert.ok(await page.evaluate(() => Number(sessionStorage.getItem("abp-feedback-last-success")) > 0));
+  await close(); await page.evaluate(() => sessionStorage.removeItem("abp-feedback-last-success")); await page.reload();
+  passed("only positive provider acknowledgement clears the draft and activates cooldown; ambiguous JSON retains all fields");
 
   mode = "hold"; await open(); await message.fill("Duplicate-click test");
   const beforeRequests = requests.length; await send.click();

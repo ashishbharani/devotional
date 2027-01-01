@@ -29,7 +29,10 @@ Submission limits and account retention policies are controlled by the provider.
 The form sends `POST` multipart `FormData` with `Accept: application/json`.
 Do not set a multipart Content-Type manually: the browser supplies the boundary.
 The receiving service must support HTTPS, browser cross-origin POST, and JSON
-acknowledgements with a successful HTTP status (no `error`/`errors` or `ok:false`).
+acknowledgements with a successful HTTP status, no `error`/`errors`, and a
+positive `ok: true` or (when `ok` is absent) a non-empty string `next` as used by
+Formspree's [official response contract](https://github.com/formspree/formspree-js/blob/main/packages/formspree-core/src/submission.ts).
+The client never navigates to `next`. Empty objects, arrays, ambiguous JSON,
 HTML challenge/login responses and redirects are rejected, not treated as receipt.
 Cookies and the browser Referer are not sent. A 20-second timeout prevents a
 permanently disabled sending button; a failed request retains the message.
