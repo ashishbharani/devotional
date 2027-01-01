@@ -16,17 +16,17 @@
     "year": 1890,
     "sourceURL": "https://archive.org/download/india.history.resource.90109/90109.pdf",
     "sourcePDFSha256": "591e88df878c6e3f2b8cfb50d459159de868252e503ea9d3b053f603c6f95462",
-    "sourceWitness": "Exact original Part I (1890) print-page images checked for all one hundred and eighteen Part I headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Thirty-nine separately sourced Part II (1896) headings carry individual review-cohort attribution in third- and fourth-pāda cohorts. The Part I evidence and its approved headings remain unchanged.",
+    "sourceWitness": "Exact original Part I (1890) print-page images checked for all one hundred and eighteen Part I headings; same-edition electronic transcription used as a secondary lexical witness, not an independent physical print. Forty-eight separately sourced Part II (1896) headings carry individual review-cohort attribution for Adhyāya 2, Pādas 3–4 and Adhyāya 3, Pāda 1. The Part I evidence and its approved headings remain unchanged.",
     "secondarySourceURL": "https://www.gutenberg.org/files/16295/16295-h/16295-h.htm",
     "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
     "sanskritEdition": "CC BY-NC-SA 4.0; Sansknet Project and Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen",
     "sanskritSourceURL": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bAdarAyaNa-brahmasUtra.htm",
     "numberedPassages": 545,
-    "reviewedScopePassages": 274,
-    "reviewedPassages": 157,
-    "heldNumberedPassages": 117,
-    "outsideScopePassages": 271,
-    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text. The small raised irregular ink fleck after eternity in printed 1.3.29 is not a lexical mark; physical spacing is normalized to match the same-edition secondary witness. Canonical 1.3.34–35 and 1.3.38–39 are each combined into one printed heading (respectively print 1.3.35 and 1.3.38); neither is split, duplicated, or assembled as separate historical passages. Canonical 1.3.40–44 correspond to print 1.3.39–43. In fourth-pāda headings 1.4.8–9 and 1.4.12, historical print ĝ/j and nk/ñk conventions normalize to the same-edition secondary witness (ajâ, pañkajanâh); both page fragments of 1.4.4 and 1.4.8 checked. Fourth-pāda canonical 1.4.26–27 share a single printed heading 1.4.26 and are not split, duplicated, or assembled. Canonical 1.4.28–29 correspond to printed 1.4.27–28. Heading 1.4.18 spans pp. 272–273; page marker excluded and historical italic Gaimini normalized to same-edition secondary Jaimini. In second-adhyāya first-pāda canonical 2.1.11–12 share the single printed heading 2.1.11 and canonical 2.1.18 spans two independently numbered printed headings 2.1.17 and 2.1.18; none is split, duplicated, or assembled. Canonical 2.1.13–17 correspond to print 2.1.12–16, and 2.1.19–20 realign with print 2.1.19–20. Heading 2.1.8 spans pp. 309–310, page marker excluded. The printed historical Smṛiti typography in 2.1.1 and 2.1.3 is normalized as same-edition secondary Smritis and Smriti; printed ṅ in 2.1.10 is normalized from the secondary @n convention. The irregular ink fleck in 2.1.20 is not part of the heading. In second-adhyāya first-pāda, canonical 2.1.35 spans two independently numbered printed headings 2.1.35 and 2.1.36 and remains original-only; canonical 2.1.36 maps printed 2.1.37. The separately identified 2.1.10 and 2.1.29 retain distinct historical headings even though their canonical Sanskrit is the same. In second-adhyāya second-pāda canonical 2.2.1 spans independently numbered print 2.2.1 and 2.2.2; both remain original-only and are not assembled. Canonical 2.2.8 maps print 2.2.6 before printed 2.2.7–9 and is held for edition-dependent antecedent. Independently printed 2.2.31 and 2.2.38 have no standalone counterpart in this canonical second pāda and are not imported. Canonical 2.2.15 and 2.2.22 have identical Sanskrit but retain distinct historical headings. Physical semicolon after cause in print 2.2.21 (canonical 2.2.20) retained rather than the secondary colon. Historical italic-letter typography flattened to same-edition electronic plain text; printed ṅ normalized from the secondary @n convention and irregular ink flecks in print 2.2.17 and 2.2.27 are not lexical. This dialectical historical edition is not a universal modern doctrinal verdict on other traditions. The separately sourced third-pāda Part II (1896) cohort has its own exact PDF, historical numbering, leaf offset and displayed attribution. Canonical 2.3.3 spans independently printed 2.3.3 and 2.3.4; canonical 2.3.5 and 2.3.6 share single printed 2.3.6; canonical 2.3.12 and 2.3.13 share single printed 2.3.12; canonical 2.3.27 spans independent printed 2.3.26 and 2.3.27; canonical 2.3.34 spans independent headings printed 2.3.34 and 2.3.35 in differing clause order. All these canonical IDs remain original-only, with no split, duplication, assembly or silent renumbering. Part II heading bodies transcribed directly from printed page images, preserving historical words and parentheses, normalizing whitespace, line-wrap hyphens and original type; printed italic ri in Smriti/Smritis normalized to plain text. The 1896 historical dialectical edition is not a modern universal doctrinal verdict. Fourth-pāda canonical 2.4.2 combines printed 2.4.2–3, canonical 2.4.13 combines printed 2.4.14–15, and canonical 2.4.16 combines printed 2.4.18–19; all remain original-only and are not assembled. The repeated closing canonical 2.4.19 is not reconstructed from print 2.4.22. Fourth-pāda headings use the same original 1896 volume, offset eleven leaves, separate review cohort; historical line-wrap hyphens and italics are normalized, including ṇ. Historical cosmology is not a contemporary scientific or medical assertion."
+    "reviewedScopePassages": 289,
+    "reviewedPassages": 166,
+    "heldNumberedPassages": 123,
+    "outsideScopePassages": 256,
+    "typographyNote": "Historical heading text with original parentheses preserved; physical line wraps, spaces and Unicode typography normalized. Historical translation represents the Śaṅkara commentarial tradition, not a literal standalone rendering or the only possible interpretive school. The canonical 1.1.9 and 1.2.16 numbering gaps and the canonical 1.3.3 split across printed headings 1.3.3–4 are not silently reindexed or assembled. The visible print dot after Upanishads in 1.1.5 is retained; the same-edition electronic transcription omits it. Headings spanning two printed pages retain both printed page numbers and source leaves; footnote reference and page markers are excluded from heading text. The small raised irregular ink fleck after eternity in printed 1.3.29 is not a lexical mark; physical spacing is normalized to match the same-edition secondary witness. Canonical 1.3.34–35 and 1.3.38–39 are each combined into one printed heading (respectively print 1.3.35 and 1.3.38); neither is split, duplicated, or assembled as separate historical passages. Canonical 1.3.40–44 correspond to print 1.3.39–43. In fourth-pāda headings 1.4.8–9 and 1.4.12, historical print ĝ/j and nk/ñk conventions normalize to the same-edition secondary witness (ajâ, pañkajanâh); both page fragments of 1.4.4 and 1.4.8 checked. Fourth-pāda canonical 1.4.26–27 share a single printed heading 1.4.26 and are not split, duplicated, or assembled. Canonical 1.4.28–29 correspond to printed 1.4.27–28. Heading 1.4.18 spans pp. 272–273; page marker excluded and historical italic Gaimini normalized to same-edition secondary Jaimini. In second-adhyāya first-pāda canonical 2.1.11–12 share the single printed heading 2.1.11 and canonical 2.1.18 spans two independently numbered printed headings 2.1.17 and 2.1.18; none is split, duplicated, or assembled. Canonical 2.1.13–17 correspond to print 2.1.12–16, and 2.1.19–20 realign with print 2.1.19–20. Heading 2.1.8 spans pp. 309–310, page marker excluded. The printed historical Smṛiti typography in 2.1.1 and 2.1.3 is normalized as same-edition secondary Smritis and Smriti; printed ṅ in 2.1.10 is normalized from the secondary @n convention. The irregular ink fleck in 2.1.20 is not part of the heading. In second-adhyāya first-pāda, canonical 2.1.35 spans two independently numbered printed headings 2.1.35 and 2.1.36 and remains original-only; canonical 2.1.36 maps printed 2.1.37. The separately identified 2.1.10 and 2.1.29 retain distinct historical headings even though their canonical Sanskrit is the same. In second-adhyāya second-pāda canonical 2.2.1 spans independently numbered print 2.2.1 and 2.2.2; both remain original-only and are not assembled. Canonical 2.2.8 maps print 2.2.6 before printed 2.2.7–9 and is held for edition-dependent antecedent. Independently printed 2.2.31 and 2.2.38 have no standalone counterpart in this canonical second pāda and are not imported. Canonical 2.2.15 and 2.2.22 have identical Sanskrit but retain distinct historical headings. Physical semicolon after cause in print 2.2.21 (canonical 2.2.20) retained rather than the secondary colon. Historical italic-letter typography flattened to same-edition electronic plain text; printed ṅ normalized from the secondary @n convention and irregular ink flecks in print 2.2.17 and 2.2.27 are not lexical. This dialectical historical edition is not a universal modern doctrinal verdict on other traditions. The separately sourced third-pāda Part II (1896) cohort has its own exact PDF, historical numbering, leaf offset and displayed attribution. Canonical 2.3.3 spans independently printed 2.3.3 and 2.3.4; canonical 2.3.5 and 2.3.6 share single printed 2.3.6; canonical 2.3.12 and 2.3.13 share single printed 2.3.12; canonical 2.3.27 spans independent printed 2.3.26 and 2.3.27; canonical 2.3.34 spans independent headings printed 2.3.34 and 2.3.35 in differing clause order. All these canonical IDs remain original-only, with no split, duplication, assembly or silent renumbering. Part II heading bodies transcribed directly from printed page images, preserving historical words and parentheses, normalizing whitespace, line-wrap hyphens and original type; printed italic ri in Smriti/Smritis normalized to plain text. The 1896 historical dialectical edition is not a modern universal doctrinal verdict. Fourth-pāda canonical 2.4.2 combines printed 2.4.2–3, canonical 2.4.13 combines printed 2.4.14–15, and canonical 2.4.16 combines printed 2.4.18–19; all remain original-only and are not assembled. The repeated closing canonical 2.4.19 is not reconstructed from print 2.4.22. Fourth-pāda headings use the same original 1896 volume, offset eleven leaves, separate review cohort; historical line-wrap hyphens and italics are normalized, including ṇ. Historical cosmology is not a contemporary scientific or medical assertion. Adhyāya 3, Pāda 1 begins a separate nine-heading review cohort, canonical and print numbers match; historical italic typography normalized, all original parentheses retained. Six contextual holds remain original-only."
   },
   "translations": {
     "brahma-sutra-1-2-2": {
@@ -2277,6 +2277,141 @@
       "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=110",
       "editionNote": "Canonical 2.4.18; Thibaut Part II (1896), numbered print 2.4.21, p. 99. Exact contextual cosmology, not a contemporary medical/scientific assertion; root flesh, earth, text and two others present. Historical Thibaut edition, not independent scholarly or manuscript certification.",
       "reviewId": "thibaut-1896-part-ii-2-4"
+    },
+    "brahma-sutra-3-1-1": {
+      "sourceSha256": "09bba99cd442ae3c40e7d4d22ed840843a708d0a57eed39f60c4ff4c319615e5",
+      "text": "In obtaining a different (body) (the soul) goes enveloped (by subtle parts of the elements), (as appears from) question and explanation.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-1",
+      "historicalTextSha256": "b629ee2e0ebfe8443efc24d41f6df3f13298098901f4eaf453f3ff0078bcfb49",
+      "printedPages": [
+        101
+      ],
+      "sourceLeaves": [
+        112
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=112",
+      "editionNote": "Canonical 3.1.1; Thibaut Part II (1896), numbered print 3.1.1, p. 101. Direct obtaining another, goes enveloped, question and explanation; historical parentheticals explicitly retain the interpretive referents. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-2": {
+      "sourceSha256": "478fc5c86a29501b8eb648bf422318dae07c3c7f257d22be0724f8e74a146213",
+      "text": "But on account of (water) consisting of three (elements) (the soul is enveloped not by water merely; the latter alone is, however, mentioned) on account of preponderance.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-2",
+      "historicalTextSha256": "1b60b40e4e27126d307cc39deef6654934cb3ed638af9bcfe32a5133c334dd31",
+      "printedPages": [
+        104
+      ],
+      "sourceLeaves": [
+        115
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=115",
+      "editionNote": "Canonical 3.1.2; Thibaut Part II (1896), numbered print 3.1.2, p. 104. Threefold constitution and preponderance directly match; all contextual water/soul language in the printed parentheses retained. Historical cosmology, not modern physical science. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-3": {
+      "sourceSha256": "096e41f92c1b558120df7dbabbad81cc930054bc4ae1783982d48739684339b1",
+      "text": "And on account of the going of the prâṇas.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-3",
+      "historicalTextSha256": "d2972cd3a4528b7a77c0b6544e581b97a1fdec02b6e294d7e59cace6ff14d0a0",
+      "printedPages": [
+        105
+      ],
+      "sourceLeaves": [
+        116
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=116",
+      "editionNote": "Canonical 3.1.3; Thibaut Part II (1896), numbered print 3.1.3, p. 105. Direct prāṇa movement and connective. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-4": {
+      "sourceSha256": "ccda90ea9b7b17e2bb5c633262cc997813d5c26b929db84a5ddad3a812c351fb",
+      "text": "If it be said (that the prâṇas do not go) on account of the scriptural statement as to entering into Agni, &c., we deny this on account of the metaphorical nature (of those statements).",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-4",
+      "historicalTextSha256": "668589caaaedd87ac773cd571a648419a8f7feabd9c2366d671a7e98052b40e9",
+      "printedPages": [
+        105
+      ],
+      "sourceLeaves": [
+        116
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=116",
+      "editionNote": "Canonical 3.1.4; Thibaut Part II (1896), numbered print 3.1.4, p. 105. Agni and others, Vedic statement, objection, denial and metaphorical usage directly align. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-6": {
+      "sourceSha256": "d702c66eb438b586ea5e457b45429b7536d2f3d27305f89169d55e7d7ff1988a",
+      "text": "(Should it be said that the souls are not enveloped by water) on account of this not being stated by scripture, we refute the objection on the ground of those who perform ishṭis, &c., being understood.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-6",
+      "historicalTextSha256": "5fa931fbbf791a24cb46ce0b7dbe077cd4355e491f943252c43056c9acfdc8f8",
+      "printedPages": [
+        108
+      ],
+      "sourceLeaves": [
+        119
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=119",
+      "editionNote": "Canonical 3.1.6; Thibaut Part II (1896), numbered print 3.1.6, p. 108. Scriptural silence, objection refutation and those performing iṣṭi and other acts are direct; retain printed parenthetical. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-10": {
+      "sourceSha256": "5f6fb27390b5f9eaa79864e5729ee9d5d47e96a3a61705cc56782ca72e204a9d",
+      "text": "If it be said that purposelessness (of conduct would result therefrom), we deny this on account of the dependence (of work) on that (conduct).",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-10",
+      "historicalTextSha256": "48201adea0fb889c2bebbb200db13347d584cd7209f888cb029746caea6d1042",
+      "printedPages": [
+        120
+      ],
+      "sourceLeaves": [
+        131
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=131",
+      "editionNote": "Canonical 3.1.10; Thibaut Part II (1896), numbered print 3.1.10, p. 120. Purposelessness objection, denial and dependence correspond; historical contextual parentheses kept. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-11": {
+      "sourceSha256": "72e2a4cc7b1aa829316856afb71ee8faf488724672686630e2bda6830cb8d071",
+      "text": "But (karaṇa means) nothing but good and evil works; thus Bâdari opines.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-11",
+      "historicalTextSha256": "c3099cbedfebc3f8f8b8a3ce64dac36b10134da207d502f43df57089214ad8de",
+      "printedPages": [
+        121
+      ],
+      "sourceLeaves": [
+        132
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=132",
+      "editionNote": "Canonical 3.1.11; Thibaut Part II (1896), numbered print 3.1.11, p. 121. Good and evil deeds, exclusivity and named Bādari all explicit; historical printed transliteration retained, with italic retroflex n normalized. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-14": {
+      "sourceSha256": "0de8ba08b84457d5ae9f8ecc09ed238501e6ba9af7bd7a0d3347fdb99e6526a0",
+      "text": "The Smritis also declare this.",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-14",
+      "historicalTextSha256": "b65e55aad06c32de8bc124497a6c84c2c3fac6cdecdfbdb784ea207b68a063e6",
+      "printedPages": [
+        123
+      ],
+      "sourceLeaves": [
+        134
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=134",
+      "editionNote": "Canonical 3.1.14; Thibaut Part II (1896), numbered print 3.1.14, p. 123. Direct memory tradition and conjunction. Historical Smriti typographical normalization follows prior approved pack. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
+    },
+    "brahma-sutra-3-1-15": {
+      "sourceSha256": "bb1a1b4dd2ef742dd4b96fd4db041e8f0f74e9554314c410f2a617b552932e17",
+      "text": "Moreover there are seven (hells).",
+      "historicalPassageId": "brahma-sutra-thibaut-1896-3-1-15",
+      "historicalTextSha256": "ea8aa4a77e867a71f5adaab4d844d17d675c31f7cfc8e29d93ad173f5c900341",
+      "printedPages": [
+        123
+      ],
+      "sourceLeaves": [
+        134
+      ],
+      "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf#page=134",
+      "editionNote": "Canonical 3.1.15; Thibaut Part II (1896), numbered print 3.1.15, p. 123. Number and additional connective explicit; historical parenthetical identifies the context's seven realms. No claim of literal physical geography. Historical Thibaut edition, not independent scholarly or manuscript certification.",
+      "reviewId": "thibaut-1896-part-ii-3-1"
     }
   },
   "heldPassages": {
@@ -2396,7 +2531,13 @@
     "brahma-sutra-2-4-9": "Canonical 2.4.9; Thibaut Part II (1896), print 10 p88 leaf99. Historical parenthetical supplies explicit subordination to soul, not in the terse canonical root; refrain pending independent scholarly interpretation. Hold; no parallel text supplied.",
     "brahma-sutra-2-4-13": "Canonical 2.4.13; Thibaut Part II (1896), print 14 p91 leaf102 plus print 15 p92 leaf103. Canonical combines separate guidance and soul-owner scriptural clauses; no assembly. Hold; no parallel text supplied.",
     "brahma-sutra-2-4-16": "Canonical 2.4.16; Thibaut Part II (1896), print 18 and 19 p95 leaf106. Canonical combines two print headings (scriptural difference and distinct characteristics), no assembly. Hold; no parallel text supplied.",
-    "brahma-sutra-2-4-19": "Canonical 2.4.19; Thibaut Part II (1896), print 22 p99 leaf110; commentary closing p100 leaf111. Canonical repeats tadvādas tadvādaḥ; heading gives phrase only once and commentary identifies duplication as termination. Keep held, no reconstruction. Hold; no parallel text supplied."
+    "brahma-sutra-2-4-19": "Canonical 2.4.19; Thibaut Part II (1896), print 22 p99 leaf110; commentary closing p100 leaf111. Canonical repeats tadvādas tadvādaḥ; heading gives phrase only once and commentary identifies duplication as termination. Keep held, no reconstruction. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-5": "Canonical 3.1.5; Thibaut Part II (1896). Print 3.1.5, p106, leaf117. Contextual water in first fire and interpretation of śraddhā materially disputed by the edition's own translator's note, p110 leaf121. Hold, not a source gap. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-7": "Canonical 3.1.7; Thibaut Part II (1896). Print 3.1.7, p110, leaf121. Commentary explicitly supplies an alternative explanation of Self-knowledge as five-fires knowledge, pp111–112 leaves122–123. Distinct doctrine without full context, hold. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-8": "Canonical 3.1.8; Thibaut Part II (1896). Print 3.1.8, p112, leaf123. The sequence phrase 'not thus' and inverse-order interpretation require exact contextual reading; commentary pp113–119 distinguishes several remainder-of-works interpretations. Hold. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-9": "Canonical 3.1.9; Thibaut Part II (1896). Print 3.1.9, p119, leaf130. Historical named Kârshṇâgini and doctrinal connotation of conduct as karmic remainder demand careful nomenclature and context; hold. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-12": "Canonical 3.1.12; Thibaut Part II (1896). Print 3.1.12, p121, leaf132. Print heading states ascent to moon of non-sacrificers but immediate commentary labels it the opponent's thesis and the following heading refutes it. Hold rather than imply affirmed doctrine. Hold; no parallel text supplied.",
+    "brahma-sutra-3-1-13": "Canonical 3.1.13; Thibaut Part II (1896). Print 3.1.13, p122, leaf133. Historical heading 'enjoyed the fruits' is contextual experience, commentary specifies suffering torments in Saṃyamana; terminology and named realm require independent doctrinal review. Hold. Hold; no parallel text supplied."
   },
   "reviewCohorts": {
     "thibaut-1896-part-ii-2-3": {
@@ -2438,6 +2579,27 @@
         "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
         "numberedPassages": 19,
         "reviewedPassages": 13,
+        "heldNumberedPassages": 6
+      }
+    },
+    "thibaut-1896-part-ii-3-1": {
+      "review": {
+        "reviewer": "Repository owner (explicit content-scope approval in Codex chat)",
+        "reviewedOn": "2027-01-01",
+        "evidence": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf",
+        "rightsNote": "George Thibaut (1848–1914), The Vedânta-Sûtras, with the Commentary by Saṅkarâkârya, Part II, Oxford: Clarendon Press, 1896 (Sacred Books of the East XXXVIII). The historical 1896 publication and BnF authority record support expired ordinary Indian literary copyright term under section 22 and historical US public-domain status. No worldwide legal certification. Owner approved nine exact numbered historical headings from Adhyāya 3, Pāda 1, canonical 3.1.1–15 from the separately identified Part II edition on 1 January 2027. No independent scholarly or manuscript certification and no audio added."
+      },
+      "edition": {
+        "kind": "historical-english-translation",
+        "translator": "George Thibaut",
+        "year": 1896,
+        "volume": "Part II",
+        "sourceURL": "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf",
+        "sourcePDFSha256": "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5",
+        "sourceWitness": "All fifteen numbered historical headings in the bounded first fifteen canonical units of Adhyāya 3, Pāda 1 physically inspected against original 1896 print, pp. 101–123, leaves 112–134. Nine owner-approved heading bodies included; six held. No alternate physical scan for this cohort.",
+        "translatorAuthorityURL": "https://catalogue.bnf.fr/ark%3A/12148/cb311737792",
+        "numberedPassages": 15,
+        "reviewedPassages": 9,
         "heldNumberedPassages": 6
       }
     }

@@ -405,7 +405,12 @@ try {
           const art=p.locator(selector);await art.scrollIntoViewIfNeeded();
           const layer=p.locator('.hdc-season-layer[data-scene="'+scene+'"]');
           await layer.waitFor({state:"visible"});
-          const evidence=await p.evaluate(({scene,selector,mask,figure})=>{
+          // The portal is fixed in viewport coordinates. scrollIntoViewIfNeeded can
+          // resolve before the scheduled scroll/resize animation-frame handler.
+          // Retain the exact 2px tolerance and require six consecutive matching
+          // painted frames after at most three animation-frame boundaries.
+          const samples=await p.evaluate(async({scene,selector,mask,figure})=>{
+            const sample=()=>{
             const f=document.querySelector(selector),img=f.querySelector("img");
             const source=(figure?f:img).getBoundingClientRect();
             const canvas=document.querySelector('.hdc-season-layer[data-scene="'+scene+'"]'),rect=canvas.getBoundingClientRect(),style=getComputedStyle(canvas);
@@ -413,9 +418,15 @@ try {
             const pixels=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
             let painted=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i])painted++;
             return {actual:[rect.left,rect.top,rect.width,rect.height],expect,painted,pointer:style.pointerEvents,decoded:img.complete&&img.naturalWidth>0,source:source.toJSON(),backing:[canvas.width,canvas.height],layers:document.querySelectorAll(".hdc-season-layer").length};
+            };
+            const samples=[sample()];
+            for(let i=0;i<8;i++){await new Promise(requestAnimationFrame);samples.push(sample());}
+            return samples;
           },{scene,selector,mask,figure});
-          assert(evidence.decoded&&evidence.painted>0&&evidence.pointer==="none"&&evidence.layers===1&&evidence.backing[0]<=1100&&evidence.backing[1]<=700&&evidence.actual.every((v,i)=>Math.abs(v-evidence.expect[i])<=2),JSON.stringify({scene,evidence}));
-          console.log("PASS 1280×800 touch seasonal source-mask geometry",scene,JSON.stringify(evidence));
+          const good=e=>e.decoded&&e.painted>0&&e.pointer==="none"&&e.layers===1&&e.backing[0]<=1100&&e.backing[1]<=700&&e.actual.every((v,i)=>Math.abs(v-e.expect[i])<=2);
+          const final=samples.slice(3);
+          assert(samples.length===9&&final.length===6&&final.every(good),JSON.stringify({scene,samples}));
+          console.log("PASS 1280×800 touch seasonal source-mask geometry",scene,JSON.stringify({evidence:final[final.length-1],samples:samples.map(e=>({y:e.actual[1],expectedY:e.expect[1],good:good(e)}))}));
         }
         await season("welcome","#welcome .ghat-home-frame > figure",[.50,.065,.98,.955]);
         await links.nth(0).tap();await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
