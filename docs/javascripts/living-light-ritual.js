@@ -153,6 +153,15 @@ const shrine=document.querySelector('#darshan');
 const lampPairs=[...shrine.querySelectorAll('.wick-flame')].map(el=>[el,el.previousElementSibling]);
 const lampStops=[0, 530, 1030, 1490, 1940, 2360, 2850, 3300, 3690, 4120, 4310, 4435, 4560, 4685, 4810, 4935, 5060, 5185, 5310, 5435, 5560, 5685, 5810, 5935];
 let lampTimers=[];
+const lightingStatus='The diyas are lighting one by one.';
+function cancelLampSequence(){lampTimers.forEach(clearTimeout);lampTimers=[];}
+function settleOffscreenLamps(){
+ if(!lampTimers.length)return;
+ cancelLampSequence();
+ if(lamp.getAttribute('aria-pressed')!=='true')return;
+ for(const pair of lampPairs)for(const wick of pair)wick.classList.add('is-lit');
+ if(words.textContent===lightingStatus)words.textContent='The diyas are lit.';
+}
 function revealShrine(){
  if(root.hasAttribute('data-still')||innerWidth>760)return;
  const art=shrine.querySelector('.temple-shot'), box=art.getBoundingClientRect();
@@ -160,7 +169,7 @@ function revealShrine(){
  if(box.top<top||box.bottom>innerHeight-56)window.scrollTo({top:Math.max(0,window.scrollY+box.top-top),behavior:'smooth'});
 }
 function lightWicks(on){
- lampTimers.forEach(clearTimeout);lampTimers=[];
+ cancelLampSequence();
  const still=root.hasAttribute('data-still');
  shrine.classList.remove('lamps-established');
  shrine.classList.toggle('lit',on);
@@ -168,9 +177,9 @@ function lightWicks(on){
  if(!on){if(!offeringActive)words.textContent='The diyas are extinguished.';return;}
  const ignite=(pair)=>pair.forEach(wick=>wick.classList.add('is-lit'));
  if(still){lampPairs.forEach(ignite);words.textContent='The diyas are lit. Motion is off.';return;}
- words.textContent='The diyas are lighting one by one.';
+ words.textContent=lightingStatus;
  lampPairs.forEach((pair,i)=>{if(i===0)ignite(pair);else lampTimers.push(setTimeout(()=>ignite(pair),lampStops[i]));});
- lampTimers.push(setTimeout(()=>{if(!offeringActive)words.textContent='The diyas are lit.';},lampStops.at(-1)+830));
+ lampTimers.push(setTimeout(()=>{lampTimers=[];if(!offeringActive&&words.textContent===lightingStatus)words.textContent='The diyas are lit.';},lampStops.at(-1)+830));
 }
 lamp.hidden=false;
 lamp.onclick=()=>{
@@ -280,7 +289,7 @@ function shower(){
  const starts=[0,960,1910,2850,3780,4720,5670,6630,7560,8500,9460,10410,11360,12310,13250];
  const total=mobile?18:25;
  function wave(index,start){
-  if(run!==showerGeneration||root.hasAttribute('data-still')||!petals.clientHeight)return;
+  if(run!==showerGeneration||document.hidden||currentRoom!=='darshan'||root.matches('[data-still],[data-gentle-motion]')||!petals.clientHeight)return;
   const height=petals.clientHeight;
   const frag=document.createDocumentFragment();
   for(let j=0;j<total;j++){
@@ -322,8 +331,13 @@ function finishOffscreenOffering(){
  stopShower();
  words.textContent='Flower offering made.';
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)finishOffscreenOffering();});
-window.addEventListener('hashchange',()=>{if(currentRoom!=='darshan')finishOffscreenOffering();});
+function finishOffscreenRitual(){
+ settleOffscreenLamps();
+ finishOffscreenOffering();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishOffscreenRitual();});
+window.addEventListener('hashchange',()=>{if(currentRoom!=='darshan')finishOffscreenRitual();});
+window.addEventListener('pagehide',finishOffscreenRitual);
 ring.hidden=false;
 const offerButton=document.getElementById('offer-flowers');
 offerButton.hidden=false;
