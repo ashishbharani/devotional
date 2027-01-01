@@ -1039,12 +1039,32 @@ def np_historical_context(pack, passage_id, dynamic=False):
     unit = pack["translations"].get(passage_id)
     if not unit:
         return ""
+    credit = credits[pack["book"]]
+    evidence = pack["review"]["evidence"]
+    if pack["book"] == "brahma-sutra":
+        from hooks.reader_translations import (BRAHMA_PRINT, BRAHMA_PARTII_PRINT, BRAHMA_PARTII_REVIEW_ID,
+                                               BRAHMA_PARTII_SOURCE_URL, BRAHMA_PARTI_SOURCE_URL,
+                                               BRAHMA_PARTII_PDF_SHA256)
+        if passage_id in BRAHMA_PARTII_PRINT:
+            cohort = pack.get("reviewCohorts", {}).get(unit.get("reviewId"), {})
+            if (unit.get("reviewId") != BRAHMA_PARTII_REVIEW_ID
+                    or cohort.get("edition", {}).get("year") != 1896
+                    or cohort.get("edition", {}).get("translator") != "George Thibaut"
+                    or cohort.get("edition", {}).get("sourceURL") != BRAHMA_PARTII_SOURCE_URL
+                    or cohort.get("edition", {}).get("sourcePDFSha256") != BRAHMA_PARTII_PDF_SHA256
+                    or cohort.get("review", {}).get("evidence") != BRAHMA_PARTII_SOURCE_URL):
+                raise ValueError("Invalid historical Brahma Sutra Part II attribution")
+            credit = "George Thibaut, 1896"
+            evidence = cohort["review"]["evidence"]
+        elif (passage_id not in BRAHMA_PRINT or "reviewId" in unit
+              or evidence != BRAHMA_PARTI_SOURCE_URL):
+            raise ValueError("Invalid historical Brahma Sutra Part I attribution")
     esc = html.escape
     pages = "–".join(str(p) for p in unit["printedPages"])
     attr = ' data-reader-translation-context="en" data-reader-translation-title="Historical English rendering" hidden' if dynamic else ''
     return (f'<div{attr}><p class="hdc-reader-credit" lang="en" translate="no">'
-            f'{credits[pack["book"]]} · historical English translation · printed p. {pages} · '
-            f'<a href="{esc(pack["review"]["evidence"])}">Source and edition notes</a>.</p>'
+            f'{credit} · historical English translation · printed p. {pages} · '
+            f'<a href="{esc(evidence)}">Source and edition notes</a>.</p>'
             f'<p class="hdc-reader-credit" lang="en" translate="no"><strong>Edition note:</strong> {esc(unit["editionNote"])}</p></div>')
 
 
