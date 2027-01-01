@@ -16,7 +16,7 @@ execFileSync("python", [fileURLToPath(new URL("./test_growth_metadata.py", impor
 // The compiled site uses ES modules; Chromium rejects module responses with
 // a non-JavaScript MIME type. Match the other native browser fixtures.
 const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json",
-  ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
+  ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml", ".mp4":"video/mp4", ".webm":"video/webm"};
 const prefix = "/devotional/";
 // Verify exact existing audio source, source silhouettes and approved shrine artwork.
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -31,9 +31,9 @@ const protectedRitualSlices=[
   ["bell action token","const ring=document.querySelector('#temple-bell')","const shrineVoices=",247,"5cf5853a9ff8a46a333bbca703ae04d5b0908438534a056ba50b54c25b65da54"],
   ["approved click lifecycle","ring.onclick=()=>{","/* Animate the four original source silhouettes",1093,"90e82334d5d8c683f2728bc39a36be6dfa570b50f104739528f08acd7b00963a"],
   ["original bell geometry","const area=","// Only erase the silhouette regions",3575,"357ef4a30b1fc98282420ade4b8306c0c712b7bc484f94f2573c81fdb91e4fd3"],
-  ["approved readiness lifecycle","let cleanPlates, bellReadyKey=","const bellSwaySeconds=8;",13744,"b7ffef2aad1c4bc1ceff76da1a0d6b513ede2273bfcc3d38432987f2c7b75c36"],
-  ["original motion curve","const bellSwaySeconds=8;","let swingFrame=0;",561,"371e8864294ac0ee1c122f4ae6c43e50815f2dc19a6daa8ae85d6136d05bae63"],
-  ["approved visual lifecycle","let swingFrame=0;","const bigger=document.querySelector",2246,"19157829fe5433c61796889036bef293908efd81e608e997e51f6abcb9f60f69"],
+  ["approved readiness lifecycle","let bellReadyKey=null,bellDecode=null","const bellSwaySeconds=8;",10464,"c07afbc255615c545f28854b2543b48033f6bbfffd0709320483ac98c828f174"],
+  ["original motion curve","const bellSwaySeconds=8;","let swingFrame=0,visualGeneration=0;",2623,"149957929ee673b9911e340ee60dbebcc0d7b17e44fe32c8d11760ca2872db57"],
+  ["approved visual lifecycle","let swingFrame=0,visualGeneration=0;","const bigger=document.querySelector",2850,"7f764bcaef7885047eabaa93b75376af1f8feac9ab420ed6025f1f78e2d94c27"],
 ];
 function assertProtectedRitual(source){
   for(const [label,start,end,length,sha] of protectedRitualSlices){
@@ -54,10 +54,20 @@ const ritualTamperCases=[
   ["approved click lifecycle","ticket!==bellActionGeneration","ticket===bellActionGeneration"],
   ["original bell geometry","const area={left:577","const area={left:578"],
   ["approved readiness lifecycle","bellPageSuspended=true;syncBellPreparation();","bellPageSuspended=false;syncBellPreparation();"],
-  ["original motion curve","Math.exp(-1.4*age)","Math.exp(-1.5*age)"],
+  ["original motion curve","Math.exp(-.85*age)","Math.exp(-.95*age)"],
   ["approved visual lifecycle","stopOriginalBell();stopBellAudio(true);","stopOriginalBell();stopBellAudio(false);"],
   ["sound synthesis","const shrineVoices=","/* duplicate const shrineVoices= */ const shrineVoices="],
   ["sound synthesis","let activeBellAudio=","let activeBellAudio ="],
+  ["approved readiness lifecycle","bytes.byteLength!==spec.size","bytes.byteLength===spec.size"],
+  ["approved readiness lifecycle","bellDecode?.key===bellSourceKey()&&bellPreparationContextAllowed()","bellDecode?.key===bellSourceKey()&&!bellPreparationContextAllowed()"],
+  ["approved readiness lifecycle","event?.type===\"load\"&&key","event?.type!==\"load\"&&key"],
+  ["approved readiness lifecycle","digest!==spec.sha","digest===spec.sha"],
+  ["approved readiness lifecycle","v.videoWidth!==776","v.videoWidth!==775"],
+  ["approved readiness lifecycle","v.audioTracks?.length","!v.audioTracks?.length"],
+  ["approved visual lifecycle","ticket!==visualGeneration","ticket===visualGeneration"],
+  ["approved visual lifecycle","ctx.globalCompositeOperation=\"destination-in\"","ctx.globalCompositeOperation=\"source-over\""],
+  ["original motion curve","shot.style.transform=shotSaved.transform","shot.style.transform=\"none\""],
+
 ];
 for(const [label,before,after] of ritualTamperCases){
   assert(ritualSource.includes(before)&&ritualSource.indexOf(before)===ritualSource.lastIndexOf(before),label+": exact negative fixture");
@@ -89,7 +99,21 @@ for(const [name,size,w,h,sha] of bellNativePlates){
   bellPlateBytes+=png.length;
 }
 assert.equal(bellPlateBytes,106726,"bounded native bell assets");
-console.log("PASS four exact demand-only bell PNG sizes, SHA256 and dimensions");
+console.log("PASS four exact preserved legacy bell PNG sizes, SHA256 and dimensions");
+// Generated silent source-matched films and matte: exact bytes attest the
+// independently decoded 776x332, 192-frame, eight-second video-only assets.
+const bellFilmFiles = [{"file":"bell-film.webm","size":272197,"sha":"b3cc45611d40a9ca807c27158ef6f26ae784ebfefbfa20322a43d6b8b9a056aa"},{"file":"bell-film.mp4","size":568683,"sha":"0fd746499e25c8c10e50d8a2680ea4ff83a482e82f48fd52e50c15498e571439"},{"file":"bell-film-matte.png","size":21404,"sha":"6e5e5beaf9f24f8fdc6003272b3bd0c1c51bc1f0490dfa081f16ae724a83e183"}];
+for(const spec of bellFilmFiles){
+ const bytes=readFileSync(resolve(build,"assets/living-light",spec.file));
+ assert.equal(bytes.length,spec.size,spec.file+" exact bytes");
+ assert.equal(digest(bytes),spec.sha,spec.file+" exact digest");
+}
+const filmFileNames=bellFilmFiles.filter(f=>f.file.endsWith(".mp4")||f.file.endsWith(".webm")).map(f=>f.file);
+const isExactSilentBellFetch=(q,base)=>q.method()==="GET"&&q.resourceType()==="fetch"&&filmFileNames.some(name=>q.url()===base+"assets/living-light/"+name);
+const matteBytes=readFileSync(resolve(build,"assets/living-light/bell-film-matte.png"));
+assert.equal(matteBytes.readUInt32BE(16),1095);assert.equal(matteBytes.readUInt32BE(20),332);
+console.log("PASS exact generated silent film and matte byte pins");
+
 
 
 
@@ -267,6 +291,7 @@ try {
       await context.route("**/*",r=>{
         const q=r.request(),url=q.url(),headers=q.headers();let path;
         try{path=decodeURIComponent(new URL(url).pathname);}catch{return r.abort();}
+        if(fullTablet&&isExactSilentBellFetch(q,base))return r.continue();
         if(q.method()!=="GET"||!url.startsWith(base)||q.resourceType()==="media"||/^(audio|video)$/i.test(headers["sec-fetch-dest"]||"")||/(?:audio|video)\//i.test(headers.accept||"")||/\.(?:mp3|wav|ogg|oga|ogv|opus|m4a|m4b|aac|flac|amr|wma|mid|midi|mp4|webm|mov|m4v|avi|mkv|m3u8|mpd)$/i.test(path))return r.abort();
         return r.continue();
       });
@@ -1032,11 +1057,17 @@ try {
     });
     assert.equal(frame.outside,0,"central non-bell area transparent");
     assert(frame.painted>0&&frame.angle.length===4&&frame.angle.every(x=>Math.abs(x)<=.0321),JSON.stringify(frame));
+    const firstPixels=await canvas.evaluate(c=>c.toDataURL());
+    await bell.waitForFunction(first=>document.querySelector("#original-bell").toDataURL()!==first,firstPixels);
+    const filmWitness=await bell.evaluate(()=>({width:bellFilm.video.videoWidth,height:bellFilm.video.videoHeight,duration:bellFilm.video.duration,muted:bellFilm.video.muted,mode:bellCanvas.dataset.filmMode,transform:shot.style.transform}));
+    assert.equal(filmWitness.width,776);assert.equal(filmWitness.height,332);
+    assert(Math.abs(filmWitness.duration-8)<.08&&filmWitness.muted&&filmWitness.mode==="normal"&&filmWitness.transform.includes("scale("),JSON.stringify(filmWitness));
     await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-moving.png"});
     await bell.evaluate(()=>document.documentElement.setAttribute("data-gentle-motion",""));
-    await bell.waitForFunction(()=>document.querySelector("#original-bell")?.dataset.swing?.split(",").every(x=>Math.abs(+x)<=.0096));
+    await bell.waitForFunction(()=>document.querySelector("#original-bell")?.dataset.filmMode==="gentle"&&document.querySelector("#original-bell")?.dataset.swing?.split(",").every(x=>Math.abs(+x)<=.0096));
     await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return getComputedStyle(c).visibility==="hidden"&&!c.dataset.swing;},undefined,{timeout:10000});
     assert.equal(await shrinePixels(),baseline,"neutral/final shrine pixels exact");
+    assert(await bell.evaluate(()=>!shotSaved&&!cinemaDust&&bellFilm.video.paused&&!bellCanvas.dataset.filmMode),"cinematic stage restored and film paused");
     await bell.screenshot({path:"work/visual-route-proof/bell-"+width+"-restored.png"});
     await bell.evaluate(()=>{document.documentElement.setAttribute("data-still","");ringOriginalBell();});
     assert.equal(await canvas.evaluate(c=>getComputedStyle(c).visibility),"hidden","still mode has no motion");
@@ -1047,14 +1078,40 @@ try {
     await bell.locator('.tabs a[href="#find"]').click();
     await bell.waitForFunction(()=>{const c=document.querySelector("#original-bell");return !c.dataset.swing&&getComputedStyle(c).visibility==="hidden";});
     assert.deepEqual(errors,[]);
+    assert(await bell.evaluate(()=>!shotSaved&&!cinemaDust&&bellFilm.video.paused&&!bellCanvas.dataset.filmMode),"offscreen film paused and camera restored");
     await bell.close();
     console.log("PASS source-preserving bell framebuffer, gentle/still motion and interruption",width,JSON.stringify(frame));
   }
 
+  // A same-size but corrupted generated visual film must never become ready.
+  // This route serves only the exact independently pinned, video-only files.
+  const corruptBell=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:"block"});
+  const corruptRequests=[];
+  await corruptBell.route("**/*",async r=>{
+    const q=r.request();
+    if(isExactSilentBellFetch(q,base)){
+      const file=new URL(q.url()).pathname.split("/").pop();
+      const bytes=Buffer.from(readFileSync(resolve(build,"assets/living-light",file)));
+      bytes[Math.floor(bytes.length/2)]^=1;corruptRequests.push(file);
+      return r.fulfill({status:200,contentType:file.endsWith(".webm")?"video/webm":"video/mp4",body:bytes});
+    }
+    return q.url().startsWith(base)&&q.resourceType()!=="media"&&!/\.(?:mp3|wav|ogg|m4a|aac|flac|mp4|webm)(?:$|\?)/i.test(q.url())?r.continue():r.abort();
+  });
+  await corruptBell.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
+  await corruptBell.waitForFunction(()=>document.getElementById("temple-bell")?.dataset.bellPreparation==="unavailable");
+  // Exercise the actual redundant same-source load event after integrity rejection.
+  await corruptBell.evaluate(()=>{const p=document.querySelector("#shrine-plate");p.dispatchEvent(new Event("load"));p.dispatchEvent(new Event("load"));});
+  await corruptBell.waitForTimeout(350);
+  assert.equal(corruptRequests.length,1,"only one generated film attempt; no cutout fallback or duplicate-source retry");
+  assert.equal(await corruptBell.locator("#temple-bell").getAttribute("data-bell-preparation"),"unavailable");
+  assert(await corruptBell.evaluate(()=>{ringOriginalBell();return !bellFilm&&!shotSaved&&getComputedStyle(bellCanvas).visibility==="hidden"&&!ring.disabled;}),"tampered film leaves original artwork and offering available");
+  await corruptBell.close();
+  console.log("PASS actual same-size silent film tamper rejected without cutout fallback");
+
   // Lifecycle regression: use the actual route handlers, but inject only a
   // deferred promise and inert graph nodes. No audible signal/media is created.
   const bellLife=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:"block"});
-  await bellLife.route("**/*",r=>r.request().url().startsWith(base)&&r.request().resourceType()!=="media"&&!/\.(?:mp3|wav|ogg|m4a|aac|flac)(?:$|\?)/i.test(r.request().url())?r.continue():r.abort());
+  await bellLife.route("**/*",r=>{const q=r.request();return isExactSilentBellFetch(q,base)||q.url().startsWith(base)&&q.resourceType()!=="media"&&!/\.(?:mp3|wav|ogg|m4a|aac|flac|mp4|webm)(?:$|\?)/i.test(q.url())?r.continue():r.abort();});
   await bellLife.goto(base+"#darshan",{waitUntil:"domcontentloaded"});
   await bellLife.waitForFunction(()=>{const b=document.getElementById("temple-bell");return b?.dataset.bellPreparation==="ready"&&!b.disabled;});
   const lifecycle=await bellLife.evaluate(async()=>{

@@ -405,45 +405,18 @@ bells.push({
 // Prepare exact detached patches only on the visible Darshan route.
 // The existing ring remains audio-only in still mode. A moving bell is never
 // offered as ready until every native pixel of its source-keyed patch is ready.
-let cleanPlates, bellReadyKey=null, bellWork=null, bellTask=null, bellDecode=null, bellFailure=null;
+// The private source-matched, 3D-rendered film contains both normal and gentle
+// motion in the same silent frame. It is never fetched outside visible Darshan.
+// The source WebP and original source silhouettes above remain unchanged.
+let bellReadyKey=null,bellDecode=null,bellFailure=null,bellFilm=null;
 let bellRouteMotion=null,bellMotionCheck=0,bellStillCheck=0,bellSystemStill=false,bellPageSuspended=false;
-function bellRouteMotionChanged(){
- applyMotion();syncBellPreparation();if(bellVisualStill())stopOriginalBell();
-}
-function syncBellMotionWatch(){
- if(!bellRouteVisible()){
-  bellRouteMotion?.removeEventListener("change",bellRouteMotionChanged);bellRouteMotion=null;
-  if(bellMotionCheck)cancelAnimationFrame(bellMotionCheck);bellMotionCheck=0;
-  if(bellStillCheck)clearTimeout(bellStillCheck);bellStillCheck=0;bellSystemStill=false;return;
- }
- if(!bellRouteMotion){bellRouteMotion=matchMedia("(prefers-reduced-motion: reduce)");bellRouteMotion.addEventListener("change",bellRouteMotionChanged);}
- if(reduce.matches||bellRouteMotion.matches){bellSystemStill=true;if(!bellStillCheck)bellStillCheck=setTimeout(checkBellStill,250);}
- if(!bellMotionCheck&&(bellTask||bellWork||bellDecode))bellMotionCheck=requestAnimationFrame(checkBellMotion);
-}
-function checkBellStill(){
- bellStillCheck=0;if(!bellRouteVisible()){syncBellMotionWatch();return;}
- if(reduce.matches||bellRouteMotion?.matches){if(!root.hasAttribute("data-still"))applyMotion();syncBellMotionWatch();return;}
- if(bellSystemStill){bellSystemStill=false;applyMotion();syncBellPreparation();}
-}
-function checkBellMotion(){
- bellMotionCheck=0;
- if(!bellRouteVisible()){syncBellMotionWatch();return;}
- // A retained document can observe matches before its original MQL
- // listener receives a change. Pending work must not keep a still-mode
- // bell disabled, even while an idle/timer callback is delayed.
- if(bellVisualStill()){
-  if(reduce.matches||bellRouteMotion?.matches)applyMotion();
-  syncBellPreparation();stopOriginalBell();return;
- }
- syncBellMotionWatch();
-}
 const bellNativeURL=()=>plate.currentSrc||plate.src||"";
 const bellSourceKey=()=>plate.complete&&plate.naturalWidth===1672&&plate.naturalHeight===941&&
  new URL(bellNativeURL(),document.baseURI).pathname.endsWith("/assets/living-light/c143acafc1a27244.webp")
  ?bellNativeURL()+"|1672x941":null;
 const bellVisualStill=()=>reduce.matches||!!bellRouteMotion?.matches||root.hasAttribute("data-still");
 const bellRouteVisible=()=>currentRoom==="darshan"&&!bellPageSuspended&&!document.hidden&&!shrine.hidden;
-const bellReady=()=>!!(cleanPlates&&bellReadyKey&&bellReadyKey===bellSourceKey());
+const bellReady=()=>!!(bellFilm&&bellReadyKey&&bellReadyKey===bellSourceKey()&&bellFilm.video.videoWidth===776&&bellFilm.video.videoHeight===332);
 function bellUnavailable(){
  return !ctx||bellFailure===bellNativeURL()||plate.complete&&!bellSourceKey();
 }
@@ -465,179 +438,139 @@ function updateBellControl(){
   ring.style.removeProperty("opacity");
  }
 }
-function cancelBellPreparation(){
- if(bellTask){
-  try{if(bellTask.kind==="idle")window.cancelIdleCallback(bellTask.id);
-  else clearTimeout(bellTask.id);}catch{}
-  bellTask=null;
+function bellRouteMotionChanged(){
+ applyMotion();syncBellPreparation();if(bellVisualStill())stopOriginalBell();
+}
+function syncBellMotionWatch(){
+ if(!bellRouteVisible()){
+  bellRouteMotion?.removeEventListener("change",bellRouteMotionChanged);bellRouteMotion=null;
+  if(bellMotionCheck)cancelAnimationFrame(bellMotionCheck);bellMotionCheck=0;
+  if(bellStillCheck)clearTimeout(bellStillCheck);bellStillCheck=0;bellSystemStill=false;return;
  }
- bellWork=null;if(bellDecode?.controller)bellDecode.controller.abort();bellDecode=null;
+ if(!bellRouteMotion){bellRouteMotion=matchMedia("(prefers-reduced-motion: reduce)");bellRouteMotion.addEventListener("change",bellRouteMotionChanged);}
+ if(reduce.matches||bellRouteMotion.matches){bellSystemStill=true;if(!bellStillCheck)bellStillCheck=setTimeout(checkBellStill,250);}
+ if(!bellMotionCheck&&bellDecode)bellMotionCheck=requestAnimationFrame(checkBellMotion);
+}
+function checkBellStill(){
+ bellStillCheck=0;if(!bellRouteVisible()){syncBellMotionWatch();return;}
+ if(reduce.matches||bellRouteMotion?.matches){if(!root.hasAttribute("data-still"))applyMotion();syncBellMotionWatch();return;}
+ if(bellSystemStill){bellSystemStill=false;applyMotion();syncBellPreparation();}
+}
+function checkBellMotion(){
+ bellMotionCheck=0;
+ if(!bellRouteVisible()){syncBellMotionWatch();return;}
+ if(bellVisualStill()){
+  if(reduce.matches||bellRouteMotion?.matches)applyMotion();
+  syncBellPreparation();stopOriginalBell();return;
+ }
+ syncBellMotionWatch();
+}
+function releaseBellFilm(film){
+ if(!film)return;
+ try{film.video.pause();film.video.removeAttribute("src");film.video.load();}catch{}
+ try{URL.revokeObjectURL(film.url);}catch{}
+ try{film.mask.close();}catch{}
+}
+function clearBellFilm(){
+ const f=bellFilm;bellFilm=null;bellReadyKey=null;releaseBellFilm(f);
+}
+function cancelBellPreparation(){
+ const pending=bellDecode;bellDecode=null;pending?.controller.abort();
+}
+function bellPreparationContextAllowed(){
+ return bellRouteVisible()&&!bellVisualStill()&&!bellUnavailable();
 }
 function bellPreparationAllowed(){
- return bellRouteVisible()&&!bellVisualStill()&&!bellUnavailable()&&
+ return bellPreparationContextAllowed()&&
   !root.hasAttribute("data-living-arrival")&&!shrine.hasAttribute("data-light-entry");
-}
-function* buildBellPatches(){
- const {left,top,width,height}=area;
- const make=(w=width,h=height)=>Object.assign(document.createElement("canvas"),{width:w,height:h});
- const source=make(),sample=source.getContext("2d",{willReadFrequently:true});yield;
- sample.drawImage(plate,left,top,width,height,0,0,width,height);yield;
- const base=sample.getImageData(0,0,width,height).data;yield;
- const patches=[];
- for(const bell of bells){
-  const x=Math.max(0,Math.min(bell.box[0],bell.chain[0])-left-9),y=0;
-  const w=Math.min(width-x,Math.max(bell.box[0]+bell.box[2],bell.chain[0]+bell.chain[2])-left-x+9);
-  const h=Math.min(height,Math.max(bell.box[1]+bell.box[3],bell.chain[1]+bell.chain[3])+9);
-  const mask=make(),mark=mask.getContext("2d",{willReadFrequently:true});yield;
-  mark.translate(-left,-top);mark.fillStyle="#fff";mark.strokeStyle="#fff";mark.lineJoin="round";
-  mark.lineWidth=11;mark.stroke(bell.p);mark.fill(bell.p);
-  mark.lineWidth=7;mark.stroke(bell.chainSilhouette);mark.fill(bell.chainSilhouette);yield;
-  let localX=x,localW=w,localH=h,core=mark.getImageData(x,y,w,h).data;yield;
-  mark.lineWidth=15;mark.stroke(bell.p);
-  mark.lineWidth=11;mark.stroke(bell.chainSilhouette);yield;
-  let padded=mark.getImageData(x,y,w,h).data,touches=false;
-  for(let row=0;row<h&&!touches;row++){
-   const o=row*w*4;
-   touches=(x>0&&padded[o+3]!==0)||(x+w<width&&padded[o+4*(w-1)+3]!==0);
-  }
-  yield;
-  if(touches){
-   localX=0;localW=width;localH=height;
-   const fallback=make(),fm=fallback.getContext("2d",{willReadFrequently:true});yield;
-   fm.translate(-left,-top);fm.fillStyle="#fff";fm.strokeStyle="#fff";fm.lineJoin="round";
-   fm.lineWidth=11;fm.stroke(bell.p);fm.fill(bell.p);
-   fm.lineWidth=7;fm.stroke(bell.chainSilhouette);fm.fill(bell.chainSilhouette);yield;
-   core=fm.getImageData(0,0,width,height).data;yield;
-   padded=mark.getImageData(0,0,width,height).data;yield;
-  }
-  const patch=make(localW,localH),paint=patch.getContext("2d"),backdrop=paint.createImageData(localW,localH),rgba=backdrop.data;yield;
-  for(let row=0;row<localH;row++){
-   const off=row*localW*4,baseOff=row*width*4;let px=0;
-   while(px<localW){
-    if(!padded[off+4*px+3]){px++;continue;}
-    const start=px;
-    while(px<localW&&padded[off+4*px+3])px++;
-    const end=px-1,l=Math.max(0,start+localX-1),r=Math.min(width-1,end+localX+1);
-    for(let i=start;i<=end;i++){
-     const mix=(i+localX-l)/Math.max(1,r-l);
-     for(let c=0;c<3;c++){
-      const lv=(2*base[baseOff+4*l+c]+base[baseOff+4*Math.max(l-2,0)+c])/3;
-      const rv=(2*base[baseOff+4*r+c]+base[baseOff+4*Math.min(r+2,width-1)+c])/3;
-      rgba[off+4*i+c]=lv+(rv-lv)*mix;
-     }
-     rgba[off+4*i+3]=Math.max(core[off+4*i+3],Math.round(padded[off+4*i+3]*.42));
-    }
-   }
-   if((row+1)%24===0)yield;
-  }
-  paint.putImageData(backdrop,0,0);yield;
-  const local=make(w,h);yield;
-  local.getContext("2d").drawImage(patch,x-localX,y,w,h,0,0,w,h);
-  patches.push({canvas:local,x,y});yield;
- }
- return patches;
 }
 function failBellPreparation(key){
  if(key===bellSourceKey()||key===bellNativeURL()){
-  cancelBellPreparation();bellFailure=bellNativeURL();cleanPlates=undefined;bellReadyKey=null;
+  cancelBellPreparation();clearBellFilm();bellFailure=bellNativeURL();stopOriginalBell();
   updateBellControl();
  }
 }
-function queueBellChunk(){
- if(bellTask||!bellWork||!bellPreparationAllowed())return;
- const ticket={id:null,kind:null};
- function run(deadline){
-  if(bellTask!==ticket)return;
-  bellTask=null;
-  const work=bellWork;
-  if(!work||work.key!==bellSourceKey()||!bellPreparationAllowed()){cancelBellPreparation();syncBellPreparation();return;}
-  const began=performance.now();let steps=0;
-  try{
-   do{
-    const next=work.iterator.next();steps++;
-    if(next.done){
-     if(bellWork===work&&work.key===bellSourceKey()&&bellPreparationAllowed()&&Array.isArray(next.value)&&next.value.length===bells.length){
-      cleanPlates=next.value;bellReadyKey=work.key;bellWork=null;updateBellControl();
-     }else{cancelBellPreparation();syncBellPreparation();}
-     return;
-    }
-    // A timer fallback yields after each native operation. Real idle
-    // callbacks may consume at most three and stop before the next one
-    // if either the elapsed chunk or idle deadline is exhausted.
-   }while(deadline&&steps<3&&performance.now()-began<6&&deadline.timeRemaining()>8);
-  }catch{failBellPreparation(work.key);return;}
-  queueBellChunk();
- }
- if(typeof window.requestIdleCallback==="function"&&typeof window.cancelIdleCallback==="function"){
-  try{ticket.kind="idle";ticket.id=window.requestIdleCallback(run,{timeout:150});}
-  catch{ticket.kind="timer";ticket.id=setTimeout(run,0);}
- }else{ticket.kind="timer";ticket.id=setTimeout(run,0);}
- bellTask=ticket;
+const cinematicFilmSpecs={"video":[{"file":"bell-film.webm","size":272197,"sha":"b3cc45611d40a9ca807c27158ef6f26ae784ebfefbfa20322a43d6b8b9a056aa","mime":"video/webm; codecs=\"vp9\""},{"file":"bell-film.mp4","size":568683,"sha":"0fd746499e25c8c10e50d8a2680ea4ff83a482e82f48fd52e50c15498e571439","mime":"video/mp4; codecs=\"avc1.42C01F\""}],"mask":{"file":"bell-film-matte.png","size":21404,"sha":"6e5e5beaf9f24f8fdc6003272b3bd0c1c51bc1f0490dfa081f16ae724a83e183"}};
+async function verifiedBellAsset(source,spec,ticket){
+ const stillCurrent=()=>bellDecode===ticket&&ticket.key===bellSourceKey()&&bellPreparationContextAllowed()&&!ticket.controller.signal.aborted;
+ if(!stillCurrent())throw Error("Stale bell route");
+ const response=await fetch(new URL(spec.file,source),{signal:ticket.controller.signal,redirect:"error",credentials:"same-origin",cache:"force-cache"});
+ if(!response.ok||!stillCurrent())throw Error("Bell film unavailable");
+ const bytes=await response.arrayBuffer();
+ if(bytes.byteLength!==spec.size)throw Error("Bell film size mismatch");
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+ if(digest!==spec.sha||!stillCurrent())throw Error("Bell film integrity mismatch");
+ return bytes;
 }
-// The four clean plates are exact PNG renditions of the existing native
-// reconstruction, independently decoded and pinned against the original WebP.
-// Only the visible Darshan route may request them. A failed/missing asset falls
-// back to the existing detached reconstruction; the original shrine never changes.
-const bellAssetSpecs=[
- {file:"bell-clean-403057985705dcc0.png",x:58,y:0,w:131,h:272,size:29783,sha:"b4d1d873e4edc6626cd0845fc5cedc554f1de724608928611a247474875abe58"},
- {file:"bell-clean-dfc8c0e5cd0fcd81.png",x:8,y:0,w:98,h:327,size:17600,sha:"9d92abe06c9a196229df0d0b4b3749b79630bf0c8b516a72ac05390bec495097"},
- {file:"bell-clean-625f22b3a62266ef.png",x:965,y:0,w:130,h:228,size:27666,sha:"1b1c04384088ec627c26504613c73d7bfb83f89cc9b84cf96b6d252e3c25567b"},
- {file:"bell-clean-d0c895b8adf63c14.png",x:912,y:0,w:107,h:324,size:31677,sha:"2514784bd25f6e0e0bc9cacb3fce0018635285aa567dcf7d9d1ce4e594e1ace9"}
-];
-async function loadBellAssetPatches(ticket){
- if(!globalThis.crypto?.subtle||typeof createImageBitmap!=="function")throw Error("Native lossless decoding unavailable");
+function waitBellVideo(video,signal){
+ return new Promise((resolve,reject)=>{
+  let timer=0,done=false;
+  const finish=(error)=>{
+   if(done)return;done=true;clearTimeout(timer);
+   video.removeEventListener("loadeddata",ready);video.removeEventListener("error",failed);
+   signal.removeEventListener("abort",aborted);
+   error?reject(error):resolve();
+  };
+  const ready=()=>finish(),failed=()=>finish(Error("Bell video decode failed")),aborted=()=>finish(Error("Stale bell video"));
+  video.addEventListener("loadeddata",ready);video.addEventListener("error",failed);
+  signal.addEventListener("abort",aborted,{once:true});timer=setTimeout(failed,6000);
+  if(signal.aborted)aborted();else if(video.readyState>=2)ready();
+ });
+}
+async function loadCinematicBell(ticket){
+ if(!globalThis.crypto?.subtle||typeof createImageBitmap!=="function")throw Error("Native film decoding unavailable");
  const source=new URL(bellNativeURL(),document.baseURI);
  if(source.origin!==location.origin||source.search||source.hash||!source.pathname.endsWith("/assets/living-light/c143acafc1a27244.webp"))throw Error("Unapproved bell source");
- const stillCurrent=()=>bellDecode===ticket&&ticket.key===bellSourceKey()&&bellPreparationAllowed()&&!ticket.controller.signal.aborted;
- const tasks=await Promise.allSettled(bellAssetSpecs.map(async spec=>{
-  if(!stillCurrent())throw Error("Stale bell route");
-  const url=new URL(spec.file,source);
-  const response=await fetch(url,{signal:ticket.controller.signal,redirect:"error",credentials:"same-origin",cache:"force-cache"});
-  if(!response.ok||!stillCurrent())throw Error("Bell artwork unavailable");
-  const bytes=await response.arrayBuffer();
-  if(bytes.byteLength!==spec.size)throw Error("Bell artwork size mismatch");
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
-  if(digest!==spec.sha||!stillCurrent())throw Error("Bell artwork integrity mismatch");
-  const bitmap=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
-  try{
-   if(!stillCurrent()||bitmap.width!==spec.w||bitmap.height!==spec.h)throw Error("Bell artwork dimensions/staleness");
-   const canvas=document.createElement("canvas");canvas.width=spec.w;canvas.height=spec.h;
-   canvas.getContext("2d").drawImage(bitmap,0,0);
-   return {canvas,x:spec.x,y:spec.y};
-  }finally{bitmap.close();}
- }));
- if(!stillCurrent()||tasks.some(v=>v.status!=="fulfilled"))throw Error("Bell artwork asset preparation failed");
- return tasks.map(v=>v.value);
+ const v=document.createElement("video");
+ v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="auto";
+ const spec=cinematicFilmSpecs.video.find(s=>v.canPlayType(s.mime));
+ if(!spec)throw Error("No compatible bell video");
+ const [videoBytes,maskBytes]=await Promise.all([verifiedBellAsset(source,spec,ticket),verifiedBellAsset(source,cinematicFilmSpecs.mask,ticket)]);
+ let mask=null,url="";
+ try{
+  mask=await createImageBitmap(new Blob([maskBytes],{type:"image/png"}));
+  if(mask.width!==area.width||mask.height!==area.height)throw Error("Bell film matte dimensions");
+  if(bellDecode!==ticket||ticket.controller.signal.aborted)throw Error("Stale bell video");
+  url=URL.createObjectURL(new Blob([videoBytes],{type:spec.mime.split(";")[0]}));
+  const ready=waitBellVideo(v,ticket.controller.signal);v.src=url;v.load();await ready;
+  if(v.videoWidth!==776||v.videoHeight!==332||Math.abs(v.duration-8)>.08||bellDecode!==ticket||ticket.controller.signal.aborted)throw Error("Bell film media dimensions or duration");
+  if(v.audioTracks?.length)throw Error("Bell film must be silent");
+  return {video:v,url,mask};
+ }catch(error){releaseBellFilm({video:v,url,mask});throw error;}
 }
 function syncBellPreparation(){
  if(!bellRouteVisible())stopOffscreenBell();
  syncBellMotionWatch();updateBellControl();
- if(!bellPreparationAllowed()){cancelBellPreparation();return;}
+ if(!bellPreparationAllowed()){
+  // Same-room entry effects can briefly reappear. Keep already-authorized
+  // decoding for the exact visible source; never restart its network requests.
+  if(bellDecode?.key===bellSourceKey()&&bellPreparationContextAllowed())return;
+  cancelBellPreparation();
+  if(!bellRouteVisible()||bellVisualStill()){stopOriginalBell();updateBellControl();}
+  return;
+ }
  if(bellReady())return;
  const key=bellSourceKey();if(!key)return;
- if(bellWork&&bellWork.key!==key)cancelBellPreparation();
- if(bellWork){queueBellChunk();return;}
  if(bellDecode?.key===key)return;
+ cancelBellPreparation();clearBellFilm();
  const ticket={key,controller:new AbortController()};bellDecode=ticket;syncBellMotionWatch();
- Promise.resolve().then(()=>typeof plate.decode==="function"?plate.decode():undefined).then(async()=>{
-  if(bellDecode!==ticket)return;
-  try{
-   const plates=await loadBellAssetPatches(ticket);
-   if(bellDecode!==ticket)return;
-   bellDecode=null;
-   if(key!==bellSourceKey()||!bellPreparationAllowed()){syncBellPreparation();return;}
-   cleanPlates=plates;bellReadyKey=key;updateBellControl();
-  }catch{
-   if(bellDecode!==ticket)return;
-   bellDecode=null;
-   if(key!==bellSourceKey()||!bellPreparationAllowed()){syncBellPreparation();return;}
-   bellWork={key,iterator:buildBellPatches()};queueBellChunk();
+ Promise.resolve().then(()=>typeof plate.decode==="function"?plate.decode():undefined).then(()=>loadCinematicBell(ticket)).then(film=>{
+  if(bellDecode!==ticket||key!==bellSourceKey()||!bellPreparationContextAllowed()){
+   releaseBellFilm(film);if(bellDecode===ticket){bellDecode=null;syncBellPreparation();}return;
   }
+  bellDecode=null;bellFilm=film;bellReadyKey=key;updateBellControl();
  }).catch(()=>{if(bellDecode===ticket)failBellPreparation(key);});
 }
-function invalidateBellSource(){
- cancelBellPreparation();cleanPlates=undefined;bellReadyKey=null;bellFailure=null;stopOriginalBell();
- syncBellPreparation();
+function invalidateBellSource(event){
+ const key=bellSourceKey();
+ // A real load may be delivered after decode/fetch has already begun. A
+ // duplicate load of the same exact source neither revokes the active ticket
+ // nor clears its failed-integrity quarantine. Actual attribute changes and
+ // errors still invalidate immediately, even before currentSrc updates.
+ if(event?.type==="load"&&key&&(bellDecode?.key===key||bellReadyKey===key||bellFailure===bellNativeURL())){
+  syncBellPreparation();return;
+ }
+ cancelBellPreparation();clearBellFilm();bellFailure=null;stopOriginalBell();syncBellPreparation();
 }
 new MutationObserver(syncBellPreparation).observe(root,{attributeFilter:["data-room-active","data-living-arrival","data-still"]});
 new MutationObserver(syncBellPreparation).observe(shrine,{attributeFilter:["data-light-entry","hidden"]});
@@ -649,24 +582,53 @@ plate.addEventListener("error",()=>{invalidateBellSource();failBellPreparation(b
 window.addEventListener("pagehide",()=>{bellPageSuspended=true;syncBellPreparation();});
 window.addEventListener("pageshow",()=>{bellPageSuspended=false;syncBellPreparation();});
 
-// Every existing strike contributes an independently damped impulse; preserve its
-// ordering and the established eight-second duration. Narrow motion keeps the brass
-// bells weighty and suspended, rather than rigid cutouts sweeping across the shrine.
 const bellSwaySeconds=8;
-const visualStrikes=bells.map((_,index)=>bellProgram.flatMap((chapter,k)=>chapter.filter(([,i])=>i===index).map(([offset,,strength])=>[4*k+offset,strength])));
+// These are the same four visual impulse curves used to render the actual
+// silent film. The audio program itself remains unmodified.
+const filmedStrikes=bellProgram.flatMap((chapter,k)=>chapter.map(([offset,i,strength])=>[4*k+offset,i,strength]));
 function bellAngle(b,index,t,gentle){
- const force=visualStrikes[index].reduce((sum,[at,strength],n)=>{
+ const rate=index===0||index===2?.77:.63;
+ const raw=filmedStrikes.reduce((sum,[at,i,strength],n)=>{
   const age=t-at;
-  if(age<0)return sum;
-  return sum+(n%2?-1:1)*strength*Math.sin(age*b.rate)*Math.exp(-1.4*age);
+  return i!==index||age<0?sum:sum+(n%2?-.70:1)*strength*Math.sin(2*Math.PI*rate*age)*Math.exp(-.85*age);
  },0);
  const fade=Math.min(1,Math.max(0,(bellSwaySeconds-t)/.45));
- return Math.sign(b.amp)*Math.max(-.032,Math.min(.032,.026*force))*fade*(gentle?.3:1);
+ return Math.sign(b.amp)*Math.max(-.055,Math.min(.055,.033*raw))*fade*(gentle?.3:1);
 }
-let swingFrame=0;
+const shot=plate.closest("figure");
+let shotSaved=null,cinemaDust=null;
+function applyCinematicShot(t,gentle){
+ if(!shot)return;
+ if(!shotSaved)shotSaved={transform:shot.style.transform,origin:shot.style.transformOrigin,filter:shot.style.filter};
+ const p=Math.min(t,8-t)/4,ease=Math.max(0,p*p*(3-2*p)),amount=gentle?.3:1;
+ // The artwork, bells and offerings share a single camera transform; controls
+ // remain independent. It settles completely to the original scene at eight seconds.
+ const x=-(.20*ease+.024*Math.sin(t*2.17)*ease)*amount;
+ const y=(.12*ease-.025*Math.sin(t*1.11)*ease)*amount;
+ shot.style.transformOrigin="66% 45%";
+ shot.style.transform="translate("+x.toFixed(4)+"%,"+y.toFixed(4)+"%) scale("+(1+.022*ease*amount).toFixed(5)+")";
+ shot.style.filter="brightness("+(1+ease*amount*(.003*Math.sin(2.3*t)+.002*Math.sin(5.73*t))).toFixed(5)+")";
+ if(!gentle){
+  if(!cinemaDust){
+   cinemaDust=document.createElement("span");cinemaDust.setAttribute("aria-hidden","true");
+   Object.assign(cinemaDust.style,{position:"absolute",inset:"0",pointerEvents:"none",overflow:"hidden",zIndex:"1",
+    backgroundImage:"radial-gradient(circle at 24% 35%,#f1e6c22d 0 .11%,transparent .18%),radial-gradient(circle at 36% 44%,#f1e6c220 0 .08%,transparent .15%),radial-gradient(circle at 28% 53%,#f1e6c229 0 .09%,transparent .17%),radial-gradient(circle at 41% 26%,#f1e6c222 0 .10%,transparent .17%),radial-gradient(circle at 18% 43%,#f1e6c222 0 .09%,transparent .16%)"});
+   shot.append(cinemaDust);
+  }
+  cinemaDust.style.opacity=String(ease*.6);cinemaDust.style.transform="translate("+(.2*t)+"px,"+(-.55*t)+"px)";
+ }else if(cinemaDust){cinemaDust.remove();cinemaDust=null;}
+}
+function clearCinematicShot(){
+ if(cinemaDust){cinemaDust.remove();cinemaDust=null;}
+ if(shotSaved&&shot){
+  shot.style.transform=shotSaved.transform;shot.style.transformOrigin=shotSaved.origin;shot.style.filter=shotSaved.filter;shotSaved=null;
+ }
+}
+let swingFrame=0,visualGeneration=0;
 function stopOriginalBell(){
- cancelAnimationFrame(swingFrame);swingFrame=0;
- bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;
+ ++visualGeneration;cancelAnimationFrame(swingFrame);swingFrame=0;
+ if(bellFilm){try{bellFilm.video.pause();if(bellRouteVisible()&&!bellVisualStill()&&bellFilm.video.currentTime>.001)bellFilm.video.currentTime=0;}catch{}}
+ bellCanvas.style.visibility="hidden";delete bellCanvas.dataset.swing;delete bellCanvas.dataset.filmMode;clearCinematicShot();
 }
 function stopOffscreenBell(){
  ++bellActionGeneration;stopOriginalBell();stopBellAudio(true);
@@ -674,34 +636,28 @@ function stopOffscreenBell(){
 function ringOriginalBell(clock=null){
  stopOriginalBell();
  if(!ctx||!bellReady()||bellVisualStill()||!bellRouteVisible())return;
- const backdrops=cleanPlates;
- const started=performance.now();
+ const film=bellFilm,video=film.video,started=performance.now(),ticket=visualGeneration;
+ let lastCorrection=0,played=false;
+ const onFailure=()=>{if(bellFilm===film&&ticket===visualGeneration)failBellPreparation(bellSourceKey());};
+ try{if(video.currentTime>.001)video.currentTime=0;const pending=video.play();if(pending?.then)pending.then(()=>{played=true;},onFailure);else played=true;}catch{onFailure();return;}
  function advance(now){
+  if(ticket!==visualGeneration)return;
   const t=clock?.context.state==='running'?Math.max(0,clock.context.currentTime-clock.start):(now-started)/1000;
-  if(t>=bellSwaySeconds||bellVisualStill()||!bellRouteVisible()){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
-  const gentle=root.hasAttribute("data-gentle-motion");
-  const moving=bells.map((b,index)=>({b,index,angle:bellAngle(b,index,t,gentle)}));
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);
-  const active=moving.filter(({angle})=>Math.abs(angle)>.00045);
-  for(const {index,angle} of active){
-   const patch=backdrops[index];
-   ctx.globalAlpha=Math.min(1,Math.abs(angle)/.002);ctx.drawImage(patch.canvas,patch.x,patch.y);ctx.globalAlpha=1;
+  if(t>=bellSwaySeconds||bellVisualStill()||!bellRouteVisible()||film!==bellFilm){stopOriginalBell();if(bellVisualStill()){if(reduce.matches||bellRouteMotion?.matches)applyMotion();syncBellPreparation();}return;}
+  const gentle=root.hasAttribute("data-gentle-motion"),mode=gentle?388:0;
+  if(video.error){failBellPreparation(bellSourceKey());return;}
+  if(played&&Math.abs(video.currentTime-t)>.16&&now-lastCorrection>250){lastCorrection=now;try{video.currentTime=t;}catch{onFailure();return;}}
+  if(video.readyState>=2&&!video.seeking&&t>.004){
+   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,area.width,area.height);
+   ctx.globalAlpha=Math.min(1,t/.11,(bellSwaySeconds-t)/.16);
+   ctx.drawImage(video,mode,0,200,332,580-area.left,0,200,332);
+   ctx.drawImage(video,mode+200,0,188,332,1484-area.left,0,188,332);
+   ctx.globalAlpha=1;ctx.globalCompositeOperation="destination-in";ctx.drawImage(film.mask,0,0);ctx.globalCompositeOperation="source-over";
+   const sample=Math.min(191,Math.max(0,Math.floor(video.currentTime*24+.001)))/24;
+   bellCanvas.dataset.filmMode=gentle?"gentle":"normal";
+   bellCanvas.dataset.swing=bells.map((b,i)=>bellAngle(b,i,sample,gentle).toFixed(4)).join(",");
+   bellCanvas.style.visibility="visible";applyCinematicShot(t,gentle);
   }
-  ctx.setTransform(1,0,0,1,-area.left,-area.top);
-  function drawPart(path, box){
-   const [x,y,w,h]=box;
-   ctx.save();ctx.clip(path);
-   ctx.drawImage(plate,x,y,w,h,x,y,w,h);ctx.restore();
-  }
-  for(const {b,angle} of active){
-   const [px,py]=b.pivot;
-   ctx.save();ctx.globalAlpha=Math.min(1,Math.abs(angle)/.002);ctx.translate(px,py);ctx.rotate(angle);
-   ctx.scale(Math.cos(angle*2),1);ctx.translate(-px,-py);
-   drawPart(b.chainSilhouette,b.chain);
-   drawPart(b.p,b.box);ctx.restore();
-  }
-  bellCanvas.style.visibility=active.length?"visible":"hidden";
-  bellCanvas.dataset.swing=moving.map(({angle})=>angle.toFixed(4)).join(",");
   swingFrame=requestAnimationFrame(advance);
  }
  swingFrame=requestAnimationFrame(advance);
