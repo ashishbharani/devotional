@@ -23,7 +23,7 @@ try {
     await p.waitForURL(root+'site-updates/');
     await p.getByRole('heading',{name:'What’s new on Divine Hindu Cosmos',level:1}).waitFor();
     const visible=p.locator('[data-site-update]:visible');
-    assert.equal(await visible.count(),7);
+    assert.equal(await visible.count(),8);
     const form=p.locator('[data-updates-filter]');
     if(javaScriptEnabled) {
       await form.waitFor();
@@ -33,15 +33,22 @@ try {
       await p.getByLabel('Content language').selectOption('english');
       await p.getByLabel('Tool',{exact:true}).selectOption('reader');
       await p.getByRole('button',{name:'Apply filters'}).click();
-      assert.equal(await visible.count(),1);
-      assert.match(await visible.first().innerText(),/one reviewed English passage/);
+      assert.equal(await visible.count(),2);
+      const brahma=visible.filter({has:p.getByRole('heading',{name:'More English reading alongside the original Sanskrit',exact:true})});
+      const gita=visible.filter({has:p.getByRole('heading',{name:'Reviewed English for Bhagavad Gītā 2.47',exact:true})});
+      assert.equal(await brahma.count(),1);
+      assert.equal(await gita.count(),1);
+      assert.match(await brahma.innerText(),/selected passages alongside the original Sanskrit, not for the full work/);
+      assert.match(await gita.innerText(),/one reviewed English passage/);
+      assert.equal(await brahma.getByRole('link',{name:'Open Sacred Reader',exact:true}).evaluate(a=>new URL(a.href).pathname),'/devotional/reader/');
+      assert.equal(await gita.getByRole('link',{name:'Read Bhagavad Gītā 2.47',exact:true}).evaluate(a=>new URL(a.href).pathname+new URL(a.href).hash),'/devotional/reader/bhagavad-gita/chapter-2/#gita-2-47');
       await p.getByLabel('Topic').selectOption('darshan');
       await p.getByRole('button',{name:'Apply filters'}).click();
       assert.equal(await visible.count(),0);
       assert.match(await form.getByRole('status').textContent(),/No matching updates/);
       await p.getByRole('button',{name:'Clear filters'}).click();
-      await p.waitForFunction(()=>document.querySelector('[data-updates-count]').textContent==='7 updates');
-      assert.equal(await visible.count(),7);
+      await p.waitForFunction(()=>document.querySelector('[data-updates-count]').textContent==='8 updates');
+      assert.equal(await visible.count(),8);
       assert.deepEqual(await form.locator('select').evaluateAll(nodes=>nodes.map(node=>node.value)),['','','']);
     } else assert.equal(await form.isVisible(),false);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
