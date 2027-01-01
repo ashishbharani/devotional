@@ -9,6 +9,23 @@
   ));
   const t = (key) => window.abpI18n ? window.abpI18n.t(key) : key;
 
+  // Match the published catalogue-location contract used by Favourites.
+  function catalogueHref(value, base) {
+    const fallback = new URL("find/", base).href;
+    try {
+      const url = new URL(value, base);
+      if (url.origin !== base.origin || url.protocol !== base.protocol ||
+          url.username || url.password || url.search || !url.pathname.startsWith(base.pathname)) return fallback;
+      const path = url.pathname.slice(base.pathname.length);
+      // Published catalogue directories, their legacy index.html links and
+      // numbered parts. No encoded path separators, sibling apps or redirects.
+      if (!/^categories\/[a-z0-9-]+(?:\/[a-z0-9-]+(?:\/part-[1-9]\d*)?)?(?:\/(?:index\.html)?)?$/i.test(path)) return fallback;
+      if (url.hash && !/^[a-z0-9_-]+$/i.test(decodeURIComponent(url.hash.slice(1)))) return fallback;
+      return url.href;
+    } catch (_) { return fallback; }
+  }
+
+
   function bucketFor(title) {
     const first = String(title).trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase();
     if (/[A-Z]/.test(first)) return first;
@@ -64,10 +81,10 @@
         language: data.langs[work[2]], form: data.forms[work[3]], tier: work[4],
         location: place[0], youtube,
       }) || "";
-      return `<li><a data-work-location="${esc(place[0])}" href="${esc(new URL(place[0], siteRoot).href)}">` +
+      return `<li><a data-work-location="${esc(place[0])}" href="${esc(catalogueHref(place[0], siteRoot))}">` +
         `<span class="abp-directory__number" aria-hidden="true">${number}</span>` +
         `<span><b class="abp-work-title">${esc(work[0])}</b>` +
-        `<small>${esc(locationLabel)} · ${esc(t("category"))} ${place[1]}</small></span></a>${favourite}</li>`;
+        `<small>${esc(locationLabel)} · ${esc(t("category"))} ${esc(place[1])}</small></span></a>${favourite}</li>`;
     }
 
     function updateStatus() {

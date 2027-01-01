@@ -34,6 +34,45 @@
     return title.split(pattern).map((part, i) => i % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part)).join('');
   };
 
+  // The catalogue index is fetched and may be restored from an older cache.
+  // Constrain destinations before they reach HTML, just as Favourites does.
+  function catalogueHref(value, base) {
+    const fallback = new URL("find/", base).href;
+    try {
+      const url = new URL(value, base);
+      if (url.origin !== base.origin || url.protocol !== base.protocol ||
+          url.username || url.password || url.search || !url.pathname.startsWith(base.pathname)) return fallback;
+      const path = url.pathname.slice(base.pathname.length);
+      // Published catalogue directories, their legacy index.html links and
+      // numbered parts. No encoded path separators, sibling apps or redirects.
+      if (!/^categories\/[a-z0-9-]+(?:\/[a-z0-9-]+(?:\/part-[1-9]\d*)?)?(?:\/(?:index\.html)?)?$/i.test(path)) return fallback;
+      if (url.hash && !/^[a-z0-9_-]+$/i.test(decodeURIComponent(url.hash.slice(1)))) return fallback;
+      return url.href;
+    } catch (_) { return fallback; }
+  }
+
+  const youtubeHosts = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"]);
+  const videoId = /^[A-Za-z0-9_-]{11}$/;
+  function listenHref(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || url.port || url.username || url.password) return null;
+      const path = url.pathname.replace(/\/$/, "");
+      // Short links, direct recordings and search/playlist/channel pages only.
+      // In particular YouTube's redirect and attribution endpoints are not
+      // recording links; a trusted hostname alone is not sufficient.
+      if (url.hostname === "youtu.be") return videoId.test(path.slice(1)) ? url.href : null;
+      if (!youtubeHosts.has(url.hostname)) return null;
+      if (path === "/results" && url.searchParams.get("search_query")) return url.href;
+      if (path === "/watch" && videoId.test(url.searchParams.get("v") || "")) return url.href;
+      if (path === "/playlist" && /^[A-Za-z0-9_-]+$/.test(url.searchParams.get("list") || "")) return url.href;
+      if (/^\/(?:shorts|live|embed|v)\/[A-Za-z0-9_-]{11}$/.test(path)) return url.href;
+      if (/^\/(?:channel\/[A-Za-z0-9_-]+|c\/[A-Za-z0-9_.-]+|user\/[A-Za-z0-9_.-]+|@[A-Za-z0-9_.-]+)(?:\/(?:videos|playlists|streams|shorts|featured))?$/.test(path)) return url.href;
+      return null;
+    } catch (_) { return null; }
+  }
+
+
   async function initFinder() {
     const root = document.querySelector(".abp-finder");
     if (!root || root.dataset.ready) return;
@@ -206,9 +245,11 @@
 
     function row(w, i, {reason, titleSpellingRecovery, workSources, matchingListings, reviewed}) {
       const place = Array.isArray(w[5]) ? w[5] : data.places[w[5]];
-      const href = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
+      const rawHref = w[1] === 0 ? YT + encodeURIComponent(w[0]).replace(/%20/g, "+") : w[1];
+      const href = listenHref(rawHref) ? rawHref : null;
       const [grp, form] = place[2].split(" › ");
-      const recentPath = recentPanel ? new URL(place[0], siteRoot) : null;
+      const locationHref = catalogueHref(place[0], siteRoot);
+      const recentPath = recentPanel && locationHref !== new URL("find/", siteRoot).href ? new URL(locationHref) : null;
       if (recentPath) recentPath.hash = 'work-' + w[6];
       const recordAttrs = recentPath ? ` data-recent-id="${esc(w[6])}" data-recent-title="${esc(w[0])}" data-recent-path="${esc(recentPath.pathname+recentPath.hash)}"` : "";
       const recordOpen = recentPath ? ' data-recent-open' : '';
@@ -225,25 +266,26 @@
         location: place[0], youtube: href,
       }) || "";
       const title = `<span class="abp-work-title">${highlight(w[0], q.value)}</span>`;
-      const listen = `<a${recordOpen} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}">` +
-        `<span class="abp-play" aria-hidden="true"></span>${workSources ? 'Search recordings on YouTube' : title}</a>`;
+      const listen = href ? `<a${recordOpen} href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(w[0])} — ${esc(t("searchYoutube"))}, ${esc(t("newTab"))}">` +
+        `<span class="abp-play" aria-hidden="true"></span>${workSources ? 'Search recordings on YouTube' : title}</a>`
+        : (workSources ? "" : title);
       const primarySource = workIdentity.sources[w[6]];
       const otherSources = workSources?.filter(id => id !== w[6]) || [];
       const moreSources = otherSources.length ? `<details><summary>Other source entries (${otherSources.length})</summary><ul>${otherSources.map(id => {
         const source = workIdentity.sources[id];
-        return `<li><a href="${esc(new URL(source.url, siteRoot).href)}">${esc(source.group)} · v15 p. ${source.page}</a></li>`;
+        return `<li><a href="${esc(catalogueHref(source.url, siteRoot))}">${esc(source.group)} · v15 p. ${esc(source.page)}</a></li>`;
       }).join('')}</ul></details>` : '';
       const verifiedRefs = reviewed ? `<details data-reviewed-work><summary>Reviewed catalogue references (${reviewed.ids.length})</summary>
         <p>These references name the same text. Their editions and recordings are not assumed identical.
         <a href="${esc(reviewed.group.authority)}">Consult an independent text source</a>.</p><ul>
         ${reviewed.ids.map(id => {
           const ref = reviewed.group.sources[id];
-          return `<li><a href="${esc(new URL(ref.url,siteRoot).href)}">${esc(ref.group)} · v15 p. ${esc(ref.page)}</a></li>`;
+          return `<li><a href="${esc(catalogueHref(ref.url, siteRoot))}">${esc(ref.group)} · v15 p. ${esc(ref.page)}</a></li>`;
         }).join('')}</ul></details>` : '';
       const matching = matchingListings?.length ? `<details><summary>Matching catalogue listings (${matchingListings.length + 1})</summary><ul>${[w, ...matchingListings].map(entry => {
         const scope = Array.isArray(entry[5]) ? entry[5] : data.places[entry[5]];
-        const link = new URL(scope[0], siteRoot);
-        link.hash = `work-${entry[6]}`;
+        const link = new URL(catalogueHref(scope[0], siteRoot));
+        if (link.href !== new URL("find/", siteRoot).href) link.hash = `work-${entry[6]}`;
         return `<li><a href="${esc(link.href)}">${esc(scope[2])} · ${esc(entry[6])}</a></li>`;
       }).join('')}</ul></details>` : '';
       return (
@@ -252,8 +294,8 @@
         `<td role="cell" class="lang" data-label="${esc(t("language"))}" data-i18n-label="language">${esc(data.langs[w[2]] || "—")}</td>` +
         `<td role="cell" class="form" data-label="${esc(t("form"))}" data-i18n-label="form">${esc(data.forms[w[3]] || "—")}</td>` +
         `<td role="cell" class="tier" data-label="${esc(t("country"))}" data-i18n-label="country">${esc(countryText)}</td>` +
-        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${esc(new URL(primarySource?.url || place[0], siteRoot).href)}">${workSources ? 'Source · ' : ''}${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
-        `<small aria-hidden="true">${place[1]}. ${esc(form || "")}</small>${moreSources}${verifiedRefs}${matching}</td></tr>`
+        `<td role="cell" class="where" data-label="${esc(t("foundIn"))}" data-i18n-label="foundIn"><a${recordOpen} href="${esc(catalogueHref(primarySource?.url || place[0], siteRoot))}">${workSources ? 'Source · ' : ''}${esc(grp)}<span class="abp-sr">, ${esc(form || "")}</span></a>` +
+        `<small aria-hidden="true">${esc(place[1])}. ${esc(form || "")}</small>${moreSources}${verifiedRefs}${matching}</td></tr>`
       );
     }
 
@@ -478,7 +520,7 @@
       group('abp-search-identities', 'Deities and Divine Identities', result.identities.map(e =>
         `<li><a href="${esc(searchURL(e.name, e.id))}">${esc(e.name)}</a><small>Matched name: ${esc(e.matched)}${e.corrected ? ' (likely spelling correction)' : ''}</small><small>${esc(e.context)}${e.ambiguous ? ' · Choose an identity to disambiguate' : ''}</small></li>`));
       group('abp-search-hierarchy', 'Categories, Sections and Subsections', result.nodes.map(n =>
-        `<li><a href="${esc(new URL(n.url, siteRoot).href)}">${esc(n.name)}</a><small>${esc(n.kind)} · Category ${n.category}</small></li>`));
+        `<li><a href="${esc(catalogueHref(n.url, siteRoot))}">${esc(n.name)}</a><small>${esc(n.kind)} · Category ${esc(n.category)}</small></li>`));
       if (result.nodeCount > result.nodes.length) {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'abp-btn';

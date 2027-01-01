@@ -4,6 +4,7 @@ import { readFile, stat, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 
 const site = path.resolve(process.env.HDC_SITE_DIR || 'site');
 const baseline = process.env.SEARCH_BASELINE_SITE ? path.resolve(process.env.SEARCH_BASELINE_SITE) : null;
@@ -306,4 +307,97 @@ try {
   await page.waitForFunction(() => document.querySelector('#abp-search-identities')?.textContent.includes('Ganesha'));
   await context.close();
   console.log('PASS homepage and A–Z use the same canonical search engine');
+
+  // The current source corpus has exhaustive link-pair checks elsewhere.
+  // This synthetic, loopback-only fixture exercises the actual browser sinks
+  // when a malformed cached index entry reaches Find or A–Z. Never follow a
+  // hazardous address, contact a third party or use an actual saved account.
+  {
+    const boundaryContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const boundaryPage = await boundaryContext.newPage();
+    const query = 'catalogue boundary fixture';
+    const marker = '<em data-index-boundary-marker>fixture</em>';
+    const validLocation = 'categories/01-deities-sub-deities-and-divine-forms/ganesha/part-2/#stotram';
+    const validListen = 'https://www.youtube.com/results?search_query=Fixture%2B+work';
+    const fixtures = [
+      [validLocation, validListen, 1],
+      ['javascript:void(0)', 'javascript:void(0)', marker],
+      ['https://example.invalid/devotional/categories/01-one/', 'https://example.invalid/', marker],
+      [new URL(base).protocol+'//user:pass@'+new URL(base).host+'/devotional/categories/01-one/', 'https://user:pass@www.youtube.com/results?search_query=fixture', marker],
+      ['/devotional/categories/../../other-project/', 'https://www.youtube.com/redirect?q=https%3A%2F%2Fexample.invalid', marker],
+      ['/devotional/categories/01-one/test/%2f%2e%2e/', 'https://www.youtube.com.evil.invalid/results?search_query=fixture', marker],
+    ];
+    const places = fixtures.map(([location,,category])=>[location,category,'Fixture › Prayer','01']);
+    const works = fixtures.map(([,recording],i)=>['A fixture '+i,recording,0,0,'T2',i,'synthetic-boundary-'+i]);
+    const exact = works.map(work=>[...work.slice(0,5),places[work[5]],...work.slice(6)]);
+    const compact = {places,works,langs:['Sanskrit'],forms:['Prayer']};
+    const compactRaw = JSON.stringify(compact);
+    const index = {compactDigest:createHash('sha256').update(compactRaw).digest('hex'),forms:[{name:'Prayer'}],entities:[]};
+    const nodes = fixtures.map(([url,,category],i)=>({url,category,name:'Fixture node '+i,kind:'category'}));
+    const searchResult = {hits:works.map((_,index)=>({index,reason:'Synthetic boundary'})),identities:[],nodes,nodeCount:nodes.length,suggestions:[]};
+    let syntheticWorkerRequests = 0;
+    const denied = [];
+    await boundaryContext.route('**/*',route=>{
+      const address=route.request().url();
+      if(!address.startsWith(base)||/\.(?:mp3|ogg|wav|m4a)(?:[?#]|$)/i.test(address)) {denied.push(address);return route.abort();}
+      const pathname=new URL(address).pathname;
+      if(pathname.includes('/assets/exact-find/'))return route.fulfill({json:{[query]:exact}});
+      if(pathname.endsWith('/assets/works-index.json'))return route.fulfill({contentType:'application/json',body:compactRaw});
+      if(/\/assets\/universal-search(?:-lite)?\.json$/.test(pathname))return route.fulfill({json:index});
+      if(pathname.endsWith('/javascripts/search-worker.mjs')){
+        syntheticWorkerRequests++;
+        return route.fulfill({contentType:'text/javascript',body:
+          'self.onmessage=({data})=>self.postMessage({id:data.id,result:data.type==="init"?true:'+JSON.stringify(searchResult)+'});'});
+      }
+      return route.continue();
+    });
+    const safeLocation = new URL(validLocation,base).href, fallback = base+'find/';
+    const expectFind = async () => {
+      await boundaryPage.waitForFunction(n=>document.querySelectorAll('#abp-results tr').length===n,fixtures.length);
+      const rows = await boundaryPage.locator('#abp-results tr').evaluateAll(items=>items.map(row=>({
+        location:row.querySelector('.where a')?.href,
+        recording:row.querySelector('th.w a[target="_blank"]')?.getAttribute('href')||null,
+        label:row.querySelector('.where small')?.textContent,
+        marker:row.querySelector('[data-index-boundary-marker]')!==null,
+      })));
+      assert.equal(rows[0].location,safeLocation);
+      assert.equal(rows[0].recording,validListen);
+      assert.ok(rows[0].label.startsWith('1.'));
+      for(const row of rows.slice(1)){
+        assert.equal(row.location,fallback);
+        assert.equal(row.recording,null);
+        assert.ok(row.label.includes(marker));
+        assert.equal(row.marker,false);
+      }
+    };
+    try {
+      assert((await boundaryPage.goto(base+'find/?w='+encodeURIComponent(query))).ok());
+      await expectFind();
+      await boundaryPage.locator('#abp-full-search').click();
+      await boundaryPage.waitForFunction(n=>document.querySelectorAll('#abp-search-hierarchy li').length===n,fixtures.length);
+      await expectFind();
+      const hierarchy = await boundaryPage.locator('#abp-search-hierarchy li').evaluateAll(items=>items.map(row=>({
+        location:row.querySelector('a').href,label:row.querySelector('small').textContent,marker:!!row.querySelector('[data-index-boundary-marker]')
+      })));
+      assert.equal(hierarchy[0].location,safeLocation);
+      for(const row of hierarchy.slice(1)){assert.equal(row.location,fallback);assert.ok(row.label.includes(marker));assert.equal(row.marker,false);}
+      assert.equal(syntheticWorkerRequests,1,'actual full search should use the synthetic local worker');
+      await boundaryPage.locator('[data-md-component="search-query"]').evaluate(input=>{
+        input.value='fixture';input.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+      await boundaryPage.waitForFunction(()=>document.querySelectorAll('.abp-universal-overlay > div > a').length===5);
+      const suggestions=await boundaryPage.locator('.abp-universal-overlay > div > a').evaluateAll(items=>items.map(a=>a.href));
+      assert.deepEqual(suggestions,[safeLocation,...Array(4).fill(fallback)]);
+
+      assert((await boundaryPage.goto(base+'a-z/?letter=A')).ok());
+      await boundaryPage.waitForFunction(n=>document.querySelectorAll('#abp-directory-results li').length===n,fixtures.length);
+      const entries=await boundaryPage.locator('#abp-directory-results li').evaluateAll(items=>items.map(li=>({
+        location:li.querySelector('a').href,label:li.querySelector('small').textContent,marker:!!li.querySelector('[data-index-boundary-marker]')
+      })));
+      assert.equal(entries[0].location,safeLocation);
+      for(const row of entries.slice(1)){assert.equal(row.location,fallback);assert.ok(row.label.includes(marker));assert.equal(row.marker,false);}
+      assert.equal(denied.filter(address=>address.includes('example.invalid')||address.includes('evil.invalid')).length,0,'no hostile synthetic destination even requested');
+      console.log('PASS malformed catalogue index: exact/full Find, hierarchy, header suggestions and A–Z preserve valid links, fence unsafe destinations and render category markup as literal text; external requests blocked.');
+    } finally { await boundaryContext.close(); }
+  }
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

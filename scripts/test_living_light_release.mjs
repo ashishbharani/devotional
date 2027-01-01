@@ -13,7 +13,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.HDC_PLAYWRIGHT || "playwright");
 const build = resolve(process.env.HDC_SITE_DIR || "site");
 execFileSync("python", [fileURLToPath(new URL("./test_growth_metadata.py", import.meta.url)), "--form-boundary-only", build], {stdio:"inherit"});
-const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json",
+// The compiled site uses ES modules; Chromium rejects module responses with
+// a non-JavaScript MIME type. Match the other native browser fixtures.
+const mime = {".html":"text/html;charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json",
   ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".xml":"application/xml"};
 const prefix = "/devotional/";
 // Verify exact existing audio source, source silhouettes and approved shrine artwork.
@@ -250,17 +252,17 @@ try {
   }
   // Owner-approved compact bottom tray: native viewport, exact six routes, actual
   // measured reserve, focus clearance, theme and no-script fallback. Desktop retains the top rail.
-  for(const [width,height,touch,text,mode,js] of [
+  for(const [width,height,touch,text,mode,js,fullTablet=false] of [
     [320,640,true,0,"soft",true],[360,640,true,0,"soft",true],[375,812,true,0,"soft",true],
     [390,844,true,0,"dark",true],[414,896,true,0,"soft",true],[430,900,true,0,"soft",true],
     [620,900,true,0,"soft",true],[677,900,true,0,"soft",true],[768,900,true,0,"soft",true],
     [820,900,true,0,"soft",true],[1024,900,true,0,"soft",true],[1199,900,true,0,"soft",true],
-    [1200,900,false,0,"soft",true],[1440,900,false,0,"dark",true],
+    [1200,900,false,0,"soft",true],[1280,800,true,0,"soft",true,true],[1440,900,false,0,"dark",true],
     [844,390,true,0,"soft",true],[1280,550,true,0,"soft",true],
     [390,844,true,1,"soft",true],[320,640,true,2,"dark",true],[844,390,true,2,"soft",true],
     [390,844,true,0,"forced",true],[390,844,true,2,"clear",true],[320,640,true,0,"soft",false],[390,844,true,0,"soft",false],[677,900,true,0,"soft",false]
   ]){
-    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:"reduce",forcedColors:mode==="forced"?"active":"none",javaScriptEnabled:js});
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,serviceWorkers:"block",reducedMotion:fullTablet?"no-preference":"reduce",forcedColors:mode==="forced"?"active":"none",javaScriptEnabled:js});
     try{
       await context.route("**/*",r=>{
         const q=r.request(),url=q.url(),headers=q.headers();let path;
@@ -269,11 +271,32 @@ try {
         return r.continue();
       });
       const p=await context.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
-      if(js)await p.addInitScript(({text,mode})=>{
+      const seasonModulePaths=["javascripts/hdc-seasonal-layer.mjs","assets/panchang/hero-season-state.mjs","assets/panchang/date-time.mjs","assets/panchang/settings.mjs"];
+      const seasonModuleResponses=new Map();
+      if(fullTablet)p.on("response",r=>{
+        if(!r.url().startsWith(base))return;
+        const path=r.url().slice(base.length);
+        if(seasonModulePaths.includes(path))seasonModuleResponses.set(path,{status:r.status(),type:r.headers()["content-type"]});
+      });
+      if(js)await p.addInitScript(({text,mode,fullTablet})=>{
         localStorage.setItem("dhc-blend-display",mode==="dark"?"dark":"light");
-        localStorage.setItem("abp-a11y",JSON.stringify({text,contrast:mode==="clear",motion:true}));
-      },{text,mode});
+        localStorage.setItem("abp-a11y",JSON.stringify({text,contrast:mode==="clear",motion:!fullTablet}));
+        if(fullTablet){
+          // Exact synthetic Delhi civil monsoon date; no geolocation or forecast.
+          const D=Date,stamp=D.parse("2027-08-01T12:00:00+05:30");
+          window.Date=class extends D{constructor(...a){super(...(a.length?a:[stamp]))}static now(){return stamp}};
+          localStorage.setItem("dhc-ritual-audio","muted");
+          const net=navigator.connection;if(net){Object.defineProperty(net,"saveData",{get:()=>false});Object.defineProperty(net,"effectiveType",{get:()=>"4g"});}
+        }
+      },{text,mode,fullTablet});
       await p.goto(base+"#welcome",{waitUntil:"domcontentloaded"});
+      if(fullTablet){
+        // The actual module graph must be served correctly before asserting
+        // renderer geometry. A MIME regression must fail here, not at a canvas timeout.
+        const seen=seasonModulePaths.map(path=>({path,...seasonModuleResponses.get(path)}));
+        assert.deepEqual(seen,seasonModulePaths.map(path=>({path,status:200,type:"text/javascript"})),"native seasonal module graph response contract");
+        console.log("PASS 1280×800 native seasonal module HTTP responses",JSON.stringify(seen));
+      }
       const rail=p.locator("header.taskbar nav.tabs"),links=rail.locator("a");assert.equal(await rail.count(),1);assert.equal(await links.count(),6);
       if(js)await p.waitForFunction(()=>document.documentElement.hasAttribute("data-hdc-home-header-measured")&&document.documentElement.dataset.roomActive==="welcome");
       const measure=()=>rail.evaluate(nav=>{
@@ -364,6 +387,80 @@ try {
         }
       }else{
         assert.notEqual(measured.position,"fixed");assert(measured.nav.bottom<=measured.headerBottom+1);
+      }
+      if(fullTablet){
+        // Full-width tablet is deliberately horizontal, not the short-coarse
+        // bottom dock. Exercise actual touch, artwork and route geometry.
+        assert.deepEqual(await p.evaluate(()=>({w:innerWidth,h:innerHeight,coarse:matchMedia("(any-pointer: coarse)").matches,touch:navigator.maxTouchPoints>0})),{w:1280,h:800,coarse:true,touch:true});
+        assert.equal(measured.compact,false);
+        const seasonalGate=await p.evaluate(()=>({
+          instant:new Date().toISOString(),hidden:document.hidden,
+          roomHidden:document.querySelector("#welcome").hidden,
+          motionBlocked:document.documentElement.matches(".abp-still,.abp-hc,[data-still],[data-clear],[data-reading-focus]"),
+          mediaBlocked:["(prefers-reduced-motion:reduce)","(forced-colors:active)","(prefers-reduced-data:reduce)"].some(q=>matchMedia(q).matches),
+          dataBlocked:!!navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||"")
+        }));
+        assert.deepEqual(seasonalGate,{instant:"2027-08-01T06:30:00.000Z",hidden:false,roomHidden:false,motionBlocked:false,mediaBlocked:false,dataBlocked:false},"exact tablet seasonal fixture must allow the authored renderer");
+        async function season(scene,selector,mask,figure=true){
+          const art=p.locator(selector);await art.scrollIntoViewIfNeeded();
+          const layer=p.locator('.hdc-season-layer[data-scene="'+scene+'"]');
+          await layer.waitFor({state:"visible"});
+          const evidence=await p.evaluate(({scene,selector,mask,figure})=>{
+            const f=document.querySelector(selector),img=f.querySelector("img");
+            const source=(figure?f:img).getBoundingClientRect();
+            const canvas=document.querySelector('.hdc-season-layer[data-scene="'+scene+'"]'),rect=canvas.getBoundingClientRect(),style=getComputedStyle(canvas);
+            const [a,b,c,d]=mask,expect=[source.left+source.width*a,source.top+source.height*b,source.width*(c-a),source.height*(d-b)];
+            const pixels=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
+            let painted=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i])painted++;
+            return {actual:[rect.left,rect.top,rect.width,rect.height],expect,painted,pointer:style.pointerEvents,decoded:img.complete&&img.naturalWidth>0,source:source.toJSON(),backing:[canvas.width,canvas.height],layers:document.querySelectorAll(".hdc-season-layer").length};
+          },{scene,selector,mask,figure});
+          assert(evidence.decoded&&evidence.painted>0&&evidence.pointer==="none"&&evidence.layers===1&&evidence.backing[0]<=1100&&evidence.backing[1]<=700&&evidence.actual.every((v,i)=>Math.abs(v-evidence.expect[i])<=2),JSON.stringify({scene,evidence}));
+          console.log("PASS 1280×800 touch seasonal source-mask geometry",scene,JSON.stringify(evidence));
+        }
+        await season("welcome","#welcome .ghat-home-frame > figure",[.50,.065,.98,.955]);
+        await links.nth(0).tap();await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
+        await season("darshan","#darshan .temple-shot",[0,.88,1,.98]);
+        assert.equal(await links.nth(0).getAttribute("aria-current"),"location");
+        const ritual=p.locator("#darshan .temple-shot");
+        const lamp=p.locator("#diya"),flower=p.locator("#offer-flowers"),bell=p.locator("#temple-bell");
+        for(const button of [lamp,flower,bell,p.locator("#sound")]){
+          await button.scrollIntoViewIfNeeded();
+          assert(await button.evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);return r.width>=44&&r.height>=44&&el.contains(hit);}));
+        }
+        assert.equal(await p.locator("#sound").getAttribute("aria-pressed"),"false","muted fixture");
+        assert.equal(await p.evaluate(()=>typeof bellContext),"undefined");
+        const shrineBefore=await ritual.boundingBox();
+        await lamp.tap();await p.waitForFunction(()=>document.querySelectorAll("#darshan .wick-flame.is-lit").length===24);
+        await flower.tap();await p.waitForFunction(()=>document.querySelectorAll("#darshan .petal-layer .petal").length>0);
+        const shrineAfter=await ritual.boundingBox();
+        assert(Math.abs(shrineBefore.width-shrineAfter.width)<=1&&Math.abs(shrineBefore.height-shrineAfter.height)<=1,"Darshan offering preserves artwork geometry");
+        const petals=await p.locator("#darshan .petal-layer").evaluate(el=>{const a=el.getBoundingClientRect(),b=el.closest("figure").getBoundingClientRect(),s=getComputedStyle(el);return {bounded:a.left>=b.left-1&&a.top>=b.top-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1,overflow:s.overflow,pointer:s.pointerEvents};});
+        assert.deepEqual(petals,{bounded:true,overflow:"hidden",pointer:"none"});
+        // The original bell may be exercised only after readiness, with audio
+        // explicitly muted. Do not initialise an audio graph or request media.
+        await p.waitForFunction(()=>{const b=document.querySelector("#temple-bell");return b.dataset.bellPreparation==="ready"&&!b.disabled;});
+        await bell.tap();await p.waitForFunction(()=>{const c=document.querySelector("#original-bell");return getComputedStyle(c).visibility==="visible"&&c.dataset.swing?.split(",").length===4;});
+        assert.equal(await p.evaluate(()=>typeof bellContext),"undefined");
+        assert(await p.locator("#original-bell").evaluate(el=>{const a=el.getBoundingClientRect(),b=el.closest("figure").getBoundingClientRect();return a.left>=b.left-1&&a.top>=b.top-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1;}));
+        await links.nth(3).tap();await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="reader");
+        await season("reader","#reader .reader-lamp-scene",[.76,.10,.94,.42],false);
+        assert.equal(await p.locator("#darshan .petal-layer .petal").count(),0);
+        assert.equal(await p.locator("#original-bell").evaluate(el=>getComputedStyle(el).visibility),"hidden");
+        assert.equal(await links.nth(3).getAttribute("aria-current"),"location");
+        await p.locator('#reader .reader-entry-actions a.action.primary').tap();
+        await p.waitForURL(base+"reader/");
+        await p.waitForFunction(()=>!!document.querySelector("#abp-navigation[data-ready]"));
+        const direct=p.locator("nav.ll-primary-rail:visible");
+        assert.equal(await direct.count(),1);assert.deepEqual(await direct.locator("a").evaluateAll(xs=>xs.map(x=>x.dataset.livingRoom)),["darshan","find","library","reader","panchang","tools"]);
+        assert(await direct.locator("a").evaluateAll(xs=>xs.every(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);return r.width>=44&&r.height>=44&&el.contains(hit);})));
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await season("reader",".sc-reader-hub-hero .reader-lamp-scene",[.76,.10,.94,.42],false);
+        await p.emulateMedia({reducedMotion:"reduce"});
+        await p.waitForFunction(()=>!document.querySelector(".hdc-season-layer"));
+        await direct.locator('a[data-living-room="darshan"]').tap();await p.waitForURL(base+"#darshan");
+        await p.waitForFunction(()=>document.documentElement.dataset.roomActive==="darshan");
+        assert.equal(await p.locator("#darshan .petal-layer .petal").count(),0);
+        console.log("PASS exact 1280×800 touch horizontal rails, seasonal mask geometry, muted bell and flower/diya, Reader handoff and Darshan return");
       }
       assert.deepEqual(errors,[]);
       console.log("PASS native compact bottom vs desktop rail",JSON.stringify({width,height,touch,text,mode,js,measured}));
@@ -841,9 +938,31 @@ try {
     assert.equal(await p.locator(".sc-room-layout .sc-room-rail .sc-rail-art").count(),1,"monthly scene is retained as a rail");
     // Primary navigation consistently opens the animated threshold; its
     // explicit full-app action preserves the one canonical destination.
+    // The full Panchang app uses replaceState to persist its selected civil
+    // date. With the ES-module MIME fixed it no longer remains a bare URL.
+    // Require the exact settled route, exactly one valid date, and the
+    // actual date input; do not accept a wrong path or arbitrary query.
+    const settledPanchangURL=async ()=>{
+      await p.waitForFunction(expected=>{
+        const view=document.querySelector('[data-panchang-view="full"]');
+        const date=view?.querySelector('[data-panchang-date]')?.value;
+        const url=new URL(expected);
+        if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+        url.searchParams.set('date',date);
+        return view.dataset.panchangReady==='ready'&&
+          view.querySelector('[data-panchang-status]')?.dataset.state==='ready'&&
+          location.href===url.href;
+      },base+'panchang/');
+      const date=await p.locator('[data-panchang-view="full"] [data-panchang-date]').inputValue();
+      const expected=new URL(base+'panchang/');
+      expected.searchParams.set('date',date);
+      assert.equal(p.url(),expected.href);
+      return expected.href;
+    };
     for(const path of ['find/','reader/','panchang/','tools/','reader/bhagavad-gita/chapter-1/','categories/01-deities-sub-deities-and-divine-forms/']){
       for(const room of ['library','panchang']){
         await p.goto(base+path,{waitUntil:'domcontentloaded'});
+        const originURL=path==='panchang/'?await settledPanchangURL():base+path;
         const link=p.locator('a[data-living-room="'+room+'"]:visible').first();
         await p.waitForFunction(k=>[...document.querySelectorAll('a[data-living-room="'+k+'"]')].some(a=>a.getClientRects().length&&a.hash==='#'+k),room);
         assert.equal(await link.evaluate(a=>a.href),base+"#"+room);
@@ -854,14 +973,21 @@ try {
         const action=p.locator('#'+room+' .gal-copy .action.primary');
         assert.equal(await action.getAttribute('href'),'./'+room+'/');
         await action.click();
-        await p.waitForURL(base+room+'/');
         if(room==='library'){
+          await p.waitForURL(base+room+'/');
           await p.locator('[data-hdc-library]').waitFor({state:'visible'});
           assert.equal(await p.locator('.abp-book').count(),54);
-        }else assert(await p.locator('#abp-panchang-location-full').count());
+        }else {
+          await settledPanchangURL();
+          assert(await p.locator('#abp-panchang-location-full').count());
+        }
         await p.goBack();await p.waitForURL(base+"#"+room);
         await p.waitForFunction(k=>document.documentElement.dataset.roomActive===k,room);
-        await p.goBack();await p.waitForURL(base+path);
+        await p.goBack();await p.waitForURL(originURL);
+        if(path==='panchang/') {
+          assert.equal(await settledPanchangURL(),originURL,'Back preserves the initial Panchang civil date');
+          console.log('PASS exact dated Panchang Back route',width,room,originURL);
+        }
       }
     }
     assert.deepEqual(errors,[]);

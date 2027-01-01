@@ -1042,12 +1042,12 @@ def np_historical_context(pack, passage_id, dynamic=False):
     credit = credits[pack["book"]]
     evidence = pack["review"]["evidence"]
     if pack["book"] == "brahma-sutra":
-        from hooks.reader_translations import (BRAHMA_PRINT, BRAHMA_PARTII_PRINT, BRAHMA_PARTII_REVIEW_ID,
+        from hooks.reader_translations import (BRAHMA_PRINT, BRAHMA_PARTII_PRINT, BRAHMA_PARTII_REVIEW_FOR,
                                                BRAHMA_PARTII_SOURCE_URL, BRAHMA_PARTI_SOURCE_URL,
                                                BRAHMA_PARTII_PDF_SHA256)
         if passage_id in BRAHMA_PARTII_PRINT:
             cohort = pack.get("reviewCohorts", {}).get(unit.get("reviewId"), {})
-            if (unit.get("reviewId") != BRAHMA_PARTII_REVIEW_ID
+            if (unit.get("reviewId") != BRAHMA_PARTII_REVIEW_FOR[passage_id]
                     or cohort.get("edition", {}).get("year") != 1896
                     or cohort.get("edition", {}).get("translator") != "George Thibaut"
                     or cohort.get("edition", {}).get("sourceURL") != BRAHMA_PARTII_SOURCE_URL
