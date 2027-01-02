@@ -77,18 +77,35 @@
     return mix(graded,rgb,lamp*.77);
    }
   `;
-  // Independent slow atmospheric phase; only original open-sky pixels may travel.
-  // Source and destination use the same feathered registration: the tree,
-  // distant skyline, painted horizon sun, people and water remain pinned.
+  // Independent atmospheric phase across the complete visible open sky,
+  // not the previous central rectangle. The conservative shared silhouette
+  // follows the tree canopy, temple spires and receding skyline of all
+  // three registered source paintings. Source AND destination are masked.
+  // Sun/moon are rendered separately; the original architecture stays pinned.
   const homeCloudMotion=`
    uniform float cloudPhase;
    float homeCloudMask(vec2 p){
-    return smoothstep(.58,.65,p.x)*(1.-smoothstep(.94,.99,p.x))
-         *smoothstep(.055,.118,p.y)*(1.-smoothstep(.355,.400,p.y));
+    float x=p.x;
+    float canopy=.135*(1.-smoothstep(.520,.562,x))-.020*smoothstep(.562,.585,x);
+    float skyline=.270+.050*smoothstep(.445,.495,x)
+                       +.025*smoothstep(.510,.555,x)
+                       +.037*smoothstep(.560,.610,x)
+                       +.035*smoothstep(.620,.670,x)
+                       +.037*smoothstep(.680,.750,x)
+                       +.032*smoothstep(.770,.880,x);
+    return smoothstep(.422,.460,x)*(1.-smoothstep(.985,1.,x))
+         *smoothstep(canopy,canopy+.022,p.y)*(1.-smoothstep(skyline-.023,skyline,p.y));
    }
    vec3 homeCloudSample(vec2 uv){
     vec2 p=vec2(uv.x,1.-uv.y);
-    float drift=.028*sin(cloudPhase)+.004*sin(cloudPhase*2.+p.y*8.);
+    // Near high clouds glide faster than the distant horizon cloud band.
+    // A single phase keeps the full sky coherent; no independently moving
+    // rectangles, no hard velocity discontinuity at a zone boundary.
+    float perspective=mix(1.20,.75,smoothstep(.15,.49,p.y));
+    // Smoothly shorten displacement within the image margin instead of
+    // clamping a travelling cloud at the right edge of the artwork.
+    float margin=smoothstep(.003,.065,min(p.x-.422,1.-p.x));
+    float drift=(.028*sin(cloudPhase)+.004*sin(cloudPhase*2.+p.y*8.))*perspective*margin;
     vec2 sourcePoint=vec2(clamp(p.x+drift,.001,.999),p.y);
     return vec3(sourcePoint.x,1.-sourcePoint.y,homeCloudMask(p)*homeCloudMask(sourcePoint));
    }`;

@@ -124,7 +124,9 @@ try{
        return {w,h,rgba:Array.from(b)};
       };
       window.__cloudFrame={token:window.__cloudRequest.token,scene,noon:!!noonTexture,
-        sky:grab(.67,.89,.19,.34),pinned:grab(.15,.28,.18,.30),error:gl.getError()};
+        sky:grab(.67,.89,.19,.34),leftSky:grab(.477,.552,.154,.275),
+        upperSky:grab(.595,.940,.020,.105),lowerSky:grab(.68,.94,.377,.435),
+        rightSky:grab(.929,.978,.17,.35),pinned:grab(.15,.28,.18,.30),error:gl.getError()};
      }`;
     await r.fulfill({response,body:src.replace(clock,"if(cloudPhase)gl.uniform1f(cloudPhase,((window.__cloudRequest?.time??t)%28)*tau/28);") .replace(draw,"gl.drawArrays(gl.TRIANGLE_STRIP,0,4);const valid=!gl.isContextLost()&&gl.getError()===gl.NO_ERROR;if(!valid)return false;"+probe+"return valid;},")});
    });
@@ -158,6 +160,12 @@ try{
    };
    const sky=metrics(a.sky,b.sky),pin=metrics(a.pinned,b.pinned);
    assert(sky.coverage>.8&&sky.mae>.40&&sky.fraction>.03,JSON.stringify({path,width,time,sky}));
+   // The formerly stationary left, upper, lower and right cloud bands
+   // must also move on the actual hosted browser route and both layouts.
+   for(const name of ["leftSky","upperSky","lowerSky","rightSky"]){
+    const m=metrics(a[name],b[name]);
+    assert(m.coverage>.65&&m.mae>.20&&m.fraction>.02,JSON.stringify({path,width,time,name,m}));
+   }
    assert.equal(pin.coverage,0,JSON.stringify({path,width,time,pin}));assert.equal(pin.mae,0);
    // Exact source art stays stationary; existing accessibility policy must
    // stop the actual detailed renderer, not merely fade the cloud pixels.
@@ -215,6 +223,40 @@ try{
   // Inspect the actual boat layer on the same shader, not a hand-drawn path:
   // change only its final output in this disposable diagnostic document.
   const factory=source.slice(first,last);
+  // Isolate sky alpha from the independent foliage/river/ritual overlays;
+  // native proof that structures and horizon remain pinned while all
+  // five visible sky bands are animated in the three registered scenes.
+  let cloudFactory=factory;
+  for(const [out,replacement] of [
+   ["gl_FragColor=vec4(mix(river,sky,step(mask,skyMask)),total*.98);","gl_FragColor=vec4(sky,skyMask);"],
+   ["gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(movement,max(cover,act.a)));","gl_FragColor=vec4(sky,skyMask);"],
+   ["gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(movement,max(cover,act.a)));","gl_FragColor=vec4(aartiBase(cloud.xy),cloud.z);"]
+  ]){assert.equal(cloudFactory.split(out).length,2,"exact cloud output witness");cloudFactory=cloudFactory.replace(out,replacement);}
+  const cloudExtent=await z.p.evaluate(async({factory,base})=>{
+   const buildSceneTexture=new Function("const tau=Math.PI*2;"+factory+";return buildSceneTexture;")();
+   const load=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=base+"assets/images/royal-home/"+name+"-960.webp";});
+   const [quiet,aarti,noon]=await Promise.all(["quiet-ghat","evening-aarti","noon-ghat"].map(load));
+   const bounds={left:[.477,.552,.154,.275],upper:[.595,.940,.020,.105],central:[.67,.89,.19,.34],lower:[.68,.94,.377,.435],right:[.929,.978,.17,.35]};
+   const pins=[[375,75],[455,25],[426,183],[518,203],[584,250],[655,268],[850,280],[935,285],[805,335],[300,330]],results=[];
+   for(const [scene,highDay] of [["welcome",0],["matched-quiet",1],["aarti",0]]){
+    const c=document.createElement("canvas");c.width=960;c.height=540;
+    const t=buildSceneTexture(c,scene==="aarti"?aarti:quiet,scene,quiet,null,null,noon);
+    if(!t)throw Error("Cloud shader missing "+scene);
+    const gl=c.getContext("webgl"),frames=[],state={grade:highDay?[1.07,1.15,1.20]:[.62,.74,.86],cloudGrade:[1,1,1],suppressSun:1,reflectionKeep:0,highDay,ritualActive:false,bathers:false,boats:false,puja:false,gatherProgress:0,nightSky:0};
+    for(const phase of [0,7,14,21]){if(!t.draw(phase,state))throw Error("Cloud shader draw failed");const a=new Uint8Array(960*540*4);gl.readPixels(0,0,960,540,gl.RGBA,gl.UNSIGNED_BYTE,a);if(gl.getError()!==gl.NO_ERROR)throw Error("Cloud framebuffer readback");frames.push(a);}
+    const metrics={};for(const [name,[x0,x1,y0,y1]] of Object.entries(bounds)){
+     let n=0,coverage=0,changed=0,mae=0;const a=frames[1],b=frames[3];
+     for(let y=Math.floor(y0*540);y<Math.floor(y1*540);y++)for(let x=Math.floor(x0*960);x<Math.floor(x1*960);x++){
+      const i=((539-y)*960+x)*4;coverage+=Math.min(a[i+3],b[i+3])/255;n++;let d=0;
+      for(let k=0;k<3;k++){const q=Math.abs(a[i+k]*a[i+3]-b[i+k]*b[i+3])/255;d=Math.max(d,q);mae+=q;}changed+=d>=2;
+     }metrics[name]={coverage:coverage/n,fraction:changed/n,mae:mae/(3*n)};
+    }
+    const protectedAlpha=pins.map(([x,y])=>Math.max(...frames.map(a=>a[((539-y)*960+x)*4+3])));
+    results.push({scene,metrics,protectedAlpha});t.dispose();gl.getExtension("WEBGL_lose_context")?.loseContext();
+   }return results;
+  },{factory:cloudFactory,base});
+  for(const row of cloudExtent){assert.equal(row.protectedAlpha.length,10);assert(row.protectedAlpha.every(a=>a<=2),JSON.stringify(row));for(const m of Object.values(row.metrics))assert(m.coverage>.65&&m.fraction>.025&&m.mae>.25,JSON.stringify(row));}
+  console.log("PASS native five-region cloud extent and 30 protected skyline witnesses");
   const output="gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(movement,max(cover,act.a)));";
   assert.equal(factory.split(output).length,2,"exact matched-quiet output for isolated boat diagnostic");
   const boatResult=await z.p.evaluate(async({factory,base})=>{
