@@ -78,8 +78,8 @@ assert holds == HELD.keys()
 assert (converted, len(holds), notes) == (3332, 2, 43)
 assert sum(book["languages"]["hi"]["reviewedPassages"] for book in inventory.values()) == 0
 assert {slug: book["languages"]["en"]["reviewedPassages"] for slug, book in inventory.items()
-        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 173}
-assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1542
+        if book["languages"]["en"]["reviewedPassages"]} == {"bhagavad-gita": 582, "isha-upanishad": 18, "kena-upanishad": 28, "shvetashvatara-upanishad": 68, "mundaka-upanishad": 44, "katha-upanishad": 79, "prashna-upanishad": 35, "taittiriya-upanishad": 36, "aitareya-upanishad": 21, "patanjali-yoga-sutras": 165, "devi-mahatmya": 287, "narayana-upanishad": 1, "paduka-panchaka": 5, "brahma-sutra": 197}
+assert sum(book["languages"]["en"]["reviewedPassages"] for book in inventory.values()) == 1566
 historical_english_emphases = {}
 for book in books:
     if not roman_sanskrit(book):
@@ -130,6 +130,8 @@ brahma_units = brahma_pack["translations"]
 brahma_selected = {f"brahma-sutra-1-2-{n}" for n in (2, 4, 5, 6, 10, 12, 17, 24, 30, 31)} | {f"brahma-sutra-1-1-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, *range(13, 33))} | {f"brahma-sutra-1-3-{n}" for n in (1, 2, 4, 5, 8, 9, 13, 16, 17, 19, 28, 29, 41, 42, 43, 44)} | {f"brahma-sutra-1-4-{n}" for n in (2, 4, 6, 7, 8, 9, 12, 13, 17, 18, 20, 23, 24, 28, 29)} | {f"brahma-sutra-2-1-{n}" for n in (1, 3, 5, 6, 7, 8, 9, 10, 13, 16, 17, 19, 20, 23, 24, 25, 26, 27, 29, 30, 31, 33, 36)} | {f"brahma-sutra-2-2-{n}" for n in (6, 7, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 24, 25, 26, 27, 28, 30, 33, 34, 38, 40, 42)} | {f"brahma-sutra-2-3-{n}" for n in (4, 7, 8, 9, 10, 15, 18, 19, 24, 25, 26, 31, 32, 33, 35, 36, 37, 38, 39, 43, 44, 46, 47, 48, 50, 51)}
 brahma_selected |= {f"brahma-sutra-2-4-{n}" for n in (1, 3, 5, 6, 7, 8, 10, 11, 12, 14, 15, 17, 18)}
 brahma_selected |= {f"brahma-sutra-3-1-{n}" for n in (1, 2, 3, 4, 6, 10, 11, 14, 15, 16, 17, 18, 22, 23, 26, 27)}
+brahma_selected |= {f"brahma-sutra-3-2-{n}" for n in (3, 8, 9, 11, 12, 13, 14, 16, 17, 18)}
+brahma_selected |= {f"brahma-sutra-3-2-{n}" for n in (21, 22, 23, 25, 29, 31, 32, 33, 34, 35, 36, 37, 38, 40)}
 brahma_print_offsets = {"brahma-sutra-1-2-17": "1-2-16", "brahma-sutra-1-2-24": "1-2-23",
                         "brahma-sutra-1-2-30": "1-2-29", "brahma-sutra-1-2-31": "1-2-30",
                         "brahma-sutra-1-1-10": "1-1-9", "brahma-sutra-1-1-11": "1-1-10", "brahma-sutra-1-1-12": "1-1-11"}
@@ -207,17 +209,28 @@ brahma_print_offsets.update({
     "brahma-sutra-2-4-17": "2-4-20",
     "brahma-sutra-2-4-18": "2-4-21",
 })
-assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 173
+brahma_print_offsets.update({f"brahma-sutra-3-2-{n}": f"3-2-{n+1}" for n in (21, 22, 23, 25, 29, 31, 32, 33, 34, 35, 36, 37, 38, 40)})
+assert len({unit["historicalPassageId"] for unit in brahma_units.values()}) == 197
 part2_id = "thibaut-1896-part-ii-2-3"
 part2_url = "https://archive.org/download/in.ernet.dli.2015.22559/2015.22559.The-Vedanta-sutras--Part-2.pdf"
 part2_fourth_id = "thibaut-1896-part-ii-2-4"
 part2_third_adhyaya_id = "thibaut-1896-part-ii-3-1"
 part2_rest_id = "thibaut-1896-part-ii-3-1-rest"
+part2_second_pada_id = "thibaut-1896-part-ii-3-2-first"
+part2_second_pada_rest_id = "thibaut-1896-part-ii-3-2-rest"
 rest_cohort = brahma_pack["reviewCohorts"][part2_rest_id]
 assert rest_cohort["edition"]["year"] == 1896 and rest_cohort["edition"]["sourcePDFSha256"] == "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
 assert rest_cohort["review"]["evidence"] == part2_url == rest_cohort["edition"]["sourceURL"]
 assert [rest_cohort["edition"][k] for k in ("numberedPassages", "reviewedPassages", "heldNumberedPassages")] == [12, 7, 5]
-assert set(brahma_pack["reviewCohorts"]) == {part2_id, part2_fourth_id, part2_third_adhyaya_id, part2_rest_id}
+assert set(brahma_pack["reviewCohorts"]) == {part2_id, part2_fourth_id, part2_third_adhyaya_id, part2_rest_id, part2_second_pada_id, part2_second_pada_rest_id}
+second_pada_cohort = brahma_pack["reviewCohorts"][part2_second_pada_id]
+assert second_pada_cohort["edition"]["year"] == 1896 and second_pada_cohort["edition"]["sourcePDFSha256"] == "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
+assert second_pada_cohort["review"]["evidence"] == part2_url == second_pada_cohort["edition"]["sourceURL"]
+assert [second_pada_cohort["edition"][k] for k in ("numberedPassages", "reviewedPassages", "heldNumberedPassages")] == [20, 10, 10]
+second_pada_rest_cohort = brahma_pack["reviewCohorts"][part2_second_pada_rest_id]
+assert second_pada_rest_cohort["edition"]["year"] == 1896 and second_pada_rest_cohort["edition"]["sourcePDFSha256"] == "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
+assert second_pada_rest_cohort["review"]["evidence"] == part2_url == second_pada_rest_cohort["edition"]["sourceURL"]
+assert [second_pada_rest_cohort["edition"][k] for k in ("numberedPassages", "reviewedPassages", "heldNumberedPassages")] == [20, 14, 6]
 new_cohort = brahma_pack["reviewCohorts"][part2_third_adhyaya_id]
 assert new_cohort["edition"]["year"] == 1896 and new_cohort["edition"]["sourcePDFSha256"] == "31b1cb13bac9de89f18845a574428c1a8847c4fccf27c6a0b483ef56b93223b5"
 assert new_cohort["review"]["evidence"] == part2_url == new_cohort["edition"]["sourceURL"]
@@ -230,11 +243,11 @@ assert part2_url == part2_cohort["review"]["evidence"] == part2_cohort["edition"
 assert brahma_pack["edition"]["year"] == 1890 and brahma_pack["review"]["evidence"] == "https://archive.org/download/india.history.resource.90109/90109.pdf"
 for canonical_id in brahma_selected:
     print_id = brahma_print_offsets.get(canonical_id, canonical_id.removeprefix("brahma-sutra-"))
-    is_part2 = canonical_id.startswith(("brahma-sutra-2-3-", "brahma-sutra-2-4-", "brahma-sutra-3-1-"))
+    is_part2 = canonical_id.startswith(("brahma-sutra-2-3-", "brahma-sutra-2-4-", "brahma-sutra-3-1-", "brahma-sutra-3-2-"))
     unit = brahma_units[canonical_id]
     assert unit["historicalPassageId"] == f"brahma-sutra-thibaut-{1896 if is_part2 else 1890}-" + print_id
     if is_part2:
-        assert unit["reviewId"] == (part2_rest_id if canonical_id.startswith("brahma-sutra-3-1-") and int(canonical_id.rsplit("-", 1)[1]) >= 16 else part2_third_adhyaya_id if canonical_id.startswith("brahma-sutra-3-1-") else part2_fourth_id if canonical_id.startswith("brahma-sutra-2-4-") else part2_id)
+        assert unit["reviewId"] == (part2_second_pada_rest_id if canonical_id.startswith("brahma-sutra-3-2-") and int(canonical_id.rsplit("-", 1)[1]) >= 21 else part2_second_pada_id if canonical_id.startswith("brahma-sutra-3-2-") else part2_rest_id if canonical_id.startswith("brahma-sutra-3-1-") and int(canonical_id.rsplit("-", 1)[1]) >= 16 else part2_third_adhyaya_id if canonical_id.startswith("brahma-sutra-3-1-") else part2_fourth_id if canonical_id.startswith("brahma-sutra-2-4-") else part2_id)
         assert unit["sourceLeaves"] == [page + 11 for page in unit["printedPages"]]
         assert unit["sourceURL"] == part2_url + "#page=" + str(unit["sourceLeaves"][0])
     else:
@@ -247,9 +260,11 @@ for canonical_id in brahma_print_offsets:
 brahma_held = {f"brahma-sutra-1-2-{n}" for n in (1, 3, 7, 8, 9, 11, 13, 14, 15, 16)} | {"brahma-sutra-1-1-9"} | {f"brahma-sutra-1-3-{n}" for n in (3, 6, 7, 10, 11, 12, 14, 15, 18, 20, 21, 22, 23, 24, 25, 26, 27, 30, *range(31, 41))} | {f"brahma-sutra-1-4-{n}" for n in (1, 3, 5, 10, 11, 14, 15, 16, 19, 21, 22, 25, 26, 27)} | {f"brahma-sutra-2-1-{n}" for n in (2, 4, 11, 12, 14, 15, 18, 21, 22, 28, 32, 34, 35)} | {f"brahma-sutra-2-2-{n}" for n in (1, 2, 3, 4, 5, 8, 10, 11, 17, 18, 23, 29, 31, 32, 35, 36, 37, 39, 41)} | {f"brahma-sutra-2-3-{n}" for n in (1, 2, 3, 5, 6, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23, 27, 28, 29, 30, 34, 40, 41, 42, 45, 49, 52)}
 brahma_held |= {f"brahma-sutra-2-4-{n}" for n in (2, 4, 9, 13, 16, 19)}
 brahma_held |= {f"brahma-sutra-3-1-{n}" for n in (5, 7, 8, 9, 12, 13, 19, 20, 21, 24, 25)}
+brahma_held |= {f"brahma-sutra-3-2-{n}" for n in (1, 2, 4, 5, 6, 7, 10, 15, 19, 20)}
+brahma_held |= {f"brahma-sutra-3-2-{n}" for n in (24, 26, 27, 28, 30, 39)}
 assert set(brahma_units) == brahma_selected and set(brahma_pack["heldPassages"]) == brahma_held
-assert len(set(brahma_passages) - brahma_selected - brahma_held) == 244
-assert {pid: u["printedPages"] for pid, u in brahma_units.items() if len(u["printedPages"]) > 1} == {"brahma-sutra-1-1-14": [66,67], "brahma-sutra-1-1-16": [67,68], "brahma-sutra-1-4-4": [245,246], "brahma-sutra-1-4-8": [252,253], "brahma-sutra-1-4-18": [272,273], "brahma-sutra-2-1-8": [309,310], "brahma-sutra-3-1-22": [126,127]}
+assert len(set(brahma_passages) - brahma_selected - brahma_held) == 204
+assert {pid: u["printedPages"] for pid, u in brahma_units.items() if len(u["printedPages"]) > 1} == {"brahma-sutra-1-1-14": [66,67], "brahma-sutra-1-1-16": [67,68], "brahma-sutra-1-4-4": [245,246], "brahma-sutra-1-4-8": [252,253], "brahma-sutra-1-4-18": [272,273], "brahma-sutra-2-1-8": [309,310], "brahma-sutra-3-1-22": [126,127], "brahma-sutra-3-2-12": [153,154], "brahma-sutra-3-2-21": [166,167]}
 assert not metadata_findings(brahma_pack)
 assert all("audio" not in u for u in brahma_units.values())
 assert brahma_passages["brahma-sutra-1-1-9"] == "pratijñāvirodhāt"
@@ -273,14 +288,14 @@ assert "cause; while" in brahma_units["brahma-sutra-2-2-20"]["text"]
 brahma_index, brahma_assets = rt.collect(books)
 brahma_key = "assets/reader-translations/brahma-sutra/en.json"
 assert json.loads(brahma_assets[brahma_key]) == brahma_pack
-assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 173
+assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["reviewedPassages"] == 197
 assert brahma_index["books"]["brahma-sutra"]["languages"]["en"]["totalPassages"] == 545
 brahma_pages = pages(brahma)
 brahma_body = "".join(render(brahma, page, brahma_pages, {"en": brahma_pack}) for page in brahma_pages)
-assert brahma_body.count('data-reader-translation-context="en"') == 173
+assert brahma_body.count('data-reader-translation-context="en"') == 197
 assert brahma_body.count("George Thibaut, 1890 · historical English translation") == 236
-assert brahma_body.count("George Thibaut, 1896 · historical English translation") == 110
-assert brahma_body.count("<strong>Edition note:</strong>") == 346
+assert brahma_body.count("George Thibaut, 1896 · historical English translation") == 158
+assert brahma_body.count("<strong>Edition note:</strong>") == 394
 articles = {m[1]: m[0] for m in re.finditer(r'<article id="([^"]+)".*?</article>', brahma_body, re.S)}
 assert set(articles) == set(brahma_passages)
 for pid, source_text in brahma_passages.items():
@@ -294,7 +309,7 @@ for pid, source_text in brahma_passages.items():
         fallback = re.search(re.escape(article) + r"(<noscript>.*?</noscript>)", brahma_body, re.S).group(1)
         assert html.escape(unit["text"]) in fallback and html.escape(unit["editionNote"]) in fallback
         assert html.escape(unit["editionNote"]) in article
-        part2 = pid.startswith(("brahma-sutra-2-3-", "brahma-sutra-2-4-", "brahma-sutra-3-1-"))
+        part2 = pid.startswith(("brahma-sutra-2-3-", "brahma-sutra-2-4-", "brahma-sutra-3-1-", "brahma-sutra-3-2-"))
         credit = f"George Thibaut, {1896 if part2 else 1890} · historical English translation"
         wrong_credit = f"George Thibaut, {1890 if part2 else 1896}"
         evidence = html.escape(part2_url if part2 else brahma_pack["review"]["evidence"])
@@ -755,6 +770,133 @@ for mode in ("missing", "changed"):
         altered["reviewCohorts"][part2_rest_id]["edition"]["year"] = 1890
     reject_mixed_volume_repin(altered, "remaining third adhyaya cohort " + mode)
 
+# First 3.2 cohort: exact physical heading concordance, edition numbers, and holds.
+second_pada_exact = {
+    "brahma-sutra-3-2-3": ([134], "26da5a4fede1dab8d991d56c281c98be9fa8eb28d5941eff647b454e06e44c51", "7c22ec8441508c3525abfa9ff14e77085cf88bb45b98a3c92b18f83d344e3eeb"),
+    "brahma-sutra-3-2-8": ([146], "af5e53868aec7071f08648bba3dde97e652d68d8133dbeb6bbfe8099b3a473a0", "ad5dc40ba2ebb991901a447aac80798bf94f9518fe4068b7227aa7ad842b41b8"),
+    "brahma-sutra-3-2-9": ([147], "0e457c6091f8f23ac56e32e45aac38e893d779c854014d23862b670392e38902", "188d5093c2092e82e42368d4b5161f5e4265c01b45e13f2f76a4112ddee33eed"),
+    "brahma-sutra-3-2-11": ([152], "06e0c5abd83524138c4ef9a4b1363796ccd25e0154659a9771d5f036f29b428e", "07ebeef6288737ac787b2b39416639f4f862b561f23be4eb2c7127925a33dbcf"),
+    "brahma-sutra-3-2-12": ([153,154], "cff0d05bae2a7764288a022809c00fa2a284fd4cd4ce9256b25a34e44dd42475", "90ff7af56d108a576b17c2428357da329e18855f98e80ceabdee643c5a18e93a"),
+    "brahma-sutra-3-2-13": ([154], "5f0458de27137d999c5262127b2fcbaf92f376841bae8fa833e855314eb343cc", "c74931c78b35b2412bfbc1caa63a9c3ae483dfa98abe694c1c8873a39cb5fe1c"),
+    "brahma-sutra-3-2-14": ([155], "aaf9ae9b935443fd9ca5a12ba9483eabf7a45fbd719de69539a8fef7344e2c09", "0b32f3faf7adc2e7252dfd27ff46109ab5b3289683963c1a83a291263af3d132"),
+    "brahma-sutra-3-2-16": ([156], "d4c51ad77e1c299a2c449d5cdb85cf49a03f0cb692a6e1fef983c98848710b8f", "114939d91229a69944eb4172f1589b3b6fcee9e527678bbb5798732da8c0da72"),
+    "brahma-sutra-3-2-17": ([157], "d8ab9d94ebb2c30939a528933f31e6065208e4dff52bbbb48179ed189a6694a2", "267b3636d8132964dad0c9949ad51feedfad9522d49069a870f6fd855023085a"),
+    "brahma-sutra-3-2-18": ([157], "1579acaba8000bb1cb5443e0636a99be840d9854fce2c1a9076f059991b1499d", "6985366501b2aeb9004bc1afd58cab7eefd9da4d09e25c3d944a61cc72afa073"),
+}
+for pid, (pages, text_hash, canonical_hash) in second_pada_exact.items():
+    unit = brahma_units[pid]
+    assert unit["reviewId"] == part2_second_pada_id
+    assert unit["printedPages"] == pages
+    assert unit["sourceLeaves"] == [p+11 for p in pages]
+    assert rt.digest(unit["text"]) == text_hash
+    assert rt.digest(brahma_passages[pid]) == canonical_hash
+    for field, wrong in (
+        ("reviewId", part2_rest_id),
+        ("sourceURL", part2_url + "#page=1"),
+        ("sourceLeaves", [page+130 for page in pages]),
+        ("historicalPassageId", unit["historicalPassageId"].replace("1896", "1890")),
+        ("printedPages", [page+1 for page in pages]),
+    ):
+        altered = copy.deepcopy(brahma_pack)
+        altered["translations"][pid][field] = wrong
+        reject_mixed_volume_repin(altered, pid + " " + field)
+    altered = copy.deepcopy(brahma_pack)
+    changed = altered["translations"][pid]
+    changed["text"] += " changed"
+    changed["historicalTextSha256"] = rt.digest(changed["text"])
+    reject_mixed_volume_repin(altered, pid + " repinned text")
+for field, wrong in (("printedPages", [153]), ("printedPages", [154]), ("printedPages", [154,153]), ("sourceLeaves", [164]), ("sourceLeaves", [165,164]), ("sourceURL", part2_url+"#page=165")):
+    altered = copy.deepcopy(brahma_pack)
+    altered["translations"]["brahma-sutra-3-2-12"][field] = wrong
+    reject_mixed_volume_repin(altered, "3.2.12 two-page witness " + field)
+for n in (1, 2, 4, 5, 6, 7, 10, 15, 19, 20):
+    pid = f"brahma-sutra-3-2-{n}"
+    assert pid in brahma_held and pid not in brahma_units
+    altered = copy.deepcopy(brahma_pack)
+    altered["translations"][pid] = copy.deepcopy(brahma_units["brahma-sutra-3-2-3"])
+    altered["heldPassages"].pop(pid)
+    reject_mixed_volume_repin(altered, pid + " held promotion")
+    altered = copy.deepcopy(brahma_pack)
+    altered["heldPassages"][pid] += " changed"
+    reject_mixed_volume_repin(altered, pid + " held reason")
+for canonical, printed in ((4, 5), (5, 6), (6, 4)):
+    assert f"print 3.2.{printed}," in brahma_pack["heldPassages"][f"brahma-sutra-3-2-{canonical}"]
+assert "print 3.2.20 and 3.2.21" in brahma_pack["heldPassages"]["brahma-sutra-3-2-20"]
+assert not {f"brahma-sutra-thibaut-1896-3-2-{n}" for n in (4, 5, 6, 20, 21)} & {u["historicalPassageId"] for u in brahma_units.values()}
+for mode in ("missing", "changed"):
+    altered = copy.deepcopy(brahma_pack)
+    if mode == "missing":
+        altered["reviewCohorts"].pop(part2_second_pada_id)
+    else:
+        altered["reviewCohorts"][part2_second_pada_id]["edition"]["year"] = 1890
+    reject_mixed_volume_repin(altered, "second pada cohort " + mode)
+
+second_pada_rest_exact = {
+    "brahma-sutra-3-2-21": ([166,167], "7d38699393630cbd08528b5f23a248f4acd409609be0003cf1a9cd112152491f", "fd59be0ec5dfeb9ea0fd10d268967b19041146916830ae38426be23e50147825"),
+    "brahma-sutra-3-2-22": ([171], "111ce604adfb4dded49e89d407e937d0a2da6032a3105c8134fc82bbcc2dce87", "8cb310ad93889f81104b6ecc1713596224560adee6920bb97cb2fa2c7e5b5061"),
+    "brahma-sutra-3-2-23": ([171], "943a7c07868488944a84e38ab8018e1d5e1e73dc307099d07452f0ce8ea362e3", "1b61694949b2f1d6e548e18b4ab3d4c36cf9fd848730db0b42f9b246b256ef28"),
+    "brahma-sutra-3-2-25": ([173], "08145234e91f878cdb486ff386ff97a87d40dc81575a688bd2f14721ad1511ee", "32cd7b239805efeef48eb59dda0616a0dc3b2db41bdc8da10ac7ff1a578d8565"),
+    "brahma-sutra-3-2-29": ([174], "f574b3d689343b1edd50d0607538fe61addb5e3e50d348a293bbdd29899f99c7", "83ca802513ac90bcad3924faab6111a13c0d3e1ccbcf233d81784d725019bac4"),
+    "brahma-sutra-3-2-31": ([176], "9416c0b4bd465a2257dfba12266fb3721df5d2ef0ba8b4da2589e1d004d8f8f9", "a930c583845aa28921e7530e1d5c5441679b20c58936641004d67bdfa37db8e4"),
+    "brahma-sutra-3-2-32": ([177], "0929469e31da106db47769cb1930e03d78fca9c231fb910e4ccd9260ca16ed16", "9d692d28e6241e48873fa4461ae1a65b00fdc8ef0fcdc3d7cc70be7e46932fc2"),
+    "brahma-sutra-3-2-33": ([178], "be0bcf02052d3b8719f41adb9ab3577a6ea6d5c7af7b7846072420222cacc621", "4e812358edda8ecd33cc072070bdb76791d511f53945a4ce349d283a837ff688"),
+    "brahma-sutra-3-2-34": ([179], "d5ba8e6d949ba29cedf726ad095c4e31ea4d099058f26732f6e93f52baa1edd4", "e4a0d440bb162a67602dbd3ab93885094a795df0836277c95f0bafa41c99c17d"),
+    "brahma-sutra-3-2-35": ([179], "4e59691391a283a7823338c239a7478a8da2a45236100af8f5d767b604b915eb", "4da9306ff4e30da602e4759a3170abcd94477d98cf5f6ba372351925caf895af"),
+    "brahma-sutra-3-2-36": ([180], "72723e70a17380b7736fa11d63cd44d29b8a11b11c90201809b122dd759bbdc9", "7197b961db46edc7d93d5956cea4bbc0e868e9a56045581322dea3f2cbc9b563"),
+    "brahma-sutra-3-2-37": ([180], "9caa0243936686027a346678ab19a467b0069eb8068fa9ebcf67892057753023", "fc32f6a1401c037417951b683c22587876b9659c5cc7f8fdd9796cb0bd32e64f"),
+    "brahma-sutra-3-2-38": ([181], "d97e019335aa3d0e78d6a87e0cdf641ad493363d1d583466947ece9490d52324", "781ed573a6de30a4cd2fb44bb1dd63097ff2119816b53604b6db95463d0f1c6b"),
+    "brahma-sutra-3-2-40": ([182], "6ce643b921a6b02481d777fb5c9343191263a47799bf0b0a68b2643628f01874", "eed562eabba61caff7ca3daeaaff25869462e323f12e5f238996c341673b486e"),
+}
+for pid, (pages, text_hash, canonical_hash) in second_pada_rest_exact.items():
+    unit = brahma_units[pid]
+    assert unit["reviewId"] == part2_second_pada_rest_id
+    assert unit["printedPages"] == pages
+    assert unit["sourceLeaves"] == [p+11 for p in pages]
+    assert rt.digest(unit["text"]) == text_hash
+    assert rt.digest(brahma_passages[pid]) == canonical_hash
+    printed = int(pid.rsplit("-", 1)[1]) + 1
+    assert unit["historicalPassageId"] == f"brahma-sutra-thibaut-1896-3-2-{printed}"
+    for field, wrong in (
+        ("reviewId", part2_second_pada_id),
+        ("sourceURL", part2_url + "#page=1"),
+        ("sourceLeaves", [page+130 for page in pages]),
+        ("historicalPassageId", unit["historicalPassageId"].replace("1896", "1890")),
+        ("historicalPassageId", f"brahma-sutra-thibaut-1896-3-2-{printed-1}"),
+        ("printedPages", [page+1 for page in pages]),
+    ):
+        altered = copy.deepcopy(brahma_pack)
+        altered["translations"][pid][field] = wrong
+        reject_mixed_volume_repin(altered, pid + " remaining second pada " + field)
+    altered = copy.deepcopy(brahma_pack)
+    changed = altered["translations"][pid]
+    changed["text"] += " changed"
+    changed["historicalTextSha256"] = rt.digest(changed["text"])
+    reject_mixed_volume_repin(altered, pid + " remaining second pada repinned text")
+for field, wrong in (("printedPages", [166]), ("printedPages", [167]), ("printedPages", [167,166]), ("sourceLeaves", [177]), ("sourceLeaves", [178,177]), ("sourceURL", part2_url+"#page=178")):
+    altered = copy.deepcopy(brahma_pack)
+    altered["translations"]["brahma-sutra-3-2-21"][field] = wrong
+    reject_mixed_volume_repin(altered, "3.2.21 two-page witness " + field)
+for n in (24, 26, 27, 28, 30, 39):
+    pid = f"brahma-sutra-3-2-{n}"
+    assert pid in brahma_held and pid not in brahma_units
+    assert f"print 3.2.{n+1}," in brahma_pack["heldPassages"][pid]
+    altered = copy.deepcopy(brahma_pack)
+    altered["translations"][pid] = copy.deepcopy(brahma_units["brahma-sutra-3-2-21"])
+    altered["heldPassages"].pop(pid)
+    reject_mixed_volume_repin(altered, pid + " remaining second pada held promotion")
+    altered = copy.deepcopy(brahma_pack)
+    altered["heldPassages"][pid] += " changed"
+    reject_mixed_volume_repin(altered, pid + " remaining second pada held reason")
+assert "held canonical 3.2.24" in brahma_pack["heldPassages"]["brahma-sutra-3-2-28"]
+assert "unaffected candidate" in brahma_pack["heldPassages"]["brahma-sutra-3-2-28"]
+for mode in ("missing", "changed"):
+    altered = copy.deepcopy(brahma_pack)
+    if mode == "missing":
+        altered["reviewCohorts"].pop(part2_second_pada_rest_id)
+    else:
+        altered["reviewCohorts"][part2_second_pada_rest_id]["edition"]["year"] = 1890
+    reject_mixed_volume_repin(altered, "remaining second pada cohort " + mode)
+
 # Rendering independently refuses a missing/wrong Part II cohort and old
 # reassignment rather than falling back to a misleading Part I credit.
 from hooks.reader_books import np_historical_context
@@ -796,6 +938,44 @@ for dynamic in (False, True):
             pass
         else:
             raise AssertionError("mislabeled remaining Part II attribution accepted: " + mode)
+for dynamic in (False, True):
+    for mode in ("wrong-review", "missing-cohort", "wrong-year", "wrong-source"):
+        altered = copy.deepcopy(brahma_pack)
+        pid = "brahma-sutra-3-2-12"
+        cohort = altered["reviewCohorts"][part2_second_pada_id]
+        if mode == "wrong-review":
+            altered["translations"][pid]["reviewId"] = part2_rest_id
+        elif mode == "missing-cohort":
+            altered["reviewCohorts"].pop(part2_second_pada_id)
+        elif mode == "wrong-year":
+            cohort["edition"]["year"] = 1890
+        else:
+            cohort["edition"]["sourceURL"] = "https://example.invalid"
+        try:
+            np_historical_context(altered, pid, dynamic=dynamic)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("mislabeled 3.2 Part II attribution accepted: " + mode)
+for dynamic in (False, True):
+    for mode in ("wrong-review", "missing-cohort", "wrong-year", "wrong-source"):
+        altered = copy.deepcopy(brahma_pack)
+        pid = "brahma-sutra-3-2-21"
+        cohort = altered["reviewCohorts"][part2_second_pada_rest_id]
+        if mode == "wrong-review":
+            altered["translations"][pid]["reviewId"] = part2_second_pada_id
+        elif mode == "missing-cohort":
+            altered["reviewCohorts"].pop(part2_second_pada_rest_id)
+        elif mode == "wrong-year":
+            cohort["edition"]["year"] = 1890
+        else:
+            cohort["edition"]["sourceURL"] = "https://example.invalid"
+        try:
+            np_historical_context(altered, pid, dynamic=dynamic)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("mislabeled remaining 3.2 Part II attribution accepted: " + mode)
 with patch.object(Path, "read_bytes", lambda self: b"changed" if self == brahma_source else read_bytes(self)):
     try:
         rt.validate_brahma_historical(brahma_pack, rt.BRAHMA_PACK, brahma_passages, brahma)
@@ -814,4 +994,4 @@ with patch.object(Path, "glob", lambda self, pat: (p for p in glob(self, pat) if
 with patch.dict(os.environ, {"HDC_ROUND1_PREVIEW": "0"}):
     assert brahma_key not in rt.collect(load_books())[1]
 assert brahma_source.read_bytes() == brahma_raw
-print("PASS Brahma Sutra: 545 exact canonical IDs, 173 historical headings across two separately pinned volumes, 128 held units, 244 outside scope, preserved 1.1.9/10 and 1.2.16/17 and 1.3.3/4 split with explicit print mapping, both render modes, 15 tamper/missing cases, sixty-one independently tested print-mapping, locator and text/source hash rejections plus four combined-heading, fourteen fourth-pāda and thirteen first-pāda and nineteen second-pāda hold promotion rejections, 72 second-pāda repinned mapping/text/page/punctuation rejections, 171 mixed-volume repinned source/identity/text/hold/edition rejections, 88 fourth-pāda repinned rejections, 68 third-adhyaya repinned rejections, 60 remaining third-adhyaya repinned rejections and twenty attribution-render rejections and disabled gate; 1542 reviewed English passages.")
+print("PASS Brahma Sutra: 545 exact canonical IDs, 197 historical headings across two separately pinned volumes, 144 held units, 204 outside scope, preserved 1.1.9/10 and 1.2.16/17 and 1.3.3/4 split with explicit print mapping, both render modes, 15 tamper/missing cases, sixty-one independently tested print-mapping, locator and text/source hash rejections plus four combined-heading, fourteen fourth-pāda and thirteen first-pāda and nineteen second-pāda hold promotion rejections, 72 second-pāda repinned mapping/text/page/punctuation rejections, 171 mixed-volume repinned source/identity/text/hold/edition rejections, 88 fourth-pāda repinned rejections, 68 third-adhyaya repinned rejections, 60 remaining third-adhyaya repinned rejections, 88 second-pāda repinned rejections, 118 remaining second-pāda repinned rejections, thirty-six attribution-render rejections and disabled gate; 1566 reviewed English passages.")
