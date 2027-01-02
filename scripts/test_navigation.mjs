@@ -39,9 +39,23 @@ if (shots) await mkdir(shots, { recursive: true });
 // completion matched against the destination HTTP source, not expected aria or
 // a sleep. Full-document navigations use their actual load and content marker.
 // Hash-only pager/anchor transitions still exercise native anchor behavior.
-async function witnessRoute(page,address,trigger,{label=null,requireRetained=false}={}){
+// Only the explicitly tested full Panchang room normalizes its bare link to
+// its selected civil date. Other routes retain their exact URL contract.
+function settledFullPanchang(expected){
+ const view=document.querySelector('[data-panchang-view="full"]');
+ const input=view?.querySelector('[data-panchang-date]');
+ const date=input?.value;
+ if(!date||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)||!input.validity.valid)return false;
+ const civil=new Date(date+"T00:00:00Z");
+ if(!Number.isFinite(civil.getTime())||civil.toISOString().slice(0,10)!==date)return false;
+ const url=new URL(expected);url.searchParams.set("date",date);
+ return view.dataset.panchangReady==="ready"&&
+   view.querySelector('[data-panchang-status]')?.dataset.state==="ready"&&location.href===url.href;
+}
+async function witnessRoute(page,address,trigger,{label=null,requireRetained=false,panchangDate=false}={}){
  const before=new URL(page.url()),target=new URL(address,before);
  assert.equal(target.origin,new URL(base).origin,"route witness remains on actual loopback site");
+ if(panchangDate)assert.equal(target.href,base+"panchang/","civil-date normalization is exclusive to the bare full Panchang route");
  const crossRoute=before.pathname!==target.pathname||before.search!==target.search;
  if(!crossRoute){
   await trigger();await page.waitForURL(target.href);
@@ -72,13 +86,32 @@ async function witnessRoute(page,address,trigger,{label=null,requireRetained=fal
   return {token:d.token,expected};
  },{html,targetRoute:target.pathname+target.search});
  await trigger();
- await page.waitForURL(target.href);
+ let settledRoute=target.pathname+target.search;
+ try{
+  if(panchangDate){
+   // The app deliberately replaces the bare URL with its rendered civil
+   // date. Observe the exact final URL and actual ready view in one bounded
+   // wait; the transient bare URL may have appeared before our first poll.
+   await page.waitForFunction(settledFullPanchang,target.href,{timeout:30000});
+   const selected=await page.locator('[data-panchang-view="full"] [data-panchang-date]').inputValue();
+   const expected=new URL(target);expected.searchParams.set("date",selected);
+   assert.equal(page.url(),expected.href,"exact settled full Panchang URL matches selected civil date");
+   const actual=new URL(page.url());settledRoute=actual.pathname+actual.search;
+  }else await page.waitForURL(target.href);
+ }catch(error){
+  if(panchangDate)console.log("DIAGNOSTIC Panchang route wait failed",JSON.stringify(await page.evaluate(()=>{
+   const root=document.querySelector('[data-panchang-view="full"]');
+   return {url:location.href,ready:root?.dataset.panchangReady,status:root?.querySelector('[data-panchang-status]')?.dataset.state,
+    date:root?.querySelector('[data-panchang-date]')?.value,events:window.__dhcGeneralRouteWitness?.events};
+  }).catch(e=>({observationError:String(e)}))));
+  throw error;
+ }
  const immediate=label?await page.locator("#abp-navigation").getByRole("link",{name:label,exact:true,includeHidden:true}).getAttribute("aria-current"):null;
  const retained=await page.evaluate(token=>window.__dhcGeneralRouteWitness?.token===token,witness.token);
  let completed=false,evidence;
  if(retained){
   try{
-   await page.waitForFunction(({route,expected})=>window.__dhcGeneralRouteWitness?.events.some(e=>e.kind==="document-event-settled"&&e.route===route&&e.marker.title===expected.title&&e.marker.heading===expected.heading),{route:target.pathname+target.search,expected:witness.expected},{timeout:5000});
+   await page.waitForFunction(({route,settledRoute,expected})=>window.__dhcGeneralRouteWitness?.events.some(e=>e.kind==="document-event-settled"&&(e.route===route||e.route===settledRoute)&&e.marker.title===expected.title&&e.marker.heading===expected.heading),{route:target.pathname+target.search,settledRoute,expected:witness.expected},{timeout:5000});
    completed=true;
   }catch(e){if(e?.name!=="TimeoutError")throw e;}
   evidence=await page.evaluate(token=>{
@@ -344,7 +377,7 @@ try {
   await page.goto(base);
   for (const [section, label, route] of [[1,allCategories,'master-index/'], [0,'Today’s Panchang','panchang/'], [3,'Foreword','foreword/']]) {
     await page.locator('.abp-navigation__section').nth(section).click();
-    await witnessRoute(page,base+route,()=>page.locator('#abp-navigation').getByRole('link',{name:label,exact:true}).click(),{label});
+    await witnessRoute(page,base+route,()=>page.locator('#abp-navigation').getByRole('link',{name:label,exact:true}).click(),{label,panchangDate:route==='panchang/'});
     assert.equal(await page.locator('#abp-navigation').getByRole('link', {name:label,exact:true,includeHidden:true}).getAttribute('aria-current'), 'page');
   }
   await witnessRoute(page,base,()=>page.locator('#abp-navigation').getByRole('link',{name:'HOME',exact:true}).click(),{label:'HOME'});

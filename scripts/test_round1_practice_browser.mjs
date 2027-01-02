@@ -401,8 +401,50 @@ try{
  await plan.getByRole('link',{name:'Open next passage'}).click();
  await week.waitForURL('**/#chalisa-chaupai-1');
  await week.goBack();
- await plan.getByRole('button',{name:'Undo last day'}).click();
+ await plan.getByRole('button',{name:'Undo last day'}).press('Enter');
  assert.equal(new URL(await plan.getByRole('link',{name:'Open next passage'}).getAttribute('href'),week.url()).href,base+'reader/hanuman-chalisa/chapter-1/#chalisa-doha-1');
+ const mark=plan.getByRole('button',{name:'Mark next day read'});
+ const undo=plan.getByRole('button',{name:'Undo last day'});
+ const next=plan.locator('[data-plan-next]');
+ const status=plan.locator('[data-plan-status]');
+ const dayLinks=plan.locator('[data-plan-day]');
+ assert(await mark.evaluate(el=>document.activeElement===el),'undoing final marked day restores focus to Mark');
+ const originalPlanViewport=week.viewportSize();
+ for (const width of [320,1440]) {
+  await week.setViewportSize({width,height:880});
+  for (let count=1;count<=7;count++) {
+   await mark.press('Enter');
+   const destination=count===7?undo:mark;
+   assert(await destination.evaluate(el=>document.activeElement===el),
+     `Reading Plans ${width}px mark day ${count}: focus retained on enabled action`);
+   assert.equal(await mark.isEnabled(),count<7);
+   assert(await undo.isEnabled());
+   if (count===7) {
+    assert.equal(await status.textContent(),'Plan complete. All 7 days are marked read.');
+    assert(await next.isHidden());
+    assert.equal(await next.getAttribute('href'),null);
+   } else {
+    assert.equal(await status.textContent(),`${count} of 7 days marked read. Next: Day ${count+1}.`);
+    assert.equal(new URL(await next.getAttribute('href'),week.url()).href,
+      new URL(await dayLinks.nth(count).getAttribute('href'),week.url()).href);
+   }
+  }
+  for (let count=6;count>=0;count--) {
+   await undo.press('Enter');
+   const destination=count===0?mark:undo;
+   assert(await destination.evaluate(el=>document.activeElement===el),
+     `Reading Plans ${width}px undo to ${count}: focus retained on enabled action`);
+   assert(await mark.isEnabled());
+   assert.equal(await undo.isEnabled(),count>0);
+   assert.equal(await status.textContent(),`${count} of 7 days marked read. Next: Day ${count+1}.`);
+   assert.equal(new URL(await next.getAttribute('href'),week.url()).href,
+     new URL(await dayLinks.nth(count).getAttribute('href'),week.url()).href);
+  }
+  assert.equal(await week.locator('[data-reading-plan="gita"] [data-plan-status]').textContent(),
+    '0 of 30 days marked read. Next: Day 1.','other plan progress remains untouched');
+  console.log(`PASS Reading Plans keyboard boundary focus, exact day links and independent progress at ${width}px`);
+ }
+ if (originalPlanViewport) await week.setViewportSize(originalPlanViewport);
  await week.goto(base+'reader/');
  const brahma=week.locator('[data-reader-edition="brahma-sutra"]');
  await brahma.getByRole('link',{name:'Brahma Sutra',exact:true}).click();

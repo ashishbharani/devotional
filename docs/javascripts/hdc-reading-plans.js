@@ -40,8 +40,13 @@
           status.textContent = 'Progress could not be saved. You can still use the reading links.';
           return;
         }
+        const focused = document.activeElement;
         count = target;
         update();
+        // Completing/undoing the boundary disables its initiating button.
+        // Keep keyboard focus in this plan instead of dropping it to BODY.
+        if (focused === mark && mark.disabled) undo.focus();
+        else if (focused === undo && undo.disabled) mark.focus();
       }
       actions.hidden = false;
       update();
