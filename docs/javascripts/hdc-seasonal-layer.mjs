@@ -78,28 +78,44 @@ export function paintSeasonLayer(c,w,h,scene,state,t=0){
  // x=.761/.80 Sun/Moon paths and halo, their reflection and the animated
  // boat patches (source maximum y<.77) untouched.
  const sky=[[.50,.075,.67,.25],[.89,.065,.975,.37]],water=[.835,.805,.98,.955];
+ // In real darkness the source-texture cloud motion already provides the
+ // visible cloud detail. Do not place pale blurred daytime wisps over it.
+ const ambient=Number.isFinite(state.homeCloudLight)?clamp(state.homeCloudLight):1;
  const clipRect=([x0,y0,x1,y1])=>{c.beginPath();c.rect(w*x0,h*y0,w*(x1-x0),h*(y1-y0));c.clip();};
+ // Preserve the inspected safe rectangles as hard EXCLUSION boundaries,
+ // but taper the visible weather opacity to zero inside each boundary.
+ // Re-mask a padded zone after restoring the original hard clip. This
+ // also clears antialiased clip-edge residue; the padded zones are disjoint.
+ const featherZone=([x0,y0,x1,y1])=>{
+  c.save();clipRect([x0-3/w,y0-3/h,x1+3/w,y1+3/h]);c.globalCompositeOperation="destination-in";
+  c.translate(w*(x0+x1)/2,h*(y0+y1)/2);c.scale(w*(x1-x0)/2,h*(y1-y0)/2);
+  const g=c.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,"#000");g.addColorStop(.50,"#000");g.addColorStop(.75,rgba(0,0,0,.50));
+  g.addColorStop(.90,rgba(0,0,0,.06));g.addColorStop(.96,rgba(0,0,0,.01));g.addColorStop(1,"transparent");
+  c.fillStyle=g;c.fillRect(-1.3,-1.3,2.6,2.6);c.restore();
+ };
  for(const [j,zone] of sky.entries()){
   const [x0,y0,x1,y1]=zone;c.save();clipRect(zone);
   for(let k=0;k<3;k++){
    const x=w*(x0+(x1-x0)*cycle(.08+k*.34+t*(.035+.075*e.wind),1));
-   wisp(c,x,h*(y0+(y1-y0)*(.30+k%2*.28)),w*(x1-x0)*.7,.25,e.cloud*.18,[213,225,239]);
+   wisp(c,x,h*(y0+(y1-y0)*(.30+k%2*.28)),w*(x1-x0)*.7,.25,e.cloud*.18*ambient,[213,225,239]);
   }
   if(e.rain>0){
    const n=Math.max(1,Math.round(w*h*(x1-x0)*(y1-y0)/500*e.rain));
    for(let k=0;k<n;k++){
     const a=rand((k+j*997)*2),b=rand((k+j*997)*2+1),x=w*(x0+(x1-x0)*cycle(a-t*(.35+b)*(.09+.12*e.wind),1)),y=h*(y0+(y1-y0)*cycle(b+t*(.45+a)*.9,1)),len=5+10*b;
     const g=c.createLinearGradient(x,y,x-len*(.18+.22*e.wind),y+len);
-    g.addColorStop(0,rgba(218,234,248,0));g.addColorStop(.35,rgba(218,234,248,.34));g.addColorStop(1,rgba(218,234,248,.04));
+    const rainLight=.35+.65*ambient;
+    g.addColorStop(0,rgba(218,234,248,0));g.addColorStop(.35,rgba(218,234,248,.34*rainLight));g.addColorStop(1,rgba(218,234,248,.04*rainLight));
     c.strokeStyle=g;c.lineWidth=.8;c.beginPath();c.moveTo(x,y);c.lineTo(x-len*(.18+.22*e.wind),y+len);c.stroke();
    }
   }
-  c.restore();
+  c.restore();featherZone(zone);
  }
  if(e.fog>0){
   c.save();clipRect(water);
   for(let j=0;j<4;j++)wisp(c,w*(.85+j*.035)+Math.sin(t*.9+j)*w*.025,h*(.845+j*.022),w*.10,.25,e.fog*.24,[223,235,239]);
-  c.restore();
+  c.restore();featherZone(water);
  }
  c.restore();
 }
@@ -157,9 +173,17 @@ function install(){
   if(canvas.parentElement!==r.p)r.p.append(canvas);
   return true;
  }
+ function paintState(record){
+  if(record.scene.id!=="welcome")return record.state;
+  const text=record.fig.closest(".ghat-home-frame")?.querySelector(".hdc-moon-phase-note")?.dataset.sunAltitude;
+  const altitude=text===undefined?NaN:Number(text);
+  if(!Number.isFinite(altitude))return record.state;
+  const factor=clamp((altitude+15)/10);
+  return {...record.state,homeCloudLight:factor*factor*(3-2*factor)};
+ }
  function draw(time){
   frame=0;if(!active||!visible||!preferences(root,queries,connection)){remove();return;}
-  if(time-last>=50){last=time;paintSeasonLayer(active.ctx,active.canvas.width,active.canvas.height,active.scene.id,active.state,(time-started)/1000);}
+  if(time-last>=50){last=time;paintSeasonLayer(active.ctx,active.canvas.width,active.canvas.height,active.scene.id,paintState(active),(time-started)/1000);}
   if(["welcome","panchang"].includes(active?.scene.id))frame=requestAnimationFrame(draw);
  }
  function mount(fig,scene,state){
@@ -167,7 +191,7 @@ function install(){
   remove();
   const canvas=document.createElement("canvas");canvas.className="hdc-season-layer";canvas.dataset.scene=scene.id;canvas.setAttribute("aria-hidden","true");const ctx=canvas.getContext("2d");
   if(!ctx)return;active={fig,scene,state,canvas,ctx};started=performance.now();last=started-50;
-  if(!place(active))return;paintSeasonLayer(ctx,canvas.width,canvas.height,scene.id,state,0);if(["welcome","panchang"].includes(scene.id))frame=requestAnimationFrame(draw);
+  if(!place(active))return;paintSeasonLayer(ctx,canvas.width,canvas.height,scene.id,paintState(active),0);if(["welcome","panchang"].includes(scene.id))frame=requestAnimationFrame(draw);
  }
  const io=new IntersectionObserver(entries=>{for(const ent of entries)if(ent.target===observed){visible=ent.isIntersecting&&ent.intersectionRatio>0;syncSoon();}},{threshold:[0,.01]});
  const ro=new ResizeObserver(()=>{syncSoon();});
