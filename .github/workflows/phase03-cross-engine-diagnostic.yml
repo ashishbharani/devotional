@@ -1,4 +1,4 @@
-name: Focused Phase 03 Reader overflow diagnosis
+name: Phase 03 Reader first-paint timing diagnosis
 on:
   push:
     branches: [dhc-20270102-phase03-cross-engine]
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout: |
             /package.json
             /pnpm-lock.yaml
-            /scripts/diagnose_phase03_reader_overflow.mjs
+            /scripts/diagnose_phase03_reader_timing.mjs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
@@ -32,5 +32,5 @@ jobs:
           version: 11.19.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec playwright install --with-deps "$ENGINE"
-      - name: Read-only Reader overflow DOM diagnosis
-        run: node scripts/diagnose_phase03_reader_overflow.mjs
+      - name: Read-only first-paint vs settled Reader layout diagnosis
+        run: node scripts/diagnose_phase03_reader_timing.mjs
