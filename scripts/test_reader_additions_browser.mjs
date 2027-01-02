@@ -116,7 +116,8 @@ try {
    const cases=[
     ["Sanatsujatiya","mahabharata/chapter-704/","sanatsujatiya-telang-1882/",["SANATSUJATIYA TELANG 1882"]],
     ["Kaivalya Upanishad","kaivalya-upanishad/","kaivalya-upanishad-aiyar-1914/",["KĀIVALYA AIYAR 1914"]],
-    ["Kena Upanishad","kena-upanishad/","kena-upanishad-muller-1879/",["KENA MULLER 1879","Kena Müller 1879"]]
+    ["Kena Upanishad","kena-upanishad/","kena-upanishad-muller-1879/",["KENA MULLER 1879","Kena Müller 1879"]],
+    ["Manache Shlok","manache-shlok/","manache-shlok-1891/",["Manache Shlok 1891"]]
    ];
    for(const [title,original,related,queries] of cases){
     for(const term of [title,...queries]){
@@ -240,6 +241,7 @@ try {
   ['maitri-upanishad-muller-1884','maitri-upanishad-muller-1884-p1-1','en',4],
   ['kena-upanishad-muller-1879','kena-upanishad-muller-1879-p1-1','en',9],
   ['chandogya-upanishad','chandogya-1-1-1','sa',25],
+  ['manache-shlok-1891','manache-shlok-1891-1','mr',13],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -338,6 +340,18 @@ try {
     assert((await p.goto(base+'reader/'+slug+'/chapter-8/part-3/')).ok());
     assert(await p.locator('#chandogya-closing-invocation').isVisible());
     assert(await p.locator('#chandogya-colophon').isVisible());
+   }
+   if(slug==='manache-shlok-1891'){
+    assert.equal(await credits.getByRole('link',{name:'Public domain (historical Marathi text)',exact:true}).getAttribute('href'),'https://creativecommons.org/publicdomain/mark/1.0/');
+    assert(await credits.getByRole('link',{name:'Historical print source locators and variant references (JSON)'}).isVisible());
+    assert.equal(await p.locator('audio, [data-reader-listen]').count(),0);
+    assert((await p.goto(base+'reader/'+slug+'/chapter-16/')).ok());
+    assert.equal(await p.locator('[data-reader-passage]').count(),10);
+    assert.equal(await p.locator('#manache-shlok-1891-196 > .hdc-verse').getAttribute('lang'),'mr');
+    assert.match(await p.locator('#manache-shlok-1891-196 [data-reader-passage-source]').textContent(),/सर्वें.*सर्व/);
+    assert(await p.locator('#manache-shlok-1891-205').isVisible());
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.equal(await p.locator('audio, [data-reader-listen]').count(),0);
    }
    if(slug==='hanuman-chalisa'&&width===390){
     await p.goto(base+'works/hanuman-chalisa/');

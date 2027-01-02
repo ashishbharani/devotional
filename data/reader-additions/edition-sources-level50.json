@@ -428,6 +428,49 @@
           "bytes": 314829
         }
       ]
+    },
+    "manache-shlok-1891": {
+      "languageLabel": "Original Marathi in Devanagari script",
+      "credit": "Samarth Ramdas, Shri Samartha Ramdas Kruta Samagra Grantha, Bombay, Babaji Anant Prabhu Tendulkar, 1891; printed Manobodh (Manache Shlok), pp. 81–98; Digital Library of India scan",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.366287",
+      "sourceFile": "manache-shlok-1891-print-witness.json",
+      "sourceSha256": "f085e58037b92fad245375f3808a437098c0f3e8a61d3677dafdbdad35024746",
+      "license": "Public domain (historical Marathi text)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "A separate historical 1891 Bombay edition of all 205 numbered original verses. Historic spelling, abbreviated repeated lines, printed numbering and devotional refrains are retained; stable verse labels are positional. Verse 196 retains सर्वें with printed footnote variant सर्व. Consult the original scan. The existing Marathi Wikisource edition remains available. No translation or recording included.",
+      "download": "manache-shlok-1891.json",
+      "sha256": "aeaacef5163f6d23fac24ab4f4c4c611e690531f7fefd83bb1fb819173f7effc",
+      "displayScript": "source",
+      "printedPages": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "numberedPassages": 205,
+      "ancillaryUnits": 0,
+      "supplementary": [
+        {
+          "role": "print-witness",
+          "file": "manache-shlok-1891-print-witness.json",
+          "bytes": 202785,
+          "sha256": "f085e58037b92fad245375f3808a437098c0f3e8a61d3677dafdbdad35024746"
+        }
+      ]
     }
   }
 }

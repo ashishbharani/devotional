@@ -45,6 +45,7 @@ ADDED["maitri-upanishad-muller-1884"] = [4,6,5,6,2,38,11]
 ADDED["kena-upanishad-muller-1879"] = [9,5,12,9]
 ADDED["kaivalya-upanishad-aiyar-1914"] = [5]
 ADDED["chandogya-upanishad"] = [104,82,95,79,89,69,51,64]
+ADDED["manache-shlok-1891"] = [13]*15+[10]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -69,7 +70,7 @@ for book in books[4:]:
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
         manifest = "edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources-level10.json" if slug in {"atharvaveda-paippalada","adhyatma-ramayanam-kilippattu"} else "edition-sources.json"
-        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad"}: manifest="edition-sources-level50.json"
+        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"}: manifest="edition-sources-level50.json"
         for name in [slug+".json",manifest,"HANUMAN-MIT.txt", *(item["file"] for item in edition.get("supplementary", []))]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
@@ -98,7 +99,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5 + 633
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5 + 633 + 205
 if mode == "enabled":
     import re
     from html.parser import HTMLParser
@@ -159,8 +160,8 @@ chandogya=extra["chandogya-upanishad"]
 chandogya_raw=json.loads((ADDITIONS/"chandogya-upanishad.json").read_bytes())
 chandogya_edition=meta["chandogya-upanishad"]
 validate_chandogya(chandogya_raw,chandogya_edition,ADDITIONS)
-assert books[-1]["id"]=="chandogya-upanishad"
-old_saved=saved_passage_index(books[:-1]);new_saved=saved_passage_index(books)
+assert [b["id"] for b in books[-2:]]==["chandogya-upanishad","manache-shlok-1891"]
+old_saved=saved_passage_index(books[:-2]);new_saved=saved_passage_index(books[:-1])
 assert new_saved["routes"][:len(old_saved["routes"])]==old_saved["routes"]
 assert all(new_saved["passages"][k]==v for k,v in old_saved["passages"].items())
 assert (len(new_saved["routes"])-len(old_saved["routes"]),len(new_saved["passages"])-len(old_saved["passages"]))==(30,633)
@@ -193,6 +194,44 @@ for bad_book,bad_edition in bad_cases:
         continue
     raise AssertionError("Chandogya tamper accepted")
 print("PASS Chandogya 633 original units / 30 routes, precise preserved IDs, mandatory CC BY-SA credit and 12 negative cases")
+
+from hooks.reader_corpus_manache1891 import validate as validate_manache1891, WITNESS as MANACHE_WITNESS
+historic=extra["manache-shlok-1891"]
+historic_raw=json.loads((ADDITIONS/"manache-shlok-1891.json").read_bytes())
+historic_edition=meta["manache-shlok-1891"]
+validate_manache1891(historic_raw,historic_edition,ADDITIONS)
+assert historic["language"]=="mr" and len(historic["chapters"])==16
+old_index=saved_passage_index(books[:-1]);new_index=saved_passage_index(books)
+assert new_index["routes"][:len(old_index["routes"])]==old_index["routes"]
+assert all(new_index["passages"][k]==v for k,v in old_index["passages"].items())
+assert (len(new_index["routes"])-len(old_index["routes"]),len(new_index["passages"])-len(old_index["passages"]))==(16,205)
+assert len([p for c in extra["manache-shlok"]["chapters"] for p in c["passages"]])==205
+assert new_index["passages"]["manache-205"]==old_index["passages"]["manache-205"]
+assert historic_raw["chapters"][-1]["passages"][0]["id"]=="manache-shlok-1891-196"
+assert "सर्वें" in historic_raw["chapters"][-1]["passages"][0]["text"]
+assert "सर्वें" in historic_edition["note"] and "सर्व" in historic_edition["note"]
+assert historic_raw["chapters"][-1]["passages"][-1]["id"]=="manache-shlok-1891-205"
+assert historic_raw["chapters"][-1]["passages"][-1]["text"].endswith("जय जय रघुवीर समर्थ ॥")
+assert all(x in source_credit(historic,lambda path:"../../"+path) for x in (MANACHE_WITNESS,historic_edition["sourceUrl"],historic_edition["licenseUrl"],"edition-sources-level50.json"))
+if "brahma-sutra" in ADDED:
+    assert len(inventory["books"]["manache-shlok-1891"]["languages"])==10
+    assert all(row=={"reviewedPassages":0,"missingPassages":205} for row in inventory["books"]["manache-shlok-1891"]["languages"].values())
+for field,value in (("language","sa"),("title","Wrong")):
+    bad=copy.deepcopy(historic_raw);bad[field]=value
+    try:validate_manache1891(bad,historic_edition,ADDITIONS)
+    except ValueError:pass
+    else:raise AssertionError("Marathi edition mutation accepted")
+for mutate in (lambda d:d["chapters"][0]["passages"].pop(),lambda d:d["chapters"][0]["passages"][0].update(text="invented passage"),lambda d:d["chapters"][-1]["passages"][0].update(text="unrecorded reading"),lambda d:d["chapters"][1]["passages"][0].update(id="manache-shlok-1891-1")):
+    bad=copy.deepcopy(historic_raw);mutate(bad)
+    try:validate_manache1891(bad,historic_edition,ADDITIONS)
+    except ValueError:pass
+    else:raise AssertionError("Marathi source mutation accepted")
+for field,value in (("licenseUrl","https://example.com"),("note",""),("supplementary",[]),("sourceUrl","https://example.com"),("sourceSha256","0"*64)):
+    bad=copy.deepcopy(historic_edition);bad[field]=value
+    try:validate_manache1891(copy.deepcopy(historic_raw),bad,ADDITIONS)
+    except ValueError:pass
+    else:raise AssertionError("Marathi edition metadata mutation accepted")
+print("PASS separate 1891 Marathi historical edition: 205 source verses, 16 routes, original IDs preserved, documented variant, no new audio or translation, 11 negative cases")
 from hooks.reader_books import embedded_sections
 sections=embedded_sections(books)
 assert [(s["start"],s["end"]) for s in sections]==[

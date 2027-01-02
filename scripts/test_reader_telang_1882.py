@@ -11,8 +11,8 @@ from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
 current=load_books()
-assert len(current)==36 and [b["id"] for b in current[-2:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad"]
-all_with_kena=current[:-2]
+assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
+all_with_kena=current[:-3]
 assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
 all_books=all_with_kena[:-1]
 assert len(all_books)==33 and all_books[-1]["id"]=="maitri-upanishad-muller-1884"
