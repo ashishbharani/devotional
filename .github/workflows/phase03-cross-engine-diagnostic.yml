@@ -1,4 +1,4 @@
-name: Phase 03 exact no-JS Reader cold-sequence witness
+name: Phase 03 stylesheet-ready no-JS acceptance
 on:
   push:
     branches: [dhc-20270102-phase03-cross-engine]
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout: |
             /package.json
             /pnpm-lock.yaml
-            /scripts/diagnose_phase03_reader_cold.mjs
+            /scripts/qualify_phase03_reader_stylesheet_ready.mjs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
@@ -32,5 +32,5 @@ jobs:
           version: 11.19.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec playwright install --with-deps "$ENGINE"
-      - name: Exact original no-JS sequence with failure geometry
-        run: node scripts/diagnose_phase03_reader_cold.mjs
+      - name: Exact no-JS sequence, verified stylesheet ready before unchanged geometry assertions
+        run: node scripts/qualify_phase03_reader_stylesheet_ready.mjs
