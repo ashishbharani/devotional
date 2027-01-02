@@ -8,7 +8,7 @@ from hooks.reader_books import load_books,pages,render
 from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
-books=load_books();assert len(books)==37
+books=load_books();assert len(books)==38
 index,assets=rt.collect(books)
 assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1566
 for bid,count,held_count in [("narayana-upanishad",1,8),("paduka-panchaka",5,2)]:

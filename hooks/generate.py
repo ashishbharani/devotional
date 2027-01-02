@@ -634,7 +634,7 @@ READER_MOVED_LIBRARY_SLUGS = frozenset({
     "prashna-upanishad", "taittiriya-upanishad", "tiruppavai", "manache-shlok",
     "gunamala", "hatha-yoga-pradipika", "devi-mahatmya", "brahma-sutra", "yajnavalkya-smriti",
     "valmiki-ramayana/chapter-339", "mahabharata/chapter-1649", "mahabharata/chapter-704",
-    "adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "chandogya-upanishad",
+    "adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "chandogya-upanishad", "kaushitaki-upanishad",
 })
 
 
@@ -684,6 +684,10 @@ def library_moved_index(d, hosted, reader_base, moved):
             related = ('<a class="hdc-library-read-here" data-library-related-reader '
                        f'href="{esc(reader_base + "kena-upanishad-muller-1879/")}">'
                        '<span>Müller’s 1879 English translation</span><small>Separate historical edition</small></a>')
+        if title == "Kaushitaki Upanishad" and "kaushitaki-upanishad-cowell-1861" in hosted.values():
+            related = ('<a class="hdc-library-read-here" data-library-related-reader '
+                       f'href="{esc(reader_base + "kaushitaki-upanishad-cowell-1861/")}">'
+                       '<span>Cowell’s 1861 English translation</span><small>Separate historical edition</small></a>')
         if title == "Manache Shlok" and "manache-shlok-1891" in hosted.values():
             related = ('<a class="hdc-library-read-here" data-library-related-reader '
                        f'href="{esc(reader_base + "manache-shlok-1891/")}">'
@@ -706,7 +710,7 @@ def library_content(d, reader_base=None, show_hosted_filter=False, moved=frozens
 
     hosted = hosted_library_books() if reader_base else {}
     if reader_base == "reader/":  # Keep the existing Home shelf presentation unchanged.
-        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", "chandogya-upanishad"}}
+        hosted = {title: slug for title, slug in hosted.items() if slug not in {"adhyatma-ramayanam-kilippattu", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", "chandogya-upanishad", "kaushitaki-upanishad"}}
     shelves = [
         (i, shelf, [book for book in shelf["books"] if hosted.get(book["title"]) not in moved])
         for i, shelf in enumerate((*d["library"], *LIBRARY_V15), 1)
@@ -2105,7 +2109,7 @@ def on_page_markdown(markdown, page, config, **kw):
         from hooks.reader_books import hub, additions_enabled
         markdown = markdown.replace("<!-- DHC_SAVED_SHELF -->",
             "[Open your Personal Saved Shelf](../tools/saved-shelf/index.md)" if round1_preview_enabled() else "")
-        titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras", "Adhyatma Ramayanam Kilippattu", "Kaivalya Upanishad", "Chandogya Upanishad"}
+        titles = {"Sundara Kanda", "Narayaniya (Mahabharata)", "Sanatsujatiya", "Yajnavalkya Smriti", "Brahma Sutras", "Adhyatma Ramayanam Kilippattu", "Kaivalya Upanishad", "Chandogya Upanishad", "Kaushitaki Upanishad"}
         hosted = hosted_library_books() if additions_enabled() else {}
         moved = {title for title in titles if hosted.get(title) in READER_MOVED_LIBRARY_SLUGS}
         reader_hub_html = hub(reader_library_resources(load(), moved))

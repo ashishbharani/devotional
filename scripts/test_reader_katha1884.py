@@ -10,7 +10,7 @@ from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
 books=load_books()
-assert len(books)==37
+assert len(books)==38
 original=ROOT/"data/reader-additions/katha-upanishad.json"
 raw_original=original.read_bytes()
 assert hashlib.sha256(raw_original).hexdigest()==rt.KATHA_SOURCE_SHA256

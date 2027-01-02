@@ -12,8 +12,8 @@ from hooks.reader_source_explorer import explorer
 from hooks import generate
 
 current = load_books()
-assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
-books = current[:-3]
+assert len(current)==38 and [b["id"] for b in current[-4:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"]
+books = current[:-4]
 assert len(books) == 34 and books[-1]["id"] == SLUG
 book=books[-1]; directory=ROOT/"data/reader-additions"
 expected=json.loads((directory/(SLUG+".json")).read_bytes())
@@ -44,7 +44,7 @@ for page in pages(book):
   for p in witness["passageReferences"][passage["id"]]["pdfPages"]: assert f"#page={p}" in passage_credit(book,passage)
 generate.PRACTICE_PREVIEW=True
 library=generate.page_library(json.loads((ROOT/"data/collection.json").read_text()))
-assert library.count('data-library-moved-title')==27 and library.count('<div class="abp-book">')==53
+assert library.count('data-library-moved-title')==28 and library.count('<div class="abp-book">')==52
 assert library.count('href="../reader/'+SLUG+'/"')==1
 moved=[r.split('</div>')[0] for r in library.split('<div data-library-moved-title>')[1:] if 'Read Kena Upanishad in Sacred Reader' in r.split('</div>')[0]]
 assert len(moved)==1 and 'href="../reader/kena-upanishad/"' in moved[0] and 'href="../reader/'+SLUG+'/"' in moved[0]

@@ -12,8 +12,8 @@ from hooks.reader_source_explorer import explorer
 from hooks import generate
 
 current = load_books()
-assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
-all_with_kena = current[:-3]
+assert len(current)==38 and [b["id"] for b in current[-4:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"]
+all_with_kena = current[:-4]
 assert len(all_with_kena) == 34 and all_with_kena[-1]["id"] == "kena-upanishad-muller-1879"
 books = all_with_kena[:-1]
 assert len(books) == 33 and books[-1]["id"] == SLUG
@@ -55,7 +55,7 @@ assert any(p['path'].endswith('/chapter-6/part-2/') for p in pages(book))
 data = json.loads((ROOT / 'data/collection.json').read_text())
 generate.PRACTICE_PREVIEW = True
 library = generate.page_library(data)
-assert library.count('data-library-moved-title') == 27 and library.count('<div class="abp-book">') == 53
+assert library.count('data-library-moved-title') == 28 and library.count('<div class="abp-book">') == 52
 assert library.count('href="../reader/' + SLUG + '/"') == 1
 card = next(s.split('</div>\n</div>')[0] for s in library.split('<div class="abp-book">')[1:] if '<h3>Maitri Upanishad</h3>' in s)
 assert 'data-library-related-reader' in card and 'data-book-reader' not in card.split('<div class="abp-book__btns">')[0]

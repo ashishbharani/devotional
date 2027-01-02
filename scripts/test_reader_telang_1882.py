@@ -11,8 +11,8 @@ from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
 current=load_books()
-assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
-all_with_kena=current[:-3]
+assert len(current)==38 and [b["id"] for b in current[-4:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"]
+all_with_kena=current[:-4]
 assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
 all_books=all_with_kena[:-1]
 assert len(all_books)==33 and all_books[-1]["id"]=="maitri-upanishad-muller-1884"
@@ -61,8 +61,8 @@ assert 'page=188' in passage_credit(b,{'id':SLUG+'-c3-p171'})
 d=json.loads((ROOT/'data/collection.json').read_text())
 generate.PRACTICE_PREVIEW=True
 library=generate.page_library(d)
-assert library.count('data-library-moved-title')==27
-assert library.count('<div class="abp-book">')==53
+assert library.count('data-library-moved-title')==28
+assert library.count('<div class="abp-book">')==52
 assert library.count('href="../reader/'+SLUG+'/')==1
 rows=library.split('<div data-library-moved-title>')[1:]
 sana=[r.split('</div>')[0] for r in rows if 'Read Sanatsujatiya in Sacred Reader' in r.split('</div>')[0]]
