@@ -33,8 +33,8 @@ def gita():
 class AuthenticCoverageTests(unittest.TestCase):
     def test_exact_live_inventory_truth(self):
         book, pages = gita()
-        self.assertEqual(len(BOOK_IDS), 37)
-        self.assertEqual(len(set(BOOK_IDS)), 37)
+        self.assertEqual(len(BOOK_IDS), 38)
+        self.assertEqual(len(set(BOOK_IDS)), 38)
         with mock.patch("builtins.open", side_effect=AssertionError("No file access in coverage projection")):
             rows = {slug: coverage_for_book(book if slug == "bhagavad-gita" else {"id": slug},
                           pages if slug == "bhagavad-gita" else [],
@@ -43,9 +43,9 @@ class AuthenticCoverageTests(unittest.TestCase):
                     for slug in BOOK_IDS}
             self.assertEqual(sum(r["state"] == "partial" for r in rows.values()), 1)
             self.assertEqual(sum(r["state"] == "separate" for r in rows.values()), 1)
-            self.assertEqual(sum(r["state"] == "unavailable" for r in rows.values()), 35)
-            self.assertIn("0 of 37 complete-book recordings", coverage_summary(rows.values()))
-            self.assertIn("35 without an available", coverage_summary(rows.values()))
+            self.assertEqual(sum(r["state"] == "unavailable" for r in rows.values()), 36)
+            self.assertIn("0 of 38 complete-book recordings", coverage_summary(rows.values()))
+            self.assertIn("36 without an available", coverage_summary(rows.values()))
             self.assertEqual(rows["chandogya-upanishad"]["state"], "unavailable")
             self.assertEqual(rows["chandogya-upanishad"]["links"], [])
             self.assertEqual(rows["manache-shlok-1891"]["state"], "unavailable")
