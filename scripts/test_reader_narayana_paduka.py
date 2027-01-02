@@ -8,7 +8,7 @@ from hooks.reader_books import load_books,pages,render
 from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
-books=load_books();assert len(books)==35
+books=load_books();assert len(books)==36
 index,assets=rt.collect(books)
 assert sum(x["languages"].get("en",{}).get("reviewedPassages",0) for x in index["books"].values())==1566
 for bid,count,held_count in [("narayana-upanishad",1,8),("paduka-panchaka",5,2)]:
@@ -64,4 +64,4 @@ for bid,count,held_count in [("narayana-upanishad",1,8),("paduka-panchaka",5,2)]
 edition_note=(ROOT/"docs/reader/editions/narayana-paduka-english/index.md").read_text()
 assert "not a complete translation" in edition_note and "owner-approved" not in edition_note
 assert "reader/editions/narayana-paduka-english/index.md" in (ROOT/"hooks/generate.py").read_text()
-print("PASS Nārāyaṇa/Pādukā: 6 exact historical correspondences, 10 original-only holds, both render modes, no new audio, 20 tamper/absent cases and disabled gate; 1566 aggregate, 35 canonical editions.")
+print("PASS Nārāyaṇa/Pādukā: 6 exact historical correspondences, 10 original-only holds, both render modes, no new audio, 20 tamper/absent cases and disabled gate; 1566 aggregate, 36 canonical editions.")
