@@ -38,6 +38,18 @@ BLOCKED_AUDIO = frozenset({
     "assets/reader-audio/gita-verse/ch2-50.mp3",
     "assets/temple-audio/kerala-chenda-vis-m-excerpt.mp3",
 })
+# Only these exact owner-approved, independently inspected video-only assets
+# may enter the non-audio export. Any replacement needs a new review and pin.
+VERIFIED_SILENT_VIDEO = {
+    "assets/living-light/bell-film.mp4": {
+        "size": 568683,
+        "sha256": "0fd746499e25c8c10e50d8a2680ea4ff83a482e82f48fd52e50c15498e571439",
+    },
+    "assets/living-light/bell-film.webm": {
+        "size": 272197,
+        "sha256": "b3cc45611d40a9ca807c27158ef6f26ae784ebfefbfa20322a43d6b8b9a056aa",
+    },
+}
 MEDIA_SUFFIXES = frozenset({
     ".mp3", ".wav", ".wave", ".ogg", ".oga", ".opus", ".m4a", ".flac", ".aac",
     ".aif", ".aiff", ".alac", ".wma", ".amr", ".mid", ".midi", ".mka", ".caf",
@@ -81,14 +93,24 @@ def safe_public_paths(paths):
         normalized.add(key)
 
 
+def require_verified_non_audio_media(name, info):
+    suffixes = set(part.casefold() for part in PurePosixPath(name).suffixes)
+    if suffixes & MEDIA_SUFFIXES:
+        require(name in VERIFIED_SILENT_VIDEO and info == VERIFIED_SILENT_VIDEO[name],
+                "Unexpected/unverified media-like path; hold export: " + name)
+
+
 def selection(manifest):
     files, dirs = manifest["files"], manifest["dirs"]
     safe_public_paths(list(files) + dirs)
     require(BLOCKED_AUDIO <= files.keys(), "Expected audio inventory changed; hold export")
+    present_video = VERIFIED_SILENT_VIDEO.keys() & files.keys()
+    require(not present_video or present_video == VERIFIED_SILENT_VIDEO.keys(),
+            "Reviewed silent video pair is incomplete; hold export")
     for name in files:
         suffixes = set(part.casefold() for part in PurePosixPath(name).suffixes)
-        if suffixes & MEDIA_SUFFIXES:
-            require(name in BLOCKED_AUDIO, "Unexpected media-like path; hold export: " + name)
+        if name not in BLOCKED_AUDIO:
+            require_verified_non_audio_media(name, files[name])
         if suffixes & ARCHIVE_SUFFIXES:
             require(name in KNOWN_ARCHIVES, "Unexpected compressed archive; hold export: " + name)
     included = {name: info for name, info in files.items() if name not in BLOCKED_AUDIO}
@@ -163,6 +185,7 @@ def write_archive(destination, dirs, included, large, open_source):
                 archive.addfile(tar_info("site/" + name, directory=True))
             for name, wanted in sorted(included.items()):
                 require(name not in BLOCKED_AUDIO, "Refuse to open excluded audio")
+                require_verified_non_audio_media(name, wanted)
                 with open_source(name) as source:
                     if name in large:
                         raw = source.read(MAX_RAW_JSON + 1)
@@ -204,6 +227,7 @@ def verify_archive(source, dirs, included):
             path = name[len("site/"):]
             require(path in included and path not in observed_files and path not in BLOCKED_AUDIO,
                     "Unexpected/duplicate export file: " + path)
+            require_verified_non_audio_media(path, included[path])
             require(member.size == included[path]["size"], "Export tar member size differs: " + path)
             with archive.extractfile(member) as payload:
                 require(digest_stream(payload) == included[path], "Export tar member bytes differ: " + path)

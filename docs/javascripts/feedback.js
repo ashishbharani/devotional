@@ -255,9 +255,14 @@
     try {
       const response = await fetch(endpoint(), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: controller.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer" });
       if (!response.ok) throw new Error("provider");
-      // Formspree confirms with JSON; an HTML login/challenge is not success.
+      // Require positive JSON acknowledgement, not just an HTTP 200 object.
+      // Current Formspree core recognises a string next; the existing
+      // explicit ok:true acknowledgement is also supported. Never follow next.
       const receipt = await response.json();
-      if (!receipt || typeof receipt !== "object" || receipt.errors || receipt.error || receipt.ok === false) throw new Error("provider");
+      if (!receipt || typeof receipt !== "object" || Array.isArray(receipt) ||
+          receipt.errors || receipt.error ||
+          (Object.hasOwn(receipt, "ok") ? receipt.ok !== true :
+            typeof receipt.next !== "string" || !receipt.next.trim())) throw new Error("provider");
       lastSuccess = Date.now();
       try { sessionStorage.setItem(RATE_KEY, String(lastSuccess)); } catch (_) {}
       sent = true;
