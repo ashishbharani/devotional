@@ -8,8 +8,8 @@ from hooks.reader_books import load_books,pages,render,contents,addition_assets,
 from hooks.reader_corpus_level50 import KA,PREFIX,WITNESS,SOURCE_URL,TEXT_HASH,WITNESS_HASH,RIGHTS,OPENING,validate
 from hooks.reader_translations import review_inventory
 current=load_books()
-assert len(current)==36 and [b["id"] for b in current[-2:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad"]
-all_with_kena=current[:-2]
+assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
+all_with_kena=current[:-3]
 assert len(all_with_kena)==34 and all_with_kena[-1]["id"]=="kena-upanishad-muller-1879"
 all_current_with_maitri=all_with_kena[:-1]
 assert len(all_current_with_maitri)==33 and all_current_with_maitri[-1]["id"]=="maitri-upanishad-muller-1884"

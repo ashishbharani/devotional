@@ -8,7 +8,7 @@ os.environ.update(HDC_READER_ADDITIONS="1",HDC_CINEMATIC_REVIEW="1",HDC_ROUND1_P
 from hooks.reader_books import load_books, pages, render
 from hooks import reader_translations as rt
 from scripts.check_public_boundary import metadata_findings
-books=load_books(); assert len(books)==36
+books=load_books(); assert len(books)==37
 original=ROOT/"data/reader-additions/devi-mahatmya.json";raw_original=original.read_bytes()
 assert hashlib.sha256(raw_original).hexdigest()==rt.DEVI_SOURCE_SHA256
 book=next(b for b in books if b["id"]=="devi-mahatmya")

@@ -109,7 +109,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"chandogya-upanishad", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
+    if book["id"] in {"manache-shlok-1891", "chandogya-upanishad", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -166,11 +166,13 @@ def load_books():
     for slug, edition in addition_metadata().items():
         if (not re.fullmatch(r"[a-z0-9-]+", slug) or edition["download"] != slug + ".json"
                 or not edition["sourceUrl"].startswith("https://")
-                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical English translation)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
+                or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical English translation)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical Marathi text)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
                 or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
         if edition["license"] == "Public domain (historical Sanskrit text)" and slug not in {"kaivalya-upanishad", "paduka-panchaka"}:
             raise ValueError("Unapproved historical print witness: " + slug)
+        if edition["license"] == "Public domain (historical Marathi text)" and slug != "manache-shlok-1891":
+            raise ValueError("Unapproved historical Marathi print witness: " + slug)
         if edition["license"] == "CC0 1.0 Universal" and slug not in {"narayana-upanishad", "shvetashvatara-upanishad"}:
             raise ValueError("Unapproved CC0 proofing witness: " + slug)
         if edition["license"] == "Public domain (historical English translation)" and slug not in HISTORICAL_ENGLISH:
@@ -194,7 +196,9 @@ def load_books():
                 ids.append(passage["id"])
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate Reader addition passage IDs: " + slug)
-        if slug == "chandogya-upanishad":
+        if slug == "manache-shlok-1891":
+            from hooks.reader_corpus_manache1891 import validate
+        elif slug == "chandogya-upanishad":
             from hooks.reader_corpus_chandogya import validate
         elif slug == "kaivalya-upanishad":
             from hooks.reader_corpus_level50 import validate
@@ -1220,7 +1224,10 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
             next_link = f' · <a href="#{next_id}">Next passage</a>'
         from hooks.reader_corpus_level10 import passage_credit
         source = passage_credit(book, passage)
-        if book["id"] == "kaivalya-upanishad":
+        if book["id"] == "manache-shlok-1891":
+            from hooks.reader_corpus_manache1891 import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "kaivalya-upanishad":
             from hooks.reader_corpus_level50 import passage_credit as print_credit
             source += print_credit(book, passage)
         elif book["id"] == "narayana-upanishad":

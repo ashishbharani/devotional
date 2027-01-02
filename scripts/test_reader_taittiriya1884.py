@@ -10,7 +10,7 @@ from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
 books=load_books()
-assert len(books)==36
+assert len(books)==37
 original=ROOT/"data/reader-additions/taittiriya-upanishad.json"
 raw_original=original.read_bytes()
 assert hashlib.sha256(raw_original).hexdigest()==rt.TAITTIRIYA_SOURCE_SHA256
@@ -85,4 +85,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Taittirīya: 36 approved historical parallels, 15 holds and 4 ancillary units, corrected typography, 12 tamper cases, disabled gate, both render modes, 1566 reviewed English passages, 36 editions.")
+print("PASS Taittirīya: 36 approved historical parallels, 15 holds and 4 ancillary units, corrected typography, 12 tamper cases, disabled gate, both render modes, 1566 reviewed English passages, 37 editions.")

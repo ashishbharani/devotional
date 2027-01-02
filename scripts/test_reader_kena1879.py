@@ -12,8 +12,8 @@ from hooks.reader_source_explorer import explorer
 from hooks import generate
 
 current = load_books()
-assert len(current)==36 and [b["id"] for b in current[-2:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad"]
-books = current[:-2]
+assert len(current)==37 and [b["id"] for b in current[-3:]]==["kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
+books = current[:-3]
 assert len(books) == 34 and books[-1]["id"] == SLUG
 book=books[-1]; directory=ROOT/"data/reader-additions"
 expected=json.loads((directory/(SLUG+".json")).read_bytes())

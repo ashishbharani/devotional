@@ -10,7 +10,7 @@ from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
 books=load_books()
-assert len(books)==36
+assert len(books)==37
 original=ROOT/"data/reader-additions/mundaka-upanishad.json"
 raw_original=original.read_bytes()
 assert hashlib.sha256(raw_original).hexdigest()==rt.MUNDAKA_SOURCE_SHA256
@@ -79,4 +79,4 @@ with patch.object(Path,"read_bytes",lambda self: b"altered" if self==original el
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Muṇḍaka: exact 44 historical correspondences, 20 numbered and 12 ancillary holds, both render modes, no audio/credential claim, 10 tamper cases, disabled gate and 1566 aggregate reviewed English passages; 36 editions (one new original)")
+print("PASS Muṇḍaka: exact 44 historical correspondences, 20 numbered and 12 ancillary holds, both render modes, no audio/credential claim, 10 tamper cases, disabled gate and 1566 aggregate reviewed English passages; 37 editions (one new original)")

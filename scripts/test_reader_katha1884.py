@@ -10,7 +10,7 @@ from hooks import reader_translations as rt
 from hooks.reader_authentic_recordings import coverage_for_book
 from scripts.check_public_boundary import metadata_findings
 books=load_books()
-assert len(books)==36
+assert len(books)==37
 original=ROOT/"data/reader-additions/katha-upanishad.json"
 raw_original=original.read_bytes()
 assert hashlib.sha256(raw_original).hexdigest()==rt.KATHA_SOURCE_SHA256
@@ -88,4 +88,4 @@ with patch.object(Path,"glob",lambda self,pat:(p for p in glob(self,pat) if p!=r
 with patch.dict(os.environ,{"HDC_ROUND1_PREVIEW":"0"}):
  assert key not in rt.collect(load_books())[1]
 assert original.read_bytes()==raw_original
-print("PASS Kaṭha: 79 exact approved historical parallels, 40 numbered holds, 6 original closings, no new 6.19, 3 editorial directions held, both render modes, no audio or scholarly certification, 12 tamper cases and disabled gate; 1566 reviewed English passages, 36 editions.")
+print("PASS Kaṭha: 79 exact approved historical parallels, 40 numbered holds, 6 original closings, no new 6.19, 3 editorial directions held, both render modes, no audio or scholarly certification, 12 tamper cases and disabled gate; 1566 reviewed English passages, 37 editions.")
