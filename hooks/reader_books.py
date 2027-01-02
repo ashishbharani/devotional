@@ -109,7 +109,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
+    if book["id"] in {"chandogya-upanishad", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -194,7 +194,9 @@ def load_books():
                 ids.append(passage["id"])
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate Reader addition passage IDs: " + slug)
-        if slug == "kaivalya-upanishad":
+        if slug == "chandogya-upanishad":
+            from hooks.reader_corpus_chandogya import validate
+        elif slug == "kaivalya-upanishad":
             from hooks.reader_corpus_level50 import validate
         elif slug == "narayana-upanishad":
             from hooks.reader_corpus_narayana import validate

@@ -406,6 +406,28 @@
       "chapterCounts": [
         5
       ]
+    },
+    "chandogya-upanishad": {
+      "languageLabel": "Original Sanskrit in Devanagari script",
+      "credit": "Sanskrit Wikisource contributors; adapted digital edition by Mouseia (collected 26 October 2026)",
+      "sourceUrl": "https://en.mouseia.org/texts/chandogya-upanishad",
+      "sourceSha256": "5a7a0c209e50d58d0c58d985ea065163a4557c7ef6cb258b34cdfd1a6aac2a31",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Complete original Sanskrit in the credited adapted digital edition: eight chapters, 154 sections, 631 numbered passages and two separate unnumbered closing units. Positional labels and page divisions are added for reading; source text and inner spacing are preserved. The terminal markers in positions 2.3.1 and 6.6.5 are retained as transmitted (4 and 6 respectively). The digital edition credits Sanskrit Wikisource contributors, including Sri Bhashya revision 402846, and Kashinath Shastri Agashe, Anandashrama Sanskrit Series 14 (1913) for repairs. This is a received adapted digital edition, not an independently collated critical or diplomatic print edition. No translation or recording included.",
+      "download": "chandogya-upanishad.json",
+      "sha256": "6b0c44eaa834ecb2ba486285cb9839460cb570ce873496d509e3e2a1c2422102",
+      "displayScript": "source",
+      "numberedPassages": 631,
+      "ancillaryUnits": 2,
+      "supplementary": [
+        {
+          "role": "revisions",
+          "file": "chandogya-upanishad-revisions.json",
+          "sha256": "6e25bde76b35babe77eb10aed8c0fee2f950dcb735570b7f6ba40ab8d3a91f3d",
+          "bytes": 314829
+        }
+      ]
     }
   }
 }

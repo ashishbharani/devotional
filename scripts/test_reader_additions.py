@@ -44,6 +44,7 @@ ADDED["sanatsujatiya-telang-1882"] = [3,12,13,7,5,9]
 ADDED["maitri-upanishad-muller-1884"] = [4,6,5,6,2,38,11]
 ADDED["kena-upanishad-muller-1879"] = [9,5,12,9]
 ADDED["kaivalya-upanishad-aiyar-1914"] = [5]
+ADDED["chandogya-upanishad"] = [104,82,95,79,89,69,51,64]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -68,7 +69,7 @@ for book in books[4:]:
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
         manifest = "edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources-level10.json" if slug in {"atharvaveda-paippalada","adhyatma-ramayanam-kilippattu"} else "edition-sources.json"
-        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914"}: manifest="edition-sources-level50.json"
+        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad"}: manifest="edition-sources-level50.json"
         for name in [slug+".json",manifest,"HANUMAN-MIT.txt", *(item["file"] for item in edition.get("supplementary", []))]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
@@ -97,7 +98,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5 + 633
 if mode == "enabled":
     import re
     from html.parser import HTMLParser
@@ -130,7 +131,7 @@ if mode == "enabled":
             assert heading.endswith(f" · {count} {'title' if count == 1 else 'titles'}")
             assert " · Original entries " in heading
             assert f'<a href="#{number}">{heading}</a>' in library
-    assert library.count('<div class="abp-book">') == (54 if "brahma-sutra" in ADDED else 55)
+    assert library.count('<div class="abp-book">') == (53 if "brahma-sutra" in ADDED else 54)
     class ExternalResources(HTMLParser):
         def __init__(self, text):
             super().__init__(); self.depth=0; self.links=[]; self.feed(text)
@@ -141,13 +142,57 @@ if mode == "enabled":
         def handle_endtag(self, tag):
             if self.depth and tag=="details": self.depth-=1
     resources=ExternalResources((site/"reader/index.html").read_text())
-    assert len(resources.links)==(28 if "brahma-sutra" in ADDED else 24)
+    assert len(resources.links)==(32 if "brahma-sutra" in ADDED else 28)
     malayalam=[link for link in resources.links if "Adhyatma Ramayanam Kilippattu" in link.get("aria-label","")]
     assert {link["data-book-action"] for link in malayalam}=={"open","find_english","find_hindi","listen"}
+    chandogya_links=[link for link in resources.links if "Chandogya Upanishad" in link.get("aria-label","")]
+    assert {link["data-book-action"] for link in chandogya_links}=={"english","find_text","find_hindi","listen"}
+    assert len(chandogya_links)==4 and library.count("data-library-moved-title")== (27 if "brahma-sutra" in ADDED else 26)
     kaivalya=[link for link in resources.links if "Kaivalya Upanishad" in link.get("aria-label","")]
     assert {link["data-book-action"] for link in kaivalya}=={"open","english","find_hindi","listen"}
 
 extra={b["id"]:b for b in books[4:]}
+from hooks.reader_corpus_chandogya import validate as validate_chandogya, WITNESS
+from hooks.reader_books import saved_passage_index, source_credit
+import copy
+chandogya=extra["chandogya-upanishad"]
+chandogya_raw=json.loads((ADDITIONS/"chandogya-upanishad.json").read_bytes())
+chandogya_edition=meta["chandogya-upanishad"]
+validate_chandogya(chandogya_raw,chandogya_edition,ADDITIONS)
+assert books[-1]["id"]=="chandogya-upanishad"
+old_saved=saved_passage_index(books[:-1]);new_saved=saved_passage_index(books)
+assert new_saved["routes"][:len(old_saved["routes"])]==old_saved["routes"]
+assert all(new_saved["passages"][k]==v for k,v in old_saved["passages"].items())
+assert (len(new_saved["routes"])-len(old_saved["routes"]),len(new_saved["passages"])-len(old_saved["passages"]))==(30,633)
+assert chandogya["language"]=="sa" and chandogya_edition["numberedPassages"]==631 and chandogya_edition["ancillaryUnits"]==2
+if "brahma-sutra" in ADDED:
+    from hooks.reader_translations import review_inventory
+    inventory=review_inventory(books)
+    assert sum(row["languages"].get("en",{}).get("reviewedPassages",0) for row in inventory["books"].values())==1566
+    new_languages=inventory["books"]["chandogya-upanishad"]["languages"]
+    assert len(new_languages)==10 and all(row=={"reviewedPassages":0,"missingPassages":633} for row in new_languages.values())
+assert [u["id"] for u in chandogya["chapters"][-1]["passages"][-2:]]==["chandogya-closing-invocation","chandogya-colophon"]
+chandogya_units={u["id"]:u["text"] for c in chandogya["chapters"] for u in c["passages"]}
+assert all(k in chandogya_units for k in ["chandogya-3-15-5","chandogya-4-7-1","chandogya-4-7-2"])
+assert chandogya_units["chandogya-2-3-1"].endswith("॥ ४ ॥") and chandogya_units["chandogya-6-6-5"].endswith("॥ ६ ॥")
+credit=source_credit(chandogya,lambda path: "../../"+path)
+assert all(x in credit for x in (chandogya_edition["sourceUrl"],chandogya_edition["licenseUrl"],WITNESS,"edition-sources-level50.json"))
+bad_cases=[]
+for field,value in (("language","sa-Latn"),("title","Wrong")):
+    bad=copy.deepcopy(chandogya_raw);bad[field]=value;bad_cases.append((bad,chandogya_edition))
+for change in (lambda units:units.pop(),lambda units:units[1].update(id=units[0]["id"]),lambda units:units[0].update(text=units[0]["text"]+" ")):
+    bad=copy.deepcopy(chandogya_raw);change(bad["chapters"][0]["passages"]);bad_cases.append((bad,chandogya_edition))
+for offset in (-1,-2):
+    bad=copy.deepcopy(chandogya_raw);bad["chapters"][-1]["passages"].pop(offset);bad_cases.append((bad,chandogya_edition))
+for field,value in (("credit",""),("licenseUrl","https://example.com"),("note",""),("sourceUrl","https://example.com"),("supplementary",[])):
+    bad=copy.deepcopy(chandogya_edition);bad[field]=value;bad_cases.append((chandogya_raw,bad))
+for bad_book,bad_edition in bad_cases:
+    try:
+        validate_chandogya(bad_book,bad_edition,ADDITIONS)
+    except ValueError:
+        continue
+    raise AssertionError("Chandogya tamper accepted")
+print("PASS Chandogya 633 original units / 30 routes, precise preserved IDs, mandatory CC BY-SA credit and 12 negative cases")
 from hooks.reader_books import embedded_sections
 sections=embedded_sections(books)
 assert [(s["start"],s["end"]) for s in sections]==[

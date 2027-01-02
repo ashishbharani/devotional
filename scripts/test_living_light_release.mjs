@@ -891,7 +891,7 @@ try {
       await libraryAction.click();
       await p.waitForURL(base+"library/");
       await p.locator('[data-hdc-library]').waitFor({state:'visible'});
-      assert.equal(await p.locator('.abp-book').count(),54,'canonical Library shelf inventory');
+      assert.equal(await p.locator('.abp-book').count(),53,'canonical Library shelf inventory');
       mkdirSync("work/visual-route-proof",{recursive:true});
       await p.screenshot({path:"work/visual-route-proof/library-"+width+"-"+mode+".png"});
       await p.goBack();
@@ -1012,7 +1012,7 @@ try {
         if(room==='library'){
           await p.waitForURL(base+room+'/');
           await p.locator('[data-hdc-library]').waitFor({state:'visible'});
-          assert.equal(await p.locator('.abp-book').count(),54);
+          assert.equal(await p.locator('.abp-book').count(),53);
         }else {
           await settledPanchangURL();
           assert(await p.locator('#abp-panchang-location-full').count());

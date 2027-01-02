@@ -239,6 +239,7 @@ try {
   ['sanatsujatiya-telang-1882','sanatsujatiya-telang-1882-c1-p149','en',3],
   ['maitri-upanishad-muller-1884','maitri-upanishad-muller-1884-p1-1','en',4],
   ['kena-upanishad-muller-1879','kena-upanishad-muller-1879-p1-1','en',9],
+  ['chandogya-upanishad','chandogya-1-1-1','sa',25],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -323,6 +324,21 @@ try {
      }
     }
    }
+   if(slug==='chandogya-upanishad'){
+    assert.equal(await credits.getByRole('link',{name:'CC BY-SA 4.0',exact:true}).getAttribute('href'),'https://creativecommons.org/licenses/by-sa/4.0/');
+    assert(await credits.getByRole('link',{name:'Pinned source revisions and contributor histories (JSON)'}).isVisible());
+    assert.equal(await p.locator('audio').count(),0);
+    for(let chapter=2;chapter<=8;chapter++){
+     assert((await p.goto(base+'reader/'+slug+'/chapter-'+chapter+'/')).ok());
+     assert(await p.locator('#chandogya-'+chapter+'-1-1').isVisible());
+     assert.equal(await p.locator('#chandogya-'+chapter+'-1-1 > .hdc-verse').getAttribute('lang'),'sa');
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     assert.equal(await p.locator('audio').count(),0);
+    }
+    assert((await p.goto(base+'reader/'+slug+'/chapter-8/part-3/')).ok());
+    assert(await p.locator('#chandogya-closing-invocation').isVisible());
+    assert(await p.locator('#chandogya-colophon').isVisible());
+   }
    if(slug==='hanuman-chalisa'&&width===390){
     await p.goto(base+'works/hanuman-chalisa/');
     await p.getByRole('link',{name:'Read the complete original Awadhi text'}).click();
@@ -354,7 +370,8 @@ try {
  assert((await readerHub.goto(base+'reader/')).ok());
  const brahmaHosted=await readerHub.locator('[data-reader-edition="brahma-sutra"]').count()===1;
  await readerHub.close();
- const expectedRetained=brahmaHosted?54:55;
+ const expectedRetained=brahmaHosted?53:54;
+ assert(!retained.includes('Chandogya Upanishad'));
  assert(!retained.includes("Adhyatma Ramayanam Kilippattu"));
  assert(!retained.includes("Kaivalya Upanishad"));
  assert(retained.includes("Atharva Veda"));
@@ -379,6 +396,11 @@ try {
  const movedCount=80-expectedRetained;
  assert.equal(await moved.locator('[data-library-moved-title]').count(),movedCount);
  assert.equal(await moved.getAttribute('open'),null);
+ await library.locator('#hdc-library-query').fill('Chandogya Upanishad');
+ assert.equal(await library.locator('.abp-book:visible').count(),0);
+ assert.equal(await moved.locator('[data-library-moved-title]:visible').count(),1);
+ assert.equal(await moved.getByRole('link',{name:'Read Chandogya Upanishad in Sacred Reader',exact:true}).evaluate(a=>a.href),base+'reader/chandogya-upanishad/');
+ await library.locator('[data-library-clear]').click();
  await library.locator('#hdc-library-query').fill('Nārāyaṇīya');
  assert.equal(await library.locator('.abp-book:visible').count(),0);
  assert.equal(await moved.locator('[data-library-moved-title]:visible').count(),1);
@@ -409,7 +431,7 @@ try {
   await library.goto(base+'reader/');
  }
  const resources=library.locator('[data-reader-library-resources]');
- assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?28:24);
+ assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?32:28);
  assert.ok(await resources.locator('[data-book-action]').evaluateAll(links=>links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getAttribute('aria-description').includes('Internet needed'))));
  for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
   assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);

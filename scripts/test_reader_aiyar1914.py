@@ -11,7 +11,9 @@ from hooks.reader_translations import review_inventory
 from hooks.reader_authentic_recordings import coverage_for_book
 from hooks.reader_source_explorer import explorer
 from hooks import generate
-all_books=load_books()
+current=load_books()
+assert len(current)==36 and current[-1]["id"]=="chandogya-upanishad"
+all_books=current[:-1]
 assert len(all_books)==35 and all_books[-1]["id"]==SLUG
 book=all_books[-1];directory=ROOT/"data/reader-additions"
 raw=json.loads((directory/(SLUG+".json")).read_bytes())
