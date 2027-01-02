@@ -166,6 +166,143 @@ try{
    await z.done();
   }
  }
+ // Native source/destination water registration. Compile the exact approved
+ // shader factory on a disposable local document; exclude activity, daylight
+ // micro-ripples, flames and clouds from these lower-shore alpha witnesses.
+ {
+  const z=await page("__water-registration-proof/");
+  await z.p.route(base+"__water-registration-proof/",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><meta charset=utf-8><title>Water registration proof</title>"}));
+  await z.start();
+  const source=readFileSync(resolve(build,"javascripts/hdc-home-hero-motion.js"),"utf8");
+  const first=source.indexOf(" function buildSceneTexture("),last=source.indexOf(" // Presentation and resource ownership",first);
+  assert(first>=0&&last>first,"exact source shader factory boundaries");
+  const result=await z.p.evaluate(async({factory,base})=>{
+   const buildSceneTexture=new Function("const tau=Math.PI*2;"+factory+";return buildSceneTexture;")();
+   const load=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=base+"assets/images/royal-home/"+name+"-960.webp";});
+   const [quiet,aarti]=await Promise.all(["quiet-ghat","evening-aarti"].map(load));
+   const result=[];
+   for(const [scene,points] of [
+     ["welcome",[[748,491],[773,507],[802,526],[821,539]]],
+     ["matched-quiet",[[754,489],[776,508],[789,526],[757,490]]],
+     ["aarti",[[760,490],[778,508],[789,525],[761,490]]]
+   ]){
+    const canvas=document.createElement("canvas");canvas.width=960;canvas.height=540;
+    const texture=buildSceneTexture(canvas,scene==="aarti"?aarti:quiet,scene,quiet);
+    if(!texture)throw Error("Water shader unavailable "+scene);
+    const gl=canvas.getContext("webgl"),alphas=[],open=[];
+    for(let i=0;i<points.length;i++){
+     if(!texture.draw(i,{grade:[.7,.8,.9],cloudGrade:[1,1,1],suppressSun:1,reflectionKeep:0,highDay:0,ritualActive:false,bathers:false,boats:false,puja:false,gatherProgress:0}))throw Error("Water draw failed "+scene);
+     const [x,y]=points[i],sample=new Uint8Array(4),deep=new Uint8Array(4);
+     // Probe points are at least .004 source UV inside the protected shore;
+     // before the correction they contributed alpha 57–137 to the overlay.
+     gl.readPixels(x,539-y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,sample);
+     gl.readPixels(910,539-410,1,1,gl.RGBA,gl.UNSIGNED_BYTE,deep);
+     if(gl.getError()!==gl.NO_ERROR)throw Error("Water readback error");
+     alphas.push(sample[3]);open.push(Array.from(deep));
+    }
+    result.push({scene,alphas,open});
+    texture.dispose();gl.getExtension("WEBGL_lose_context")?.loseContext();
+   }
+   return result;
+  },{factory:source.slice(first,last),base});
+  assert.equal(result.length,3);
+  for(const {scene,alphas,open} of result){
+   assert.equal(alphas.length,4);
+   assert(alphas.every(a=>a<=2),JSON.stringify({scene,alphas,reason:"protected source sample entered water overlay"}));
+   assert(open.every(r=>r[3]>=245)&&new Set(open.map(r=>r.slice(0,3).join(","))).size>=2,JSON.stringify({scene,open,reason:"deep water must remain visibly animated"}));
+  }
+  console.log("PASS native water source registration: 12 protected samples transparent; all three open-water motions preserved");
+  // Inspect the actual boat layer on the same shader, not a hand-drawn path:
+  // change only its final output in this disposable diagnostic document.
+  const factory=source.slice(first,last);
+  const output="gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(movement,max(cover,act.a)));";
+  assert.equal(factory.split(output).length,2,"exact matched-quiet output for isolated boat diagnostic");
+  const boatResult=await z.p.evaluate(async({factory,base})=>{
+   const buildSceneTexture=new Function("const tau=Math.PI*2;"+factory+";return buildSceneTexture;")();
+   const load=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=base+"assets/images/royal-home/"+name+"-960.webp";});
+   const [quiet,activity,noon]=await Promise.all(["quiet-ghat","ghat-activities","noon-ghat"].map(load));
+   const results=[];
+   for(const highDay of [0,1]){
+    const canvas=document.createElement("canvas");canvas.width=960;canvas.height=540;
+    const texture=buildSceneTexture(canvas,quiet,"matched-quiet",quiet,activity,null,noon);
+    if(!texture||!texture.noonReady||!texture.draw(0,{grade:[.7,.8,.9],cloudGrade:[1,1,1],suppressSun:1,reflectionKeep:0,highDay,ritualActive:false,bathers:false,boats:true,puja:false,gatherProgress:0}))throw Error("boat layer draw failed");
+    const gl=canvas.getContext("webgl"),read=points=>points.map(([x,y])=>{
+     const rgba=new Uint8Array(4);gl.readPixels(x,539-y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+     if(gl.getError()!==gl.NO_ERROR)throw Error("boat readback failed");
+     return Array.from(rgba);
+    });
+    // Each of three original boat footprints contains quiet-water witnesses
+    // with source RGB distance <.01 and subject witnesses with distance >.32.
+    results.push({highDay,background:read([[677,335],[861,374],[929,316]]),subject:read([[725,340],[849,369],[919,321]])});
+    texture.dispose();gl.getExtension("WEBGL_lose_context")?.loseContext();
+   }
+   return results;
+  },{factory:factory.replace(output,"gl_FragColor=vec4(act.rgb,act.a);"),base});
+  assert.equal(boatResult.length,2);
+  for(const {highDay,background,subject} of boatResult){
+   assert(background.every(r=>r[3]<=2),JSON.stringify({highDay,background,reason:"boat patch must not carry unrelated water"}));
+   assert(subject.every(r=>r[3]>=245),JSON.stringify({highDay,subject,reason:"painted boat subject must remain visible"}));
+  }
+  console.log("PASS native boat source matte: six background samples removed, six boat subject samples retained in daylight and dusk");
+  // Actual original artwork: independent gestures and a deep-night-only
+  // chromatic correction. Check framebuffer regions, not CSS animation names.
+  const refinement=await z.p.evaluate(async({factory,base})=>{
+   const buildSceneTexture=new Function("const tau=Math.PI*2;"+factory+";return buildSceneTexture;")();
+   const load=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=base+"assets/images/royal-home/"+name+"-960.webp";});
+   const [quiet,puja,noon]=await Promise.all(["quiet-ghat","ghat-puja","noon-ghat"].map(load));
+   const canvas=document.createElement("canvas");canvas.width=960;canvas.height=540;
+   const texture=buildSceneTexture(canvas,quiet,"matched-quiet-static",quiet,null,puja,noon);
+   if(!texture)throw Error("Refinement shader missing");
+   const gl=canvas.getContext("webgl"),state={grade:[.36,.47,.69],cloudGrade:[1,1,1],suppressSun:1,reflectionKeep:0,highDay:0,ritualActive:false,bathers:false,boats:false,puja:false,gatherProgress:0,nightSky:0};
+   function render(t,override){if(!texture.draw(t,{...state,...override}))throw Error("Refinement draw failed");const bytes=new Uint8Array(960*540*4);gl.readPixels(0,0,960,540,gl.RGBA,gl.UNSIGNED_BYTE,bytes);if(gl.getError()!==gl.NO_ERROR)throw Error("Refinement readback failed");return bytes;}
+   function changes(a,b,region){let changed=0,outside=0,warm=0,afterWarm=0;for(let y=0;y<540;y++)for(let x=0;x<960;x++){const i=((539-y)*960+x)*4;const d=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));if(d>1){changed++;if(!region(x,y))outside++;}if(x>=610&&x<895&&y>=120&&y<260){warm+=a[i]-a[i+2];afterWarm+=b[i]-b[i+2];}}return {changed,outside,warm,afterWarm};}
+   const before=render(0,{}),night=render(0,{nightSky:1});
+   const nightResult=changes(before,night,(x,y)=>x>=450&&y<=291);
+   const prayer={grade:[1.07,1.15,1.2],highDay:1,puja:true},original=render(0,prayer);
+   const motion=[2,4,6].map(t=>changes(original,render(t,prayer),(x,y)=>x>=105&&x<=450&&y>=210&&y<=410));
+   texture.dispose();gl.getExtension("WEBGL_lose_context")?.loseContext();
+   return {nightResult,motion};
+  },{factory,base});
+  assert(refinement.nightResult.changed>1000&&refinement.nightResult.outside===0&&refinement.nightResult.afterWarm<refinement.nightResult.warm,JSON.stringify(refinement));
+  assert(refinement.motion.every(r=>r.changed>100&&r.outside===0),JSON.stringify(refinement));
+  console.log("PASS native deep-night cloud colour and pinned independent devotional activity");
+  // A hard clip left visible rectangular cloud/fog boundaries on actual
+  // homepage previews. All weather must taper INSIDE the inspected zones,
+  // without escaping to the devotees, celestial corridor or protected boats.
+  const weather=await z.p.evaluate(async base=>{
+   const {paintSeasonLayer}=await import(base+"javascripts/hdc-seasonal-layer.mjs");
+   const {getHeroSeasonState}=await import(base+"assets/panchang/hero-season-state.mjs");
+   const location={latitude:28.61,longitude:77.21,timezone:"Asia/Kolkata"};
+   const dates=["2027-01-28","2027-04-01","2027-06-01","2027-08-01","2027-10-01","2027-12-01"];
+   const zones=[[.50,.075,.67,.25],[.89,.065,.975,.37],[.835,.805,.98,.955]],results=[];
+   for(const [w,h] of [[335,350],[421,440],[620,646]])for(const date of dates){
+    const state=getHeroSeasonState(new Date(date+"T12:00:00Z"),location);
+    const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    for(const t of [0,1.7,3.3,7.1,11.8]){
+     paintSeasonLayer(ctx,w,h,"welcome",state,t);const pixels=ctx.getImageData(0,0,w,h).data;
+     const edge=[0,0,0],interior=[0,0,0];let outside=0;
+     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const a=pixels[(y*w+x)*4+3];if(!a)continue;
+      const u=.5+(x+.5)/w*.48,v=.065+(y+.5)/h*.89;
+      const index=zones.findIndex(q=>u>=q[0]-.0008&&u<=q[2]+.0008&&v>=q[1]-.0013&&v<=q[3]+.0013);
+      if(index<0){outside=Math.max(outside,a);continue;}
+      const [x0,y0,x1,y1]=zones[index];
+      const d=Math.min((u-x0)*w/.48,(x1-u)*w/.48,(v-y0)*h/.89,(y1-v)*h/.89);
+      if(d<=1.5)edge[index]=Math.max(edge[index],a);else if(d>=4)interior[index]=Math.max(interior[index],a);
+     }
+     results.push({season:state.id,w,h,t,edge,interior,outside});
+    }
+   }return results;
+  },base);
+  assert.equal(weather.length,90);
+  assert.equal(new Set(weather.map(r=>r.season)).size,6);
+  for(const r of weather){assert(r.edge.every(a=>a<=2)&&r.outside===0&&r.interior.some(a=>a>0),JSON.stringify(r));}
+  assert(weather.filter(r=>r.season==="shishira").every(r=>r.interior[2]>0),"winter fog remains visible");
+  assert(weather.filter(r=>r.season==="varsha").every(r=>r.interior[0]>0&&r.interior[1]>0),"monsoon sky motion remains visible");
+  console.log("PASS 90 native seasonal boundary frames: feathered visible weather, no spill beyond approved regions");
+  await z.done();
+ }
  // Actual WebGL context loss and restoration: native art must remain visible
  // while resource handles are invalid. The recovered canvas must be a new,
  // successfully rendered generation, not the restored context's stale objects.

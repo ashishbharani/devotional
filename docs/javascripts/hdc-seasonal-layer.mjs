@@ -79,6 +79,18 @@ export function paintSeasonLayer(c,w,h,scene,state,t=0){
  // boat patches (source maximum y<.77) untouched.
  const sky=[[.50,.075,.67,.25],[.89,.065,.975,.37]],water=[.835,.805,.98,.955];
  const clipRect=([x0,y0,x1,y1])=>{c.beginPath();c.rect(w*x0,h*y0,w*(x1-x0),h*(y1-y0));c.clip();};
+ // Preserve the inspected safe rectangles as hard EXCLUSION boundaries,
+ // but taper the visible weather opacity to zero inside each boundary.
+ // Re-mask a padded zone after restoring the original hard clip. This
+ // also clears antialiased clip-edge residue; the padded zones are disjoint.
+ const featherZone=([x0,y0,x1,y1])=>{
+  c.save();clipRect([x0-3/w,y0-3/h,x1+3/w,y1+3/h]);c.globalCompositeOperation="destination-in";
+  c.translate(w*(x0+x1)/2,h*(y0+y1)/2);c.scale(w*(x1-x0)/2,h*(y1-y0)/2);
+  const g=c.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,"#000");g.addColorStop(.50,"#000");g.addColorStop(.75,rgba(0,0,0,.50));
+  g.addColorStop(.90,rgba(0,0,0,.06));g.addColorStop(.96,rgba(0,0,0,.01));g.addColorStop(1,"transparent");
+  c.fillStyle=g;c.fillRect(-1.3,-1.3,2.6,2.6);c.restore();
+ };
  for(const [j,zone] of sky.entries()){
   const [x0,y0,x1,y1]=zone;c.save();clipRect(zone);
   for(let k=0;k<3;k++){
@@ -94,12 +106,12 @@ export function paintSeasonLayer(c,w,h,scene,state,t=0){
     c.strokeStyle=g;c.lineWidth=.8;c.beginPath();c.moveTo(x,y);c.lineTo(x-len*(.18+.22*e.wind),y+len);c.stroke();
    }
   }
-  c.restore();
+  c.restore();featherZone(zone);
  }
  if(e.fog>0){
   c.save();clipRect(water);
   for(let j=0;j<4;j++)wisp(c,w*(.85+j*.035)+Math.sin(t*.9+j)*w*.025,h*(.845+j*.022),w*.10,.25,e.fog*.24,[223,235,239]);
-  c.restore();
+  c.restore();featherZone(water);
  }
  c.restore();
 }
