@@ -400,4 +400,116 @@ try {
       console.log('PASS malformed catalogue index: exact/full Find, hierarchy, header suggestions and A–Z preserve valid links, fence unsafe destinations and render category markup as literal text; external requests blocked.');
     } finally { await boundaryContext.close(); }
   }
+  // A–Z selection state uses the actual UI handlers and a held synthetic
+  // local index. No account, real catalogue mutation or audio/external fetch.
+  for(const width of [320,1440]){
+    const azContext=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+    const az=await azContext.newPage(),directory=base+'a-z/',indexURL=base+'assets/works-index.json';
+    const compact={places:[['categories/01-one/test/#work',1,'Fixture › Prayer','01']],langs:['Sanskrit'],forms:['Prayer'],
+      works:['A one','A two','A three','B one','B two','C one'].map((title,i)=>[title,0,0,0,'T2',0,'az-fixture-'+i])};
+    let hits=0,notify;
+    await azContext.addInitScript(indexURL=>{
+      const fetchOriginal=window.fetch.bind(window);
+      window.__azIndexConsumed=0;
+      window.fetch=async(...args)=>{
+        const response=await fetchOriginal(...args);
+        if(response.url===indexURL&&response.ok){
+          const json=response.json.bind(response);
+          response.json=async(...params)=>{
+            const result=await json(...params);window.__azIndexConsumed++;return result;
+          };
+        }
+        return response;
+      };
+    },indexURL);
+    await azContext.route('**/*',async route=>{
+      const url=route.request().url();
+      if(!url.startsWith(base)||/\.(?:mp3|ogg|wav|m4a)(?:[?#]|$)/i.test(url))return route.abort();
+      if(url===indexURL){
+        hits++;
+        if(!notify)return route.fulfill({status:503,body:'Unexpected duplicate index request'});
+        const pending=new Promise(resolve=>{const listener=notify;notify=undefined;listener(resolve);});
+        const response=await pending;
+        return route.fulfill({status:response.status,contentType:'application/json',json:response.data});
+      }
+      return route.continue();
+    });
+    const letter=l=>az.locator('.abp-directory [data-letter="'+l+'"]');
+    const rows=()=>az.locator('#abp-directory-results .abp-work-title').allTextContents();
+    const pressed=()=>az.locator('.abp-directory [aria-pressed="true"]').evaluateAll(nodes=>nodes.map(el=>el.dataset.letter));
+    const waitIndex=()=>new Promise((resolve,reject)=>{
+      assert.equal(notify,undefined,'one expected initial index request');
+      const timer=setTimeout(()=>{notify=undefined;reject(new Error('A–Z index request not observed'));},10000);
+      notify=release=>{clearTimeout(timer);resolve(release);};
+    });
+    // The waiter belongs only to the initial request, never a repeat. An
+    // unexpected duplicate is a failure, not another unobserved network call.
+    const expect=async(l,titles)=>{
+      await az.waitForFunction(({l,titles})=>{
+        const rows=[...document.querySelectorAll('#abp-directory-results .abp-work-title')].map(el=>el.textContent);
+        return location.search==='?letter='+l&&rows.length===titles.length&&rows.every((x,i)=>x===titles[i]);
+      },{l,titles});
+      assert.deepEqual(await rows(),titles);assert.deepEqual(await pressed(),[l]);
+      assert.equal(az.url(),directory+'?letter='+l);
+      const status=await az.locator('#abp-directory-status').innerText();
+      assert.match(status,new RegExp('^'+l+': '+titles.length+' '));
+      assert.ok(await az.locator('#abp-directory-more').isHidden());
+    };
+    const fresh=async()=>{notify=undefined;await az.goto(directory);await az.locator('.abp-directory[data-ready]').waitFor();};
+    const start=async(l)=>{const pending=waitIndex();await letter(l).press('Enter');return pending;};
+    const settle=async(release,data=compact,status=200)=>{
+      const before=await az.evaluate(()=>window.__azIndexConsumed);
+      const response=az.waitForResponse(res=>res.url()===indexURL);
+      release({status,data});const delivered=await response;await delivered.finished();
+      if(status===200)await az.waitForFunction(n=>window.__azIndexConsumed===n,before+1);
+      await az.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    };
+    try{
+      await fresh();
+      const prior=hits,held=await start('A');
+      await letter('B').press('Enter');
+      assert.deepEqual(await pressed(),['B']);
+      assert.deepEqual(await rows(),[]);
+      await settle(held);
+      await expect('B',['B one','B two']);
+      const historyLength=await az.evaluate(()=>history.length);
+      await letter('B').press('Enter');await expect('B',['B one','B two']);
+      assert.equal(await az.evaluate(()=>history.length),historyLength,'reselecting the same letter does not duplicate history');
+      assert.equal(hits,prior+1,'rapid cold letter changes share one index request');
+      // Cached selections can also be dispatched synchronously in one task.
+      await az.evaluate(()=>{document.querySelector('[data-letter="A"]').click();document.querySelector('[data-letter="C"]').click();});
+      await expect('C',['C one']);
+      assert.equal(hits,prior+1,'warm selection uses the same loaded index');
+      await az.goBack();await expect('B',['B one','B two']);
+      await az.goBack();await az.waitForFunction(()=>location.search===''&&!document.querySelector('.abp-directory [aria-pressed="true"]'));
+      assert.deepEqual(await rows(),[],'Back skips superseded A and restores the initial directory');
+
+      await fresh();
+      // Model a same-document history entry before a cold letter selection,
+      // then exercise actual browser Back while its index is in flight.
+      await az.evaluate(()=>history.pushState({},'',location.href));
+      const backHeld=await start('B');
+      await az.evaluate(()=>history.back());
+      await az.waitForFunction(()=>!document.querySelector('.abp-directory [aria-pressed="true"]'));
+      await settle(backHeld);
+      assert.equal(az.url(),directory);assert.deepEqual(await rows(),[]);assert.deepEqual(await pressed(),[]);
+      assert.ok(await az.locator('#abp-directory-more').isHidden());
+
+      for(const failure of [{status:503,data:{}},{status:200,data:{works:null}}]){
+        await fresh();const failed=await start('B');await settle(failed,failure.data,failure.status);
+        await az.waitForFunction(()=>document.querySelector('#abp-directory-status')?.textContent===window.abpI18n?.t('errorIndex'));
+        assert.deepEqual(await rows(),[]);assert.deepEqual(await pressed(),['B']);assert.equal(az.url(),directory);
+        const retry=await start('B');await settle(retry);await expect('B',['B one','B two']);
+      }
+
+      await fresh();const departed=await start('A');
+      // Material can change the URL before replacing the old document. Hold
+      // the old root in place to reproduce that exact route ownership race.
+      await az.evaluate(target=>history.pushState({},'',target),base+'find/');
+      await settle(departed);
+      assert.equal(az.url(),base+'find/','late A–Z index cannot write a letter into a different route');
+      assert.deepEqual(await rows(),[],'late response cannot repaint the departed directory');
+      console.log('PASS A–Z latest selection, warm/cold keyboard, Back, route ownership and error recovery at '+width+'px');
+    }finally{await azContext.close();}
+  }
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

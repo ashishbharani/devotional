@@ -38,6 +38,8 @@
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
 
+    const routePath = location.pathname;
+    const ownsRoute = () => root.isConnected && document.querySelector(".abp-directory") === root && location.pathname === routePath;
     const indexUrl = new URL(root.dataset.index, location.href);
     const siteRoot = new URL("../", indexUrl);
     const status = root.querySelector("#abp-directory-status");
@@ -46,28 +48,40 @@
     const buttons = [...root.querySelectorAll("[data-letter]")];
     const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
     let data = null;
+    let loading = null;
     let buckets = null;
     let selected = null;
+    let generation = 0;
+    let selectionState = "idle";
     let hits = [];
     let shown = 0;
 
     async function load() {
       if (data) return data;
-      status.textContent = t("loading");
-      const response = await fetch(indexUrl.href);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      data = await response.json();
-      return data;
+      if (!loading) {
+        loading = fetch(indexUrl.href).then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }).then(source => (data = source)).finally(() => { loading = null; });
+      }
+      return loading;
     }
 
     async function ensureBuckets() {
       if (buckets) return buckets;
       const source = await load();
-      buckets = Object.fromEntries([..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => [letter, []]));
-      buckets["#"] = [];
-      buckets.other = [];
-      source.works.forEach((work) => buckets[bucketFor(work[0])].push(work));
-      Object.values(buckets).forEach((items) => items.sort((a, b) => collator.compare(a[0], b[0])));
+      if (buckets) return buckets;
+      const grouped = Object.fromEntries([..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => [letter, []]));
+      grouped["#"] = [];
+      grouped.other = [];
+      try {
+        source.works.forEach((work) => grouped[bucketFor(work[0])].push(work));
+        Object.values(grouped).forEach((items) => items.sort((a, b) => collator.compare(a[0], b[0])));
+      } catch (error) {
+        data = null;
+        throw error;
+      }
+      buckets = grouped;
       return buckets;
     }
 
@@ -88,6 +102,9 @@
     }
 
     function updateStatus() {
+      if (!ownsRoute()) return;
+      if (selectionState === "loading") { status.textContent = t("loading"); return; }
+      if (selectionState === "error") { status.textContent = t("errorIndex"); return; }
       if (!selected) {
         status.textContent = t("chooseLetter");
         return;
@@ -100,6 +117,7 @@
     }
 
     function renderMore() {
+      if (!ownsRoute() || selectionState !== "ready") return;
       const next = hits.slice(shown, shown + BATCH());
       results.insertAdjacentHTML("beforeend", next.map((work, index) => row(work, shown + index + 1)).join(""));
       window.abpFavourites?.paintButtons(results);
@@ -110,35 +128,47 @@
     }
 
     async function select(letter, pushHistory = true) {
-      if (!validLetters.has(letter)) return;
+      if (!ownsRoute() || !validLetters.has(letter)) return;
+      const run = ++generation;
+      const current = () => ownsRoute() && generation === run;
       selected = letter;
+      selectionState = "loading";
+      hits = [];
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.letter === letter)));
       results.innerHTML = "";
       more.hidden = true;
       shown = 0;
+      updateStatus();
       try {
         const grouped = await ensureBuckets();
+        if (!current()) return;
         hits = grouped[letter];
+        selectionState = "ready";
         renderMore();
       } catch (error) {
+        if (!current()) return;
         hits = [];
-        status.textContent = t("errorIndex");
+        selectionState = "error";
+        updateStatus();
         return;
       }
-      if (pushHistory) {
+      if (pushHistory && current()) {
         const url = new URL(location.href);
         url.searchParams.set("letter", letter);
-        history.pushState({ abpLetter: letter }, "", url);
+        if (url.href !== location.href) history.pushState({ abpLetter: letter }, "", url);
       }
     }
 
     buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.letter)));
     more.addEventListener("click", renderMore);
     window.addEventListener("popstate", () => {
+      if (!ownsRoute()) return;
       const letter = new URLSearchParams(location.search).get("letter");
       if (letter && validLetters.has(letter)) select(letter, false);
       else {
+        generation++;
         selected = null;
+        selectionState = "idle";
         hits = [];
         shown = 0;
         results.innerHTML = "";
