@@ -109,7 +109,7 @@ def source_credit(book, relative):
     manifest = "edition-sources-round1.json" if book["id"] == "brahma-sutra" else "edition-sources.json"
     if book["id"] in {"atharvaveda-paippalada", "adhyatma-ramayanam-kilippattu"}:
         manifest = "edition-sources-level10.json"
-    if book["id"] in {"manache-shlok-1891", "chandogya-upanishad", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
+    if book["id"] in {"kaushitaki-upanishad", "manache-shlok-1891", "chandogya-upanishad", "kaivalya-upanishad", "narayana-upanishad", "shvetashvatara-upanishad", "paduka-panchaka", *HISTORICAL_ENGLISH}:
         manifest = "edition-sources-level50.json"
     license_url = entry["licenseUrl"]
     if not license_url.startswith("https://"):
@@ -169,7 +169,7 @@ def load_books():
                 or {"MIT": "HANUMAN-MIT.txt", "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "Public domain (historical Sanskrit text)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical English translation)": "https://creativecommons.org/publicdomain/mark/1.0/", "Public domain (historical Marathi text)": "https://creativecommons.org/publicdomain/mark/1.0/", "CC0 1.0 Universal": "https://creativecommons.org/publicdomain/zero/1.0/"}.get(edition["license"]) != edition["licenseUrl"]
                 or not re.fullmatch(r"[a-f0-9]{64}", edition["sourceSha256"])):
             raise ValueError("Unexpected Reader addition source metadata: " + slug)
-        if edition["license"] == "Public domain (historical Sanskrit text)" and slug not in {"kaivalya-upanishad", "paduka-panchaka"}:
+        if edition["license"] == "Public domain (historical Sanskrit text)" and slug not in {"kaivalya-upanishad", "paduka-panchaka", "kaushitaki-upanishad"}:
             raise ValueError("Unapproved historical print witness: " + slug)
         if edition["license"] == "Public domain (historical Marathi text)" and slug != "manache-shlok-1891":
             raise ValueError("Unapproved historical Marathi print witness: " + slug)
@@ -196,7 +196,9 @@ def load_books():
                 ids.append(passage["id"])
         if len(set(ids)) != len(ids):
             raise ValueError("Duplicate Reader addition passage IDs: " + slug)
-        if slug == "manache-shlok-1891":
+        if slug == "kaushitaki-upanishad":
+            from hooks.reader_corpus_kaushitaki1861 import validate
+        elif slug == "manache-shlok-1891":
             from hooks.reader_corpus_manache1891 import validate
         elif slug == "chandogya-upanishad":
             from hooks.reader_corpus_chandogya import validate
@@ -539,6 +541,10 @@ def contents(book):
         else:
             out.append(f'<p>Read all {count} numbered English translation passages as printed in {HISTORICAL_ENGLISH[book["id"]]}. '
                        'This is a separate historical edition, not a Sanskrit original or a parallel translation.</p>')
+    if book["id"] == "kaushitaki-upanishad":
+        out.append('<p>Read 50 numbered original Sanskrit passages, in four chapters, with four separate chapter colophons. <a href="../kaushitaki-upanishad-cowell-1861/">Read Cowell’s separate 1861 English translation</a>. No passage alignment is implied.</p>')
+    if book["id"] == "kaushitaki-upanishad-cowell-1861" and "kaushitaki-upanishad" in addition_metadata():
+        out.append('<p><a href="../kaushitaki-upanishad/">Read the separate 1861 Sanskrit root edition</a>. No passage alignment is implied.</p>')
     if book["id"] == "kaivalya-upanishad" and "kaivalya-upanishad-aiyar-1914" in addition_metadata():
         out.append('<p><a href="../kaivalya-upanishad-aiyar-1914/">Read Aiyar’s separate 1914 historical English translation</a>. No passage alignment is implied.</p>')
     if book["id"] == "maitri-upanishad-muller-1884":
@@ -1224,7 +1230,10 @@ def render(book, page, all_pages, meanings=None, *, page_index=None):
             next_link = f' · <a href="#{next_id}">Next passage</a>'
         from hooks.reader_corpus_level10 import passage_credit
         source = passage_credit(book, passage)
-        if book["id"] == "manache-shlok-1891":
+        if book["id"] == "kaushitaki-upanishad":
+            from hooks.reader_corpus_kaushitaki1861 import passage_credit as print_credit
+            source += print_credit(book, passage)
+        elif book["id"] == "manache-shlok-1891":
             from hooks.reader_corpus_manache1891 import passage_credit as print_credit
             source += print_credit(book, passage)
         elif book["id"] == "kaivalya-upanishad":

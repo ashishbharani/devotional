@@ -46,6 +46,7 @@ ADDED["kena-upanishad-muller-1879"] = [9,5,12,9]
 ADDED["kaivalya-upanishad-aiyar-1914"] = [5]
 ADDED["chandogya-upanishad"] = [104,82,95,79,89,69,51,64]
 ADDED["manache-shlok-1891"] = [13]*15+[10]
+ADDED["kaushitaki-upanishad"] = [7,15,8,20]
 site = Path(os.environ.get("HDC_SITE_DIR", ROOT/"site"))
 mode = sys.argv[1] if len(sys.argv)>1 else "source"
 enabled = additions_enabled()
@@ -70,7 +71,7 @@ for book in books[4:]:
     assert hashlib.sha256((ADDITIONS/(slug+".json")).read_bytes()).hexdigest()==edition["sha256"]
     if mode == "enabled":
         manifest = "edition-sources-round1.json" if slug=="brahma-sutra" else "edition-sources-level10.json" if slug in {"atharvaveda-paippalada","adhyatma-ramayanam-kilippattu"} else "edition-sources.json"
-        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"}: manifest="edition-sources-level50.json"
+        if slug in {"kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"}: manifest="edition-sources-level50.json"
         for name in [slug+".json",manifest,"HANUMAN-MIT.txt", *(item["file"] for item in edition.get("supplementary", []))]:
             assert (site/"assets/reader-books"/name).read_bytes()==(ADDITIONS/name).read_bytes()
     for path,_,body in all_pages:
@@ -99,7 +100,7 @@ for book in books[4:]:
             if mode=="enabled":
                 assert ('id="'+verse["id"]+'"') in rendered
                 assert hashlib.sha256(verse["text"].encode()).hexdigest() in rendered
-assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5 + 633 + 205
+assert len(anchors) == (3805 if "brahma-sutra" in ADDED else 3260) + 7828 + 1643 + 26 + 9 + 130 + 7 + 49 + 113 + 49 + 72 + 35 + 5 + 633 + 205 + 50
 if mode == "enabled":
     import re
     from html.parser import HTMLParser
@@ -132,7 +133,7 @@ if mode == "enabled":
             assert heading.endswith(f" · {count} {'title' if count == 1 else 'titles'}")
             assert " · Original entries " in heading
             assert f'<a href="#{number}">{heading}</a>' in library
-    assert library.count('<div class="abp-book">') == (53 if "brahma-sutra" in ADDED else 54)
+    assert library.count('<div class="abp-book">') == (52 if "brahma-sutra" in ADDED else 53)
     class ExternalResources(HTMLParser):
         def __init__(self, text):
             super().__init__(); self.depth=0; self.links=[]; self.feed(text)
@@ -143,12 +144,12 @@ if mode == "enabled":
         def handle_endtag(self, tag):
             if self.depth and tag=="details": self.depth-=1
     resources=ExternalResources((site/"reader/index.html").read_text())
-    assert len(resources.links)==(32 if "brahma-sutra" in ADDED else 28)
+    assert len(resources.links)==(36 if "brahma-sutra" in ADDED else 32)
     malayalam=[link for link in resources.links if "Adhyatma Ramayanam Kilippattu" in link.get("aria-label","")]
     assert {link["data-book-action"] for link in malayalam}=={"open","find_english","find_hindi","listen"}
     chandogya_links=[link for link in resources.links if "Chandogya Upanishad" in link.get("aria-label","")]
     assert {link["data-book-action"] for link in chandogya_links}=={"english","find_text","find_hindi","listen"}
-    assert len(chandogya_links)==4 and library.count("data-library-moved-title")== (27 if "brahma-sutra" in ADDED else 26)
+    assert len(chandogya_links)==4 and library.count("data-library-moved-title")== (28 if "brahma-sutra" in ADDED else 27)
     kaivalya=[link for link in resources.links if "Kaivalya Upanishad" in link.get("aria-label","")]
     assert {link["data-book-action"] for link in kaivalya}=={"open","english","find_hindi","listen"}
 
@@ -160,8 +161,8 @@ chandogya=extra["chandogya-upanishad"]
 chandogya_raw=json.loads((ADDITIONS/"chandogya-upanishad.json").read_bytes())
 chandogya_edition=meta["chandogya-upanishad"]
 validate_chandogya(chandogya_raw,chandogya_edition,ADDITIONS)
-assert [b["id"] for b in books[-2:]]==["chandogya-upanishad","manache-shlok-1891"]
-old_saved=saved_passage_index(books[:-2]);new_saved=saved_passage_index(books[:-1])
+assert [b["id"] for b in books[-3:]]==["chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"]
+old_saved=saved_passage_index(books[:-3]);new_saved=saved_passage_index(books[:-2])
 assert new_saved["routes"][:len(old_saved["routes"])]==old_saved["routes"]
 assert all(new_saved["passages"][k]==v for k,v in old_saved["passages"].items())
 assert (len(new_saved["routes"])-len(old_saved["routes"]),len(new_saved["passages"])-len(old_saved["passages"]))==(30,633)
@@ -201,7 +202,7 @@ historic_raw=json.loads((ADDITIONS/"manache-shlok-1891.json").read_bytes())
 historic_edition=meta["manache-shlok-1891"]
 validate_manache1891(historic_raw,historic_edition,ADDITIONS)
 assert historic["language"]=="mr" and len(historic["chapters"])==16
-old_index=saved_passage_index(books[:-1]);new_index=saved_passage_index(books)
+old_index=saved_passage_index(books[:-2]);new_index=saved_passage_index(books[:-1])
 assert new_index["routes"][:len(old_index["routes"])]==old_index["routes"]
 assert all(new_index["passages"][k]==v for k,v in old_index["passages"].items())
 assert (len(new_index["routes"])-len(old_index["routes"]),len(new_index["passages"])-len(old_index["passages"]))==(16,205)
@@ -232,6 +233,49 @@ for field,value in (("licenseUrl","https://example.com"),("note",""),("supplemen
     except ValueError:pass
     else:raise AssertionError("Marathi edition metadata mutation accepted")
 print("PASS separate 1891 Marathi historical edition: 205 source verses, 16 routes, original IDs preserved, documented variant, no new audio or translation, 11 negative cases")
+from hooks.reader_corpus_kaushitaki1861 import validate as validate_kaushitaki, WITNESS as KAUSHITAKI_WITNESS, VARIANTS, passage_credit as kaushitaki_credit
+kaushitaki=extra["kaushitaki-upanishad"]
+kaushitaki_raw=json.loads((ADDITIONS/"kaushitaki-upanishad.json").read_bytes())
+kaushitaki_edition=meta["kaushitaki-upanishad"]
+validate_kaushitaki(kaushitaki_raw,kaushitaki_edition,ADDITIONS)
+assert kaushitaki["language"]=="sa" and [len(c["passages"]) for c in kaushitaki["chapters"]]==[7,15,8,20]
+assert all(c["closingNote"].endswith("॥") for c in kaushitaki["chapters"])
+old_index=saved_passage_index(books[:-1]);new_index=saved_passage_index(books)
+assert new_index["routes"][:len(old_index["routes"])]==old_index["routes"]
+assert all(new_index["passages"][k]==v for k,v in old_index["passages"].items())
+assert (len(new_index["routes"])-len(old_index["routes"]),len(new_index["passages"])-len(old_index["passages"]))==(4,50)
+assert len([p for c in extra["kaushitaki-upanishad-cowell-1861"]["chapters"] for p in c["passages"]])==49
+for (c,n),reading in VARIANTS.items():
+    v=kaushitaki["chapters"][c-1]["passages"][n-1]
+    assert reading in v["text"] and reading in kaushitaki_credit(kaushitaki,v)
+    assert "in.ernet.dli.2015.487077" in kaushitaki_credit(kaushitaki,v)
+assert all(x in source_credit(kaushitaki,lambda path:"../../"+path) for x in (KAUSHITAKI_WITNESS,kaushitaki_edition["sourceUrl"],kaushitaki_edition["licenseUrl"],"edition-sources-level50.json"))
+if "brahma-sutra" in ADDED:
+    assert len(inventory["books"]["kaushitaki-upanishad"]["languages"])==10
+    assert all(row=={"reviewedPassages":0,"missingPassages":50} for row in inventory["books"]["kaushitaki-upanishad"]["languages"].values())
+if mode=="enabled":
+    assert '<h3>Kaushitaki Upanishad</h3>' not in library
+    assert library.count('aria-label="Read Kaushitaki Upanishad in Sacred Reader"')==1
+    assert 'href="../reader/kaushitaki-upanishad-cowell-1861/"' in library
+    assert {link["data-book-action"] for link in resources.links if "Kaushitaki Upanishad" in link.get("aria-label","")}=={"english","find_hindi","find_text","listen"}
+for mutate in (
+    lambda d:d.update(language="en"),
+    lambda d:d.update(title="Wrong"),
+    lambda d:d["chapters"][0]["passages"].pop(),
+    lambda d:d["chapters"][1]["passages"][3].update(text="altered"),
+    lambda d:d["chapters"][3].update(closingNote="altered"),
+    lambda d:d["chapters"][1]["passages"][0].update(id="kaushitaki-upanishad-1861-1-1"),
+):
+    bad=copy.deepcopy(kaushitaki_raw); mutate(bad)
+    try:validate_kaushitaki(bad,kaushitaki_edition,ADDITIONS)
+    except ValueError:pass
+    else:raise AssertionError("Kaushitaki text mutation accepted")
+for field,value in (("licenseUrl","https://example.invalid/"),("note",""),("supplementary",[]),("sourceUrl","https://example.invalid/"),("sourceSha256","0"*64),("numberedPassages",49)):
+    bad=copy.deepcopy(kaushitaki_edition);bad[field]=value
+    try:validate_kaushitaki(copy.deepcopy(kaushitaki_raw),bad,ADDITIONS)
+    except ValueError:pass
+    else:raise AssertionError("Kaushitaki metadata mutation accepted")
+print("PASS Kaushitaki original: 50 source passages, 4 routes, 4 colophons, English 49 retained, 3 documented variants, 12 negative mutations")
 from hooks.reader_books import embedded_sections
 sections=embedded_sections(books)
 assert [(s["start"],s["end"]) for s in sections]==[

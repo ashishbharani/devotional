@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from hooks.reader_authentic_recordings import coverage_for_book, coverage_summary, coverage_badge, coverage_panel
 from hooks.reader_single_verse_audio import RECORDINGS, recording_control
 
-BOOK_IDS = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana","hanuman-chalisa","ashtavakra-gita","patanjali-yoga-sutras","katha-upanishad","isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad","prashna-upanishad","taittiriya-upanishad","tiruppavai","manache-shlok","gunamala","yamuna-catuhshloki","yamuna-stotraratna","hatha-yoga-pradipika","devi-mahatmya","yajnavalkya-smriti","brahma-sutra","atharvaveda-paippalada","adhyatma-ramayanam-kilippattu","kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891"]
+BOOK_IDS = ["bhagavad-gita","ramcharitmanas","mahabharata","valmiki-ramayana","hanuman-chalisa","ashtavakra-gita","patanjali-yoga-sutras","katha-upanishad","isha-upanishad","kena-upanishad","mundaka-upanishad","aitareya-upanishad","prashna-upanishad","taittiriya-upanishad","tiruppavai","manache-shlok","gunamala","yamuna-catuhshloki","yamuna-stotraratna","hatha-yoga-pradipika","devi-mahatmya","yajnavalkya-smriti","brahma-sutra","atharvaveda-paippalada","adhyatma-ramayanam-kilippattu","kaivalya-upanishad","narayana-upanishad","shvetashvatara-upanishad","paduka-panchaka","kaushitaki-upanishad-cowell-1861","shvetashvatara-upanishad-muller-1884","sanatsujatiya-telang-1882","maitri-upanishad-muller-1884","kena-upanishad-muller-1879","kaivalya-upanishad-aiyar-1914","chandogya-upanishad","manache-shlok-1891","kaushitaki-upanishad"]
 
 # Existing published source identities, not newly qualified recordings.
 # Git blob IDs and sizes bind the committed entries; no audio payload is read,
@@ -50,6 +50,8 @@ class AuthenticCoverageTests(unittest.TestCase):
             self.assertEqual(rows["chandogya-upanishad"]["links"], [])
             self.assertEqual(rows["manache-shlok-1891"]["state"], "unavailable")
             self.assertEqual(rows["manache-shlok-1891"]["links"], [])
+            self.assertEqual(rows["kaushitaki-upanishad"]["state"], "unavailable")
+            self.assertEqual(rows["kaushitaki-upanishad"]["links"], [])
             self.assertEqual(rows["narayana-upanishad"]["state"], "unavailable")
             self.assertEqual(rows["narayana-upanishad"]["links"], [])
             self.assertEqual(rows["shvetashvatara-upanishad"]["state"], "unavailable")

@@ -83,7 +83,7 @@ try {
    await query.fill("");
    const relatedCards=p.locator(".abp-book:visible");
    assert.ok(await relatedCards.getByRole("heading",{name:"Markandeya Purana",exact:true}).count());
-   assert.ok(await relatedCards.getByRole("heading",{name:"Kaushitaki Upanishad",exact:true}).count());
+   assert.equal(await relatedCards.getByRole("heading",{name:"Kaushitaki Upanishad",exact:true}).count(),0,"Complete original now has one moved-title row");
    const muller=relatedCards.filter({has:p.getByRole("heading",{name:"Shvetashvatara Upanishad",exact:true})});
    const mullerLink=muller.getByRole("link",{name:"Read Müller’s 1884 English translation in Sacred Reader",exact:true});
    assert.equal(await mullerLink.count(),1,"New historical edition is discoverable under separate Reader texts");
@@ -117,7 +117,8 @@ try {
     ["Sanatsujatiya","mahabharata/chapter-704/","sanatsujatiya-telang-1882/",["SANATSUJATIYA TELANG 1882"]],
     ["Kaivalya Upanishad","kaivalya-upanishad/","kaivalya-upanishad-aiyar-1914/",["KĀIVALYA AIYAR 1914"]],
     ["Kena Upanishad","kena-upanishad/","kena-upanishad-muller-1879/",["KENA MULLER 1879","Kena Müller 1879"]],
-    ["Manache Shlok","manache-shlok/","manache-shlok-1891/",["Manache Shlok 1891"]]
+    ["Manache Shlok","manache-shlok/","manache-shlok-1891/",["Manache Shlok 1891"]],
+    ["Kaushitaki Upanishad","kaushitaki-upanishad/","kaushitaki-upanishad-cowell-1861/",["Kaushitaki Cowell 1861"]]
    ];
    for(const [title,original,related,queries] of cases){
     for(const term of [title,...queries]){
@@ -242,6 +243,7 @@ try {
   ['kena-upanishad-muller-1879','kena-upanishad-muller-1879-p1-1','en',9],
   ['chandogya-upanishad','chandogya-1-1-1','sa',25],
   ['manache-shlok-1891','manache-shlok-1891-1','mr',13],
+  ['kaushitaki-upanishad','kaushitaki-upanishad-1861-1-1','sa',7],
  ];
  const route=p=>p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  for (const width of [320,390,1440]) {
@@ -341,6 +343,23 @@ try {
     assert(await p.locator('#chandogya-closing-invocation').isVisible());
     assert(await p.locator('#chandogya-colophon').isVisible());
    }
+   if(slug==='kaushitaki-upanishad'){
+    assert.equal(await credits.getByRole('link',{name:'Public domain (historical Sanskrit text)',exact:true}).getAttribute('href'),'https://creativecommons.org/publicdomain/mark/1.0/');
+    assert(await credits.getByRole('link',{name:'Historical print source locators and variant references (JSON)'}).isVisible());
+    for(const [chapter,n] of [[1,7],[2,15],[3,8],[4,20]]){
+     assert((await p.goto(base+'reader/'+slug+'/chapter-'+chapter+'/')).ok());
+     assert.equal(await p.locator('[data-reader-passage]').count(),n);
+     assert.equal(await p.locator('article[data-reader-passage] > p.hdc-verse[lang="sa"]').count(),n);
+     assert.equal(await p.locator('[data-reader-passage-source]').count(),n);
+     assert.equal(await p.locator('audio').count(),0);
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     if(chapter===2){
+      assert.match(await p.locator('#kaushitaki-upanishad-1861-2-4 [data-reader-passage-source]').textContent(),/वातादा/);
+      assert.match(await p.locator('#kaushitaki-upanishad-1861-2-11 [data-reader-passage-source]').textContent(),/ऋजीषि|नृजीषि/);
+     }
+     if(chapter===4) assert.match(await p.locator('#kaushitaki-upanishad-1861-4-20 [data-reader-passage-source]').textContent(),/पर्यैतथो/);
+    }
+   }
    if(slug==='manache-shlok-1891'){
     assert.equal(await credits.getByRole('link',{name:'Public domain (historical Marathi text)',exact:true}).getAttribute('href'),'https://creativecommons.org/publicdomain/mark/1.0/');
     assert(await credits.getByRole('link',{name:'Historical print source locators and variant references (JSON)'}).isVisible());
@@ -384,8 +403,9 @@ try {
  assert((await readerHub.goto(base+'reader/')).ok());
  const brahmaHosted=await readerHub.locator('[data-reader-edition="brahma-sutra"]').count()===1;
  await readerHub.close();
- const expectedRetained=brahmaHosted?53:54;
+ const expectedRetained=brahmaHosted?52:53;
  assert(!retained.includes('Chandogya Upanishad'));
+ assert(!retained.includes('Kaushitaki Upanishad'));
  assert(!retained.includes("Adhyatma Ramayanam Kilippattu"));
  assert(!retained.includes("Kaivalya Upanishad"));
  assert(retained.includes("Atharva Veda"));
@@ -445,7 +465,7 @@ try {
   await library.goto(base+'reader/');
  }
  const resources=library.locator('[data-reader-library-resources]');
- assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?32:28);
+ assert.equal(await resources.locator('[data-book-action]').count(),brahmaHosted?36:32);
  assert.ok(await resources.locator('[data-book-action]').evaluateAll(links=>links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getAttribute('aria-description').includes('Internet needed'))));
  for(const slug of ['bhagavad-gita','hanuman-chalisa','gunamala','mahabharata','valmiki-ramayana','ramcharitmanas','hatha-yoga-pradipika','devi-mahatmya'])
   assert.equal(await library.locator('[data-reader-edition="'+slug+'"]').count(),1);
