@@ -1,4 +1,4 @@
-name: Phase 03 Reader first-paint timing diagnosis
+name: Phase 03 exact no-JS Reader cold-sequence witness
 on:
   push:
     branches: [dhc-20270102-phase03-cross-engine]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        engine: [firefox, webkit]
     env:
       ENGINE: ${{ matrix.engine }}
     steps:
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout: |
             /package.json
             /pnpm-lock.yaml
-            /scripts/diagnose_phase03_reader_timing.mjs
+            /scripts/diagnose_phase03_reader_cold.mjs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
@@ -32,5 +32,5 @@ jobs:
           version: 11.19.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec playwright install --with-deps "$ENGINE"
-      - name: Read-only first-paint vs settled Reader layout diagnosis
-        run: node scripts/diagnose_phase03_reader_timing.mjs
+      - name: Exact original no-JS sequence with failure geometry
+        run: node scripts/diagnose_phase03_reader_cold.mjs
