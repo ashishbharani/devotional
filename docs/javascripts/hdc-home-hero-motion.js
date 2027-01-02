@@ -115,9 +115,11 @@
    ${homeColor}
    ${homeCloudMotion}
    float registeredRiverMask(vec2 p){
-    float shore=.515+max(0.,p.y-.605)*.83;
-    return smoothstep(.609,.641,p.y)*smoothstep(shore,shore+.026,p.x)
-         *(1.-smoothstep(.973,1.,p.x));
+    float farBank=mix(.690,.515,smoothstep(.555,.605,p.y));
+    float shore=farBank+max(0.,p.y-.605)*.83;
+    return smoothstep(.558,.584,p.y)*smoothstep(shore,shore+.026,p.x)
+         *smoothstep(.035,.065,length(vec2(p.x-.854,(p.y-.594)*.65)))
+         *(1.-smoothstep(.988,1.,p.x));
    }
    void main(){
     float x=uv.x,y=1.-uv.y;
@@ -131,7 +133,8 @@
             +(.002+.003*depth)*sin(y*122.+x*8.-phase*5.)
             +.0025*sin(x*11.+y*29.+phase*2.);
     float dy=(.0013+.0014*depth)*sin(y*58.+x*16.-phase*3.);
-    vec2 riverUV=clamp(vec2(x+dx,uv.y+dy),.001,.999);
+    float scaleWave=mix(.22,1.,smoothstep(.558,.635,y))*smoothstep(.001,.045,1.-x);
+    vec2 riverUV=clamp(vec2(x+dx*scaleWave,uv.y+dy*scaleWave),.001,.999);
     mask*=registeredRiverMask(vec2(riverUV.x,1.-riverUV.y));
     vec3 river=homePixel(riverUV);
     vec3 cloud=homeCloudSample(uv);
@@ -191,9 +194,13 @@
     // pixels. This prevents shore and stationary boat pixels bleeding into
     // ripples, without altering the artwork or deep-water displacement.
     float registeredMatchedWaterMask(vec2 p,float shoreStart,float boatGuard){
-      float shore=mix(shoreStart,.81,smoothstep(.61,1.,p.y));
-      return smoothstep(.605,.638,p.y)*smoothstep(shore,shore+.035,p.x)
-          *smoothstep(boatGuard,.065,length(vec2(p.x-.854,(p.y-.594)*.65)));
+      // Extend the moving water up to the distant waterline while
+      // following the bank; the original foreground shoreline is unchanged.
+      float farBank=mix(.690,shoreStart,smoothstep(.555,.605,p.y));
+      float shore=mix(farBank,.81,smoothstep(.61,1.,p.y));
+      return smoothstep(.558,.584,p.y)*smoothstep(shore,shore+.035,p.x)
+          *smoothstep(boatGuard,.065,length(vec2(p.x-.854,(p.y-.594)*.65)))
+          *(1.-smoothstep(.988,1.,p.x));
     }
     float activityMask(vec2 p,vec2 center,vec2 size){
       return 1.-smoothstep(.72,1.18,length((p-center)/size));
@@ -424,7 +431,8 @@
       float micro=sin(y*(170.-38.*depth)+x*24.-phase*7.)
           *.65+sin(y*(239.-51.*depth)-x*17.+phase*9.)*.35;
       float du=daylightRipples*micro*(.0008+.0014*depth);
-      vec2 riverUV=clamp(vec2(x+dx+du,uv.y+dy-du*.18),.001,.999);
+      float scaleWave=mix(.22,1.,smoothstep(.558,.635,y))*smoothstep(.001,.045,1.-x);
+      vec2 riverUV=clamp(vec2(x+(dx+du)*scaleWave,uv.y+(dy-du*.18)*scaleWave),.001,.999);
       mask*=registeredMatchedWaterMask(vec2(riverUV.x,1.-riverUV.y),.57,.035);
       vec3 river=aartiBase(riverUV);
       // Moderate only existing source luminance, preserving hue and dark
@@ -457,6 +465,38 @@
     ${aartiColor}
      ${homeCloudMotion}
     float nearLamp(vec2 p,vec2 loc,float r){return 1.-smoothstep(r*.4,r,length((p-loc)*vec2(1.,.563)));}
+    // Smooth, periodic advected value noise. The y cells repeat after one
+    // independent activity clock, so billows travel up rather than pulsing
+    // in place at the loop boundary. No opaque particle circles or slabs.
+    float smokeHash(vec2 p){p=mod(p,vec2(31.,24.));return fract(sin(dot(p,vec2(12.9898,4.1414)))*431.37);}
+    float smokeNoise(vec2 p){
+      vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(smokeHash(i),smokeHash(i+vec2(1.,0.)),f.x),mix(smokeHash(i+vec2(0.,1.)),smokeHash(i+vec2(1.,1.)),f.x),f.y);
+    }
+    float aartiPlume(vec2 p,vec2 lamp,float len,float width,float seed){
+      float h=(lamp.y-p.y)/len;
+      if(h<=.015||h>=1.12)return 0.;
+      float advance=activityPhase/6.2831853*24.;
+      float sway=.012*h+width*.34*sin(activityPhase*2.+h*6.+seed);
+      float spread=width*mix(.18,1.20,smoothstep(0.,1.,h));
+      float u=(p.x-lamp.x-sway)/spread;
+      if(abs(u)>=2.)return 0.;
+      float edge=exp(-2.4*u*u)*smoothstep(.015,.18,h)*(1.-smoothstep(.57,1.12,h));
+      float billow=.62*smokeNoise(vec2(u*1.8+seed,h*4.2-advance))+.38*smokeNoise(vec2(u*3.7+seed*1.8,h*8.4-advance*2.));
+      return edge*(.25+.75*smoothstep(.20,.85,billow));
+    }
+    vec4 applyAartiSmoke(vec4 underneath,vec2 p){
+      if(ritualActive<.5)return underneath;
+      // Only corridors above the actual four painted brass lamp groups.
+      // Smoke is translucent atmospheric light; humans/stone are not warped.
+      float amount=max(max(aartiPlume(p,vec2(.397,.430),.125,.027,.7),aartiPlume(p,vec2(.468,.480),.100,.020,4.2)),
+                       max(aartiPlume(p,vec2(.502,.507),.088,.016,9.1),aartiPlume(p,vec2(.551,.536),.072,.013,15.5)));
+      float smoke=.24*amount;
+      if(smoke<=.0001)return underneath;
+      vec3 tint=mix(vec3(.59,.64,.70),vec3(.74,.67,.55),smoothstep(.39,.54,p.y)*.55);
+      float alpha=smoke+underneath.a*(1.-smoke);
+      return vec4((tint*smoke+underneath.rgb*underneath.a*(1.-smoke))/max(alpha,.0001),alpha);
+    }
     // Small, coordinated ritual arcs: source-registered actual forearms,
     // hands and lamps pivot together around the painted elbow. The bodies,
     // visitors and architecture never enter the displacement field.
@@ -479,7 +519,8 @@
       float depth=smoothstep(.61,1.,y);
       float dx=(.006+.010*depth)*sin(y*68.-phase*3.)+(.002+.003*depth)*sin(y*122.+x*8.-phase*5.);
       float dy=(.0013+.0014*depth)*sin(y*58.+x*16.-phase*3.);
-      vec2 riverUV=clamp(vec2(x+dx,uv.y+dy),.001,.999);
+      float scaleWave=mix(.22,1.,smoothstep(.558,.635,y))*smoothstep(.001,.045,1.-x);
+    vec2 riverUV=clamp(vec2(x+dx*scaleWave,uv.y+dy*scaleWave),.001,.999);
       mask*=registeredMatchedWaterMask(vec2(riverUV.x,1.-riverUV.y),.60,.032);
       vec3 river=aartiBase(riverUV);
       vec2 p=vec2(x,y);
@@ -509,6 +550,7 @@
        float movement=max(max(mask,moving),cloud.z);
        if(cover>0.||act.a>0.)scene=mix(aartiBase(uv),scene,movement);
        gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(movement,max(cover,act.a)));
+       gl_FragColor=applyAartiSmoke(gl_FragColor,p);
     }`;
   const skySource=`
    precision mediump float;
@@ -1114,6 +1156,50 @@
   const showMoon=state.moonAbove&&(!state.sunAbove||separation<115);
   return {sun,moon,showMoon,horizon:home?.515:.255};
  }
+ // A restrained illustrative star field in genuinely dark sky. Separate
+ // from the moving cloud shader and from the calculated Sun/Moon. Reject
+ // source-cloud pixels across the full possible horizontal cloud drift.
+ function homeStarPoints(record,source){
+  if(record.starSource===source)return record.starPoints||[];
+  record.starSource=source;record.starPoints=[];
+  if(!source?.naturalWidth)return record.starPoints;
+  try{
+   const sample=document.createElement("canvas");sample.width=192;sample.height=108;
+   const c=sample.getContext("2d",{willReadFrequently:true});if(!c)return record.starPoints;
+   c.drawImage(source,0,0,192,108);const px=c.getImageData(0,0,192,108).data;
+   const rand=i=>{let v=Math.imul(i+1,0x9e3779b1);v=Math.imul(v^(v>>>16),0x85ebca6b);return ((v^(v>>>13))>>>0)/4294967296;};
+   for(let i=0;i<78;i++){
+    const x=.570+.405*rand(4*i),y=.018+.255*rand(4*i+1);
+    let sky=1;
+    for(const offset of [-.038,-.019,0,.019,.038]){
+     const ix=Math.max(0,Math.min(191,Math.round((x+offset)*191))),iy=Math.round(y*107),k=(iy*192+ix)*4;
+     // The original blue open sky is eligible, not warm/grey clouds.
+     const clear=Math.max(0,Math.min(1,(px[k+2]-px[k]-15)/48));
+     sky=Math.min(sky,clear);
+    }
+    if(sky<.32)continue;
+    record.starPoints.push({x,y,opacity:sky*(.26+.62*rand(4*i+2)),size:.42+.66*Math.pow(rand(4*i+3),4)});
+   }
+  }catch{} // no network or replacement art if source readback is unavailable
+  return record.starPoints;
+ }
+ function drawHomeStars(ctx,record,source,state,pos,cw,ch){
+  if(record.scene!=="welcome"||record.gradeCanvas?.hidden||state.sunAbove)return 0;
+  // Nautical twilight starts the fade; no stars painted in daylight.
+  const f=Math.max(0,Math.min(1,(-state.sunAltitude-8)/10)),dark=f*f*(3-2*f);
+  if(dark<=.001)return 0;
+  const moon=state.moonAbove?state.phaseFraction*Math.max(0,Math.sin(state.moonAltitude*Math.PI/180)):0;
+  let count=0;ctx.save();
+  for(const star of homeStarPoints(record,source)){
+   if(pos.showMoon&&Math.hypot(star.x-pos.moon.x,(star.y-pos.moon.y)*ch/cw)<.055)continue;
+   const a=star.opacity*dark*(1-.55*moon);
+   if(a<.09)continue;
+   const r=star.size*Math.max(.7,cw/720);
+   ctx.fillStyle="rgba(214,228,245,"+a.toFixed(3)+")";
+   ctx.beginPath();ctx.arc(star.x*cw,star.y*ch,r,0,tau);ctx.fill();count++;
+  }
+  ctx.restore();return count;
+ }
  function drawSolarDisc(ctx,x,y,r,state,horizon,home=false){
   if(!state.sunAbove)return;
   const low=Math.max(0,1-Math.max(0,state.sunAltitude)/16);
@@ -1196,6 +1282,7 @@
   // fixed location; the fictional scene is not a compass/azimuth map.
   if(state){
    const pos=bodyPositions(record.scene,state);
+   record.phaseLabel.dataset.illustrativeStars=String(drawHomeStars(ctx,record,source,state,pos,cw,ch));
    // On GPU-unavailable fallback the painted Home sun remains; don't
    // draw a second disk on the original illustration.
    if(record.scene!=="welcome"||!record.gradeCanvas?.hidden)

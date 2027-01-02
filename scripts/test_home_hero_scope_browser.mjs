@@ -91,6 +91,18 @@ try{
   await z.p.waitForFunction(()=>[...document.querySelectorAll(".hdc-moon-phase-note")].some(e=>e.dataset.moonInstant===new Date().toISOString()));
   await z.p.waitForFunction(()=>!!document.querySelector("#welcome .ghat-home-frame figure [data-running]"));await z.p.waitForTimeout(400);
   const probe=await z.p.evaluate(()=>window.__opticalProbe||0);
+  if(time==="08:00"||time==="12:30"||time==="19:30"||time==="21:05"){
+   await z.p.waitForFunction(()=>document.querySelector(".hdc-moon-phase-note")?.dataset.illustrativeStars!==undefined);
+   const starCount=Number(await z.p.locator(".hdc-moon-phase-note").first().getAttribute("data-illustrative-stars"));
+   if(time==="08:00"||time==="12:30")assert.equal(starCount,0,"no daylight stars");
+   else{
+    assert(starCount>3&&starCount<=78,"restrained actual night star field");
+    // No pale blurred synthetic daytime wisp over the source night sky.
+    await z.p.waitForFunction(()=>{const canvas=document.querySelector(".hdc-season-layer[data-scene='welcome']");if(!canvas)return false;
+     const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;let sky=0,fog=0;
+     for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){const a=data[(y*canvas.width+x)*4+3];if(y<canvas.height*.4)sky=Math.max(sky,a);if(y>canvas.height*.8)fog=Math.max(fog,a);}return sky===0&&fog>0;});
+   }
+  }
   const noonTraffic=z.requests.filter(u=>/royal-home\/noon-ghat(?:-960)?\.webp$/.test(u));
   if(time==="12:30")assert.equal(noonTraffic.length,1,"one compact daylight request at noon");
   if(time==="19:30"||time==="21:05")assert.equal(noonTraffic.length,0,"night should not request daylight art");
@@ -257,6 +269,49 @@ try{
   },{factory:cloudFactory,base});
   for(const row of cloudExtent){assert.equal(row.protectedAlpha.length,10);assert(row.protectedAlpha.every(a=>a<=2),JSON.stringify(row));for(const m of Object.values(row.metrics))assert(m.coverage>.65&&m.fraction>.025&&m.mae>.25,JSON.stringify(row));}
   console.log("PASS native five-region cloud extent and 30 protected skyline witnesses");
+  // The earlier renderer left a stationary band below the distant bank.
+  // Verify expanded open water and the independent Aarti smoke without
+  // counting unrelated sky, boats, lamp or crowd animation as motion.
+  let riverFactory=factory;
+  for(const [out,replacement] of [
+   ["gl_FragColor=vec4(mix(river,sky,step(mask,skyMask)),total*.98);","gl_FragColor=vec4(river,mask);"],
+   ["gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(movement,max(cover,act.a)));","gl_FragColor=vec4(river,mask);"],
+   ["gl_FragColor=vec4(mix(scene,act.rgb,act.a),max(movement,max(cover,act.a)));","gl_FragColor=vec4(river,mask);"]
+  ]){assert.equal(riverFactory.split(out).length,2);riverFactory=riverFactory.replace(out,replacement);}
+  const smokeOut="gl_FragColor=applyAartiSmoke(gl_FragColor,p);";
+  assert.equal(factory.split(smokeOut).length,2);
+  const smokeFactory=factory.replace(smokeOut,"gl_FragColor=applyAartiSmoke(vec4(0.),p);");
+  const airWater=await z.p.evaluate(async({riverFactory,smokeFactory,base})=>{
+   const load=n=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=base+"assets/images/royal-home/"+n+"-960.webp";});
+   const [quiet,aarti,noon]=await Promise.all(["quiet-ghat","evening-aarti","noon-ghat"].map(load));
+   const out=[],waterBoxes={farRight:[.915,.975,.577,.600],middleFar:[.70,.79,.588,.608],openRight:[.92,.97,.80,.93]},plumeBoxes={first:[.375,.438,.335,.428],second:[.449,.503,.397,.478],third:[.486,.534,.44,.507],fourth:[.542,.586,.477,.536]};
+   for(const type of ["water","smoke"]){
+    const buildSceneTexture=new Function("const tau=Math.PI*2;"+(type==="water"?riverFactory:smokeFactory)+";return buildSceneTexture;")();
+    for(const scene of type==="water"?["welcome","matched-quiet","aarti"]:["aarti"]){
+     const c=document.createElement("canvas");c.width=960;c.height=540;
+     const t=buildSceneTexture(c,scene==="aarti"?aarti:quiet,scene,quiet,null,null,noon);if(!t)throw Error("Air/water shader compile");
+     const gl=c.getContext("webgl"),state={grade:[.70,.78,.86],cloudGrade:[1,1,1],suppressSun:1,reflectionKeep:0,highDay:0,ritualActive:type==="smoke",bathers:false,boats:false,puja:false,gatherProgress:0,nightSky:0};
+     const frames=[];for(const time of [0,2,4,6,8]){if(!t.draw(time,state))throw Error("Air/water shader draw");const a=new Uint8Array(960*540*4);gl.readPixels(0,0,960,540,gl.RGBA,gl.UNSIGNED_BYTE,a);if(gl.getError()!==gl.NO_ERROR)throw Error("Air/water read");frames.push(a);}
+     const metrics={};for(const [n,[x0,x1,y0,y1]] of Object.entries(type==="smoke"?plumeBoxes:waterBoxes)){
+      let npx=0,max=0,sum=0,change=0;
+      for(let y=Math.floor(y0*540);y<Math.floor(y1*540);y++)for(let x=Math.floor(x0*960);x<Math.floor(x1*960);x++){
+       const i=((539-y)*960+x)*4;npx++;max=Math.max(max,...frames.map(a=>a[i+3]));sum+=Math.min(frames[0][i+3],frames[1][i+3])/255;
+       let d=0;for(let k=0;k<4;k++){const vals=frames.map(a=>k===3?a[i+k]:a[i+k]*a[i+3]/255);d=Math.max(d,Math.max(...vals)-Math.min(...vals));}change+=d>=2;
+      }metrics[n]={maxAlpha:max,coverage:sum/npx,changed:change/npx};
+     }
+     const pins=(type==="smoke"?[[300,50],[100,250],[750,150],[850,350],[880,500]]:[[820,320],[810,320],[955,290],[700,280],[300,300],[400,400],[740,520]]).map(([x,y])=>Math.max(...frames.map(a=>a[((539-y)*960+x)*4+3])));
+     let disabledMax=0;if(type==="smoke"){t.draw(4,{...state,ritualActive:false});const a=new Uint8Array(960*540*4);gl.readPixels(0,0,960,540,gl.RGBA,gl.UNSIGNED_BYTE,a);for(let i=3;i<a.length;i+=4)disabledMax=Math.max(disabledMax,a[i]);}
+     out.push({type,scene,metrics,pins,disabledMax});t.dispose();gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+   }return out;
+  },{riverFactory,smokeFactory,base});
+  assert.equal(airWater.length,4);
+  for(const r of airWater){
+   assert(r.pins.every(a=>a<=2),JSON.stringify(r));
+   if(r.type==="water")assert(Object.values(r.metrics).every(m=>m.coverage>.35&&m.changed>.03),JSON.stringify(r));
+   else assert(r.disabledMax===0&&Object.values(r.metrics).every(m=>m.maxAlpha>=12&&m.changed>.025),JSON.stringify(r));
+  }
+  console.log("PASS native expanded far-river coverage, protected boat/shore points and four Aarti smoke plumes");
   const output="gl_FragColor=vec4(mix(moving,act.rgb,act.a),max(movement,max(cover,act.a)));";
   assert.equal(factory.split(output).length,2,"exact matched-quiet output for isolated boat diagnostic");
   const boatResult=await z.p.evaluate(async({factory,base})=>{
