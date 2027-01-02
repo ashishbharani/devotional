@@ -505,6 +505,8 @@ body { background: var(--abp-paper); }
 .abp-directory__results b { display: block; font: 600 .72rem/1.35 var(--abp-sans); }
 .abp-directory__results small { display: block; margin-top: .12rem; color: var(--abp-ink-3); font-size: .55rem; }
 .abp-directory__more { text-align: center; }
+/* The shared button display rule must not override the directory's hidden state. */
+.abp-directory #abp-directory-more[hidden] { display: none !important; }
 
 /* ---------- Japa / Devotional Counter ------------------------------------- */
 .abp-japa { max-width: 38rem; margin: 0 auto; }
